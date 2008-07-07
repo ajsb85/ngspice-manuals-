@@ -1,4 +1,4 @@
-#LyX 1.5.4 created this file. For more info see http://www.lyx.org/
+#LyX 1.5.5 created this file. For more info see http://www.lyx.org/
 \lyxformat 276
 \begin_document
 \begin_header
@@ -39,8 +39,20 @@
 
 \begin_body
 
+\begin_layout Title
+Ngspice Users Manual
+\newline
+Version rework-18
+\end_layout
+
+\begin_layout Author
+Paolo Nenzi
+\end_layout
+
 \begin_layout Standard
-Ngspice Simulation System
+
+\newpage
+
 \end_layout
 
 \begin_layout Section*
@@ -563,7 +575,7 @@ Ngspice is a native mode simulator providing both analog and event-based
 \end_layout
 
 \begin_layout Subsubsection
-XSPICE User-Defined Nodes
+User-Defined Nodes
 \end_layout
 
 \begin_layout Standard
@@ -598,11 +610,22 @@ Mixed-Level Simulation
 \end_layout
 
 \begin_layout Standard
-CIDER couples Spice (version3) to an internal C-based device simulator,
- DSIM.
- Spice3 provides circuit analyses, compact models for semiconductor devices,
- and an interactive user interface.
- DSIM provides accurate, one- and two-dimensional numerical device models
+Ngspice can simulate numerical device models for diodes and transistors
+ in two different ways, eithr throught the integrated DSIM simualtor or
+ interfacing to GSS TCAD system.
+ DSIM is an internal C-based device simulator which is part ot the CIDER
+ simulator, the mixed-level simulator based on spice3f5.
+ In CIDER, spice3 provides circuit analyses, compact models for semiconductor
+ devices, and an interactive user interface.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+DSIM
+\end_layout
+
+\begin_layout Standard
+DSIM provides accurate, one- and two-dimensional numerical device models
  based on the solution of Poisson's equation, and the electron and hole
  current-continuity equations.
  DSIM incorporates many of the same basic physical models found in the Stanford
@@ -628,7 +651,27 @@ or devices: resistors, MOS capacitors, diodes, BJTs, JFETs and MOSFETs.
  BJTs and JFETs can be modelled with or without a substrate contact.
  Support has been added for the management of device internal states.
  Post-processing of device states can be performed using the ngnutmeg user
- interface..
+ interface.
+\end_layout
+
+\begin_layout Subsubsection
+GSS TCAD
+\end_layout
+
+\begin_layout Standard
+GSS is a TCAD software which enables two-dimensional numerical simulation
+ of semiconductor device with well-known drift-diffusion and hydrodynamic
+ method.
+ GSS has Basic DDM (drift-diffusion method) solver, Lattice Temperature
+ Corrected DDM solver, EBM (energy balance method) solver and Quantum corrected
+ DDM solver which based on density-gradient theory.
+ The GSS program is directed via input statements by a user specified disk
+ file.
+ Supports triangle mesh generation and adaptive mesh refinement.
+ Employs PMI (physical model interface) to support various materials, including
+ compound semiconductor materials such as SiGe and AlGaAs.
+ Supports DC sweep, transient and AC sweep calculations.
+ The device can be stimulated by voltage or current source(s).
  
 \end_layout
 
@@ -927,10 +970,20 @@ The noise analysis portion of Ngspice does analysis device-generated noise
 
 \begin_layout Section
 Analysis at Different Temperatures
+\begin_inset Note Note
+status open
+
+\begin_layout Standard
+Need review
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
-Temperature, in Nngspice, is a property associated to the entire circuit,
+Temperature, in ngspice, is a property associated to the entire circuit,
  rather an analysis option.
  Circuit temperature has a default (nominal) value of 27°C (300.15 K) that
  can be changed using the 
@@ -941,7 +994,7 @@ TNOM
 \series default
  option in an 
 \family typewriter
-.OPTION
+.option
 \family default
  control line.
  All analyses are, thus, performed at circuit temperature, and if you want
@@ -950,7 +1003,7 @@ TNOM
 \end_layout
 
 \begin_layout Standard
-All input data for Ngspice is assumed to have been measured at the circuit
+All input data for ngspice is assumed to have been measured at the circuit
  nominal temperature.
  This value can further be overridden for any device which models temperature
  effects by specifying the 
@@ -1046,12 +1099,24 @@ Instance temperature computation
 Temperature dependent support is provided for all devices except voltage
  and current sources (either independent and controlled) and BSIM models.
  BSIM MOSFETs have an alternate temperature dependency scheme which adjusts
- all of the model parameters before input to Ngspice.
+ all of the model parameters before input to ngspice.
  
 \end_layout
 
 \begin_layout Standard
-For details of the BSIM temperature adjustment, see [6] and [7].
+For details of the BSIM temperature adjustment, see 
+\begin_inset LatexCommand cite
+key "key-6"
+
+\end_inset
+
+ and 
+\begin_inset LatexCommand cite
+key "key-7"
+
+\end_inset
+
+.
  Temperature appears explicitly in the exponential terms of the BJT and
  diode model equations.
  In addition, saturation currents have a built-in temperature dependence.
@@ -1158,20 +1223,13 @@ where
 
  is the emission coefficient, which is a model parameter, and the other
  symbols have the same meaning as above.
- Note that for Schottky
-\end_layout
-
-\begin_layout Standard
-barrier diodes, the value of the saturation current temperature exponent,
- 
+ Note that for Schottky barrier diodes, the value of the saturation current
+ temperature exponent, 
 \begin_inset Formula $XTI$
 \end_inset
 
 , is usually 2.
-\end_layout
-
-\begin_layout Standard
-Temperature appears explicitly in the value of junction potential, U (in
+ Temperature appears explicitly in the value of junction potential, U (in
  Ngspice PHI), for all the device models.
 \end_layout
 
@@ -1214,10 +1272,7 @@ where
 \end_inset
 
  is the energy gap.
-\end_layout
-
-\begin_layout Standard
-Temperature appears explicitly in the value of surface mobility, 
+ Temperature appears explicitly in the value of surface mobility, 
 \begin_inset Formula $M_{0}$
 \end_inset
 
@@ -1226,7 +1281,10 @@ Temperature appears explicitly in the value of surface mobility,
 \end_inset
 
 ), for the MOSFET model.
- The temperature dependence is determined by:
+\end_layout
+
+\begin_layout Standard
+The temperature dependence is determined by:
 \end_layout
 
 \begin_layout Standard
@@ -1277,8 +1335,23 @@ Convergence
 \end_layout
 
 \begin_layout Standard
-Both dc and transient solutions are obtained by an iterative process which
- is terminated when both of the following conditions hold:
+\begin_inset Note Note
+status open
+
+\begin_layout Standard
+Need to expand describing convergence criteria and options that apply
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ngspice use the Newton-Raphson algorithm to solve nonlinear equations arising
+ from circuit description.
+ The NR algorithm is iteraticve and terminates when both of the following
+ conditions hold:
 \end_layout
 
 \begin_layout Enumerate
@@ -1289,6 +1362,76 @@ The nonlinear branch currents converge to within a tolerance of 0.1% or 1
 \begin_layout Enumerate
 The node voltages converge to within a tolerance of 0.1% or 1 microvolt (1.0e-6
  Volt), whichever is larger.
+\end_layout
+
+\begin_layout Subsection
+Voltage convergence criterion
+\end_layout
+
+\begin_layout Standard
+The algorith has reached convergence if
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\left|v_{n}^{(k)}-v_{n}^{(k-1)}\right|\leq\mathtt{RELTOL}*v_{n_{max}}+\mathtt{VNTOL}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+where 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+v_{n_{max}}=\max\left(\left|v_{n}^{(k)}\right|,\left|v_{n}^{(k-1}\right|\right)\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The 
+\family typewriter
+RELTOL
+\family default
+ (RELative TOLerance) parameter, which default value is 
+\begin_inset Formula $10^{-3}$
+\end_inset
+
+, specifies how small the solution update must be, relative to the node
+ voltage, to consider the solution to have converged.
+ The 
+\family typewriter
+VNTOL
+\family default
+ (absolute convergence) parameter, which has 
+\begin_inset Formula $1\mu V$
+\end_inset
+
+ as default becomes important when node voltages have near zero values.
+ The relative parameter alone, in such case, would need too strict tolerances,
+ perhaps lower than computer round-off error, and thus convergence would
+ never be achieved.
+ 
+\family typewriter
+VNTOL
+\family default
+ forces the algorithm to consider as converged any node whose solution update
+ is lower than its value.
+ 
+\end_layout
+
+\begin_layout Subsection
+Currente convergence criterion
+\end_layout
+
+\begin_layout Standard
+TBW
 \end_layout
 
 \begin_layout Standard
@@ -1306,10 +1449,8 @@ OFF
 \series default
  option is used for some of the devices in the feedback path, 
 \family typewriter
-\series bold
-.NODESET
+.nodeset
 \family default
-\series default
  control line is used to force the circuit to converge to the desired state.
 \end_layout
 
@@ -1325,115 +1466,136 @@ General Structure and Conventions
 The circuit to be analyzed is described to ngspice by a set of element lines,
  which define the circuit topology and element values, and a set of control
  lines, which define the model parameters and the run controls.
- The first line in the input file must be the title, and the last line must
- be "
+ Two lines are essential:
+\end_layout
+
+\begin_layout Itemize
+The first line in the input file must be the title, which is the only comment
+ line that does not need any special character in the first place.
+ Whatever the line, ngspice treats always the first line as circuit title.
+ 
+\end_layout
+
+\begin_layout Itemize
+The last line must be 
 \family typewriter
-\series bold
-.END
+.end
 \family default
-\series default
-".
- The order of the remaining lines is arbitrary (except, of course, that
- continuation lines must immediately follow the line being continued).
+.
  
 \end_layout
 
 \begin_layout Standard
-Each element in the circuit is specified by an element line that contains
- the element name, the circuit nodes to which the element is connected,
- and the values of the parameters that determine the electrical characteristics
+The order of the remaining lines is arbitrary (except, of course, that continuat
+ion lines must immediately follow the line being continued).
+ This feature in the ngspice input language dates back to the punch card
+ times where each element was codified on a separate punch card (and cards
+ frequently fell off).
+\end_layout
+
+\begin_layout Standard
+Each element in the circuit is specified by an element line that contains:
+\end_layout
+
+\begin_layout Itemize
+the element name, 
+\end_layout
+
+\begin_layout Itemize
+the circuit nodes to which the element is connected, 
+\end_layout
+
+\begin_layout Itemize
+and the values of the parameters that determine the electrical characteristics
  of the element.
- The first letter of the element name specifies the element type.
+ 
+\end_layout
+
+\begin_layout Standard
+The first letter of the element name specifies the element type.
  The format for the ngspice element types is given in what follows.
  The strings 
 \family typewriter
-\series bold
 XXXXXXX
 \family default
-\series default
 , 
 \family typewriter
-\series bold
 YYYYYYY
 \family default
-\series default
 , and 
 \family typewriter
-\series bold
 ZZZZZZZ
 \family default
-\series default
  denote arbitrary alphanumeric strings.
 \end_layout
 
 \begin_layout Standard
 For example, a resistor name must begin with the letter 
 \family typewriter
-\series bold
 R
 \family default
-\series default
  and can contain one or more characters.
  Hence, 
 \family typewriter
-\series bold
 R
 \family default
-\series default
 , 
 \family typewriter
-\series bold
 R1
 \family default
-\series default
 ,
 \family typewriter
 \series bold
- RSE
-\family default
+ 
 \series default
+RSE
+\family default
 , 
 \family typewriter
-\series bold
 ROUT
 \family default
-\series default
 , and 
 \family typewriter
-\series bold
 R3AC2ZY
 \family default
-\series default
  are valid resistor names.
- Details of each type of device are supplied in a following section.
+ Details of each type of device are supplied in a following section
+\begin_inset Note Note
+status open
+
+\begin_layout Standard
+Add a reference ?
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
 Fields on a line are separated by one or more blanks, a comma, an equal
- ('
+ (
 \family typewriter
-\series bold
 =
 \family default
-\series default
-') sign, or a left or right parenthesis; extra spaces are ignored.
- A line may be continued by entering a '
+) sign, or a left or right parenthesis; extra spaces are ignored.
+ A line may be continued by entering a 
+\begin_inset Quotes eld
+\end_inset
+
+
 \family typewriter
-\series bold
 +
 \family default
-\series default
-' (plus) in column 1 of the following line; ngspice continues reading beginning
+
+\begin_inset Quotes erd
+\end_inset
+
+ (plus) in column 1 of the following line; ngspice continues reading beginning
  with column 2.
-\end_layout
-
-\begin_layout Standard
-A name field must begin with a letter (A through Z) and cannot contain any
- delimiters.
-\end_layout
-
-\begin_layout Standard
-A number field may be an integer field (12, -44), a floating point field
+ A name field must begin with a letter (A through Z) and cannot contain
+ any delimiters.
+ A number field may be an integer field (12, -44), a floating point field
  (3.14159), either an integer or floating point number followed by an integer
  exponent (1e-14, 2.65e3), or either an integer or a floating point number
  followed by one of the following scale factors:
