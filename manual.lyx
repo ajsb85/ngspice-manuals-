@@ -1335,19 +1335,6 @@ Convergence
 \end_layout
 
 \begin_layout Standard
-\begin_inset Note Note
-status open
-
-\begin_layout Standard
-Need to expand describing convergence criteria and options that apply
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
 Ngspice use the Newton-Raphson algorithm to solve nonlinear equations arising
  from circuit description.
  The NR algorithm is iteraticve and terminates when both of the following
@@ -1369,12 +1356,21 @@ Voltage convergence criterion
 \end_layout
 
 \begin_layout Standard
-The algorith has reached convergence if
+The algorith has reached convergence if the difference between the last
+ iteration 
+\begin_inset Formula $k$
+\end_inset
+
+ and the current one (
+\begin_inset Formula $k+1)$
+\end_inset
+
+:
 \end_layout
 
 \begin_layout Standard
 \begin_inset Formula \begin{equation}
-\left|v_{n}^{(k)}-v_{n}^{(k-1)}\right|\leq\mathtt{RELTOL}*v_{n_{max}}+\mathtt{VNTOL}\end{equation}
+\left|v_{n}^{(k+1)}-v_{n}^{(k)}\right|\leq\mathtt{RELTOL}*v_{n_{max}}+\mathtt{VNTOL}\end{equation}
 
 \end_inset
 
@@ -1387,7 +1383,7 @@ where
 
 \begin_layout Standard
 \begin_inset Formula \begin{equation}
-v_{n_{max}}=\max\left(\left|v_{n}^{(k)}\right|,\left|v_{n}^{(k-1}\right|\right)\end{equation}
+v_{n_{max}}=\max\left(\left|v_{n}^{(k+1)}\right|,\left|v_{n}^{(k)}\right|\right)\end{equation}
 
 \end_inset
 
@@ -1427,11 +1423,54 @@ VNTOL
 \end_layout
 
 \begin_layout Subsection
-Currente convergence criterion
+Current convergence criterion
 \end_layout
 
 \begin_layout Standard
-TBW
+Ngspice checks the convergence on the non-linear functions that describe
+ the non-linear branches in circuit elements.
+ In semiconductor devices the functions defines currents throught the device
+ and thus the name of the criterion.
+\end_layout
+
+\begin_layout Standard
+Ngspice computes the difference between the value of the nonlinear function
+ computed for last voltage and the linear approximation of the same current
+ computed with the actual voltage:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\left|\widehat{i_{branch}^{(k+1)}}-i_{branch}^{(k)}\right|\leq\mathtt{RELTOL}*i_{br_{max}}+\mathtt{ABSTOL}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+where
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+i_{br_{max}}=\max\left(\widehat{i_{branch}^{(k+1)}},i_{branch}^{(k)}\right)\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In the two expressions above, the 
+\begin_inset Formula $\widehat{i_{branch}}$
+\end_inset
+
+ indicates the linear approximation of the current.
+\end_layout
+
+\begin_layout Subsection
+Convergence failure
 \end_layout
 
 \begin_layout Standard
