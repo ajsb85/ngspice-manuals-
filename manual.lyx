@@ -1511,8 +1511,6 @@ The circuit to be analyzed is described to ngspice by a set of element lines,
 \begin_layout Itemize
 The first line in the input file must be the title, which is the only comment
  line that does not need any special character in the first place.
- Whatever the line, ngspice treats always the first line as circuit title.
- 
 \end_layout
 
 \begin_layout Itemize
@@ -1527,9 +1525,9 @@ The last line must be
 \begin_layout Standard
 The order of the remaining lines is arbitrary (except, of course, that continuat
 ion lines must immediately follow the line being continued).
- This feature in the ngspice input language dates back to the punch card
- times where each element was codified on a separate punch card (and cards
- frequently fell off).
+ This feature in the ngspice input language dates back to the punched card
+ times where elements were written on separate cards (and cards frequently
+ fell off).
 \end_layout
 
 \begin_layout Standard
@@ -1553,7 +1551,7 @@ and the values of the parameters that determine the electrical characteristics
 \begin_layout Standard
 The first letter of the element name specifies the element type.
  The format for the ngspice element types is given in what follows.
- The strings 
+ In the rest of the manual, the strings 
 \family typewriter
 XXXXXXX
 \family default
@@ -1639,6 +1637,13 @@ Fields on a line are separated by one or more blanks, a comma, an equal
  exponent (1e-14, 2.65e3), or either an integer or a floating point number
  followed by one of the following scale factors:
 \end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+wide false
+sideways false
+status open
 
 \begin_layout Standard
 \align center
@@ -2005,6 +2010,27 @@ femto
 \end_layout
 
 \begin_layout Standard
+\begin_inset Caption
+
+\begin_layout Standard
+Ngspice scale factors
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 Letters immediately following a number that are not scale factors are ignored,
  and letters immediately following a scale factor are ignored.
  Hence, 10, 10V, 10Volts, and 10Hz all represent the same number, and M,
@@ -2014,11 +2040,44 @@ Letters immediately following a number that are not scale factors are ignored,
 \end_layout
 
 \begin_layout Standard
-Nodes names may be arbitrary character strings.
- The datum (ground) node must be named '0' (zero).
+Nodes names may be arbitrary character strings and are case insensitive.
+ The datum (ground) node must be named 
+\begin_inset Quotes eld
+\end_inset
+
+0
+\begin_inset Quotes erd
+\end_inset
+
+ (zero)
+\begin_inset Note Note
+status open
+
+\begin_layout Standard
+We should include as alias for the gorund node gnd ?
+\end_layout
+
+\end_inset
+
+.
  Note the difference in ngspice where the nodes are treated as character
- strings and not evaluated as numbers, thus '0' and '00' are distinct nodes
- in ngspice but not in spice2.
+ strings and not evaluated as numbers, thus 
+\begin_inset Quotes eld
+\end_inset
+
+0
+\begin_inset Quotes erd
+\end_inset
+
+ and 
+\begin_inset Quotes eld
+\end_inset
+
+00
+\begin_inset Quotes erd
+\end_inset
+
+ are distinct nodes in ngspice but not in SPICE2.
  
 \end_layout
 
@@ -2080,7 +2139,7 @@ POWER AMPLIFIER CIRCUIT
 
 \begin_layout Standard
 
-TEST OF CAM CELL
+Test of CAM cell
 \end_layout
 
 \end_inset
@@ -2126,7 +2185,7 @@ status open
 
 \begin_layout Standard
 
-.END
+.end
 \end_layout
 
 \end_inset
@@ -2216,7 +2275,17 @@ The asterisk in the first column indicates that this line is a comment line.
 \end_layout
 
 \begin_layout Standard
-ngspice also considers any line with leading white space to be a comment.
+ngspice also considers any line with leading white space to be a comment
+\begin_inset Note Note
+status open
+
+\begin_layout Standard
+Need to test this
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -2247,7 +2316,7 @@ status open
 
 \begin_layout Standard
 
-.MODEL MNAME TYPE(PNAME1=PVAL1 PNAME2=PVAL2 ...
+.model mname type(pname1=pval1 pname2=pval2 ...
  )
 \end_layout
 
@@ -2267,7 +2336,7 @@ status open
 
 \begin_layout Standard
 
-.MODEL MOD1 NPN (BF=50 IS=1E-13 VBF=50)
+.model MOD1 npn (bf=50 is=1e-13 vbf=50)
 \end_layout
 
 \end_inset
@@ -2289,7 +2358,7 @@ Most simple circuit elements typically require only a few parameter values.
  For these reasons, a set of device model parameters is defined on a separate
  
 \family typewriter
-.MODEL
+.model
 \family default
  line and assigned a unique model name.
  The device element lines in ngspice then refer to the model name.
@@ -2301,16 +2370,33 @@ For these more complex device types, each device element line contains the
  model name.
  In addition, other optional parameters may be specified for some devices:
  geometric factors and an initial condition (see the following section on
- Transistors and Diodes for more details).
+ Transistors and Diodes
+\begin_inset Note Note
+status open
+
+\begin_layout Standard
+Check reference
+\end_layout
+
+\end_inset
+
+ for more details).
  
 \family typewriter
-MNAME
+mname
 \family default
  in the above is the model name, and type is one of the following fifteen
  types:
 \end_layout
 
 \begin_layout Standard
+\begin_inset Float table
+wide false
+sideways false
+status open
+
+\begin_layout Standard
+\align center
 \begin_inset Tabular
 <lyxtabular version="3" rows="17" columns="2">
 <features>
@@ -2664,6 +2750,27 @@ P-channel MESFET model
 \end_layout
 
 \begin_layout Standard
+\begin_inset Caption
+
+\begin_layout Standard
+Ngspice model types
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 Parameter values are defined by appending the parameter name followed by
  an equal sign and the parameter value.
  Model parameters that are not
@@ -2676,7 +2783,17 @@ given a value are assigned the default values given below for each model
 \end_layout
 
 \begin_layout Standard
-next section along with the description of device element lines.
+next section
+\begin_inset Note Note
+status open
+
+\begin_layout Standard
+Check reference
+\end_layout
+
+\end_inset
+
+ along with the description of device element lines.
 \end_layout
 
 \begin_layout Section
@@ -2686,23 +2803,43 @@ Subcircuits
 \begin_layout Standard
 A subcircuit that consists of ngspice elements can be defined and referenced
  in a fashion similar to device models.
- The subcircuit is defined in the input deck by a grouping of element cards
+ Subcircuits are the way ngspice implements hiearchical modeling, but this
+ is not entirely true because each subicruit instance is flattened during
+ parsing, and thus ngspice is not a hierarchical simulator.
+\end_layout
+
+\begin_layout Standard
+The subcircuit is defined in the input deck by a grouping of element cards
  delimited by the 
 \family typewriter
-.SUBCKT
+.subckt
 \family default
  and the 
 \family typewriter
-.ENDS
+.ends
 \family default
- cards; the program then automatically inserts the defined group of elements
+ cards (or the keywords defined by the 
+\begin_inset Note Note
+status open
+
+\begin_layout Standard
+insert the option name
+\end_layout
+
+\end_inset
+
+ option); the program then automatically inserts the defined group of elements
  wherever the subcircuit is referenced.
  Instances of subcircuits within a larger circuit are defined through the
  use of an instance card which begins with the letter 
 \begin_inset Quotes eld
 \end_inset
 
+
+\family typewriter
 X
+\family default
+
 \begin_inset Quotes erd
 \end_inset
 
@@ -2744,7 +2881,7 @@ status open
 
 \begin_layout Standard
 
-XDIV1 10 7 0 VDIVIDE
+xdiv1 10 7 0 vdivide
 \end_layout
 
 \begin_layout Standard
@@ -2763,22 +2900,22 @@ XDIV1 10 7 0 VDIVIDE
 
 \begin_layout Standard
 
-.SUBCKT VDIVIDE 1 2 3 
+.subckt vdivide 1 2 3 
 \end_layout
 
 \begin_layout Standard
 
-R1 1 2 10K 
+r1 1 2 10K 
 \end_layout
 
 \begin_layout Standard
 
-R2 2 3 5K 
+r2 2 3 5K 
 \end_layout
 
 \begin_layout Standard
 
-.ENDS
+.ends
 \end_layout
 
 \end_inset
@@ -2820,8 +2957,11 @@ The above specifies a subcircuit with ports numbered
 \begin_inset Quotes erd
 \end_inset
 
-.
- Resistor 
+:
+\end_layout
+
+\begin_layout Itemize
+Resistor 
 \begin_inset Quotes erd
 \end_inset
 
@@ -2846,7 +2986,11 @@ R1
 \end_inset
 
 , and has value 10 Kohms.
- Resistor 
+ 
+\end_layout
+
+\begin_layout Itemize
+Resistor 
 \begin_inset Quotes eld
 \end_inset
 
@@ -2871,7 +3015,11 @@ R2
 \end_inset
 
 , and has value 5 Kohms.
- The instance card, when placed in an ngspice deck, will cause subcircuit
+ 
+\end_layout
+
+\begin_layout Standard
+The instance card, when placed in an ngspice deck, will cause subcircuit
  port 
 \begin_inset Quotes eld
 \end_inset
@@ -2926,7 +3074,17 @@ R2
 \begin_layout Standard
 There is no limit on the size or complexity of subcircuits, and subcircuits
  may contain other subcircuits.
- An example of subcircuit usage is given in Appendix A.
+ An example of subcircuit usage is given in Appendix A
+\begin_inset Note Note
+status open
+
+\begin_layout Standard
+Correct refernce and check better the limits
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
