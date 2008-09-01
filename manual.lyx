@@ -1,4 +1,4 @@
-#LyX 1.5.5 created this file. For more info see http://www.lyx.org/
+#LyX 1.5.3 created this file. For more info see http://www.lyx.org/
 \lyxformat 276
 \begin_document
 \begin_header
@@ -55256,6 +55256,2206 @@ be a comment, otherwise NGSPICE may create an empty circuit.
 
 \begin_layout Standard
 Files specified on the command line are read before .spiceinit is read.
+\end_layout
+
+\begin_layout Chapter
+TCLspice
+\end_layout
+
+\begin_layout Standard
+Spice historically comes as a simulation engine with a Command Line Interface.
+ Spice engine now can be used with friendly Graphical User Interfaces.
+ Tclspice represent a third approch to interfacing ngspice simulation functional
+ities.
+ Tclspice is nothing more than a new way of compiling and using spice source
+ code Spice is no longer considered as a standalone program but as a library
+ invoqued by a TCL interpreter.
+ It either permits direct simulation in a friendly TCL shell (this is quite
+ analogous to the cli interface), or it permits the elaboration of more
+ complex, more specific, or more user friendly simulation programs, by writing
+ TCL scripts.
+\end_layout
+
+\begin_layout Section
+tclspice framework
+\end_layout
+
+\begin_layout Standard
+The technical difference between the CLI interface and tclspice is that
+ the CLI interface is compiled as a standalone program, whereas tclspice
+ is a shared object.
+ Tclspice is designed to work with tools that expands the capabilities of
+ spice: TCL for the scripting and programming language interface and BLT
+ for data processing and display.
+ This two tools give tclspice all of its relevance, with the insurance the
+ functionality is maintained by competent people.
+ 
+\end_layout
+
+\begin_layout Standard
+Making tclspice produces two files: libspice.so and pkgIndex.tcl.
+ libspice.so is the executable binary that the TCL interpreter calls to handle
+ spice commands.
+ pkgIndex.tcl take place in the TCL directory tree, providing the spice package
+\begin_inset Foot
+status open
+
+\begin_layout Standard
+package has to be understood as the TCL package
+\end_layout
+
+\end_inset
+
+ to the TCL user.
+\end_layout
+
+\begin_layout Standard
+BLT is a TCL package.
+ It is quite well documented.
+ It permits to handle mathematical vectorial data structure for calculus
+ and display, in a Tk interpreter like wish.
+\end_layout
+
+\begin_layout Section
+spicetoblt
+\end_layout
+
+\begin_layout Standard
+Tclspice opens its doors to TCL and BLT with a single specific command spicetobl
+t.
+\end_layout
+
+\begin_layout Standard
+TCLspice gets its identity in the command spice::vectoblt This command copies
+ data computed by the simulation engine into a tcl variable.
+ vectoblt is composed of three words: vec, to and blt.
+ Vec means spice vector data.
+ To is the English preposition, and blt is a useful tcl package providing
+ a vector data structure.
+ Example:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+blt::vector create Iex
+\end_layout
+
+\begin_layout Standard
+
+spice::vectoblt Vex#branch Iex
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Here an empty blt vector is created.
+ It is then filled with the vector representation of the current flowing
+ out of source Vex.
+ Vex#branch is native spices syntax.
+ Iex is the name of the BLT vector.
+\end_layout
+
+\begin_layout Standard
+The reverse operation is handled by native spice commands, such as alter,
+ let and set.
+\end_layout
+
+\begin_layout Section
+Running TCLspice
+\end_layout
+
+\begin_layout Standard
+TCLspice consists of a library or a package to include in your tcl console
+ or script:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+load /somepath/libspice.so
+\end_layout
+
+\begin_layout Standard
+
+package require spice
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Then you can execute any native spice command by preceding it with spice::
+ For example if you want to source the testCapa.cir netlist, type the following:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+spice::source testCapa.cir
+\end_layout
+
+\begin_layout Standard
+
+spice::spicetoblt example...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Plotting data is not a matter of spice, but of tcl.
+ Once the data is stored in a blt vector, it can be plotted.
+ Example:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+blt::graph .cimvd -title "Cim = f(Vd)"
+\end_layout
+
+\begin_layout Standard
+
+pack .cimvd
+\end_layout
+
+\begin_layout Standard
+
+.cimvd element create line1 -xdata Vcmd -ydata Cim
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With blt::graph a plotting structure is allocated in memory.
+ With pack it is placed into the output window, and becomes visible.
+ The last command, and not the least, plots the function Cim = f(Vcmd),
+ where Cim and Vcmd are two BLT vectors.
+\end_layout
+
+\begin_layout Section
+examples
+\end_layout
+
+\begin_layout Subsection
+Active capacitor measurement
+\end_layout
+
+\begin_layout Standard
+In this crude implementation of a circuit described by Marc KODRNJA, in
+ his PhD thesis that I found on the Internet.
+ This simulation outputs a graph representing the virtual capacitance versus
+ the command voltage.
+ The function 
+\begin_inset Formula $C=f(V)$
+\end_inset
+
+ is calculated point by point.
+ For each control voltage value, the virtual capacitance is calculated with
+ the voltage and intensity accross the output port in a frequency simulation.
+ A control value that should be as close to zero as possible is calculated
+ to assess simulation success.
+\end_layout
+
+\begin_layout Subsubsection
+Invokation:
+\end_layout
+
+\begin_layout Standard
+This script can be invoked by typing wish testbench1.tcl
+\end_layout
+
+\begin_layout Subsubsection
+testbench1.tcl
+\end_layout
+
+\begin_layout Standard
+This line loads the simulator capabilities
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+package require spice
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This is a comment (Quite useful if you intend to live with other Human beings)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+# Test of virtual capacitore circuit
+\end_layout
+
+\begin_layout Standard
+
+# Vary the control voltage and log the resulting capacitance
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A good example of the calling of a spice command: preceed it with spice::
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+spice::source "testCapa.cir"
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This reminds that any regular TCL command is of course possible
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+set n 30 set dv 0.2
+\end_layout
+
+\begin_layout Standard
+
+set vmax [expr $dv/2]
+\end_layout
+
+\begin_layout Standard
+
+set vmin [expr -1 * $dv/2]
+\end_layout
+
+\begin_layout Standard
+
+set pas [expr $dv/ $n]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+BLT vector is the structure used to manipulate data.
+ Instantiate the vectors
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+blt::vector create Ctmp
+\end_layout
+
+\begin_layout Standard
+
+blt::vector create Cim
+\end_layout
+
+\begin_layout Standard
+
+blt::vector create check
+\end_layout
+
+\begin_layout Standard
+
+blt::vector create Vcmd
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Data is, in my coding style, plotted into graph objects.
+ Instantiate the graph
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+blt::graph .cimvd -title "Cim = f(Vd)"
+\end_layout
+
+\begin_layout Standard
+
+blt::graph .checkvd -title "Rim = f(Vd)"
+\end_layout
+
+\begin_layout Standard
+
+blt::vector create Iex
+\end_layout
+
+\begin_layout Standard
+
+blt::vector create freq
+\end_layout
+
+\begin_layout Standard
+
+blt::graph .freqanal -title "Analyse frequentielle"
+\end_layout
+
+\begin_layout Standard
+
+#
+\end_layout
+
+\begin_layout Standard
+
+# First simulation: A simple AC plot
+\end_layout
+
+\begin_layout Standard
+
+#
+\end_layout
+
+\begin_layout Standard
+
+set v [expr {$vmin + $n * $pas / 4}]
+\end_layout
+
+\begin_layout Standard
+
+spice::alter vd = $v
+\end_layout
+
+\begin_layout Standard
+
+spice::op
+\end_layout
+
+\begin_layout Standard
+
+spice::ac dec 10 100 100k
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Retrieve a the intensity of the current accross Vex source
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+spice::vectoblt {Vex#branch} Iex
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Retrieve the frequency at wich the current have been assessed
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+spice::vectoblt {frequency} freq
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Room the graph in the display window
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+pack .freqanal
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Plot the function Iex =f(V)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+.freqanal element create line1 -xdata freq -ydata Iex
+\end_layout
+
+\begin_layout Standard
+
+#
+\end_layout
+
+\begin_layout Standard
+
+# Second simulation: Capacitance versus voltage control
+\end_layout
+
+\begin_layout Standard
+
+# for {set i 0} {[expr $n - $i]} {incr i } { set v [expr {$vmin + $i * $pas}]
+\end_layout
+
+\begin_layout Standard
+
+spice::alter vd = $v
+\end_layout
+
+\begin_layout Standard
+
+spice::op spice::ac dec 10 100 100k
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Image capacitance is calculated by spice, instead of TCL there is no objective
+ reason
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+spice::let Cim = real(mean(Vex#branch/(2*Pi*i*frequency*(V(5)-V(6)))))
+\end_layout
+
+\begin_layout Standard
+
+spice::vectoblt Cim Ctmp
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Build function vector point by point
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+Cim append $Ctmp(0:end)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Build a control vector to check simulation success
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+spice::let err = real(mean(sqrt((Vex#branch-(2*Pi*i*frequency*Cim*V(5)-V(6)))^2)
+))
+\end_layout
+
+\begin_layout Standard
+
+spice::vectoblt err Ctmp check
+\end_layout
+
+\begin_layout Standard
+
+append $Ctmp(0:end)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Build abscissa vector
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+FALTA ALGO...
+ Vcmd append $v }
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Plot
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+pack .cimvd
+\end_layout
+
+\begin_layout Standard
+
+.cimvd element create line1 -xdata Vcmd -ydata Cim
+\end_layout
+
+\begin_layout Standard
+
+pack .checkvd
+\end_layout
+
+\begin_layout Standard
+
+.checkvd element create line1 -xdata Vcmd -ydata check
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Optimisation of a linearization circuit for a Thermistor
+\end_layout
+
+\begin_layout Standard
+This example is both the first and the last optimization program I wrote
+ for an electronic circuit.
+ It is far from perfect.
+\end_layout
+
+\begin_layout Standard
+The temperature response of a CTN is exponential.
+ It is thus nonlinear.
+ In a battery charger application floating voltage varies linearly with
+ temperature.
+ A TL431 voltage reference sees its output voltage controlled by two resistors
+ (r10, r12) and a thermistor (r11).
+ The simulation is run at a given temperature.
+ The thermistor is modeled in spice by a regular resistor.
+ Its resistivity is assessed by the TCL script.
+ It is set with a spice::alter command before running the simulation.
+ This script uses an iterative optimization approach to try to converge
+ to a set of two resistor values which minimizes the error between the expected
+ floating voltage and the TL431 output.
+\end_layout
+
+\begin_layout Subsubsection
+Invokation:
+\end_layout
+
+\begin_layout Standard
+This script can be executed by the user by simply executing the file in
+ a terminal.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+./testbench3.tcl
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Two issues are important to point out
+\begin_inset Foot
+status open
+
+\begin_layout Standard
+For those who are really interesting in optimizing circuits: Some parameters
+ are very important for quick and correct convergence.
+ The optimizer walks step by step to a local minimum of the cost function
+ you define.
+ Starting from an initial vector YOU provide, it converges step by step.
+ Consider trying another start vector if the result is not the one you expected.
+\end_layout
+
+\begin_layout Standard
+The optimizer will carry on walking until it reaches a vector which resulting
+ cost is smaller than the target cost YOU provide it.
+ You will also provide a maximum iteration count in case the target can
+ not be achieved.
+ Balance your time, specifications, and every other parameters.
+ For a balance between quick and accurate convergence adjust the "factor"
+ variable, at the beginning of minimumSteepestDescent in the file differentiate.t
+cl.
+\end_layout
+
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Itemize
+During optimisation loop, graphical display of the current temperature response
+ is not yet possible and I don't know why.
+ Each time a simulation is performed, some memory is allocated for it.
+\end_layout
+
+\begin_layout Itemize
+The simulation result remains in memory until the libspice library is unloaded
+ (typically: when the tcl script ends) or when a spice::clean command is
+ performed.
+ In this kind of simulation, not cleaning the memory space will freeze your
+ computer and you'll have to restart it.
+ Be aware of that.
+\end_layout
+
+\begin_layout Subsection
+testbench3.tcl
+\end_layout
+
+\begin_layout Standard
+This calls the shell sh who then runs wish with the file itself.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+#!/bin/sh
+\end_layout
+
+\begin_layout Standard
+
+# WishFix 
+\backslash
+
+\end_layout
+
+\begin_layout Standard
+
+exec wish "$0" ${1+"$@"}
+\end_layout
+
+\begin_layout Standard
+
+#
+\end_layout
+
+\begin_layout Standard
+
+#
+\end_layout
+
+\begin_layout Standard
+
+#
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Regular package for simulation
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+package require spice
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Here the important line is source differentiate.tcl which contains optimisation
+ library
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+source differentiate.tcl
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Generates a temperature vector
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+proc temperatures_calc {temp_inf temp_sup points} {
+\end_layout
+
+\begin_layout Standard
+
+set tstep [ expr " ( $temp_sup - $temp_inf ) / $points " ]
+\end_layout
+
+\begin_layout Standard
+
+set t $temp_inf
+\end_layout
+
+\begin_layout Standard
+
+set temperatures "" 
+\end_layout
+
+\begin_layout Standard
+
+for { set i 0 } { $i < $points } { incr i } {
+\end_layout
+
+\begin_layout Standard
+
+set t [ expr { $t + $tstep } ]
+\end_layout
+
+\begin_layout Standard
+
+set temperatures "$temperatures $t"
+\end_layout
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\begin_layout Standard
+
+return $temperatures }
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+generates thermistor resistivity as a vector, typically run: thermistance_calc
+ res B [ temperatures_calc temp_inf temp_sup points ]
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+proc thermistance_calc { res B points } {
+\end_layout
+
+\begin_layout Standard
+
+set tzero 273.15
+\end_layout
+
+\begin_layout Standard
+
+set tref 25
+\end_layout
+
+\begin_layout Standard
+
+set thermistance ""
+\end_layout
+
+\begin_layout Standard
+
+foreach t $points {
+\end_layout
+
+\begin_layout Standard
+
+set res_temp [expr " $res * exp ( $B * ( 1 / ($tzero + $t) - 1 / ( $tzero
+ + $tref ) ) ) " ]
+\end_layout
+
+\begin_layout Standard
+
+set thermistance "$thermistance $res_temp"
+\end_layout
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\begin_layout Standard
+
+return $thermistance }
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+generates the expected floating value as a vector, typically run: tref_calc
+ res B [ temperatures_calc temp_inf temp_sup points ]
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+proc tref_calc { points } {
+\end_layout
+
+\begin_layout Standard
+
+set tref ""
+\end_layout
+
+\begin_layout Standard
+
+foreach t $points {
+\end_layout
+
+\begin_layout Standard
+
+set tref " $tref [ expr " 6 * (2.275-0.005*($t - 20) ) - 9" ] "
+\end_layout
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\begin_layout Standard
+
+return $tref }
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In the optimisation algorithm, this function computes the effective floating
+ voltage at the given temperature.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+### NOTE:
+\end_layout
+
+\begin_layout Standard
+
+### As component values are modified by a spice::alter Component values
+ can be considered as global variable.
+\end_layout
+
+\begin_layout Standard
+
+### R10 and R12 are not passed to iteration function because it is expected
+ to be correct, ie to have been modified soon before proc iteration { t
+ } { set tzero 273.15 spice::alter r11 = [ thermistance_calc 10000 3900 $t
+ ]
+\end_layout
+
+\begin_layout Standard
+
+# Temperature simulation often crashes Comment it out...
+\end_layout
+
+\begin_layout Standard
+
+#spice::set temp = [ expr " $tzero + $t " ]
+\end_layout
+
+\begin_layout Standard
+
+spice::op
+\end_layout
+
+\begin_layout Standard
+
+spice::vectoblt vref_temp tref_tmp
+\end_layout
+
+\begin_layout Standard
+
+###NOTE:
+\end_layout
+
+\begin_layout Standard
+
+###As the library is executed once for the whole script execution, it is
+ important to manage the memory
+\end_layout
+
+\begin_layout Standard
+
+###and regularly destroy unused data set.
+ The data computed here will not be reused.
+ Clean it
+\end_layout
+
+\begin_layout Standard
+
+spice::destroy all return [ tref_tmp range 0 0 ] } 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This is the cost function optimization algorithm will try to minimize.
+ It is a square norm of the error accross the temperature range [-25:75]°C
+ (square norm: norme 2 in french I'm not sure of the english translation)
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+proc cost { r10 r12 } {
+\end_layout
+
+\begin_layout Standard
+
+tref_blt length 0
+\end_layout
+
+\begin_layout Standard
+
+spice::alter r10 = $r10
+\end_layout
+
+\begin_layout Standard
+
+spice::alter r12 = $r12
+\end_layout
+
+\begin_layout Standard
+
+foreach point [ temperatures_blt range 0 [ expr " [temperatures_blt length
+ ] - 1" ] ] {
+\end_layout
+
+\begin_layout Standard
+
+tref_blt append [ iteration $point ]
+\end_layout
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\begin_layout Standard
+
+set result [ blt::vector expr " 1000 * sum(( tref_blt - expected_blt )^2
+ )" ]
+\end_layout
+
+\begin_layout Standard
+
+disp_curve $r10 $r12
+\end_layout
+
+\begin_layout Standard
+
+return $result }
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This function displays the expected and effective value of the voltage,
+ as well as the r10 and r12 resistor values
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+proc disp_curve { r10 r12 } { .g configure -title "Valeurs optimales: R10
+ = $r10 R12 = $r12" }
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Main loop starts here
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+#
+\end_layout
+
+\begin_layout Standard
+
+# Optimization
+\end_layout
+
+\begin_layout Standard
+
+# blt::vector create tref_tmp
+\end_layout
+
+\begin_layout Standard
+
+blt::vector create tref_blt
+\end_layout
+
+\begin_layout Standard
+
+blt::vector create expected_blt
+\end_layout
+
+\begin_layout Standard
+
+blt::vector create temperatures_blt temperatures_blt
+\end_layout
+
+\begin_layout Standard
+
+append [ temperatures_calc -25 75 30 ] expected_blt
+\end_layout
+
+\begin_layout Standard
+
+append [ tref_calc [temperatures_blt range 0 [ expr " [ temperatures_blt
+ length ] - 1" ] ] ]
+\end_layout
+
+\begin_layout Standard
+
+blt::graph .g
+\end_layout
+
+\begin_layout Standard
+
+pack .g -side top -fill both -expand true
+\end_layout
+
+\begin_layout Standard
+
+.g element create real -pixels 4 -xdata temperatures_blt -ydata tref_blt
+\end_layout
+
+\begin_layout Standard
+
+.g element create expected -fill red -pixels 0 -dashes dot -xdata temperatures_bl
+t -ydata expected_blt
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Source the circuit and optimize it, result is retrieved in r10r12 variable
+ and affected to r10 and r12 with a regular expression.
+ A bit ugly.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+spice::source FB14.cir
+\end_layout
+
+\begin_layout Standard
+
+set r10r12 [ ::math::optimize::minimumSteepestDescent cost { 10000 10000
+ } 0.1 50 ]
+\end_layout
+
+\begin_layout Standard
+
+regexp {([0-9.]*) ([0-9.]*)} $r10r12 r10r12 r10 r12
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Outputs optimization result
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+#
+\end_layout
+
+\begin_layout Standard
+
+# Results
+\end_layout
+
+\begin_layout Standard
+
+# spice::alter r10 = $r10
+\end_layout
+
+\begin_layout Standard
+
+spice::alter r12 = $r12
+\end_layout
+
+\begin_layout Standard
+
+foreach point [ temperatures_blt range 0 [ expr " [temperatures_blt length
+ ] - 1" ] ] {
+\end_layout
+
+\begin_layout Standard
+
+tref_blt append [ iteration $point ]
+\end_layout
+
+\begin_layout Standard
+
+}
+\end_layout
+
+\begin_layout Standard
+
+disp_curve $r10 $r12
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Progressive display
+\end_layout
+
+\begin_layout Standard
+This example is quite simple but it is very interesting.
+ It displays a transient simulation result on the fly.
+ You may now be familiar with most of the lines of this script.
+ It uses the ability of BLT objects to automatically update.
+ When the vector data is modified, the stripchart display is modified accordingl
+y.
+\end_layout
+
+\begin_layout Subsubsection
+testbench2.tcl
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+#!/bin/sh
+\end_layout
+
+\begin_layout Standard
+
+# WishFix 
+\backslash
+
+\end_layout
+
+\begin_layout Standard
+
+  exec wish -f "$0" ${1+"$@"}
+\end_layout
+
+\begin_layout Standard
+
+###
+\end_layout
+
+\begin_layout Standard
+
+package require BLT package require spice
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+this avoids to type blt:: before the blt class commands
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+namespace import blt::*
+\end_layout
+
+\begin_layout Standard
+
+wm title .
+ "Vector Test script"
+\end_layout
+
+\begin_layout Standard
+
+wm geometry .
+ 800x600+40+40 pack propagate .
+ false
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A strip chart with labels but without data is created and displayed (packed)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Standard
+
+stripchart .chart
+\end_layout
+
+\begin_layout Standard
+
+pack .chart -side top -fill both -expand true
+\end_layout
+
+\begin_layout Standard
+
+.chart axis configure x -title "Time" spice::source example.cir
+\end_layout
+
+\begin_layout Standard
+
+spice::bg
+\end_layout
+
+\begin_layout Standard
+
+run after 1000 vector
+\end_layout
+
+\begin_layout Standard
+
+create a0 vector
+\end_layout
+
+\begin_layout Standard
+
+create b0 vector
+\end_layout
+
+\begin_layout Standard
+
+create a1 vector
+\end_layout
+
+\begin_layout Standard
+
+create b1 vector
+\end_layout
+
+\begin_layout Standard
+
+create stime
+\end_layout
+
+\begin_layout Standard
+
+proc bltupdate {} {
+\end_layout
+
+\begin_layout Standard
+
+puts [spice::spice_data]
+\end_layout
+
+\begin_layout Standard
+
+spice::spicetoblt a0 a0
+\end_layout
+
+\begin_layout Standard
+
+spice::spicetoblt b0 b0
+\end_layout
+
+\begin_layout Standard
+
+spice::spicetoblt a1 a1
+\end_layout
+
+\begin_layout Standard
+
+spice::spicetoblt b1 b1
+\end_layout
+
+\begin_layout Standard
+
+spice::spicetoblt time stime
+\end_layout
+
+\begin_layout Standard
+
+after 100 bltupdate }
+\end_layout
+
+\begin_layout Standard
+
+bltupdate .chart element create a0 -color red -xdata stime -ydata a0
+\end_layout
+
+\begin_layout Standard
+
+.chart element create b0 -color blue -xdata stime -ydata b0
+\end_layout
+
+\begin_layout Standard
+
+.chart element create a1 -color yellow -xdata stime -ydata a1
+\end_layout
+
+\begin_layout Standard
+
+.chart element create b1 -color black -xdata stime -ydata b1 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Compiling
+\end_layout
+
+\begin_layout Standard
+TBW
 \end_layout
 
 \begin_layout Chapter
