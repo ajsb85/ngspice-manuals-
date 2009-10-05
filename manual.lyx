@@ -190,15 +190,15 @@ info, which was the original encoding for the manual, further helped to
 
 \begin_layout Standard
 In writing this text I followed the cut of spice3f5 manual, both in the
- chapter sequence and presentation of material, mosty because that was already
- the user manual of spice.
+ chapter sequence and presentation of material, mostly because that was
+ already the user manual of spice.
  
 \end_layout
 
 \begin_layout Standard
 Ngspice is an open source software, users can download the source code,
  compile, and run it.
- This maual has an entire chapter describing program compilation and available
+ This manual has an entire chapter describing program compilation and available
  options to help users in building ngspice.
  The source package already comes with all 
 \begin_inset Quotes eld
@@ -209,7 +209,7 @@ safe
 \end_inset
 
  options enabled by default, and activating the others can produce unpredictable
- results and thus is recomended to expert users only.
+ results and thus is recommended to expert users only.
  This is the first ngspice manual and I have removed all the historical
  material that described the differences between ngspice and spice3, since
  it was of no use for the user and not so useful for the developer who can
@@ -253,7 +253,7 @@ Kevin Aylward , Warden of the Kings Ale
 \end_layout
 
 \begin_layout Chapter*
-Acknowledgements
+Acknowledgments
 \end_layout
 
 \begin_layout Standard
@@ -360,7 +360,7 @@ Ngspice supports mixed-level simulation and provides a direct link between
  technology parameters and circuit performance.
  A mixed-level circuit and device simulator can provide greater simulation
  accuracy than a stand-alone circuit or device simulator by numerically
- modelling the critical devices in a circuit.
+ modeling the critical devices in a circuit.
  Compact models can be used for noncritical devices.
  The mixed-level extensions to ngspice are two:
 \end_layout
@@ -382,7 +382,7 @@ GSS: GSS TCAD is a 2D simulator developed independently from ngspice.
 Ngspice supports mixed-signal simulation through the integration of XSPICE
  code into it.
  Xspice software, developed as an extension to Spice3C1 from GeorgiaTech,
- has been poerted to ngspice to provide 
+ has been ported to ngspice to provide 
 \begin_inset Quotes eld
 \end_inset
 
@@ -400,7 +400,7 @@ New devices can be added to ngspice by two means: the xspice old code-model
 
 \begin_layout Standard
 Previously computed states can be loaded into the program to provide accurate
- initial guesses for subsequent analyses.
+ initial guesses for subsequent analysis.
  Finally, numerous small bugs have been discovered and fixed, and the program
  has been ported to a wider variety of computing platforms.
 \end_layout
@@ -450,11 +450,11 @@ Analog Simulation
 \begin_layout Standard
 Analog simulation focuses on the linear and non-linear behavior of a circuit
  over a continuous time or frequency interval.
- The circuit response is obtained by iteratively solving Kirchoff's Laws
+ The circuit response is obtained by iteratively solving Kirchhoff's Laws
  for the circuit at time steps selected to ensure the solution has converged
  to a stable value and that numerical approximations of integrations are
  sufficiently accurate.
- Since Kirchoff's laws form a set of simultaneous equations, the simulator
+ Since Kirchhoff's laws form a set of simultaneous equations, the simulator
  operates by solving a matrix of equations at each time point.
  This matrix processing generally results in slower simulation times when
  compared to digital circuit simulators.
@@ -497,7 +497,7 @@ Digital Simulation
 \begin_layout Standard
 Digital circuit simulation differs from analog circuit simulation in several
  respects.
- A primary difference is that a solution of Kirchoff's laws is not required.
+ A primary difference is that a solution of Kirchhoff's laws is not required.
  Instead, the simulator must only determine whether a change in the logic
  state of a node has occurred and propagate this change to connected elements.
  Such a change is called an 
@@ -609,9 +609,9 @@ User-Defined Node
 \end_layout
 
 \begin_layout Standard
-Ngspice's digital simulation is actually implemented as a special case of
+Ngspice digital simulation is actually implemented as a special case of
  this User-Defined Node capability where the digital state is defined by
- a data structure that holds a boolean logic state and a strength value.
+ a data structure that holds a Boolean logic state and a strength value.
 \end_layout
 
 \begin_layout Subsection
@@ -620,9 +620,9 @@ Mixed-Level Simulation
 
 \begin_layout Standard
 Ngspice can simulate numerical device models for diodes and transistors
- in two different ways, eithr throught the integrated DSIM simualtor or
+ in two different ways, either through the integrated DSIM simulator or
  interfacing to GSS TCAD system.
- DSIM is an internal C-based device simulator which is part ot the CIDER
+ DSIM is an internal C-based device simulator which is part of the CIDER
  simulator, the mixed-level simulator based on spice3f5.
  In CIDER, spice3 provides circuit analyses, compact models for semiconductor
  devices, and an interactive user interface.
@@ -657,7 +657,7 @@ ly modeled devices.
  Temperature dependence has been included over the range from -50C to 150C.
  The numerical models can be used to simulate all the basic types of semiconduct
 or devices: resistors, MOS capacitors, diodes, BJTs, JFETs and MOSFETs.
- BJTs and JFETs can be modelled with or without a substrate contact.
+ BJTs and JFETs can be modeled with or without a substrate contact.
  Support has been added for the management of device internal states.
  Post-processing of device states can be performed using the ngnutmeg user
  interface.
@@ -845,11 +845,11 @@ Transient Analysis
 \begin_layout Standard
 Transient analysis is an extension of DC analysis to the time domain.
  A transient analysis begins by obtaining a DC solution to provide a point
- of departure for simulating timevarying behavior.
+ of departure for simulating time-varying behavior.
  Once the DC solution is obtained, the time-dependent aspects of the system
  are reintroduced, and the two simulator algorithms incrementally solve
- for the timevarying behavior of the entire system.
- Inconsistancies in node values are resolved by the two simulation algorithms
+ for the time varying behavior of the entire system.
+ Inconsistencies in node values are resolved by the two simulation algorithms
  such that the time-dependent waveforms created by the analysis are consistent
  across the entire simulated time interval.
  Resulting time-varying descriptions of node behavior for the specified
@@ -951,7 +951,7 @@ Ngspice will calculate either the DC operating-point sensitivity or the
  second order affects in highly sensitive parameters, or may fail to show
  very low but non-zero sensitivity.
  Further, since each variable is perturb by a small fraction of its value,
- zero-valued parameters are not analyized (this has the benefit of reducing
+ zero-valued parameters are not analyzed (this has the benefit of reducing
  what is usually a very large amount of data).
 \end_layout
 
@@ -969,12 +969,12 @@ The noise analysis portion of Ngspice does analysis device-generated noise
  noise referred to the specified input source.
  This is done for every frequency point in a specified range - the calculated
  value of the noise corresponds to the spectral density of the circuit variable
- viewed as a stationary gaussian stochastic process.
+ viewed as a stationary Gaussian stochastic process.
  After calculating the spectral densities, noise analysis integrates these
  values over the specified frequency range to arrive at the total noise
  voltage/current (over this frequency range).
  This calculated value corresponds to the variance of the circuit variable
- viewed as a stationary gaussian process.
+ viewed as a stationary Gaussian process.
 \end_layout
 
 \begin_layout Section
@@ -1007,7 +1007,7 @@ TNOM
 \family default
  control line.
  All analyses are, thus, performed at circuit temperature, and if you want
- to simulate circuit behaviour at different temperatures you should prepare
+ to simulate circuit behavior at different temperatures you should prepare
  a netlist for each temperature.
 \end_layout
 
@@ -1214,7 +1214,7 @@ where
 \end_layout
 
 \begin_layout Standard
-Temperature dependence of the saturation current in the junction diodemodel
+Temperature dependence of the saturation current in the junction diode model
  is determined by:
 \end_layout
 
@@ -1348,7 +1348,7 @@ Convergence
 \begin_layout Standard
 Ngspice use the Newton-Raphson algorithm to solve nonlinear equations arising
  from circuit description.
- The NR algorithm is iteraticve and terminates when both of the following
+ The NR algorithm is interactive and terminates when both of the following
  conditions hold:
 \end_layout
 
@@ -1367,7 +1367,7 @@ Voltage convergence criterion
 \end_layout
 
 \begin_layout Standard
-The algorith has reached convergence if the difference between the last
+The algorithm has reached convergence if the difference between the last
  iteration 
 \begin_inset Formula $k$
 \end_inset
@@ -1440,7 +1440,7 @@ Current convergence criterion
 \begin_layout Standard
 Ngspice checks the convergence on the non-linear functions that describe
  the non-linear branches in circuit elements.
- In semiconductor devices the functions defines currents throught the device
+ In semiconductor devices the functions defines currents through the device
  and thus the name of the criterion.
 \end_layout
 
@@ -2065,7 +2065,7 @@ Nodes names may be arbitrary character strings and are case insensitive.
 status open
 
 \begin_layout Plain Layout
-We should include as alias for the gorund node gnd ?
+We should include as alias for the ground node gnd ?
 \end_layout
 
 \end_inset
@@ -2866,8 +2866,8 @@ Subcircuits
 \begin_layout Standard
 A subcircuit that consists of ngspice elements can be defined and referenced
  in a fashion similar to device models.
- Subcircuits are the way ngspice implements hiearchical modeling, but this
- is not entirely true because each subicruit instance is flattened during
+ Subcircuits are the way ngspice implements hierarchical modeling, but this
+ is not entirely true because each subcircuit instance is flattened during
  parsing, and thus ngspice is not a hierarchical simulator.
 \end_layout
 
@@ -3048,7 +3048,7 @@ R1
 \begin_inset Quotes erd
 \end_inset
 
-, and has value 10 Kohms.
+, and has value 10 kOhms.
  
 \end_layout
 
@@ -3077,7 +3077,7 @@ R2
 \begin_inset Quotes erd
 \end_inset
 
-, and has value 5 Kohms.
+, and has value 5 kOhms.
  
 \end_layout
 
@@ -3142,7 +3142,7 @@ There is no limit on the size or complexity of subcircuits, and subcircuits
 status open
 
 \begin_layout Plain Layout
-Correct refernce and check better the limits
+Correct reference and check better the limits
 \end_layout
 
 \end_inset
@@ -3446,7 +3446,7 @@ Frequently, portions of circuit descriptions will be reused in several input
 \family typewriter
 .INCLUDE
 \family default
- line may be used to copy some othervfile as if that second file appeared
+ line may be used to copy some other file as if that second file appeared
  in place of the
 \family typewriter
  .INCLUDE
@@ -3542,7 +3542,7 @@ This line assigns numerical values to identifiers.
 \end_layout
 
 \begin_layout Subsection
-Brace expressions in cicuit elements: 
+Brace expressions in circuit elements: 
 \end_layout
 
 \begin_layout Standard
@@ -3594,7 +3594,7 @@ These are allowed in
  lines and in device lines.
  A spice number is a floating point number with an optional scaling suffix,
  immediately glued to the numeric tokens (see below).
- Brace expressions ({..}) cannot be used to 'parameterize' node names or parts
+ Brace expressions ({..}) cannot be used to parametrize node names or parts
  of names.
  All identifiers used within an 
 \family typewriter
@@ -3932,7 +3932,7 @@ status open
 \end_layout
 
 \begin_layout Standard
-As expected, atoms, builtin function calls and stuff within parentheses
+As expected, atoms, built-in function calls and stuff within parentheses
  are evaluated before the other operators.
  The operators are evaluated following a list of precedence close to the
  one of the C language.
@@ -5482,7 +5482,7 @@ Ngspice has a fairly complex model for resistors.
  It can simulate both discrete and semiconductor resistors.
  Semiconductor resistors in ngspice means: resistors described by geometrical
  parameters.
- So, do not expect detailed modelling of semiconductor effects.
+ So, do not expect detailed modeling of semiconductor effects.
 
 \family typewriter
  
@@ -5787,7 +5787,7 @@ reference "sub:Resistors"
 
 \end_inset
 
-) and allows the modelling of temperature effects and for the calculation
+) and allows the modeling of temperature effects and for the calculation
  of the actual resistance value from strictly geometric information and
  the specifications of the process.
  If 
@@ -6256,7 +6256,7 @@ TNOM
 \begin_inset Text
 
 \begin_layout Plain Layout
-parameter measurement tempeature
+parameter measurement temperature
 \end_layout
 
 \end_inset
@@ -6444,7 +6444,7 @@ rsh
 l
 \family default
 \series default
- is not specified, then the standard default resistance value of 1 KOhm
+ is not specified, then the standard default resistance value of 1 kOhm
  is used.
  
 \family typewriter
@@ -6489,14 +6489,14 @@ where
 \begin_inset Quotes erd
 \end_inset
 
- represents the instance temperature, which can be explicitly using the
- 
+ represents the instance temperature, which can be explicitly set using
+ the 
 \family typewriter
 \series bold
 temp
 \family default
 \series default
- keyword or os calculated using the circuit temperature and 
+ keyword or calculated using the circuit temperature and 
 \family typewriter
 \series bold
 dtemp
@@ -6527,7 +6527,7 @@ noisy
 \family default
 \series default
  keyword to simulate noiseless resistors.
- The thermal noise in resistors is modelled according to the equation: 
+ The thermal noise in resistors is modeled according to the equation: 
 \end_layout
 
 \begin_layout Standard
@@ -8061,7 +8061,7 @@ THICK
 \begin_layout Standard
 If the relative dielectric constant is not specified the one for SiO2 is
  used.
- The values of the costants are: 
+ The values of the constants are: 
 \begin_inset Formula $\epsilon_{0}=8.854214871e-12\frac{F}{m}$
 \end_inset
 
@@ -8117,14 +8117,14 @@ In the above formula,
 \begin_inset Quotes erd
 \end_inset
 
- represents the instance temperature, which can be explicitly using the
- 
+ represents the instance temperature, which can be explicitly set using
+ the 
 \family typewriter
 \series bold
 temp
 \family default
 \series default
- keyword or os calculated using the circuit temperature and 
+ keyword or calculated using the circuit temperature and 
 \family typewriter
 \series bold
 dtemp
@@ -58745,9 +58745,10 @@ Example Circuits
 \end_layout
 
 \begin_layout Standard
-This section is designed to walk you through the basic features of XSPICE
- using the Nutmeg user interface.
- The operation of XSPICE and Nutmeg will be illustrated through three examples.
+This section starts with an ngspice example to walk you through the basic
+ features of ngspice using its user interface.
+ The operation of ngspice will be illustrated through several examples (chapters
+ 18.1 to 18.6).
 \end_layout
 
 \begin_layout Standard
@@ -58824,7 +58825,9 @@ Exiting the simulator
 \end_layout
 
 \begin_layout Standard
-The second example circuit, shown in Figure C.2, models the circuit of Figure
+The remainder of the section (from chapter 18.7 onwards) is designed to demonstra
+te XSPICE features.
+ The second example circuit, shown in Figure C.2, models the circuit of Figure
  ...
  using the XSPICE gain block code model to substitute for the more complex
  and computationally expensive SPICE3 transistor model.
@@ -58863,9 +58866,9 @@ Using the "eprint" command to print event-driven data
 \end_layout
 
 \begin_layout Standard
-Throughout these examples, we assume that XSPICE has already been installed
- on your system and that your user account has been set up with the proper
- search path and environment variable data.
+Throughout these examples, we assume that ngspice with XSPICE option has
+ already been installed on your system and that your user account has been
+ set up with the proper search path and environment variable data.
  If you experience problems, please see your system administrator for help.
 \end_layout
 
@@ -58883,8 +58886,8 @@ cp
  If you are using a different set up, with different operating system command
  names, you should be able to translate the commands shown into those suitable
  for your installation.
- Finally, file system pathnames given in the examples assume that XSPICE
- has been installed on your system in directory 
+ Finally, file system pathnames given in the examples assume that ngspice
+ + XSPICE has been installed on your system in directory 
 \begin_inset Quotes eld
 \end_inset
 
@@ -58895,6 +58898,660 @@ cp
 .
  If your installation is different, you should substitute the appropriate
  root pathname where appropriate.
+\end_layout
+
+\begin_layout Section
+AC coupled transistor amplifier
+\end_layout
+
+\begin_layout Standard
+The circuit shown in Figure C.1 is a simple one-transistor amplifier.
+ The input signal is amplified with a gain of approximately -(Rc/Re) = -(3.9K/1K)
+ = -3.9.
+ The circuit description file for this example is shown below.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+A Berkeley SPICE3 compatible circuit  
+\end_layout
+
+\begin_layout Plain Layout
+
+*  
+\end_layout
+
+\begin_layout Plain Layout
+
+* This circuit contains only Berkeley SPICE3 components.
+  
+\end_layout
+
+\begin_layout Plain Layout
+
+*  
+\end_layout
+
+\begin_layout Plain Layout
+
+* The circuit is an AC coupled transistor amplifier with  
+\end_layout
+
+\begin_layout Plain Layout
+
+* a sinewave input at node "1", a gain of approximately -3.9,  
+\end_layout
+
+\begin_layout Plain Layout
+
+* and output on node "coll".
+  
+\end_layout
+
+\begin_layout Plain Layout
+
+*  
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 1e-5 2e-3  
+\end_layout
+
+\begin_layout Plain Layout
+
+*  
+\end_layout
+
+\begin_layout Plain Layout
+
+vcc vcc 0 12.0  
+\end_layout
+
+\begin_layout Plain Layout
+
+vin 1 0 0.0 ac 1.0 sin(0 1 1k)  
+\end_layout
+
+\begin_layout Plain Layout
+
+ccouple 1 base 10uF  
+\end_layout
+
+\begin_layout Plain Layout
+
+rbias1 vcc base 100k 
+\end_layout
+
+\begin_layout Plain Layout
+
+rbias2 base 0 24k  
+\end_layout
+
+\begin_layout Plain Layout
+
+q1 coll base emit generic
+\end_layout
+
+\begin_layout Plain Layout
+
+rcollector vcc coll 3.9k  
+\end_layout
+
+\begin_layout Plain Layout
+
+remitter emit 0 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.model generic npn  
+\end_layout
+
+\begin_layout Plain Layout
+
+*    
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+To simulate this circuit, move into a directory under your user account
+ and copy the file 
+\family typewriter
+spice3.deck
+\family default
+ from directory 
+\family typewriter
+/usr/local/xspice-1-0/lib/sim/examples
+\family default
+.
+\end_layout
+
+\begin_layout LyX-Code
+$ cp /usr/local/xspice-1-0/lib/sim/examples/spice3.deck spice3.deck 
+\end_layout
+
+\begin_layout Standard
+Now invoke the simulator on this circuit as follows:
+\end_layout
+
+\begin_layout LyX-Code
+$ ngspice spice3.deck
+\end_layout
+
+\begin_layout Standard
+After a few moments, you should see the XSPICE prompt:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 1 ->
+\end_layout
+
+\begin_layout Standard
+At this point, ngspic
+e
+\lang english
+ has read-in the circuit description and checked it for errors.
+ If any errors had been encountered, messages describing them would have
+ been output to your terminal.
+ Since no messages were printed for this circuit, the syntax of the circuit
+ description was correct.
+\end_layout
+
+\begin_layout Standard
+To see the circuit description read by the simulator you can issue the following
+ command:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 1 -> listing 
+\end_layout
+
+\begin_layout Standard
+The simulator shows you the circuit description currently in memory: 
+\end_layout
+
+\begin_layout LyX-Code
+	a berkeley spice3 compatible circuit  
+\end_layout
+
+\begin_layout LyX-Code
+ 1 : a berkeley spice3 compatible circuit        
+\end_layout
+
+\begin_layout LyX-Code
+ 2 : .global gnd     
+\end_layout
+
+\begin_layout LyX-Code
+10 : .tran 1e-5 2e-3     
+\end_layout
+
+\begin_layout LyX-Code
+12 : vcc vcc 0 12.0     
+\end_layout
+
+\begin_layout LyX-Code
+13 : vin 1 0 0.0 ac 1.0 sin(0 1 1k)     
+\end_layout
+
+\begin_layout LyX-Code
+14 : ccouple 1 base 10uf     
+\end_layout
+
+\begin_layout LyX-Code
+15 : rbias1 vcc base 100k     
+\end_layout
+
+\begin_layout LyX-Code
+16 : rbias2 base 0 24k     
+\end_layout
+
+\begin_layout LyX-Code
+17 : q1 coll base emit generic     
+\end_layout
+
+\begin_layout LyX-Code
+18 : rcollector vcc coll 3.9k     
+\end_layout
+
+\begin_layout LyX-Code
+19 : remitter emit 0 1k     
+\end_layout
+
+\begin_layout LyX-Code
+21 : .model generic npn     
+\end_layout
+
+\begin_layout LyX-Code
+24 : .end
+\end_layout
+
+\begin_layout Standard
+The title of this circuit is 
+\begin_inset Quotes eld
+\end_inset
+
+A Berkeley SPICE3 compatible circuit
+\begin_inset Quotes erd
+\end_inset
+
+.
+ The circuit description contains a transient analysis control command 
+\family typewriter
+.TRAN 1E-5 2E-3
+\family default
+ requesting a total simulated time of 2ms with a maximum timestep of 10us.
+ The remainder of the lines in the circuit description describe the circuit
+ of Figure C.1.
+\end_layout
+
+\begin_layout Standard
+Before running this simulation, let's issue the "rusage" command to check
+ the CPU time and memory used so far:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 2 -> rusage
+\end_layout
+
+\begin_layout LyX-Code
+Total elapsed time: 89.687 seconds.
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Total DRAM available = 1535.480469 MB.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+DRAM currently available = 1021.015625 MB.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+Total ngspice program size = 4.804688 MB.
+\end_layout
+
+\begin_layout Standard
+From this output we notice that the simulator used 1.3 seconds while reading
+ in and parsing the circuit description and has used 237504 bytes of dynamically
+ allocated memory so far (numbers may be somewhat different on your system).
+\end_layout
+
+\begin_layout Standard
+Now, execute the simulation by entering the 
+\begin_inset Quotes eld
+\end_inset
+
+run
+\begin_inset Quotes erd
+\end_inset
+
+ command:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 3 -> run 
+\end_layout
+
+\begin_layout Standard
+The simulator will run the simulation and when execution is completed, will
+ return with the ngspice prompt.
+ When the prompt returns, issue the rusage command again to see how much
+ time and memory has been used now.
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 4 -> rusage 
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Total run time: 6.467 seconds.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Current data size = 270272, 
+\end_layout
+
+\begin_layout LyX-Code
+Data limits: hard = 2147483647, soft = 2147483647.
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Time since last call: 0.033 seconds.
+\end_layout
+
+\begin_layout Standard
+From this information, we can compute that the total run time for this analysis
+ was approximately (6.5 - 1.3) = 4.2 seconds and that (270272 - 237504) = 32768
+ additional bytes of dynamically allocated memory have been used.
+\end_layout
+
+\begin_layout Standard
+To examine the results of this transient analysis, we can use the 
+\begin_inset Quotes eld
+\end_inset
+
+plot
+\begin_inset Quotes erd
+\end_inset
+
+ command.
+ First we will plot the nodes labeled 
+\begin_inset Quotes eld
+\end_inset
+
+1
+\begin_inset Quotes erd
+\end_inset
+
+ and 
+\begin_inset Quotes eld
+\end_inset
+
+base
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 5 -> plot v(1) base 
+\end_layout
+
+\begin_layout Standard
+The simulator responds by displaying an X Window System plot similar to
+ that shown in Figure C.4.
+\end_layout
+
+\begin_layout Standard
+Notice that we have named one of the nodes in the 
+\emph on
+circuit description
+\emph default
+ with a number (
+\begin_inset Quotes eld
+\end_inset
+
+1
+\begin_inset Quotes erd
+\end_inset
+
+), while the others are words (
+\begin_inset Quotes eld
+\end_inset
+
+base
+\begin_inset Quotes erd
+\end_inset
+
+).
+ This was done to illustrate SPICE3's special requirements for plotting
+ nodes labeled with numbers.
+ Numeric labels are allowed in SPICE3 for backwards compatibility with SPICE2.
+ However, they require special treatment in some commands such as 
+\begin_inset Quotes eld
+\end_inset
+
+plot
+\begin_inset Quotes erd
+\end_inset
+
+.
+ The 
+\begin_inset Quotes eld
+\end_inset
+
+plot
+\begin_inset Quotes erd
+\end_inset
+
+ command is designed to allow expressions in its argument list in addition
+ to names of results data to be plotted.
+ For example, the expression 
+\family typewriter
+plot (base - 1)
+\family default
+ would plot the result of subtracting 1 from the value of node 
+\begin_inset Quotes eld
+\end_inset
+
+base
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+If we had desired to plot the difference between the voltage at node 
+\begin_inset Quotes eld
+\end_inset
+
+base
+\begin_inset Quotes erd
+\end_inset
+
+ and node 
+\begin_inset Quotes eld
+\end_inset
+
+1
+\begin_inset Quotes erd
+\end_inset
+
+, we would need to enclose the node name 
+\begin_inset Quotes eld
+\end_inset
+
+1
+\begin_inset Quotes erd
+\end_inset
+
+ in the construction v( ) producing a command such as 
+\family typewriter
+plot (base - v(1))
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+Now, issue the following command to examine the voltages on two of the internal
+ nodes of the transistor amplifier circuit:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 6 -> plot vcc coll 
+\end_layout
+
+\begin_layout Standard
+The plot shown in Figure C.5 should appear.
+ Notice in the circuit description that the power supply voltage source
+ and the node it is connected to both have the name "vcc".
+ The plot command above has plotted the node voltage "vcc".
+ However, it is also possible to plot branch currents through voltage sources
+ in a circuit.
+ SPICE3 always adds the special suffix "#branch" to voltage source names.
+ Hence, to plot the current into the voltage source named "vcc", we would
+ use a command such as plot vcc#branch.
+\end_layout
+
+\begin_layout Standard
+Now let's run a simple DC simulation of this circuit and examine the bias
+ voltages with the "print" command.
+ One way to do this is to quit the simulator using the "quit" command, edit
+ the input file to change the ".tran" line to ".op" (for 'operating point
+ analysis'), reinvoke the simulator, and then issue the "run" command.
+ However, ngspice allows analysis mode changes directly from the ngspice
+ prompt.
+ All that is required is to enter the control line, e.g.
+ op (without the leading ".").
+ ngspice will interpret the information on the line and start the new analysis
+ run immediately, without the need to enter a new "run" command.
+\end_layout
+
+\begin_layout Subsubsection*
+Figure C.5 Nutmeg Plot of VCC, Collector, and Emitter Voltages
+\end_layout
+
+\begin_layout Standard
+To run the DC simulation of the transistor amplifier, issue the following
+ command:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 7 -> op 
+\end_layout
+
+\begin_layout Standard
+After a moment the XSPICE prompt returns.
+ Now issue the "print" command to examine the emitter, base, and collector
+ DC bias voltages.
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 8 -> print emit base coll 
+\end_layout
+
+\begin_layout Standard
+XSPICE responds with:
+\end_layout
+
+\begin_layout LyX-Code
+emit = 1.293993e+00 base = 2.074610e+00 coll = 7.003393e+00
+\end_layout
+
+\begin_layout Standard
+To run an AC analysis, enter the following command:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 9 -> ac dec 10 0.01 100 
+\end_layout
+
+\begin_layout Standard
+This command runs a small-signal swept AC analysis of the circuit to compute
+ the magnitude and phase responses.
+ In this example, the sweep is logarithmic with "decade" scaling, 10 points
+ per decade, and lower and upper frequencies of 0.01 Hz and 100 Hz.
+ Since the command sweeps through a range of frequencies, the results are
+ vectors of values and are examined with the plot command.
+ Issue to the following command to plot the response curve at node "coll":
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 10 -> plot coll 
+\end_layout
+
+\begin_layout Standard
+This plot shows the AC gain from input to the collector.
+ (Note that our input source in the circuit description "vin" contained
+ parameters of the form "AC 1.0" designating that a unit-amplitude AC signal
+ was applied at this point.)
+\end_layout
+
+\begin_layout Standard
+To produce a more traditional "Bode" gain phase plot with logarithmic scaling
+ on the frequency axis, we use the expression capability of the "plot" command
+ and the built-in Nutmeg functions db( ), log( ), and ph( ) together with
+ the vs keyword:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 11 -> plot db(coll) ph(coll) vs log(frequency) 
+\end_layout
+
+\begin_layout Standard
+The last analysis supported by ngspice is a swept DC analysis.
+ To perform this analysis, issue the following command:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 12 -> dc vcc 0 15 0.1 
+\end_layout
+
+\begin_layout Standard
+This command sweeps the supply voltage "vcc" from 0 to 15 volts in 0.1 volt
+ increments.
+ To plot the results, issue the command:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 13 -> plot emit base coll 
+\end_layout
+
+\begin_layout Standard
+Finally, to exit the simulator, use the "quit" command, and you will be
+ returned to the operating system prompt.
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 14 -> quit 
+\end_layout
+
+\begin_layout Standard
+So long.
+ 
 \end_layout
 
 \begin_layout Section
@@ -59655,644 +60312,134 @@ T2 2 0 4 0 Z0=100 TD=1NS
 \end_layout
 
 \begin_layout Section
-XSPICE/Nutmeg Simulation Examples
-\end_layout
+Amplifier with XSPICE model 
+\begin_inset Quotes eld
+\end_inset
 
-\begin_layout Section
-Simulation Example 1 
+gain
+\begin_inset Quotes erd
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
-The circuit shown in Figure C.1 is a simple one-transistor amplifier.
- The input signal is amplified with a gain of approximately -(Rc/Re) = -(3.9K/1K)
- = -3.9.
- The circuit description file for this example is shown below.
+The circuit shown in Figure C.2 is an abstract model of the circuit shown
+ in Figure C.1, constructed using the XSPICE code model "gain".
+ The ngspice circuit description for this circuit is shown below.
 \end_layout
 
-\begin_layout LyX-Code
-A Berkeley SPICE3 compatible circuit 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* the transistor amplifier circuit in spice3.deck.
+  
+\end_layout
+
+\begin_layout Plain Layout
+
+*  
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 1e-5 2e-3  
+\end_layout
+
+\begin_layout Plain Layout
+
+*  
+\end_layout
+
+\begin_layout Plain Layout
+
+vin 1 0 0.0 ac 1.0 sin(0 1 1k)  
+\end_layout
+
+\begin_layout Plain Layout
+
+*  
+\end_layout
+
+\begin_layout Plain Layout
+
+ccouple 1 in 10uF 
+\end_layout
+
+\begin_layout Plain Layout
+
+rzin in 0 19.35k  
+\end_layout
+
+\begin_layout Plain Layout
+
+*  
+\end_layout
+
+\begin_layout Plain Layout
+
+aamp in aout gain.block  
+\end_layout
+
+\begin_layout Plain Layout
+
+.model gain.block gain (gain = -3.9 out.offset = 7.003)  
+\end_layout
+
+\begin_layout Plain Layout
+
 * 
 \end_layout
 
-\begin_layout LyX-Code
-* This circuit contains only Berkeley SPICE3 components.
- 
+\begin_layout Plain Layout
+
+rzout aout coll 3.9k 
 \end_layout
 
-\begin_layout LyX-Code
-* 
+\begin_layout Plain Layout
+
+rbig coll 0 1e12 
 \end_layout
 
-\begin_layout LyX-Code
-* The circuit is an AC coupled transistor amplifier with 
+\begin_layout Plain Layout
+
+*  
 \end_layout
 
-\begin_layout LyX-Code
-* a sinewave input at node "1", a gain of approximately -3.9, 
-\end_layout
+\begin_layout Plain Layout
 
-\begin_layout LyX-Code
-* and output on node "coll".
- 
-\end_layout
-
-\begin_layout LyX-Code
-* 
-\end_layout
-
-\begin_layout LyX-Code
-.tran 1e-5 2e-3 
-\end_layout
-
-\begin_layout LyX-Code
-* 
-\end_layout
-
-\begin_layout LyX-Code
-vcc vcc 0 12.0 
-\end_layout
-
-\begin_layout LyX-Code
-vin 1 0 0.0 ac 1.0 sin(0 1 1k) 
-\end_layout
-
-\begin_layout LyX-Code
-* 
-\end_layout
-
-\begin_layout LyX-Code
-ccouple 1 base 10uF 
-\end_layout
-
-\begin_layout LyX-Code
-* 
-\end_layout
-
-\begin_layout LyX-Code
-rbias1 vcc base 100k
-\end_layout
-
-\begin_layout LyX-Code
-rbias2 base 0 24k 
-\end_layout
-
-\begin_layout LyX-Code
-* 
-\end_layout
-
-\begin_layout LyX-Code
-q1 coll base emit generic 
-\end_layout
-
-\begin_layout LyX-Code
-.model generic npn 
-\end_layout
-
-\begin_layout LyX-Code
-* 
-\end_layout
-
-\begin_layout LyX-Code
-rcollector vcc coll 3.9k 
-\end_layout
-
-\begin_layout LyX-Code
-remitter emit 0 1k 
-\end_layout
-
-\begin_layout LyX-Code
-* 
-\end_layout
-
-\begin_layout LyX-Code
 .end
 \end_layout
 
-\begin_layout Standard
-To simulate this circuit, move into a directory under your user account
- and copy the file 
-\family typewriter
-spice3.deck
-\family default
- from directory 
-\family typewriter
-/usr/local/xspice-1-0/lib/sim/examples
-\family default
-.
-\end_layout
-
-\begin_layout LyX-Code
-$ cp /usr/local/xspice-1-0/lib/sim/examples/spice3.deck spice3.deck 
-\end_layout
-
-\begin_layout Standard
-Now invoke the simulator on this circuit as follows:
-\end_layout
-
-\begin_layout LyX-Code
-$ xspice spice3.deck
-\end_layout
-
-\begin_layout Standard
-After a few moments, you should see the XSPICE prompt:
-\end_layout
-
-\begin_layout LyX-Code
-XSPICE 1 ->
-\end_layout
-
-\begin_layout Standard
-At this point, the XSPICE simulator has read-in the circuit description
- and checked it for errors.
- If any errors had been encountered, messages describing them would have
- been output to your terminal.
- Since no messages were printed for this circuit, the syntax of the circuit
- description was correct.
-\end_layout
-
-\begin_layout Standard
-To see the circuit description read by the simulator you can issue the following
- command:
-\end_layout
-
-\begin_layout Standard
-XSPICE 1 -? listing The simulator shows you the circuit description currently
- in memory: 
-\end_layout
-
-\begin_layout LyX-Code
-A Berkeley SPICE3 compatible circuit
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-    1 : A BERKELEY SPICE3 COMPATIBLE CIRCUIT 
-\end_layout
-
-\begin_layout LyX-Code
-    9 : .TRAN 1E-5 2E-3 
-\end_layout
-
-\begin_layout LyX-Code
-   11 : VCC VCC 0 12.0 
-\end_layout
-
-\begin_layout LyX-Code
-   12 : VIN 1 0 0.0 AC 1.0 SIN(0 1 1K) 
-\end_layout
-
-\begin_layout LyX-Code
-   14 : CCOUPLE 1 BASE 10UF 
-\end_layout
-
-\begin_layout LyX-Code
-   16 : RBIAS1 VCC BASE 100K 
-\end_layout
-
-\begin_layout LyX-Code
-   17 : RBIAS2 BASE 0 24K 
-\end_layout
-
-\begin_layout LyX-Code
-   19 : Q1 COLL BASE EMIT GENERIC 
-\end_layout
-
-\begin_layout LyX-Code
-   20 : .MODEL GENERIC NPN 
-\end_layout
-
-\begin_layout LyX-Code
-   22 : RCOLLECTOR VCC COLL 3.9K 
-\end_layout
-
-\begin_layout LyX-Code
-   23 : REMITTER EMIT 0 1K 
-\end_layout
-
-\begin_layout LyX-Code
-   26 : .end
-\end_layout
-
-\begin_layout Standard
-The title of this circuit is 
-\begin_inset Quotes eld
 \end_inset
 
-A Berkeley SPICE3 compatible circuit
-\begin_inset Quotes erd
+
+\end_layout
+
 \end_inset
 
-.
- The circuit description contains a transient analysis control command 
-\family typewriter
-.TRAN 1E-5 2E-3
-\family default
- requesting a total simulated time of 2ms with a maximum timestep of 10us.
- The remainder of the lines in the circuit description describe the circuit
- of Figure C.1.
-\end_layout
 
-\begin_layout Standard
-Before running this simulation, let's issue the "rusage" command to check
- the CPU time and memory used so far:
-\end_layout
-
-\begin_layout LyX-Code
-XSPICE 2 -> rusage 
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-Total run time: 1.300 seconds.
- 
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-Current data size = 237504, 
-\end_layout
-
-\begin_layout LyX-Code
-Data limits: hard = 2147483647, soft = 2147483647.
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-Time since last call: 0.000 seconds.
-\end_layout
-
-\begin_layout Standard
-From this output we notice that the simulator used 1.3 seconds while reading
- in and parsing the circuit description and has used 237504 bytes of dynamically
- allocated memory so far (numbers may be somewhat different on your system).
-\end_layout
-
-\begin_layout Standard
-Now, execute the simulation by entering the 
-\begin_inset Quotes eld
-\end_inset
-
-run
-\begin_inset Quotes erd
-\end_inset
-
- command:
-\end_layout
-
-\begin_layout LyX-Code
-XSPICE 3 -> run 
-\end_layout
-
-\begin_layout Standard
-The simulator will run the simulation and when execution is completed, will
- return with the XSPICE prompt.
- When the prompt returns, issue the rusage command again to see how much
- time and memory has been used now.
-\end_layout
-
-\begin_layout LyX-Code
-XSPICE 4 -> rusage 
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-Total run time: 6.467 seconds.
- 
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-Current data size = 270272, 
-\end_layout
-
-\begin_layout LyX-Code
-Data limits: hard = 2147483647, soft = 2147483647.
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-Time since last call: 0.033 seconds.
-\end_layout
-
-\begin_layout Standard
-From this information, we can compute that the total run time for this analysis
- was approximately (6.5 - 1.3) = 4.2 seconds and that (270272 - 237504) = 32768
- additional bytes of dynamically allocated memory have been used.
-\end_layout
-
-\begin_layout Standard
-To examine the results of this transient analysis, we can use the 
-\begin_inset Quotes eld
-\end_inset
-
-plot
-\begin_inset Quotes erd
-\end_inset
-
- command.
- First we will plot the nodes labeled 
-\begin_inset Quotes eld
-\end_inset
-
-1
-\begin_inset Quotes erd
-\end_inset
-
- and 
-\begin_inset Quotes eld
-\end_inset
-
-base
-\begin_inset Quotes erd
-\end_inset
-
-.
-\end_layout
-
-\begin_layout LyX-Code
-XSPICE 5 -> plot v(1) base 
-\end_layout
-
-\begin_layout Standard
-The simulator responds by displaying an X Window System plot similar to
- that shown in Figure C.4.
-\end_layout
-
-\begin_layout Standard
-Notice that we have named one of the nodes in the 
-\emph on
-circuit description
-\emph default
- with a number (
-\begin_inset Quotes eld
-\end_inset
-
-1
-\begin_inset Quotes erd
-\end_inset
-
-), while the others are words (
-\begin_inset Quotes eld
-\end_inset
-
-base
-\begin_inset Quotes erd
-\end_inset
-
-).
- This was done to illustrate SPICE3's special requirements for plotting
- nodes labeled with numbers.
- Numeric labels are allowed in SPICE3 for backwards compatibility with SPICE2.
- However, they require special treatment in some commands such as 
-\begin_inset Quotes eld
-\end_inset
-
-plot
-\begin_inset Quotes erd
-\end_inset
-
-.
- The 
-\begin_inset Quotes eld
-\end_inset
-
-plot
-\begin_inset Quotes erd
-\end_inset
-
- command is designed to allow expressions in its argument list in addition
- to names of results data to be plotted.
- For example, the expression 
-\family typewriter
-plot (base - 1)
-\family default
- would plot the result of subtracting 1 from the value of node 
-\begin_inset Quotes eld
-\end_inset
-
-base
-\begin_inset Quotes erd
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Standard
-If we had desired to plot the difference between the voltage at node 
-\begin_inset Quotes eld
-\end_inset
-
-base
-\begin_inset Quotes erd
-\end_inset
-
- and node 
-\begin_inset Quotes eld
-\end_inset
-
-1
-\begin_inset Quotes erd
-\end_inset
-
-, we would need to enclose the node name 
-\begin_inset Quotes eld
-\end_inset
-
-1
-\begin_inset Quotes erd
-\end_inset
-
- in the construction v( ) producing a command such as 
-\family typewriter
-plot (base - v(1))
-\family default
-.
-\end_layout
-
-\begin_layout Standard
-Now, issue the following command to examine the voltages on two of the internal
- nodes of the transistor amplifier circuit:
-\end_layout
-
-\begin_layout LyX-Code
-XSPICE 6 -> plot vcc coll 
-\end_layout
-
-\begin_layout Standard
-The plot shown in Figure C.5 should appear.
- Notice in the circuit description that the power supply voltage source
- and the node it is connected to both have the name "vcc".
- The plot command above has plotted the node voltage "vcc".
- However, it is also possible to plot branch currents through voltage sources
- in a circuit.
- SPICE3 always adds the special suffix "#branch" to voltage source names.
- Hence, to plot the current into the voltage source named "vcc", we would
- use a command such as plot vcc#branch.
-\end_layout
-
-\begin_layout Standard
-Now let's run a simple DC simulation of this circuit and examine the bias
- voltages with the "print" command.
- One way to do this is to quit the simulator using the "quit" command, edit
- the input file to change the ".tran" line to ".op" (for 'operating point
- analysis'), reinvoke the simulator, and then issue the "run" command.
- However, Nutmeg allows analysis mode changes directly from the XSPICE prompt.
- All that is required is to enter the control
-\end_layout
-
-\begin_layout Standard
-219
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples Simulation Example 1
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
-Figure C.5 Nutmeg Plot of VCC, Collector, and Emitter Voltages line (without
- the leading ".").
- XSPICE will interpret the information on the line and start the new analysis
- run immediately, without the need to enter a new "run" command.
-\end_layout
-
-\begin_layout Standard
-To run the DC simulation of the transistor amplifier, issue the following
- command:
-\end_layout
-
-\begin_layout Standard
-XSPICE 7 -? op After a moment the XSPICE prompt returns.
- Now issue the "print" command to examine the emitter, base, and collector
- DC bias voltages.
-\end_layout
-
-\begin_layout Standard
-XSPICE 8 -? print emit base coll XSPICE responds with:
-\end_layout
-
-\begin_layout Standard
-emit = 1.293993e+00 base = 2.074610e+00 coll = 7.003393e+00
-\end_layout
-
-\begin_layout Standard
-220
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples
-\end_layout
-
-\begin_layout Standard
-Simulation Example 1
-\end_layout
-
-\begin_layout Standard
-To run an AC analysis, enter the following command:
-\end_layout
-
-\begin_layout Standard
-XSPICE 9 -? ac dec 10 0.01 100 This command runs a small-signal swept AC
- analysis of the circuit to compute the magnitude and phase responses.
- In this example, the sweep is logarithmic with "decade" scaling, 10 points
- per decade, and lower and upper frequencies of 0.01 Hz and 100 Hz.
- Since the command sweeps through a range of frequencies, the results are
- vectors of values and are examined with the plot command.
- Issue to the following command to plot the response curve at node "coll":
-\end_layout
-
-\begin_layout Standard
-XSPICE 10 -? plot coll This plot shows the AC gain from input to the collector.
- (Note that our input source in the circuit description "vin" contained
- parameters of the form "AC 1.0" designating that a unit-amplitude AC signal
- was applied at this point.)
-\end_layout
-
-\begin_layout Standard
-To produce a more traditional "Bode" gain phase plot with logarithmic scaling
- on the frequency axis, we use the expression capability of the "plot" command
- and the built-in Nutmeg functions db( ), log( ), and ph( ) together with
- the vs keyword:
-\end_layout
-
-\begin_layout Standard
-XSPICE 11 -? plot db(coll) ph(coll) vs log(frequency) The last analysis
- supported by XSPICE is a swept DC analysis.
- To perform this analysis, issue the following command:
-\end_layout
-
-\begin_layout Standard
-XSPICE 12 -? dc vcc 0 15 0.1 This command sweeps the supply voltage "vcc"
- from 0 to 15 volts in 0.1 volt increments.
- To plot the results, issue the command:
-\end_layout
-
-\begin_layout Standard
-XSPICE 13 -? plot emit base coll Finally, to exit the simulator, use the
- "quit" command, and you will be returned to the operating system prompt.
-\end_layout
-
-\begin_layout Standard
-XSPICE 14 -? quit So long.
- $
-\end_layout
-
-\begin_layout Standard
-221
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples Simulation Example 2
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
-C.2 Simulation Example 2 The circuit shown in Figure C.2 is an abstract model
- of the circuit shown in Figure C.1, constructed using the XSPICE code model
- "gain".
- The XSPICE circuit description for this circuit is shown below.
-\end_layout
-
-\begin_layout Standard
-A simple XSPICE amplifier circuit * * This uses an XSPICE "gain" code model
- to substitute for * the transistor amplifier circuit in spice3.deck.
- * .tran 1e-5 2e-3 * vin 1 0 0.0 ac 1.0 sin(0 1 1k) * ccouple 1 in 10uF * *
- rzin in 0 19.35k * aamp in aout gain.block .model gain.block gain (gain = -3.9
- out.offset = 7.003) * rzout aout coll 3.9k rbig coll 0 1e12 * * .end
 \end_layout
 
 \begin_layout Standard
@@ -60322,28 +60469,9 @@ Lastly, note that a special resistor "rbig" with value "1e12" has been included
  at the opposite side of the output impedance resistor "rzout".
  This resistor is required by SPICE3's matrix solution formula.
  Without it, the resistor "rzout" would have only one connection to the
-\end_layout
-
-\begin_layout Standard
-222
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples
-\end_layout
-
-\begin_layout Standard
-Simulation Example 2
-\end_layout
-
-\begin_layout Standard
-circuit, and an ill-formed matrix could result.
+ circuit, and an ill-formed matrix could result.
  One way to avoid such problems without adding resistors explicitly is to
- use the XSPICE "rshunt" option described in this document under XSPICE
+ use the ngspice "rshunt" option described in this document under ngspice
  Syntax Extensions/General Enhancements.
 \end_layout
 
@@ -60352,22 +60480,37 @@ To simulate this circuit, copy the file xspice.deck from the directory /usr/loca
 /xspice-1-0/lib/sim/examples into a directory in your account.
 \end_layout
 
-\begin_layout Standard
-$ cp /usr/local/xspice-1-0/lib/sim/examples/xspice.deck xspice.deck Invoke
- the simulator on this circuit:
+\begin_layout LyX-Code
+$ cp /usr/local/xspice-1-0/lib/sim/examples/xspice.deck xspice.deck 
 \end_layout
 
 \begin_layout Standard
-$ xspice xspice.deck After a few moments, you should see the XSPICE prompt:
+Invoke the simulator on this circuit:
+\end_layout
+
+\begin_layout LyX-Code
+$ ngspice xspice.deck 
 \end_layout
 
 \begin_layout Standard
-XSPICE 1 -? Now issue the "run" command and when the prompt returns, issue
- the "plot" command to examine the voltage at the node "coll".
+After a few moments, you should see the XSPICE prompt:
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 1 -> 
 \end_layout
 
 \begin_layout Standard
-XSPICE 1 -? run XSPICE 2 -? plot coll
+Now issue the "run" command and when the prompt returns, issue the "plot"
+ command to examine the voltage at the node "coll".
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 1 -> run 
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 2 -> plot coll
 \end_layout
 
 \begin_layout Standard
@@ -60380,9 +60523,13 @@ When you are done, enter the "quit" command to leave the simulator and return
  to the command line.
 \end_layout
 
+\begin_layout LyX-Code
+ngspice 3 -> quit 
+\end_layout
+
 \begin_layout Standard
-XSPICE 3 -? quit So long.
- $
+So long.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -60397,16 +60544,8 @@ Using the "rusage" command, you can verify that this abstract model of the
  additional components.
 \end_layout
 
-\begin_layout Standard
-223
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples Simulation Example 3
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
+\begin_layout Section
+XSPICE advanced usage
 \end_layout
 
 \begin_layout Standard
@@ -60422,9 +60561,13 @@ An equally important use of code models is in creating models for circuits
  and User-Defined Node types simultaneously.
 \end_layout
 
+\begin_layout Subparagraph
+C.3 Simulation Example 3 
+\end_layout
+
 \begin_layout Standard
-C.3 Simulation Example 3 The circuit shown in Figure C.3 is designed to demonstrat
-e several of the more advanced features of XSPICE.
+The circuit shown in Figure C.3 is designed to demonstrate several of the
+ more advanced features of XSPICE.
  In this example, you will be introduced to the process of creating code
  models and linking them into a new version of the XSPICE simulator.
  You will also learn how to print and plot the results of event-driven analysis
@@ -60433,70 +60576,520 @@ e several of the more advanced features of XSPICE.
 \end_layout
 
 \begin_layout Standard
-Mixed IO types * * This circuit contains a mixture of IO types, including
- * analog, digital, user-defined (real), and 'null'.
- * * The circuit demonstrates the use of the digital and * user-defined
- node capability to model system-level designs * such as sampled-data filters.
- The simulated circuit * contains a digital oscillator enabled after 100us.
- The * square wave oscillator output is divided by 8 with a * ripple counter.
- The result is passed through a digital * filter to convert it to a sine
- wave.
- * .tran 1e-5 1e-3 * v1 1 0 0.0 pulse(0 1 1e-4 1e-6) r1 1 0 1k * abridge1
- [1] [enable] atod .model atod adc.bridge * aclk [enable clk] clk nand .model
- nand d.nand (rise.delay=1e-5 fall.delay=1e-5) * adiv2 div2.out clk NULL NULL
- NULL div2.out dff adiv4 div4.out div2.out NULL NULL NULL div4.out dff
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
 \end_layout
 
-\begin_layout Standard
-224
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Mixed IO types  
 \end_layout
 
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
+\begin_layout Plain Layout
+
+* This circuit contains a mixture of IO types, including  
 \end_layout
 
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples
+\begin_layout Plain Layout
+
+* analog, digital, user-defined (real), and 'null'.
+ 
 \end_layout
 
-\begin_layout Standard
-Simulation Example 3
+\begin_layout Plain Layout
+
+*  
 \end_layout
 
-\begin_layout Standard
-adiv8 div8.out div4.out NULL NULL NULL div8.out dff .model dff d.dff * abridge2
- div8.out enable filt.in node.bridge2 .model node.bridge2 d.to.real (zero=-1 one=1)
- * xfilter filt.in clk filt.out dig.filter * abridge3 filt.out a.out node.bridge3
- .model node.bridge3 real.to.v * rlpf1 a.out oa.minus 10k * xlpf 0 oa.minus lpf.out
- opamp * rlpf2 oa.minus lpf.out 10k clpf lpf.out oa.minus 0.01uF * * .subckt dig.filter
- filt.in clk filt.out * .model n0 real.gain (gain=1.0) .model n1 real.gain (gain=2.0)
- .model n2 real.gain (gain=1.0) .model g1 real.gain (gain=0.125) .model zm1 real.delay
- .model d0a real.gain (gain=-0.75) .model d1a real.gain (gain=0.5625) .model d0b
- real.gain (gain=-0.3438) .model d1b real.gain (gain=1.0) * an0a filt.in x0a n0
- an1a filt.in x1a n1 an2a filt.in x2a n2 * az0a x0a clk x1a zm1 az1a x1a clk
- x2a zm1 * ad0a x2a x0a d0a ad1a x2a x1a d1a * az2a x2a filt1.out g1 az3a
- filt1.out clk filt2.in zm1 * an0b filt2.in x0b n0 an1b filt2.in x1b n1 an2b
- filt2.in x2b n2 *
+\begin_layout Plain Layout
+
+* The circuit demonstrates the use of the digital and 
 \end_layout
 
-\begin_layout Standard
-225
+\begin_layout Plain Layout
+
+* user-defined node capability to model system-level designs 
 \end_layout
 
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples Simulation Example 3
+\begin_layout Plain Layout
+
+* such as sampled-data filters.
+ The simulated circuit 
 \end_layout
 
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
+\begin_layout Plain Layout
+
+* contains a digital oscillator enabled after 100us.
+ The 
 \end_layout
 
-\begin_layout Standard
-az0b x0b clk x1b zm1 az1b x1b clk x2b zm1 * ad0 x2b x0b d0b ad1 x2b x1b
- d1b * az2b x2b clk filt.out zm1 * .ends dig.filter * * .subckt opamp plus minus
- out * r1 plus minus 300k a1 %vd (plus minus) outint lim .model lim limit
- (out.lower.limit = -12 out.upper.limit = 12 + fraction = true limit.range =
- 0.2 gain=300e3) r3 outint out 50.0 r2 out 0 1e12 * .ends opamp * * .end
+\begin_layout Plain Layout
+
+* square wave oscillator output is divided by 8 with a 
+\end_layout
+
+\begin_layout Plain Layout
+
+* ripple counter.
+ The result is passed through a digital 
+\end_layout
+
+\begin_layout Plain Layout
+
+* filter to convert it to a sine wave.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 1e-5 1e-3 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+v1 1 0 0.0 pulse(0 1 1e-4 1e-6) 
+\end_layout
+
+\begin_layout Plain Layout
+
+r1 1 0 1k 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+abridge1 [1] [enable] atod 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model atod adc.bridge 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+aclk [enable clk] clk nand 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model nand d.nand (rise.delay=1e-5 fall.delay=1e-5) 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+adiv2 div2.out clk NULL NULL NULL div2.out dff 
+\end_layout
+
+\begin_layout Plain Layout
+
+adiv4 div4.out div2.out NULL NULL NULL div4.out dff
+\end_layout
+
+\begin_layout Plain Layout
+
+adiv8 div8.out div4.out NULL NULL NULL div8.out dff 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model dff d.dff 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+abridge2 div8.out enable filt.in node.bridge2 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model node.bridge2 d.to.real (zero=-1 one=1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+xfilter filt.in clk filt.out dig.filter 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+abridge3 filt.out a.out node.bridge3 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model node.bridge3 real.to.v 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+rlpf1 a.out oa.minus 10k 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+xlpf 0 oa.minus lpf.out opamp 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+rlpf2 oa.minus lpf.out 10k 
+\end_layout
+
+\begin_layout Plain Layout
+
+clpf lpf.out oa.minus 0.01uF 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+.subckt dig.filter filt.in clk filt.out 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model n0 real.gain (gain=1.0) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model n1 real.gain (gain=2.0) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model n2 real.gain (gain=1.0) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model g1 real.gain (gain=0.125) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model zm1 real.delay 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model d0a real.gain (gain=-0.75) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model d1a real.gain (gain=0.5625) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model d0b real.gain (gain=-0.3438) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model d1b real.gain (gain=1.0) 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+an0a filt.in x0a n0 
+\end_layout
+
+\begin_layout Plain Layout
+
+an1a filt.in x1a n1 
+\end_layout
+
+\begin_layout Plain Layout
+
+an2a filt.in x2a n2 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+az0a x0a clk x1a zm1 
+\end_layout
+
+\begin_layout Plain Layout
+
+az1a x1a clk x2a zm1 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+ad0a x2a x0a d0a 
+\end_layout
+
+\begin_layout Plain Layout
+
+ad1a x2a x1a d1a 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+az2a x2a filt1.out g1 
+\end_layout
+
+\begin_layout Plain Layout
+
+az3a filt1.out clk filt2.in zm1 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+an0b filt2.in x0b n0 
+\end_layout
+
+\begin_layout Plain Layout
+
+an1b filt2.in x1b n1 
+\end_layout
+
+\begin_layout Plain Layout
+
+an2b filt2.in x2b n2 
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+az0b x0b clk x1b zm1 
+\end_layout
+
+\begin_layout Plain Layout
+
+az1b x1b clk x2b zm1 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+ad0 x2b x0b d0b 
+\end_layout
+
+\begin_layout Plain Layout
+
+ad1 x2b x1b d1b 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+az2b x2b clk filt.out zm1 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends dig.filter 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+.subckt opamp plus minus out 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+r1 plus minus 300k 
+\end_layout
+
+\begin_layout Plain Layout
+
+a1 %vd (plus minus) outint lim 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model lim limit (out.lower.limit = -12 out.upper.limit = 12 
+\end_layout
+
+\begin_layout Plain Layout
+
++ fraction = true limit.range = 0.2 gain=300e3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+r3 outint out 50.0 
+\end_layout
+
+\begin_layout Plain Layout
+
+r2 out 0 1e12 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends opamp
+\end_layout
+
+\begin_layout Plain Layout
+
+*  
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -60536,22 +61129,6 @@ l of the squarewave input) on node "filt out".
 \end_layout
 
 \begin_layout Standard
-226
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples
-\end_layout
-
-\begin_layout Standard
-Simulation Example 3
-\end_layout
-
-\begin_layout Standard
 The resulting analog waveform is then passed through an opamp-based lowpass
  analog filter constructed around subcircuit "xlpf" to produce the final
  output at analog node "lpf out".
@@ -60578,13 +61155,17 @@ First, create the code model "d to real".
  Code Model Toolkit's "mkmoddir" command:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 $ mkmoddir d.to.real SPICE model name [d.to.real]: C function name [ucm.d.to.real]:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Model Directory "d.to.real" created.
- Edit files "ifspec.ifs" and "cfunc.mod" to define your model.
+ 
+\end_layout
+
+\begin_layout Standard
+Edit files "ifspec.ifs" and "cfunc.mod" to define your model.
  Then run "make" to preprocess and compile it.
 \end_layout
 
@@ -60599,9 +61180,13 @@ and press RETURN to accept the defaults when prompted for data.
 Now move into this new directory:
 \end_layout
 
+\begin_layout LyX-Code
+$ cd d.to.real 
+\end_layout
+
 \begin_layout Standard
-$ cd d.to.real and examine the Interface Specification and Model Definition
- files (ifspec.ifs and cfunc.mod).
+and examine the Interface Specification and Model Definition files (ifspec.ifs
+ and cfunc.mod).
  As explained in Chapter 3 of this document, these files are used to specify
  the model's inputs, output, and parameters, and to code the models behavior
  in the C programming language with help from the Code Model Toolkit's "accessor
@@ -60613,21 +61198,13 @@ To save time in this example, we will copy these files from the directory
  /usr/local/xspice-1-0/lib/sim/examples/d.to.real.
 \end_layout
 
-\begin_layout Standard
-227
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples Simulation Example 3
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
+\begin_layout LyX-Code
 $ cp /usr/local/xspice-1-0/lib/sim/examples/d.to.real/ifspec.ifs ifspec.ifs
- $ cp /usr/local/xspice-1-0/lib/sim/examples/d.to.real/cfunc.mod cfunc.mod
+ 
+\end_layout
+
+\begin_layout LyX-Code
+$ cp /usr/local/xspice-1-0/lib/sim/examples/d.to.real/cfunc.mod cfunc.mod
 \end_layout
 
 \begin_layout Standard
@@ -60637,8 +61214,12 @@ You may wish to examine these files once you have copied them.
  compiler to create the necessary object files to be bound in with the simulator.
 \end_layout
 
-\begin_layout Standard
-$ make /usr/local/xspice-1-0/bin/cmpp -ifs cc -g -I.
+\begin_layout LyX-Code
+$ make 
+\end_layout
+
+\begin_layout LyX-Code
+/usr/local/xspice-1-0/bin/cmpp -ifs cc -g -I.
  -I/usr/local/xspice-1-0/include/sim -c ifspec.c /usr/local/xspice-1-0/bin/cmpp
  -mod cfunc.mod cc -g -I.
  -I/usr/local/xspice-1-0/include/sim -c cfunc.c
@@ -60648,9 +61229,13 @@ $ make /usr/local/xspice-1-0/bin/cmpp -ifs cc -g -I.
 Now move back up to the parent directory:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 $ cd ..
- and repeat this process for the three remaining code models required for
+ 
+\end_layout
+
+\begin_layout Standard
+and repeat this process for the three remaining code models required for
  the simulation (real to v, real gain, and real delay).
  Note that the process of compiling code models is automated by the XSPICE
  Code Model Toolkit and the associated UNIX "make" command.
@@ -60659,14 +61244,18 @@ $ cd ..
  easy-to-remember steps:
 \end_layout
 
-\begin_layout Standard
-ffl Create the model with the "mkmoddir" command.
- ffl Edit the template files "ifspec.ifs" and "cfunc.mod" to specify the model's
+\begin_layout Itemize
+Create the model with the "mkmoddir" command.
+ 
+\end_layout
+
+\begin_layout Itemize
+Edit the template files "ifspec.ifs" and "cfunc.mod" to specify the model's
  interface and it's behavior.
 \end_layout
 
-\begin_layout Standard
-ffl Build the model by typing "make".
+\begin_layout Itemize
+Build the model by typing "make".
 \end_layout
 
 \begin_layout Standard
@@ -60678,31 +61267,19 @@ The body of this document tells you how to go about designing and coding
 
 \begin_layout Standard
 Now that our models are ready, the remaining step is to link them with the
- XSPICE "core" to create a new XSPICE executable.
+ ngspice "core" to create a new XSPICE executable.
  For this, we use the Code Model Toolkit's "mksimdir" command.
  Move to the directory in which all the models were created if you are not
  already there.
  Then enter the command:
 \end_layout
 
-\begin_layout Standard
-228
+\begin_layout LyX-Code
+$ mksimdir mysim 
 \end_layout
 
 \begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples
-\end_layout
-
-\begin_layout Standard
-Simulation Example 3
-\end_layout
-
-\begin_layout Standard
-$ mksimdir mysim Simulator directory "mysim" created.
+Simulator directory "mysim" created.
  Edit files "modpath.lst" and "udnpath.lst" to specify desired models and
  node types respectively.
  Then run "make" to build the simulator executable.
@@ -60724,8 +61301,20 @@ When the operating system prompt returns, move into this new directory,
 Add the following lines at the bottom of the file:
 \end_layout
 
-\begin_layout Standard
-../d.to.real ../real.to.v ../real.gain ../real.delay
+\begin_layout LyX-Code
+../d.to.real 
+\end_layout
+
+\begin_layout LyX-Code
+../real.to.v 
+\end_layout
+
+\begin_layout LyX-Code
+../real.gain 
+\end_layout
+
+\begin_layout LyX-Code
+../real.delay
 \end_layout
 
 \begin_layout Standard
@@ -60734,8 +61323,12 @@ Save this edited file, return to the operating system prompt, and enter
  minutes depending on the number of models included).
 \end_layout
 
+\begin_layout LyX-Code
+$ make 
+\end_layout
+
 \begin_layout Standard
-$ make Running preprocessor on modpath.lst and udnpath.lst ...
+Running preprocessor on modpath.lst and udnpath.lst ...
  /usr/local/xspice-1-0/bin/cmpp -lst
 \end_layout
 
@@ -60753,18 +61346,6 @@ Linking XSPICE simulator ...
 /*.o " /usr/local/xspice-1-0/src/cml/d.dt/*.o " /usr/local/xspice-1-0/src/cml/divid
 e/*.o " /usr/local/xspice-1-0/src/cml/gain/*.o " /usr/local/xspice-1-0/src/cml/hys
 t/*.o " /usr/local/xspice-1-0/src/cml/ilimit/*.o "
-\end_layout
-
-\begin_layout Standard
-229
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples Simulation Example 3
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
 \end_layout
 
 \begin_layout Standard
@@ -60791,17 +61372,29 @@ Now copy the file "mixed mode.deck" from directory /usr/local/xspice-1-0/lib/sim
 examples into the "mysim" directory:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 $ cp /usr/local/xspice-1-0/lib/sim/examples/mixed.mode.deck mixed.mode.deck
- and invoke the new simulator executable as you did in the previous examples.
+ 
 \end_layout
 
 \begin_layout Standard
-$ xspice mixed.mode.deck Execute the simulation with the "run" command.
+and invoke the new simulator executable as you did in the previous examples.
+\end_layout
+
+\begin_layout LyX-Code
+$ ngspice mixed.mode.deck 
 \end_layout
 
 \begin_layout Standard
-XSPICE 1 -? run After several seconds, the XSPICE prompt should return.
+Execute the simulation with the "run" command.
+\end_layout
+
+\begin_layout LyX-Code
+ngspice 1 -> run 
+\end_layout
+
+\begin_layout Standard
+After several seconds, the ngspice prompt should return.
  Results of this simulation are examined in the manner illustrated in the
  previous two examples.
  You can use the "plot" command to plot either analog nodes, event-driven
@@ -60810,25 +61403,12 @@ XSPICE 1 -? run After several seconds, the XSPICE prompt should return.
  and the analog lowpass filter output node as follows:
 \end_layout
 
-\begin_layout Standard
-230
+\begin_layout Subparagraph*
+Figure C.6 Nutmeg Plot of Filter Input and Output 
 \end_layout
 
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples
-\end_layout
-
-\begin_layout Standard
-Simulation Example 3
-\end_layout
-
-\begin_layout Standard
-Figure C.6 Nutmeg Plot of Filter Input and Output XSPICE 2 -? plot filt.in
- lpf.out
+\begin_layout LyX-Code
+ngspice 2 -> plot filt.in lpf.out
 \end_layout
 
 \begin_layout Standard
@@ -60838,9 +61418,12 @@ The plot shown in Figure C.6 should appear.
  a pathname to this node in reverse order with a colon separator.
 \end_layout
 
+\begin_layout LyX-Code
+ngspice 3 -> plot x1a:xfilter 
+\end_layout
+
 \begin_layout Standard
-XSPICE 3 -? plot x1a:xfilter The output from this command is shown in Figure
- C.7.
+The output from this command is shown in Figure C.7.
  Note that the waveform contains vertical segments.
  These segments are caused by the non-zero delays in the "real gain" models
  used within the subcircuit.
@@ -60856,22 +61439,13 @@ Plotting nodes internal to subcircuits works for both analog and event-driven
  to determine the device type.
 \end_layout
 
-\begin_layout Standard
-231
+\begin_layout Subparagraph
+Figure C.7 Nutmeg Plot of Subcircuit Internal Node 
 \end_layout
 
 \begin_layout Standard
-XSPICE/Nutmeg Simulation Examples Simulation Example 3
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
-Figure C.7 Nutmeg Plot of Subcircuit Internal Node Hence, by building the
- name in reverse order, the first character of the instance in the subcircuit
- is unchanged in the expanded name.
+Hence, by building the name in reverse order, the first character of the
+ instance in the subcircuit is unchanged in the expanded name.
 \end_layout
 
 \begin_layout Standard
@@ -60881,8 +61455,8 @@ To examine data such as the closely spaced events inside the subcircuit
  Try this by entering the following command:
 \end_layout
 
-\begin_layout Standard
-XSPICE 4 -? eprint x1a:xfilter
+\begin_layout LyX-Code
+ngspice 4 -> eprint x1a:xfilter
 \end_layout
 
 \begin_layout Standard
@@ -60944,20 +61518,9 @@ This command produces a tabular listing of event-times in the first column
 Note that the eprint command also gives statistics from the event-driven
  algorithm portion of XSPICE.
  For this example, the simulator alternated between the analog solution
- algo233
-\end_layout
-
-\begin_layout Standard
-XSPICE/Nutmeg Simulation Examples Simulation Example 3
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
-rithm and the event-driven algorithm one time while performing the initial
- DC operating point solution prior to the start of the transient analysis.
+ algorithm and the event-driven algorithm one time while performing the
+ initial DC operating point solution prior to the start of the transient
+ analysis.
  During this operating point analysis, 37 total calls were made to event-driven
  code model functions, and two separate event passes or iterations were
  required before the event nodes obtained stable values.
@@ -60973,8 +61536,8 @@ A similar output is obtained when printing the values of digital nodes.
  For example, print the values of the node "div8 out" as follows:
 \end_layout
 
-\begin_layout Standard
-XSPICE 5 -? eprint div8.out
+\begin_layout LyX-Code
+ngspice 5 -> eprint div8.out
 \end_layout
 
 \begin_layout Standard
@@ -61009,9 +61572,12 @@ If you wish, examine other nodes in this circuit with either the plot or
  to the operating system prompt:
 \end_layout
 
+\begin_layout LyX-Code
+ngspice 6 -> quit 
+\end_layout
+
 \begin_layout Standard
-XSPICE 6 -? quit So long.
- $
+So long.
 \end_layout
 
 \begin_layout Chapter
