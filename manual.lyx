@@ -33,7 +33,7 @@
 \quotes_language english
 \papercolumns 1
 \papersides 2
-\paperpagestyle fancy
+\paperpagestyle default
 \tracking_changes false
 \output_changes false
 \author "" 
@@ -55,6 +55,44 @@ Paolo Nenzi
 \end_layout
 
 \begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section*
+Status
+\end_layout
+
+\begin_layout Standard
+This manual is a work in progress.
+ Some todos are listed in the following.
+ More is probably needed.
+ You are invited to report bugs, missing items, wrongly described items,
+ bad English stile etc.
+\end_layout
+
+\begin_layout Subsection*
+To Do
+\end_layout
+
+\begin_layout List
+\labelwidthstring 00.00.0000
+.lib
+\end_layout
+
+\begin_layout List
+\labelwidthstring 00.00.0000
+.measure
+\end_layout
+
+\begin_layout List
+\labelwidthstring 00.00.0000
+.global
+\end_layout
+
+\begin_layout Subsection*
 \begin_inset Newpage newpage
 \end_inset
 
@@ -3380,6 +3418,70 @@ Subcircuits are used in ngspice by specifying pseudo-elements beginning
 \end_layout
 
 \begin_layout Section
+GLOBAL
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.GLOBAL nodename
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.LIB /users/spice/common/mosfets.lib
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Explanation missing
+\end_layout
+
+\begin_layout Section
 INCLUDE
 \end_layout
 
@@ -3457,6 +3559,70 @@ Frequently, portions of circuit descriptions will be reused in several input
 \begin_layout Standard
 There is no restriction on the file name imposed by ngspice beyond those
  imposed by the local operating system.
+\end_layout
+
+\begin_layout Section
+LIB
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.LIB filename
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.LIB /users/spice/common/mosfets.lib
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Explanation missing
 \end_layout
 
 \begin_layout Section
@@ -3574,7 +3740,7 @@ status open
 
 \end_inset
 
-
+wattmeter
 \end_layout
 
 \begin_layout Plain Layout
@@ -9567,8 +9733,8 @@ S,W
 The use of an ideal element that is highly nonlinear such as a switch can
  cause large discontinuities to occur in the circuit node voltages.
  A rapid change such as that associated with a switch changing state can
- cause numerical roundoff or tolerance problems leading to erroneous results
- or timestep difficulties.
+ cause numerical round-off or tolerance problems leading to erroneous results
+ or time step difficulties.
  The user of switches can improve the situation by taking the following
  steps:
 \end_layout
@@ -9578,9 +9744,9 @@ First, it is wise to set ideal switch impedances just high or low enough
  to be negligible with respect to other circuit elements.
  Using switch impedances that are close to "ideal" in all cases aggravates
  the problem of discontinuities mentioned above.
- Of course, when modelling real devices such as MOSFETS, the on resistance
- should be adjusted to arealistic level depending on the size of the device
- being modelled.
+ Of course, when modeling real devices such as MOSFETS, the on resistance
+ should be adjusted to a realistic level depending on the size of the device
+ being modeled.
 \end_layout
 
 \begin_layout Itemize
@@ -12568,7 +12734,7 @@ V
 \end_layout
 
 \begin_layout Standard
-The small-signal AC behaviour of the nonlinear source is a linear dependent
+The small-signal AC behavior of the nonlinear source is a linear dependent
  source (or sources) with a proportionality constant equal to the derivative
  (or derivatives) of the source at the DC operating point.
  The expressions given for 
@@ -12644,8 +12810,8 @@ u2
  The function "uramp" is the integral of the unit step: for an input x,
  the value is zero if x is less than zero, or if x is greater than zero
  the value is x.
- These three functions are useful in sythesizing piece-wise non-linear functions
-, though convergence may be adversely affected.
+ These three functions are useful in synthesizing piece-wise non-linear
+ functions, though convergence may be adversely affected.
 \end_layout
 
 \begin_layout Standard
@@ -12782,8 +12948,8 @@ Ngspice implements both the original spice3f5 transmission lines models
  function.
  We use this approach for simulating each transmission line's characteristics
  and each multiconductor line's modal functions.
- This method of lossy transmission line simulation has proven to give a
- speedup of one to two orders of magnitude over spice3f5.
+ This method of lossy transmission line simulation has been proved to give
+ a speedup of one to two orders of magnitude over spice3f5.
 \end_layout
 
 \begin_layout Section
@@ -13028,7 +13194,7 @@ OCONNECT 10 5 20 5 INTERCONNECT
 \end_layout
 
 \begin_layout Standard
-This is a two-port convolution model for singleconductor lossy transmission
+This is a two-port convolution model for single conductor lossy transmission
  lines.
  
 \family typewriter
@@ -14824,7 +14990,7 @@ rs
 \family default
 \series default
 , is included.
- Charge storage effects are modelled by a transit time, 
+ Charge storage effects are modeled by a transit time, 
 \family typewriter
 \series bold
 tt
@@ -58746,7 +58912,7 @@ Example Circuits
 
 \begin_layout Standard
 This section starts with an ngspice example to walk you through the basic
- features of ngspice using its user interface.
+ features of ngspice using its command line user interface.
  The operation of ngspice will be illustrated through several examples (chapters
  18.1 to 18.6).
 \end_layout
@@ -58756,7 +58922,7 @@ The first example uses the simple one-transistor amplifier circuit illustrated
  in Figure 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cap:Transistor-Amiplifier-Simulation"
+reference "cap:Transistor-Amplifier-Simulation"
 
 \end_inset
 
@@ -58765,15 +58931,13 @@ reference "cap:Transistor-Amiplifier-Simulation"
 \begin_inset Float figure
 wide false
 sideways false
-status collapsed
+status open
 
 \begin_layout Plain Layout
 \begin_inset Graphics
-	filename ../Example_Circuit_C1.ps
+	filename Images/Example_Circuit_C1.gif
 	lyxscale 50
-	scale 80
 	scaleBeforeRotation
-	rotateAngle -90
 
 \end_inset
 
@@ -58786,11 +58950,11 @@ status collapsed
 \begin_layout Plain Layout
 \begin_inset CommandInset label
 LatexCommand label
-name "cap:Transistor-Amiplifier-Simulation"
+name "cap:Transistor-Amplifier-Simulation"
 
 \end_inset
 
-Transistor Amiplifier Simulation Example
+Transistor Amplifier Simulation Example
 \end_layout
 
 \end_inset
@@ -59089,10 +59253,8 @@ ngspice 1 ->
 \end_layout
 
 \begin_layout Standard
-At this point, ngspic
-e
-\lang english
- has read-in the circuit description and checked it for errors.
+At this point, ngspice has read-in the circuit description and checked it
+ for errors.
  If any errors had been encountered, messages describing them would have
  been output to your terminal.
  Since no messages were printed for this circuit, the syntax of the circuit
@@ -60312,6 +60474,1715 @@ T2 2 0 4 0 Z0=100 TD=1NS
 \end_layout
 
 \begin_layout Section
+
+\end_layout
+
+\begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:Notes"
+
+\end_inset
+
+Notes
+\end_layout
+
+\begin_layout Section
+Glossary
+\end_layout
+
+\begin_layout Description
+card A logical SPICE input line.
+ A card may be extended through the use of the 
+\begin_inset Quotes eld
+\end_inset
+
++
+\begin_inset Quotes erd
+\end_inset
+
+ sign in SPICE, thereby allowing it to take up multiple lines in a SPICE
+ deck.
+\end_layout
+
+\begin_layout Description
+code model A model of a device, function, component, etc.
+ which is based solely on a C programming language-based function.
+ In addition to the code models included with the XSPICE simulator, you
+ can use code models that you develop for circuit modeling.
+\end_layout
+
+\begin_layout Description
+deck A collection of SPICE cards which together specify all input information
+ required in order to perform an analysis.
+ A 
+\begin_inset Quotes eld
+\end_inset
+
+deck
+\begin_inset Quotes erd
+\end_inset
+
+ of 
+\begin_inset Quotes eld
+\end_inset
+
+cards
+\begin_inset Quotes erd
+\end_inset
+
+ will in fact be contained within a file on the host computer system.
+\end_layout
+
+\begin_layout Description
+element 
+\series bold
+card
+\series default
+ A single, logical line in an XSPICE circuit description deck which describes
+ a circuit element.
+ Circuit elements are connected to each other to form circuits (e.g., a logical
+ card which describes a resistor, such as R1 2 0 10K, is an element card).
+\end_layout
+
+\begin_layout Description
+instance A unique occurrence of a circuit element.
+ See 
+\begin_inset Quotes eld
+\end_inset
+
+element card
+\begin_inset Quotes erd
+\end_inset
+
+, in which the instance 
+\begin_inset Quotes eld
+\end_inset
+
+R1
+\begin_inset Quotes erd
+\end_inset
+
+ is specified as a unique element (instance) in a hypothetical circuit descripti
+on.
+\end_layout
+
+\begin_layout Description
+macro A macro, in the context of this document, refers to a Clanguage macro
+ which supports the construction of userdefined models by simplifying input/outp
+ut and parameterpassing operations within the Model Definition File.
+\end_layout
+
+\begin_layout Description
+.mod Refers to the Model Definition File.
+ The file suffix reflects the filename of the model definition file: cfunc.mod.
+\end_layout
+
+\begin_layout Description
+.model Refers to a model card associated with an element card in XSPICE.
+ A model card allows for data defining an instance to be conveniently located
+ in the XSPICE deck such that the general layout of the elements is more
+ readable.
+\end_layout
+
+\begin_layout Description
+Nutmeg The SPICE3C1 default post-processor.
+ This provides a simple stand-alone simulator interface which can be used
+ with the ATESSE simulator (see referenced documents section for additional
+ information on Nutmeg).
+\end_layout
+
+\begin_layout Description
+subcircuit A 
+\begin_inset Quotes eld
+\end_inset
+
+device
+\begin_inset Quotes erd
+\end_inset
+
+ within an XSPICE deck which is defined in terms of a group of element cards
+ and which can be referenced in other parts of the XSPICE deck through element
+ cards.
+\end_layout
+
+\begin_layout Section
+Acronyms and Abbreviations
+\end_layout
+
+\begin_layout Description
+ATE Automatic Test Equipment 
+\end_layout
+
+\begin_layout Description
+ATESSE Automatic Test Equipment Software Support Environment 
+\end_layout
+
+\begin_layout Description
+CAE Computer-Aided Engineering 
+\end_layout
+
+\begin_layout Description
+CCCS Current Controlled Current Source.
+ In some cases, this is abbreviated ICIS.
+\end_layout
+
+\begin_layout Description
+CCVS Current Controlled Voltage Source.
+ Also abbreviated as ICVS.
+\end_layout
+
+\begin_layout Description
+CSCI Computer Software Configuration Item 
+\end_layout
+
+\begin_layout Description
+FET Field Effect Transistor 
+\end_layout
+
+\begin_layout Description
+IDD Interface Design Document 
+\end_layout
+
+\begin_layout Description
+IFS Refers to the Interface Specification File.
+ The abbreviation reflects the filename of the Interface Specification File:
+ ifspec.ifs.
+\end_layout
+
+\begin_layout Description
+MNA Modified Nodal Analysis 
+\end_layout
+
+\begin_layout Description
+MOSFET Metal Oxide Semiconductor Field Effect Transistor 
+\end_layout
+
+\begin_layout Description
+PWL Piece-Wise Linear 
+\end_layout
+
+\begin_layout Description
+RAM Random Access Memory 
+\end_layout
+
+\begin_layout Description
+ROM Read Only Memory 
+\end_layout
+
+\begin_layout Description
+SDD Software Design Document 
+\end_layout
+
+\begin_layout Description
+SI Simulator Interface 
+\end_layout
+
+\begin_layout Description
+SIM The ATESSE Version 2.0 Simulator
+\end_layout
+
+\begin_layout Description
+SPICE Simulation Program with Integrated Circuit Emphasis.
+ This program was developed at the University of California at Berkeley.
+\end_layout
+
+\begin_layout Description
+SPICE3 Version 3 of SPICE.
+ 
+\end_layout
+
+\begin_layout Description
+SRS Software Requirements Specification 
+\end_layout
+
+\begin_layout Description
+SUM Software User's Manual 
+\end_layout
+
+\begin_layout Description
+UCB University of California at Berkeley 
+\end_layout
+
+\begin_layout Description
+UDN User-Defined Node(s) 
+\end_layout
+
+\begin_layout Description
+VCCS Voltage Controlled Current Source.
+ This is also sometimes abbreviated as VCIS.
+\end_layout
+
+\begin_layout Description
+VCIS Voltage Controlled Current Source.
+ 
+\end_layout
+
+\begin_layout Description
+VCVS Voltage Controlled Voltage Source 
+\end_layout
+
+\begin_layout Description
+XSPICE Extended SPICE; synonymous with the ATESSE Version 2.0 Simulator.
+\end_layout
+
+\begin_layout Chapter
+materiale di appoggio
+\end_layout
+
+\begin_layout Section
+Transistors and Diodes
+\end_layout
+
+\begin_layout Standard
+The area factor used on the diode, BJT, JFET, and MESFET devices determines
+ the number of equivalent parallel devices of a specified model.
+ The affected parameters are marked with an asterisk under the heading 
+\begin_inset Quotes eld
+\end_inset
+
+area
+\begin_inset Quotes erd
+\end_inset
+
+ in the model descriptions below.
+ Several geometric factors associated with the channel and the drain and
+ source diffusions can be specified on the MOSFET device line.
+\end_layout
+
+\begin_layout Standard
+Two different forms of initial conditions may be specified for some devices.
+ The first form is included to improve the dc convergence for circuits that
+ contain more than one stable state.
+ If a device is specified 
+\family typewriter
+\series bold
+OFF
+\family default
+\series default
+, the dc operating point is determined with the terminal voltages for that
+ device set to zero.
+ After convergence is obtained, the program continues to iterate to obtain
+ the exact value for the terminal voltages.
+ If a circuit has more than one dc stable state, the 
+\family typewriter
+\series bold
+OFF
+\family default
+\series default
+ option can be used to force the solution to correspond to a desired state.
+ If a device is specified 
+\family typewriter
+\series bold
+OFF
+\family default
+\series default
+ when in reality the device is conducting, the program still obtains the
+ correct solution (assuming the solutions converge) but more iterations
+ are required since the program must independently converge to two separate
+ solutions.
+ The 
+\family typewriter
+.NODESET
+\family default
+ control line serves a similar purpose as the 
+\family typewriter
+\series bold
+OFF
+\family default
+\series default
+ option.
+ The 
+\family typewriter
+.NODESET
+\family default
+ option is easier to apply and is the preferred means to aid convergence.
+ The second form of initial conditions are specified for use with the transient
+ analysis.
+ These are true 
+\begin_inset Quotes eld
+\end_inset
+
+initial conditions
+\begin_inset Quotes erd
+\end_inset
+
+ as opposed to the convergence aids above.
+ See the description of the 
+\family typewriter
+.IC
+\family default
+ control line and the 
+\family typewriter
+.TRAN
+\family default
+ control line for a detailed explanation of initial conditions.
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Part
+XSPICE Software User's Manual
+\end_layout
+
+\begin_layout Subsection
+The XSPICE Code Model Subsystem 
+\end_layout
+
+\begin_layout Standard
+The second major component of XSPICE, the Code Model Subsystem, provides
+ the tools needed to model the various parts of your system.
+ While SPICE3 is targeted primarily at integrated circuit (IC) analysis,
+ XSPICE includes features to model and simulate boardlevel and system-level
+ designs as well.
+ The Code Model Subsystem is central to this new capability, providing XSPICE
+ with an extensive set of models to use in designs and allowing you to add
+ your own models to this model set.
+\end_layout
+
+\begin_layout Standard
+The SPICE3 simulator at the core of XSPICE includes built-in models for
+ discrete components commonly found within integrated circuits.
+ These 
+\begin_inset Quotes eld
+\end_inset
+
+model primitives
+\begin_inset Quotes erd
+\end_inset
+
+ include components such as resistors, capacitors, diodes, and transistors.
+ The XSPICE Code Model Subsystem extends this set of primitives in two ways.
+ First, it provides a library of over 40 additional primitives, including
+ summers, integrators, digital gates, controlled oscillators, s-domain transfer
+ functions, and digital state machines.
+ Second, it provides a set of programming utilities to make it easy for
+ you to create your own models by writing them in the C programming language.
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Subsection
+XSPICE Top-Level Diagram
+\end_layout
+
+\begin_layout Standard
+A top-level diagram of the XSPICE system outlined in the paragraphs above
+ is shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cap:XSPICE-Top-Level-Diagram"
+
+\end_inset
+
+.
+ The XSPICE Simulator is made up of the SPICE3 core, the event-driven algorithm,
+ circuit description syntax parser extensions, code model device routines,
+ the Nutmeg user interface, and interprocess communications code used to
+ integrate XSPICE with the ATESSE SI.
+ The XSPICE Code Model Subsystem consists of the Code Model Toolkit, the
+ Code Model Library, the Node Type Library, and interfaces to User-Defined
+ Code Models and to User-Defined Node Types.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/XSPICE-Toplevel.gif
+	width 100line%
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "cap:XSPICE-Top-Level-Diagram"
+
+\end_inset
+
+XSPICE Top-Level Diagram
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:Execution-Procedures"
+
+\end_inset
+
+Execution Procedures 
+\end_layout
+
+\begin_layout Standard
+This chapter covers operation of the XSPICE simulator and the Code Model
+ Subsystem.
+ It begins with background material on simulation and modeling and then
+ discusses the analysis modes supported in XSPICE and the circuit description
+ syntax used for modeling.
+ Detailed descriptions of the predefined Code Models and Node Types provided
+ in the XSPICE libraries are also included.
+\end_layout
+
+\begin_layout Section
+Simulation and Modeling Overview
+\end_layout
+
+\begin_layout Standard
+This section introduces the concepts of circuit simulation and modeling.
+ It is intended primarily for users who have little or no previous experience
+ with circuit simulators, and also for those who have not used circuit simulator
+s recently.
+ However, experienced SPICE users may wish to scan the material presented
+ here since it provides background for the capabilities of XSPICE's new
+ Code Model and User-Defined Node capabilities.
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Subsection
+Describing the Circuit 
+\end_layout
+
+\begin_layout Standard
+This section provides an overview of the circuit description syntax expected
+ by the XSPICE simulator.
+\end_layout
+
+\begin_layout Standard
+If you are using the ATESSE SI user interface to the simulator, you do not
+ need to create these circuit descriptions yourself.
+ The ATESSE SI will automatically create a circuit description from your
+ schematic and other information entered through menu selections.
+ However, a general understanding of circuit description syntax will still
+ be helpful to you should you encounter problems with your circuit and need
+ to examine the simulator's error messages, or should you wish to develop
+ your own models.
+\end_layout
+
+\begin_layout Standard
+If you are using the Nutmeg user interface, this section will introduce
+ you to the creation of circuit description input files.
+\end_layout
+
+\begin_layout Standard
+In either case, note that this material is presented in an overview form.
+ Details of circuit description syntax are given later in this chapter and
+ in the references.
+\end_layout
+
+\begin_layout Subsubsection
+Example Circuit Description Input
+\end_layout
+
+\begin_layout Standard
+Although different SPICE-based simulators may include various enhancements
+ to the basic version from the University of California at Berkeley, most
+ use a similar approach in describing circuits.
+ This approach involves capturing the information present in a circuit schematic
+ in the form of a text file that follows a defined format.
+ This format requires the assignment of alphanumeric identifiers to each
+ circuit node, the assignment of component identifiers to each circuit device,
+ and the definition of the significant parameters for each device.
+ For example, the circuit description below shows the equivalent input file
+ for the circuit shown in Figure
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cap:Example-Circuit-1"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+Small Signal Amplifier 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+* 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*This circuit simulates a simple small signal amplifier.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+* 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+Vin          Input 0                    0 SIN(0 .1 500Hz)
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+R_source     Input Amp_In               100 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+C1           Amp_In 0                   1uF 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+R_Amp_Input  Amp_In 0                   1MEG 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+E1           (Amp:Out 0) (Amp_In 0)    -10 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+R_Load       Amp_Out 0                  1000
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+* 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.Tran 1.0u 0.01 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+* 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.end
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/Example_Circuit_1.gif
+	width 100line%
+	clip
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "cap:Example-Circuit-1"
+
+\end_inset
+
+Example Circuit 1
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This file exhibits many of the most important properties common to all SPICE
+ circuit description files including the following:
+\end_layout
+
+\begin_layout Itemize
+The first line of the file is always interpreted as the title of the circuit.
+ The title may consist of any text string.
+\end_layout
+
+\begin_layout Itemize
+Lines which provide user comments, but no circuit information, are begun
+ by an asterisk.
+\end_layout
+
+\begin_layout Itemize
+A circuit device is specified by a device name, followed by the node(s)
+ to which it is connected, and then by any required parameter information.
+\end_layout
+
+\begin_layout Itemize
+The first character of a device name tells the simulator what kind of device
+ it is (e.g.
+ R = resistor, C = capacitor, E = voltage controlled voltage source).
+\end_layout
+
+\begin_layout Itemize
+Nodes may be labeled with any alphanumeric identifier.
+ The only specific labelling requirement is that 0 must be used for ground.
+\end_layout
+
+\begin_layout Itemize
+A line that begins with a dot is a 
+\begin_inset Quotes eld
+\end_inset
+
+control directive
+\begin_inset Quotes erd
+\end_inset
+
+.
+ Control directives are used most frequently for specifying the type of
+ analysis the simulator is to carry out.
+\end_layout
+
+\begin_layout Itemize
+An 
+\begin_inset Quotes eld
+\end_inset
+
+.end
+\begin_inset Quotes erd
+\end_inset
+
+ statement must be included at the end of the file.
+\end_layout
+
+\begin_layout Itemize
+With the exception of the Title and .end statements, the order in which the
+ circuit file is defined is arbitrary.
+\end_layout
+
+\begin_layout Itemize
+All identifiers are case insensitive - the identifier `npn' is equivalent
+ to `NPN' and to `nPn'.
+\end_layout
+
+\begin_layout Itemize
+Spaces and parenthesis are treated as white space.
+ 
+\end_layout
+
+\begin_layout Itemize
+Long lines may be continued on a succeeding line by beginning the next line
+ with a `+' in the first column.
+\end_layout
+
+\begin_layout Standard
+In this example, the title of the circuit is `Small Signal Amplifier'.
+ Three comment lines are included before the actual circuit description
+ begins.
+ The first device in the circuit is voltage source `Vin', which is connected
+ between node `Input' and `0' (ground).
+ The parameters after the nodes specify that the source has an initial value
+ of 0, a waveshape of `SIN', and a DC offset, amplitude, and frequency of
+ 0, .1, and 500 respectively.
+ The next device in the circuit is resistor `R_Source', which is connected
+ between nodes `Input' and `Amp_In', with a value of 100 Ohms.
+ The remaining device lines in the file are interpreted similarly.
+\end_layout
+
+\begin_layout Standard
+The control directive that begins with `.Tran' specifies that the simulator
+ should carry out a simulation using the Transient analysis mode.
+ In this example, the parameters to the transient analysis control directive
+ specify that the maximum timestep allowed is 1 microsecond and that the
+ circuit should be simulated for 0.01 seconds of circuit time.
+\end_layout
+
+\begin_layout Standard
+Other control cards are used for other analysis modes.
+ For example, if a frequency response plot is desired, perhaps to determine
+ the effect of the capacitor in the circuit, the following statement will
+ instruct the simulator to perform a frequency analysis from 100 Hz to 10
+ MHz in decade intervals with ten points per decade.
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.ac dec 10 100 10meg 
+\end_layout
+
+\begin_layout Standard
+To determine the quiescent operating point of the circuit, the following
+ statement may be inserted in the file.
+\end_layout
+
+\begin_layout LyX-Code
+.op 
+\end_layout
+
+\begin_layout Standard
+A fourth analysis type supported by XSPICE is swept DC analysis.
+ An example control statement for the analysis mode is
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.dc Vin -0.1 0.2 .05 
+\end_layout
+
+\begin_layout Standard
+This statement specifies a DC sweep which varies the source Vin from -100
+ millivolts to +200 millivolts in steps of 50 millivolts.
+\end_layout
+
+\begin_layout Subsubsection
+Models and Subcircuits 
+\end_layout
+
+\begin_layout Standard
+The file discussed in the previous section illustrated the most basic syntax
+ rules of a circuit description file.
+ However, XSPICE (and other SPICE-based simulators) include many other features
+ which allow for accurate modelling of semiconductor devices such as diodes
+ and transistors and for grouping elements of a circuit into a macro or
+ `subcircuit' description which can be reused throughout a circuit description.
+ For instance, the file shown below is a representation of the schematic
+ shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cap:Example-Circuit-2"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+Small Signal Amplifier with Limit Diodes
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*This circuit simulates a small signal amplifier
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*with a diode limiter.
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.dc Vin -1 1 .05
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+Vin       Input 0 DC            0
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+R_source  Input Amp_In        100
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+D_Neg     0 Amp_In            1n4148
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+D_Pos     Amp_In 0            1n4148
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+C1        Amp_In 0            1uF
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+X1        Amp_In 0 Amp.Out    Amplifier
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+R_Load    Amp_Out 0           1000
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
++ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
++ ibv=1.000E-04)
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.subckt Amplifier Input Common Output
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+E1        (Output Common) (Input Common) -10
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+R_Input   Input           Common 1meg
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.ends Amplifier
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.end
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/Example_Circuit_2.gif
+	lyxscale 75
+	width 100line%
+	scaleBeforeRotation
+	clip
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "cap:Example-Circuit-2"
+
+\end_inset
+
+Example Circuit 2
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This is the same basic circuit as in the initial example, with the addition
+ of two components and some changes to the simulation file.
+ The two diodes have been included to illustrate the use of device models,
+ and the amplifier is implemented with a subcircuit.
+ Additionally, this file shows the use of the swept DC control card.
+\end_layout
+
+\begin_layout Paragraph
+3.1.2.2.1 Device Models 
+\end_layout
+
+\begin_layout Standard
+Device models allow you to specify, when required, many of the parameters
+ of the devices being simulated.
+ In this example, model statements are used to define the silicon diodes.
+ Electrically, the diodes serve to limit the voltage at the amplifier input
+ to values between about 
+\begin_inset Formula $\pm$
+\end_inset
+
+700 millivolts.
+ The diode is simulated by first declaring the 
+\begin_inset Quotes eld
+\end_inset
+
+instance
+\begin_inset Quotes erd
+\end_inset
+
+ of each diode with a device statement.
+ Instead of attempting to provide parameter information separately for both
+ diodes, the label 
+\begin_inset Quotes eld
+\end_inset
+
+1n4148
+\begin_inset Quotes erd
+\end_inset
+
+ alerts the simulator that a separate model statement is included in the
+ file which provides the necessary electrical specifications for the device
+ (
+\begin_inset Quotes eld
+\end_inset
+
+1n4148
+\begin_inset Quotes erd
+\end_inset
+
+ is the part number for the type of diode the model is meant to simulate).
+\end_layout
+
+\begin_layout Standard
+The model statement that provides this information is:
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
++                tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
++                bv=1.000E+02 ibv=1.000E-04)
+\end_layout
+
+\begin_layout Standard
+The model statement always begins with the string 
+\begin_inset Quotes eld
+\end_inset
+
+.model
+\begin_inset Quotes erd
+\end_inset
+
+ followed by an identifier and the model type (D for diode, NPN for NPN
+ transistors, etc).
+\end_layout
+
+\begin_layout Standard
+The optional parameters (`is', `rs', `n', `etc.') shown in this example configure
+ the simulator's mathematical model of the diode to match the specific behavior
+ of a particular part (e.g.
+ a 
+\begin_inset Quotes eld
+\end_inset
+
+1n4148
+\begin_inset Quotes erd
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Paragraph
+3.1.2.2.2 Subcircuits 
+\end_layout
+
+\begin_layout Standard
+In some applications, describing a device by imbedding the required elements
+ in the main circuit file, as is done for the amplifier in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cap:Example-Circuit-1"
+
+\end_inset
+
+, is not desirable.
+ A hierarchical approach may be taken by using subcircuits.
+ An example of a subcircuit statement is shown in the second circuit file:
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+X1 Amp_In 0 Amp_Out 
+\end_layout
+
+\begin_layout Standard
+Amplifier Subcircuits are always identified by a device label beginning
+ with 
+\begin_inset Quotes eld
+\end_inset
+
+X
+\begin_inset Quotes erd
+\end_inset
+
+.
+ Just as with other devices, all of the connected nodes are specified.
+ Notice, in this example, that three nodes are used.
+ Finally, the name of the subcircuit is specified.
+ Elsewhere in the circuit file, the simulator looks for a statement of the
+ form:
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.subckt <Name> <Node1> <Node2> <Node3> ...
+\end_layout
+
+\begin_layout Standard
+This statement specifies that the lines that follow are part of the Amplifier
+ subcircuit, and that the three nodes listed are to be treated wherever
+ they occur in the subcircuit definition as referring, respectively, to
+ the nodes on the main circuit from which the subcircuit was called.
+ Normal device, model, and comment statements may then follow.
+ The subcircuit definition is concluded with a statement of the form:
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.ends <Name>
+\end_layout
+
+\begin_layout Subsubsection
+XSPICE Code Models 
+\end_layout
+
+\begin_layout Standard
+In the previous example, the specification of the amplifier was accomplished
+ by using a SPICE Voltage Controlled Voltage Source device.
+ This is an idealization of the actual amplifier.
+ Practical amplifiers include numerous non-ideal effects, such as offset
+ error voltages and non-ideal input and output impedances.
+ The accurate simulation of complex, realworld components can lead to cumbersome
+ subcircuit files, long simulation run times, and difficulties in synthesizing
+ the behavior to be modeled from a limited set of internal devices known
+ to the simulator.
+\end_layout
+
+\begin_layout Standard
+To address these problems, XSPICE allows you to create Code Models which
+ simulate complex, non-ideal effects without the need to develop a subcircuit
+ design.
+ For example, the following file provides simulation of the circuit in Figure
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cap:Example-Circuit-2"
+
+\end_inset
+
+, but with the subcircuit amplifier replaced with a Code Model called `Amp'
+ that models several non-ideal effects including input and output impedance
+ and input offset voltage.
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+Small Signal Amplifier 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+* 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*This circuit simulates a small signal amplifier 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*with a diode limiter.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+* 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.dc Vin -1 1 .05 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+* 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+Vin       Input 0             DC 0 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+R_source  Input Amp_In        100 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+* 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+D_Neg 0   Amp_In              1n4148 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+D_Pos     Amp_In 0            1n4148 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+C1        Amp_In 0            1uF 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+A1        Amp_In 0 Amp_Out    Amplifier 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+R_Load    Amp_Out 0           1000 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+* 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
++ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
++ ibv=1.000E-04)
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+*
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.model Amplifier Amp (gain = -10 in_offset = 1e-3 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
++                     rin = 1meg rout = 0.4) 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+* 
+\end_layout
+
+\begin_layout LyX-Code
+
+\size small
+.end
+\end_layout
+
+\begin_layout Standard
+A statement with a device label beginning with 
+\begin_inset Quotes eld
+\end_inset
+
+A
+\begin_inset Quotes erd
+\end_inset
+
+ alerts the simulator that the device uses a Code Model.
+ The model statement is similar in form to the one used to specify the diode.
+ The model label `Amp' directs XSPICE to use the code model with that name.
+ Parameter information has been added to specify a gain of -10, an input
+ offset of 1 millivolt, an input impedance of 1 meg ohm, and an output impedance
+ of 0.4 ohm.
+ Subsequent sections of this document detail the steps required to create
+ such a Code Model and include it in the XSPICE simulator.
+\end_layout
+
+\begin_layout Subsubsection
+Node Bridge Models
+\end_layout
+
+\begin_layout Standard
+When a mixed-mode simulator is used, some method must be provided for translatin
+g data between the different simulation algorithms.
+ XSPICE's Code Model support allows you to develop models that work under
+ the analog simulation algorithm, the event-driven simulation algorithm,
+ or both at once.
+\end_layout
+
+\begin_layout Standard
+In XSPICE, models developed for the express purpose of translating between
+ the different algorithms or between different User-Defined Node types are
+ called 
+\begin_inset Quotes eld
+\end_inset
+
+Node Bridge
+\begin_inset Quotes erd
+\end_inset
+
+ models.
+ For translations between the built-in analog and digital types, predefined
+ node bridge models are included in the XSPICE Code Model Library.
+\end_layout
+
+\begin_layout Subsubsection
+Practical Model Development 
+\end_layout
+
+\begin_layout Standard
+In practice, developing models often involves using a combination of SPICE
+ passive devices, device models, subcircuits, and XSPICE Code Models.
+ XSPICE's Code Models may be seen as an extension to the set of device models
+ offered in standard SPICE.
+ The collection of over 40 predefined Code Models included with XSPICE provides
+ you with an enriched set of modeling primitives with which to build subcircuit
+ models.
+ In general, you should first attempt to construct your models from these
+ available primitives.
+ This is often the quickest and easiest method.
+\end_layout
+
+\begin_layout Standard
+If you find that you cannot easily design a subcircuit to accomplish your
+ goal using the available primitives, then you should turn to the code modeling
+ approach.
+ Because they are written in a general purpose programming language (C),
+ code models enable you to simulate virtually any behavior for which you
+ can develop a set of equations or algorithms.
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Section
+Circuit Description Syntax 
+\end_layout
+
+\begin_layout Standard
+If you are using the ATESSE system, you will enter most of the information
+ about a circuit through graphical means, and the ATESSE Simulator Interface
+ will automatically handle the translation of the graphical schematic into
+ the XSPICE simulator's circuit description input language.
+ Because of this, the circuit description language used by the simulator
+ will rarely be visible to you unless you are developing models or need
+ to examine error messages output by the simulator.
+\end_layout
+
+\begin_layout Standard
+If you need to debug a simulation, if you are planning to develop your own
+ models, or if you are using the XSPICE simulator through the Nutmeg user
+ interface, you will need to become familiar with the circuit description
+ language.
+\end_layout
+
+\begin_layout Standard
+The previous sections presented example circuit description input files.
+ The following sections provide more detail on XSPICE circuit descriptions
+ with particular emphasis on the syntax for creating and using models.
+ First, the language and syntax of the SPICE3 simulator are described and
+ references to additional information are given.
+ Next, XSPICE extensions to the SPICE3 syntax are detailed.
+ Finally, various enhancements to SPICE operation are discussed including
+ polynomial sources, arbitrary phase sources, supply ramping, matrix conditionin
+g, convergence options, and debugging support.
+\end_layout
+
+\begin_layout Paragraph
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Subsection
+XSPICE Syntax Extensions
+\end_layout
+
+\begin_layout Standard
+In the preceding discussion, SPICE3C1 syntax was reviewed, and those features
+ of SPICE3C1 that are specifically supported by the XSPICE simulator were
+ enumerated.
+ In addition to these features, there exist extensions to the SPICE3C1 capabilit
+ies that provide much more flexibility in describing and simulating a circuit.
+ The following sections describe these capabilities, as well as the syntax
+ required to make use of them
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Paragraph
+3.3.2.3.6 Convergence Debugging Support 
+\end_layout
+
+\begin_layout Standard
+When a simulation is failing to converge, the simulator can be asked to
+ return convergence diagnostic information that may be useful in identifying
+ the areas of the circuit in which convergence problems are occurring.
+ When running the simulator with the ATESSE SI, these messages are included
+ in the simulator text output.
+ When running through the Nutmeg user interface, these messages are written
+ directly to the terminal.
+\end_layout
+
+\begin_layout Paragraph
+3.3.2.3.7 Digital Nodes 
+\end_layout
+
+\begin_layout Standard
+Support is included for digital nodes that are simulated by an event-driven
+ algorithm.
+ Because the event-driven algorithm is faster than the standard SPICE matrix
+ solution algorithm, and because all 
+\begin_inset Quotes eld
+\end_inset
+
+digital
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+real
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+int
+\begin_inset Quotes erd
+\end_inset
+
+ and User-Defined Node types make use of the event-driven algorithm, reduced
+ simulation time for circuits that include these models can be anticipated
+ compared to simulation of the same circuit using analog code models and
+ nodes.
+\end_layout
+
+\begin_layout Paragraph
+3.3.2.3.8 User-Defined Nodes 
+\end_layout
+
+\begin_layout Standard
+Support is provided for User Defined Nodes that operate with the event-driven
+ algorithm.
+ These nodes allow the passing of arbitrary data structures among models.
+ The real and integer node types supplied with XSPICE are actually predefined
+ User-Defined Node types.
+\end_layout
+
+\begin_layout Chapter
+Code Model Data TypeDefinitions
+\end_layout
+
+\begin_layout Standard
+There are three data types which you can incorporate into a model and which
+ have already been used extensively in the code model library included with
+ the simulator.
+ These are detailed below:
+\end_layout
+
+\begin_layout Paragraph
+Boolean_t 
+\end_layout
+
+\begin_layout Standard
+The Boolean type is an enumerated type which can take on values of FALSE
+ (integer value 0) or TRUE (integer value 1).
+ Alternative names for these enumerations are MIF FALSE and MIF TRUE, respective
+ly.
+\end_layout
+
+\begin_layout Paragraph
+Complex_t 
+\end_layout
+
+\begin_layout Standard
+The Complex type is a structure composed of two double values.
+ The first of these is the .real type, and the second is the .imag type.
+ Typically these values are accessed as shown:
+\end_layout
+
+\begin_layout Standard
+For complex value 
+\begin_inset Quotes eld
+\end_inset
+
+data
+\begin_inset Quotes erd
+\end_inset
+
+, the real portion is 
+\begin_inset Quotes eld
+\end_inset
+
+data.real
+\begin_inset Quotes erd
+\end_inset
+
+, and the imaginary portion is 
+\begin_inset Quotes eld
+\end_inset
+
+data.imag
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Paragraph
+Digital_State_t 
+\end_layout
+
+\begin_layout Standard
+The Digital State type is an enumerated value which can be either ZERO (integer
+ value 0), ONE (integer value 1), or UNKNOWN (integer value 2).
+\end_layout
+
+\begin_layout Paragraph
+Digital_Strength_t 
+\end_layout
+
+\begin_layout Standard
+The Digital Strength type is an enumerated value which can be either STRONG
+ (integer value 0), RESISTIVE (integer value 1), HI IMPEDANCE (integer value
+ 2) or UNDETERMINED (integer value 3).
+\end_layout
+
+\begin_layout Paragraph
+Digital_t 
+\end_layout
+
+\begin_layout Standard
+The Digital type is a composite of the Digital_State_t and Digital_Strength_t
+ enumerated datatypes.
+ The actual variable names within the Digital type are .state and .strength
+ and are accessed as shown below:
+\end_layout
+
+\begin_layout Standard
+For Digital_t value 
+\begin_inset Quotes eld
+\end_inset
+
+data
+\begin_inset Quotes erd
+\end_inset
+
+, the state portion is 
+\begin_inset Quotes eld
+\end_inset
+
+data.state
+\begin_inset Quotes erd
+\end_inset
+
+, and the strength portion is 
+\begin_inset Quotes eld
+\end_inset
+
+data.strength
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Chapter
+Example circuits
+\end_layout
+
+\begin_layout Section
 Amplifier with XSPICE model 
 \begin_inset Quotes eld
 \end_inset
@@ -60559,6 +62430,40 @@ An equally important use of code models is in creating models for circuits
  Another example of code model use is shown in the next example where a
  complete sampled-data system is simulated using XSPICE analog, digital,
  and User-Defined Node types simultaneously.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/Example_Circuit_C3.gif
+	width 100line%
+
+\end_inset
+
+
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Example Circuit C3
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subparagraph
@@ -61578,1724 +63483,6 @@ ngspice 6 -> quit
 
 \begin_layout Standard
 So long.
-\end_layout
-
-\begin_layout Chapter
-\begin_inset CommandInset label
-LatexCommand label
-name "cha:Notes"
-
-\end_inset
-
-Notes
-\end_layout
-
-\begin_layout Section
-Glossary
-\end_layout
-
-\begin_layout Description
-card A logical SPICE input line.
- A card may be extended through the use of the 
-\begin_inset Quotes eld
-\end_inset
-
-+
-\begin_inset Quotes erd
-\end_inset
-
- sign in SPICE, thereby allowing it to take up multiple lines in a SPICE
- deck.
-\end_layout
-
-\begin_layout Description
-code model A model of a device, function, component, etc.
- which is based solely on a C programming language-based function.
- In addition to the code models included with the XSPICE simulator, you
- can use code models that you develop for circuit modeling.
-\end_layout
-
-\begin_layout Description
-deck A collection of SPICE cards which together specify all input information
- required in order to perform an analysis.
- A 
-\begin_inset Quotes eld
-\end_inset
-
-deck
-\begin_inset Quotes erd
-\end_inset
-
- of 
-\begin_inset Quotes eld
-\end_inset
-
-cards
-\begin_inset Quotes erd
-\end_inset
-
- will in fact be contained within a file on the host computer system.
-\end_layout
-
-\begin_layout Description
-element 
-\series bold
-card
-\series default
- A single, logical line in an XSPICE circuit description deck which describes
- a circuit element.
- Circuit elements are connected to each other to form circuits (e.g., a logical
- card which describes a resistor, such as R1 2 0 10K, is an element card).
-\end_layout
-
-\begin_layout Description
-instance A unique occurrence of a circuit element.
- See 
-\begin_inset Quotes eld
-\end_inset
-
-element card
-\begin_inset Quotes erd
-\end_inset
-
-, in which the instance 
-\begin_inset Quotes eld
-\end_inset
-
-R1
-\begin_inset Quotes erd
-\end_inset
-
- is specified as a unique element (instance) in a hypothetical circuit descripti
-on.
-\end_layout
-
-\begin_layout Description
-macro A macro, in the context of this document, refers to a Clanguage macro
- which supports the construction of userdefined models by simplifying input/outp
-ut and parameterpassing operations within the Model Definition File.
-\end_layout
-
-\begin_layout Description
-.mod Refers to the Model Definition File.
- The file suffix reflects the filename of the model definition file: cfunc.mod.
-\end_layout
-
-\begin_layout Description
-.model Refers to a model card associated with an element card in XSPICE.
- A model card allows for data defining an instance to be conveniently located
- in the XSPICE deck such that the general layout of the elements is more
- readable.
-\end_layout
-
-\begin_layout Description
-Nutmeg The SPICE3C1 default post-processor.
- This provides a simple stand-alone simulator interface which can be used
- with the ATESSE simulator (see referenced documents section for additional
- information on Nutmeg).
-\end_layout
-
-\begin_layout Description
-subcircuit A 
-\begin_inset Quotes eld
-\end_inset
-
-device
-\begin_inset Quotes erd
-\end_inset
-
- within an XSPICE deck which is defined in terms of a group of element cards
- and which can be referenced in other parts of the XSPICE deck through element
- cards.
-\end_layout
-
-\begin_layout Section
-Acronyms and Abbreviations
-\end_layout
-
-\begin_layout Description
-ATE Automatic Test Equipment 
-\end_layout
-
-\begin_layout Description
-ATESSE Automatic Test Equipment Software Support Environment 
-\end_layout
-
-\begin_layout Description
-CAE Computer-Aided Engineering 
-\end_layout
-
-\begin_layout Description
-CCCS Current Controlled Current Source.
- In some cases, this is abbreviated ICIS.
-\end_layout
-
-\begin_layout Description
-CCVS Current Controlled Voltage Source.
- Also abbreviated as ICVS.
-\end_layout
-
-\begin_layout Description
-CSCI Computer Software Configuration Item 
-\end_layout
-
-\begin_layout Description
-FET Field Effect Transistor 
-\end_layout
-
-\begin_layout Description
-IDD Interface Design Document 
-\end_layout
-
-\begin_layout Description
-IFS Refers to the Interface Specification File.
- The abbreviation reflects the filename of the Interface Specification File:
- ifspec.ifs.
-\end_layout
-
-\begin_layout Description
-MNA Modified Nodal Analysis 
-\end_layout
-
-\begin_layout Description
-MOSFET Metal Oxide Semiconductor Field Effect Transistor 
-\end_layout
-
-\begin_layout Description
-PWL Piece-Wise Linear 
-\end_layout
-
-\begin_layout Description
-RAM Random Access Memory 
-\end_layout
-
-\begin_layout Description
-ROM Read Only Memory 
-\end_layout
-
-\begin_layout Description
-SDD Software Design Document 
-\end_layout
-
-\begin_layout Description
-SI Simulator Interface 
-\end_layout
-
-\begin_layout Description
-SIM The ATESSE Version 2.0 Simulator
-\end_layout
-
-\begin_layout Description
-SPICE Simulation Program with Integrated Circuit Emphasis.
- This program was developed at the University of California at Berkeley.
-\end_layout
-
-\begin_layout Description
-SPICE3 Version 3 of SPICE.
- 
-\end_layout
-
-\begin_layout Description
-SRS Software Requirements Specification 
-\end_layout
-
-\begin_layout Description
-SUM Software User's Manual 
-\end_layout
-
-\begin_layout Description
-UCB University of California at Berkeley 
-\end_layout
-
-\begin_layout Description
-UDN User-Defined Node(s) 
-\end_layout
-
-\begin_layout Description
-VCCS Voltage Controlled Current Source.
- This is also sometimes abbreviated as VCIS.
-\end_layout
-
-\begin_layout Description
-VCIS Voltage Controlled Current Source.
- 
-\end_layout
-
-\begin_layout Description
-VCVS Voltage Controlled Voltage Source 
-\end_layout
-
-\begin_layout Description
-XSPICE Extended SPICE; synonymous with the ATESSE Version 2.0 Simulator.
-\end_layout
-
-\begin_layout Chapter
-materiale di appoggio
-\end_layout
-
-\begin_layout Section
-Transistors and Diodes
-\end_layout
-
-\begin_layout Standard
-The area factor used on the diode, BJT, JFET, and MESFET devices determines
- the number of equivalent parallel devices of a specified model.
- The affected parameters are marked with an asterisk under the heading 
-\begin_inset Quotes eld
-\end_inset
-
-area
-\begin_inset Quotes erd
-\end_inset
-
- in the model descriptions below.
- Several geometric factors associated with the channel and the drain and
- source diffusions can be specified on the MOSFET device line.
-\end_layout
-
-\begin_layout Standard
-Two different forms of initial conditions may be specified for some devices.
- The first form is included to improve the dc convergence for circuits that
- contain more than one stable state.
- If a device is specified 
-\family typewriter
-\series bold
-OFF
-\family default
-\series default
-, the dc operating point is determined with the terminal voltages for that
- device set to zero.
- After convergence is obtained, the program continues to iterate to obtain
- the exact value for the terminal voltages.
- If a circuit has more than one dc stable state, the 
-\family typewriter
-\series bold
-OFF
-\family default
-\series default
- option can be used to force the solution to correspond to a desired state.
- If a device is specified 
-\family typewriter
-\series bold
-OFF
-\family default
-\series default
- when in reality the device is conducting, the program still obtains the
- correct solution (assuming the solutions converge) but more iterations
- are required since the program must independently converge to two separate
- solutions.
- The 
-\family typewriter
-.NODESET
-\family default
- control line serves a similar purpose as the 
-\family typewriter
-\series bold
-OFF
-\family default
-\series default
- option.
- The 
-\family typewriter
-.NODESET
-\family default
- option is easier to apply and is the preferred means to aid convergence.
- The second form of initial conditions are specified for use with the transient
- analysis.
- These are true 
-\begin_inset Quotes eld
-\end_inset
-
-initial conditions
-\begin_inset Quotes erd
-\end_inset
-
- as opposed to the convergence aids above.
- See the description of the 
-\family typewriter
-.IC
-\family default
- control line and the 
-\family typewriter
-.TRAN
-\family default
- control line for a detailed explanation of initial conditions.
-\end_layout
-
-\begin_layout Part
-XSPICE Software User's Manual
-\end_layout
-
-\begin_layout Subsection
-The XSPICE Code Model Subsystem 
-\end_layout
-
-\begin_layout Standard
-The second major component of XSPICE, the Code Model Subsystem, provides
- the tools needed to model the various parts of your system.
- While SPICE3 is targeted primarily at integrated circuit (IC) analysis,
- XSPICE includes features to model and simulate boardlevel and system-level
- designs as well.
- The Code Model Subsystem is central to this new capability, providing XSPICE
- with an extensive set of models to use in designs and allowing you to add
- your own models to this model set.
-\end_layout
-
-\begin_layout Standard
-The SPICE3 simulator at the core of XSPICE includes built-in models for
- discrete components commonly found within integrated circuits.
- These 
-\begin_inset Quotes eld
-\end_inset
-
-model primitives
-\begin_inset Quotes erd
-\end_inset
-
- include components such as resistors, capacitors, diodes, and transistors.
- The XSPICE Code Model Subsystem extends this set of primitives in two ways.
- First, it provides a library of over 40 additional primitives, including
- summers, integrators, digital gates, controlled oscillators, s-domain transfer
- functions, and digital state machines.
- Second, it provides a set of programming utilities to make it easy for
- you to create your own models by writing them in the C programming language.
-\end_layout
-
-\begin_layout Standard
-
-\end_layout
-
-\begin_layout Subsection
-XSPICE Top-Level Diagram
-\end_layout
-
-\begin_layout Standard
-A top-level diagram of the XSPICE system outlined in the paragraphs above
- is shown in Figure 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cap:XSPICE-Top-Level-Diagram"
-
-\end_inset
-
-.
- The XSPICE Simulator is made up of the SPICE3 core, the event-driven algorithm,
- circuit description syntax parser extensions, code model device routines,
- the Nutmeg user interface, and interprocess communications code used to
- integrate XSPICE with the ATESSE SI.
- The XSPICE Code Model Subsystem consists of the Code Model Toolkit, the
- Code Model Library, the Node Type Library, and interfaces to User-Defined
- Code Models and to User-Defined Node Types.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Float figure
-wide false
-sideways false
-status open
-
-\begin_layout Plain Layout
-\begin_inset Graphics
-	filename ../XSPICE_Top_Level_Diagram.eps
-	width 100line%
-	keepAspectRatio
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Caption
-
-\begin_layout Plain Layout
-\begin_inset CommandInset label
-LatexCommand label
-name "cap:XSPICE-Top-Level-Diagram"
-
-\end_inset
-
-XSPICE Top-Level Diagram
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Chapter
-\begin_inset CommandInset label
-LatexCommand label
-name "cha:Execution-Procedures"
-
-\end_inset
-
-Execution Procedures 
-\end_layout
-
-\begin_layout Standard
-This chapter covers operation of the XSPICE simulator and the Code Model
- Subsystem.
- It begins with background material on simulation and modeling and then
- discusses the analysis modes supported in XSPICE and the circuit description
- syntax used for modeling.
- Detailed descriptions of the predefined Code Models and Node Types provided
- in the XSPICE libraries are also included.
-\end_layout
-
-\begin_layout Section
-Simulation and Modeling Overview
-\end_layout
-
-\begin_layout Standard
-This section introduces the concepts of circuit simulation and modeling.
- It is intended primarily for users who have little or no previous experience
- with circuit simulators, and also for those who have not used circuit simulator
-s recently.
- However, experienced SPICE users may wish to scan the material presented
- here since it provides background for the capabilities of XSPICE's new
- Code Model and User-Defined Node capabilities.
-\end_layout
-
-\begin_layout Standard
-
-\end_layout
-
-\begin_layout Subsection
-Describing the Circuit 
-\end_layout
-
-\begin_layout Standard
-This section provides an overview of the circuit description syntax expected
- by the XSPICE simulator.
-\end_layout
-
-\begin_layout Standard
-If you are using the ATESSE SI user interface to the simulator, you do not
- need to create these circuit descriptions yourself.
- The ATESSE SI will automatically create a circuit description from your
- schematic and other information entered through menu selections.
- However, a general understanding of circuit description syntax will still
- be helpful to you should you encounter problems with your circuit and need
- to examine the simulator's error messages, or should you wish to develop
- your own models.
-\end_layout
-
-\begin_layout Standard
-If you are using the Nutmeg user interface, this section will introduce
- you to the creation of circuit description input files.
-\end_layout
-
-\begin_layout Standard
-In either case, note that this material is presented in an overview form.
- Details of circuit description syntax are given later in this chapter and
- in the references.
-\end_layout
-
-\begin_layout Subsubsection
-Example Circuit Description Input
-\end_layout
-
-\begin_layout Standard
-Although different SPICE-based simulators may include various enhancements
- to the basic version from the University of California at Berkeley, most
- use a similar approach in describing circuits.
- This approach involves capturing the information present in a circuit schematic
- in the form of a text file that follows a defined format.
- This format requires the assignment of alphanumeric identifiers to each
- circuit node, the assignment of component identifiers to each circuit device,
- and the definition of the significant parameters for each device.
- For example, the circuit description below shows the equivalent input file
- for the circuit shown in Figure
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cap:Example-Circuit-1"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-Small Signal Amplifier 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-* 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*This circuit simulates a simple small signal amplifier.
- 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-* 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-Vin          Input 0                    0 SIN(0 .1 500Hz)
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-R_source     Input Amp_In               100 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-C1           Amp_In 0                   1uF 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-R_Amp_Input  Amp_In 0                   1MEG 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-E1           (Amp:Out 0) (Amp_In 0)    -10 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-R_Load       Amp_Out 0                  1000
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-* 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.Tran 1.0u 0.01 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-* 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.end
-\end_layout
-
-\begin_layout Standard
-\begin_inset Float figure
-wide false
-sideways false
-status open
-
-\begin_layout Plain Layout
-\begin_inset Graphics
-	filename ../Example_Circuit_1.epsi
-	clip
-	rotateAngle 270
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Caption
-
-\begin_layout Plain Layout
-\begin_inset CommandInset label
-LatexCommand label
-name "cap:Example-Circuit-1"
-
-\end_inset
-
-Example Circuit 1
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-This file exhibits many of the most important properties common to all SPICE
- circuit description files including the following:
-\end_layout
-
-\begin_layout Itemize
-The first line of the file is always interpreted as the title of the circuit.
- The title may consist of any text string.
-\end_layout
-
-\begin_layout Itemize
-Lines which provide user comments, but no circuit information, are begun
- by an asterisk.
-\end_layout
-
-\begin_layout Itemize
-A circuit device is specified by a device name, followed by the node(s)
- to which it is connected, and then by any required parameter information.
-\end_layout
-
-\begin_layout Itemize
-The first character of a device name tells the simulator what kind of device
- it is (e.g.
- R = resistor, C = capacitor, E = voltage controlled voltage source).
-\end_layout
-
-\begin_layout Itemize
-Nodes may be labeled with any alphanumeric identifier.
- The only specific labelling requirement is that 0 must be used for ground.
-\end_layout
-
-\begin_layout Itemize
-A line that begins with a dot is a 
-\begin_inset Quotes eld
-\end_inset
-
-control directive
-\begin_inset Quotes erd
-\end_inset
-
-.
- Control directives are used most frequently for specifying the type of
- analysis the simulator is to carry out.
-\end_layout
-
-\begin_layout Itemize
-An 
-\begin_inset Quotes eld
-\end_inset
-
-.end
-\begin_inset Quotes erd
-\end_inset
-
- statement must be included at the end of the file.
-\end_layout
-
-\begin_layout Itemize
-With the exception of the Title and .end statements, the order in which the
- circuit file is defined is arbitrary.
-\end_layout
-
-\begin_layout Itemize
-All identifiers are case insensitive - the identifier `npn' is equivalent
- to `NPN' and to `nPn'.
-\end_layout
-
-\begin_layout Itemize
-Spaces and parenthesis are treated as white space.
- 
-\end_layout
-
-\begin_layout Itemize
-Long lines may be continued on a succeeding line by beginning the next line
- with a `+' in the first column.
-\end_layout
-
-\begin_layout Standard
-In this example, the title of the circuit is `Small Signal Amplifier'.
- Three comment lines are included before the actual circuit description
- begins.
- The first device in the circuit is voltage source `Vin', which is connected
- between node `Input' and `0' (ground).
- The parameters after the nodes specify that the source has an initial value
- of 0, a waveshape of `SIN', and a DC offset, amplitude, and frequency of
- 0, .1, and 500 respectively.
- The next device in the circuit is resistor `R_Source', which is connected
- between nodes `Input' and `Amp_In', with a value of 100 Ohms.
- The remaining device lines in the file are interpreted similarly.
-\end_layout
-
-\begin_layout Standard
-The control directive that begins with `.Tran' specifies that the simulator
- should carry out a simulation using the Transient analysis mode.
- In this example, the parameters to the transient analysis control directive
- specify that the maximum timestep allowed is 1 microsecond and that the
- circuit should be simulated for 0.01 seconds of circuit time.
-\end_layout
-
-\begin_layout Standard
-Other control cards are used for other analysis modes.
- For example, if a frequency response plot is desired, perhaps to determine
- the effect of the capacitor in the circuit, the following statement will
- instruct the simulator to perform a frequency analysis from 100 Hz to 10
- MHz in decade intervals with ten points per decade.
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.ac dec 10 100 10meg 
-\end_layout
-
-\begin_layout Standard
-To determine the quiescent operating point of the circuit, the following
- statement may be inserted in the file.
-\end_layout
-
-\begin_layout LyX-Code
-.op 
-\end_layout
-
-\begin_layout Standard
-A fourth analysis type supported by XSPICE is swept DC analysis.
- An example control statement for the analysis mode is
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.dc Vin -0.1 0.2 .05 
-\end_layout
-
-\begin_layout Standard
-This statement specifies a DC sweep which varies the source Vin from -100
- millivolts to +200 millivolts in steps of 50 millivolts.
-\end_layout
-
-\begin_layout Subsubsection
-Models and Subcircuits 
-\end_layout
-
-\begin_layout Standard
-The file discussed in the previous section illustrated the most basic syntax
- rules of a circuit description file.
- However, XSPICE (and other SPICE-based simulators) include many other features
- which allow for accurate modelling of semiconductor devices such as diodes
- and transistors and for grouping elements of a circuit into a macro or
- `subcircuit' description which can be reused throughout a circuit description.
- For instance, the file shown below is a representation of the schematic
- shown in Figure 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cap:Example-Circuit-2"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-Small Signal Amplifier with Limit Diodes
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*This circuit simulates a small signal amplifier
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*with a diode limiter.
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.dc Vin -1 1 .05
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-Vin       Input 0 DC            0
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-R_source  Input Amp_In        100
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-D_Neg     0 Amp_In            1n4148
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-D_Pos     Amp_In 0            1n4148
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-C1        Amp_In 0            1uF
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-X1        Amp_In 0 Amp.Out    Amplifier
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-R_Load    Amp_Out 0           1000
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-+ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-+ ibv=1.000E-04)
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.subckt Amplifier Input Common Output
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-E1        (Output Common) (Input Common) -10
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-R_Input   Input           Common 1meg
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.ends Amplifier
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.end
-\end_layout
-
-\begin_layout Standard
-\begin_inset Float figure
-wide false
-sideways false
-status open
-
-\begin_layout Plain Layout
-\begin_inset Graphics
-	filename ../Example_Circuit_2.epsi
-	scale 80
-	scaleBeforeRotation
-	clip
-	rotateAngle 270
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Caption
-
-\begin_layout Plain Layout
-\begin_inset CommandInset label
-LatexCommand label
-name "cap:Example-Circuit-2"
-
-\end_inset
-
-Example Circuit 2
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-This is the same basic circuit as in the initial example, with the addition
- of two components and some changes to the simulation file.
- The two diodes have been included to illustrate the use of device models,
- and the amplifier is implemented with a subcircuit.
- Additionally, this file shows the use of the swept DC control card.
-\end_layout
-
-\begin_layout Paragraph
-3.1.2.2.1 Device Models 
-\end_layout
-
-\begin_layout Standard
-Device models allow you to specify, when required, many of the parameters
- of the devices being simulated.
- In this example, model statements are used to define the silicon diodes.
- Electrically, the diodes serve to limit the voltage at the amplifier input
- to values between about 
-\begin_inset Formula $\pm$
-\end_inset
-
-700 millivolts.
- The diode is simulated by first declaring the 
-\begin_inset Quotes eld
-\end_inset
-
-instance
-\begin_inset Quotes erd
-\end_inset
-
- of each diode with a device statement.
- Instead of attempting to provide parameter information separately for both
- diodes, the label 
-\begin_inset Quotes eld
-\end_inset
-
-1n4148
-\begin_inset Quotes erd
-\end_inset
-
- alerts the simulator that a separate model statement is included in the
- file which provides the necessary electrical specifications for the device
- (
-\begin_inset Quotes eld
-\end_inset
-
-1n4148
-\begin_inset Quotes erd
-\end_inset
-
- is the part number for the type of diode the model is meant to simulate).
-\end_layout
-
-\begin_layout Standard
-The model statement that provides this information is:
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-+                tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-+                bv=1.000E+02 ibv=1.000E-04)
-\end_layout
-
-\begin_layout Standard
-The model statement always begins with the string 
-\begin_inset Quotes eld
-\end_inset
-
-.model
-\begin_inset Quotes erd
-\end_inset
-
- followed by an identifier and the model type (D for diode, NPN for NPN
- transistors, etc).
-\end_layout
-
-\begin_layout Standard
-The optional parameters (`is', `rs', `n', `etc.') shown in this example configure
- the simulator's mathematical model of the diode to match the specific behavior
- of a particular part (e.g.
- a 
-\begin_inset Quotes eld
-\end_inset
-
-1n4148
-\begin_inset Quotes erd
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Paragraph
-3.1.2.2.2 Subcircuits 
-\end_layout
-
-\begin_layout Standard
-In some applications, describing a device by imbedding the required elements
- in the main circuit file, as is done for the amplifier in Figure 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cap:Example-Circuit-1"
-
-\end_inset
-
-, is not desirable.
- A hierarchical approach may be taken by using subcircuits.
- An example of a subcircuit statement is shown in the second circuit file:
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-X1 Amp_In 0 Amp_Out 
-\end_layout
-
-\begin_layout Standard
-Amplifier Subcircuits are always identified by a device label beginning
- with 
-\begin_inset Quotes eld
-\end_inset
-
-X
-\begin_inset Quotes erd
-\end_inset
-
-.
- Just as with other devices, all of the connected nodes are specified.
- Notice, in this example, that three nodes are used.
- Finally, the name of the subcircuit is specified.
- Elsewhere in the circuit file, the simulator looks for a statement of the
- form:
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.subckt <Name> <Node1> <Node2> <Node3> ...
-\end_layout
-
-\begin_layout Standard
-This statement specifies that the lines that follow are part of the Amplifier
- subcircuit, and that the three nodes listed are to be treated wherever
- they occur in the subcircuit definition as referring, respectively, to
- the nodes on the main circuit from which the subcircuit was called.
- Normal device, model, and comment statements may then follow.
- The subcircuit definition is concluded with a statement of the form:
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.ends <Name>
-\end_layout
-
-\begin_layout Subsubsection
-XSPICE Code Models 
-\end_layout
-
-\begin_layout Standard
-In the previous example, the specification of the amplifier was accomplished
- by using a SPICE Voltage Controlled Voltage Source device.
- This is an idealization of the actual amplifier.
- Practical amplifiers include numerous non-ideal effects, such as offset
- error voltages and non-ideal input and output impedances.
- The accurate simulation of complex, realworld components can lead to cumbersome
- subcircuit files, long simulation run times, and difficulties in synthesizing
- the behavior to be modeled from a limited set of internal devices known
- to the simulator.
-\end_layout
-
-\begin_layout Standard
-To address these problems, XSPICE allows you to create Code Models which
- simulate complex, non-ideal effects without the need to develop a subcircuit
- design.
- For example, the following file provides simulation of the circuit in Figure
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cap:Example-Circuit-2"
-
-\end_inset
-
-, but with the subcircuit amplifier replaced with a Code Model called `Amp'
- that models several non-ideal effects including input and output impedance
- and input offset voltage.
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-Small Signal Amplifier 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-* 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*This circuit simulates a small signal amplifier 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*with a diode limiter.
- 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-* 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.dc Vin -1 1 .05 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-* 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-Vin       Input 0             DC 0 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-R_source  Input Amp_In        100 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-* 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-D_Neg 0   Amp_In              1n4148 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-D_Pos     Amp_In 0            1n4148 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-C1        Amp_In 0            1uF 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-A1        Amp_In 0 Amp_Out    Amplifier 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-R_Load    Amp_Out 0           1000 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-* 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-+ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-+ ibv=1.000E-04)
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-*
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.model Amplifier Amp (gain = -10 in_offset = 1e-3 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-+                     rin = 1meg rout = 0.4) 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-* 
-\end_layout
-
-\begin_layout LyX-Code
-
-\size small
-.end
-\end_layout
-
-\begin_layout Standard
-A statement with a device label beginning with 
-\begin_inset Quotes eld
-\end_inset
-
-A
-\begin_inset Quotes erd
-\end_inset
-
- alerts the simulator that the device uses a Code Model.
- The model statement is similar in form to the one used to specify the diode.
- The model label `Amp' directs XSPICE to use the code model with that name.
- Parameter information has been added to specify a gain of -10, an input
- offset of 1 millivolt, an input impedance of 1 meg ohm, and an output impedance
- of 0.4 ohm.
- Subsequent sections of this document detail the steps required to create
- such a Code Model and include it in the XSPICE simulator.
-\end_layout
-
-\begin_layout Subsubsection
-Node Bridge Models
-\end_layout
-
-\begin_layout Standard
-When a mixed-mode simulator is used, some method must be provided for translatin
-g data between the different simulation algorithms.
- XSPICE's Code Model support allows you to develop models that work under
- the analog simulation algorithm, the event-driven simulation algorithm,
- or both at once.
-\end_layout
-
-\begin_layout Standard
-In XSPICE, models developed for the express purpose of translating between
- the different algorithms or between different User-Defined Node types are
- called 
-\begin_inset Quotes eld
-\end_inset
-
-Node Bridge
-\begin_inset Quotes erd
-\end_inset
-
- models.
- For translations between the built-in analog and digital types, predefined
- node bridge models are included in the XSPICE Code Model Library.
-\end_layout
-
-\begin_layout Subsubsection
-Practical Model Development 
-\end_layout
-
-\begin_layout Standard
-In practice, developing models often involves using a combination of SPICE
- passive devices, device models, subcircuits, and XSPICE Code Models.
- XSPICE's Code Models may be seen as an extension to the set of device models
- offered in standard SPICE.
- The collection of over 40 predefined Code Models included with XSPICE provides
- you with an enriched set of modeling primitives with which to build subcircuit
- models.
- In general, you should first attempt to construct your models from these
- available primitives.
- This is often the quickest and easiest method.
-\end_layout
-
-\begin_layout Standard
-If you find that you cannot easily design a subcircuit to accomplish your
- goal using the available primitives, then you should turn to the code modeling
- approach.
- Because they are written in a general purpose programming language (C),
- code models enable you to simulate virtually any behavior for which you
- can develop a set of equations or algorithms.
-\end_layout
-
-\begin_layout Standard
-
-\end_layout
-
-\begin_layout Section
-Circuit Description Syntax 
-\end_layout
-
-\begin_layout Standard
-If you are using the ATESSE system, you will enter most of the information
- about a circuit through graphical means, and the ATESSE Simulator Interface
- will automatically handle the translation of the graphical schematic into
- the XSPICE simulator's circuit description input language.
- Because of this, the circuit description language used by the simulator
- will rarely be visible to you unless you are developing models or need
- to examine error messages output by the simulator.
-\end_layout
-
-\begin_layout Standard
-If you need to debug a simulation, if you are planning to develop your own
- models, or if you are using the XSPICE simulator through the Nutmeg user
- interface, you will need to become familiar with the circuit description
- language.
-\end_layout
-
-\begin_layout Standard
-The previous sections presented example circuit description input files.
- The following sections provide more detail on XSPICE circuit descriptions
- with particular emphasis on the syntax for creating and using models.
- First, the language and syntax of the SPICE3 simulator are described and
- references to additional information are given.
- Next, XSPICE extensions to the SPICE3 syntax are detailed.
- Finally, various enhancements to SPICE operation are discussed including
- polynomial sources, arbitrary phase sources, supply ramping, matrix conditionin
-g, convergence options, and debugging support.
-\end_layout
-
-\begin_layout Paragraph
-
-\end_layout
-
-\begin_layout Standard
-
-\end_layout
-
-\begin_layout Subsection
-XSPICE Syntax Extensions
-\end_layout
-
-\begin_layout Standard
-In the preceding discussion, SPICE3C1 syntax was reviewed, and those features
- of SPICE3C1 that are specifically supported by the XSPICE simulator were
- enumerated.
- In addition to these features, there exist extensions to the SPICE3C1 capabilit
-ies that provide much more flexibility in describing and simulating a circuit.
- The following sections describe these capabilities, as well as the syntax
- required to make use of them
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout Paragraph
-3.3.2.3.6 Convergence Debugging Support 
-\end_layout
-
-\begin_layout Standard
-When a simulation is failing to converge, the simulator can be asked to
- return convergence diagnostic information that may be useful in identifying
- the areas of the circuit in which convergence problems are occurring.
- When running the simulator with the ATESSE SI, these messages are included
- in the simulator text output.
- When running through the Nutmeg user interface, these messages are written
- directly to the terminal.
-\end_layout
-
-\begin_layout Paragraph
-3.3.2.3.7 Digital Nodes 
-\end_layout
-
-\begin_layout Standard
-Support is included for digital nodes that are simulated by an event-driven
- algorithm.
- Because the event-driven algorithm is faster than the standard SPICE matrix
- solution algorithm, and because all 
-\begin_inset Quotes eld
-\end_inset
-
-digital
-\begin_inset Quotes erd
-\end_inset
-
-, 
-\begin_inset Quotes eld
-\end_inset
-
-real
-\begin_inset Quotes erd
-\end_inset
-
-, 
-\begin_inset Quotes eld
-\end_inset
-
-int
-\begin_inset Quotes erd
-\end_inset
-
- and User-Defined Node types make use of the event-driven algorithm, reduced
- simulation time for circuits that include these models can be anticipated
- compared to simulation of the same circuit using analog code models and
- nodes.
-\end_layout
-
-\begin_layout Paragraph
-3.3.2.3.8 User-Defined Nodes 
-\end_layout
-
-\begin_layout Standard
-Support is provided for User Defined Nodes that operate with the event-driven
- algorithm.
- These nodes allow the passing of arbitrary data structures among models.
- The real and integer node types supplied with XSPICE are actually predefined
- User-Defined Node types.
-\end_layout
-
-\begin_layout Chapter
-Code Model Data TypeDefinitions
-\end_layout
-
-\begin_layout Standard
-There are three data types which you can incorporate into a model and which
- have already been used extensively in the code model library included with
- the simulator.
- These are detailed below:
-\end_layout
-
-\begin_layout Paragraph
-Boolean_t 
-\end_layout
-
-\begin_layout Standard
-The Boolean type is an enumerated type which can take on values of FALSE
- (integer value 0) or TRUE (integer value 1).
- Alternative names for these enumerations are MIF FALSE and MIF TRUE, respective
-ly.
-\end_layout
-
-\begin_layout Paragraph
-Complex_t 
-\end_layout
-
-\begin_layout Standard
-The Complex type is a structure composed of two double values.
- The first of these is the .real type, and the second is the .imag type.
- Typically these values are accessed as shown:
-\end_layout
-
-\begin_layout Standard
-For complex value 
-\begin_inset Quotes eld
-\end_inset
-
-data
-\begin_inset Quotes erd
-\end_inset
-
-, the real portion is 
-\begin_inset Quotes eld
-\end_inset
-
-data.real
-\begin_inset Quotes erd
-\end_inset
-
-, and the imaginary portion is 
-\begin_inset Quotes eld
-\end_inset
-
-data.imag
-\begin_inset Quotes erd
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Paragraph
-Digital_State_t 
-\end_layout
-
-\begin_layout Standard
-The Digital State type is an enumerated value which can be either ZERO (integer
- value 0), ONE (integer value 1), or UNKNOWN (integer value 2).
-\end_layout
-
-\begin_layout Paragraph
-Digital_Strength_t 
-\end_layout
-
-\begin_layout Standard
-The Digital Strength type is an enumerated value which can be either STRONG
- (integer value 0), RESISTIVE (integer value 1), HI IMPEDANCE (integer value
- 2) or UNDETERMINED (integer value 3).
-\end_layout
-
-\begin_layout Paragraph
-Digital_t 
-\end_layout
-
-\begin_layout Standard
-The Digital type is a composite of the Digital_State_t and Digital_Strength_t
- enumerated datatypes.
- The actual variable names within the Digital type are .state and .strength
- and are accessed as shown below:
-\end_layout
-
-\begin_layout Standard
-For Digital_t value 
-\begin_inset Quotes eld
-\end_inset
-
-data
-\begin_inset Quotes erd
-\end_inset
-
-, the state portion is 
-\begin_inset Quotes eld
-\end_inset
-
-data.state
-\begin_inset Quotes erd
-\end_inset
-
-, and the strength portion is 
-\begin_inset Quotes eld
-\end_inset
-
-data.strength
-\begin_inset Quotes erd
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Chapter
-
-\end_layout
-
-\begin_layout Standard
-
-\end_layout
-
-\begin_layout Standard
-XSPICE Simulator Software User's Manual
-\end_layout
-
-\begin_layout Standard
-Index
-\end_layout
-
-\begin_layout Standard
-
 \end_layout
 
 \begin_layout Standard
@@ -75815,6 +76002,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Graphics
 	filename Images/CIDER_Conc_profile1.gif
+	width 100line%
 
 \end_inset
 
@@ -75873,6 +76061,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Graphics
 	filename Images/CIDER_Conc_profile2.gif
+	width 100line%
 
 \end_inset
 
