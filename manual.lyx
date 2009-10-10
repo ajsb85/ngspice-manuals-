@@ -47,7 +47,7 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version rework-20
+Version 20
 \end_layout
 
 \begin_layout Author
@@ -68,7 +68,7 @@ Status
 \begin_layout Standard
 This manual is a work in progress.
  Some todos are listed in the following.
- More is probably needed.
+ More is surely needed.
  You are invited to report bugs, missing items, wrongly described items,
  bad English stile etc.
 \end_layout
@@ -94,7 +94,7 @@ Run and test the examples
 \end_layout
 
 \begin_layout Enumerate
-Update Chapter 
+Update all chapters
 \end_layout
 
 \begin_layout Subsection*
@@ -105,6 +105,10 @@ Update Chapter
 \end_layout
 
 \begin_layout Section*
+Copyrights
+\end_layout
+
+\begin_layout Subsection*
 Spice documentation copyright
 \end_layout
 
@@ -142,7 +146,7 @@ IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR
  ENHANCEMENTS, OR MODIFICATIONS.
 \end_layout
 
-\begin_layout Section*
+\begin_layout Subsection*
 XSPICE SOFTWARE USER'S MANUAL copyright
 \end_layout
 
@@ -159,7 +163,7 @@ This material may be reproduced by or for the U.S.
  1988)
 \end_layout
 
-\begin_layout Section*
+\begin_layout Subsection*
 ADD CIDER COPY MATERIAL
 \end_layout
 
@@ -48074,6 +48078,315 @@ ov1
  line) should be set to period/100.0 (or less for very high-Q circuits).
 \end_layout
 
+\begin_layout Subsection
+.MEAS: Measurements after Op, Ac and Transient Analysis
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result TRIG trig_variable VAL=val <TD=td> <CROSS=#
+ | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST> <TRIG AT=time> TARG
+ targ_variable VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST>
+ <FALL=#|FALL=LAST> <TRIG AT=time>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result WHEN out_variable=val<TD=td> <FROM=val> <TO=val>
+ <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result WHEN out_variable=out_variable2  <TD=td> <FROM=val>
+ <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result FIND out_variable WHEN out_variable2=val <TD=td>
+ <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST
+>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result FIND out_variable WHEN out_variable2=out_variable3
+  <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result FIND out_variable AT=val <FROM=val> <TO=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result {AVG|MIN|MAX|PP|RMS} out_variable <TD=td> <FROM=val>
+ <TO=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result INTEG<RAL> out_variable <TD=td> <FROM=val> <TO=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable <TD=td> <FROM=val>
+ <TO=val> <AT=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable <TD=td> <FROM=val>
+ <TO=val> <AT=val>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.meas tran inv_delay2 trig v(in) val='vp/2' td=1n fall=1 targ v(out) val='vp/2'
+ rise=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran test_data1 trig AT = 1n targ v(out) val='vp/2' rise=3 .meas tran
+ out_slew trig v(out) val='0.2*vp' rise=2 targ v(out) val='0.8*vp' rise=2
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran delay_chk param='(inv_delay < 100ps) ? 1 : 0' 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran skew when v(out)=0.6 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran skew2 when v(out)=skew_meas 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran skew3 when v(out)=skew_meas fall=2 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran skew4 when v(out)=skew_meas fall=LAST 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran skew5 FIND v(out) AT=2n 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran v0_min  min i(v0) from='dfall' to='dfall+period' 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran v0_avg avg i(v0) from='dfall' to='dfall+period' 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran v0_integ integ i(v0) from='dfall' to='dfall+period' .meas tran
+ v0_rms rms i(v0) from='dfall' to='dfall+period'
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas dc is_at FIND i(vs) AT=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas dc is_max max i(vs) from=0 to=3.5 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas dc vds_at when i(vs)=0.01
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_at FIND v(out) AT=1MEG 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_atd FIND vdb(out) AT=1MEG 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_max max v(out) from=1k to=10MEG 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac freq_at when v(out)=0.1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_diff trig v(out) val=0.1 rise=1 targ v(out) val=0.1 fall=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac fixed_diff trig AT = 10k targ v(out) val=0.1 rise=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_avg  avg   v(out)  from=10k to=1MEG 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_integ integ v(out) from=20k to=500k 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac freq_at2 when v(out)=0.1 fall=LAST 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac bw_chk param='(vout_diff < 100k) ? 1 : 0' 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_rms rms v(out) from=10 to=1G
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The 
+\family typewriter
+.meas<ure>
+\family default
+ line controls whether ngspice performs a measurement after a operating
+ point, ac or transient analysis.
+ 
+\family typewriter
+\series bold
+Description
+\end_layout
+
 \begin_layout Chapter
 Interactive Interpreter
 \end_layout
@@ -63512,7 +63825,7 @@ Compilation notes
 \end_layout
 
 \begin_layout Section
-XSPICE System Requirements 
+NGSPICE System Requirements 
 \end_layout
 
 \begin_layout Standard
@@ -63523,127 +63836,6 @@ This appendix lists hardware and software requirements for installing and
  for installation instructions.
  Also, please refer to the Release Notes for any addendums to the requirements
  specified here since later releases may differ in some respects.
-\end_layout
-
-\begin_layout Standard
-XSPICE was developed on HP/Apollo DN series and 400 series workstations
- under BSD 4.3 UNIX and X11R3.
- The software has also been successfully compiled on Sun workstations that
- satisfied the following requirements:
-\end_layout
-
-\begin_layout Itemize
-32 bit processor.
-\end_layout
-
-\begin_layout Itemize
-Approximately 50 Mbytes of free disk space.
-\end_layout
-
-\begin_layout Itemize
-4 Mbytes of random access memory.
- 
-\end_layout
-
-\begin_layout Itemize
-BSD 4.3 compatible UNIX operating system with Bourne shell and "sed" stream
- editor installed.
-\end_layout
-
-\begin_layout Itemize
-X Window System release 11, revision 3 or 4 with Athena Widgets.
- 
-\end_layout
-
-\begin_layout Itemize
-ANSI compatible C compiler.
-\end_layout
-
-\begin_layout Standard
-A 32 bit processor is required to support 4 byte integers and pointer arithmetic.
- To date, the code has been compiled only for Motorola 68000 based machines
- but should work with other processors as well.
-\end_layout
-
-\begin_layout Standard
-The distribution software is approximately 15 Mbytes in size before compilation.
- Allowing for 50 Mbytes of free space should provide sufficient room for
- compiled object files and linked executables.
- More disk space will be required if you intend to run large simulations
- that generate large volumes of results data.
-\end_layout
-
-\begin_layout Standard
-On HP/Apollo workstations running Domain OS 10.3, the linked XSPICE executable
- is approximately 2 Mbytes in size with all predefined code models and node
- types included and with no debugging information included (
-\begin_inset Quotes eld
-\end_inset
-
--g
-\begin_inset Quotes erd
-\end_inset
-
- compile option not used).
- Allowing for 4 Mbytes of random access memory should provide sufficient
- room for the executable to run and to allocate dynamic memory for results
- data without excessive paging.
- More memory may be required on some machines depending on the space required
- by the machine's operating system.
-\end_layout
-
-\begin_layout Standard
-Some of the header files used in the simulator code are BSD UNIX specific.
- Therefore, you will need to compile the software in a BSD 4.3 compatible
- environment.
- Bourne shell compatible scripts and the UNIX 
-\begin_inset Quotes eld
-\end_inset
-
-sed
-\begin_inset Quotes erd
-\end_inset
-
- editor are used in parts of the Code Model Toolkit.
-\end_layout
-
-\begin_layout Standard
-The Nutmeg user interface requires X11 X-Windows support for certain files/comma
-nds including the help system and plotting of results data.
- The code has been successfully compiled under X11R3 and X11R4.
- The optional Athena Widget Set must be installed on your machine.
- This may not be provided by default on some systems (e.g.
- Sun workstations).
-\end_layout
-
-\begin_layout Standard
-Much of the code in XSPICE uses the type-checking features and generic (void)
- pointers of ANSI C.
- Therefore, you must use an ANSI compatible C compiler to compile the code.
- Certain workstations (e.g.
- Sun machines) do not provide an ANSI C compiler by default.
- If you do not have an ANSI C compatible compiler, you may wish to acquire
- a copy of the GNU C compiler (
-\begin_inset Quotes eld
-\end_inset
-
-gcc
-\begin_inset Quotes erd
-\end_inset
-
-).
- XSPICE has been successfully compiled with gcc version 1.59 and above.
- Earlier versions of gcc may not work due to problems with copying of structures
- in assignment statements.
-\end_layout
-
-\begin_layout Standard
-If you neeed to compile spice, this appendix describes the procedure you
- have to follow.
- Ngspice uses GNU Autoconf suite to resolve platform specific issue.
- Autoconf will do most of the job, but there are some dicision you have
- to take, to get the desidered result.
- 
 \end_layout
 
 \begin_layout Section*
@@ -63900,7 +64092,7 @@ CVS nightly snapshot
 \end_layout
 
 \begin_layout Enumerate
-Anonoymous CVS
+Anonymous CVS
 \end_layout
 
 \begin_layout Standard
