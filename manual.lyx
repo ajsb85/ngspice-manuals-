@@ -62546,8 +62546,7 @@ status open
 
 \begin_layout Plain Layout
 
-* the transistor amplifier circuit in spice3.deck.
-  
+A transistor amplifier circuit  
 \end_layout
 
 \begin_layout Plain Layout
@@ -62592,12 +62591,12 @@ rzin in 0 19.35k
 
 \begin_layout Plain Layout
 
-aamp in aout gain.block  
+aamp in aout gain_block  
 \end_layout
 
 \begin_layout Plain Layout
 
-.model gain.block gain (gain = -3.9 out_offset = 7.003)  
+.model gain_block gain (gain = -3.9 out_offset = 7.003)  
 \end_layout
 
 \begin_layout Plain Layout
@@ -62641,11 +62640,11 @@ Notice the component "aamp".
  All XSPICE code model devices begin with the letter "a" to distinguish
  them from other SPICE3 devices.
  The actual code model used is referenced through a user-defined identifier
- at the end of the line - in this case"gain block".
+ at the end of the line - in this case"gain_block".
  The type of code model used and its parameters appear on the associated
  .model card.
  In this example, the gain has been specified as -3.9 to approximate the
- gain of the transistor amplifier, and the output offset (out offset) has
+ gain of the transistor amplifier, and the output offset (out_offset) has
  been set to 7.003 according to the DC bias point information obtained from
  the DC analysis in Example 1.
 \end_layout
@@ -62674,7 +62673,7 @@ To simulate this circuit, copy the file xspice.deck from the directory /usr/loca
 \end_layout
 
 \begin_layout LyX-Code
-$ cp /usr/local/xspice-1-0/lib/sim/examples/xspice.deck xspice.deck 
+$ cp /examples/xspice_c2.cir xspice_c2.cir
 \end_layout
 
 \begin_layout Standard
@@ -62682,7 +62681,7 @@ Invoke the simulator on this circuit:
 \end_layout
 
 \begin_layout LyX-Code
-$ ngspice xspice.deck 
+$ ngspice xspice_c2.cir 
 \end_layout
 
 \begin_layout Standard
@@ -62739,6 +62738,10 @@ Using the "rusage" command, you can verify that this abstract model of the
 
 \begin_layout Section
 XSPICE advanced usage
+\end_layout
+
+\begin_layout Subsection
+Circuit example C3
 \end_layout
 
 \begin_layout Standard
@@ -62921,7 +62924,7 @@ abridge1 [1] [enable] atod
 
 \begin_layout Plain Layout
 
-.model atod adc.bridge 
+.model atod adc_bridge 
 \end_layout
 
 \begin_layout Plain Layout
@@ -62936,7 +62939,7 @@ aclk [enable clk] clk nand
 
 \begin_layout Plain Layout
 
-.model nand d.nand (rise.delay=1e-5 fall.delay=1e-5) 
+.model nand d_nand (rise_delay=1e-5 fall_delay=1e-5) 
 \end_layout
 
 \begin_layout Plain Layout
@@ -62946,37 +62949,22 @@ aclk [enable clk] clk nand
 
 \begin_layout Plain Layout
 
-adiv2 div2.out clk NULL NULL NULL div2.out dff 
+adiv2 div2_out clk NULL NULL NULL div2_out dff 
 \end_layout
 
 \begin_layout Plain Layout
 
-adiv4 div4.out div2.out NULL NULL NULL div4.out dff
+adiv4 div4_out div2_out NULL NULL NULL div4_out dff
 \end_layout
 
 \begin_layout Plain Layout
 
-adiv8 div8.out div4.out NULL NULL NULL div8.out dff 
+adiv8 div8_out div4_out NULL NULL NULL div8_out dff 
 \end_layout
 
 \begin_layout Plain Layout
 
-.model dff d.dff 
-\end_layout
-
-\begin_layout Plain Layout
-
-* 
-\end_layout
-
-\begin_layout Plain Layout
-
-abridge2 div8.out enable filt.in node.bridge2 
-\end_layout
-
-\begin_layout Plain Layout
-
-.model node.bridge2 d.to.real (zero=-1 one=1) 
+.model dff d_dff 
 \end_layout
 
 \begin_layout Plain Layout
@@ -62986,7 +62974,12 @@ abridge2 div8.out enable filt.in node.bridge2
 
 \begin_layout Plain Layout
 
-xfilter filt.in clk filt.out dig.filter 
+abridge2 div8_out enable filt_in node_bridge2 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model node_bridge2 d_to_real (zero=-1 one=1) 
 \end_layout
 
 \begin_layout Plain Layout
@@ -62996,12 +62989,7 @@ xfilter filt.in clk filt.out dig.filter
 
 \begin_layout Plain Layout
 
-abridge3 filt.out a.out node.bridge3 
-\end_layout
-
-\begin_layout Plain Layout
-
-.model node.bridge3 real.to.v 
+xfilter filt_in clk filt_out dig_filter 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63011,7 +62999,12 @@ abridge3 filt.out a.out node.bridge3
 
 \begin_layout Plain Layout
 
-rlpf1 a.out oa.minus 10k 
+abridge3 filt_out a_out node_bridge3 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model node_bridge3 real_to_v 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63021,7 +63014,7 @@ rlpf1 a.out oa.minus 10k
 
 \begin_layout Plain Layout
 
-xlpf 0 oa.minus lpf.out opamp 
+rlpf1 a_out oa_minus 10k 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63031,12 +63024,22 @@ xlpf 0 oa.minus lpf.out opamp
 
 \begin_layout Plain Layout
 
-rlpf2 oa.minus lpf.out 10k 
+xlpf 0 oa_minus lpf_out opamp 
 \end_layout
 
 \begin_layout Plain Layout
 
-clpf lpf.out oa.minus 0.01uF 
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+rlpf2 oa_minus lpf_out 10k 
+\end_layout
+
+\begin_layout Plain Layout
+
+clpf lpf_out oa_minus 0.01uF 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63051,7 +63054,7 @@ clpf lpf.out oa.minus 0.01uF
 
 \begin_layout Plain Layout
 
-.subckt dig.filter filt.in clk filt.out 
+.subckt dig_filter filt_in clk filt_out 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63061,47 +63064,47 @@ clpf lpf.out oa.minus 0.01uF
 
 \begin_layout Plain Layout
 
-.model n0 real.gain (gain=1.0) 
+.model n0 real_gain (gain=1.0) 
 \end_layout
 
 \begin_layout Plain Layout
 
-.model n1 real.gain (gain=2.0) 
+.model n1 real_gain (gain=2.0) 
 \end_layout
 
 \begin_layout Plain Layout
 
-.model n2 real.gain (gain=1.0) 
+.model n2 real_gain (gain=1.0) 
 \end_layout
 
 \begin_layout Plain Layout
 
-.model g1 real.gain (gain=0.125) 
+.model g1 real_gain (gain=0.125) 
 \end_layout
 
 \begin_layout Plain Layout
 
-.model zm1 real.delay 
+.model zm1 real_delay 
 \end_layout
 
 \begin_layout Plain Layout
 
-.model d0a real.gain (gain=-0.75) 
+.model d0a real_gain (gain=-0.75) 
 \end_layout
 
 \begin_layout Plain Layout
 
-.model d1a real.gain (gain=0.5625) 
+.model d1a real_gain (gain=0.5625) 
 \end_layout
 
 \begin_layout Plain Layout
 
-.model d0b real.gain (gain=-0.3438) 
+.model d0b real_gain (gain=-0.3438) 
 \end_layout
 
 \begin_layout Plain Layout
 
-.model d1b real.gain (gain=1.0) 
+.model d1b real_gain (gain=1.0) 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63111,17 +63114,17 @@ clpf lpf.out oa.minus 0.01uF
 
 \begin_layout Plain Layout
 
-an0a filt.in x0a n0 
+an0a filt_in x0a n0 
 \end_layout
 
 \begin_layout Plain Layout
 
-an1a filt.in x1a n1 
+an1a filt_in x1a n1 
 \end_layout
 
 \begin_layout Plain Layout
 
-an2a filt.in x2a n2 
+an2a filt_in x2a n2 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63161,12 +63164,12 @@ ad1a x2a x1a d1a
 
 \begin_layout Plain Layout
 
-az2a x2a filt1.out g1 
+az2a x2a filt1_out g1 
 \end_layout
 
 \begin_layout Plain Layout
 
-az3a filt1.out clk filt2.in zm1 
+az3a filt1_out clk filt2_in zm1 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63176,17 +63179,17 @@ az3a filt1.out clk filt2.in zm1
 
 \begin_layout Plain Layout
 
-an0b filt2.in x0b n0 
+an0b filt2_in x0b n0 
 \end_layout
 
 \begin_layout Plain Layout
 
-an1b filt2.in x1b n1 
+an1b filt2_in x1b n1 
 \end_layout
 
 \begin_layout Plain Layout
 
-an2b filt2.in x2b n2 
+an2b filt2_in x2b n2 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63226,7 +63229,7 @@ ad1 x2b x1b d1b
 
 \begin_layout Plain Layout
 
-az2b x2b clk filt.out zm1 
+az2b x2b clk filt_out zm1 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63236,7 +63239,7 @@ az2b x2b clk filt.out zm1
 
 \begin_layout Plain Layout
 
-.ends dig.filter 
+.ends dig_filter 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63271,12 +63274,12 @@ a1 %vd (plus minus) outint lim
 
 \begin_layout Plain Layout
 
-.model lim limit (out.lower.limit = -12 out.upper.limit = 12 
+.model lim limit (out_lower_limit = -12 out_upper_limit = 12 
 \end_layout
 
 \begin_layout Plain Layout
 
-+ fraction = true limit.range = 0.2 gain=300e3) 
++ fraction = true limit_range = 0.2 gain=300e3) 
 \end_layout
 
 \begin_layout Plain Layout
@@ -63339,10 +63342,10 @@ This circuit is a high-level design of a sampled-data filter.
 The divide-by-8 and enable waveforms are converted by the instance "abridge2"
  to the format required by the User-Defined Node type "real", which expected
  real-valued data.
- The output of this instance on node "filt in" is a real valued square wave
+ The output of this instance on node "filt_in" is a real valued square wave
  which oscillates between values of -1 and 1.
- Note that the associated code model "d to real" is not part of the standard
- XSPICE code model library but will be built later in this example.
+ Note that the associated code model "d_to_real" is not part of the original
+ XSPICE code model library but has been added later to ngspice.
 \end_layout
 
 \begin_layout Standard
@@ -63350,24 +63353,34 @@ This signal is then passed through subcircuit "xfilter" which contains a
  digital lowpass filter clocked by node "clk".
  The result of passing this squarewave through the digital lowpass filter
  is the production of a sampled sine wave (the filter passes only the fundamenta
-l of the squarewave input) on node "filt out".
- This signal is then converted back to SPICE analog data on node "a out"
+l of the squarewave input) on node "filt_out".
+ This signal is then converted back to SPICE analog data on node "a_out"
  by node bridge instance "abridge3".
 \end_layout
 
 \begin_layout Standard
 The resulting analog waveform is then passed through an opamp-based lowpass
  analog filter constructed around subcircuit "xlpf" to produce the final
- output at analog node "lpf out".
+ output at analog node "lpf_out".
+\end_layout
+
+\begin_layout Subsection
+How to create code models
 \end_layout
 
 \begin_layout Standard
-Before this circuit can be simulated, we need to construct four code models
- used in it:
+The following insruction to create the missing code models is obsolete,
+ because the code models used in the above example are part of ngspice.
+ It may be instructive however to see how to create additional code models.
 \end_layout
 
 \begin_layout Standard
-ffl d to real ffl real to v ffl real gain ffl real delay
+The four additional code models (compared to original XSPICE) used in the
+ circuit are:
+\end_layout
+
+\begin_layout Standard
+d_to_real, real_to_v, real_gain, real_delay.
 \end_layout
 
 \begin_layout Standard
@@ -63377,17 +63390,18 @@ To construct these models, we will use the XSPICE Code Model Toolkit.
 \end_layout
 
 \begin_layout Standard
-First, create the code model "d to real".
+First, create the code model "d_to_real".
  To do so, move into a directory under your user account and invoke the
  Code Model Toolkit's "mkmoddir" command:
 \end_layout
 
 \begin_layout LyX-Code
-$ mkmoddir d.to.real SPICE model name [d.to.real]: C function name [ucm.d.to.real]:
+$ mkmoddir d_to_real SPICE model name [d_to_real]: C function name [ucm_d_to_rea
+l]:
 \end_layout
 
 \begin_layout LyX-Code
-Model Directory "d.to.real" created.
+Model Directory "d_to_real" created.
  
 \end_layout
 
@@ -63398,7 +63412,7 @@ Edit files "ifspec.ifs" and "cfunc.mod" to define your model.
 
 \begin_layout Standard
 and press RETURN to accept the defaults when prompted for data.
- This creates a model directory named "d to real" and installs three files
+ This creates a model directory named "d_to_real" and installs three files
  in it - a "Makefile", an Interface Specification File, and a Model Definition
  File.
 \end_layout
@@ -63408,7 +63422,7 @@ Now move into this new directory:
 \end_layout
 
 \begin_layout LyX-Code
-$ cd d.to.real 
+$ cd d_to_real 
 \end_layout
 
 \begin_layout Standard
@@ -63463,7 +63477,7 @@ $ cd ..
 
 \begin_layout Standard
 and repeat this process for the three remaining code models required for
- the simulation (real to v, real gain, and real delay).
+ the simulation (real_to_v, real_gain, and real_delay).
  Note that the process of compiling code models is automated by the XSPICE
  Code Model Toolkit and the associated UNIX "make" command.
  Once the interface specifications and model definitions for the models
@@ -63529,19 +63543,19 @@ Add the following lines at the bottom of the file:
 \end_layout
 
 \begin_layout LyX-Code
-../d.to.real 
+../d_to_real 
 \end_layout
 
 \begin_layout LyX-Code
-../real.to.v 
+../real_to_v 
 \end_layout
 
 \begin_layout LyX-Code
-../real.gain 
+../real_gain 
 \end_layout
 
 \begin_layout LyX-Code
-../real.delay
+../real_delay
 \end_layout
 
 \begin_layout Standard
@@ -63594,14 +63608,17 @@ XSPICE simulator created.
  Type: "xspice !input deck?" to run.
 \end_layout
 
+\begin_layout Subsection
+Running example C3
+\end_layout
+
 \begin_layout Standard
 Now copy the file "mixed mode.deck" from directory /usr/local/xspice-1-0/lib/sim/
 examples into the "mysim" directory:
 \end_layout
 
 \begin_layout LyX-Code
-$ cp /usr/local/xspice-1-0/lib/sim/examples/mixed.mode.deck mixed.mode.deck
- 
+$ cp /examples/xspice_c3.cir xspice_c3.cir
 \end_layout
 
 \begin_layout Standard
@@ -63609,7 +63626,7 @@ and invoke the new simulator executable as you did in the previous examples.
 \end_layout
 
 \begin_layout LyX-Code
-$ ngspice mixed.mode.deck 
+$ ngspice xspice_c3.cir
 \end_layout
 
 \begin_layout Standard
@@ -63635,7 +63652,7 @@ Figure C.6 Nutmeg Plot of Filter Input and Output
 \end_layout
 
 \begin_layout LyX-Code
-ngspice 2 -> plot filt.in lpf.out
+ngspice 2 -> plot filt_in lpf_out
 \end_layout
 
 \begin_layout Standard
