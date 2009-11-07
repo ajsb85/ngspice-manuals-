@@ -420,8 +420,8 @@ CIDER: a mixed-level circuit and device simulator integrated into ngspice
 
 \begin_layout Itemize
 GSS: GSS TCAD is a 2D simulator developed independently from ngspice.
- The device simulator itself is free and not included into ngspice but a
- socket interface is provided.
+ The device simulator itself is free and not included into ngspice, but
+ a socket interface is provided.
  
 \end_layout
 
@@ -30156,7 +30156,7 @@ Ngspice implements xspice extensions for behavioral modeling.
  In the xspice framework this is referred as code level modeling.
  This chapter describes the predefined models available in the original
  xspice simulator.
- The istruction for writing new code models are given in appendix.
+ The instructions for writing new code models are given in appendix.
 \end_layout
 
 \begin_layout Section
@@ -31284,7 +31284,7 @@ PARAMETER_TABLE:
 
 \begin_layout Plain Layout
 
-Parameter_Name:     in.offset        gain      out.offset 
+Parameter_Name:     in_offset        gain      out_offset 
 \end_layout
 
 \begin_layout Plain Layout
@@ -31523,12 +31523,12 @@ Null_Allowed:       yes                     yes
 
 \begin_layout Plain Layout
 
-PARAMETER.TABLE: 
+PARAMETER_TABLE: 
 \end_layout
 
 \begin_layout Plain Layout
 
-Parameter.Name:     out.gain                out.offset 
+Parameter_Name:     out_gain                out_offset 
 \end_layout
 
 \begin_layout Plain Layout
@@ -31538,12 +31538,12 @@ Description:        "output gain"           "output offset"
 
 \begin_layout Plain Layout
 
-Data.Type:          real                    real 
+Data_Type:          real                    real 
 \end_layout
 
 \begin_layout Plain Layout
 
-Default.Value:      1.0                     0.0 
+Default_Value:      1.0                     0.0 
 \end_layout
 
 \begin_layout Plain Layout
@@ -31558,12 +31558,12 @@ Vector:             no                      no
 
 \begin_layout Plain Layout
 
-Vector.Bounds:      -                       - 
+Vector_Bounds:      -                       - 
 \end_layout
 
 \begin_layout Plain Layout
 
-Null.Allowed:       yes                     yes
+Null_Allowed:       yes                     yes
 \end_layout
 
 \end_inset
@@ -31904,7 +31904,7 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter.Name:     num_offset            num_gain 
+Parameter_Name:     num_offset            num_gain 
 \end_layout
 
 \begin_layout LyX-Code
@@ -31956,7 +31956,7 @@ Data_Type:          real                  real
 \end_layout
 
 \begin_layout LyX-Code
-Default.Value:      0.0                   1.0 
+Default_Value:      0.0                   1.0 
 \end_layout
 
 \begin_layout LyX-Code
@@ -32116,7 +32116,7 @@ Data_Type:          real                  real
 \end_layout
 
 \begin_layout LyX-Code
-Default.Value:      1.0                   0.0 
+Default_Value:      1.0                   0.0 
 \end_layout
 
 \begin_layout LyX-Code
@@ -32795,7 +32795,7 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter_Name:     x.array               y.array
+Parameter_Name:     x_array               y_array
 \end_layout
 
 \begin_layout LyX-Code
@@ -33270,11 +33270,11 @@ a8 3 (6 7) switch3
 \end_layout
 
 \begin_layout LyX-Code
-.model switch3 aswitch(cntl.off=0.0 cntl.on=5.0 r.off=1e6 
+.model switch3 aswitch(cntl_off=0.0 cntl_on=5.0 r_off=1e6 
 \end_layout
 
 \begin_layout LyX-Code
-+                      r.on=10.0 log=TRUE)
++                      r_on=10.0 log=TRUE)
 \end_layout
 
 \begin_layout Subsection
@@ -33535,11 +33535,11 @@ a9 3 4 vref10
 \end_layout
 
 \begin_layout LyX-Code
-.model vref10 zener(v.breakdown=10.0 i.breakdown=0.02 
+.model vref10 zener(v_breakdown=10.0 i_breakdown=0.02 
 \end_layout
 
 \begin_layout LyX-Code
-+                   r.breakdown=1.0 i.rev=1e-6 i.sat=1e-12)
++                   r_breakdown=1.0 i_rev=1e-6 i_sat=1e-12)
 \end_layout
 
 \begin_layout Subsection
@@ -34547,7 +34547,7 @@ a12 7 12 slope_gen
 \end_layout
 
 \begin_layout LyX-Code
-+                     out_lower.limit=1e-12 out_upper.limit=1e12 
++                     out_lower_limit=1e-12 out_upper_limit=1e12 
 \end_layout
 
 \begin_layout LyX-Code
@@ -34840,7 +34840,7 @@ a13 7 12 time_count
 \end_layout
 
 \begin_layout LyX-Code
-+                     limit_range=1e-9 out.ic=0.0)
++                     limit_range=1e-9 out_ic=0.0)
 \end_layout
 
 \begin_layout Subsection
@@ -35701,7 +35701,7 @@ a150 (7 0) (9 10) lcouple1
 \end_layout
 
 \begin_layout LyX-Code
-.model lcouple1 lcouple(num.turns=10.0)
+.model lcouple1 lcouple(num_turns=10.0)
 \end_layout
 
 \begin_layout Subsection
@@ -36883,23 +36883,23 @@ PARAMETER.TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter.Name: duty.cycle rise.time 
+Parameter_Name:     duty_cycle              rise_time 
 \end_layout
 
 \begin_layout LyX-Code
-Description: "duty cycle" "output rise time" 
+Description:        "duty cycle"            "output rise time" 
 \end_layout
 
 \begin_layout LyX-Code
-Data.Type: real real
+Data_Type:          real                    real
 \end_layout
 
 \begin_layout LyX-Code
-Default.Value: 0.5 1.0e-9 
+Default_Value:      0.5                     1.0e-9 
 \end_layout
 
 \begin_layout LyX-Code
-Limits: [1e-6 0.999999] - 
+Limits:             [1e-6 0.999999]         - 
 \end_layout
 
 \begin_layout LyX-Code
@@ -36907,11 +36907,11 @@ Vector: no
 \end_layout
 
 \begin_layout LyX-Code
-Vector.Bounds: - - 
+Vector_Bounds:      -                       - 
 \end_layout
 
 \begin_layout LyX-Code
-Null.Allowed: yes yes
+Null_Allowed:       yes                     yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -43169,7 +43169,7 @@ PORT_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Port Name:          in clk 
+Port Name:          in                     clk 
 \end_layout
 
 \begin_layout LyX-Code
@@ -43956,7 +43956,7 @@ a4 3 7 divider
 \end_layout
 
 \begin_layout LyX-Code
-.model divider d_fdiv(div_factor = 5 high.cycles = 3
+.model divider d_fdiv(div_factor = 5 high_cycles = 3
 \end_layout
 
 \begin_layout LyX-Code
@@ -44408,7 +44408,7 @@ a4 [3 4 5 6] [3 4 5 6] [12 13 14 15 16 17 18 19] 30 [22 23 24] ram2
 \end_layout
 
 \begin_layout LyX-Code
-.model ram2 d_ram(select.value = 2 ic = 2 read.delay = 80e-9)
+.model ram2 d_ram(select_value = 2 ic = 2 read_delay = 80e-9)
 \end_layout
 
 \begin_layout LyX-Code
@@ -62597,7 +62597,7 @@ aamp in aout gain.block
 
 \begin_layout Plain Layout
 
-.model gain.block gain (gain = -3.9 out.offset = 7.003)  
+.model gain.block gain (gain = -3.9 out_offset = 7.003)  
 \end_layout
 
 \begin_layout Plain Layout
