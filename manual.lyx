@@ -1,4 +1,4 @@
-#LyX 1.6.4 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.2 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -11038,7 +11038,7 @@ The shape of the waveform is described by the following formula:
 \begin_inset Formula \begin{equation}
 V\left(t\right)=\begin{cases}
 V0 & \mathrm{if\;0\leq t}<TD\\
-V0+VA\mathrm{e}^{\left(t-TD\right)THETA}\sin\left(2\pi FREQ\left(t+TD\right)\right) & \mathrm{if}\; TD\leq t<TSTOP\end{cases}\end{equation}
+V0+VA\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi FREQ\left(t-TD\right)\right) & \mathrm{if}\; TD\leq t<TSTOP\end{cases}\end{equation}
 
 \end_inset
 
