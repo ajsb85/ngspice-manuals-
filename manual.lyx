@@ -11416,8 +11416,8 @@ Let
 \begin_inset Formula \begin{equation}
 V\left(t\right)=\begin{cases}
 V1 & \mathrm{if}\;0\leq t<TD1,\\
-V1+V21\left(1-e^{\frac{(t-TD1)}{TAU1}}\right) & \mathrm{if}\; TD1\leq t<TD2,\\
-V1+V21\left(1-e^{\frac{(t-TD1)}{TAU1}}\right)+V12\left(1-e^{\frac{(t-TD2)}{TAU2}}\right) & \mathrm{if}\; TD2\leq t<TSTOP.\end{cases}\end{equation}
+V1+V21\left(1-e^{-\frac{(t-TD1)}{TAU1}}\right) & \mathrm{if}\; TD1\leq t<TD2,\\
+V1+V21\left(1-e^{-\frac{(t-TD1)}{TAU1}}\right)+V12\left(1-e^{-\frac{(t-TD2)}{TAU2}}\right) & \mathrm{if}\; TD2\leq t<TSTOP.\end{cases}\end{equation}
 
 \end_inset
 
