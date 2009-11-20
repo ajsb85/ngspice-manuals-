@@ -55548,9 +55548,8 @@ hcopydevtype
 plot (5)
 \family default
  format is assumed.
- Under OS Windows postscript format is assumed.
- The standard distribution currently recognizes postscript as an alternative
- output format.
+ Postscript is recognized as an alternative output format.
+ Under OS Windows postscript format is standard.
  When used in conjunction with 
 \series bold
 hcopydev
@@ -55563,12 +55562,35 @@ hcopydevtype
 \end_layout
 
 \begin_layout Description
-hcopypscolor This variable sets the color of the hardcopy output.
- If not set, black & white is assumed with different linestyles for each
- output vector plotted.
- Setting to any integer value delivers a colored plot output, with the backgroun
-d color set by the value given (0==black, 1==white, ...).
- This is tested for postscript only.
+hcopyscale This is a scaling factor for the font used in hardcopy plots
+ (between 0 and 10).
+\end_layout
+
+\begin_layout Description
+hcopywidth 
+\end_layout
+
+\begin_layout Description
+hcopyheight Sets width and height of the hardcopy plot.
+\end_layout
+
+\begin_layout Description
+hcopypscolor Sets the color of the hardcopy output.
+ If not set, black & white plotting is assumed with different linestyles
+ for each output vector plotted.
+ Setting to any valid color integer value yields a colored plot background
+ (0: black 1: white, others see below) and colored solid lines.
+ This is valid for postscript only.
+\end_layout
+
+\begin_layout Description
+hcopypstxcolor This variable sets the color of the text in the postscript
+ hardcopy output.
+ If not set, black is assumed on white background, white on black background.
+ Valid colors are 0: black 1: white 2: red 3: blue 4: orange 5: green 6:
+ pink 7: brown 8: khaki 9: plum 10: orchid 11: violet 12: maroon 13: turqoise
+ 14: sienna 15: coral 16: cyan 17: magenta 18: gray for smith grid 19: gray
+ for smith grid 20: gray for normal grid
 \end_layout
 
 \begin_layout Description
