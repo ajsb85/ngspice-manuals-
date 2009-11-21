@@ -3,7 +3,7 @@
 \begin_document
 \begin_header
 \textclass book
-\use_default_options false
+\use_default_options true
 \language english
 \inputencoding auto
 \font_roman default
@@ -20,14 +20,21 @@
 \spacing single
 \use_hyperref false
 \papersize a4paper
-\use_geometry false
+\use_geometry true
 \use_amsmath 1
 \use_esint 1
 \cite_engine basic
 \use_bibtopic false
 \paperorientation portrait
-\secnumdepth 3
-\tocdepth 3
+\leftmargin 2.5cm
+\topmargin 2cm
+\rightmargin 3.5cm
+\bottommargin 3cm
+\headheight 3cm
+\headsep 1cm
+\footskip 2cm
+\secnumdepth 2
+\tocdepth 2
 \paragraph_separation indent
 \defskip medskip
 \quotes_language english
@@ -48475,7 +48482,7 @@ Options are:
 <lyxtabular version="3" rows="12" columns="2">
 <features>
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
+<column alignment="left" valignment="top" width="10cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
@@ -49079,10 +49086,10 @@ The following functions are available:
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="23" columns="2">
+<lyxtabular version="3" rows="29" columns="2">
 <features>
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
+<column alignment="left" valignment="top" width="10cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
@@ -49117,7 +49124,7 @@ mag(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Magnitude of vector.
+Magnitude of vector (same as abs).
 \end_layout
 
 \end_inset
@@ -49297,7 +49304,7 @@ abs(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-The absolute value of vector.
+The absolute value of vector (same as mag).
 \end_layout
 
 \end_inset
@@ -49471,6 +49478,48 @@ The result is a scalar (a length 1 vector) that is the mean of the elements
 \begin_inset Text
 
 \begin_layout Plain Layout
+avg(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The average of a vector.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+group_delay(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Calculates the group delay -dphase[rad]/dw[rad/s] of a vector with complex
+ frequency values.
+ Returns a vector of real values with type 'time'.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 vector(number)
 \end_layout
 
@@ -49484,6 +49533,26 @@ The result is a vector of length number, with elements 0, 1, ...
  number - 1.
  If number is a vector then just the first element is taken, and if it isn't
  an integer then the floor of the magnitude is used.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+unitvec(number)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The result is a vector of length number, all elements have value 1.
 \end_layout
 
 \end_inset
@@ -49533,7 +49602,7 @@ tion.
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -49542,7 +49611,7 @@ deriv(vector)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -49551,6 +49620,66 @@ Calculates the derivative of the given vector.
  not produce satisfactory results (particularly with iterated differentiation).
  The implementation only calculates the derivative with respect to the real
  component of that vector's scale.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+vecd(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+vecmin(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns the value of the vector element with maximum value.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+vecmax(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns the value of the vector element with minimum value.
 \end_layout
 
 \end_inset
