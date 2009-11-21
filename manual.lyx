@@ -9380,7 +9380,7 @@ The switch model allows an almost ideal switch to be described in ngspice.
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="6cm">
 <column alignment="center" valignment="top" width="0">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
@@ -12350,15 +12350,11 @@ Polynomial Source Compatibility
 \end_layout
 
 \begin_layout Standard
-Dependent polynomial sources available in SPICE2G6 (the version of UCB SPICE
- on which the ATESSE Version 1.0 system was built) are fully supported in
- the XSPICE.
+Dependent polynomial sources available in SPICE2G6 are fully supported in
+ ngspice using the XSPICE extension.
  Dependent polynomial sources are not supported in SPICE3 but were reinstated
  in XSPICE to allow existing third party models to be incorporated readily
  into XSPICE.
- Polynomial source syntax is also supported for compatibility with the previous
- version of ATESSE to allow circuit descriptions written for that system
- or for the SPICE2G6 simulator to operate in XSPICE.
  The form used to specify these sources is shown in Table 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -12947,6 +12943,51 @@ Non-linear inductors are similar.
 
 \end_layout
 
+\begin_layout Standard
+The B source may contain a piece-wise linear extension:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example: pwl
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Btest 1 0 I = pwl(v(1), -4,0, -2,2, 2,-2, 4,0)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+The same is possible for voltages.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Chapter
 Transmission Lines
 \end_layout
@@ -13263,7 +13304,7 @@ The uniform RLC/RC/LC/RG transmission line model (referred to as the LTRA
 <lyxtabular version="3" rows="16" columns="5">
 <features>
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="5cm">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -15652,7 +15693,7 @@ Junction capacitance parameters
 <lyxtabular version="3" rows="10" columns="6">
 <features>
 <column alignment="left" valignment="top" width="0">
-<column alignment="left" valignment="top" width="0">
+<column alignment="left" valignment="top" width="6cm">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -18176,7 +18217,7 @@ Modified Gummel-Poon BJT Parameters
 <lyxtabular version="3" rows="52" columns="6">
 <features>
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
+<column alignment="left" valignment="top" width="6cm">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -21456,7 +21497,7 @@ b
 <lyxtabular version="3" rows="15" columns="6">
 <features>
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="6cm">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -30388,8 +30429,12 @@ AXXXXXXX <%v,%i,%vd,%id,%g,%gd,%h,%hd, or %d>
 
 \begin_layout Plain Layout
 
-+ <[> <~><%v,%i,%vd,%id,%g,%gd,%h,%hd, or %d><NIN1 or +NIN1 -NIN1 or "null">
- 
++ <[> <~><%v,%i,%vd,%id,%g,%gd,%h,%hd, or %d> 
+\end_layout
+
+\begin_layout Plain Layout
+
++ <NIN1 or +NIN1 -NIN1 or "null"> 
 \end_layout
 
 \begin_layout Plain Layout
@@ -30426,7 +30471,12 @@ AXXXXXXX <%v,%i,%vd,%id,%g,%gd,%h,%hd, or %d>
 
 \begin_layout Plain Layout
 
-.MODEL MODELNAME MODELTYPE + <( PARAMNAME1= <[> VAL1 <VAL2...
+.MODEL MODELNAME MODELTYPE 
+\end_layout
+
+\begin_layout Plain Layout
+
++ <( PARAMNAME1= <[> VAL1 <VAL2...
  <]>> PARAMNAME2..>)>
 \end_layout
 
@@ -47649,10 +47699,10 @@ prtype
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="2" columns="2">
+<lyxtabular version="3" rows="3" columns="2">
 <features>
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="10cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
@@ -47687,10 +47737,25 @@ with spice2, the following five additional values can be accessed for
 
 \begin_layout Plain Layout
 the ac analysis by replacing the "V" in V(N1,N2) with:
-\begin_inset VSpace defskip
+\end_layout
+
 \end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
 
+\begin_layout Plain Layout
 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="2">
 <features>
@@ -47777,7 +47842,7 @@ Phase
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -47786,7 +47851,7 @@ VDB
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -47807,7 +47872,7 @@ VDB
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -47816,7 +47881,7 @@ I(VXXXXXXX)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -47825,20 +47890,10 @@ specifies the current flowing in the independent voltage source named
 
 \begin_layout Plain Layout
 VXXXXXXX.
- Positive current flows from the positive node, through the
-\end_layout
-
-\begin_layout Plain Layout
-source, to the negative node.
- For the ac analysis, the corresponding
-\end_layout
-
-\begin_layout Plain Layout
-replacements for the letter I may be made in the same way as described
-\end_layout
-
-\begin_layout Plain Layout
-for voltage outputs.
+ Positive current flows from the positive node, through the source, to the
+ negative node.
+ (Not yet implemented: For the ac analysis, the corresponding replacements
+ for the letter I may be made in the same way as described for voltage outputs.)
 \end_layout
 
 \end_inset
@@ -49124,7 +49179,7 @@ mag(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Magnitude of vector (same as abs).
+Magnitude of vector (same as abs(vector)).
 \end_layout
 
 \end_inset
@@ -49507,9 +49562,11 @@ group_delay(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Calculates the group delay -dphase[rad]/dw[rad/s] of a vector with complex
- frequency values.
- Returns a vector of real values with type 'time'.
+Calculates the group delay -dphase[rad]/dω[rad/s].
+ Input is the complex vector of a system transfer function versus frequency,
+ resembling damping and phase per frequency value.
+ Output is a vector of group delay values (real values of delay times) versus
+ frequency.
 \end_layout
 
 \end_inset
@@ -49552,7 +49609,7 @@ unitvec(number)
 \begin_inset Text
 
 \begin_layout Plain Layout
-The result is a vector of length number, all elements have value 1.
+The result is a vector of length number, all elements having a value 1.
 \end_layout
 
 \end_inset
@@ -49639,7 +49696,7 @@ vecd(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Compute the differential of a vector.
 \end_layout
 
 \end_inset
@@ -57801,6 +57858,7 @@ status open
 
 \begin_layout Plain Layout
 \begin_inset listings
+lstparams "breaklines=true"
 inline false
 status open
 
@@ -57943,6 +58001,7 @@ status open
 
 \begin_layout Plain Layout
 \begin_inset listings
+lstparams "breaklines=true"
 inline false
 status open
 
@@ -57967,7 +58026,8 @@ status open
 
 \begin_layout Plain Layout
 
-# Temperature simulation often crashes Comment it out...
+# Temperature simulation often crashes.
+ Comment it out...
 \end_layout
 
 \begin_layout Plain Layout
@@ -58040,6 +58100,7 @@ status open
 
 \begin_layout Plain Layout
 \begin_inset listings
+lstparams "breaklines=true"
 inline false
 status open
 
@@ -58125,6 +58186,7 @@ status open
 
 \begin_layout Plain Layout
 \begin_inset listings
+lstparams "breaklines=true"
 inline false
 status open
 
@@ -58163,6 +58225,7 @@ status open
 
 \begin_layout Plain Layout
 \begin_inset listings
+lstparams "breaklines=true"
 inline false
 status open
 
@@ -58259,6 +58322,7 @@ status open
 
 \begin_layout Plain Layout
 \begin_inset listings
+lstparams "breaklines=true"
 inline false
 status open
 
@@ -58307,6 +58371,7 @@ status open
 
 \begin_layout Plain Layout
 \begin_inset listings
+lstparams "breaklines=true"
 inline false
 status open
 
@@ -68341,7 +68406,7 @@ status open
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
-<column alignment="left" valignment="top" width="0">
+<column alignment="left" valignment="top" width="6cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
@@ -71062,7 +71127,7 @@ status open
 <features>
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
-<column alignment="left" valignment="top" width="0">
+<column alignment="left" valignment="top" width="6.5cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
