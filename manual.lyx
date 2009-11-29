@@ -319,7 +319,7 @@ Nota per paolo: vedere come si può includere il file di testo con la lista
  degli autori incolonnati.
 \end_layout
 
-\begin_layout Section
+\begin_layout Section*
 XSPICE Acknowledgments 
 \end_layout
 
@@ -56488,6 +56488,321 @@ be a comment, otherwise NGSPICE may create an empty circuit.
 
 \begin_layout Standard
 Files specified on the command line are read before .spiceinit is read.
+\end_layout
+
+\begin_layout Chapter
+Graphical User Interface
+\end_layout
+
+\begin_layout Section
+MS Windows
+\end_layout
+
+\begin_layout Standard
+If compiled properly (e.g.
+ using the --with-windows flag for ./configure under MINGW), ngspice for
+ Windows offers a simple graphical user interface.
+ If you run the sample input file given below, you will get an output as
+ shown in fig.
+ 16.1.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Input file:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+*****Single NMOS Transistor For BSIM3V3.1  general purpose check (Id-Vd)
+ *** 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+*** circuit description *** 
+\end_layout
+
+\begin_layout Plain Layout
+
+m1 2 1 3 0 n1 L=0.6u W=10.0u 
+\end_layout
+
+\begin_layout Plain Layout
+
+vgs 1 0 3.5  
+\end_layout
+
+\begin_layout Plain Layout
+
+vds 2 0 3.5  
+\end_layout
+
+\begin_layout Plain Layout
+
+vss 3 0 0 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+.dc vds 0 3.5 0.05 vgs 0 3.5 0.5  
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+run 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot vss#branch 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+* UCB parameters BSIM3v3.2 
+\end_layout
+
+\begin_layout Plain Layout
+
+.include ../Exam_BSIM3/Modelcards/modelcard.nmos 
+\end_layout
+
+\begin_layout Plain Layout
+
+.include ../Exam_BSIM3/Modelcards/modelcard.pmos 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+.end 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The GUI consists of an I/O port (lower window) and a graphics window, created
+ by the 
+\family typewriter
+plot 
+\family default
+command.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/ng-win-out.png
+	width 70line%
+
+\end_inset
+
+
+\begin_inset Caption
+
+\begin_layout Plain Layout
+MS Windows GUI
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Text
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Input file modification for white background:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+run 
+\end_layout
+
+\begin_layout Plain Layout
+
+* white background
+\end_layout
+
+\begin_layout Plain Layout
+
+set color0=white 
+\end_layout
+
+\begin_layout Plain Layout
+
+* black grid and text (only needed with X11, automatic with MS Win)
+\end_layout
+
+\begin_layout Plain Layout
+
+set color1=black 
+\end_layout
+
+\begin_layout Plain Layout
+
+* wider grid and plot lines
+\end_layout
+
+\begin_layout Plain Layout
+
+set xbrushwidth=2 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot vss#branch 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Text
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/ng-win-out-white.png
+	width 70line%
+
+\end_inset
+
+
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Plotting with white background
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+LINUX
 \end_layout
 
 \begin_layout Chapter
