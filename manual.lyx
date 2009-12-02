@@ -3814,8 +3814,8 @@ status open
 
 \begin_layout Plain Layout
 
-.subckt <ident> node node ...
- params: <ident>= <value> <ident>=<value>...
+.subckt <identn> node node ...
+  <ident>=<value> <ident>=<value> ...
 \end_layout
 
 \end_inset
@@ -3827,6 +3827,21 @@ status open
 Examples:
 \end_layout
 
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.subckt myfilter in out rval=100k cval=100nF
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \end_inset
 
 
@@ -3836,25 +3851,24 @@ Examples:
 
 \family typewriter
 \series bold
-node
+<identn>
 \family default
 \series default
- is an integer number or an identifier, for one of the external nodes.
- The 
-\begin_inset Quotes eld
-\end_inset
-
+ is the name of the subcircuit given by the user.
 
 \family typewriter
 \series bold
-params:
+ node
 \family default
 \series default
-
-\begin_inset Quotes erd
-\end_inset
-
- keyword introduces an optional section of the line.
+ is an integer number or an identifier, for one of the external nodes.
+ The first 
+\family typewriter
+\series bold
+<ident>=<value>
+\family default
+\series default
+ introduces an optional section of the line.
  Each 
 \family typewriter
 \series bold
@@ -3911,6 +3925,23 @@ The syntax of a subcircuit call (invocation) is:
 \end_layout
 
 \begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
 \begin_inset listings
 inline false
 status open
@@ -3918,11 +3949,43 @@ status open
 \begin_layout Plain Layout
 
 X<name> node node ...
- <ident> <value> <value>...
+ <identn> <ident>=<value> <ident>=<value> ...
 \end_layout
 
 \end_inset
 
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+X1 input output myfilter rval=1k cval=1n
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Standard
 Here 
 \family typewriter
 \series bold
@@ -3932,7 +3995,7 @@ Here
  is the symbolic name given to that instance of the subcircuit, 
 \family typewriter
 \series bold
-<ident>
+<identn>
 \family default
 \series default
  is the name of a subcircuit defined beforehand.
@@ -3969,6 +4032,117 @@ X
 \family default
  line must exactly match the number and the order of formal parameters of
  the subcircuit.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Subcircui example with parameters:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* Param-example 
+\end_layout
+
+\begin_layout Plain Layout
+
+.param amplitude= 1V
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.subckt myfilter in out rval=100k  cval=100nF 
+\end_layout
+
+\begin_layout Plain Layout
+
+Ra in p1   {2*rval} 
+\end_layout
+
+\begin_layout Plain Layout
+
+Rb p1 out  {2*rval} 
+\end_layout
+
+\begin_layout Plain Layout
+
+C1 p1 0    {2*cval} 
+\end_layout
+
+\begin_layout Plain Layout
+
+Ca in p2   {cval} 
+\end_layout
+
+\begin_layout Plain Layout
+
+Cb p2 out  {cval} 
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 p2 0    {rval} 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends myfilter
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+X1 input output myfilter rval=1k cval=1n 
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 input 0 AC {amplitude}
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+More text
 \end_layout
 
 \begin_layout Subsection
@@ -4048,6 +4222,12 @@ params:
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Syntax-of-expressions"
+
+\end_inset
+
 Syntax of expressions
 \end_layout
 
@@ -5324,6 +5504,142 @@ Comments in the style of C++ line trailers (//) are detected and erased.
 \begin_layout Standard
 Warning: this is NOT possible in embedded .control parts of a source file,
  these lines are outside of this scope.
+\end_layout
+
+\begin_layout Standard
+Now, there is some possible confusion in Spice because of multiple numerical
+ expression features.
+ The .param lines and the braces expressions (see next chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:func"
+
+\end_inset
+
+) are evaluated in the front-end, that is, just after the subcircuit expansion.
+ (Technically, the X lines are kept as comments in the expanded circuit
+ so that the actual parameters can correctly be substituted ).
+ So, after the netlist expansion and before the internal data setup, all
+ number attributes in the circuit are known constants.
+ However, there are some circuit elements in Spice which accept arithmetic
+ expressions that are NOT evaluated at this point, but only later during
+ circuit analysis.
+ These are the arbitrary current and voltage sources (B-sources, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Non-linear-Dependent-Sources"
+
+\end_inset
+
+).
+ The syntactic difference is that "compile-time" expressions are within
+ braces, but "run-time" expressions have no braces.
+ To make things more complicated, the backend language JDML also accepts
+ arithmetic/logic expressions that operate on its own scalar or vector data
+ sets (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Expressions,-Functions,-and"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+It would be desirable to have the same expression syntax, operator and function
+ set, and precedence rules, for the three contexts mentioned above.
+ In the current Numparam implementation, that goal is not yet achieved...
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:func"
+
+\end_inset
+
+func
+\end_layout
+
+\begin_layout Standard
+With this line a function may be defined.
+ The syntax of its expression is equivalent to the expression syntax from
+ the .param line (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.func <ident> { <expr> }
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.func icos(x) {cos(x) - 1}
+\end_layout
+
+\begin_layout Plain Layout
+
+.func f(x,y) {x*y}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Further explanation missing, e.g.
+ sequence of functions, where to use.
 \end_layout
 
 \begin_layout Chapter
@@ -12627,6 +12943,12 @@ Dependent Polynomial Sources
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Non-linear-Dependent-Sources"
+
+\end_inset
+
 Non-linear Dependent Sources
 \end_layout
 
@@ -48858,6 +49180,12 @@ For ngnutmeg, further arguments are taken to be data files in binary or
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Expressions,-Functions,-and"
+
+\end_inset
+
 Expressions, Functions, and Constants
 \end_layout
 
