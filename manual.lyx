@@ -15190,7 +15190,61 @@ Diode Resistance per unit length
 \end_layout
 
 \begin_layout Section
-Simple Lossy Transmission Line (kspice)
+KSPICE Lossy Transmission Lines
+\end_layout
+
+\begin_layout Standard
+Unlike SPICE3, which uses the state-based approach to simulate lossy transmissio
+n lines, KSPICE simulates lossy transmission lines and coupled multiconductor
+ line systems using the recursive convolution method.
+ The impulse response of an arbitrary transfer function can be determined
+ by deriving a recursive convolution from the Pade approximations of the
+ function.
+ We use this approach for simulating each transmission line's characteristics
+ and each multiconductor line's modal functions.
+ This method of lossy transmission line simulation has proven to give a
+ speedup of one to two orders of magnitude over SPICE3E.
+ 
+\end_layout
+
+\begin_layout Standard
+Additional Documentation Available: 
+\end_layout
+
+\begin_layout Itemize
+S.
+ Lin and E.
+ S.
+ Kuh, "Pade Approximation Applied to Transient Simulation of Lossy Coupled
+ Transmission Lines," Proc.
+ IEEE Multi-Chip Module Conference, 1992, pp.
+ 52-55.
+ $5.00 
+\end_layout
+
+\begin_layout Itemize
+S.
+ Lin, M.
+ Marek-Sadowska, and E.
+ S.
+ Kuh, "SWEC: A StepWise Equivalent Conductance Timing Simulator for CMOS
+ VLSI Circuits," European Design Automation Conf., February 1991, pp.
+ 142-148.
+ $5.00 
+\end_layout
+
+\begin_layout Itemize
+S.
+ Lin and E.
+ S.
+ Kuh, "Transient Simulation of Lossy Interconnect," Proc.
+ Design Automation Conference, Anaheim, CA, June 1992, pp.
+ 81-86.
+ $5.00 
+\end_layout
+
+\begin_layout Subsection
+Single Lossy Transmission Line (TXL)
 \end_layout
 
 \begin_layout Standard
@@ -15595,8 +15649,8 @@ no default
 
 \end_layout
 
-\begin_layout Section
-Coupled Lossy Transmission Line (kspice)
+\begin_layout Subsection
+Coupled Multiconductor Line (CPL)
 \end_layout
 
 \begin_layout Standard
