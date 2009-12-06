@@ -15219,7 +15219,6 @@ S.
  Transmission Lines," Proc.
  IEEE Multi-Chip Module Conference, 1992, pp.
  52-55.
- $5.00 
 \end_layout
 
 \begin_layout Itemize
@@ -15230,7 +15229,6 @@ S.
  Kuh, "SWEC: A StepWise Equivalent Conductance Timing Simulator for CMOS
  VLSI Circuits," European Design Automation Conf., February 1991, pp.
  142-148.
- $5.00 
 \end_layout
 
 \begin_layout Itemize
@@ -15240,7 +15238,6 @@ S.
  Kuh, "Transient Simulation of Lossy Interconnect," Proc.
  Design Automation Conference, Anaheim, CA, June 1992, pp.
  81-86.
- $5.00 
 \end_layout
 
 \begin_layout Subsection
@@ -15271,7 +15268,7 @@ status open
 
 \begin_layout Plain Layout
 
-YXXXXXXX N1 0 N2 0 yname L=LENGTH
+YXXXXXXX N1 0 N2 0 mname L=LENGTH
 \end_layout
 
 \begin_layout Plain Layout
@@ -15683,7 +15680,9 @@ status open
 
 \begin_layout Plain Layout
 
-PXXXXXXX N1 N2 0 N3 N4 0 pname
+PXXXXXXX NI1 NI2 ...
+ NIX GND1 NO1 NO2 ...
+ NOX GND2 mname len=1
 \end_layout
 
 \end_inset
@@ -15707,7 +15706,7 @@ P1 in1 in2 0 b1 b2 0 PLINE
 
 \begin_layout Plain Layout
 
-.model PLINE CPL length={len} 
+.model PLINE CPL length={Len} 
 \end_layout
 
 \begin_layout Plain Layout
@@ -15759,28 +15758,30 @@ P1 in1 in2 0 b1 b2 0 PLINE
 
 \family typewriter
 \series bold
-n1
+ni1
 \family default
 \series default
- and 
+ ...
+ 
 \family typewriter
 \series bold
-n2
+nix
 \family default
 \series default
- are the nodes at port 1; 
+ are the nodes at port 1 with gnd1; 
 \family typewriter
 \series bold
-n3
+no1
 \family default
 \series default
- and 
+ ...
+ 
 \family typewriter
 \series bold
-n4
+n
 \family default
 \series default
- are the nodes at port 2.
+ox are the nodes at port 2 with gnd2.
 \end_layout
 
 \begin_layout Standard
