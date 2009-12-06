@@ -51599,6 +51599,11 @@ Alter*: Change a device or model parameter
 \end_layout
 
 \begin_layout Standard
+Alter changes the value for a device or a specified parameter of a device
+ or model.
+\end_layout
+
+\begin_layout Standard
 \begin_inset Box Frameless
 position "t"
 hor_pos "c"
@@ -51613,6 +51618,59 @@ status open
 
 \begin_layout Plain Layout
 General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+alter dev = <expression>
+\end_layout
+
+\begin_layout Plain Layout
+
+alter dev param = <expression>
+\end_layout
+
+\begin_layout Plain Layout
+
+alter @dev[param] = <expression>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+<expression> must be real (complex isn't handled right now, integer is fine
+ though, but no strings.
+ For booleans, use 0/1.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Old style (pre 3f4):
 \end_layout
 
 \begin_layout Plain Layout
@@ -51641,17 +51699,151 @@ alter device parameter value [ parameter value ]
 \end_layout
 
 \begin_layout Standard
-Alter changes the value for a device or a specified parameter of a device
- or model.
- The first form is used by simple devices which have one principal value
- (resistors, capacitors, etc.) where the second form is for more complex
- devices (bjt's, etc.).
+Using the old style, its first form is used by simple devices which have
+ one principal value (resistors, capacitors, etc.) where the second form
+ is for more complex devices (bjt's, etc.).
  Model parameters can be changed with the second form if the name contains
  a "#".
  For specifying vectors as values, start the vector with "[", followed by
  the values in the vector, and end with "]".
  Be sure to place a space between each of the values and before and after
  the "[" and "]".
+\end_layout
+
+\begin_layout Standard
+Some examples are given below:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Examples (Spice3f4 style):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+alter vd = 0.1
+\end_layout
+
+\begin_layout Plain Layout
+
+alter vg dc = 0.6
+\end_layout
+
+\begin_layout Plain Layout
+
+alter @m1[w]= 15e-06
+\end_layout
+
+\begin_layout Plain Layout
+
+alter  @vg[sin] [ -1 1.5 2MEG ]
+\end_layout
+
+\begin_layout Plain Layout
+
+alter @Vi[pwl] = [ 0 1.2 100p 0 ] 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Altermod: Change a model parameter 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+altermod mod = <expression>
+\end_layout
+
+\begin_layout Plain Layout
+
+altermod mod param = <expression>
+\end_layout
+
+\begin_layout Plain Layout
+
+altermod @mod[param] = <expression>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+altermod m1 vth0 = 0.7
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Altermod is a version of the alter command which operates on models and
+ is used in the same manner.
 \end_layout
 
 \begin_layout Subsection
