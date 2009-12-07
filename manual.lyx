@@ -49903,6 +49903,16 @@ Run in server mode.
  This option is valid for ngspice only.
 \end_layout
 
+\begin_layout Plain Layout
+Example from the console window: 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+cat adder.cir|ngspice -s|more
+\end_layout
+
 \end_inset
 </cell>
 </row>
@@ -49936,7 +49946,7 @@ Run in interactive mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
--r rawfile (or -P rawfile)
+-r rawfile (or -R rawfile)
 \end_layout
 
 \end_inset
@@ -49958,7 +49968,7 @@ Use rawfile as the default file into which the results of the simulation
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-p
 \end_layout
 
 \end_inset
@@ -49967,7 +49977,10 @@ Use rawfile as the default file into which the results of the simulation
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Allow a program (e.g., xcircuit) to act as a GUI frontend for ngspice through
+ a pipe.
+ Thus ngspice will assume that the pipe is a tty and allows to run in interactiv
+e mode.
 \end_layout
 
 \end_inset
@@ -49978,7 +49991,7 @@ Use rawfile as the default file into which the results of the simulation
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-o outfile
 \end_layout
 
 \end_inset
@@ -49987,7 +50000,7 @@ Use rawfile as the default file into which the results of the simulation
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+All logs generated during a batch run (-b) will be saved in outfile.
 \end_layout
 
 \end_inset
@@ -49998,7 +50011,7 @@ Use rawfile as the default file into which the results of the simulation
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-h
 \end_layout
 
 \end_inset
@@ -50007,7 +50020,7 @@ Use rawfile as the default file into which the results of the simulation
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+A short help statement of the command line syntax.
 \end_layout
 
 \end_inset
@@ -50018,7 +50031,7 @@ Use rawfile as the default file into which the results of the simulation
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-v
 \end_layout
 
 \end_inset
@@ -50027,7 +50040,7 @@ Use rawfile as the default file into which the results of the simulation
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Prints a version information.
 \end_layout
 
 \end_inset
