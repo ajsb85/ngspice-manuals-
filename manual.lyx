@@ -48755,6 +48755,395 @@ uic
  is not specified.
 \end_layout
 
+\begin_layout Subsection
+.MEAS: Measurements after Op, Ac and Transient Analysis
+\end_layout
+
+\begin_layout Standard
+The .meas or .measure statement is used to analyse the output data of a tran,
+ ac, or dc simulation.
+ The command is executed immediately after the simulation has finished.
+ .meas analysis may not be used in batch mode (
+\family typewriter
+\series bold
+-b
+\family default
+\series default
+ command line option).
+ In this batch mode ngspice will write its simulation output data directly
+ to the output file.
+ The data is not kept in memory, thus is no longer available for further
+ analysis.
+ This is made to allow a very large output stream with only a relatively
+ small memory usage.
+ For .meas to be active you need to start ngspice in interactive mode, e.g.
+ by running the command 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice inputfile.
+\end_layout
+
+\begin_layout Standard
+If you need batch like operation, you may add a 
+\family typewriter
+.control ...
+ .endc
+\family default
+ section to the input file:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 1ns 1000ns
+\end_layout
+
+\begin_layout Plain Layout
+
+write outputfile data 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+and start ngspice in interactive mode.
+\end_layout
+
+\begin_layout Standard
+.meas<ure> prints a user-defined data analysis to the standard output.
+ The analysis includes propagation, delay, rise time, fall time, peak-to-peak
+ voltage, minimum or maximum voltage, the integral or derivative over a
+ specified period and several other user defined values.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result TRIG trig_variable VAL=val <TD=td> <CROSS=#
+ | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST> <TRIG AT=time> TARG
+ targ_variable VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST>
+ <FALL=#|FALL=LAST> <TRIG AT=time>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result WHEN out_variable=val<TD=td> <FROM=val> <TO=val>
+ <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result WHEN out_variable=out_variable2  <TD=td> <FROM=val>
+ <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result FIND out_variable WHEN out_variable2=val <TD=td>
+ <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST
+>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result FIND out_variable WHEN out_variable2=out_variable3
+  <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result FIND out_variable AT=val <FROM=val> <TO=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result {AVG|MIN|MAX|PP|RMS} out_variable <TD=td> <FROM=val>
+ <TO=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result INTEG<RAL> out_variable <TD=td> <FROM=val> <TO=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable <TD=td> <FROM=val>
+ <TO=val> <AT=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.meas tran inv_delay2 trig v(in) val='vp/2' td=1n fall=1 targ v(out) val='vp/2'
+ rise=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran test_data1 trig AT = 1n targ v(out) val='vp/2' rise=3 .meas tran
+ out_slew trig v(out) val='0.2*vp' rise=2 targ v(out) val='0.8*vp' rise=2
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran delay_chk param='(inv_delay < 100ps) ? 1 : 0' 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran skew when v(out)=0.6 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran skew2 when v(out)=skew_meas 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran skew3 when v(out)=skew_meas fall=2 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran skew4 when v(out)=skew_meas fall=LAST 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran skew5 FIND v(out) AT=2n 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran v0_min  min i(v0) from='dfall' to='dfall+period' 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran v0_avg avg i(v0) from='dfall' to='dfall+period' 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran v0_integ integ i(v0) from='dfall' to='dfall+period' .meas tran
+ v0_rms rms i(v0) from='dfall' to='dfall+period'
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas dc is_at FIND i(vs) AT=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas dc is_max max i(vs) from=0 to=3.5 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas dc vds_at when i(vs)=0.01
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_at FIND v(out) AT=1MEG 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_atd FIND vdb(out) AT=1MEG 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_max max v(out) from=1k to=10MEG 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac freq_at when v(out)=0.1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_diff trig v(out) val=0.1 rise=1 targ v(out) val=0.1 fall=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac fixed_diff trig AT = 10k targ v(out) val=0.1 rise=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_avg  avg   v(out)  from=10k to=1MEG 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_integ integ v(out) from=20k to=500k 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac freq_at2 when v(out)=0.1 fall=LAST 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac bw_chk param='(vout_diff < 100k) ? 1 : 0' 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_rms rms v(out) from=10 to=1G
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Section
 Batch Output
 \end_layout
@@ -49369,315 +49758,6 @@ ov1
 .tran
 \family default
  line) should be set to period/100.0 (or less for very high-Q circuits).
-\end_layout
-
-\begin_layout Subsection
-.MEAS: Measurements after Op, Ac and Transient Analysis
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-General form:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-lstparams "breaklines=true"
-inline false
-status open
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result TRIG trig_variable VAL=val <TD=td> <CROSS=#
- | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST> <TRIG AT=time> TARG
- targ_variable VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST>
- <FALL=#|FALL=LAST> <TRIG AT=time>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result WHEN out_variable=val<TD=td> <FROM=val> <TO=val>
- <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result WHEN out_variable=out_variable2  <TD=td> <FROM=val>
- <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result FIND out_variable WHEN out_variable2=val <TD=td>
- <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST
->
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result FIND out_variable WHEN out_variable2=out_variable3
-  <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result FIND out_variable AT=val <FROM=val> <TO=val>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result {AVG|MIN|MAX|PP|RMS} out_variable <TD=td> <FROM=val>
- <TO=val>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result INTEG<RAL> out_variable <TD=td> <FROM=val> <TO=val>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable <TD=td> <FROM=val>
- <TO=val> <AT=val>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable <TD=td> <FROM=val>
- <TO=val> <AT=val>
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-Examples:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-lstparams "breaklines=true"
-inline false
-status open
-
-\begin_layout Plain Layout
-
-.meas tran inv_delay2 trig v(in) val='vp/2' td=1n fall=1 targ v(out) val='vp/2'
- rise=1 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas tran test_data1 trig AT = 1n targ v(out) val='vp/2' rise=3 .meas tran
- out_slew trig v(out) val='0.2*vp' rise=2 targ v(out) val='0.8*vp' rise=2
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas tran delay_chk param='(inv_delay < 100ps) ? 1 : 0' 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas tran skew when v(out)=0.6 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas tran skew2 when v(out)=skew_meas 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas tran skew3 when v(out)=skew_meas fall=2 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas tran skew4 when v(out)=skew_meas fall=LAST 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas tran skew5 FIND v(out) AT=2n 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas tran v0_min  min i(v0) from='dfall' to='dfall+period' 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas tran v0_avg avg i(v0) from='dfall' to='dfall+period' 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas tran v0_integ integ i(v0) from='dfall' to='dfall+period' .meas tran
- v0_rms rms i(v0) from='dfall' to='dfall+period'
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas dc is_at FIND i(vs) AT=1 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas dc is_max max i(vs) from=0 to=3.5 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas dc vds_at when i(vs)=0.01
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac vout_at FIND v(out) AT=1MEG 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac vout_atd FIND vdb(out) AT=1MEG 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac vout_max max v(out) from=1k to=10MEG 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac freq_at when v(out)=0.1 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac vout_diff trig v(out) val=0.1 rise=1 targ v(out) val=0.1 fall=1 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac fixed_diff trig AT = 10k targ v(out) val=0.1 rise=1 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac vout_avg  avg   v(out)  from=10k to=1MEG 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac vout_integ integ v(out) from=20k to=500k 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac freq_at2 when v(out)=0.1 fall=LAST 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac bw_chk param='(vout_diff < 100k) ? 1 : 0' 
-\end_layout
-
-\begin_layout Plain Layout
-
-.meas ac vout_rms rms v(out) from=10 to=1G
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The 
-\family typewriter
-.meas<ure>
-\family default
- line controls whether ngspice performs a measurement after a operating
- point, ac or transient analysis.
- 
-\family typewriter
-\series bold
-Description
 \end_layout
 
 \begin_layout Chapter
