@@ -48769,6 +48769,14 @@ The .meas or .measure statement is used to analyse the output data of a tran,
 -b
 \family default
 \series default
+ command line option), if an output file (rawfile) is given at the same
+ time (
+\family typewriter
+\series bold
+-r
+\series default
+ rawfile
+\family default
  command line option).
  In this batch mode ngspice will write its simulation output data directly
  to the output file.
@@ -48776,7 +48784,16 @@ The .meas or .measure statement is used to analyse the output data of a tran,
  analysis.
  This is made to allow a very large output stream with only a relatively
  small memory usage.
- For .meas to be active you need to start ngspice in interactive mode, e.g.
+ For .meas to be active you need to run the batch mode with a 
+\family typewriter
+.plot
+\family default
+ or 
+\family typewriter
+.print
+\family default
+ command.
+ A better alternative may be to start ngspice in interactive mode, e.g.
  by running the command 
 \end_layout
 
@@ -48852,7 +48869,7 @@ and start ngspice in interactive mode.
 \end_layout
 
 \begin_layout Standard
-.meas<ure> prints a user-defined data analysis to the standard output.
+.meas<ure> then prints its user-defined data analysis to the standard output.
  The analysis includes propagation, delay, rise time, fall time, peak-to-peak
  voltage, minimum or maximum voltage, the integral or derivative over a
  specified period and several other user defined values.
@@ -54268,7 +54285,7 @@ alli
 \begin_inset Quotes erd
 \end_inset
 
- appears in the save command, all devices currents are saved.
+ appears in the save command, all device currents are saved.
 \end_layout
 
 \begin_layout Standard
@@ -54279,6 +54296,40 @@ Note: the current implementation saves only the currents of devices which
  Resistor and capacitor currents are not saved with this option.
  These deficiencies will be addressed in a later revision.
  
+\end_layout
+
+\begin_layout Standard
+Note: 
+\family typewriter
+save
+\family default
+ will not accept vectors (in contrast to 
+\family typewriter
+.save
+\family default
+).
+ Nodes have to be given for 
+\family typewriter
+<output>
+\family default
+ ! In the 
+\family typewriter
+.control ....
+ .endc
+\family default
+ section 
+\family typewriter
+save
+\family default
+ should occur before the 
+\family typewriter
+run
+\family default
+ or 
+\family typewriter
+tran
+\family default
+ command to become effective.
 \end_layout
 
 \begin_layout Subsection
