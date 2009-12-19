@@ -11368,7 +11368,7 @@ V0+VA\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi FREQ\left(t-TD\right)\ri
 
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Exponential
 \end_layout
 
@@ -11804,6 +11804,10 @@ VCLOCK 7 5 PWL(0 -7 10NS -7 11NS -3 17NS -3 18NS -7 50NS -7)
 
 \end_inset
 
+
+\end_layout
+
+\begin_layout Standard
 Each pair of values (
 \begin_inset Formula $T_{i}$
 \end_inset
@@ -13256,13 +13260,13 @@ Fx pos neg Vx 1
 
 \end_layout
 
-\begin_layout Plain Layout
-Non-linear inductors are similar.
-\end_layout
-
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Non-linear inductors are similar.
 \end_layout
 
 \begin_layout Standard
@@ -13301,13 +13305,18 @@ Btest 1 0 I = pwl(v(1), -4,0, -2,2, 2,-2, 4,0)
 
 \end_layout
 
-\begin_layout Plain Layout
-The same is possible for voltages.
-\end_layout
-
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+v(1) is ??.
+ Each pair of values following describes ??
+\end_layout
+
+\begin_layout Standard
+The same is possible for voltages.
 \end_layout
 
 \begin_layout Chapter
@@ -48981,8 +48990,46 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable <TD=td> <FROM=val>
- <TO=val> <AT=val>
+.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable AT=val
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable WHEN out_variable2=val
+    + <TD=td> 
+\end_layout
+
+\begin_layout Plain Layout
+
++ <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable 
+\end_layout
+
+\begin_layout Plain Layout
+
++ WHEN out_variable2=out_variable3
+\end_layout
+
+\begin_layout Plain Layout
+
++ <TD=td> 
+\end_layout
+
+\begin_layout Plain Layout
+
++ <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
 \end_layout
 
 \begin_layout Plain Layout
@@ -48997,6 +49044,15 @@ status open
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.MEASURE {DC|AC|TRAN} result DERIV<ATIVE>
+\family default
+ ...
+ is not yet available.
 \end_layout
 
 \begin_layout Standard
@@ -52692,7 +52748,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-How to produce the transfer characteristic of a MOS transistor:
+How compute the fft from a transient simulation output:
 \end_layout
 
 \begin_layout Plain Layout
@@ -52905,9 +52961,20 @@ hardcopy file plotargs
 \end_layout
 
 \begin_layout Standard
-Just like plot, except creates a file called file containing the plot.
- The file is an image in plot(5) format, and can be printed by either the
- plot(1) program or lpr with the -g flag.
+Just like plot, except that it creates a file called 
+\family typewriter
+file
+\family default
+ containing the plot.
+ The file is a postscript image.
+ As an alternative the plot(5) format is available by setting the hcopydevtype
+ variable to 
+\family typewriter
+\series bold
+plot5
+\family default
+\series default
+, and can be printed by either the plot(1) program or lpr with the -g flag.
 \end_layout
 
 \begin_layout Subsection
@@ -55082,7 +55149,7 @@ For ngspice: read the ngspice input file file.
 
 \begin_layout Standard
 For ngutmeg: reads commands from the file filename.
- Lines beginning with the character * are considered comments and ignored.
+ Lines beginning with the character * are considered comments and are ignored.
 \end_layout
 
 \begin_layout Subsection
@@ -57302,13 +57369,12 @@ hcopydevtype This variable specifies the type of the printer output to use
 \series bold
 hcopydevtype
 \series default
- is not set, 
+ is not set, Postscript format is assumed.
+ 
 \family typewriter
 plot (5)
 \family default
- format is assumed.
- Postscript is recognized as an alternative output format.
- Under OS Windows postscript format is standard.
+ is recognized as an alternative output format.
  When used in conjunction with 
 \series bold
 hcopydev
@@ -58254,7 +58320,49 @@ MS Windows GUI
 \end_layout
 
 \begin_layout Standard
-Text
+The ouput window displays messages issued by ngspice.
+ You may scroll the window to get more of the text.
+ The input box (white box) may be activated by a mouse click to accept any
+ of the valid ngspice commends.
+ The lower left output bar displays the actual input file.
+ ngspice progress during setup and simulation is shown in the progress window
+ (
+\begin_inset Quotes eld
+\end_inset
+
+--ready--
+\begin_inset Quotes erd
+\end_inset
+
+).
+ The Quit button allow to interrupt ngspice.
+ If ngspice is actively simulating, due to using only a single thread, this
+ interrupt has to wait until the winow is accessible from within ngspice,
+ e.g.
+ during an update of the progress window.
+ 
+\end_layout
+
+\begin_layout Standard
+In the plot window there is the upper left button, which activated a drop
+ down menue.
+ You may select to print the plot window shown (a very simple printer interface,
+ to be improved), set up any of the printers available on your computer,
+ or issue a postscript file of the actual plot window, either black&white
+ or colored.
+\end_layout
+
+\begin_layout Standard
+Insted of plotting with black background, you may set the background to
+ any other colour, preferably to 
+\begin_inset Quotes eld
+\end_inset
+
+white
+\begin_inset Quotes erd
+\end_inset
+
+ using the command shown below.
 \end_layout
 
 \begin_layout Standard
@@ -58340,10 +58448,6 @@ plot vss#branch
 \end_layout
 
 \begin_layout Standard
-Text
-\end_layout
-
-\begin_layout Standard
 \begin_inset Float figure
 placement H
 wide false
@@ -58376,6 +58480,10 @@ Plotting with white background
 
 \begin_layout Section
 LINUX
+\end_layout
+
+\begin_layout Standard
+to be written
 \end_layout
 
 \begin_layout Chapter
@@ -60699,9 +60807,13 @@ Resistor
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/Resistor.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60713,9 +60825,13 @@ Capacitor - Fixed capacitor
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/Capacitor.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60727,9 +60843,13 @@ Inductor - Fixed inductor
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/Inductor.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60741,9 +60861,13 @@ Mutual - Mutual Inductor
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/Mutual.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60759,9 +60883,13 @@ ASRC - Arbitrary source
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/ASRC.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60773,9 +60901,13 @@ Isource - Independent current source
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/Isource.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60787,9 +60919,13 @@ Vsource - Independent voltage source
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/Vsource.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60801,9 +60937,13 @@ CCCS - Current controlled current source
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/CCCS.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60815,9 +60955,13 @@ CCVS - Current controlled voltage source
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/CCVS.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60829,9 +60973,13 @@ VCCS - Voltage controlled current source
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/VCCS.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60843,9 +60991,13 @@ VCVS - Voltage controlled voltage source
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/VCVS.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60861,9 +61013,13 @@ CplLines - Simple Coupled Multiconductor Lines
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/CplLines.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60875,9 +61031,13 @@ LTRA - Lossy transmussion line
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/LTRA.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60889,9 +61049,13 @@ Tranline - Lossless transmission line
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/Tranline.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60903,9 +61067,13 @@ TransLine - Simple Lossy Transmission Line
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/TransLine.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60919,9 +61087,13 @@ URC - Uniform R.
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/URC.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60937,9 +61109,13 @@ BJT - Bipolar Junction Transistor
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/BJT.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60951,9 +61127,13 @@ BJT - Bipolar Junction Transistor Level 2
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/BJT2.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60965,9 +61145,13 @@ VBIC - Vertical Bipolar Inter-Company Model
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/VBIC.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60983,9 +61167,13 @@ MOS1 - Level 1 MOSfet model with Meyer capacitance model
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/MOS1.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -60997,9 +61185,13 @@ MOS2 - Level 2 MOSfet model with Meyer capacitance model
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/MOS2.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -61011,9 +61203,13 @@ MOS3 - Level 3 MOSfet model with Meyer capacitance model
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/MOS3.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -61025,9 +61221,13 @@ MOS6 - Level 6 MOSfet model with Meyer capacitance model
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/MOS6.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -61039,9 +61239,13 @@ MOS9 - Modified Level 3 MOSfet model
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/MOS9.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -61053,9 +61257,13 @@ BSIM1 - Berkeley Short Channel IGFET Model
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/BSIM1.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -61067,9 +61275,13 @@ BSIM2 - Berkeley Short Channel IGFET Model
 
 \begin_layout Standard
 \begin_inset CommandInset include
-LatexCommand include
+LatexCommand input
 filename "Tables/BSIM2.lyx"
 
+\end_inset
+
+
+\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -62569,6 +62781,10 @@ Q5 3 8 0 QMOD
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\begin_layout Plain Layout
+
 .SUBCKT ONEBIT 1 2 3 4 5 6
 \end_layout
 
@@ -62629,6 +62845,10 @@ X9 11 7 5 6 NAND
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\begin_layout Plain Layout
+
 .SUBCKT TWOBIT 1 2 3 4 5 6 7 8 9
 \end_layout
 
@@ -62655,6 +62875,10 @@ X2 3 4 10 6 8 9 ONEBIT
 \begin_layout Plain Layout
 
 .ENDS TWOBIT
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -62686,6 +62910,38 @@ X2 5 6 7 8 11 12 16 14 15 TWOBIT
 
 .ENDS FOURBIT
 \end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Continue 4 Bit adder :
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
 
 \begin_layout Plain Layout
 
@@ -62775,6 +63031,10 @@ RBIT3 12 0 1K
 \begin_layout Plain Layout
 
 RCOUT 13 0 1K
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -62902,10 +63162,6 @@ T2 2 0 4 0 Z0=100 TD=1NS
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Section
 
 \end_layout
 
