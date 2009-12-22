@@ -13269,8 +13269,21 @@ Fx pos neg Vx 1
 Non-linear inductors are similar.
 \end_layout
 
+\begin_layout Description
+Piecewise
+\begin_inset space ~
+\end_inset
+
+Linear
+\begin_inset space ~
+\end_inset
+
+Function: pwl
+\end_layout
+
 \begin_layout Standard
-The B source may contain a piece-wise linear extension:
+Both B source types may contain a piece-wise linear dependency of one network
+ variable:
 \end_layout
 
 \begin_layout Standard
@@ -13287,7 +13300,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Example: pwl
+Example: pwl_current
 \end_layout
 
 \begin_layout Plain Layout
@@ -13297,7 +13310,7 @@ status open
 
 \begin_layout Plain Layout
 
-Btest 1 0 I = pwl(v(1), -4,0, -2,2, 2,-2, 4,0)
+Bdio 1 0 I = pwl(v(A), 0,0, 33,10m, 100,33m, 200,50m)
 \end_layout
 
 \end_inset
@@ -13311,12 +13324,56 @@ Btest 1 0 I = pwl(v(1), -4,0, -2,2, 2,-2, 4,0)
 \end_layout
 
 \begin_layout Standard
-v(1) is ??.
- Each pair of values following describes ??
+v(A) is the independent variable x.
+ Each pair of values following describes the x,y functional relation: In
+ this example at node A voltage of 0V the current of 0A is generated - next
+ pair gives 10mA flowing from ground to node 1 at 33V on node A and so forth.
 \end_layout
 
 \begin_layout Standard
-The same is possible for voltages.
+The same is possible for voltage sources:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example: pwl_voltage
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Blimit b 0 V = pwl(v(1), -4,0, -2,2, 2,4, 4,5, 6,5)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Monotony of the independent variable in the pwl definiton is checked - nonmonoto
+nic x entries will stop the program execution.
 \end_layout
 
 \begin_layout Chapter
