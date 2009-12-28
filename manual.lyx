@@ -18674,8 +18674,7 @@ else
 
 \begin_layout Plain Layout
 \begin_inset Formula $\begin{array}{cc}
-BV_{eff}={\rm BV}-{\rm N}V_{t}\ln(\frac{IBV_{eff}}{I_{bdwn}})\\
-\end{array}$
+BV_{eff}={\rm BV}-{\rm N}V_{t}\ln(\frac{IBV_{eff}}{I_{bdwn}})\end{array}$
 \end_inset
 
  
@@ -48822,6 +48821,12 @@ uic
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.MEAS"
+
+\end_inset
+
 .MEAS: Measurements after Op, Ac and Transient Analysis
 \end_layout
 
@@ -49891,7 +49896,7 @@ ov1
 \end_layout
 
 \begin_layout Chapter
-Interactive Interpreter
+Starting ngspice
 \end_layout
 
 \begin_layout Standard
@@ -49909,20 +49914,18 @@ Ngspice consists of a simulator and a front-end for data analysis and plotting.
 \end_layout
 
 \begin_layout Standard
-Note that the raw output file is different from the data that Spice2 writes
- to the standard output, which may also be produced by ngspice with the
- "-b" command line option.
-\end_layout
-
-\begin_layout Standard
 Ngspice and ngnutmeg use the X Window System for plotting if they find the
- environment variable DISPLAY.
- Otherwise, a terminal independent interface is used.
+ environment variable DISPLAY (OS LINUX, Cygwin, BCD ...).
+ Otherwise, a terminal independent (non-graphical) interface is used.
  If you are using X on a workstation, the DISPLAY variable should already
  be set; if you want to display graphics on a system different from the
  one you are running ngspice or ngutmeg on, DISPLAY should be of the form
  "machine:0.0".
  See the appropriate documentation on the X Window System for more details.
+\end_layout
+
+\begin_layout Section
+Command line options for starting ngspice and ngnutmeg
 \end_layout
 
 \begin_layout Standard
@@ -49949,13 +49952,13 @@ status open
 
 \begin_layout Plain Layout
 
-ngspice [ -n ] [ -t term ] [ -r rawfile] [ -b ] [ -i ] [ input file ...
+ngspice [ -o logfile ] [ -r rawfile] [ -b ] [ -i ] [ input file ...
  ]
 \end_layout
 
 \begin_layout Plain Layout
 
-ngnutmeg [ - ] [ -n ] [ -t term ] [ datafile ...
+ngnutmeg [ - ] [ datafile ...
  ]
 \end_layout
 
@@ -50036,7 +50039,7 @@ Don't try to load the default data file ("rawspice.raw") if no other files
 \begin_layout Plain Layout
 Don't try to source the file ".spiceinit" upon startup.
  Normally ngspice and ngnutmeg try to find the file in the current directory,
- and if it is not found then in the user's home directory.
+ and if it is not found then in the user's home directory (obsolete).
 \end_layout
 
 \end_inset
@@ -50056,7 +50059,7 @@ Don't try to source the file ".spiceinit" upon startup.
 \begin_inset Text
 
 \begin_layout Plain Layout
-The program is being run on a terminal with mfb name term.
+The program is being run on a terminal with mfb name term (obsolete).
 \end_layout
 
 \end_inset
@@ -50201,7 +50204,7 @@ e mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
--o outfile
+-o logfile
 \end_layout
 
 \end_inset
@@ -50266,8 +50269,8 @@ Prints a version information.
 \begin_layout Standard
 Further arguments to ngspice are taken to be ngspice input files, which
  are read and saved (if running in batch mode then they are run immediately).
- Ngspice accepts most Spice2 input file, and output ascii plots, fourier
- analyses, and node printouts as specified in 
+ Ngspice accepts Spice3 (and also most Spice2) input files, and outputs
+ ascii plots, fourier analyses, and node printouts as specified in 
 \family typewriter
 .plot
 \family default
@@ -50294,21 +50297,226 @@ set width = ....
 \family typewriter
 .plot
 \family default
- card have different ranges they are not provide as much information as
- they would in Spice2.
-\end_layout
-
-\begin_layout Standard
-The output of ngspice is also much less verbose than Spice2, in that the
- only data printed is that requested by the above cards.
+ card have different ranges they do not provide as much information as they
+ do in a scalable graphics plot.
 \end_layout
 
 \begin_layout Standard
 For ngnutmeg, further arguments are taken to be data files in binary or
  ascii format (see ngsconvert(1)) which are loaded into ngnutmeg.
  If the file is in binary format, it may be only partially completed (useful
- for examining Spice2 output before the simulation is finished).
+ for examining output before the simulation is finished).
  One file may contain any number of data sets from different analyses.
+\end_layout
+
+\begin_layout Section
+Configuration file spinit
+\end_layout
+
+\begin_layout Standard
+Upon start up ngspice reads its configuration file 
+\family typewriter
+\series bold
+spinit
+\family default
+\series default
+.
+ spinit may be found in C:
+\backslash
+Spice
+\backslash
+share
+\backslash
+ngspice
+\backslash
+scripts (Windows) or /usr/local/share/ngspice/scripts (LINUX).
+ The path may be overriden by setting the environmental variable SPICE_LIB_DIR
+ to a path where /scripts will be added.
+ ngspice for Windows will also search for spinit in the directory where
+ ngspice.exe resides.
+ If spinit is not found, a warning message is issued, but ngspice will continue
+ (but of course without code models etc.).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Standard spinit contents:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* Standard ngspice init file
+\end_layout
+
+\begin_layout Plain Layout
+
+alias exit quit
+\end_layout
+
+\begin_layout Plain Layout
+
+alias acct rusage all
+\end_layout
+
+\begin_layout Plain Layout
+
+set x11lineararcs
+\end_layout
+
+\begin_layout Plain Layout
+
+*set rndseed=12
+\end_layout
+
+\begin_layout Plain Layout
+
+*set filetype=ascii
+\end_layout
+
+\begin_layout Plain Layout
+
+*set ngdebug
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+*unset brief
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+strcmp __flag $program "ngspice"
+\end_layout
+
+\begin_layout Plain Layout
+
+if $__flag = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* For SPICE2 POLYs, edit the below line to point to the location 
+\end_layout
+
+\begin_layout Plain Layout
+
+* of your codemodel.
+\end_layout
+
+\begin_layout Plain Layout
+
+ codemodel C:/Spice/lib/spice/spice2poly.cm
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* The other codemodels
+\end_layout
+
+\begin_layout Plain Layout
+
+ codemodel C:/Spice/lib/spice/analog.cm
+\end_layout
+
+\begin_layout Plain Layout
+
+ codemodel C:/Spice/lib/spice/digital.cm
+\end_layout
+
+\begin_layout Plain Layout
+
+ codemodel C:/Spice/lib/spice/xtradev.cm
+\end_layout
+
+\begin_layout Plain Layout
+
+ codemodel C:/Spice/lib/spice/xtraevt.cm
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+unset __flag
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+spinit contains a script which is run upon startup of ngspice.
+ You may find details of scripting in the next chapter.
+ Aliases (name equivalences) are set.
+ 
+\family typewriter
+set filetype=ascii
+\family default
+ will yield ascii output in the output data file (rawfile), a more compact
+ binary format is used otherwise.
+ The asterisk '*' will comment out this line.
+ If used by ngspice, spinit will then load the XSPICE code models from their
+ absolute paths.
+ You may also define relative paths here.
+
+\family typewriter
+ set ngdebug
+\family default
+ will yield a lot of additional debug output.
+ Any other contents of the script.
+ e.g.
+ plotting preferences, may be included here and started automatically by
+ ngspice.
+\end_layout
+
+\begin_layout Chapter
+Interactive Interpreter
 \end_layout
 
 \begin_layout Section
@@ -51722,6 +51930,12 @@ sourcepath
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Commands"
+
+\end_inset
+
 Commands
 \end_layout
 
@@ -52779,15 +52993,25 @@ The fft command will create a new plot consisting of the Fourier transforms
  Each vector given should be a transient analysis result, i.e.
  it should have ‘time’ as a scale, and each should have a linear equidistant
  time scale.
- Therefore linearization using the linearize command should be done before
- running fft.
+ Therefore linearization using the 
+\family typewriter
+\series bold
+linearize
+\family default
+\series default
+ command should be done before running fft.
  The Fast Fourier Transform will be computed using a window function as
  given with the specwindow variable.
  Its code is based on the FFT function provided at http://local.wasp.uwa.edu.au/~pbo
 urke/other/dft/, downloaded April 5th, 2008.
- A new plot named specx will be generated with a new vector (having the
- same name as the input vector, see command above) containing the transformed
- data.
+ A new plot named spec
+\family typewriter
+\series bold
+x
+\family default
+\series default
+ will be generated with a new vector (having the same name as the input
+ vector, see command above) containing the transformed data.
  
 \end_layout
 
@@ -52820,7 +53044,7 @@ ngspice 8 -> setplot tran1
 
 \begin_layout Plain Layout
 
-ngspice 9 -> linearize
+ngspice 9 -> linearize V(2)
 \end_layout
 
 \begin_layout Plain Layout
@@ -52849,15 +53073,46 @@ ngspice 11 -> plot mag(V(2))
 \end_layout
 
 \begin_layout Standard
-The command fft V(2) will create a new plot spec1 with vector V(2) holding
- the resulting data.
+
+\family typewriter
+Linearize
+\family default
+ will create a new vector V(2) in a new plot 
+\family typewriter
+\series bold
+tran2
+\family default
+\series default
+.
+ The command 
+\family typewriter
+fft V(2)
+\family default
+ will create a new plot 
+\family typewriter
+\series bold
+spec1
+\family default
+\series default
+ with vector V(2) holding the resulting data.
  
 \end_layout
 
 \begin_layout Standard
-The variables listed in the following table control operation of the fft
+The variables listed in the following table control operation of the 
+\family typewriter
+\series bold
+fft
+\family default
+\series default
  command.
- Each can be set with the set command before calling fft.
+ Each can be set with the set command before calling
+\family typewriter
+\series bold
+ fft
+\family default
+\series default
+.
 \end_layout
 
 \begin_layout Subparagraph
@@ -53446,6 +53701,86 @@ Loads either binary or ascii format rawfile data from the files named.
 \end_layout
 
 \begin_layout Subsection
+Meas: Mesurements on simulation data
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form (example):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+MEAS {DC|AC|TRAN} result TRIG trig_variable VAL=val <TD=td> <CROSS=# | CROSS=LAS
+T> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST> <TRIG AT=time> TARG targ_variable
+ VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+ <TRIG AT=time>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+All of the input forms found in 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.MEAS"
+
+\end_inset
+
+ may be used here with the command 
+\family typewriter
+\series bold
+meas
+\family default
+\series default
+ instead of 
+\family typewriter
+\series bold
+.meas(ure)
+\family default
+\series default
+.
+ Using meas inside the .control ...
+ .endc section offer sadditional features compared to the .meas use.
+ meas will print the resuklts as usual, but in addition will store its measureme
+nt result (typically the token 
+\family typewriter
+\series bold
+result
+\family default
+\series default
+ given in the command line) in a vector.
+ This vector may be used in following command lines of the script as an
+ input.
+ 
+\end_layout
+
+\begin_layout Subsection
 Op*: Perform an operating point analysis
 \end_layout
 
@@ -53911,7 +54246,7 @@ Resume a simulation after a stop or interruption (control-C).
 \end_layout
 
 \begin_layout Subsection
-Rms: Reset internal hash tables
+Rms: Root mean square of a vector
 \end_layout
 
 \begin_layout Standard
@@ -54345,11 +54680,6 @@ status open
 save [all | allv | alli | output ...]
 \end_layout
 
-\begin_layout Plain Layout
-
-.save [all | allv | alli | output ...]
-\end_layout
-
 \end_inset
 
 
@@ -54362,6 +54692,8 @@ save [all | allv | alli | output ...]
 
 \begin_layout Standard
 Save a set of outputs, discarding the rest.
+ Maybe used to dramatically reduce memory (RAM) requirements if only a few
+ useful nodes are saved.
  If a node has been mentioned in a save command, it appears in the working
  plot after a run has completed, or in the rawfile if ngspice is run in
  batch mode.
@@ -54432,7 +54764,7 @@ save
 .save
 \family default
 ).
- Nodes have to be given for 
+ Nodes have to be specified for 
 \family typewriter
 <output>
 \family default
@@ -54555,6 +54887,12 @@ i(vtest)
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Set:-Set-the"
+
+\end_inset
+
 Set: Set the value of a variable
 \end_layout
 
@@ -54618,7 +54956,14 @@ $word
 \end_layout
 
 \begin_layout Standard
-The variables used by nutmeg are listed in the following section.
+The variables used by nutmeg are listed in the following section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Set:-Set-the"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -55709,6 +56054,65 @@ stop after 4 when v(1) > 4 when v(2) < 2
 \end_layout
 
 \begin_layout Subsection
+Strcmp: Compare two strings
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+strcmp _flag $string1 "string2"
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The command compares two strings, either given by a variable (string1) or
+ as a string in quotes (
+\begin_inset Quotes eld
+\end_inset
+
+string2
+\begin_inset Quotes erd
+\end_inset
+
+).
+ _flag is set as an output variable to '0', if both strings are equal.
+ A value greater than zero indicates that the first character that does
+ not match has a greater value in str1 than in str2; and a value less than
+ zero indicates the opposite (like the C strcmp function).
+ 
+\end_layout
+
+\begin_layout Subsection
 Sysinfo: Print system information
 \end_layout
 
@@ -56718,6 +57122,12 @@ plot
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Control-Structures"
+
+\end_inset
+
 Control Structures
 \end_layout
 
@@ -57152,6 +57562,70 @@ If a statement of the form label word is present in the block or an enclosing
  block, control is transferred there.
  Note that if the label is at the top level, it must be before the goto
  statement (i.e, a forward goto may occur only within a block).
+ A block to just include goto on the top level may look like
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example noop block to include forward goto on top level:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+if (1)
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+goto gohere
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+label gohere 
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -57258,6 +57732,12 @@ Of course, control structures may be nested.
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Variables"
+
+\end_inset
+
 Variables
 \end_layout
 
@@ -57291,11 +57771,20 @@ set
 \end_inset
 
 .
+ You also may define new variables inside .control ...
+ .endc for later use in your user-defined script (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:SCRIPTS"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
-The variables meaningful to nutmeg which may be altered by the set command
- are:
+The predefined variables meaningful to ngspice (ngnutmeg) which may be altered
+ by the set command are:
 \end_layout
 
 \begin_layout Description
@@ -57790,7 +58279,15 @@ nosubckt Don't expand subcircuits.
 
 \begin_layout Description
 renumber Renumber input lines when an input file has .include's.
- subend The card to end subcircuits (normally
+ 
+\end_layout
+
+\begin_layout Description
+subend The card to end subcircuits (normally 
+\family typewriter
+.ends
+\family default
+).
 \end_layout
 
 \begin_layout Description
@@ -57799,7 +58296,11 @@ subinvoke The prefix to invoke subcircuits (normally
 X
 \family default
 ).
- substart The card to begin subcircuits (normally 
+ 
+\end_layout
+
+\begin_layout Description
+substart The card to begin subcircuits (normally 
 \family typewriter
 .subckt
 \family default
@@ -57807,7 +58308,164 @@ X
 \end_layout
 
 \begin_layout Section
-MISCELLANEOUS
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:SCRIPTS"
+
+\end_inset
+
+Scripts
+\end_layout
+
+\begin_layout Standard
+Expressions, functions, constants, commands, variables, vectors, and control
+ structures may be assembled into scripts within a .control ...
+ .endc section of the input file.
+ The script allows to automate a more complex ngspice behaviour: simulations
+ are performed, output data are the analysed, simulations repeated with
+ modified parameters, output vectors for plotting are assembled.
+ The ngspice scripting language is not very powerful, but easily integrated
+ into the simulation flow.
+\end_layout
+
+\begin_layout Standard
+The ngspice input file for scripting contains the usual circuit netlist,
+ modelcards, and a script, enclosed in the .control ..
+ .endc section.
+ ngspice is started in interactive mode with the input file in the command
+ line (or sourced later with the 
+\family typewriter
+\series bold
+source
+\family default
+\series default
+ command).
+ After reading the input file, the command sequence is immediately processed.
+ Variables or vectors set by previous commands may be used in commands following
+ their definition.
+ data may be stored, plotted or grouped into new vectors for additional
+ charts supporting data evaluation.
+\end_layout
+
+\begin_layout Subsection
+Variables
+\end_layout
+
+\begin_layout Standard
+Variables are defined and initialized with the 
+\family typewriter
+\series bold
+set
+\family default
+\series default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+).
+ 
+\family typewriter
+set output=10
+\family default
+ will defined the variable 
+\family typewriter
+output
+\family default
+ and set it to a (real) number 10.
+ Variables are accessible globally.
+ The values of variables may be used in commands by writing 
+\family typewriter
+$varname
+\family default
+ where the value of the variable is to appear, e.g.
+ 
+\family typewriter
+$output
+\family default
+.
+ The special variables 
+\family typewriter
+$$
+\family default
+ and 
+\family typewriter
+$<
+\family default
+ refer to the process ID of the program and a line of input which is read
+ from the terminal when the variable is evaluated, respectively.
+ If a variable has a name of the form 
+\family typewriter
+$&word
+\family default
+, then word is considered a vector (see below), and its value is taken to
+ be the value of the variable.
+ If 
+\family typewriter
+$foo
+\family default
+ is a valid variable, and is of type list, then the expression 
+\family typewriter
+$foo[low-high]
+\family default
+ represents a range of elements.
+ Either the upper index or the lower may be left out, and the reverse of
+ a list may be obtained with 
+\family typewriter
+$foo[len-0]
+\family default
+.
+ Also, the notation 
+\family typewriter
+$?foo
+\family default
+ evaluates to 1 if the variable foo is defined, 0 otherwise, and 
+\family typewriter
+$#foo
+\family default
+ evaluates to the number of elements in foo if it is a list, 1 if it is
+ a number or string, and 0 if it is a boolean variable.
+\end_layout
+
+\begin_layout Subsection
+Vectors
+\end_layout
+
+\begin_layout Subsection
+Commands
+\end_layout
+
+\begin_layout Standard
+Commands have been described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+control structures
+\end_layout
+
+\begin_layout Standard
+Control structures have been described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Control-Structures"
+
+\end_inset
+
+.
+ Some simple examples will be given below.
+\end_layout
+
+\begin_layout Section
+MISCELLANEOUS (old stuff, has to be checked for relevance)
 \end_layout
 
 \begin_layout Standard
@@ -57898,7 +58556,11 @@ subinvoke
 \series default
  is set, then it is used as the prefix that specifies instances of subcircuits,
  instead of 'x'.
- Ngnutmeg occasionally checks to see if it is getting close to running out
+ 
+\end_layout
+
+\begin_layout Standard
+Ngnutmeg occasionally checks to see if it is getting close to running out
  of space, and warns the user if this is the case.
  (This is more likely to be useful with the ngspice front end.)
 \end_layout
@@ -57990,7 +58652,7 @@ On some systems you have to respond to the -moreprompt during plot with
 \end_layout
 
 \begin_layout Section
-Bugs
+Bugs (old stuff, has to be checked for relevance)
 \end_layout
 
 \begin_layout Standard
@@ -61670,7 +62332,7 @@ This circuit is constructed entirely with SPICE3 compatible devices and
 \end_layout
 
 \begin_layout Itemize
-Invoking the simulator
+Invoking the simulator:
 \end_layout
 
 \begin_layout Itemize
@@ -61703,7 +62365,7 @@ te XSPICE features.
 
 \begin_layout Standard
 The third and final example, shown in Figure C.3, illustrates many of the
- more advanced features offered by XSPICE.
+ more advanced features offered by: XSPICE.
  This circuit is a mixed-mode design incorporating digital data, analog
  data, and User-Defined Node data together in the same simulation.
  Some of the important features illustrated include:
@@ -61734,7 +62396,7 @@ Using the "eprint" command to print event-driven data
 Throughout these examples, we assume that ngspice with XSPICE option has
  already been installed on your system and that your user account has been
  set up with the proper search path and environment variable data.
- If you experience problems, please see your system administrator for help.
+ If you experience problems, please see your system administrator for help.:
 \end_layout
 
 \begin_layout Standard
@@ -67415,7 +68077,8 @@ Start MS Visual Studio 2008 by double click onto vngspice.sln.
 
 \begin_layout Standard
 An installation tree (as provided with MINGW make install) and also used
- by vngspice is (maybe created manually): 
+ by vngspice in its current distribution is shown in the following table
+ (maybe created manually): 
 \begin_inset Float table
 wide false
 sideways false
@@ -67430,171 +68093,674 @@ Spice
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 bin
 \backslash
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngspice.exe 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 nghelp.exe 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngmakeidx.exe 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngnutmeg.exe 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 cmpp.exe 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 lib
 \backslash
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 spice
 \backslash
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 analog.cm 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 digital.cm 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 spice2poly.cm 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 extradev.cm 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 extravt.cm 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 share
 \backslash
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 info
 \backslash
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 dir 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngspice.info 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngspice.info-1
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ..
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngspice.info-10 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 man
 \backslash
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 man1
 \backslash
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngmultidec.1 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngnutmeg.1 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngsconvert.1 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngspice.1 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ng-spice-rework
 \backslash
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 helpdir
 \backslash
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngspice.idx 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ngspice.txt 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 scripts
 \backslash
  
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 ciderinit 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 devaxis 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 devload 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 setplot 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 spectrum 
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
 spinit 
 \end_layout
 
