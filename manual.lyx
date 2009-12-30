@@ -57818,12 +57818,6 @@ colorN These variables determine the colors used, if X is being run on a
 \end_layout
 
 \begin_layout Description
-combplot Plot vectors by drawing a vertical line from each point to the
- X-axis, as opposed to joining the points.
- Note that this option is subsumed in the plottype option, below.
-\end_layout
-
-\begin_layout Description
 cpdebug Print cshpar debugging information (must be com plied with the -DCPDEBUG
  flag).
  Unsupported in the current release.
@@ -58066,54 +58060,48 @@ numdgt
 \end_layout
 
 \begin_layout Description
-plottype This should be one of 
+plotstyle This should be one of 
 \family typewriter
 \series bold
-normal
+linplot
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-comb
+combplot
 \family default
 \series default
 , or 
 \family typewriter
 \series bold
-point:chars
+pointplot
 \family default
 \series default
 .
  
 \family typewriter
 \series bold
-normal
+linplot
 \family default
 \series default
 , the default, causes points to be plotted as parts of connected lines.
  
 \family typewriter
 \series bold
-comb
-\family default
-\series default
- causes a comb plot to be done (see the description of the 
-\family typewriter
-\series bold
 combplot
 \family default
 \series default
- variable above).
+ causes a comb plot to be done.
+ It plots vectors by drawing a vertical line from each point to the X-axis,
+ as opposed to joining the points.
  
 \family typewriter
 \series bold
-point
+pointplot
 \family default
 \series default
- causes each point to be plotted separately - the chars are a list of characters
- that are used for each vector plotted.
- If they are omitted then a default set is used.
+ causes each point to be plotted separately.
 \end_layout
 
 \begin_layout Description
