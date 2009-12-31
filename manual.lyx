@@ -57783,21 +57783,13 @@ reference "sec:SCRIPTS"
 \end_layout
 
 \begin_layout Standard
-The predefined variables meaningful to ngspice (ngnutmeg) which may be altered
- by the set command are:
+The following list is in alphabetical order.
+ The predefined variables meaningful to ngspice (ngnutmeg) which may be
+ altered by the set command are:
 \end_layout
 
 \begin_layout Description
-diff_abstol The absolute tolerance used by the 
-\family sans
-diff
-\family default
- command.
- 
-\end_layout
-
-\begin_layout Description
-appendwrite Append to the file when a write command is is sued, if one already
+appendwrite Append to the file when a write command is issued, if one already
  exists.
 \end_layout
 
@@ -57818,15 +57810,11 @@ colorN These variables determine the colors used, if X is being run on a
 \end_layout
 
 \begin_layout Description
-cpdebug Print cshpar debugging information (must be com plied with the -DCPDEBUG
- flag).
- Unsupported in the current release.
+cpdebug Print control debugging information.
 \end_layout
 
 \begin_layout Description
-debug If set then a lot of debugging information is printed (must be compiled
- with the -DFTEDEBUG flag).
- Unsupported in the current release.
+debug If set then a lot of debugging information is printed.
 \end_layout
 
 \begin_layout Description
@@ -57840,6 +57828,30 @@ device The name (
  and term variables.
  (If device is set to the name of a file, nutmeg dumps the graphics control
  codes into this file -- this is useful for saving plots.)
+\end_layout
+
+\begin_layout Description
+diff_abstol The relative tolerance used by the 
+\series bold
+diff
+\series default
+ command (default is 1e-12).
+\end_layout
+
+\begin_layout Description
+diff_reltol The relative tolerance used by the 
+\series bold
+diff
+\series default
+ command (default is 0.001).
+\end_layout
+
+\begin_layout Description
+diff_vntol The absolute tolerance for voltage type vectors used by the 
+\series bold
+diff
+\series default
+ command (default is 1e-6).
 \end_layout
 
 \begin_layout Description
@@ -57881,6 +57893,19 @@ gridsize If this variable is set to an integer, this number is used as the
  points).
  If the current scale isn't strictly monotonic, then this option has no
  effect.
+\end_layout
+
+\begin_layout Description
+gridstyle Sets the grid during plotting with the plot command.
+ Will be overriden by direct entry of gridstyle in the plot command.
+ A linear grid is standard for both x and y axis.
+ Allowed values are 
+\family typewriter
+\series bold
+lingrid loglog xlog ylog smith smithgrid polar nogrid
+\family default
+\series default
+.
 \end_layout
 
 \begin_layout Description
@@ -57932,11 +57957,11 @@ hcopyscale This is a scaling factor for the font used in hardcopy plots
 \end_layout
 
 \begin_layout Description
-hcopywidth 
+hcopywidth Sets width of the hardcopy plot.
 \end_layout
 
 \begin_layout Description
-hcopyheight Sets width and height of the hardcopy plot.
+hcopyheight Sets height of the hardcopy plot.
 \end_layout
 
 \begin_layout Description
@@ -57964,6 +57989,10 @@ height The length of the page for asciiplot and print col.
 
 \begin_layout Description
 history The number of events to save in the history list.
+\end_layout
+
+\begin_layout Description
+ignoreof ??
 \end_layout
 
 \begin_layout Description
@@ -58015,10 +58044,6 @@ noclobber Don't overwrite existing files when doing IO redirection.
 \begin_layout Description
 noglob Don't expand the global characters `*', `?', `[', and `]'.
  This is the default.
-\end_layout
-
-\begin_layout Description
-nogrid Don't plot a grid when graphing curves (but do label the axes).
 \end_layout
 
 \begin_layout Description
@@ -58105,6 +58130,13 @@ pointplot
 \end_layout
 
 \begin_layout Description
+pointchars Set a string as a list of characters to be used as points in
+ a point plot.
+ Standard is ox*+#abcdefhgijklmnpqrstuvwyz.
+ Characters §€ are not allowed.
+\end_layout
+
+\begin_layout Description
 polydegree The degree of the polynomial that the plot command should fit
  to the data.
  If polydegree is N, then nutmeg fits a degree N polynomial to every set
@@ -58133,14 +58165,6 @@ rawfile The default name for rawfiles created.
 \end_layout
 
 \begin_layout Description
-diff_reltol The relative tolerance used by the 
-\series bold
-diff
-\series default
- command.
-\end_layout
-
-\begin_layout Description
 remote_shell Overrides the name used for generating rspice runs (default
  is "rsh").
 \end_layout
@@ -58152,11 +58176,6 @@ rhost The machine to use for remote ngspice runs, instead of the default
 
 \begin_layout Description
 rprogram The name of the remote program to use in the rspice command.
-\end_layout
-
-\begin_layout Description
-slowplot Stop between each graph plotted and wait for the user to type return
- before continuing.
 \end_layout
 
 \begin_layout Description
@@ -58179,6 +58198,17 @@ term The mfb name of the current terminal.
 \end_layout
 
 \begin_layout Description
+ticmarks An integer value n, n tics (a small 'x') will be set on your graph.
+ (Arrangement of the tics ?)
+\end_layout
+
+\begin_layout Description
+ticlist A list of integers, e.g.
+ ( 4 14 24 ) to set tics (small 'x') on your graph.(Arrangement of the tics
+ ?)
+\end_layout
+
+\begin_layout Description
 units If this is 
 \series bold
 degrees
@@ -58193,19 +58223,6 @@ unixcom If a command isn't defined, try to execute it as a UNIX command.
 \end_layout
 
 \begin_layout Description
-verbose Be verbose.
- This is midway between echo and debug/cpdebug.
-\end_layout
-
-\begin_layout Description
-diff_vntol The absolute voltage tolerance used by the 
-\series bold
-diff
-\series default
- command.
-\end_layout
-
-\begin_layout Description
 width The width of the page for asciiplot and print col.
 \end_layout
 
@@ -58216,16 +58233,7 @@ x11lineararcs Some X11 implementations have poor arc drawing.
 \end_layout
 
 \begin_layout Description
-xbrushheight The height of the brush to use if X is being run.
-\end_layout
-
-\begin_layout Description
-xbrushwidth The width of the brush to use if X is being run.
-\end_layout
-
-\begin_layout Description
-xfont The name of the X font to use when plotting data and entering labels.
- The plot may not look good if this is a variable-width font.
+xbrushwidth Linewidth for grid, border and graph.
 \end_layout
 
 \begin_layout Standard
