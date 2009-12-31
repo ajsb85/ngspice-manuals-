@@ -58190,6 +58190,12 @@ remote_shell Overrides the name used for generating rspice runs (default
 \end_layout
 
 \begin_layout Description
+rndseed Seed value for random number generator (used by agauss function
+ and compose(vector) -- still to be implemented --).
+ If not set, the process Id is used as seed value.
+\end_layout
+
+\begin_layout Description
 rhost The machine to use for remote ngspice runs, instead of the default
  one (see the description of the rspice command, below).
 \end_layout
