@@ -52941,6 +52941,12 @@ Print the current ngspice input file into a file, call up the editor on
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:fft:-fast-Fourier"
+
+\end_inset
+
 fft: fast Fourier transform of the input vector(s)
 \end_layout
 
@@ -55555,6 +55561,12 @@ For ngutmeg: reads commands from the file filename.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Spec:-Create-a"
+
+\end_inset
+
 Spec: Create a frequency domain plot
 \end_layout
 
@@ -57794,6 +57806,14 @@ appendwrite Append to the file when a write command is issued, if one already
 \end_layout
 
 \begin_layout Description
+brief If set to
+\family typewriter
+ FALSE
+\family default
+, the netlist will be printed.
+\end_layout
+
+\begin_layout Description
 colorN These variables determine the colors used, if X is being run on a
  color display.
  N may be between 0 and 15.
@@ -58186,6 +58206,57 @@ sourcepath A list of the directories to search when a source command is
 /usr/local/lib/ngspice
 \family default
 , or whatever LIBPATH is #defined to in the ngspice source.
+\end_layout
+
+\begin_layout Description
+specwindow Windowing for commands 
+\family typewriter
+\series bold
+spec 
+\family default
+\series default
+(
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Spec:-Create-a"
+
+\end_inset
+
+) or
+\family typewriter
+\series bold
+ fft
+\family default
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:fft:-fast-Fourier"
+
+\end_inset
+
+).
+ May be on of the following: 
+\family typewriter
+bartlet blackman cosine gaussian hamming hanning none rectangular triangle
+\family default
+.
+\end_layout
+
+\begin_layout Description
+specwindoworder Integer value 2 - 8 (default 2), used by commands 
+\family typewriter
+\series bold
+spec
+\family default
+\series default
+ or
+\family typewriter
+\series bold
+ fft
+\family default
+\series default
+.
 \end_layout
 
 \begin_layout Description
