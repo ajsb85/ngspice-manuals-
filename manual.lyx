@@ -53238,6 +53238,75 @@ Does a fourier analysis of each of the given values, using the first 10
 \end_layout
 
 \begin_layout Subsection
+Gnuplot: Graphics output via Gnuplot
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+gnuplot file plotargs
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Like plot, but using gnuplot for graphics output and further data manipulation.
+ ngspice creates a file called 
+\family typewriter
+file.plt
+\family default
+ containing the gnuplot command sequence, a file called 
+\family typewriter
+file.data
+\family default
+ containing the data to be plotted, and a file called 
+\family typewriter
+file.eps
+\family default
+ containg a postscript hardcopy of the plot.
+ On LINUX gnuplot is called via xterm, which offers a gnuplot console to
+ manipulate the data.
+ On Windows a gnuplot command console may be opened by selecting 
+\family typewriter
+\series bold
+Command line
+\family default
+\series default
+ form a drop down menue which opens up by clicking on the upper left button
+ in the plot window.
+ Of course you have to have gnuplot installed properly on your system.
+\end_layout
+
+\begin_layout Subsection
 Hardcopy: Save a plot to a file for printing
 \end_layout
 
@@ -53338,10 +53407,17 @@ help [all] [command ...]
 
 \begin_layout Standard
 Prints help.
+ This help information, however, is spice3f5-like, not updated and thus
+ outdated.
  If the argument all is given, a short description of everything you could
  possibly type is printed.
  If commands are given, descriptions of those commands are printed.
  Otherwise help for only a few major commands is printed.
+ On Windows this command is no longer available.
+ Spice3f5 compatible help may be found at http://newton.ex.ac.uk/teaching/CDHW/Elec
+tronics2/userguide/.
+ For ngspice please use this manual.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -53386,7 +53462,11 @@ history [number]
 \end_layout
 
 \begin_layout Standard
-Print out the history, or the last number commands typed at the keyboard.
+Print out the history, or the last 
+\family typewriter
+number
+\family default
+ commands typed at the keyboard.
  Note: in ngspice version 3a7 and earlier, all commands (including ones
  read from files) were saved.
 \end_layout
