@@ -52488,6 +52488,82 @@ Change the current working directory to directory, or to the user's home
 \end_layout
 
 \begin_layout Subsection
+Compose: Compose a vector
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+compose name values value1 [ value2 ...
+ ]      
+\end_layout
+
+\begin_layout Plain Layout
+
+compose name parm = val [ parm = val ...
+ ] 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The first form takes the values and creates a new vector, the values may
+ be arbitrary expressions.
+\end_layout
+
+\begin_layout Standard
+The second form has the following possible parameters:
+\end_layout
+
+\begin_layout Description
+start The value at which the vector should start.
+ 
+\end_layout
+
+\begin_layout Description
+stop The value at which the vector should end.
+ 
+\end_layout
+
+\begin_layout Description
+step The difference between sucessive elements.
+ 
+\end_layout
+
+\begin_layout Description
+lin The number of points, linearly spaced..
+\end_layout
+
+\begin_layout Subsection
 Destroy: Delete a data set
 \end_layout
 
@@ -53298,7 +53374,7 @@ file.eps
  On Windows a gnuplot command console may be opened by selecting 
 \family typewriter
 \series bold
-Command line
+Command Line
 \family default
 \series default
  form a drop down menue which opens up by clicking on the upper left button
@@ -58380,6 +58456,25 @@ unixcom If a command isn't defined, try to execute it as a UNIX command.
 \end_layout
 
 \begin_layout Description
+wfont Set the font for the graphics plot in MS Windows.
+ Typical fonts are 
+\family typewriter
+courier, times, arial
+\family default
+ and all others found on your machine.
+ Default is 
+\family typewriter
+courier
+\family default
+.
+\end_layout
+
+\begin_layout Description
+wfont_size The size of the windows font.
+ Default is depending on systems settings, something like 
+\end_layout
+
+\begin_layout Description
 width The width of the page for asciiplot and print col.
 \end_layout
 
@@ -58391,6 +58486,11 @@ x11lineararcs Some X11 implementations have poor arc drawing.
 
 \begin_layout Description
 xbrushwidth Linewidth for grid, border and graph.
+\end_layout
+
+\begin_layout Description
+xfont Set the font for the graphics plot in X11 (LINUX, Cygwin, etc.).
+ Input format has still to be checked.
 \end_layout
 
 \begin_layout Standard
