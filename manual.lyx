@@ -15266,8 +15266,8 @@ n lines, KSPICE simulates lossy transmission lines and coupled multiconductor
  The impulse response of an arbitrary transfer function can be determined
  by deriving a recursive convolution from the Pade approximations of the
  function.
- We use this approach for simulating each transmission line's characteristics
- and each multiconductor line's modal functions.
+ NGSPICE is using this approach for simulating each transmission line's
+ characteristics and each multiconductor line's modal functions.
  This method of lossy transmission line simulation has proven to give a
  speedup of one to two orders of magnitude over SPICE3E.
  
@@ -15334,12 +15334,7 @@ status open
 
 \begin_layout Plain Layout
 
-YXXXXXXX N1 0 N2 0 mname L=LENGTH
-\end_layout
-
-\begin_layout Plain Layout
-
-+ <IC=V1, I1, V2, I2>
+YXXXXXXX N1 0 N2 0 mname <LEN=LENGTH>
 \end_layout
 
 \end_inset
@@ -15358,7 +15353,7 @@ status open
 
 \begin_layout Plain Layout
 
-Y1 1 0 2 0 ymod L=1
+Y1 1 0 2 0 ymod LEN=2
 \end_layout
 
 \begin_layout Plain Layout
@@ -15389,10 +15384,10 @@ n1
 n2
 \family default
 \series default
- are the nodes of the two ports; 
+ are the nodes of the two ports; Optional instance parameter 
 \family typewriter
 \series bold
-l
+len
 \family default
 \series default
  is the length of the line may be expressed in [m].
@@ -15663,7 +15658,7 @@ capacitance/length
 \begin_inset Text
 
 \begin_layout Plain Layout
-LEN
+LENGTH
 \end_layout
 
 \end_inset
@@ -15749,7 +15744,7 @@ status open
 
 PXXXXXXX NI1 NI2 ...
  NIX GND1 NO1 NO2 ...
- NOX GND2 mname len=1
+ NOX GND2 mname <LEN=LENGTH>
 \end_layout
 
 \end_inset
@@ -15849,6 +15844,13 @@ n
 \family default
 \series default
 ox are the nodes at port 2 with gnd2.
+ Optional instance parameter 
+\family typewriter
+\series bold
+len
+\family default
+\series default
+ is the length of the lines may be expressed in [m].
 \end_layout
 
 \begin_layout Standard
@@ -16163,6 +16165,13 @@ no default
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+All parameter are given in matrix form.
+ For R and G matrix the diagonal elements must be specified, for L and C
+ matrix the upper-diagonal elements must specified.
+ Model parameter LENGTH is a scalar.
 \end_layout
 
 \begin_layout Chapter
