@@ -15707,6 +15707,10 @@ no default
 
 \end_layout
 
+\begin_layout Standard
+Model parameter length must be specified.
+\end_layout
+
 \begin_layout Subsection
 Coupled Multiconductor Line (CPL)
 \end_layout
@@ -15715,7 +15719,7 @@ Coupled Multiconductor Line (CPL)
 The CPL multiconductor line model, which in theory should be similar to
  the RLGC model, but without frequency dependent loss (neither skin effect
  and nor frequency dependent dielectric loss).
- Up to 8 coupled lines are supported in ngspice.
+ Up to 8 coupled lines are supported in NGSPICE.
 \end_layout
 
 \begin_layout Standard
@@ -16171,7 +16175,7 @@ no default
 All RLGC parameter are given in Maxwell matrix form.
  For R and G matrix the diagonal elements must be specified, for L and C
  matrix the lower or upper-triangular elements must specified.
- Model parameter LENGTH is a scalar.
+ Model parameter LENGTH is a scalar and is mandatory.
 \end_layout
 
 \begin_layout Chapter
