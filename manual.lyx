@@ -1,4 +1,4 @@
-#LyX 1.6.4 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.5 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -47997,6 +47997,12 @@ f2overf1
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.NOISE:-Noise-Analysis"
+
+\end_inset
+
 .NOISE: Noise Analysis
 \end_layout
 
@@ -51858,6 +51864,92 @@ These are all in MKS units.
 \end_layout
 
 \begin_layout Section
+Plots
+\end_layout
+
+\begin_layout Standard
+The output vectors of any analysis are stored in plots, a traditional SPICE
+ notion.
+ A plot is a group of vectors.
+ A first 
+\family typewriter
+\series bold
+tran
+\family default
+\series default
+ command will generate several vectors within a plot tran1.
+ A subsequent 
+\family typewriter
+\series bold
+tran
+\family default
+\series default
+ command will store their vectors in tran2.
+ Then a 
+\family typewriter
+\series bold
+linearize
+\family default
+\series default
+ command will linearize all vectors and store them in tran3, which then
+ becomes the current plot.
+ A 
+\family typewriter
+\series bold
+fft
+\family default
+\series default
+ will generate a plot spec1, again now the current plot.
+ The 
+\family typewriter
+\series bold
+display
+\family default
+\series default
+ command always will show all vectors in the current plot.
+ 
+\family typewriter
+\series bold
+Setplot
+\family default
+\series default
+ followed by Return will show all plots.
+ 
+\family typewriter
+\series bold
+Setplot name
+\family default
+\series default
+ will change the current plot to 'name' (e.g.
+ 
+\family typewriter
+\series bold
+setplot tran2
+\family default
+\series default
+ will make tran2 the current plot).
+ A sequence 
+\family typewriter
+\series bold
+name.vector
+\family default
+\series default
+ may be used to access the vector from a foreign plot.
+\end_layout
+
+\begin_layout Standard
+Of course the notion 'plot' will be used by this manual also in its more
+ common meaning, denoting a graphics plot or being a 
+\family typewriter
+\series bold
+plot
+\family default
+\series default
+ command.
+ Be careful to get the correct meaning.
+\end_layout
+
+\begin_layout Section
 Command Interpretation
 \end_layout
 
@@ -53087,15 +53179,41 @@ This analysis provides a fast Fourier transform of the input vector(s).
 The fft command will create a new plot consisting of the Fourier transforms
  of the vectors given on the command line.
  Each vector given should be a transient analysis result, i.e.
- it should have ‘time’ as a scale, and each should have a linear equidistant
- time scale.
+ it should have ‘time’ as a scale.
+ You will have got these vectors by the
+\family typewriter
+ 
+\series bold
+tran Tstep Tstop Tstart
+\family default
+\series default
+ command.
+\end_layout
+
+\begin_layout Standard
+The vector should have a linear equidistant time scale.
  Therefore linearization using the 
 \family typewriter
 \series bold
 linearize
 \family default
 \series default
- command should be done before running fft.
+ command is recommended before running fft.
+ Be careful selecting a Tstep value small enough for good interpolation,
+ e.g.
+ much smaller than any signal period to be resolved by 
+\family typewriter
+\series bold
+fft
+\family default
+\series default
+ (see 
+\family typewriter
+\series bold
+linearize
+\family default
+\series default
+ command).
  The Fast Fourier Transform will be computed using a window function as
  given with the specwindow variable.
  Its code is based on the FFT function provided at http://local.wasp.uwa.edu.au/~pbo
@@ -53772,6 +53890,11 @@ tstop
  The currently loaded input file must include a transient analysis (a tran
  command may be run interactively before the last reset, alternately), and
  the current plot must be from this transient analysis.
+ The length of the new vector is
+\family typewriter
+ (tstop - tstart) / tstep + 1.5
+\family default
+.
  This command is needed because ngspice doesn't output the results from
  a transient analysis in the same manner that Spice2 did.
 \end_layout
@@ -53954,6 +54077,131 @@ result
  This vector may be used in following command lines of the script as an
  input.
  
+\end_layout
+
+\begin_layout Subsection
+Noise: Noise analysis
+\end_layout
+
+\begin_layout Standard
+See the .NOISE analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.NOISE:-Noise-Analysis"
+
+\end_inset
+
+) for details.
+\end_layout
+
+\begin_layout Standard
+The
+\family typewriter
+\series bold
+ noise
+\family default
+\series default
+ command will generate two plots (typically named noise1 and noise2) with
+ Noise Spectral Density Curves and Integrated Noise data.
+ To write these data into output file(s), you may use the following command
+ sequence:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Command sequence for writing noise data to file(s):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 1e-6 1e-3 
+\end_layout
+
+\begin_layout Plain Layout
+
+write test_tran.raw 
+\end_layout
+
+\begin_layout Plain Layout
+
+noise V(out) vinp dec 333 1 1e8 16 
+\end_layout
+
+\begin_layout Plain Layout
+
+print inoise_total onoise_total 
+\end_layout
+
+\begin_layout Plain Layout
+
+*first option to get all of the output (two files) 
+\end_layout
+
+\begin_layout Plain Layout
+
+setplot noise1 
+\end_layout
+
+\begin_layout Plain Layout
+
+write test_noise1.raw all 
+\end_layout
+
+\begin_layout Plain Layout
+
+setplot noise2 
+\end_layout
+
+\begin_layout Plain Layout
+
+write test_noise2.raw all 
+\end_layout
+
+\begin_layout Plain Layout
+
+* second option (all in one raw-file) 
+\end_layout
+
+\begin_layout Plain Layout
+
+write testall.raw noise1.all noise2.all 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
