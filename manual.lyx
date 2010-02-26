@@ -11775,7 +11775,7 @@ status open
 
 \begin_layout Plain Layout
 
-PWL(T1 V1 <T2 V2 T3 V3 T4 V4 ...>)
+PWL(T1 V1 <T2 V2 T3 V3 T4 V4 ...>) <r=value> <td=value>
 \end_layout
 
 \end_inset
@@ -11794,7 +11794,7 @@ status open
 
 \begin_layout Plain Layout
 
-VCLOCK 7 5 PWL(0 -7 10NS -7 11NS -3 17NS -3 18NS -7 50NS -7)
+VCLOCK 7 5 PWL(0 -7 10NS -7 11NS -3 17NS -3 18NS -7 50NS -7) r=0 td=15NS
 \end_layout
 
 \end_inset
@@ -11827,6 +11827,41 @@ Each pair of values (
 .
  The value of the source at intermediate values of time is determined by
  using linear interpolation on the input values.
+ The parameter r determines a repaet time point.
+ If r is not given, the whole sequence of values (
+\begin_inset Formula $T_{i}$
+\end_inset
+
+, 
+\begin_inset Formula $V_{i}$
+\end_inset
+
+) is issued once, then the output stays at its final value.
+ If
+\shape italic
+ r = 0
+\shape default
+, the whole sequence from 
+\shape italic
+time = 0
+\shape default
+ to 
+\shape italic
+time = Tn
+\shape default
+ is repeated forever.
+ If 
+\shape italic
+r = 10ns
+\shape default
+, the sequence between 10ns and 50ns is repeated forever.
+ the r value has to be one of the time points T1 to Tn of the PWL sequence.
+ If td is given, the whole PWL sequence is delayed by a delay time 
+\shape italic
+time = td
+\shape default
+.
+ The current source still needs to be patched, td and r are not yet available.
 \end_layout
 
 \begin_layout Subsection
