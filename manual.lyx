@@ -53608,7 +53608,74 @@ plot5
 \end_layout
 
 \begin_layout Subsection
-Help: Print summaries of Ngspice commands
+Help: Print summaries of Ngspice commandsinput vector, see command above)
+ containing the transformed data.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+How compute the fft from a transient simulation output:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngspice 8 -> setplot tran1
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 9 -> linearize V(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 9 -> set specwindow=blackman
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 10 -> fft V(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 11 -> plot mag(V(2))
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+Linearize
+\family default
+ will create a new vector
 \end_layout
 
 \begin_layout Standard
@@ -53798,7 +53865,73 @@ jobs
 
 \end_inset
 
+input vector, see command above) containing the transformed data.
+ 
+\end_layout
 
+\begin_layout Plain Layout
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+How compute the fft from a transient simulation output:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngspice 8 -> setplot tran1
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 9 -> linearize V(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 9 -> set specwindow=blackman
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 10 -> fft V(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 11 -> plot mag(V(2))
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+Linearize
+\family default
+ will create a new vector
 \end_layout
 
 \end_inset
@@ -53855,8 +53988,74 @@ let name = expr
 \end_layout
 
 \begin_layout Standard
-Creates a new vector called name with the value specified by expr, an expression
- as described above.
+Creates a new vector called name with the value specified by expr, an expressiin
+put vector, see command above) containing the transformed data.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+How compute the fft from a transient simulation output:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngspice 8 -> setplot tran1
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 9 -> linearize V(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 9 -> set specwindow=blackman
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 10 -> fft V(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 11 -> plot mag(V(2))
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+Linearize
+\family default
+ will create a new vectoron as described above.
  If expr is [] (a zero-length vector) then the vector becomes undefined.
  Individual elements of a vector may be modified by appending a subscript
  to name (ex.
@@ -53907,7 +54106,73 @@ linearize vec ...
 
 \begin_layout Standard
 Create a new plot with all of the vectors in the current plot, or only those
- mentioned if arguments are given.
+ mentioinput vector, see command above) containing the transformed data.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+How compute the fft from a transient simulation output:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngspice 8 -> setplot tran1
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 9 -> linearize V(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 9 -> set specwindow=blackman
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 10 -> fft V(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 11 -> plot mag(V(2))
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+Linearize
+\family default
+ will create a new vectorned if arguments are given.
  The new vectors are interpolated onto a linear time scale, which is determined
  by the values of 
 \family typewriter
@@ -57428,6 +57693,157 @@ iplot
 \end_layout
 
 \begin_layout Subsection
+Wrdata: Write data to a file
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+wrdata [file] [vecs]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Writes out the vectors to 
+\family typewriter
+file
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+This is a very simple printout of data in array form.
+ Column one is the default scale data, column two the simulated data.
+ If more than one vector is given, the third column again is the default
+ scale, the fourth the data of the second vector.
+ The default format is ascii.
+ All vectors have to stem from the same plot, otherwise a seg fault may
+ occur.
+ No further information is written to the file, so you have to keep track
+ of your multiple outputs.
+ The format may be changed in the near future.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+output example from two vectors:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+0.000000e+000  -1.845890e-006  0.000000e+000  0.000000e+000
+\end_layout
+
+\begin_layout Plain Layout
+
+7.629471e+006   4.243518e-006  7.629471e+006 -4.930171e-006
+\end_layout
+
+\begin_layout Plain Layout
+
+1.525894e+007  -5.794628e-006  1.525894e+007  4.769020e-006 
+\end_layout
+
+\begin_layout Plain Layout
+
+2.288841e+007   5.086875e-006  2.288841e+007 -3.670687e-006 
+\end_layout
+
+\begin_layout Plain Layout
+
+3.051788e+007  -3.683623e-006  3.051788e+007  1.754215e-006 
+\end_layout
+
+\begin_layout Plain Layout
+
+3.814735e+007   1.330798e-006  3.814735e+007 -1.091843e-006 
+\end_layout
+
+\begin_layout Plain Layout
+
+4.577682e+007  -3.804620e-007  4.577682e+007  2.274678e-006 
+\end_layout
+
+\begin_layout Plain Layout
+
+5.340630e+007   9.047444e-007  5.340630e+007 -3.815083e-006
+\end_layout
+
+\begin_layout Plain Layout
+
+6.103577e+007  -2.792511e-006  6.103577e+007  4.766727e-006 
+\end_layout
+
+\begin_layout Plain Layout
+
+6.866524e+007   5.657498e-006  6.866524e+007 -2.397679e-006   
+\end_layout
+
+\begin_layout Plain Layout
+
+....
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 Write: Write data to a file
 \end_layout
 
@@ -57469,7 +57885,11 @@ write [file] [exprs]
 \end_layout
 
 \begin_layout Standard
-Writes out the expressions to file.
+Writes out the expressions to 
+\family typewriter
+file
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -57482,7 +57902,8 @@ First vectors are grouped together by plots, and written out as such (i.e,
 \end_layout
 
 \begin_layout Standard
-The default format is ascii, but this can be changed with the 
+The default format is binary, but this can be changed to ascii with the
+ 
 \family sans
 set filetype
 \family default
