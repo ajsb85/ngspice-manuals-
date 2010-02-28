@@ -13039,17 +13039,22 @@ B1 0 1 I=cos(v(1))+sin(v(2))
 
 \begin_layout Plain Layout
 
-B1 0 1 V=ln(cos(log(v(1,2)^2)))-v(3)^4+v(2)^v(1)
+B2 0 1 V=ln(cos(log(v(1,2)^2)))-v(3)^4+v(2)^v(1)
 \end_layout
 
 \begin_layout Plain Layout
 
-B1 3 4 I=17
+B3 3 4 I=17
 \end_layout
 
 \begin_layout Plain Layout
 
-B1 3 4 V=exp(pi^i(vdd))
+B4 3 4 V=exp(pi^i(vdd))
+\end_layout
+
+\begin_layout Plain Layout
+
+B5 2 0 V = V(1) < {Vlow} ? {Vlow} : V(1) > {Vhigh} ? {Vhigh} : V(1)
 \end_layout
 
 \end_inset
@@ -13188,7 +13193,20 @@ u2
 \end_layout
 
 \begin_layout Standard
-The following standard operators are defined: +, -, *, /, {, }, unary -
+The following standard operators are defined: +, -, *, /, ^, unary -
+\end_layout
+
+\begin_layout Standard
+Logical operators are !=, >=, <=, ==, |, &&, ! .
+ A ternary function is defined as 
+\family typewriter
+a ? b : c
+\family default
+ , which means 
+\family typewriter
+IF a, THEN b, ELSE c
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -13198,6 +13216,12 @@ If the argument of log, ln, or sqrt becomes less than zero, the absolute
  error will result.
  Other problems may occur when the argument for a function in a partial
  derivative enters a region where that function is undefined.
+\end_layout
+
+\begin_layout Standard
+Parameters may be used like {Vlow} shown in the example above.
+ Parameters will be evaluated upon set up of the circuit, vectors like V(1)
+ will be evaluated during the simulation.
 \end_layout
 
 \begin_layout Standard
