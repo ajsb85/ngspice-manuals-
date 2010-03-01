@@ -1,4 +1,4 @@
-#LyX 1.6.5 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.4 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -53188,7 +53188,7 @@ name "sub:fft:-fast-Fourier"
 
 \end_inset
 
-fft: fast Fourier transform of the input vector(s)
+FFT: fast Fourier transform of the input vector(s)
 \end_layout
 
 \begin_layout Standard
@@ -53399,30 +53399,6 @@ This variable is set to one of the following strings, which will determine
 \end_layout
 
 \begin_layout Description
-bartlet Bartlet (triangle) window 
-\end_layout
-
-\begin_layout Description
-blackman Blackman order 2 window 
-\end_layout
-
-\begin_layout Description
-cosine Hanning (cosine) window 
-\end_layout
-
-\begin_layout Description
-gaussian Gaussian window 
-\end_layout
-
-\begin_layout Description
-hamming Hamming window 
-\end_layout
-
-\begin_layout Description
-hanning Hanning (cosine) window 
-\end_layout
-
-\begin_layout Description
 none No windowing 
 \end_layout
 
@@ -53431,7 +53407,58 @@ rectangular Rectangular window
 \end_layout
 
 \begin_layout Description
-triangle Bartlet (triangle) window
+bartlet Bartlett (also triangle) window 
+\end_layout
+
+\begin_layout Description
+blackman Blackman window 
+\end_layout
+
+\begin_layout Description
+hanning Hanning (also hann or cosine) window 
+\end_layout
+
+\begin_layout Description
+hamming Hamming window 
+\end_layout
+
+\begin_layout Description
+gaussian Gaussian window 
+\end_layout
+
+\begin_layout Description
+flattop Flat top window
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/fft_windows.png
+	width 70line%
+
+\end_inset
+
+
+\begin_inset Caption
+
+\begin_layout Plain Layout
+Spec and FFT window functions (Gaussian order = 4)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subparagraph
@@ -56411,10 +56438,17 @@ ngspice 16 -> plot mag(v(out))
 
 \begin_layout Standard
 Possible values for specwindow are: none, hanning, cosine, rectangular,
- hamming, triangle, bartlet, blackman, gaussian.
+ hamming, triangle, bartlet, blackman, gaussian and flattop.
  In the case of a gaussian window specwindoworder is a number specifying
  its order.
- 
+ Window functions see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:fft:-fast-Fourier"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
