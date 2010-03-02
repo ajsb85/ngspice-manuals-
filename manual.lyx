@@ -18,7 +18,19 @@
 \graphics default
 \paperfontsize 10
 \spacing single
-\use_hyperref false
+\use_hyperref true
+\pdf_title "ngspice user manual"
+\pdf_author "Poalo Nenzi, Holger Vogt, Dietmar Warning e.a."
+\pdf_bookmarks true
+\pdf_bookmarksnumbered false
+\pdf_bookmarksopen false
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks true
+\pdf_pdfborder false
+\pdf_colorlinks true
+\pdf_backref false
+\pdf_pdfusetitle true
+\pdf_quoted_options "linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue,pdfpagelayout=OneColumn, pdfnewwindow=true,pdfstartview=XYZ, plainpages=false, pdfpagelabels,pdftex"
 \papersize a4paper
 \use_geometry true
 \use_amsmath 1
@@ -47466,6 +47478,12 @@ fstop
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.DC:-DC-Transfer"
+
+\end_inset
+
 .DC: DC Transfer Function
 \end_layout
 
@@ -47596,7 +47614,14 @@ src2
  the second source.
  This option can be useful for obtaining semiconductor device output characteris
 tics.
- See the second example circuit description in Appendix A.
+ See the example circuit description on transistor characteristics (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:MOSFET-Characterization"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -52197,6 +52222,12 @@ Causes word to be aliased to text.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Alter*:-Change-a"
+
+\end_inset
+
 Alter*: Change a device or model parameter
 \end_layout
 
@@ -52444,8 +52475,14 @@ altermod m1 vth0 = 0.7
 \end_layout
 
 \begin_layout Standard
-Altermod is a version of the alter command which operates on models and
- is used in the same manner.
+Altermod is a version of the alter (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Alter*:-Change-a"
+
+\end_inset
+
+) command which operates on models and is used in the same manner.
 \end_layout
 
 \begin_layout Subsection
@@ -52816,7 +52853,14 @@ dc Source-Name Vstart Vstop Vincr [ Source2 Vstart2 Vstop2 Vincr2 ]
 
 \begin_layout Standard
 Do a dc transfer curve analysis.
- See the previous sections of this manual for more details.
+ See the previous sections (chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.DC:-DC-Transfer"
+
+\end_inset
+
+) for more details.
 \end_layout
 
 \begin_layout Subsection
@@ -64246,6 +64290,12 @@ RE 4 8 10K
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:MOSFET-Characterization"
+
+\end_inset
+
 MOSFET Characterization
 \end_layout
 
