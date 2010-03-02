@@ -1,4 +1,4 @@
-#LyX 1.6.4 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.5 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -54278,7 +54278,7 @@ status open
 
 \begin_layout Plain Layout
 
-listing [logical] [physical] [deck] [expand]
+listing [logical] [physical] [deck] [expand] [param]
 \end_layout
 
 \end_inset
@@ -54292,15 +54292,34 @@ listing [logical] [physical] [deck] [expand]
 \end_layout
 
 \begin_layout Standard
-If the logical argument is given, the listing is with all continuation lines
- collapsed into one line, and if the physical argument is given the lines
- are printed out as they were found in the file.
+If the 
+\series bold
+logical
+\series default
+ argument is given, the listing is with all continuation lines collapsed
+ into one line, and if the 
+\series bold
+physical
+\series default
+ argument is given the lines are printed out as they were found in the file.
  The default is logical.
- A deck listing is just like the physical listing, except without the line
- numbers it recreates the input file verbatim (except that it does not preserve
+ A 
+\series bold
+deck
+\series default
+ listing is just like the physical listing, except without the line numbers
+ it recreates the input file verbatim (except that it does not preserve
  case).
- If the word expand is present, the circuit is printed with all subcircuits
- expanded.
+ If the word 
+\series bold
+expand
+\series default
+ is present, the circuit is printed with all subcircuits expanded.
+ The option 
+\series bold
+param
+\series default
+ allows to print all parameters and their actual values.
 \end_layout
 
 \begin_layout Subsection
