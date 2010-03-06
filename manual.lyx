@@ -30,7 +30,7 @@
 \pdf_colorlinks true
 \pdf_backref false
 \pdf_pdfusetitle true
-\pdf_quoted_options "linkcolor=black, citecolor=black, urlcolor=blue, filecolor=blue,pdfpagelayout=OneColumn, pdfnewwindow=true,pdfstartview=XYZ, plainpages=false, pdfpagelabels,pdftex"
+\pdf_quoted_options "linkcolor=blue, citecolor=black, urlcolor=blue, filecolor=blue,pdfpagelayout=OneColumn, pdfnewwindow=true,pdfstartview=XYZ, plainpages=false, pdfpagelabels,pdftex"
 \papersize a4paper
 \use_geometry true
 \use_amsmath 1
@@ -40,7 +40,7 @@
 \paperorientation portrait
 \leftmargin 2.5cm
 \topmargin 2cm
-\rightmargin 3.5cm
+\rightmargin 2.5cm
 \bottommargin 3cm
 \headheight 3cm
 \headsep 1cm
@@ -75,6 +75,50 @@ Paolo Nenzi
 
 \begin_layout Standard
 \begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section*
+Locations
+\end_layout
+
+\begin_layout Standard
+The project and download pages of ngspice may be found at
+\end_layout
+
+\begin_layout Standard
+Ngspice home page 
+\begin_inset CommandInset href
+LatexCommand href
+name "http://ngspice.sourceforge.net/"
+target "http://ngspice.sourceforge.net/"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Project page at sourceforge 
+\begin_inset CommandInset href
+LatexCommand href
+name "http://sourceforge.net/projects/ngspice/"
+target "http://sourceforge.net/projects/ngspice/"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Download page at sourceforge 
+\begin_inset CommandInset href
+LatexCommand href
+name "http://sourceforge.net/projects/ngspice/files/"
+target "http://sourceforge.net/projects/ngspice/files/"
+
 \end_inset
 
 
@@ -53346,7 +53390,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-How compute the fft from a transient simulation output:
+How to compute the fft from a transient simulation output:
 \end_layout
 
 \begin_layout Plain Layout
@@ -53633,15 +53677,11 @@ file.eps
  containg a postscript hardcopy of the plot.
  On LINUX gnuplot is called via xterm, which offers a gnuplot console to
  manipulate the data.
- On Windows a gnuplot command console may be opened by selecting 
-\family typewriter
-\series bold
-Command Line
-\family default
-\series default
- form a drop down menue which opens up by clicking on the upper left button
- in the plot window.
+ On Windows a gnuplot command console window is opened as well as the plot
+ window.
  Of course you have to have gnuplot installed properly on your system.
+ This option will work with Gnuplot version 4.2.6, but unfortunately not with
+ version 4.4 (as of March 2010).
 \end_layout
 
 \begin_layout Subsection
@@ -53709,108 +53749,6 @@ Help: Print summaries of Ngspice commandsinput vector, see command above)
 \end_layout
 
 \begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-How compute the fft from a transient simulation output:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-ngspice 8 -> setplot tran1
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 9 -> linearize V(2)
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 9 -> set specwindow=blackman
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 10 -> fft V(2)
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 11 -> plot mag(V(2))
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-Linearize
-\family default
- will create a new vector
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-General Form:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-help [all] [command ...]
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
 Prints help.
  This help information, however, is spice3f5-like, not updated and thus
  outdated.
@@ -53819,8 +53757,15 @@ Prints help.
  If commands are given, descriptions of those commands are printed.
  Otherwise help for only a few major commands is printed.
  On Windows this command is no longer available.
- Spice3f5 compatible help may be found at http://newton.ex.ac.uk/teaching/CDHW/Elec
-tronics2/userguide/.
+ Spice3f5 compatible help may be found at 
+\begin_inset CommandInset href
+LatexCommand href
+name "http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/"
+target "http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/"
+
+\end_inset
+
+.
  For ngspice please use this manual.
  
 \end_layout
@@ -54441,10 +54386,22 @@ status open
 
 \begin_layout Plain Layout
 
-MEAS {DC|AC|TRAN} result TRIG trig_variable VAL=val <TD=td> <CROSS=# | CROSS=LAS
-T> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST> <TRIG AT=time> TARG targ_variable
- VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
- <TRIG AT=time>
+MEAS {DC|AC|TRAN} result TRIG trig_variable VAL=val <TD=td> 
+\end_layout
+
+\begin_layout Plain Layout
+
+<CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST> 
+\end_layout
+
+\begin_layout Plain Layout
+
+<TRIG AT=time> TARG targ_variable VAL=val <TD=td> <CROSS=# | CROSS=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+<RISE=#|RISE=LAST> <FALL=#|FALL=LAST> <TRIG AT=time>
 \end_layout
 
 \end_inset
@@ -54479,9 +54436,9 @@ meas
 \series default
 .
  Using meas inside the .control ...
- .endc section offer sadditional features compared to the .meas use.
- meas will print the resuklts as usual, but in addition will store its measureme
-nt result (typically the token 
+ .endc section offers additional features compared to the .meas use.
+ meas will print the results as usual, but in addition will store its measuremen
+t result (typically the token 
 \family typewriter
 \series bold
 result
@@ -54489,8 +54446,16 @@ result
 \series default
  given in the command line) in a vector.
  This vector may be used in following command lines of the script as an
- input.
+ input value of another command.
+ For details of the command see chapt.
  
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.MEAS"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
