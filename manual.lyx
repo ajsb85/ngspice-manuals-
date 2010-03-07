@@ -13185,7 +13185,20 @@ I
 \series default
  may be any function of voltages and currents through voltage sources in
  the system.
- The following functions of real variables are defined:
+ In addition, the variables 
+\series bold
+'time'
+\series default
+ and 
+\series bold
+'temper'
+\series default
+ are available in a transient analysis, reflecting the actual simulation
+ time and circuit temperature.
+\end_layout
+
+\begin_layout Standard
+The following functions of real variables are defined:
 \end_layout
 
 \begin_layout Description
@@ -47383,6 +47396,12 @@ Analyses
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.AC:-Small-Signal-AC"
+
+\end_inset
+
 .AC: Small-Signal AC Analysis
 \end_layout
 
@@ -52216,7 +52235,14 @@ ac ( DEC | OCT | LIN ) N Fstart Fstop
 
 \begin_layout Standard
 Do an ac analysis.
- See the previous sections of this manual for more details.
+ See chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.AC:-Small-Signal-AC"
+
+\end_inset
+
+ of this manual for more details.
 \end_layout
 
 \begin_layout Subsection
