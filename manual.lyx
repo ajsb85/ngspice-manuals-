@@ -13037,7 +13037,7 @@ Dependent Polynomial Sources
 
 \end_layout
 
-\begin_layout Section
+\begin_layout Chapter
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Non-linear-Dependent-Sources"
@@ -13195,6 +13195,26 @@ I
 \series default
  are available in a transient analysis, reflecting the actual simulation
  time and circuit temperature.
+ The variable
+\series bold
+ 'hertz'
+\series default
+ is available in an AC analysis.
+ 
+\series bold
+'time'
+\series default
+ is zero in the AC analysis,
+\series bold
+ 'hertz'
+\series default
+ is zero during transient analysis.
+ Using the variable 
+\series bold
+'hertz'
+\series default
+ may cost some CPU time if you have a large circuit, because for each frequency
+ the operating point has to be determined before calculating the AC response.
 \end_layout
 
 \begin_layout Standard
@@ -13279,6 +13299,100 @@ IF a, THEN b, ELSE c
 \end_layout
 
 \begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example: Ternary function
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* B source test Clamped voltage source 
+\end_layout
+
+\begin_layout Plain Layout
+
+* C.
+ P.
+ Basso "Switched-mode power supplies", New York, 2008
+\end_layout
+
+\begin_layout Plain Layout
+
+.param Vhigh = 4.6 
+\end_layout
+
+\begin_layout Plain Layout
+
+.param Vlow = 0.4
+\end_layout
+
+\begin_layout Plain Layout
+
+Vin1 1 0 DC 0 PWL(0 0 1u 5)
+\end_layout
+
+\begin_layout Plain Layout
+
+Bcl 2 0 V = V(1) < Vlow ? Vlow : V(1) > Vhigh ? Vhigh : V(1)
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+set noaskquit 
+\end_layout
+
+\begin_layout Plain Layout
+
+tran  5n 1u 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot V(2) vs V(1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 If the argument of log, ln, or sqrt becomes less than zero, the absolute
  value of the argument is used.
  If a divisor becomes zero or the argument of log or ln becomes zero, an
@@ -13302,12 +13416,9 @@ To get time into the expression you can integrate the current from a constant
 \begin_layout Standard
 Non-linear resistors, capacitors, and inductors may be synthesized with
  the nonlinear dependent source.
- Non-linear resistors are obvious.
-\end_layout
-
-\begin_layout Standard
-Nonlinear capacitors and inductors are implemented with their linear counterpart
-s by a change of variables implemented with the nonlinear dependent source.
+ Nonlinear resistors, capacitors and inductors are implemented with their
+ linear counterparts by a change of variables implemented with the nonlinear
+ dependent source.
  The following subcircuit will implement a nonlinear capacitor:
 \end_layout
 
@@ -13394,7 +13505,233 @@ Fx pos neg Vx 1
 \end_layout
 
 \begin_layout Standard
-Non-linear inductors are similar.
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example for f(v(pos,neg)):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Bx 1 0 V = v(pos,neg)*v(pos,neg)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+Non-linear resistors or inductors may be described in a similar manner.
+ An example for a nonlinear resistor using this template is shown below.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example: Non linear resistor
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* use of 'hertz' variable in nonlinear resistor
+\end_layout
+
+\begin_layout Plain Layout
+
+*.param rbase=1k
+\end_layout
+
+\begin_layout Plain Layout
+
+* some tests
+\end_layout
+
+\begin_layout Plain Layout
+
+B1  1 0  V = hertz*v(33) 
+\end_layout
+
+\begin_layout Plain Layout
+
+B2  2 0 V = v(33)*hertz 
+\end_layout
+
+\begin_layout Plain Layout
+
+b3  3 0 V = 6.283e3/(hertz+6.283e3)*v(33)
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 33 0 DC 0 AC 1
+\end_layout
+
+\begin_layout Plain Layout
+
+*** Translate R1 10 0 R='1k/sqrt(HERTZ)' to B source *** 
+\end_layout
+
+\begin_layout Plain Layout
+
+.Subckt nlres pos neg rb=rbase 
+\end_layout
+
+\begin_layout Plain Layout
+
+* Bx: calculate f(input voltage) 
+\end_layout
+
+\begin_layout Plain Layout
+
+Bx   1    0    v = -1 / {rb} / sqrt(HERTZ) * v(pos, neg) 
+\end_layout
+
+\begin_layout Plain Layout
+
+* Rx: linear resistance 
+\end_layout
+
+\begin_layout Plain Layout
+
+Rx   2    0    1 
+\end_layout
+
+\begin_layout Plain Layout
+
+* Vx: Ammeter to measure current into the resistor 
+\end_layout
+
+\begin_layout Plain Layout
+
+Vx   2    1    DC 0Volts 
+\end_layout
+
+\begin_layout Plain Layout
+
+* Drive the current through Rx back into the circuit 
+\end_layout
+
+\begin_layout Plain Layout
+
+Fx   pos  neg  Vx 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends
+\end_layout
+
+\begin_layout Plain Layout
+
+Xres 33 10 nlres rb=1k 
+\end_layout
+
+\begin_layout Plain Layout
+
+*Rres 33 10 1k 
+\end_layout
+
+\begin_layout Plain Layout
+
+Vres 10 0 DC 0
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+define check(a,b) vecmax(abs(a - b))
+\end_layout
+
+\begin_layout Plain Layout
+
+ac lin 10 100 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+* some checks
+\end_layout
+
+\begin_layout Plain Layout
+
+print v(1) v(2) v(3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+if check(v(1), frequency) < 1e-12  
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "INFO: ok" 
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+plot vres#branch 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Description
