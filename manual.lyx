@@ -32899,19 +32899,33 @@ Example 4: - Specifies that the node numbers are to be treated in the
 The parameter names listed on the .MODEL card must be identical to those
  named in the code model itself.
  The parameters for each predefined code model are described in detail in
- Section 
+ Sections 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:Predefined-Code-Models"
+reference "sec:XSPICE-Analog-Models"
 
 \end_inset
 
-.
- The steps required in order to specify parameters for user-defined models
- are described in Section 
+ (analog), 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:Code-Models-and"
+reference "sec:XSPICE-Hybrid-Models"
+
+\end_inset
+
+ (Hybrid, A/D) and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:XSPICE-Digital-Models"
+
+\end_inset
+
+ (digital) .
+ The steps required in order to specify parameters for user-defined models
+ are described in Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Code-Models-and"
 
 \end_inset
 
@@ -33013,6 +33027,12 @@ a8 3 %gd(6 7) switch3
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:XSPICE-Analog-Models"
+
+\end_inset
+
 Analog Models 
 \end_layout
 
@@ -39480,6 +39500,12 @@ atest2 1 2 ltest
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:XSPICE-Hybrid-Models"
+
+\end_inset
+
 Hybrid Models 
 \end_layout
 
@@ -40314,6 +40340,12 @@ a5 1 8 var_clock
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:XSPICE-Digital-Models"
+
+\end_inset
+
 Digital Models 
 \end_layout
 
@@ -48669,6 +48701,12 @@ All noise voltages/currents are in squared units (
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.OP:-Operating-Point"
+
+\end_inset
+
 .OP: Operating Point Analysis
 \end_layout
 
@@ -50309,6 +50347,12 @@ X
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.FOUR:-Fourier-Analysis"
+
+\end_inset
+
 .FOUR: Fourier Analysis of Transient Analysis Output
 \end_layout
 
@@ -53972,7 +54016,14 @@ Does a fourier analysis of each of the given values, using the first 10
 \family typewriter
 .four
 \family default
- ngspice line.
+ ngspice line (chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.FOUR:-Fourier-Analysis"
+
+\end_inset
+
+).
  The values may be any valid expression.
  The values are interpolated onto a fixed-space grid with the number of
  points given by the fourgridsize variable, or 200 if it is not set.
@@ -54598,8 +54649,14 @@ tstop
  (tstop - tstart) / tstep + 1.5
 \family default
 .
- This command is needed because ngspice doesn't output the results from
- a transient analysis in the same manner that Spice2 did.
+ This command is needed for example if you want to do a fft analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:fft:-fast-Fourier"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -54989,7 +55046,14 @@ op
 
 \begin_layout Standard
 Do an operating point analysis.
- See the previous sections of this manual for more details.
+ See chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.OP:-Operating-Point"
+
+\end_inset
+
+ for more details.
 \end_layout
 
 \begin_layout Subsection
@@ -55193,6 +55257,12 @@ quit
 
 \begin_layout Standard
 Quit ngnutmeg or ngspice.
+ Ngspice will ask for an aknowledgement if parameters have not been saved.
+ If 
+\series bold
+'set noaskquit'
+\series default
+ is specified, ngspice will terminate immediately.
 \end_layout
 
 \begin_layout Subsection
@@ -55668,11 +55738,12 @@ run [rawfile]
 \begin_layout Standard
 Run the simulation as specified in the input file.
  If there were any of the control lines .ac, .op, .tran, or .dc, they are executed.
- The output is put in rawfile if it was given, in addition to being available
- interactively.
- In Spice-3e and earlier versions, the input file would be re-read and any
- affects of the set or alter commands would be reversed.
- This is no longer the affect.
+ The output is put in 
+\series bold
+rawfile
+\series default
+ if it was given, in addition to being available interactively.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -62833,607 +62904,6 @@ Compiling
 TBW
 \end_layout
 
-\begin_layout Chapter
-Model and Device Parameters
-\end_layout
-
-\begin_layout Standard
-The following tables summarize the parameters available on each of the devices
- and models in ngspice.
- There are two tables for each type of device supported by ngspice.
- Input parameters to instances and models are parameters that can occur
- on an instance or model definition line in the form 
-\family typewriter
-keyword=value
-\family default
- where 
-\family typewriter
-keyword
-\family default
- is the parameter name as given in the tables.
- Default input parameters (such as the resistance of a resistor or the capacitan
-ce of a capacitor) obviously do not need the keyword specified.
-\end_layout
-
-\begin_layout Standard
-Output parameters are those additional parameters which are available for
- many types of instances for the output of operating point and debugging
- information.
- These parameters are specified as 
-\family typewriter
-@device[keyword]
-\family default
- and are available for the most recent point computed or, if specified in
- a 
-\family typewriter
-.save
-\family default
- statement, for an entire simulation as a normal output vector.
- Thus, to monitor the gate-to-source capacitance of a MOSFET, a command
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-save @m1[cgs]
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-given before a transient simulation causes the specified capacitance value
- to be saved at each timepoint, and a subsequent command such as
-\end_layout
-
-\begin_layout Standard
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-plot @m1[cgs]
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-produces the desired plot.
- (Note that the 
-\family sans
-show
-\family default
- command does not use this format).
-\end_layout
-
-\begin_layout Standard
-Some variables are listed as both input and output, and their output simply
- returns the previously input value, or the default value after the simulation
- has been run.
- Some parameter are input only because the output system can not handle
- variables of the given type yet, or the need for them as output variables
- has not been apparent.
- Many such input variables are available as output variables in a different
- format, such as the initial condition vectors that can be retrieved as
- individual initial condition values.
- Finally, internally derived values are output only and are provided for
- debugging and operating point output purposes.
-\end_layout
-
-\begin_layout Standard
-Please note that these tables do not provide the detailed information available
- about the parameters provided in the section on each device and model,
- but are provided as a quick reference guide.
-\end_layout
-
-\begin_layout Section
-Elementary Devices
-\end_layout
-
-\begin_layout Subsection
-Resistor
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/Resistor.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Capacitor - Fixed capacitor
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/Capacitor.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Inductor - Fixed inductor
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/Inductor.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Mutual - Mutual Inductor
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/Mutual.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Section
-Voltage and current sources
-\end_layout
-
-\begin_layout Subsection
-ASRC - Arbitrary source
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/ASRC.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Isource - Independent current source
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/Isource.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Vsource - Independent voltage source
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/Vsource.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-CCCS - Current controlled current source
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/CCCS.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-CCVS - Current controlled voltage source
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/CCVS.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-VCCS - Voltage controlled current source
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/VCCS.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-VCVS - Voltage controlled voltage source
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/VCVS.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Section
-Transmission Lines
-\end_layout
-
-\begin_layout Subsection
-CplLines - Simple Coupled Multiconductor Lines
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/CplLines.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-LTRA - Lossy transmussion line
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/LTRA.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Tranline - Lossless transmission line
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/Tranline.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-TransLine - Simple Lossy Transmission Line
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/TransLine.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-URC - Uniform R.
- C.
- line
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/URC.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Section
-BJTs
-\end_layout
-
-\begin_layout Subsection
-BJT - Bipolar Junction Transistor
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/BJT.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-BJT - Bipolar Junction Transistor Level 2
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/BJT2.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-VBIC - Vertical Bipolar Inter-Company Model
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/VBIC.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Section
-MOSFETs
-\end_layout
-
-\begin_layout Subsection
-MOS1 - Level 1 MOSfet model with Meyer capacitance model
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/MOS1.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-MOS2 - Level 2 MOSfet model with Meyer capacitance model
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/MOS2.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-MOS3 - Level 3 MOSfet model with Meyer capacitance model 
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/MOS3.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-MOS6 - Level 6 MOSfet model with Meyer capacitance model 
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/MOS6.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-MOS9 - Modified Level 3 MOSfet model 
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/MOS9.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-BSIM1 - Berkeley Short Channel IGFET Model
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/BSIM1.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-BSIM2 - Berkeley Short Channel IGFET Model
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset include
-LatexCommand input
-filename "Tables/BSIM2.lyx"
-
-\end_inset
-
-
-\begin_inset Newpage pagebreak
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-BSIM3
-\end_layout
-
-\begin_layout Subsection
-BSIM4
-\end_layout
-
 \begin_layout Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
@@ -68348,2681 +67818,13 @@ LatexCommand printindex
 
 \end_layout
 
-\begin_layout Part
-Appendices
-\end_layout
-
 \begin_layout Chapter
-Compilation notes
-\end_layout
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:Code-Models-and"
 
-\begin_layout Standard
-This file describes the procedures to install ngspice from sources.
-\end_layout
-
-\begin_layout Section
-Ngspice Installation under LINUX (and other 'UNIXes')
-\end_layout
-
-\begin_layout Subsection
-Prerequisites
-\end_layout
-
-\begin_layout Standard
-Ngspice is written in C and thus a complete C compilation environment is
- needed.
- Almost any UNIX comes with a complete C development environment.
- Ngspice is developed on GNU/Linux with gcc and GNU make.
- 
-\end_layout
-
-\begin_layout Standard
-The following software must be installed in your system to compile ngspice:
- 
-\series bold
-bison
-\series default
-, 
-\series bold
-flex
-\series default
- and 
-\series bold
-X11
-\series default
-.
-\end_layout
-
-\begin_layout Standard
-If you want to compile the CVS source you need additional software: 
-\series bold
-autoconf, automake, libtool, texinfo
-\series default
-.
- 
-\end_layout
-
-\begin_layout Standard
-The following software may be needed when enabling additional features:
- 
-\series bold
-editline, tcl/tk
-\end_layout
-
-\begin_layout Subsection
-Install from CVS
-\end_layout
-
-\begin_layout Standard
-This section describes how to install from source code taken direct from
- CVS.
- It is intended more for developers than for users as the code in CVS may
- be unstable.
- For user install instructions using source from released distributions,
- please see the sections titled 'Basic Install' and 'Advanced Install'.
-\end_layout
-
-\begin_layout Standard
-Download source from CVS as described on the sourceforge project page (see
- http://sourceforge.net/projects/ngspice/ and click on the CVS link)
-\end_layout
-
-\begin_layout Standard
-Now change directories in to the top-level source directory (where this
- INSTALL file can be found).
-\end_layout
-
-\begin_layout Standard
-The project uses the GNU build process.
- You should be able to do the following:
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./autogen.sh 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./configure --enable-maintainer-mode 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ make 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ sudo make install
-\end_layout
-
-\begin_layout Standard
-At present it is normal for there to be some warning generated during this
- process.
- 
-\end_layout
-
-\begin_layout Standard
-See the section titled 'Advanced Install' for instructions about arguments
- that can be passed to 
-\family typewriter
-./configure
-\family default
- to customise the build and installation.
-\end_layout
-
-\begin_layout Standard
-If a problem is found with the build proccess, please submit a report to
- the Ngspice development team.
- Please provide information about your system and any 
-\family typewriter
-./configure
-\family default
- arguments you are using, together with any error messages.
- Ideally you would have tried to fix the problem yourself first.
- If you have fixed the problem then the development team will love to hear
- from you.
-\end_layout
-
-\begin_layout Subsection
-Basic Install
-\end_layout
-
-\begin_layout Standard
-This covers installation from a tarball (for example ngspice-rework-20.tgz,
- to be found at http://sourceforge.net/projects/ngspice/files/).
- After downloading the tar ball to a local directory unpack it using:
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ tar -zxvf ngspice-rework-20.tgz 
-\end_layout
-
-\begin_layout Standard
-Now change directories in to the top-level source directory (where this
- text from the INSTALL file can be found).
-\end_layout
-
-\begin_layout Standard
-You should be able to do: 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./autogen.sh 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./configure 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ make 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ sudo make install 
-\end_layout
-
-\begin_layout Standard
-The default install dir is /usr/local/bin
-\end_layout
-
-\begin_layout Standard
-See the section titled 'Advanced Install' for instructions about arguments
- that can be passed to 
-\family typewriter
-./configure
-\family default
- to customise the build and installation.
-\end_layout
-
-\begin_layout Subsection
-Advanced Install
-\end_layout
-
-\begin_layout Standard
-Some extra options can be provided to './configure'.
- To get all available options do:
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./configure --help 
-\end_layout
-
-\begin_layout Standard
-Some of these options are generic to the GNU build process that is used
- by Ngspice, other are specific to Ngspice.
-\end_layout
-
-\begin_layout Standard
-The following sections provide some guidance and descriptions for many,
- but not all, of these options.
-\end_layout
-
-\begin_layout Subsubsection
-1.4.1 Options Specific to Using Ngspice
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-adms
-\family default
-\series default
- ADMS is an experimental model compiler that translates Verilog-A compact
- models into C code that can be compiled into ngspice.
- This is (as of rework.18 )still experimental and not completely working.
- If you want to use it, please refer to the ADMS section on ngspice web
- site.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-cider
-\family default
-\series default
- Cider is a mixed-level simulator that couples Spice3 and DSIM to simulate
- devices from their technological parameters.
- This part of the simulator is not compiled by default.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-ndev
-\family default
-\series default
- Enable NDEV interface, (experimental) A TCP/IP interface to external device
- simulator such as GSS.
- For more information, please visit the homepage of GSS at http://gss-tcad.source
-forge.net --enable-newpred Enable the NEWPRED symbol in the code.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-xspice
-\family default
-\series default
- Enable XSpice enhancements, (experimental) A mixed signal simulator built
- upon spice3 with codemodel dynamic loading support.
- See src/xspice/README for details.
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---with-editline=yes
-\family default
-\series default
- Enables the use of the BSD editline library (libedit).
- See http://www.thrysoee.dk/editline/ This is preferred over GNU readline
- due to licensing issues.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---with-readline=yes
-\family default
-\series default
- Enable GNU readline support for the command line interface.
- This requires linking against the GNU readline library and is discouraged.
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---with-tcl=tcldir
-\family default
-\series default
- When configured with this option the tcl module "tclspice" is compiled
- and installed instead of plain ngspice.
-\end_layout
-
-\begin_layout Standard
-The following options are seldom used today, not tested, some may even no
- longer be impleneted.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-capbypass
-\family default
-\series default
- Bypass calculation of cbd/cbs in the mosfets if the vbs/vbd voltages are
- unchanged.
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-capzerobypass
-\family default
-\series default
- Bypass all the cbd/cbs calculations if Czero is zero.
- This is enabled by default since rework-18.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-cluster
-\family default
-\series default
- Clustering code for distributed simulation.
- This is a contribution never tested.
- This code comes from TCLspice implementation and is implemented for transient
- analysis only.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-expdevices
-\family default
-\series default
- Enable experimental devices.
- This option is used by developers to mask devices under development.
- Almost useless for users.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-experimental
-\family default
-\series default
- This enables some experimental code.
- Specifically it enables: * support for altering options in interactive
- mode by adding the interactive keyword 'options'.
- * The ability to save and load snapshots: adds interactive keywords 'savesnap'
- and 'loadsnap'.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-help
-\family default
-\series default
- Force building nghelp.
- This is deprecated.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-newtrunc
-\family default
-\series default
- Enable the newtrunc option
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-nodelimiting
-\family default
-\series default
- Experimental damping scheme
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-nobypass
-\family default
-\series default
- Don't bypass recalculations of slowly changing variables
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-nosqrt
-\family default
-\series default
- Use always log/exp for non-linear capacitances --enable-predictor Enable
- a predictor method for convergence 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-sense2
-\family default
-\series default
- Use spice2 sensitivity analysis
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-xgraph
-\family default
-\series default
- Compile the Xgraph plotting program.
- Xgraph is a plotting package for X11 and was once very popular.
- 
-\end_layout
-
-\begin_layout Subsubsection
-1.4.2 Options Useful for Debugging Ngspice
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---disable-debug
-\family default
-\series default
- This option will remove the '-g' option passed to the compiler.
- This speeds up execution time (and compilation) a *lot*, and is recommended
- for normal use.
-\end_layout
-
-\begin_layout Standard
-The following options are seldom used today, not tested, some may even no
- longer be impleneted.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-ansi
-\family default
-\series default
- Configure will try to find an option for your compiler so that it expects
- ansi-C.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-asdebug
-\family default
-\series default
- Debug sensitivity code *ASDEBUG*.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-blktmsdebug
-\family default
-\series default
- Debug distortion code *BLOCKTIMES*
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-checkergcc
-\family default
-\series default
- Option for compilation with checkergcc.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-cpdebug
-\family default
-\series default
- Enable ngspice shell code debug.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-ftedebug
-\family default
-\series default
- Enable ngspice frontend debug.
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-gc
-\family default
-\series default
- Enable the Boehm-Weiser Conservative Garbage Collector.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-pzdebug
-\family default
-\series default
- Debug pole/zero code.
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-sensdebug
-\family default
-\series default
- Debug sensitivity code *SENSDEBUG*.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-smltmsdebug
-\family default
-\series default
- Debug distortion code *SMALLTIMES*
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-smoketest
-\family default
-\series default
- Enable smoketest compile.
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-stepdebug
-\family default
-\series default
- Turns on debugging of convergence stepping?? 
-\end_layout
-
-\begin_layout Subsection
-Compilation using an user defined directory tree for object files 
-\end_layout
-
-\begin_layout Standard
-The procedures described above will store the *.o files (output of the compilatio
-n step) into the directories where the sources (*.c) are located.
- This may not be the best option if you want for example to maintain a debug
- version and in parallel a release version of ngspice (
-\family typewriter
-./configure --disable-debug
-\family default
-).
- So if you intend to create a separate object file tree like ng-spice-rework/ngb
-uild/release, you may do the following, starting from the default directory
- ng-spice-rework: 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-mkdir -p ngbuild/release 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-cd ngbuild/release 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-../../configure <some options> 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-make install 
-\end_layout
-
-\begin_layout Standard
-This will create an object file directory tree, similar to the source file
- directory tree, the object files are now separated from the source files.
- For the debug version, you may do the same as described above, replacing
- 'release' by 'debug', and obtain another separated object file directory
- tree.
- If you already have run 
-\family typewriter
-./configure
-\family default
- in ng-spice-rework, you have to do a maintainer-clean, before the above
- procedure will work.
- Unfortunately this procedure will not work with Xspice enabled, so your
- options should not include 
-\family typewriter
---enable-xspice
-\family default
-.
- This bug will be removed in a future version of ngspice.
- 
-\end_layout
-
-\begin_layout Subsection
-Compilers and Options
-\end_layout
-
-\begin_layout Standard
-Some systems require unusual options for compilation or linking that the
- `configure' script does not know about.
- You can give `configure' initial values for variables by setting them in
- the environment.
- Using a Bourne-compatible shell, you can do that on the command line like
- this: 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-CC=c89 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-CFLAGS=-O2 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-LIBS=-lposix 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-./configure
-\end_layout
-
-\begin_layout Standard
-Or on systems that have the `env' program, you can do it like this: 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-env CPPFLAGS=-I/usr/local/include 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-LDFLAGS=-s 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-./configure
-\end_layout
-
-\begin_layout Subsection
-Compiling For Multiple Architectures 
-\end_layout
-
-\begin_layout Standard
-You can compile the package for more than one kind of computer at the same
- time, by placing the object files for each architecture in their own directory.
- To do this, you must use a version of `make' that supports the `VPATH'
- variable, such as GNU `make'.
- `cd' to the directory where you want the object files and executables to
- go and run the `configure' script.
- `configure' automatically checks for the source code in the directory that
- `configure' is in and in `..'.
-\end_layout
-
-\begin_layout Standard
-If you have to use a `make' that does not supports the `VPATH' variable,
- you have to compile the package for one architecture at a time in the source
- code directory.
- After you have installed the package for one architecture, use `make distclean'
- before reconfiguring for another architecture.
-\end_layout
-
-\begin_layout Subsection
-Installation Names
-\end_layout
-
-\begin_layout Standard
-By default, `make install' will install the package's files in `/usr/local/bin',
- `/usr/local/man', etc.
- You can specify an installation prefix other than `/usr/local' by giving
- `configure' the option `--prefix=PATH'.
-\end_layout
-
-\begin_layout Standard
-You can specify separate installation prefixes for architecture-specific
- files and architecture-independent files.
- If you give `configure' the option `--exec-prefix=PATH', the package will
- use PATH as the prefix for installing programs and libraries.
- Documentation and other data files will still use the regular prefix.
-\end_layout
-
-\begin_layout Standard
-In addition, if you use an unusual directory layout you can give options
- like `--bindir=PATH' to specify different values for particular kinds of
- files.
- Run `configure --help' for a list of the directories you can set and what
- kinds of files go in them.
-\end_layout
-
-\begin_layout Standard
-If the package supports it, you can cause programs to be installed with
- an extra prefix or suffix on their names by giving `configure' the option
- `--program-prefix=PREFIX' or `--program-suffix=SUFFIX'.
-\end_layout
-
-\begin_layout Standard
-When installed on MinGW with MSYS alternative paths are not fully supported.
- See 'How to make ngspice with MINGW and MSYS' below for details.
-\end_layout
-
-\begin_layout Subsection
-Optional Features
-\end_layout
-
-\begin_layout Standard
-Some packages pay attention to `--enable-FEATURE' options to `configure',
- where FEATURE indicates an optional part of the package.
- They may also pay attention to `--with-PACKAGE' options, where PACKAGE
- is something like `gnu-as' or `x' (for the X Window System).
- The `README' should mention any `--enable-' and `--with-' options that
- the package recognizes.
-\end_layout
-
-\begin_layout Standard
-For packages that use the X Window System, `configure' can usually find
- the X include and library files automatically, but if it doesn't, you can
- use the `configure' options `--x-includes=DIR' and `--x-libraries=DIR'
- to specify their locations.
-\end_layout
-
-\begin_layout Subsection
-Specifying the System Type
-\end_layout
-
-\begin_layout Standard
-There may be some features `configure' can not figure out automatically,
- but needs to determine by the type of host the package will run on.
- Usually `configure' can figure that out, but if it prints a message saying
- it can not guess the host type, give it the `--host=TYPE' option.
- TYPE can either be a short name for the system type, such as `sun4', or
- a canonical name with three fields: CPU-COMPANY-SYSTEM
-\end_layout
-
-\begin_layout Standard
-See the file `config.sub' for the possible values of each field.
- If `config.sub' isn't included in this package, then this package doesn't
- need to know the host type.
-\end_layout
-
-\begin_layout Standard
-If you are building compiler tools for cross-compiling, you can also use
- the `--target=TYPE' option to select the type of system they will produce
- code for and the `--build=TYPE' option to select the type of system on
- which you are compiling the package.
-\end_layout
-
-\begin_layout Subsection
-Sharing Defaults
-\end_layout
-
-\begin_layout Standard
-If you want to set default values for `configure' scripts to share, you
- can create a site shell script called `config.site' that gives default values
- for variables like `CC', `cache_file', and `prefix'.
- `configure' looks for `PREFIX/share/config.site' if it exists, then `PREFIX/etc/
-config.site' if it exists.
- Or, you can set the `CONFIG_SITE' environment variable to the location
- of the site script.
- A warning: not all `configure' scripts look for a site script.
-\end_layout
-
-\begin_layout Subsection
-Operation Controls
-\end_layout
-
-\begin_layout Standard
-`configure' recognizes the following options to control how it operates.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
-`--cache-file=FILE'
-\family default
-\series default
- Use and save the results of the tests in FILE instead of `./config.cache'.
- Set FILE to `/dev/null' to disable caching, for debugging `configure'.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
-`--help'
-\family default
-\series default
- Print a summary of the options to `configure', and exit.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
-`--quiet' `--silent' `-q'
-\family default
-\series default
- Do not print messages saying which checks are being made.
- To suppress all normal output, redirect it to `/dev/null' (any error messages
- will still be shown).
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
-`--srcdir=DIR'
-\family default
-\series default
- Look for the package's source code in directory DIR.
- Usually `configure' can determine that directory automatically.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
-`--version'
-\family default
-\series default
- Print the version of Autoconf used to generate the `configure' script,
- and exit.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
-`configure'
-\family default
-\series default
- also accepts some other, not widely useful, options.
-\end_layout
-
-\begin_layout Section
-NGSPICE COMPILATION UNDER WINDOWS OS 
-\end_layout
-
-\begin_layout Subsection
-How to make ngspice with MINGW and MSYS 
-\end_layout
-
-\begin_layout Standard
-Creating ngspice with MINGW is now a straight forward procedure, if you
- have MSYS/MINGW installed properly.
- Unfortunately this is rather tedious because you will need several enhancements
- to the standard install, especially if you want to include XSpice.
- Some links are given below which describe the procedures.
- The default installation location of ngspice is the Windows path C:
-\backslash
-spice.
- The install path can be altered by passing 
-\family typewriter
---prefix=NEWPATH
-\family default
- as an argument to 
-\family typewriter
-./configure
-\family default
- during the build process.
-\end_layout
-
-\begin_layout Standard
-Put the install path you desire inside "", e.g.
- 
-\family typewriter
-"D:/NewSpice"
-\family default
-.
- Be careful to use forward slashes "/", not backward slashes "
-\backslash
-" (something still to be fixed).
- Then add 
-\family typewriter
---prefix="D:/NewSpice"
-\family default
- as an argument to 
-\family typewriter
-./configure
-\family default
- in the normal way.
-\end_layout
-
-\begin_layout Standard
-The procedure of compiling a distribution (for example, a tarball from the
- ngspice website), is as follows:
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ cd ng-spice-rework-20 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./configure --with-windows 
-\family default
-...and other options
-\family typewriter
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ make 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ make install
-\end_layout
-
-\begin_layout Standard
-The useful options are: 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-xspice
-\family default
-\series default
- (this requires FLEX and BISON available in MSYS, see below).
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-cider 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---disable-debug
-\family default
-\series default
- (-O2 optimization, no debug information)
-\end_layout
-
-\begin_layout Standard
-However, to compile code extracted from the CVS repository the procedure
- is a little different, thus:
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ cd ng-spice-rework-20 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./autogen.sh 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./configure --enable-maintainer-mode --with-windows
-\family default
- ...and other options
-\family typewriter
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ make 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ make install
-\end_layout
-
-\begin_layout Standard
-MINGW and MSYS can be downloaded from http://www.mingw.org/.
- The making of the code models *.cm for XSpice requires installation of BISON
- and FLEX to MSYS.
- A typical installation was tested with: bison-2.0-MSYS.tar.gz flex-2.5.4a-1-bin.zip
- libiconv-1.9.2-1-bin.zip libintl-0.14.4-bin.zip
-\end_layout
-
-\begin_layout Standard
-Bison 2.0 is now superseeded by newer releases (Bison 2.3, see http://sourceforge.n
-et/project/showfiles.php?group_id=2435&package_id=67879)
-\end_layout
-
-\begin_layout Standard
-The last three are from http://sourceforge.net/project/showfiles.php?group_id=2361
-7.
-\end_layout
-
-\begin_layout Standard
-You may also look at http://www.mingw.org/wiki/HOWTO_Install_the_MinGW_GCC_Compile
-r_Suite http://www.mingw.org/wiki/MSYS http://www.mingw.org/wiki/HOWTO_Create_an_MSY
-S_Build_Environment.
-\end_layout
-
-\begin_layout Subsection
-make ngspice with MS Visual Studio 2008
-\end_layout
-
-\begin_layout Standard
-ngspice may now be compiled with MS Visual Studio 2008.
-\end_layout
-
-\begin_layout Standard
-CIDER and XSPICE are included, but the code models for XSPICE (*.cm) are
- not (yet) made.
- You may however use the code models created with MINGW (which in fact are
- dlls), as e.g.
- found in the ngspice binary distribution.
- There is currently no installation procedure provided, you may however
- install the executable manually as described in the installation tree below.
- The directory (visualc) with its files vngspice.sln (project starter) and
- vngspice.vcproj (project contents) allows to compile and link ngspice with
- MS Visual Studio 2008.
- The project is probably not compatible with Visual Studio 2005.
-\end_layout
-
-\begin_layout Standard
-/visualc/include contains a dedicated config.h file.
- It contains the preprocessor definitions required to properly compile the
- code.
- strings.h has been necessary during setting up the project.
- 
-\end_layout
-
-\begin_layout Standard
-Install Microsoft Visual Studio 2008 C++ .
- The MS VS 2008 C++ Express Edition (which is available at no cost from
- http://www.microsoft.com/express/product/default.aspx) is adequate.
- 
-\end_layout
-
-\begin_layout Standard
-Goto /ng-spice-rework/visualc.
- 
-\end_layout
-
-\begin_layout Standard
-Start MS Visual Studio 2008 by double click onto vngspice.sln.
- After MS Visual Studio has opened up, select debug or release version by
- checking 'Erstellen' , 'Konfigurations-Manager' 'Debug' or 'Release'.
- Start making ngspice (called vngspice.exe) by selecting 'Erstellen' and
- 'vngspice neu erstellen'.
- Object files will be created and stored in visualc/debug or visualc/release.
- The executable will be stored to visualc/debug/bin or visualc/release/bin.
- 
-\end_layout
-
-\begin_layout Standard
-An installation tree (as provided with MINGW make install) and also used
- by vngspice in its current distribution is shown in the following table
- (maybe created manually): 
-\begin_inset Float table
-wide false
-sideways false
-status open
-
-\begin_layout Plain Layout
-C:
-\backslash
-Spice
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-bin
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngspice.exe 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-nghelp.exe 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngmakeidx.exe 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngnutmeg.exe 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-cmpp.exe 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-lib
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-spice
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-analog.cm 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-digital.cm 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-spice2poly.cm 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-extradev.cm 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-extravt.cm 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-share
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-info
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-dir 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngspice.info 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngspice.info-1
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-..
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngspice.info-10 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-man
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-man1
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngmultidec.1 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngnutmeg.1 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngsconvert.1 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngspice.1 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ng-spice-rework
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-helpdir
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngspice.idx 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngspice.txt 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-scripts
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ciderinit 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-devaxis 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-devload 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-setplot 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-spectrum 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-spinit 
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset Caption
-
-\begin_layout Plain Layout
-ngspice standard installation tree under MS Windows
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
 \end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-If you intend to install vngspice into another directory, e.g.
- D:
-\backslash
-MySpice, you have to edit /visualc/include/config.h and alter the following
- entries from: 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-#define NGSPICEBINDIR "C:/Spice/bin" 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-#define NGSPICEDATADIR "C:/Spice/share/ng-spice-rework" 
-\end_layout
-
-\begin_layout Standard
-to 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-#define NGSPICEBINDIR "D:/MySpice/bin" 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-#define NGSPICEDATADIR "D:/MySpice/share/ng-spice-rework"
-\family default
- 
-\end_layout
-
-\begin_layout Standard
-nghelp.exe is deprecated and no longer offered, but still available in the
- binary distribution.
- If the code model files *.cm are not available, you will get warning messages,
- but you may use ngspice in the normal way (of course without XSPICE extensions).
- 
-\series bold
-ToDo
-\series default
-: Some commands in how-to-ngspice-vstudio.txt and mentioned above have to
- be translated to English.
-\end_layout
-
-\begin_layout Subsection
-make ngspice with pure CYGWIN
-\end_layout
-
-\begin_layout Standard
-If you don't have libdl.a you may need to link libcygwin.a to libdl.a symbolically.
-\end_layout
-
-\begin_layout Standard
-for example:
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ cd /lib $ ln -s libcygwin.a libdl.a.
-\end_layout
-
-\begin_layout Standard
-The procedure of compiling is the same as Linux.
-\end_layout
-
-\begin_layout Subsection
-make ngspice with CYGWIN and external MINGW32
-\end_layout
-
-\begin_layout Subsubsection*
-The next two compilation options (9.4, and 9.5) are deprecated and not tested.
- 
-\end_layout
-
-\begin_layout Standard
-according to http://www.geocrawler.com/lists/3/SourceForge/6013/0/7321042/
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ cd ng-spice-rework-20 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ export PATH="/cygdrive/g/gcc_mingw/bin:$PATH" 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ autoconf 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ rm config.cache 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./configure --with-windows --prefix="/cygdrive/g/gcc_mingw/bin" 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ make clean 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ make 2> make.err
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ cp config.h config_ming.h
-\end_layout
-
-\begin_layout Standard
-ngspice.exe is o.k.,but make tests does not work (cannot direct console output
- into file).
- Needs to add .save "what" "where.test" to every input (*.cir) file.
- Also all given output files have to be adapted to WINDOWS (CR/LF instead
- of only LF at each line ending) for allowing proper comparison.
-\end_layout
-
-\begin_layout Subsection
-make ngspice with CYGWIN and internal MINGW32 (use config.h made above)
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ cd ng-spice-rework-20 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ rm config.cache 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ export CFLAGS="-mno-cygwin -g -O2" 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ export LDFLAGS="-L/lib/mingw" 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ export CPPFLAGS="-I/usr/include/mingw" 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./configure --with-windows 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ cp config_ming.h config.h 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ make clean 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ make 2> make.err
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-./configure
-\family default
- does not work correctly: It finds headers and libs which are not really
- available in the -mno-cygwin port of MINGW32.
- Therefore config.h is not o.k.
-\end_layout
-
-\begin_layout Standard
-ToDo: find appropriate presets for variables ? rewrite tests for headers
- and libs (search exclusively in mingw directories) 
-\end_layout
-
-\begin_layout Section
-Old Stuff
-\end_layout
-
-\begin_layout Section*
-To be removed!
-\end_layout
-
-\begin_layout Standard
-Ngspice installation instructions =================================
-\end_layout
-
-\begin_layout Standard
-Table of contents
-\end_layout
-
-\begin_layout Standard
-1 Ngspice installation 1.1 Prerequisites 1.2 Install from CVS 1.3 Basic Install
- 1.4 Advanced Install 1.4.1 Options Specific to Using Ngspice 1.4.2 Options Useful
- for Debugging Ngspice 1.5 Compilation using an user defined directory tree
- for object files 2 Compilers and Options 3 Compiling For Multiple Architectures
- 4 Installation Names 5 Optional Features 6 Specifying the System Type 7
- Sharing Defaults 8 Operation Controls 9 NGSPICE COMPILATION UNDER WINDOWS
- OS 9.1 How to make ngspice with MINGW and MSYS 9.2 make ngspice with MS Visual
- Studio 2008 9.3 make ngspice with pure CYGWIN 9.4 make ngspice with CYGWIN
- and external MINGW32 9.5 make ngspice with CYGWIN and internal MINGW32 (use
- config.h made above) 
-\end_layout
-
-\begin_layout Section*
-NGSPICE System Requirements 
-\end_layout
-
-\begin_layout Standard
-This appendix lists hardware and software requirements for installing and
- running XSPICE at your site.
- It does not cover the actual installation process.
- Refer to the Release Notes provided with your XSPICE distribution tape
- for installation instructions.
- Also, please refer to the Release Notes for any addendums to the requirements
- specified here since later releases may differ in some respects.
-\end_layout
-
-\begin_layout Section*
-Supported systems
-\end_layout
-
-\begin_layout Standard
-NGSPICE development is carried on Linux on the i386 processor architecture.
- Compiling it under different UNIX systems should require only trivial changes,
- since most of the issues will be resolved by Autoconf.
- Compiling under non UNIX OSes may require major changes, since Autoconf
- and other UNIX tools may not be available on those environments.
- 
-\end_layout
-
-\begin_layout Standard
-In the past, NGSPICE have been ported to some OSes, the table below shows
- the port I am aware of:
-\end_layout
-
-\begin_layout Standard
-@sc{NetBSD}
-\end_layout
-
-\begin_layout Standard
-@email{mcmahill@@mtl.mit.edu, Dan McMahill} has ported NGSPICE 
-\end_layout
-
-\begin_layout Standard
-(starting from rework-13) on NetBSD systems.
- Dan maintains a NetBSD package 
-\end_layout
-
-\begin_layout Standard
-for NGSPICE available at 
-\end_layout
-
-\begin_layout Standard
-@url{ftp://ftp.netbsd.org/pub/NetBSD/packages/pkgsrc/cad/ng-spice/README.html}
- .
-\end_layout
-
-\begin_layout Standard
-@sc{Solaris 7}
-\end_layout
-
-\begin_layout Standard
-@email{skod@@ises-llc.com, Scott Griffith} has compiled ngspice rework-12
- on 
-\end_layout
-
-\begin_layout Standard
-Solaris 7 with gcc (verion 2.95.1).
- Some changes to the source code were 
-\end_layout
-
-\begin_layout Standard
-needed:
-\end_layout
-
-\begin_layout Standard
-@quotation
-\end_layout
-
-\begin_layout Standard
-Notes on compilation on SUN Solaris (extracted from Scott's email):
-\end_layout
-
-\begin_layout Standard
-Solaris lacks some of the functions needed by ngspice.
- You have to 
-\end_layout
-
-\begin_layout Standard
-copy them from other GNU tools.
- 
-\end_layout
-
-\begin_layout Standard
-(Scott defines the following changes "some of the usual workarounds")
-\end_layout
-
-\begin_layout Standard
-@itemize @bullet
-\end_layout
-
-\begin_layout Standard
-@item Copy @file{getopt.c}, @file{getopt1.c} and @file{asprintf.c} from 
-\end_layout
-
-\begin_layout Standard
-other GNU tools into the misc directory of the ngspice tree and 
-\end_layout
-
-\begin_layout Standard
-modify the Makefiles accordingly.
-\end_layout
-
-\begin_layout Standard
-@item Change @file{src/maths/cmaths/test_cx_ph.c} to 
-\end_layout
-
-\begin_layout Standard
-@code{#include <defines.h>}, because that gave me a compiler 
-\end_layout
-
-\begin_layout Standard
-error on @code{DBL_EPSILON}.
-\end_layout
-
-\begin_layout Standard
-@end itemize
-\end_layout
-
-\begin_layout Standard
-@end quotation
-\end_layout
-
-\begin_layout Standard
-@sc{Windows}
-\end_layout
-
-\begin_layout Standard
-@email{holger.vogt@@uni-duisburg.de, Holger Vogt} has ported NGSPICE
-\end_layout
-
-\begin_layout Standard
-(from rework-14 release) to the Windows Operating System.
- His port relies 
-\end_layout
-
-\begin_layout Standard
-only on DLLs coming with Windows.
-\end_layout
-
-\begin_layout Standard
-As of Rework-16 the Windows port is integrated as part of ngspice.
- It can be
-\end_layout
-
-\begin_layout Standard
-build under @url{http://www.cygwin.com/,,Cygwin} or @url{http://www.mingw.org/,,MinG
-W}.
-\end_layout
-
-\begin_layout Standard
-The situation of NGSPICE ports is evolving continually, the one above are
- the
-\end_layout
-
-\begin_layout Standard
-only I (Paolo Nenzi) am aware of.
- I know that there is a intent to port 
-\end_layout
-
-\begin_layout Standard
-NGSPICE to FreeBSD but do not know its status.
- 
-\end_layout
-
-\begin_layout Standard
-This section will be updated in the future.
-\end_layout
-
-\begin_layout Standard
-@node Platform specific issues, , Supported systems, NGSPICE Compilation
-\end_layout
-
-\begin_layout Standard
-@section Platform specific issues
-\end_layout
-
-\begin_layout Standard
-NGSPICE heavily relies on the floating point representation.
- On the i386
-\end_layout
-
-\begin_layout Standard
-architecture, the floating point implementation can cause problems to
-\end_layout
-
-\begin_layout Standard
-numerical software like NGSPICE.
- Intel i386 and later processors have
-\end_layout
-
-\begin_layout Standard
-80-bit wide floating point registers in their FPU.
- This width is referred
-\end_layout
-
-\begin_layout Standard
-ad @emph{extended double} precision and all the calculation are done,
-\end_layout
-
-\begin_layout Standard
-internally, at that precision.
- Externally, the result can be used as is or
-\end_layout
-
-\begin_layout Standard
-rounded to @emph{double} precision as defined in the IEEE754 standard for
-\end_layout
-
-\begin_layout Standard
-floating point, so there are two modes of operation and the choice is left
-\end_layout
-
-\begin_layout Standard
-to the operating system.
- FreeBSD developers decided that the FPU had to 
-\end_layout
-
-\begin_layout Standard
-provide results conforming to IEEE745, while Linux ones decided to take
- 
-\end_layout
-
-\begin_layout Standard
-advantage of the extended precision.
- 
-\end_layout
-
-\begin_layout Standard
-This different choice lead to slightly different results when running the
- 
-\end_layout
-
-\begin_layout Standard
-same simulation on different operating systems.
- Catastrophic discrepancies
-\end_layout
-
-\begin_layout Standard
-arise on badly written software.
- 
-\end_layout
-
-\begin_layout Section*
-Obtaining source code
-\end_layout
-
-\begin_layout Standard
-Ngspice source code is available on sourceforge (http://www.sourceforge.net)
- and can be obtained in the following flavours:
-\end_layout
-
-\begin_layout Enumerate
-Source package
-\end_layout
-
-\begin_layout Enumerate
-CVS nightly snapshot
-\end_layout
-
-\begin_layout Enumerate
-Anonymous CVS
-\end_layout
-
-\begin_layout Standard
-NGSPICE is released as "gzipped tarball".
- The source tree is archived with the
-\end_layout
-
-\begin_layout Standard
-@command{tar} command and the result compressed with @command{gzip}.
- Since
-\end_layout
-
-\begin_layout Standard
-the development of the NGSPICE is carried on UNIX (mainly), all the files
-\end_layout
-
-\begin_layout Standard
-have the "line feed" character as newline character and this may cause 
-\end_layout
-
-\begin_layout Standard
-problems when working in non UNIX environments (like DOS).
- If you are going
-\end_layout
-
-\begin_layout Standard
-to extract NGSPICE on system that use different newline character, you
-\end_layout
-
-\begin_layout Standard
-will have to convert the files with some utility.
- 
-\end_layout
-
-\begin_layout Standard
-To extract the NGSPICE archive you need the @command{tar} archiver and 
-\end_layout
-
-\begin_layout Standard
-@command{gzip} compression utility:
-\end_layout
-
-\begin_layout Standard
-@example
-\end_layout
-
-\begin_layout Standard
-pnenzi@@janus:~$ gzip -d ngspice-rework-15.tar.gz
-\end_layout
-
-\begin_layout Standard
-pnenzi@@janus:~$ tar -xvf ngspice-rework-15.tar 
-\end_layout
-
-\begin_layout Standard
-@end example 
-\end_layout
-
-\begin_layout Standard
-Once extracted, you have to enter the source tree (just @command{cd} into
- the
-\end_layout
-
-\begin_layout Standard
-top level directory).
-\end_layout
-
-\begin_layout Section*
-Configuring Ngspice source 
-\end_layout
-
-\begin_layout Standard
-Now that you have extracted all the files, you need to give values to compile
- time variables and set the correct paths for libraries and include file.
- If you have compiled other programs released in source form, you have probably
- already faced the 
-\emph on
-GNU Autoconf
-\emph default
- system.
- If you already know what Autoconf is and how it works, you can safely skip
- the next paragraph.
- 
-\end_layout
-
-\begin_layout Standard
-GNU Autoconf is a package that automates the task of configuring source
- code packages.
- Configuring a source code package means assigning desired values to compile-tim
-e variables, something known as "customization", and look at functions,
- libraries available on the host system to produce the makefiles needed
- for compilation.
- As said, this is a very brief introduction to the Autoconf package, if
- you want to know more, look at its documentation.
- Ngspice uses 
-\emph on
-GNU Autoconf
-\emph default
- configuration tool.
- To configure the package type: 
-\family typewriter
-./configure --help
-\family default
- at the command prompt.
- The list of available options will be shown.
- The list comprises "standard" options (the one every Autoconf package has)
- and options specific to the Ngspice package.
- This chapter deals with the latter only, sending back the reader to the
- GNU Autoconf documentation for the former.
- The options specific to Ngspice are:
-\end_layout
-
-\begin_layout Subsection*
-Additional features
-\end_layout
-
-\begin_layout Description
---enable-gc: When enabled, Ngspice will use the Boehm-Weiser Conservative
- Garbage Collector.
- The garbage collector library is not provided with Ngspice, you must download
- and install it separately.
- Most distributions provide a binary package of this library.
- 
-\end_layout
-
-\begin_layout Description
---enable-numparam: Preliminary support for parameters expansion in netlists.
- Numparam is a library that attach itself to a single point in Ngspice code
- and comes with its own documentation.
- Before using this library you should look at library's documentation in
- @file{src/frontend/numaparam} directory.
-\end_layout
-
-\begin_layout Description
---with-readline: This option enables GNU Readline on Ngspice.
- Since Ngspice license is incompatible with GPL (which covers Readline library),
- the code is not included compiled into Ngspice by default.
-\end_layout
-
-\begin_layout Subsection*
-Debug options
-\end_layout
-
-\begin_layout Description
---enable-ansi: This switch forces @code{-ansi} option of the for compilation.
- This is interesting only to developers cleaning the Ngspice code.
- No real use for the user.
-\end_layout
-
-\begin_layout Description
---enable-checkergcc: When enabled, NGSPICE will use the @emph{Checker} package.
- Checker tracks down memory errors at runtime.
- Again, this is useless for users.
- 
-\end_layout
-
-\begin_layout Description
---enable-debug: Add -g option for compilation.
- This options is enabled by default and should not be disabled since debugging
- tools relies on it.
-\end_layout
-
-\begin_layout Description
---enable-ftedebug: This switch enables the code for debugging the NGSPICE
- frontend.
- Developers who wish to mess with the frontend should enable it (and set
- to @code{TRUE} the "debug" option).
- The casual user has no gain in enabling this option.
-\end_layout
-
-\begin_layout Description
---enable-sensdebug}: Enables debug switch for sensitivity code.
- 
-\end_layout
-
-\begin_layout Description
---enable-smoketest: Enables some very restrictive compilation flags.
- Useful only in development phase and, if enabled, probably Ngspice does
- not compile.
- 
-\end_layout
-
-\begin_layout Subsection*
-Simulator options
-\end_layout
-
-\begin_layout Description
---enable-capbypass: When enabled the calculation of cbd/cbs in the mosfets
- is bypassed ifvbs/vbd voltages were unchanged.
- Better do not enable it if you are not sure of its implications.
-\end_layout
-
-\begin_layout Description
---enable-capzerobypass: When enabled all the calculations cbd/cbs calculations
- if Czero is zero.
- It is safe to enable this feature.
-\end_layout
-
-\begin_layout Description
---enable-ekv: EKV is a device model not released in source code form.
- If you have obtained the source code, you have to enable this to have it
- compiled into Ngspice.
-\end_layout
-
-\begin_layout Description
---enable-experimental: It is usual that some untested code is included in
- each release.
- If you want to experiment with new untested features, enable this option.
- 
-\end_layout
-
-\begin_layout Description
---enable-intnoise: If enabed, noise analysis produces an additional plot:
- the integrated noise.
- Users should always enable this.
-\end_layout
-
-\begin_layout Description
---enable-nobypass: When enabled the bypass code is not compiled in.
- Once enabled NGSPICE does not contain the code to bypass recalculations
- of slowly changing variables.
- It is advisable to leave this disabled since the bypass code does is used
- only if the "bypass" option is set to @code{TRUE} at runtime.
-\end_layout
-
-\begin_layout Description
---enable-nosqrt: When enabled, the faster code using sqrt() (square root)
- in charge/capacitance calculations of bulk diodes, when the grading coefficient
-s have a vaule of .5, is switched off.
- I think there is no need to enable it.
- 
-\end_layout
-
-\begin_layout Description
---enable-nodelimiting: Enable some experimental code that was intended to
- do Newton damping by nodes, rather than by branches as is currently done.
- The flag just turns off the branch limiting code in a couple of mosfets.
- Obviously, do not enable this if you are not working with the limiting
- code.
- 
-\end_layout
-
-\begin_layout Description
---enable-newtrunc: When enabled, some unfinished (?) code todo truncation
- error timestep control on node voltages (rather than on charge in the devices)
- is activated.
- Casual users should not enable it.
-\end_layout
-
-\begin_layout Description
---enable-predictor: When this feature is enabled, Ngspice (like the orignal
- Spice3f) uses a predictor-corrector method for the numerical integration
- package.
- This feature has never been tested too much, so enabling it is NOT considered
- safe.
-\end_layout
-
-\begin_layout Description
---enable-sense2: Use spice2 sensitivity analysis.
-\end_layout
-
-\begin_layout Standard
-Caveat Emptor: NGSPICE, like its father Spice3f5 cannot be considered a
- "black box", it is a complex numerical software whose stability and correctness
- depends on many parameters.
- Be sure to understand well what you enable/disable otherwise your simulations
- may converge to a wrong value or do not converge at all.
- Once chosen the options to enable/disable, you will have to issue the configure
- command followed by the options you choose, like: configure --enable-intnoise
- --enable-nobypass --enable-capzerobypass.
-\end_layout
-
-\begin_layout Standard
-If all goes well, all makefiles will be generated and the package is ready
- to be compiled.
-\end_layout
-
-\begin_layout Section*
-Compiling and installing Ngspice
-\end_layout
-
-\begin_layout Standard
-The reference platform for NGSPICE is a Linux system with glibc2 ang gcc
- (2.95 o newer) running on the i386 architecture.
- If you have such a system you can pretty sure that NGSPICE will compile
- correctly.
- Once configured, to compile NGSPICE @command{cd} into the top level directory
- (if you moved from it after configuration) and issue the @command{make}.
- If you have a multi-processor machine, you can add @option{-j3} to speed
- up compilation.
- 
-\end_layout
-
-\begin_layout Standard
-NGSPICE compilation takes several minutes on an average machine, enough
- to let you have a lunch.
- Once NGSPICE has been compiled, you have to install it issuing the command
- @command{make install}.
- NGSPICE will be installed under @file{/usr/local/}.
- 
-\end_layout
 
-\begin_layout Chapter
 Code Models and User-Defined Nodes 
 \end_layout
 
@@ -82855,10 +79657,6 @@ name "fig:1D-doping-profiles"
 
 \end_layout
 
-\begin_layout Plain Layout
-
-\end_layout
-
 \end_inset
 
 A positive location places the peak outside the constant box (cf.
@@ -82911,10 +79709,6 @@ name "fig:1D-doping-profiles_lt0"
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Plain Layout
 
 \end_layout
 
@@ -85750,6 +82544,2681 @@ over-relaxation techniques.
  The absolute-error limit can be set on this card.
  The relati1 computed by multiplying the size of the solution by the circuit
  level SPICE I RELTOL.
+\end_layout
+
+\begin_layout Part
+Appendices
+\end_layout
+
+\begin_layout Chapter
+Model and Device Parameters
+\end_layout
+
+\begin_layout Standard
+The following tables summarize the parameters available on each of the devices
+ and models in ngspice.
+ There are two tables for each type of device supported by ngspice.
+ Input parameters to instances and models are parameters that can occur
+ on an instance or model definition line in the form 
+\family typewriter
+keyword=value
+\family default
+ where 
+\family typewriter
+keyword
+\family default
+ is the parameter name as given in the tables.
+ Default input parameters (such as the resistance of a resistor or the capacitan
+ce of a capacitor) obviously do not need the keyword specified.
+\end_layout
+
+\begin_layout Standard
+Output parameters are those additional parameters which are available for
+ many types of instances for the output of operating point and debugging
+ information.
+ These parameters are specified as 
+\family typewriter
+@device[keyword]
+\family default
+ and are available for the most recent point computed or, if specified in
+ a 
+\family typewriter
+.save
+\family default
+ statement, for an entire simulation as a normal output vector.
+ Thus, to monitor the gate-to-source capacitance of a MOSFET, a command
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+save @m1[cgs]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+given before a transient simulation causes the specified capacitance value
+ to be saved at each timepoint, and a subsequent command such as
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+plot @m1[cgs]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+produces the desired plot.
+ (Note that the 
+\family sans
+show
+\family default
+ command does not use this format).
+\end_layout
+
+\begin_layout Standard
+Some variables are listed as both input and output, and their output simply
+ returns the previously input value, or the default value after the simulation
+ has been run.
+ Some parameter are input only because the output system can not handle
+ variables of the given type yet, or the need for them as output variables
+ has not been apparent.
+ Many such input variables are available as output variables in a different
+ format, such as the initial condition vectors that can be retrieved as
+ individual initial condition values.
+ Finally, internally derived values are output only and are provided for
+ debugging and operating point output purposes.
+\end_layout
+
+\begin_layout Standard
+Please note that these tables do not provide the detailed information available
+ about the parameters provided in the section on each device and model,
+ but are provided as a quick reference guide.
+\end_layout
+
+\begin_layout Section
+Elementary Devices
+\end_layout
+
+\begin_layout Subsection
+Resistor
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/Resistor.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Capacitor - Fixed capacitor
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/Capacitor.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Inductor - Fixed inductor
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/Inductor.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Mutual - Mutual Inductor
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/Mutual.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Voltage and current sources
+\end_layout
+
+\begin_layout Subsection
+ASRC - Arbitrary source
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/ASRC.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Isource - Independent current source
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/Isource.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Vsource - Independent voltage source
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/Vsource.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+CCCS - Current controlled current source
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/CCCS.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+CCVS - Current controlled voltage source
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/CCVS.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+VCCS - Voltage controlled current source
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/VCCS.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+VCVS - Voltage controlled voltage source
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/VCVS.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Transmission Lines
+\end_layout
+
+\begin_layout Subsection
+CplLines - Simple Coupled Multiconductor Lines
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/CplLines.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+LTRA - Lossy transmussion line
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/LTRA.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Tranline - Lossless transmission line
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/Tranline.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+TransLine - Simple Lossy Transmission Line
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/TransLine.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+URC - Uniform R.
+ C.
+ line
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/URC.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+BJTs
+\end_layout
+
+\begin_layout Subsection
+BJT - Bipolar Junction Transistor
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/BJT.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+BJT - Bipolar Junction Transistor Level 2
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/BJT2.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+VBIC - Vertical Bipolar Inter-Company Model
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/VBIC.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+MOSFETs
+\end_layout
+
+\begin_layout Subsection
+MOS1 - Level 1 MOSfet model with Meyer capacitance model
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/MOS1.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+MOS2 - Level 2 MOSfet model with Meyer capacitance model
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/MOS2.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+MOS3 - Level 3 MOSfet model with Meyer capacitance model 
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/MOS3.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+MOS6 - Level 6 MOSfet model with Meyer capacitance model 
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/MOS6.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+MOS9 - Modified Level 3 MOSfet model 
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/MOS9.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+BSIM1 - Berkeley Short Channel IGFET Model
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/BSIM1.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+BSIM2 - Berkeley Short Channel IGFET Model
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset include
+LatexCommand input
+filename "Tables/BSIM2.lyx"
+
+\end_inset
+
+
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+BSIM3
+\end_layout
+
+\begin_layout Subsection
+BSIM4
+\end_layout
+
+\begin_layout Chapter
+Compilation notes
+\end_layout
+
+\begin_layout Standard
+This file describes the procedures to install ngspice from sources.
+\end_layout
+
+\begin_layout Section
+Ngspice Installation under LINUX (and other 'UNIXes')
+\end_layout
+
+\begin_layout Subsection
+Prerequisites
+\end_layout
+
+\begin_layout Standard
+Ngspice is written in C and thus a complete C compilation environment is
+ needed.
+ Almost any UNIX comes with a complete C development environment.
+ Ngspice is developed on GNU/Linux with gcc and GNU make.
+ 
+\end_layout
+
+\begin_layout Standard
+The following software must be installed in your system to compile ngspice:
+ 
+\series bold
+bison
+\series default
+, 
+\series bold
+flex
+\series default
+ and 
+\series bold
+X11
+\series default
+.
+\end_layout
+
+\begin_layout Standard
+If you want to compile the CVS source you need additional software: 
+\series bold
+autoconf, automake, libtool, texinfo
+\series default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+The following software may be needed when enabling additional features:
+ 
+\series bold
+editline, tcl/tk
+\end_layout
+
+\begin_layout Subsection
+Install from CVS
+\end_layout
+
+\begin_layout Standard
+This section describes how to install from source code taken direct from
+ CVS.
+ It is intended more for developers than for users as the code in CVS may
+ be unstable.
+ For user install instructions using source from released distributions,
+ please see the sections titled 'Basic Install' and 'Advanced Install'.
+\end_layout
+
+\begin_layout Standard
+Download source from CVS as described on the sourceforge project page (see
+ http://sourceforge.net/projects/ngspice/ and click on the CVS link)
+\end_layout
+
+\begin_layout Standard
+Now change directories in to the top-level source directory (where this
+ INSTALL file can be found).
+\end_layout
+
+\begin_layout Standard
+The project uses the GNU build process.
+ You should be able to do the following:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./autogen.sh 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./configure --enable-maintainer-mode 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ sudo make install
+\end_layout
+
+\begin_layout Standard
+At present it is normal for there to be some warning generated during this
+ process.
+ 
+\end_layout
+
+\begin_layout Standard
+See the section titled 'Advanced Install' for instructions about arguments
+ that can be passed to 
+\family typewriter
+./configure
+\family default
+ to customise the build and installation.
+\end_layout
+
+\begin_layout Standard
+If a problem is found with the build proccess, please submit a report to
+ the Ngspice development team.
+ Please provide information about your system and any 
+\family typewriter
+./configure
+\family default
+ arguments you are using, together with any error messages.
+ Ideally you would have tried to fix the problem yourself first.
+ If you have fixed the problem then the development team will love to hear
+ from you.
+\end_layout
+
+\begin_layout Subsection
+Basic Install
+\end_layout
+
+\begin_layout Standard
+This covers installation from a tarball (for example ngspice-rework-20.tgz,
+ to be found at http://sourceforge.net/projects/ngspice/files/).
+ After downloading the tar ball to a local directory unpack it using:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ tar -zxvf ngspice-rework-20.tgz 
+\end_layout
+
+\begin_layout Standard
+Now change directories in to the top-level source directory (where this
+ text from the INSTALL file can be found).
+\end_layout
+
+\begin_layout Standard
+You should be able to do: 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./autogen.sh 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./configure 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ sudo make install 
+\end_layout
+
+\begin_layout Standard
+The default install dir is /usr/local/bin
+\end_layout
+
+\begin_layout Standard
+See the section titled 'Advanced Install' for instructions about arguments
+ that can be passed to 
+\family typewriter
+./configure
+\family default
+ to customise the build and installation.
+\end_layout
+
+\begin_layout Subsection
+Advanced Install
+\end_layout
+
+\begin_layout Standard
+Some extra options can be provided to './configure'.
+ To get all available options do:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./configure --help 
+\end_layout
+
+\begin_layout Standard
+Some of these options are generic to the GNU build process that is used
+ by Ngspice, other are specific to Ngspice.
+\end_layout
+
+\begin_layout Standard
+The following sections provide some guidance and descriptions for many,
+ but not all, of these options.
+\end_layout
+
+\begin_layout Subsubsection
+1.4.1 Options Specific to Using Ngspice
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-adms
+\family default
+\series default
+ ADMS is an experimental model compiler that translates Verilog-A compact
+ models into C code that can be compiled into ngspice.
+ This is (as of rework.18 )still experimental and not completely working.
+ If you want to use it, please refer to the ADMS section on ngspice web
+ site.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-cider
+\family default
+\series default
+ Cider is a mixed-level simulator that couples Spice3 and DSIM to simulate
+ devices from their technological parameters.
+ This part of the simulator is not compiled by default.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-ndev
+\family default
+\series default
+ Enable NDEV interface, (experimental) A TCP/IP interface to external device
+ simulator such as GSS.
+ For more information, please visit the homepage of GSS at http://gss-tcad.source
+forge.net --enable-newpred Enable the NEWPRED symbol in the code.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-xspice
+\family default
+\series default
+ Enable XSpice enhancements, (experimental) A mixed signal simulator built
+ upon spice3 with codemodel dynamic loading support.
+ See src/xspice/README for details.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-editline=yes
+\family default
+\series default
+ Enables the use of the BSD editline library (libedit).
+ See http://www.thrysoee.dk/editline/ This is preferred over GNU readline
+ due to licensing issues.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-readline=yes
+\family default
+\series default
+ Enable GNU readline support for the command line interface.
+ This requires linking against the GNU readline library and is discouraged.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-tcl=tcldir
+\family default
+\series default
+ When configured with this option the tcl module "tclspice" is compiled
+ and installed instead of plain ngspice.
+\end_layout
+
+\begin_layout Standard
+The following options are seldom used today, not tested, some may even no
+ longer be impleneted.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-capbypass
+\family default
+\series default
+ Bypass calculation of cbd/cbs in the mosfets if the vbs/vbd voltages are
+ unchanged.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-capzerobypass
+\family default
+\series default
+ Bypass all the cbd/cbs calculations if Czero is zero.
+ This is enabled by default since rework-18.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-cluster
+\family default
+\series default
+ Clustering code for distributed simulation.
+ This is a contribution never tested.
+ This code comes from TCLspice implementation and is implemented for transient
+ analysis only.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-expdevices
+\family default
+\series default
+ Enable experimental devices.
+ This option is used by developers to mask devices under development.
+ Almost useless for users.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-experimental
+\family default
+\series default
+ This enables some experimental code.
+ Specifically it enables: * support for altering options in interactive
+ mode by adding the interactive keyword 'options'.
+ * The ability to save and load snapshots: adds interactive keywords 'savesnap'
+ and 'loadsnap'.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-help
+\family default
+\series default
+ Force building nghelp.
+ This is deprecated.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-newtrunc
+\family default
+\series default
+ Enable the newtrunc option
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-nodelimiting
+\family default
+\series default
+ Experimental damping scheme
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-nobypass
+\family default
+\series default
+ Don't bypass recalculations of slowly changing variables
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-nosqrt
+\family default
+\series default
+ Use always log/exp for non-linear capacitances --enable-predictor Enable
+ a predictor method for convergence 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-sense2
+\family default
+\series default
+ Use spice2 sensitivity analysis
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-xgraph
+\family default
+\series default
+ Compile the Xgraph plotting program.
+ Xgraph is a plotting package for X11 and was once very popular.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+1.4.2 Options Useful for Debugging Ngspice
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--disable-debug
+\family default
+\series default
+ This option will remove the '-g' option passed to the compiler.
+ This speeds up execution time (and compilation) a *lot*, and is recommended
+ for normal use.
+\end_layout
+
+\begin_layout Standard
+The following options are seldom used today, not tested, some may even no
+ longer be impleneted.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-ansi
+\family default
+\series default
+ Configure will try to find an option for your compiler so that it expects
+ ansi-C.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-asdebug
+\family default
+\series default
+ Debug sensitivity code *ASDEBUG*.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-blktmsdebug
+\family default
+\series default
+ Debug distortion code *BLOCKTIMES*
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-checkergcc
+\family default
+\series default
+ Option for compilation with checkergcc.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-cpdebug
+\family default
+\series default
+ Enable ngspice shell code debug.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-ftedebug
+\family default
+\series default
+ Enable ngspice frontend debug.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-gc
+\family default
+\series default
+ Enable the Boehm-Weiser Conservative Garbage Collector.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-pzdebug
+\family default
+\series default
+ Debug pole/zero code.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-sensdebug
+\family default
+\series default
+ Debug sensitivity code *SENSDEBUG*.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-smltmsdebug
+\family default
+\series default
+ Debug distortion code *SMALLTIMES*
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-smoketest
+\family default
+\series default
+ Enable smoketest compile.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-stepdebug
+\family default
+\series default
+ Turns on debugging of convergence stepping?? 
+\end_layout
+
+\begin_layout Subsection
+Compilation using an user defined directory tree for object files 
+\end_layout
+
+\begin_layout Standard
+The procedures described above will store the *.o files (output of the compilatio
+n step) into the directories where the sources (*.c) are located.
+ This may not be the best option if you want for example to maintain a debug
+ version and in parallel a release version of ngspice (
+\family typewriter
+./configure --disable-debug
+\family default
+).
+ So if you intend to create a separate object file tree like ng-spice-rework/ngb
+uild/release, you may do the following, starting from the default directory
+ ng-spice-rework: 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+mkdir -p ngbuild/release 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+cd ngbuild/release 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+../../configure <some options> 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+make install 
+\end_layout
+
+\begin_layout Standard
+This will create an object file directory tree, similar to the source file
+ directory tree, the object files are now separated from the source files.
+ For the debug version, you may do the same as described above, replacing
+ 'release' by 'debug', and obtain another separated object file directory
+ tree.
+ If you already have run 
+\family typewriter
+./configure
+\family default
+ in ng-spice-rework, you have to do a maintainer-clean, before the above
+ procedure will work.
+ Unfortunately this procedure will not work with Xspice enabled, so your
+ options should not include 
+\family typewriter
+--enable-xspice
+\family default
+.
+ This bug will be removed in a future version of ngspice.
+ 
+\end_layout
+
+\begin_layout Subsection
+Compilers and Options
+\end_layout
+
+\begin_layout Standard
+Some systems require unusual options for compilation or linking that the
+ `configure' script does not know about.
+ You can give `configure' initial values for variables by setting them in
+ the environment.
+ Using a Bourne-compatible shell, you can do that on the command line like
+ this: 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+CC=c89 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+CFLAGS=-O2 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+LIBS=-lposix 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+./configure
+\end_layout
+
+\begin_layout Standard
+Or on systems that have the `env' program, you can do it like this: 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+env CPPFLAGS=-I/usr/local/include 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+LDFLAGS=-s 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+./configure
+\end_layout
+
+\begin_layout Subsection
+Compiling For Multiple Architectures 
+\end_layout
+
+\begin_layout Standard
+You can compile the package for more than one kind of computer at the same
+ time, by placing the object files for each architecture in their own directory.
+ To do this, you must use a version of `make' that supports the `VPATH'
+ variable, such as GNU `make'.
+ `cd' to the directory where you want the object files and executables to
+ go and run the `configure' script.
+ `configure' automatically checks for the source code in the directory that
+ `configure' is in and in `..'.
+\end_layout
+
+\begin_layout Standard
+If you have to use a `make' that does not supports the `VPATH' variable,
+ you have to compile the package for one architecture at a time in the source
+ code directory.
+ After you have installed the package for one architecture, use `make distclean'
+ before reconfiguring for another architecture.
+\end_layout
+
+\begin_layout Subsection
+Installation Names
+\end_layout
+
+\begin_layout Standard
+By default, `make install' will install the package's files in `/usr/local/bin',
+ `/usr/local/man', etc.
+ You can specify an installation prefix other than `/usr/local' by giving
+ `configure' the option `--prefix=PATH'.
+\end_layout
+
+\begin_layout Standard
+You can specify separate installation prefixes for architecture-specific
+ files and architecture-independent files.
+ If you give `configure' the option `--exec-prefix=PATH', the package will
+ use PATH as the prefix for installing programs and libraries.
+ Documentation and other data files will still use the regular prefix.
+\end_layout
+
+\begin_layout Standard
+In addition, if you use an unusual directory layout you can give options
+ like `--bindir=PATH' to specify different values for particular kinds of
+ files.
+ Run `configure --help' for a list of the directories you can set and what
+ kinds of files go in them.
+\end_layout
+
+\begin_layout Standard
+If the package supports it, you can cause programs to be installed with
+ an extra prefix or suffix on their names by giving `configure' the option
+ `--program-prefix=PREFIX' or `--program-suffix=SUFFIX'.
+\end_layout
+
+\begin_layout Standard
+When installed on MinGW with MSYS alternative paths are not fully supported.
+ See 'How to make ngspice with MINGW and MSYS' below for details.
+\end_layout
+
+\begin_layout Subsection
+Optional Features
+\end_layout
+
+\begin_layout Standard
+Some packages pay attention to `--enable-FEATURE' options to `configure',
+ where FEATURE indicates an optional part of the package.
+ They may also pay attention to `--with-PACKAGE' options, where PACKAGE
+ is something like `gnu-as' or `x' (for the X Window System).
+ The `README' should mention any `--enable-' and `--with-' options that
+ the package recognizes.
+\end_layout
+
+\begin_layout Standard
+For packages that use the X Window System, `configure' can usually find
+ the X include and library files automatically, but if it doesn't, you can
+ use the `configure' options `--x-includes=DIR' and `--x-libraries=DIR'
+ to specify their locations.
+\end_layout
+
+\begin_layout Subsection
+Specifying the System Type
+\end_layout
+
+\begin_layout Standard
+There may be some features `configure' can not figure out automatically,
+ but needs to determine by the type of host the package will run on.
+ Usually `configure' can figure that out, but if it prints a message saying
+ it can not guess the host type, give it the `--host=TYPE' option.
+ TYPE can either be a short name for the system type, such as `sun4', or
+ a canonical name with three fields: CPU-COMPANY-SYSTEM
+\end_layout
+
+\begin_layout Standard
+See the file `config.sub' for the possible values of each field.
+ If `config.sub' isn't included in this package, then this package doesn't
+ need to know the host type.
+\end_layout
+
+\begin_layout Standard
+If you are building compiler tools for cross-compiling, you can also use
+ the `--target=TYPE' option to select the type of system they will produce
+ code for and the `--build=TYPE' option to select the type of system on
+ which you are compiling the package.
+\end_layout
+
+\begin_layout Subsection
+Sharing Defaults
+\end_layout
+
+\begin_layout Standard
+If you want to set default values for `configure' scripts to share, you
+ can create a site shell script called `config.site' that gives default values
+ for variables like `CC', `cache_file', and `prefix'.
+ `configure' looks for `PREFIX/share/config.site' if it exists, then `PREFIX/etc/
+config.site' if it exists.
+ Or, you can set the `CONFIG_SITE' environment variable to the location
+ of the site script.
+ A warning: not all `configure' scripts look for a site script.
+\end_layout
+
+\begin_layout Subsection
+Operation Controls
+\end_layout
+
+\begin_layout Standard
+`configure' recognizes the following options to control how it operates.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+`--cache-file=FILE'
+\family default
+\series default
+ Use and save the results of the tests in FILE instead of `./config.cache'.
+ Set FILE to `/dev/null' to disable caching, for debugging `configure'.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+`--help'
+\family default
+\series default
+ Print a summary of the options to `configure', and exit.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+`--quiet' `--silent' `-q'
+\family default
+\series default
+ Do not print messages saying which checks are being made.
+ To suppress all normal output, redirect it to `/dev/null' (any error messages
+ will still be shown).
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+`--srcdir=DIR'
+\family default
+\series default
+ Look for the package's source code in directory DIR.
+ Usually `configure' can determine that directory automatically.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+`--version'
+\family default
+\series default
+ Print the version of Autoconf used to generate the `configure' script,
+ and exit.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+`configure'
+\family default
+\series default
+ also accepts some other, not widely useful, options.
+\end_layout
+
+\begin_layout Section
+NGSPICE COMPILATION UNDER WINDOWS OS 
+\end_layout
+
+\begin_layout Subsection
+How to make ngspice with MINGW and MSYS 
+\end_layout
+
+\begin_layout Standard
+Creating ngspice with MINGW is now a straight forward procedure, if you
+ have MSYS/MINGW installed properly.
+ Unfortunately this is rather tedious because you will need several enhancements
+ to the standard install, especially if you want to include XSpice.
+ Some links are given below which describe the procedures.
+ The default installation location of ngspice is the Windows path C:
+\backslash
+spice.
+ The install path can be altered by passing 
+\family typewriter
+--prefix=NEWPATH
+\family default
+ as an argument to 
+\family typewriter
+./configure
+\family default
+ during the build process.
+\end_layout
+
+\begin_layout Standard
+Put the install path you desire inside "", e.g.
+ 
+\family typewriter
+"D:/NewSpice"
+\family default
+.
+ Be careful to use forward slashes "/", not backward slashes "
+\backslash
+" (something still to be fixed).
+ Then add 
+\family typewriter
+--prefix="D:/NewSpice"
+\family default
+ as an argument to 
+\family typewriter
+./configure
+\family default
+ in the normal way.
+\end_layout
+
+\begin_layout Standard
+The procedure of compiling a distribution (for example, a tarball from the
+ ngspice website), is as follows:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cd ng-spice-rework-20 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./configure --with-windows 
+\family default
+...and other options
+\family typewriter
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make install
+\end_layout
+
+\begin_layout Standard
+The useful options are: 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-xspice
+\family default
+\series default
+ (this requires FLEX and BISON available in MSYS, see below).
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-cider 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--disable-debug
+\family default
+\series default
+ (-O2 optimization, no debug information)
+\end_layout
+
+\begin_layout Standard
+However, to compile code extracted from the CVS repository the procedure
+ is a little different, thus:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cd ng-spice-rework-20 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./autogen.sh 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./configure --enable-maintainer-mode --with-windows
+\family default
+ ...and other options
+\family typewriter
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make install
+\end_layout
+
+\begin_layout Standard
+MINGW and MSYS can be downloaded from http://www.mingw.org/.
+ The making of the code models *.cm for XSpice requires installation of BISON
+ and FLEX to MSYS.
+ A typical installation was tested with: bison-2.0-MSYS.tar.gz flex-2.5.4a-1-bin.zip
+ libiconv-1.9.2-1-bin.zip libintl-0.14.4-bin.zip
+\end_layout
+
+\begin_layout Standard
+Bison 2.0 is now superseeded by newer releases (Bison 2.3, see http://sourceforge.n
+et/project/showfiles.php?group_id=2435&package_id=67879)
+\end_layout
+
+\begin_layout Standard
+The last three are from http://sourceforge.net/project/showfiles.php?group_id=2361
+7.
+\end_layout
+
+\begin_layout Standard
+You may also look at http://www.mingw.org/wiki/HOWTO_Install_the_MinGW_GCC_Compile
+r_Suite http://www.mingw.org/wiki/MSYS http://www.mingw.org/wiki/HOWTO_Create_an_MSY
+S_Build_Environment.
+\end_layout
+
+\begin_layout Subsection
+make ngspice with MS Visual Studio 2008
+\end_layout
+
+\begin_layout Standard
+ngspice may now be compiled with MS Visual Studio 2008.
+\end_layout
+
+\begin_layout Standard
+CIDER and XSPICE are included, but the code models for XSPICE (*.cm) are
+ not (yet) made.
+ You may however use the code models created with MINGW (which in fact are
+ dlls), as e.g.
+ found in the ngspice binary distribution.
+ There is currently no installation procedure provided, you may however
+ install the executable manually as described in the installation tree below.
+ The directory (visualc) with its files vngspice.sln (project starter) and
+ vngspice.vcproj (project contents) allows to compile and link ngspice with
+ MS Visual Studio 2008.
+ The project is probably not compatible with Visual Studio 2005.
+\end_layout
+
+\begin_layout Standard
+/visualc/include contains a dedicated config.h file.
+ It contains the preprocessor definitions required to properly compile the
+ code.
+ strings.h has been necessary during setting up the project.
+ 
+\end_layout
+
+\begin_layout Standard
+Install Microsoft Visual Studio 2008 C++ .
+ The MS VS 2008 C++ Express Edition (which is available at no cost from
+ http://www.microsoft.com/express/product/default.aspx) is adequate.
+ 
+\end_layout
+
+\begin_layout Standard
+Goto /ng-spice-rework/visualc.
+ 
+\end_layout
+
+\begin_layout Standard
+Start MS Visual Studio 2008 by double click onto vngspice.sln.
+ After MS Visual Studio has opened up, select debug or release version by
+ checking 'Erstellen' , 'Konfigurations-Manager' 'Debug' or 'Release'.
+ Start making ngspice (called vngspice.exe) by selecting 'Erstellen' and
+ 'vngspice neu erstellen'.
+ Object files will be created and stored in visualc/debug or visualc/release.
+ The executable will be stored to visualc/debug/bin or visualc/release/bin.
+ 
+\end_layout
+
+\begin_layout Standard
+An installation tree (as provided with MINGW make install) and also used
+ by vngspice in its current distribution is shown in the following table
+ (maybe created manually): 
+\begin_inset Float table
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+C:
+\backslash
+Spice
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+bin
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngspice.exe 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+nghelp.exe 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngmakeidx.exe 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngnutmeg.exe 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+cmpp.exe 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+lib
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+spice
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+analog.cm 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+digital.cm 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+spice2poly.cm 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+extradev.cm 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+extravt.cm 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+share
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+info
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+dir 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngspice.info 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngspice.info-1
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+..
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngspice.info-10 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+man
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+man1
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngmultidec.1 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngnutmeg.1 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngsconvert.1 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngspice.1 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ng-spice-rework
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+helpdir
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngspice.idx 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngspice.txt 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+scripts
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ciderinit 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+devaxis 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+devload 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+setplot 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+spectrum 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+spinit 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+ngspice standard installation tree under MS Windows
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If you intend to install vngspice into another directory, e.g.
+ D:
+\backslash
+MySpice, you have to edit /visualc/include/config.h and alter the following
+ entries from: 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+#define NGSPICEBINDIR "C:/Spice/bin" 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+#define NGSPICEDATADIR "C:/Spice/share/ng-spice-rework" 
+\end_layout
+
+\begin_layout Standard
+to 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+#define NGSPICEBINDIR "D:/MySpice/bin" 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+#define NGSPICEDATADIR "D:/MySpice/share/ng-spice-rework"
+\family default
+ 
+\end_layout
+
+\begin_layout Standard
+nghelp.exe is deprecated and no longer offered, but still available in the
+ binary distribution.
+ If the code model files *.cm are not available, you will get warning messages,
+ but you may use ngspice in the normal way (of course without XSPICE extensions).
+ 
+\series bold
+ToDo
+\series default
+: Some commands in how-to-ngspice-vstudio.txt and mentioned above have to
+ be translated to English.
+\end_layout
+
+\begin_layout Subsection
+make ngspice with pure CYGWIN
+\end_layout
+
+\begin_layout Standard
+If you don't have libdl.a you may need to link libcygwin.a to libdl.a symbolically.
+\end_layout
+
+\begin_layout Standard
+for example:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cd /lib $ ln -s libcygwin.a libdl.a.
+\end_layout
+
+\begin_layout Standard
+The procedure of compiling is the same as Linux.
+\end_layout
+
+\begin_layout Subsection
+make ngspice with CYGWIN and external MINGW32
+\end_layout
+
+\begin_layout Subsubsection*
+The next two compilation options are deprecated and not tested.
+ 
+\end_layout
+
+\begin_layout Standard
+according to http://www.geocrawler.com/lists/3/SourceForge/6013/0/7321042/
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cd ng-spice-rework-20 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ export PATH="/cygdrive/g/gcc_mingw/bin:$PATH" 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ autoconf 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ rm config.cache 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./configure --with-windows --prefix="/cygdrive/g/gcc_mingw/bin" 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make clean 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make 2> make.err
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cp config.h config_ming.h
+\end_layout
+
+\begin_layout Standard
+ngspice.exe is o.k.,but make tests does not work (cannot direct console output
+ into file).
+ Needs to add .save "what" "where.test" to every input (*.cir) file.
+ Also all given output files have to be adapted to WINDOWS (CR/LF instead
+ of only LF at each line ending) for allowing proper comparison.
+\end_layout
+
+\begin_layout Subsection
+make ngspice with CYGWIN and internal MINGW32 (use config.h made above)
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cd ng-spice-rework-20 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ rm config.cache 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ export CFLAGS="-mno-cygwin -g -O2" 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ export LDFLAGS="-L/lib/mingw" 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ export CPPFLAGS="-I/usr/include/mingw" 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./configure --with-windows 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cp config_ming.h config.h 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make clean 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make 2> make.err
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+./configure
+\family default
+ does not work correctly: It finds headers and libs which are not really
+ available in the -mno-cygwin port of MINGW32.
+ Therefore config.h is not o.k.
+\end_layout
+
+\begin_layout Standard
+ToDo: find appropriate presets for variables ? rewrite tests for headers
+ and libs (search exclusively in mingw directories) 
 \end_layout
 
 \end_body
