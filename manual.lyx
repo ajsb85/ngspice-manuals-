@@ -49159,6 +49159,12 @@ insrc
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.TRAN:-Transient-Analysis"
+
+\end_inset
+
 .TRAN: Transient Analysis
 \end_layout
 
@@ -50462,14 +50468,40 @@ Ngspice consists of a simulator and a front-end for data analysis and plotting.
 \end_layout
 
 \begin_layout Standard
-Ngspice and ngnutmeg use the X Window System for plotting if they find the
- environment variable DISPLAY (OS LINUX, Cygwin, BCD ...).
+Ngspice and ngnutmeg use the X Window System for plotting (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:LINUX"
+
+\end_inset
+
+) if they find the environment variable DISPLAY (OS LINUX, Cygwin, BCD ...).
  Otherwise, a terminal independent (non-graphical) interface is used.
  If you are using X on a workstation, the DISPLAY variable should already
  be set; if you want to display graphics on a system different from the
  one you are running ngspice or ngutmeg on, DISPLAY should be of the form
  "machine:0.0".
  See the appropriate documentation on the X Window System for more details.
+\end_layout
+
+\begin_layout Standard
+The MS Windows vesrsions of ngspice and ngnutmeg will have a native gaphics
+ interface (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:MS-Windows"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+ngnutmeg is a subset of ngspice dedicated to data evaluation, still made
+ available for historical reasons.
+ Typically ngspice will give you access to all commands required for simulation
+ and analysis.
+ 
 \end_layout
 
 \begin_layout Section
@@ -51061,6 +51093,29 @@ set filetype=ascii
  e.g.
  plotting preferences, may be included here and started automatically by
  ngspice.
+\end_layout
+
+\begin_layout Section
+Memory usage
+\end_layout
+
+\begin_layout Standard
+Ngspice started with batch option (-b) and rawfile output (-r rawfile) will
+ store all simulation data immediately into the rawfile without keeping
+ them in memory.
+ Thus very large circuits may be simulated, the memory requested upon ngspice
+ startup will depend on the citcuit size, but will not increase during simulatio
+n.
+\end_layout
+
+\begin_layout Standard
+If you start ngspice in interactive mode or 'interactive' with control section,
+ all data will be kept in memory, to be available for later evaluation.
+ A large circuit may outgrow even GBytes of memory, or a vary long simulation
+ time with many vectors to be stored.
+ Issuing the 'save nodes' command will help to reduce memory requirements
+ by only storimg the data defined by the command.
+ 
 \end_layout
 
 \begin_layout Chapter
@@ -54608,7 +54663,7 @@ ngspice 10 -> fft V(2)
 
 \begin_layout Plain Layout
 
-ngspice 11 -> plot mag(V(2))
+ngspice 11 -> plot mag(V(2))tstep
 \end_layout
 
 \end_inset
@@ -54657,6 +54712,23 @@ reference "sub:fft:-fast-Fourier"
 \end_inset
 
 ).
+ Please note that the parameter 
+\family typewriter
+tstep
+\family default
+ of your transient analysis (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.TRAN:-Transient-Analysis"
+
+\end_inset
+
+) has to be small enough to get adequate resolution, otherwise the command
+ 
+\family typewriter
+linearize
+\family default
+ will do sub-sampling of your signal.
 \end_layout
 
 \begin_layout Subsection
@@ -57663,7 +57735,14 @@ tran Tstep Tstop [ Tstart [ Tmax ] ] [ UIC ]
 
 \begin_layout Standard
 Perform a transient analysis.
- See the previous sections of this manual for more details.
+ See chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.TRAN:-Transient-Analysis"
+
+\end_inset
+
+ of this manual for more details.
 \end_layout
 
 \begin_layout Subsection
@@ -60340,10 +60419,16 @@ Files specified on the command line are read before .spiceinit is read.
 \end_layout
 
 \begin_layout Chapter
-Graphical User Interface
+Graphical User Interfaces
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:MS-Windows"
+
+\end_inset
+
 MS Windows
 \end_layout
 
@@ -60689,6 +60774,12 @@ Plotting with white background
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:LINUX"
+
+\end_inset
+
 LINUX
 \end_layout
 
