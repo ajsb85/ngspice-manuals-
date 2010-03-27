@@ -50890,6 +50890,355 @@ For ngnutmeg, further arguments are taken to be data files in binary or
 \end_layout
 
 \begin_layout Section
+Starting options
+\end_layout
+
+\begin_layout Subsection
+Batch mode
+\end_layout
+
+\begin_layout Standard
+Let's take as an example the Four-Bit binary adder MOS circuit shown in
+ chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:MOS-Four-Bit"
+
+\end_inset
+
+, stored in a file 
+\series bold
+adder-mos.cir
+\series default
+.
+ You may start the simulation immediately by calling
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice -b -r adder.raw -o adder.log adder-mos.cir
+\end_layout
+
+\begin_layout Standard
+ngspice will start, simulate according to the .tran command and store the
+ output data in a rawfile adder.raw.
+ Comments, warnings and infos go to log file adder.log.
+\end_layout
+
+\begin_layout Subsection
+Interactive mode 
+\end_layout
+
+\begin_layout Standard
+If you call
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice adder-mos.cir
+\end_layout
+
+\begin_layout Standard
+ngspice will start, load the circuit file, parse the circuit and then wait
+ for your input.
+ You may then start the simulation by issuing the
+\family typewriter
+ run
+\family default
+ command, and following completion you may analyse the data by any of the
+ commands given in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Interactive mode with control file or control section
+\end_layout
+
+\begin_layout Standard
+If you add the following control section to your input file adder-mos.cir,
+ you may call
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice adder-mos.cir
+\end_layout
+
+\begin_layout Standard
+and see ngspice starting, simulating and then plotting immediately.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Control section:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+*  ADDER - 4 BIT ALL-NAND-GATE BINARY ADDER 
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+set noaskquit 
+\end_layout
+
+\begin_layout Plain Layout
+
+save vcc#branch  
+\end_layout
+
+\begin_layout Plain Layout
+
+run 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot vcc#branch  
+\end_layout
+
+\begin_layout Plain Layout
+
+rusage all 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Any suitable command listed in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+ may be added to the control section, as well as control structures described
+ in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Control-Structures"
+
+\end_inset
+
+.
+ Batch-like behaviour may be obtained by changing the control section to
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Control section with batch-like behaviour:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+*  ADDER - 4 BIT ALL-NAND-GATE BINARY ADDER 
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+set noaskquit 
+\end_layout
+
+\begin_layout Plain Layout
+
+save vcc#branch  
+\end_layout
+
+\begin_layout Plain Layout
+
+run 
+\end_layout
+
+\begin_layout Plain Layout
+
+write adder.raw vcc#branch  
+\end_layout
+
+\begin_layout Plain Layout
+
+quit 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If you put this control section into a file, say adder-start.sp, you may
+ just add the line
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.include adder-start.sp 
+\end_layout
+
+\begin_layout Standard
+to your input file adder-mos.cir to obtain the batch-like behaviour.
+ In the following example the line 
+\family typewriter
+.tran ...
+
+\family default
+ from the input file is overridden by the
+\series bold
+ tran
+\series default
+ command given in the control section.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Control section overriding the .tran command:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+*  ADDER - 4 BIT ALL-NAND-GATE BINARY ADDER 
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+set noaskquit 
+\end_layout
+
+\begin_layout Plain Layout
+
+save vcc#branch  
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 1n 500n 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot vcc#branch  
+\end_layout
+
+\begin_layout Plain Layout
+
+rusage all 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
 Configuration file spinit
 \end_layout
 
@@ -64370,7 +64719,7 @@ RC 3 4 1K
 \end_layout
 
 \begin_layout Section
-Four-Bit Binary Adder
+Four-Bit Binary Adder (Bipolar)
 \end_layout
 
 \begin_layout Standard
@@ -64751,6 +65100,342 @@ RCOUT 13 0 1K
 \begin_layout Plain Layout
 
 .TRAN 1NS 6400NS
+\end_layout
+
+\begin_layout Plain Layout
+
+.END
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:MOS-Four-Bit"
+
+\end_inset
+
+Four-Bit Binary Adder (MOS)
+\end_layout
+
+\begin_layout Standard
+The following deck simulates a four-bit binary adder, using several subcircuits
+ to describe various pieces of the overall circuit.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+  ADDER - 4 BIT ALL-NAND-GATE BINARY ADDER
+\end_layout
+
+\begin_layout Plain Layout
+
+*** SUBCIRCUIT DEFINITIONS 
+\end_layout
+
+\begin_layout Plain Layout
+
+.SUBCKT NAND in1 in2 out VDD 
+\end_layout
+
+\begin_layout Plain Layout
+
+*   NODES:  INPUT(2), OUTPUT, VCC 
+\end_layout
+
+\begin_layout Plain Layout
+
+M1 out in2 Vdd Vdd p1 W=3u L=1u 
+\end_layout
+
+\begin_layout Plain Layout
+
+M2 net.1 in2 0 0 n1 W=3u L=2u 
+\end_layout
+
+\begin_layout Plain Layout
+
+M3 out in1 Vdd Vdd p1 W=3u L=1u 
+\end_layout
+
+\begin_layout Plain Layout
+
+M4 out in1 net.1 0 n1 W=3u L=2u 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ENDS NAND
+\end_layout
+
+\begin_layout Plain Layout
+
+.SUBCKT ONEBIT 1 2 3 4 5 6 AND 
+\end_layout
+
+\begin_layout Plain Layout
+
+X2   1  7  8  6   NAND 
+\end_layout
+
+\begin_layout Plain Layout
+
+X3   2  7  9  6   NAND 
+\end_layout
+
+\begin_layout Plain Layout
+
+X4   8  9 10  6   NAND 
+\end_layout
+
+\begin_layout Plain Layout
+
+X5   3 10 11  6   NAND 
+\end_layout
+
+\begin_layout Plain Layout
+
+X6   3 11 12  6   NAND 
+\end_layout
+
+\begin_layout Plain Layout
+
+X7  10 11 13  6   NAND 
+\end_layout
+
+\begin_layout Plain Layout
+
+X8  12 13  4  6   NAND 
+\end_layout
+
+\begin_layout Plain Layout
+
+X9  11  7  5  6   NAND 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ENDS ONEBIT
+\end_layout
+
+\begin_layout Plain Layout
+
+.SUBCKT TWOBIT 1 2 3 4 5 6 7 8 9 
+\end_layout
+
+\begin_layout Plain Layout
+
+*   NODES:  INPUT - BIT0(2) / BIT1(2), OUTPUT - BIT0 / BIT1, 
+\end_layout
+
+\begin_layout Plain Layout
+
+*           CARRY-IN, CARRY-OUT, VCC 
+\end_layout
+
+\begin_layout Plain Layout
+
+X1   1  2  7  5 10  9   ONEBIT 
+\end_layout
+
+\begin_layout Plain Layout
+
+X2   3  4 10  6  8  9   ONEBIT 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ENDS TWOBIT
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Continue 4 Bit adder MOS:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.SUBCKT FOURBIT 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 
+\end_layout
+
+\begin_layout Plain Layout
+
+*NODES: INPUT - BIT0(2) / BIT1(2) / BIT2(2) / BIT3(2), 
+\end_layout
+
+\begin_layout Plain Layout
+
+*       OUTPUT - BIT0 / BIT1 / BIT2 / BIT3, CARRY-IN, CARRY-OUT, VCC 
+\end_layout
+
+\begin_layout Plain Layout
+
+X1   1  2  3  4  9 10 13 16 15   TWOBIT 
+\end_layout
+
+\begin_layout Plain Layout
+
+X2   5  6  7  8 11 12 16 14 15   TWOBIT 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ENDS FOURBIT
+\end_layout
+
+\begin_layout Plain Layout
+
+*** DEFINE NOMINAL CIRCUIT 
+\end_layout
+
+\begin_layout Plain Layout
+
+VCC   99  0   DC 3.3V 
+\end_layout
+
+\begin_layout Plain Layout
+
+VIN1A  1  0   PULSE(0 3 0 10NS 10NS   10NS   50NS) 
+\end_layout
+
+\begin_layout Plain Layout
+
+VIN1B  2  0   PULSE(0 3 0 10NS 10NS   20NS  100NS) 
+\end_layout
+
+\begin_layout Plain Layout
+
+VIN2A  3  0   PULSE(0 3 0 10NS 10NS   40NS  200NS) 
+\end_layout
+
+\begin_layout Plain Layout
+
+VIN2B  4  0   PULSE(0 3 0 10NS 10NS   80NS  400NS) 
+\end_layout
+
+\begin_layout Plain Layout
+
+VIN3A  5  0   PULSE(0 3 0 10NS 10NS  160NS  800NS) 
+\end_layout
+
+\begin_layout Plain Layout
+
+VIN3B  6  0   PULSE(0 3 0 10NS 10NS  320NS 1600NS) 
+\end_layout
+
+\begin_layout Plain Layout
+
+VIN4A  7  0   PULSE(0 3 0 10NS 10NS  640NS 3200NS) 
+\end_layout
+
+\begin_layout Plain Layout
+
+VIN4B  8  0   PULSE(0 3 0 10NS 10NS 1280NS 6400NS) 
+\end_layout
+
+\begin_layout Plain Layout
+
+X1     1  2  3  4  5  6  7  8  9 10 11 12  0 13 99 FOURBIT 
+\end_layout
+
+\begin_layout Plain Layout
+
+.option acct 
+\end_layout
+
+\begin_layout Plain Layout
+
+.TRAN 1NS 1000NS 
+\end_layout
+
+\begin_layout Plain Layout
+
+*.save VIN1A VIN1B VIN2A VIN2B VIN3A VIN3B VIN4A VIN4B  
+\end_layout
+
+\begin_layout Plain Layout
+
+*.save V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) 
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.include ./Modelcards/modelcard.nmos 
+\end_layout
+
+\begin_layout Plain Layout
+
+.include ./Modelcards/modelcard.pmos
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \begin_layout Plain Layout
