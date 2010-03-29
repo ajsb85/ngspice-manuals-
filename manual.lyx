@@ -54078,6 +54078,19 @@ Print the current ngspice input file into a file, call up the editor on
  the original file.
  If a filename is given, then edit that file and load it, making the circuit
  the current one.
+ The editor may be defined in 
+\series bold
+spinit
+\series default
+ by a command line like
+\family typewriter
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set editor=C:/programs/notepad++.exe
 \end_layout
 
 \begin_layout Subsection
@@ -54129,8 +54142,14 @@ fft vector1 [vector2] ...
 
 \begin_layout Standard
 This analysis provides a fast Fourier transform of the input vector(s).
- fft is much faster than spec (about a factor of 50 to 100 for larger vectors)
- !
+ fft is much faster than spec (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Spec:-Create-a"
+
+\end_inset
+
+) (about a factor of 50 to 100 for larger vectors) !
 \end_layout
 
 \begin_layout Standard
@@ -54570,8 +54589,14 @@ Help: Print summaries of Ngspice commandsinput vector, see command above)
 Prints help.
  This help information, however, is spice3f5-like, not updated and thus
  outdated.
- If the argument all is given, a short description of everything you could
- possibly type is printed.
+ If the argument 
+\family typewriter
+\series bold
+all
+\family default
+\series default
+ is given, a short description of everything you could possibly type is
+ printed.
  If commands are given, descriptions of those commands are printed.
  Otherwise help for only a few major commands is printed.
  On Windows this command is no longer available.
@@ -54635,8 +54660,7 @@ Print out the history, or the last
 number
 \family default
  commands typed at the keyboard.
- Note: in ngspice version 3a7 and earlier, all commands (including ones
- read from files) were saved.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -56351,7 +56375,7 @@ save [all | allv | alli | output ...]
 \begin_layout Standard
 Save a set of outputs, discarding the rest.
  Maybe used to dramatically reduce memory (RAM) requirements if only a few
- useful nodes are saved.
+ useful nodes or branches are saved.
  If a node has been mentioned in a save command, it appears in the working
  plot after a run has completed, or in the rawfile if ngspice is run in
  batch mode.
@@ -56422,7 +56446,7 @@ save
 .save
 \family default
 ).
- Nodes have to be specified for 
+ Nodes or branches have to be specified for 
 \family typewriter
 <output>
 \family default
@@ -56444,6 +56468,69 @@ run
 tran
 \family default
  command to become effective.
+ 
+\family typewriter
+\series bold
+Save
+\family default
+\series default
+ allows to store and later access internal device parameters.
+ e.g.
+ in a command like
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+save all @mn1[gm]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+which saves all analysis output data plus 
+\family typewriter
+\series bold
+gm
+\family default
+\series default
+ of transistor mn1 to the internal memory (see also 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Expressions,-Functions,-and"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -56759,7 +56846,7 @@ plot
 
  refers to a group of vectors that are the result of one ngspice run.
  When more than one file is loaded in, or more than one plot is present
- in one file, nutmeg keeps them separate and only shows you the vectors
+ in one file, ngspice keeps them separate and only shows you the vectors
  in the current plot.
 \end_layout
 
@@ -56805,8 +56892,545 @@ settype type vector ...
 \end_layout
 
 \begin_layout Standard
-Change the type of the named vectors to type.
- Type names can be found in the manual page for ngsconvert.
+Change the type of the named vectors to
+\family typewriter
+ type
+\family default
+.
+ Type names can be found in the following table.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="11" columns="5">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Type
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Unit
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Type
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Unit
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+notype
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+pole
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+time
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+s
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+zero
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+frequency
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Hz
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+s-param
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+voltage
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+V
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+temp-sweep
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Celsius
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+current
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+A
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+res-sweep
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Ohms
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+onoise-spectrum
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(V or A)^2/Hz
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+impedance
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Ohms
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+onoise-integrated
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+V or A
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+admittance
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Mhos
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+inoise-spectrum
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+(V or A)^2/Hz
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+power
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+W
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+inoise-integrated
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+V or A
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+phase
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Degree
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+decibel
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+dB
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -57196,15 +57820,20 @@ For ngspice: read the ngspice input file file.
 \family default
 .
  These commands are executed immediately after the circuit is loaded, so
- a control line of ac ...
+ a control line of 
+\family typewriter
+ac ...
+
+\family default
  works the same as the corresponding .ac card.
  The first line in any input file is considered a title line and not parsed
  but kept as the name of the circuit.
  The exception to this rule is the file .spiceinit.
  Thus, a ngspice command script must begin with a blank line and then with
- a acters *# is considered a control line.
- This makes it possible to imbed commands in ngspice input files that are
- ignored by earlier versions of spice2.
+ a .control line.
+ Also, any line starting with the characters *# is considered a control
+ line.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -57324,14 +57953,14 @@ Possible values for specwindow are: none, hanning, cosine, rectangular,
  hamming, triangle, bartlet, blackman, gaussian and flattop.
  In the case of a gaussian window specwindoworder is a number specifying
  its order.
- Window functions see 
+ For a list of window functions see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:fft:-fast-Fourier"
 
 \end_inset
 
-
+.
 \end_layout
 
 \begin_layout Subsection
@@ -58477,7 +59106,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Use of he version commad:
+Use of the version commad:
 \end_layout
 
 \begin_layout Plain Layout
@@ -68133,6 +68762,14 @@ How to create code models
 The following insruction to create the missing code models is obsolete,
  because the code models used in the above example are part of ngspice.
  It may be instructive however to see how to create additional code models.
+ More detailed information is available in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Code-Models-and"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -68609,14 +69246,28 @@ The following sections explain the steps required to create code models
  and User-Defined Nodes (UDNs) and link them into the simulator.
  The XSPICE simulator includes libraries of predefined models and node types
  that span the analog and digital domains.
- These are detailed later in this document (see Section 
+ These have been detailed earlier in this document (see Sections 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:Predefined-Code-Models"
+reference "sec:XSPICE-Analog-Models"
 
 \end_inset
 
-, Predefined Code Models).
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:XSPICE-Hybrid-Models"
+
+\end_inset
+
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:XSPICE-Digital-Models"
+
+\end_inset
+
+).
  However, the real power of the XSPICE simulator is in its support for extending
  these libraries with new models written by users.
  In order to provide this capability, XSPICE includes a 
@@ -69523,7 +70174,7 @@ Spice_Model_Name:
 \end_layout
 
 \begin_layout Paragraph
-3.4.4.1.3 Description 
+Description 
 \end_layout
 
 \begin_layout Standard
@@ -70179,6 +70830,12 @@ FALSE
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Ports-Vector-Bounds"
+
+\end_inset
+
 Vector Bounds
 \end_layout
 
@@ -70609,7 +71266,7 @@ The valid sizes for a vector parameter are specified in the same manner
  as are port sizes (see Section 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "par:3.4.4.2.7-Vector-Bounds"
+reference "sub:Ports-Vector-Bounds"
 
 \end_inset
 
@@ -70900,7 +71557,7 @@ void code.model(ARGS) /* private structure accessed by
 
 \begin_layout Plain Layout
 
-                                              accessor macros   */
+                         accessor macros                      */
 \end_layout
 
 \begin_layout Plain Layout
@@ -70910,44 +71567,25 @@ void code.model(ARGS) /* private structure accessed by
 
 \begin_layout Plain Layout
 
-    /* The following code fragments are intended to show how        */
+ /* The following code fragments are intended to show how     */
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* information in the argument list is accessed.
- The reader     */ 
+ /* information in the argument list is accessed.
+ The reader  */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* should not attempt to relate one fragment to another.
-        */ 
+ /* should not attempt to relate one fragment to another.
+     */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Consider each fragment as a separate example.
-                */
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-    double p,   /* variable for use in the following code fragments */
-\end_layout
-
-\begin_layout Plain Layout
-
-           x,   /* variable for use in the following code fragments */ 
-\end_layout
-
-\begin_layout Plain Layout
-
-           y;   /* variable for use in the following code fragments */
+ /* Consider each fragment as a separate example.
+             */
 \end_layout
 
 \begin_layout Plain Layout
@@ -70956,21 +71594,35 @@ void code.model(ARGS) /* private structure accessed by
 
 \begin_layout Plain Layout
 
+   double p,/* variable for use in the following code fragments */
 \end_layout
 
 \begin_layout Plain Layout
 
-int        i,   /* indexing variable for use in the following       */
+       x,   /* variable for use in the following code fragments */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-           j;   /* indexing variable for use in the following       */
+       y;   /* variable for use in the following code fragments */
 \end_layout
 
 \begin_layout Plain Layout
 
- 
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+   int i,   /* indexing variable for use in the following       */
+\end_layout
+
+\begin_layout Plain Layout
+
+       j;   /* indexing variable for use in the following       */
 \end_layout
 
 \begin_layout Plain Layout
@@ -70980,11 +71632,7 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
-\end_layout
-
-\begin_layout Plain Layout
-
-    UDN_Example_Type *a_ptr, /* A pointer used to access a User-
+   UDN_Example_Type *a_ptr, /* A pointer used to access a User-
 \end_layout
 
 \begin_layout Plain Layout
@@ -70994,7 +71642,7 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
-                     *y_ptr; /* A pointer used to access a User-
+                    *y_ptr; /* A pointer used to access a User-
 \end_layout
 
 \begin_layout Plain Layout
@@ -71009,71 +71657,62 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
+   /* Initializing and outputting a User-Defined Node result */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Initializing and outputting a User-Defined Node result */ 
+   if(INIT) {
 \end_layout
 
 \begin_layout Plain Layout
 
-    if(INIT) {
+      OUTPUT(y) = malloc(sizeof(user.defined.struct)); 
 \end_layout
 
 \begin_layout Plain Layout
 
-        OUTPUT(y) = malloc(sizeof(user.defined.struct)); 
+      y_ptr = OUTPUT(y); 
 \end_layout
 
 \begin_layout Plain Layout
 
-        y_ptr = OUTPUT(y); 
+      y_ptr->component1 = 0.0; 
 \end_layout
 
 \begin_layout Plain Layout
 
-        y_ptr->component1 = 0.0; 
+      y_ptr->component2 = 0.0;
 \end_layout
 
 \begin_layout Plain Layout
 
-        y_ptr->component2 = 0.0;
+   }
 \end_layout
 
 \begin_layout Plain Layout
 
-    }
+   else {
 \end_layout
 
 \begin_layout Plain Layout
 
-    else {
+      y_ptr = OUTPUT(y); 
 \end_layout
 
 \begin_layout Plain Layout
 
-        y_ptr = OUTPUT(y); 
+      y_ptr->component1 = x1; 
 \end_layout
 
 \begin_layout Plain Layout
 
-        y_ptr->component1 = x1; 
+      y_ptr->component2 = x2;
 \end_layout
 
 \begin_layout Plain Layout
 
-        y_ptr->component2 = x2;
-\end_layout
-
-\begin_layout Plain Layout
-
-    }
-\end_layout
-
-\begin_layout Plain Layout
-
- 
+   }
 \end_layout
 
 \begin_layout Plain Layout
@@ -71083,34 +71722,22 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
+   /* Determining analysis type */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Determining analysis type */ 
+   if(ANALYSIS == AC) {
 \end_layout
 
 \begin_layout Plain Layout
 
-    if(ANALYSIS == AC) {
+       /* Perform AC analysis-dependent operations here */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-\end_layout
-
-\begin_layout Plain Layout
-
-        /* Perform AC analysis-dependent operations here */ 
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-    }
+   }
 \end_layout
 
 \begin_layout Plain Layout
@@ -71120,21 +71747,12 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
- 
+   /* Accessing a parameter value from the .model card */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* Accessing a parameter value from the .model card */ 
-\end_layout
-
-\begin_layout Plain Layout
-
-    p = PARAM(gain);
+   p = PARAM(gain);
 \end_layout
 
 \begin_layout Plain Layout
@@ -71144,7 +71762,17 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
- 
+   /* Accessing a vector parameter from the .model card */ 
+\end_layout
+
+\begin_layout Plain Layout
+
+   for(i = 0; i < PARAM_SIZE(in_offset); i++)
+\end_layout
+
+\begin_layout Plain Layout
+
+      p = PARAM(in_offset[i]);
 \end_layout
 
 \begin_layout Plain Layout
@@ -71154,17 +71782,12 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
-    /* Accessing a vector parameter from the .model card */ 
+   /* Accessing the value of a simple real-valued input */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    for(i = 0; i < PARAM_SIZE(in_offset); i++)
-\end_layout
-
-\begin_layout Plain Layout
-
-        p = PARAM(in_offset[i]);
+   x = INPUT(a);
 \end_layout
 
 \begin_layout Plain Layout
@@ -71174,55 +71797,22 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
- 
+   /* Accessing a vector input and checking for null port */ 
 \end_layout
 
 \begin_layout Plain Layout
 
+   if( ! PORT_NULL(a))
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Accessing the value of a simple real-valued input */ 
+      for(i = 0; i < PORT_SIZE(a); i++)
 \end_layout
 
 \begin_layout Plain Layout
 
-    x = INPUT(a);
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* Accessing a vector input and checking for null port */ 
-\end_layout
-
-\begin_layout Plain Layout
-
-    if( ! PORT_NULL(a))
-\end_layout
-
-\begin_layout Plain Layout
-
-        for(i = 0; i < PORT_SIZE(a); i++)
-\end_layout
-
-\begin_layout Plain Layout
-
-            x = INPUT(a[i]);
+         x = INPUT(a[i]);
 \end_layout
 
 \begin_layout Plain Layout
@@ -71232,7 +71822,12 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
- 
+   /* Accessing a digital input */ 
+\end_layout
+
+\begin_layout Plain Layout
+
+   x = INPUT(a);
 \end_layout
 
 \begin_layout Plain Layout
@@ -71242,59 +71837,29 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
-    /* Accessing a digital input */ 
-\end_layout
-
-\begin_layout Plain Layout
-
-    x = INPUT(a);
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* Accessing the value of a User-Defined Node input...
+   /* Accessing the value of a User-Defined Node input...
      */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* This node type includes two elements in its definition.
+   /* This node type includes two elements in its definition.
  */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    a_ptr = INPUT(a); 
+   a_ptr = INPUT(a); 
 \end_layout
 
 \begin_layout Plain Layout
 
-    x = a_ptr->component1; 
+   x = a_ptr->component1; 
 \end_layout
 
 \begin_layout Plain Layout
 
-    y = a_ptr->component2;
-\end_layout
-
-\begin_layout Plain Layout
-
- 
+   y = a_ptr->component2;
 \end_layout
 
 \begin_layout Plain Layout
@@ -71304,17 +71869,12 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
- 
+   /* Outputting a simple real-valued result */
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Outputting a simple real-valued result */
-\end_layout
-
-\begin_layout Plain Layout
-
-    OUTPUT(out1) = 0.0;
+   OUTPUT(out1) = 0.0;
 \end_layout
 
 \begin_layout Plain Layout
@@ -71324,7 +71884,22 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
- 
+   /* Outputting a vector result and checking for null */ 
+\end_layout
+
+\begin_layout Plain Layout
+
+   if( ! PORT_NULL(a))
+\end_layout
+
+\begin_layout Plain Layout
+
+      for(i = 0; i < PORT.SIZE(a); i++)
+\end_layout
+
+\begin_layout Plain Layout
+
+         OUTPUT(a[i]) = 0.0;
 \end_layout
 
 \begin_layout Plain Layout
@@ -71334,52 +71909,13 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* Outputting a vector result and checking for null */ 
-\end_layout
-
-\begin_layout Plain Layout
-
-    if( ! PORT_NULL(a))
-\end_layout
-
-\begin_layout Plain Layout
-
-        for(i = 0; i < PORT.SIZE(a); i++)
-\end_layout
-
-\begin_layout Plain Layout
-
-            OUTPUT(a[i]) = 0.0;
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* Outputting the partial of output out1 w.r.t.
+   /* Outputting the partial of output out1 w.r.t.
  input a */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    PARTIAL(out1,a) = PARAM(gain);
+   PARTIAL(out1,a) = PARAM(gain);
 \end_layout
 
 \begin_layout Plain Layout
@@ -71389,48 +71925,33 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
- 
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* Outputting the partial of output out2(i) w.r.t.
+  /* Outputting the partial of output out2(i) w.r.t.
  input b(j) */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    for(i = 0; i < PORT_SIZE(out2); i++) {
+   for(i = 0; i < PORT_SIZE(out2); i++) {
 \end_layout
 
 \begin_layout Plain Layout
 
-        for(j = 0; j < PORT_SIZE(b); j++) {
+      for(j = 0; j < PORT_SIZE(b); j++) {
 \end_layout
 
 \begin_layout Plain Layout
 
-            PARTIAL(out2[i],b[j]) = 0.0; 
+         PARTIAL(out2[i],b[j]) = 0.0; 
 \end_layout
 
 \begin_layout Plain Layout
 
-        } 
+      } 
 \end_layout
 
 \begin_layout Plain Layout
 
-    }
-\end_layout
-
-\begin_layout Plain Layout
-
- 
+   }
 \end_layout
 
 \begin_layout Plain Layout
@@ -71440,32 +71961,27 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
+  /* Outputting gain from input c to output out3 in an 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Outputting gain from input c to output out3 in an AC analysis */
- 
+     AC analysis */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    complex_gain_real = 1.0; 
+   complex_gain_real = 1.0; 
 \end_layout
 
 \begin_layout Plain Layout
 
-    complex_gain_imag = 0.0; 
+   complex_gain_imag = 0.0; 
 \end_layout
 
 \begin_layout Plain Layout
 
-    AC_GAIN(out3,c) = complex_gain;
-\end_layout
-
-\begin_layout Plain Layout
-
- 
+   AC_GAIN(out3,c) = complex_gain;
 \end_layout
 
 \begin_layout Plain Layout
@@ -71475,17 +71991,12 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
- 
+   /* Outputting a digital result */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Outputting a digital result */ 
-\end_layout
-
-\begin_layout Plain Layout
-
-    OUTPUT_STATE(out4) = ONE;
+   OUTPUT_STATE(out4) = ONE;
 \end_layout
 
 \begin_layout Plain Layout
@@ -71495,25 +72006,12 @@ int        i,   /* indexing variable for use in the following       */
 
 \begin_layout Plain Layout
 
- 
+   /* Outputting the delay for a digital or user-defined output */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* Outputting the delay for a digital or user-defined output */ 
-\end_layout
-
-\begin_layout Plain Layout
-
-    OUTPUT_DELAY(out5) = 1.0e-9;
-\end_layout
-
-\begin_layout Plain Layout
-
+   OUTPUT_DELAY(out5) = 1.0e-9;
 \end_layout
 
 \begin_layout Plain Layout
@@ -71885,8 +72383,8 @@ PARAM_NULL(gain) resolves to an integer with value 0 or 1 depending on whether
  a value was specified for gain, or whether the value is defaulted, respectively.
 \end_layout
 
-\begin_layout Paragraph
-3.4.5.1.4 Port Data
+\begin_layout Subsubsection
+Port Data
 \end_layout
 
 \begin_layout LyX-Code
