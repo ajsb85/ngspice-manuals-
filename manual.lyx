@@ -3350,6 +3350,18 @@ t definitions may contain anything else, including other subcircuit definitions,
 \family default
  line are strictly local, with the exception of 0 (ground) which is always
  global.
+ If you use parameters, the 
+\family typewriter
+.SUBCKT
+\family default
+ line will be extended (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Subcircuit-parameters"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -3487,6 +3499,14 @@ X1 2 4 17 3 1 MULTI
 Subcircuits are used in ngspice by specifying pseudo-elements beginning
  with the letter X, followed by the circuit nodes to be used in expanding
  the subcircuit.
+ If you use parameters, the subcircuit call will be modified (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Subcircuit-parameters"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Section
@@ -3536,7 +3556,7 @@ status open
 
 \begin_layout Plain Layout
 
-.LIB /users/spice/common/mosfets.lib
+.GLOBAL gnd vcc
 \end_layout
 
 \end_inset
@@ -3550,7 +3570,9 @@ status open
 \end_layout
 
 \begin_layout Standard
-Explanation missing
+Nodes defined in the .GLOBAL statement are available to all circuit and subcircui
+t blocks independently from any circuit hierarchy.
+ After parsing the circuit, these nodes are accessible from top level.
 \end_layout
 
 \begin_layout Section
@@ -3661,7 +3683,7 @@ status open
 
 \begin_layout Plain Layout
 
-.LIB filename
+.LIB filename libname
 \end_layout
 
 \end_inset
@@ -3680,7 +3702,7 @@ status open
 
 \begin_layout Plain Layout
 
-.LIB /users/spice/common/mosfets.lib
+.LIB /users/spice/common/mosfets.lib mos1
 \end_layout
 
 \end_inset
@@ -3694,7 +3716,21 @@ status open
 \end_layout
 
 \begin_layout Standard
-Explanation missing
+The 
+\family typewriter
+.LIB
+\family default
+ statement allows to include library descriptions into the input file.
+ Inside the *.lib file a library 
+\series bold
+libname
+\series default
+ may be selected.
+ The statements of this library inside the *.lib file are enclosed in 
+\family typewriter
+.LIB libname <...> .ENDL
+\family default
+ statements.
 \end_layout
 
 \begin_layout Section
@@ -3843,6 +3879,12 @@ These are allowed in
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Subcircuit-parameters"
+
+\end_inset
+
 Subcircuit parameters
 \end_layout
 
@@ -6152,7 +6194,7 @@ status open
 
 \begin_layout Plain Layout
 
-RE1 1 2 700 std dtemp=5 
+RE1 1 2 800 newres dtemp=5 
 \end_layout
 
 \begin_layout Plain Layout
@@ -6161,7 +6203,7 @@ RE1 1 2 700 std dtemp=5
 
 \begin_layout Plain Layout
 
-.MODEL std tc1=0.001
+.MODEL newres R tc1=0.001
 \end_layout
 
 \end_inset
