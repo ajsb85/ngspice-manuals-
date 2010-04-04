@@ -13580,6 +13580,10 @@ Bx 1 0 V = v(pos,neg)*v(pos,neg)
 
 \end_inset
 
+
+\end_layout
+
+\begin_layout Standard
 Non-linear resistors or inductors may be described in a similar manner.
  An example for a nonlinear resistor using this template is shown below.
 \end_layout
@@ -13881,6 +13885,150 @@ Blimit b 0 V = pwl(v(1), -4,0, -2,2, 2,4, 4,5, 6,5)
 \begin_layout Standard
 Monotony of the independent variable in the pwl definiton is checked - nonmonoto
 nic x entries will stop the program execution.
+ An example for the pwl function is shown below:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example: pwl function in B source
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+demonstrates usage of the pwl function in an B source (ASRC) 
+\end_layout
+
+\begin_layout Plain Layout
+
+* Also emulates the TABLE function with limits
+\end_layout
+
+\begin_layout Plain Layout
+
+.param x0=-4 y0=0 
+\end_layout
+
+\begin_layout Plain Layout
+
+.param x1=-2 y1=2  
+\end_layout
+
+\begin_layout Plain Layout
+
+.param x2=2 y2=-2 
+\end_layout
+
+\begin_layout Plain Layout
+
+.param x3=4 y3=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+Vin   1 0   DC=0V
+\end_layout
+
+\begin_layout Plain Layout
+
+* no limits outside of the tabulated x values (continues linearily)
+\end_layout
+
+\begin_layout Plain Layout
+
+Btest2 2 0   I = pwl(v(1), 'x0','y0', 'x1','y1', 'x2','y2', 'x3','y3')
+\end_layout
+
+\begin_layout Plain Layout
+
+* like TABLE function with limits: 
+\end_layout
+
+\begin_layout Plain Layout
+
+Btest3 3 0   I = (v(1) < 'x0') ? 'y0' :  (v(1) < 'x3') ? pwl(v(1),
+\end_layout
+
+\begin_layout Plain Layout
+
++'x0','y0', 'x1','y1', 'x2','y2', 'x3','y3') : 'y3' 
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+Rint  2 0 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+Rint2 3 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+dc  Vin  -6 6  0.2 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(2) v(3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Chapter
