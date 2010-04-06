@@ -13912,12 +13912,16 @@ status open
 
 \begin_layout Plain Layout
 
-demonstrates usage of the pwl function in an B source (ASRC) 
+Demonstrates usage of the pwl function in an B source (ASRC) 
 \end_layout
 
 \begin_layout Plain Layout
 
 * Also emulates the TABLE function with limits
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -13946,7 +13950,11 @@ demonstrates usage of the pwl function in an B source (ASRC)
 
 \begin_layout Plain Layout
 
-Vin   1 0   DC=0V
+Vin 1 0 DC=0V
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -13961,17 +13969,21 @@ Btest2 2 0   I = pwl(v(1), 'x0','y0', 'x1','y1', 'x2','y2', 'x3','y3')
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\begin_layout Plain Layout
+
 * like TABLE function with limits: 
 \end_layout
 
 \begin_layout Plain Layout
 
-Btest3 3 0   I = (v(1) < 'x0') ? 'y0' :  (v(1) < 'x3') ? pwl(v(1),
+Btest3 3 0   I = (v(1) < 'x0') ? 'y0' :  (v(1) < 'x3') ? 
 \end_layout
 
 \begin_layout Plain Layout
 
-+'x0','y0', 'x1','y1', 'x2','y2', 'x3','y3') : 'y3' 
++ pwl(v(1), 'x0','y0', 'x1','y1', 'x2','y2', 'x3','y3') : 'y3'
 \end_layout
 
 \begin_layout Plain Layout
@@ -13980,12 +13992,51 @@ Btest3 3 0   I = (v(1) < 'x0') ? 'y0' :  (v(1) < 'x3') ? pwl(v(1),
 
 \begin_layout Plain Layout
 
-Rint  2 0 1 
+* more efficient and elegant TABLE function with limits: 
 \end_layout
 
 \begin_layout Plain Layout
 
-Rint2 3 0 1
+Btest4 4 0   I = pwl(v(1),  
+\end_layout
+
+\begin_layout Plain Layout
+
++ 'x0-1','y0', 'x0','y0',  
+\end_layout
+
+\begin_layout Plain Layout
+
++              'x1','y1',  
+\end_layout
+
+\begin_layout Plain Layout
+
++              'x2','y2',  
+\end_layout
+
+\begin_layout Plain Layout
+
++              'x3','y3', 'x3+1','y3')
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+Rint2 2 0 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+Rint3 3 0 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+Rint4 4 0 1
 \end_layout
 
 \begin_layout Plain Layout
@@ -14004,7 +14055,7 @@ dc  Vin  -6 6  0.2
 
 \begin_layout Plain Layout
 
-plot v(2) v(3) 
+plot v(2) v(3) v(4)-0.5 
 \end_layout
 
 \begin_layout Plain Layout
