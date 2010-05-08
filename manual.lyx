@@ -66,11 +66,15 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 20
+Version 20+
+\begin_inset Newline newline
+\end_inset
+
+(describes actual version from CVS sources)
 \end_layout
 
 \begin_layout Author
-Paolo Nenzi
+Paolo Nenzi, Holger Vogt
 \end_layout
 
 \begin_layout Standard
@@ -118,6 +122,17 @@ Download page at sourceforge
 LatexCommand href
 name "http://sourceforge.net/projects/ngspice/files/"
 target "http://sourceforge.net/projects/ngspice/files/"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+CVS source download 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://sourceforge.net/scm/?type=cvs&group_id=38962"
 
 \end_inset
 
@@ -1717,13 +1732,10 @@ ROUT
 R3AC2ZY
 \family default
  are valid resistor names.
- Details of each type of device are supplied in a following section
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Add a reference ?
-\end_layout
+ Details of each type of device are supplied in a following section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Circuit-Elements-and"
 
 \end_inset
 
@@ -2392,11 +2404,8 @@ status open
 \begin_layout Standard
 The asterisk in the first column indicates that this line is a comment line.
  Comment lines may be placed anywhere in the circuit description.
- Note that
-\end_layout
-
-\begin_layout Standard
-ngspice also considers any line with leading white space to be a comment
+ Note that ngspice also considers any line with leading white space to be
+ a comment
 \begin_inset Note Note
 status open
 
@@ -2543,17 +2552,28 @@ For these more complex device types, each device element line contains the
  model name.
  In addition, other optional parameters may be specified for some devices:
  geometric factors and an initial condition (see the following section on
- Transistors and Diodes
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Check reference
-\end_layout
+ Transistors (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:BJTs"
 
 \end_inset
 
- for more details).
+ to 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:MOSFETs"
+
+\end_inset
+
+) and Diodes (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:DIODEs"
+
+\end_inset
+
+) for more details).
  
 \family typewriter
 mname
@@ -2946,27 +2966,18 @@ Ngspice model types
 \begin_layout Standard
 Parameter values are defined by appending the parameter name followed by
  an equal sign and the parameter value.
- Model parameters that are not
-\end_layout
-
-\begin_layout Standard
-given a value are assigned the default values given below for each model
- type.
- Models, model parameters, and default values are listed in the
-\end_layout
-
-\begin_layout Standard
-next section
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Check reference
-\end_layout
+ Model parameters that are not given a value are assigned the default values
+ given below for each model type.
+ Models are listed in the section on each device along with the description
+ of device element lines.
+ Model parameters and their default values are given in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Model-and-Device"
 
 \end_inset
 
- along with the description of device element lines.
+.
 \end_layout
 
 \begin_layout Section
@@ -2991,17 +3002,15 @@ The subcircuit is defined in the input deck by a grouping of element cards
 \family typewriter
 .ends
 \family default
- cards (or the keywords defined by the 
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-insert the option name
-\end_layout
+ cards (or the keywords defined by the substart and subend options (see
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
 
 \end_inset
 
- option); the program then automatically inserts the defined group of elements
+)); the program then automatically inserts the defined group of elements
  wherever the subcircuit is referenced.
  Instances of subcircuits within a larger circuit are defined through the
  use of an instance card which begins with the letter 
@@ -3247,13 +3256,10 @@ The instance card, when placed in an ngspice deck, will cause subcircuit
 \begin_layout Standard
 There is no limit on the size or complexity of subcircuits, and subcircuits
  may contain other subcircuits.
- An example of subcircuit usage is given in Appendix A
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Correct reference and check better the limits
-\end_layout
+ An example of subcircuit usage is given in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:MOS-Four-Bit"
 
 \end_inset
 
@@ -3744,6 +3750,12 @@ lity to the circuit description language.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.param-line"
+
+\end_inset
+
 .param line
 \end_layout
 
@@ -5741,6 +5753,12 @@ Further explanation missing, e.g.
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:Circuit-Elements-and"
+
+\end_inset
+
 Circuit Elements and Models
 \end_layout
 
@@ -7505,6 +7523,189 @@ n-well
 \end_layout
 
 \begin_layout Subsection
+Resistors, dependent on expressions
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+RXXXXXXX n+ n- R = 'expression'
+\end_layout
+
+\begin_layout Plain Layout
+
+RXXXXXXX n+ n- 'expression'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+R1 rr 0 r = 'V(rr) < {Vt} ? {R0} : {2*R0}'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Expression
+\series default
+ may be an equation or an expression containing node voltages or branch
+ currents (in the form of i(vm)) and any other terms as given for the B
+ source and described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+.
+ It may contain parameters (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+).
+ An example file is given below.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example input file for non-linear resistor:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Non-linear resistor   
+\end_layout
+
+\begin_layout Plain Layout
+
+.param R0=1k Vi=1 Vt=0.5
+\end_layout
+
+\begin_layout Plain Layout
+
+* resistor depending on control voltage V(rr) 
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 rr 0 r = 'V(rr) < {Vt} ? {R0} : {2*R0}'
+\end_layout
+
+\begin_layout Plain Layout
+
+* control voltage 
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 rr 0 PWL(0 0 100u {Vi})
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+set noaskquit 
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 100n 100u uic 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot i(V1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc   
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Capacitors"
@@ -8730,6 +8931,245 @@ dtemp
 \end_layout
 
 \begin_layout Subsection
+Capacitors, dependent on expressions
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+CXXXXXXX n+ n- C = 'expression'
+\end_layout
+
+\begin_layout Plain Layout
+
+CXXXXXXX n+ n- 'expression'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+C1 cc 0 c = 'V(cc) < {Vt} ? {C1} : {Ch}'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Expression
+\series default
+ may be an equation or an expression containing node voltages or branch
+ currents (in the form of i(vm)) and any other terms as given for the B
+ source and described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+.
+ It may contain parameters (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example input file:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Dependent Capacitor   
+\end_layout
+
+\begin_layout Plain Layout
+
+.param Cl=5n Ch=1n Vt=1m Il=100n 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ic v(cc) = 0    v(cc2) = 0 
+\end_layout
+
+\begin_layout Plain Layout
+
+* capacitor depending on control voltage V(cc)
+\end_layout
+
+\begin_layout Plain Layout
+
+C1 cc 0 c = 'V(cc) < {Vt} ? {Cl} : {Ch}' 
+\end_layout
+
+\begin_layout Plain Layout
+
+*C1 cc 0 c ={Ch} 
+\end_layout
+
+\begin_layout Plain Layout
+
+I1 0 1 {Il}
+\end_layout
+
+\begin_layout Plain Layout
+
+Exxx  n1-copy n2  n2 cc2  1 
+\end_layout
+
+\begin_layout Plain Layout
+
+Cxxx  n1-copy n2  1 
+\end_layout
+
+\begin_layout Plain Layout
+
+Bxxx  cc2 n2  I = '(V(cc2) < {Vt} ? {Cl} : {Ch})' * i(Exxx) 
+\end_layout
+
+\begin_layout Plain Layout
+
+I2 n2 22 {Il} 
+\end_layout
+
+\begin_layout Plain Layout
+
+vn2 n2 0 DC 0
+\end_layout
+
+\begin_layout Plain Layout
+
+* measure charge by integrating current 
+\end_layout
+
+\begin_layout Plain Layout
+
+aint1 %id(1 cc) 2 time_count 
+\end_layout
+
+\begin_layout Plain Layout
+
+aint2 %id(22 cc2) 3 time_count
+\end_layout
+
+\begin_layout Plain Layout
+
+.model time_count int(in_offset=0.0 gain=1.0 + out_lower_limit=-1e12 out_upper_limi
+t=1e12 + limit_range=1e-9 out_ic=0.0)   
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+set noaskquit 
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 100n 100u 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(cc) v(cc2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc   
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 Inductors
 \end_layout
 
@@ -9671,6 +10111,295 @@ dot
 \end_inset
 
  on the first node of each inductor.
+\end_layout
+
+\begin_layout Subsection
+Inductors, dependent on expressions
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+LXXXXXXX n+ n- L = 'expression'
+\end_layout
+
+\begin_layout Plain Layout
+
+LXXXXXXX n+ n- 'expression'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+L1 l2 lll L = 'i(Vm) < {It} ? {Ll} : {Lh}'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Expression
+\series default
+ may be an equation or an expression containing node voltages or branch
+ currents (in the form of i(vm)) and any other terms as given for the B
+ source and described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+.
+ It may contain parameters (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example input file:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Variable inductor
+\end_layout
+
+\begin_layout Plain Layout
+
+.param Ll=0.5m Lh=5m It=50u Vi=2m 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ic v(int21) = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* variable inductor depending on control current i(Vm) 
+\end_layout
+
+\begin_layout Plain Layout
+
+L1 l2 lll L = 'i(Vm) < {It} ? {Ll} : {Lh}' 
+\end_layout
+
+\begin_layout Plain Layout
+
+* measure current through inductor 
+\end_layout
+
+\begin_layout Plain Layout
+
+vm lll 0 dc 0 
+\end_layout
+
+\begin_layout Plain Layout
+
+* voltage on inductor 
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 l2 0 {Vi}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* fixed inductor
+\end_layout
+
+\begin_layout Plain Layout
+
+L3 33 331 {Ll} 
+\end_layout
+
+\begin_layout Plain Layout
+
+* measure current through inductor 
+\end_layout
+
+\begin_layout Plain Layout
+
+vm33 331 0 dc 0 
+\end_layout
+
+\begin_layout Plain Layout
+
+* voltage on inductor 
+\end_layout
+
+\begin_layout Plain Layout
+
+V3 33 0 {Vi}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* non linear inductor (discrete setup)
+\end_layout
+
+\begin_layout Plain Layout
+
+F21 int21 0 B21 -1 
+\end_layout
+
+\begin_layout Plain Layout
+
+L21 int21 0 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+B21 n1 n2 V = '(i(Vm21) < {It} ? {Ll} : {Lh})' * v(int21) 
+\end_layout
+
+\begin_layout Plain Layout
+
+* measure current through inductor 
+\end_layout
+
+\begin_layout Plain Layout
+
+vm21 n2 0 dc 0 
+\end_layout
+
+\begin_layout Plain Layout
+
+V21 n1 0 {Vi}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+set noaskquit 
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 1u 100u uic 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot i(Vm) i(vm33) 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot i(vm21) i(vm33) 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot i(vm)-i(vm21) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -13089,6 +13818,16 @@ name "sec:Non-linear-Dependent-Sources"
 Non-linear Dependent Sources
 \end_layout
 
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:B-source-(ASRC)"
+
+\end_inset
+
+B source (ASRC)
+\end_layout
+
 \begin_layout Standard
 \begin_inset Box Frameless
 position "t"
@@ -14065,6 +14804,347 @@ plot v(2) v(3) v(4)-0.5
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+E source
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+EXXXXXXX n+ n- vol='expr'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+E41 4 0 vol = 'V(3)*V(3)-Offs'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+Expression may be an equation or an expression containing node voltages
+ or branch currents (in the form of i(vm)) and any other terms as given
+ for the B source and described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+.
+ It may contain parameters (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Section
+G source
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+GXXXXXXX n+ n- cur='expr'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+G51 55 225 cur = 'V(3)*V(3)-Offs'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\series bold
+Expression
+\series default
+ may be an equation or an expression containing node voltages or branch
+ currents (in the form of i(vm)) and any other terms as given for the B
+ source and described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+.
+ It may contain parameters (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+).
+ An example file is given below.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example input file:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+VCCS, VCVS, non-linear dependency   
+\end_layout
+
+\begin_layout Plain Layout
+
+.param Vi=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.param Offs='0.01*Vi'
+\end_layout
+
+\begin_layout Plain Layout
+
+* VCCS depending on V(3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+B21 int1 0 V = V(3)*V(3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+G1 21 22 int1 0 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+* measure current through VCCS 
+\end_layout
+
+\begin_layout Plain Layout
+
+vm 22 0 dc 0 
+\end_layout
+
+\begin_layout Plain Layout
+
+R21 21 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+* new VCCS depending on V(3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+G51 55 225 cur = 'V(3)*V(3)-Offs' 
+\end_layout
+
+\begin_layout Plain Layout
+
+* measure current through VCCS 
+\end_layout
+
+\begin_layout Plain Layout
+
+vm5 225 0 dc 0 
+\end_layout
+
+\begin_layout Plain Layout
+
+R51 55 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+* VCVS depending on V(3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+B31 int2 0 V = V(3)*V(3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+E1 1 0 int2 0 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 1 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+* new VCVS depending on V(3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+E41 4 0 vol = 'V(3)*V(3)-Offs' 
+\end_layout
+
+\begin_layout Plain Layout
+
+R4 4 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+* control voltage 
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 3 0 PWL(0 0 100u {Vi})   
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+set noaskquit 
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 10n 100u uic 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot i(E1) i(E41) 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot i(vm) i(vm5) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc   
 \end_layout
 
 \begin_layout Plain Layout
@@ -16885,6 +17965,12 @@ All RLGC parameter are given in Maxwell matrix form.
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:DIODEs"
+
+\end_inset
+
 DIODEs
 \end_layout
 
@@ -19733,6 +20819,12 @@ The shot and flicker noise contributions are:
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:BJTs"
+
+\end_inset
+
 BJTs
 \end_layout
 
@@ -25376,6 +26468,12 @@ Coefficient for forward-bias depletion capacitance formula
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:MOSFETs"
+
+\end_inset
+
 MOSFETs
 \end_layout
 
@@ -84066,6 +85164,12 @@ Appendices
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:Model-and-Device"
+
+\end_inset
+
 Model and Device Parameters
 \end_layout
 
