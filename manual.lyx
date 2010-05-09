@@ -13126,6 +13126,15 @@ where
 
  are constants representing transconductance, voltage gain, current gain,
  and transresistance, respectively.
+ Non-linear dependent sources for voltages or currents (B, E, G) are described
+ in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Non-linear-Dependent-Sources"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -13999,7 +14008,7 @@ I
 \end_layout
 
 \begin_layout Standard
-The following functions of real variables are defined:
+The following functions of a single real variable are defined:
 \end_layout
 
 \begin_layout Description
@@ -14031,7 +14040,15 @@ logarithmic: exp, ln, log
 \end_layout
 
 \begin_layout Description
-Other: abs, sqrt, u, u2, uramp
+Other: abs, sqrt, u, u2, uramp, 
+\end_layout
+
+\begin_layout Description
+Functions of two variables are: min, max, pow
+\end_layout
+
+\begin_layout Description
+Functions of three variables are: a?b:c
 \end_layout
 
 \begin_layout Standard
@@ -52781,6 +52798,9 @@ set filetype=ascii
  e.g.
  plotting preferences, may be included here and started automatically by
  ngspice.
+ The compatibility mode of ngspice has to be set in spinit by 
+\family typewriter
+set ngbehavior=all.
 \end_layout
 
 \begin_layout Section
@@ -58040,10 +58060,10 @@ $word
 \end_layout
 
 \begin_layout Standard
-The variables used by nutmeg are listed in the following section 
+The variables used by ngspice are listed in section 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Set:-Set-the"
+reference "sec:Variables"
 
 \end_inset
 
@@ -61802,10 +61822,6 @@ history The number of events to save in the history list.
 \end_layout
 
 \begin_layout Description
-ignoreof ??
-\end_layout
-
-\begin_layout Description
 lprplot5 This is a 
 \family typewriter
 printf(3s)
@@ -61836,6 +61852,16 @@ printf(3s)
 \begin_layout Description
 nfreqs The number of frequencies to compute in the fourier command.
  (Defaults to 10.)
+\end_layout
+
+\begin_layout Description
+ngbehavior Sets the compatibility mode of ngspice.
+ Its value 
+\family typewriter
+'all'
+\family default
+ has to be defined in spinit and will allow hspice and pspice compatibility.
+ This value may be set as a standard in the future.
 \end_layout
 
 \begin_layout Description
