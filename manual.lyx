@@ -52902,8 +52902,9 @@ n.
 \begin_layout Standard
 If you start ngspice in interactive mode or 'interactive' with control section,
  all data will be kept in memory, to be available for later evaluation.
- A large circuit may outgrow even GBytes of memory, or a vary long simulation
- time with many vectors to be stored.
+ A large circuit may outgrow even GBytes of memory.
+ The same may happen after a very long simulation run with many vectors
+ and many time steps to be stored.
  Issuing the 
 \family typewriter
 save <nodes>
@@ -56275,6 +56276,12 @@ Report on the asynchronous ngspice jobs currently running.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Let:-Assign-a"
+
+\end_inset
+
 Let: Assign a value to a vector
 \end_layout
 
@@ -56623,6 +56630,12 @@ param
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Load:-Load-rawfile"
+
+\end_inset
+
 Load: Load rawfile data
 \end_layout
 
@@ -62375,6 +62388,16 @@ set output=10
 output
 \family default
  and set it to a (real) number 10.
+ Predined variables, which are used inside ngspice for specific purposes,
+ are listed in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+.
  Variables are accessible globally.
  The values of variables may be used in commands by writing 
 \family typewriter
@@ -62433,6 +62456,39 @@ $#foo
 Vectors
 \end_layout
 
+\begin_layout Standard
+Ngspice and ngnutmeg data is in the form of vectors: time, voltage, etc.
+ Each vector has a type, and vectors can be operated on and combined algebraical
+ly in ways consistent with their types.
+ Vectors are normally created as a result of a transient or dc simulation.
+ They are also established when a data file is read in (see the 
+\family sans
+load
+\family default
+ command 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Load:-Load-rawfile"
+
+\end_inset
+
+).
+ They can also be created with the 
+\family sans
+let
+\family default
+ command 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Let:-Assign-a"
+
+\end_inset
+
+inside a script.
+ If a variable has a name of the form $&word, then 'word' is considered
+ a vector, and its value is taken to be the value of the variable.
+\end_layout
+
 \begin_layout Subsection
 Commands
 \end_layout
@@ -62462,6 +62518,780 @@ reference "sec:Control-Structures"
 
 .
  Some simple examples will be given below.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Control structure examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Test sequences for ngspice control structures
+\end_layout
+
+\begin_layout Plain Layout
+
+*vectors are used (except foreach)
+\end_layout
+
+\begin_layout Plain Layout
+
+*start in interactive mode
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* test for while, repeat, if, break
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+  while loop < 4
+\end_layout
+
+\begin_layout Plain Layout
+
+    let index = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+    repeat
+\end_layout
+
+\begin_layout Plain Layout
+
+      let index = index + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+      if index > 4
+\end_layout
+
+\begin_layout Plain Layout
+
+        break
+\end_layout
+
+\begin_layout Plain Layout
+
+      end  
+\end_layout
+
+\begin_layout Plain Layout
+
+    end
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo index "$&index"   loop "$&loop"
+\end_layout
+
+\begin_layout Plain Layout
+
+    let loop = loop + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+  end
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* test sequence for while, dowhile  
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo enter loop with  "$&loop" 
+\end_layout
+
+\begin_layout Plain Layout
+
+  dowhile loop < 3
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo within dowhile loop "$&loop"     
+\end_layout
+
+\begin_layout Plain Layout
+
+    let loop = loop + 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+  end
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo after dowhile loop "$&loop" 
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo  
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+  while loop < 3
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo within while loop "$&loop"   
+\end_layout
+
+\begin_layout Plain Layout
+
+    let loop = loop + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+  end
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo after while loop "$&loop"  
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = 3
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo enter loop with  "$&loop" 
+\end_layout
+
+\begin_layout Plain Layout
+
+  dowhile loop < 3
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo within dowhile loop "$&loop"     $ output expected
+\end_layout
+
+\begin_layout Plain Layout
+
+    let loop = loop + 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+  end
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo after dowhile loop "$&loop"   
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo  
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = 3
+\end_layout
+
+\begin_layout Plain Layout
+
+  while loop < 3
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo within while loop "$&loop"       $ no output expected   
+\end_layout
+
+\begin_layout Plain Layout
+
+    let loop = loop + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+  end
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo after while loop "$&loop"   
+\end_layout
+
+\begin_layout Plain Layout
+
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+  
+\end_layout
+
+\begin_layout Plain Layout
+
+* test sequence for foreach
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo
+\end_layout
+
+\begin_layout Plain Layout
+
+  foreach outvar 0 0.5 1 1.5
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo parameters: $outvar   $ foreach parameters are variables, not vectors!
+\end_layout
+
+\begin_layout Plain Layout
+
+  end  
+\end_layout
+
+\begin_layout Plain Layout
+
+  
+\end_layout
+
+\begin_layout Plain Layout
+
+* test for if ...
+ else ...
+ end  
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = 0 
+\end_layout
+
+\begin_layout Plain Layout
+
+  let index = 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+  dowhile loop < 10
+\end_layout
+
+\begin_layout Plain Layout
+
+    let index = index * 2
+\end_layout
+
+\begin_layout Plain Layout
+
+    if index < 128
+\end_layout
+
+\begin_layout Plain Layout
+
+      echo "$&index" lt 128
+\end_layout
+
+\begin_layout Plain Layout
+
+    else
+\end_layout
+
+\begin_layout Plain Layout
+
+      echo "$&index"  ge 128  
+\end_layout
+
+\begin_layout Plain Layout
+
+    end
+\end_layout
+
+\begin_layout Plain Layout
+
+    let loop = loop + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+  end   
+\end_layout
+
+\begin_layout Plain Layout
+
+  
+\end_layout
+
+\begin_layout Plain Layout
+
+* simple test for label, goto
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+  label starthere 
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo start "$&loop"
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = loop + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+  if loop < 3
+\end_layout
+
+\begin_layout Plain Layout
+
+    goto starthere
+\end_layout
+
+\begin_layout Plain Layout
+
+  end  
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo end "$&loop"   
+\end_layout
+
+\begin_layout Plain Layout
+
+  
+\end_layout
+
+\begin_layout Plain Layout
+
+* test for label, nested goto
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+  label starthere1 
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo start nested "$&loop"
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = loop + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+  if loop < 3
+\end_layout
+
+\begin_layout Plain Layout
+
+    if loop < 3
+\end_layout
+
+\begin_layout Plain Layout
+
+      goto starthere1
+\end_layout
+
+\begin_layout Plain Layout
+
+    end  
+\end_layout
+
+\begin_layout Plain Layout
+
+  end  
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo end "$&loop"   
+\end_layout
+
+\begin_layout Plain Layout
+
+  
+\end_layout
+
+\begin_layout Plain Layout
+
+* test for label, goto   
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo
+\end_layout
+
+\begin_layout Plain Layout
+
+  let index = 0    
+\end_layout
+
+\begin_layout Plain Layout
+
+  label starthere2
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = 0   
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo We are at start with index "$&index" and loop "$&loop"
+\end_layout
+
+\begin_layout Plain Layout
+
+  if index < 6
+\end_layout
+
+\begin_layout Plain Layout
+
+    label inhere
+\end_layout
+
+\begin_layout Plain Layout
+
+    let index = index + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+    if loop < 3
+\end_layout
+
+\begin_layout Plain Layout
+
+      let loop = loop + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+      if index > 1
+\end_layout
+
+\begin_layout Plain Layout
+
+        echo jump2
+\end_layout
+
+\begin_layout Plain Layout
+
+        goto starthere2
+\end_layout
+
+\begin_layout Plain Layout
+
+      end  
+\end_layout
+
+\begin_layout Plain Layout
+
+    end
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo jump
+\end_layout
+
+\begin_layout Plain Layout
+
+    goto inhere
+\end_layout
+
+\begin_layout Plain Layout
+
+  end 
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo We are at end with index "$&index" and loop "$&loop"   
+\end_layout
+
+\begin_layout Plain Layout
+
+  
+\end_layout
+
+\begin_layout Plain Layout
+
+* test goto in while loop
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+  if 1    $ outer loop to allow nested forward label 'endlabel'
+\end_layout
+
+\begin_layout Plain Layout
+
+    while loop < 10
+\end_layout
+
+\begin_layout Plain Layout
+
+      if loop > 5
+\end_layout
+
+\begin_layout Plain Layout
+
+        echo jump
+\end_layout
+
+\begin_layout Plain Layout
+
+        goto endlabel
+\end_layout
+
+\begin_layout Plain Layout
+
+      end
+\end_layout
+
+\begin_layout Plain Layout
+
+      let loop = loop + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+    end
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo before  $ never reached
+\end_layout
+
+\begin_layout Plain Layout
+
+    label endlabel
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo after "$&loop"  
+\end_layout
+
+\begin_layout Plain Layout
+
+  end  
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+*test for using variables
+\end_layout
+
+\begin_layout Plain Layout
+
+* simple test for label, goto
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo
+\end_layout
+
+\begin_layout Plain Layout
+
+  set loop = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+  label starthe 
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo start $loop
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loop = $loop + 1  $ expression needs vector at lhs
+\end_layout
+
+\begin_layout Plain Layout
+
+  set loop = "$&loop"   $ convert vector contents to variable
+\end_layout
+
+\begin_layout Plain Layout
+
+  if $loop < 3
+\end_layout
+
+\begin_layout Plain Layout
+
+    goto starthe
+\end_layout
+
+\begin_layout Plain Layout
+
+  end  
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo end $loop
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
