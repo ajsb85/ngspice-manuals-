@@ -156,15 +156,7 @@ To Do
 \end_layout
 
 \begin_layout Enumerate
-.lib
-\end_layout
-
-\begin_layout Enumerate
 .measure
-\end_layout
-
-\begin_layout Enumerate
-.global
 \end_layout
 
 \begin_layout Enumerate
@@ -172,7 +164,8 @@ Run and test the examples
 \end_layout
 
 \begin_layout Enumerate
-Update all chapters
+Update several chapters, especially chapt.
+ 1
 \end_layout
 
 \begin_layout Subsection*
@@ -2182,14 +2175,22 @@ Nodes names may be arbitrary character strings and are case insensitive.
 \begin_inset Quotes erd
 \end_inset
 
- (zero)
-\begin_inset Note Note
-status open
+ (zero).
+ For compatibility reason 
+\begin_inset Quotes eld
+\end_inset
 
-\begin_layout Plain Layout
-We should include as alias for the ground node gnd ?
-\end_layout
+gnd
+\begin_inset Quotes erd
+\end_inset
 
+ is accepted as ground node, and will internally be treated as a global
+ node and be converted to 
+\begin_inset Quotes eld
+\end_inset
+
+0
+\begin_inset Quotes erd
 \end_inset
 
 .
@@ -3732,7 +3733,7 @@ The
 libname
 \series default
  may be selected.
- The statements of this library inside the *.lib file are enclosed in 
+ The statements of each library inside the *.lib file are enclosed in 
 \family typewriter
 .LIB libname <...> .ENDL
 \family default
@@ -15486,6 +15487,12 @@ n4
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Lossy-Transmission-Line"
+
+\end_inset
+
 Lossy Transmission Line Model (LTRA)
 \end_layout
 
@@ -47991,12 +47998,24 @@ int
 \end_layout
 
 \begin_layout Chapter
-Device Level Simulation
+Mixed-Level Simulation (ngspice with TCAD)
+\end_layout
+
+\begin_layout Section
+Cider
 \end_layout
 
 \begin_layout Standard
 Ngspice implements mixed-level simulation through the merging of its code
- with CIDER.
+ with CIDER (details see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:CIDER-User’s-Manual"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
@@ -48077,6 +48096,31 @@ Details of the basic semiconductor equations and the physical models used
  in [SOLL90].
 \end_layout
 
+\begin_layout Section
+GSS, Genius
+\end_layout
+
+\begin_layout Standard
+For LINUX users the cooperation of the TCAD software GSS with ngspice might
+ be of interest, see 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://ngspice.sourceforge.net/gss.html"
+
+\end_inset
+
+.
+ This project is no longer maintained however, but has moved into the Genius
+ simulator, still available as open source 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.cogenda.com/downloads/category/7-genius-open-source-edition.html"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Chapter
 Analyses and Output Control
 \end_layout
@@ -48148,8 +48192,15 @@ The following command lines are for specifying analyses or plots within
 \family typewriter
 .save
 \family default
- line (see below) may be used to record the value of internal device variables
- (see Appendix B).
+ line (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Batch-Output"
+
+\end_inset
+
+) may be used to record the value of internal device variables (see Appendix
+ B).
  
 \end_layout
 
@@ -48174,20 +48225,15 @@ line-printer
 \family typewriter
 .four
 \family default
- control lines, described next.
+ control lines, described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Batch-Output"
+
+\end_inset
+
+.
  
-\family typewriter
-.plot
-\family default
-, 
-\family typewriter
-.print
-\family default
-, and 
-\family typewriter
-.four
-\family default
- lines are meant for compatibility with Spice2.
 \end_layout
 
 \begin_layout Section
@@ -48209,8 +48255,15 @@ set
 \begin_inset Quotes erd
 \end_inset
 
- command (described later in the section on the interactive front-end) or
- via the 
+ command (described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Set:-Set-the"
+
+\end_inset
+
+) or via the 
 \begin_inset Quotes eld
 \end_inset
 
@@ -48394,6 +48447,12 @@ TNOM=x resets the nominal temperature at which device parameters are measured.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:DC-Solution-Options"
+
+\end_inset
+
 DC Solution Options
 \end_layout
 
@@ -48473,8 +48532,8 @@ Matrix Conditioning info
 \end_layout
 
 \begin_layout Standard
-In most SPICE-based simulators (including SPICE3C1), problems can arise
- with certain circuit topologies.
+In most SPICE-based simulators, problems can arise with certain circuit
+ topologies.
  One of the most common problems is the absense of a DC path to ground at
  some node.
  This may happen, for example, when two capacitors are connected in series
@@ -48874,7 +48933,14 @@ Transimission Lines Specific Options
 \end_layout
 
 \begin_layout Description
-TRYTOCOMPACT Applicable only to the LTRA model.
+TRYTOCOMPACT Applicable only to the LTRA model (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Lossy-Transmission-Line"
+
+\end_inset
+
+).
  When specified, the simulator tries to condense LTRA transmission lines'
  past history of input voltages and currents.
 \end_layout
@@ -48949,22 +49015,14 @@ The
 .nodeset
 \family default
  line helps the program find the dc or initial transient solution by making
- a preliminary pass with the specified nodes held to
-\end_layout
-
-\begin_layout Standard
-the given voltages.
+ a preliminary pass with the specified nodes held to the given voltages.
  The restriction is then released and the iteration continues to the true
  solution.
  The 
 \family typewriter
 .nodeset
 \family default
- line may be necessary for
-\end_layout
-
-\begin_layout Standard
-convergence on bistable or a-stable circuits.
+ line may be necessary for convergence on bistable or a-stable circuits.
  In general, this line should not be necessary.
 \end_layout
 
@@ -50126,7 +50184,14 @@ The inclusion of this line in an input file directs ngspice to determine
 Note: a DC analysis is automatically performed prior to a transient analysis
  to determine the transient initial conditions, and prior to an AC small-signal,
  Noise, and Pole-Zero analysis to determine the linearized, small-signal
- models for nonlinear devices (see the KEEPOPINFO variable above).
+ models for nonlinear devices (see the KEEPOPINFO variable 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:DC-Solution-Options"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout LyX-Code
@@ -51196,6 +51261,12 @@ status open
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Batch-Output"
+
+\end_inset
+
 Batch Output
 \end_layout
 
@@ -52833,8 +52904,12 @@ If you start ngspice in interactive mode or 'interactive' with control section,
  all data will be kept in memory, to be available for later evaluation.
  A large circuit may outgrow even GBytes of memory, or a vary long simulation
  time with many vectors to be stored.
- Issuing the 'save nodes' command will help to reduce memory requirements
- by only storimg the data defined by the command.
+ Issuing the 
+\family typewriter
+save <nodes>
+\family default
+ command will help to reduce memory requirements by saving only the data
+ defined by the command.
  
 \end_layout
 
@@ -62581,31 +62656,6 @@ Bugs (old stuff, has to be checked for relevance)
 \end_layout
 
 \begin_layout Standard
-The label entry facilities are primitive.
- You must be careful to type
-\end_layout
-
-\begin_layout Standard
-slowly when entering labels -- nutmeg checks for input once every
-\end_layout
-
-\begin_layout Standard
-second, and can get confused if characters arrive faster.
-\end_layout
-
-\begin_layout Standard
-If you redefine colors after creating a plot window with X, and then
-\end_layout
-
-\begin_layout Standard
-cause the window to be redrawn, it does not redraw in the correct
-\end_layout
-
-\begin_layout Standard
-colors.
-\end_layout
-
-\begin_layout Standard
 When defining aliases like
 \end_layout
 
@@ -62672,47 +62722,6 @@ keywords.
 \end_layout
 
 \begin_layout Standard
-Often the names of terminals recognized by MFB are different from those
-\end_layout
-
-\begin_layout Standard
-in /etc/termcap.
- Thus you may have to reset your terminal type with the
-\end_layout
-
-\begin_layout Standard
-command
-\end_layout
-
-\begin_layout Standard
-@example
-\end_layout
-
-\begin_layout Standard
-set term = termname
-\end_layout
-
-\begin_layout Standard
-@end example
-\end_layout
-
-\begin_layout Standard
-where termname is the name in the mfbcap file.
-\end_layout
-
-\begin_layout Standard
-The hardcopy command is useless on VMS and other systems without the
-\end_layout
-
-\begin_layout Standard
-plot command, unless the user has a program that understands plot(5)
-\end_layout
-
-\begin_layout Standard
-format.
-\end_layout
-
-\begin_layout Standard
 Ngspice recognizes all the notations used in SPICE2 .plot cards, and
 \end_layout
 
@@ -62762,7 +62771,7 @@ The @@name[param] notation might not work with trace, iplot, etc.
 \end_layout
 
 \begin_layout Standard
-The first line of a command file (except for the .spiceinit file) should
+The first line of a command file should
 \end_layout
 
 \begin_layout Standard
@@ -62770,7 +62779,7 @@ be a comment, otherwise NGSPICE may create an empty circuit.
 \end_layout
 
 \begin_layout Standard
-Files specified on the command line are read before .spiceinit is read.
+Files specified on the command line are read before .spinit is read.
 \end_layout
 
 \begin_layout Chapter
@@ -64231,7 +64240,7 @@ Two issues are important to point out
 status open
 
 \begin_layout Plain Layout
-For those who are really interesting in optimizing circuits: Some parameters
+For those who are really interested in optimizing circuits: Some parameters
  are very important for quick and correct convergence.
  The optimizer walks step by step to a local minimum of the cost function
  you define.
@@ -80196,6 +80205,12 @@ CIDER
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:CIDER-User’s-Manual"
+
+\end_inset
+
 CIDER User’s Manual 
 \end_layout
 
