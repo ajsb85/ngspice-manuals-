@@ -33346,15 +33346,50 @@ da scrivere STAG SOI3 Model
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:Behavioral-Modeling"
+
+\end_inset
+
 Behavioral Modeling
 \end_layout
 
 \begin_layout Standard
-Ngspice implements xspice extensions for behavioral modeling.
- In the xspice framework this is referred as code level modeling.
- This chapter describes the predefined models available in the original
- xspice simulator.
- The instructions for writing new code models are given in appendix.
+Ngspice implements XSPICE extensions for behavioral modeling.
+ In the XSPICE framework this is referred to as code level modeling.
+ This chapter describes the predefined models available in ngspice, stemming
+ from the original XSPICE simulator.
+ The instructions for writing new code models are given in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Code-Models-and"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+To make use of the XSPICE extensions, you need to compile them in.
+ LINX, CYGWIN, MINGW and other users may add the flag 
+\family typewriter
+--enable-xspice
+\family default
+ to their 
+\family typewriter
+./configure
+\family default
+ command and then recompile.
+ The prebuild ngspice for Windows distribution has XSPICE already enabled.
+ For detailed compiling instructions see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-Installation-under"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -80488,8 +80523,13 @@ cntl_error:
 \end_layout
 
 \begin_layout Standard
-This message occurs as a result of the cntl_off and cntl_on values being
- less than 1.0e-12 volts/amperes apart.
+This message occurs as a result of the cntl_off and cntl_on values
+\family typewriter
+\series bold
+--with-editline=yes
+\family default
+\series default
+ being less than 1.0e-12 volts/amperes apart.
 \end_layout
 
 \begin_layout Subsection
@@ -86662,6 +86702,12 @@ This file describes the procedures to install ngspice from sources.
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Ngspice-Installation-under"
+
+\end_inset
+
 Ngspice Installation under LINUX (and other 'UNIXes')
 \end_layout
 
@@ -86747,7 +86793,7 @@ $ ./autogen.sh
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --enable-maintainer-mode 
+$ ./configure --enable-xspice --enable-cider --disable-debug --with-editline=yes
 \end_layout
 
 \begin_layout Standard
@@ -86775,6 +86821,81 @@ See the section titled 'Advanced Install' for instructions about arguments
 ./configure
 \family default
  to customise the build and installation.
+ The following arguments are already used here and may be called sort of
+ 
+\begin_inset Quotes eld
+\end_inset
+
+standard
+\begin_inset Quotes erd
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-xspice
+\family default
+\series default
+ Include the XSPICE extensions (see chapters 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Behavioral-Modeling"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Code-Models-and"
+
+\end_inset
+
+)
+\family typewriter
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-cider
+\family default
+\series default
+ Include CIDER numerical device simuzlator (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:CIDER-User’s-Manual"
+
+\end_inset
+
+)
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--disable-debug
+\family default
+\series default
+ No debugging information included (optimized annd compact code)
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-editline=yes
+\family default
+\series default
+ Include an editor for the input command line (command history, backspace,
+ insert etc.).
+ If editline is not available, readline may be used.
 \end_layout
 
 \begin_layout Standard
