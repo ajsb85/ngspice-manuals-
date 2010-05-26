@@ -76591,11 +76591,11 @@ Model State Storage Functions:
 \end_layout
 
 \begin_layout LyX-Code
-    void *cm_analog_alloc
+    void cm_analog_alloc
 \end_layout
 
 \begin_layout LyX-Code
-    void *cm_event_alloc
+    void cm_event_alloc
 \end_layout
 
 \begin_layout LyX-Code
@@ -76919,7 +76919,7 @@ Model State Storage Functions
 \end_layout
 
 \begin_layout LyX-Code
-void *cm_analog_alloc(tag, size)
+void cm_analog_alloc(tag, size)
 \end_layout
 
 \begin_layout LyX-Code
@@ -76939,7 +76939,7 @@ void *cm_analog_alloc(tag, size)
 \end_layout
 
 \begin_layout LyX-Code
-void *cm_event_alloc(tag, size)
+void cm_event_alloc(tag, size)
 \end_layout
 
 \begin_layout LyX-Code
@@ -76997,24 +76997,16 @@ void *cm_event_get_ptr(tag, timepoint)
 \begin_layout Standard
 
 \series bold
-*cm_analog_alloc()
+cm_analog_alloc()
 \series default
  and 
 \series bold
-*cm_event_alloc()
+cm_event_alloc()
 \series default
  allow you to allocate storage space for analog and event-driven model state
  information.
- The storage space is not static, but rather, like the T(n) accessor macro
- information (see section 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "par:3.4.5.1.2-Circuit-Data"
-
-\end_inset
-
-), represents a storage vector of two values which rotate with each accepted
- simulator timepoint evaluation.
+ The storage space is not static, but rather represents a storage vector
+ of two values which rotate with each accepted simulator timepoint evaluation.
  This is explained more fully below.
  The 
 \begin_inset Quotes eld
@@ -77044,10 +77036,14 @@ sizeof()
 \end_inset
 
  operator).
- Both *cm_analog_alloc() and *cm_event_alloc() return a generic pointer
- to allocated space.
- The former should be used by an analog model; the latter should be used
- by an event-driven model.
+ Both cm_analog_alloc() and cm_event_alloc() will 
+\series bold
+not
+\series default
+ return pointers to the allocated space, as has been available (and buggy)
+ from the original XSPICE code.
+ cm_analog_alloc() should be used by an analog model; cm_event_alloc() should
+ be used by an event-driven model.
 \end_layout
 
 \begin_layout Standard
@@ -77059,8 +77055,20 @@ sizeof()
 \series bold
 *cm_event_get_ptr()
 \series default
- retrieve the pointer location of previously allocated rotational storage
- space.
+ retrieve the pointer location of the rotational storage space previously
+ allocated by cm_analog_alloc() or cm_event_alloc().
+ 
+\series bold
+Important notice:
+\series default
+ These functions must be called only after 
+\series bold
+all
+\series default
+ memory allocation (all calls to cm_analog_alloc() or cm_event_alloc())
+ have been done.
+ All pointers returned between calls to memory allocation will become obsolete
+ (point to freed memory because of an internal realloc).
  The functions take the integer 
 \begin_inset Quotes eld
 \end_inset
@@ -77186,7 +77194,8 @@ cm_analog_integrate()
  as output the integral value and the partial of the integral with respect
  to the integrand.
  The integration itself is with respect to time, and the pointer to the
- integral value must have been previously allocated using *cm_analog_alloc().
+ integral value must have been previously allocated using cm_analog_alloc()
+ and *cm_analog_get_ptr().
  This is required because of the need for the integrate routine itself to
  have access to previously-computed values of the integral.
 \end_layout
@@ -77197,7 +77206,7 @@ cm_analog_integrate()
 cm_analog_converge()
 \series default
  takes as an input the address of a state variable that was previously allocated
- using *cm_analog_alloc().
+ using cm_analog_alloc() and *cm_analog_get_ptr().
  The function itself serves to notify the simulator that for each timestep
  taken, that variable must be iterated upon until it converges.
 \end_layout
