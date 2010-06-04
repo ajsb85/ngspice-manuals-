@@ -57991,6 +57991,43 @@ Note: the current implementation saves only the currents of devices which
 \end_layout
 
 \begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Save voltage and current:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+save vd_node vs#branch
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 Note: 
 \family typewriter
 save
@@ -58047,7 +58084,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-General Form:
+Save internal parameters:
 \end_layout
 
 \begin_layout Plain Layout
