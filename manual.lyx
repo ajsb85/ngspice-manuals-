@@ -52142,7 +52142,7 @@ Don't try to load the default data file ("rawspice.raw") if no other files
 \begin_inset Text
 
 \begin_layout Plain Layout
--n (or -N)
+-n
 \end_layout
 
 \end_inset
@@ -52164,7 +52164,7 @@ Don't try to source the file ".spiceinit" upon startup.
 \begin_inset Text
 
 \begin_layout Plain Layout
--t term (or -T term)
+-t term
 \end_layout
 
 \end_inset
@@ -52184,7 +52184,7 @@ The program is being run on a terminal with mfb name term (obsolete).
 \begin_inset Text
 
 \begin_layout Plain Layout
--b (or -B)
+-b
 \end_layout
 
 \end_inset
@@ -52213,7 +52213,7 @@ Run in batch mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
--s (or -S)
+-s
 \end_layout
 
 \end_inset
@@ -52248,7 +52248,7 @@ cat adder.cir|ngspice -s|more
 \begin_inset Text
 
 \begin_layout Plain Layout
--i (or -I)
+-i
 \end_layout
 
 \end_inset
@@ -52273,7 +52273,7 @@ Run in interactive mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
--r rawfile (or -R rawfile)
+-r rawfile
 \end_layout
 
 \end_inset
@@ -52773,7 +52773,7 @@ rusage all
 \end_layout
 
 \begin_layout Section
-Configuration file spinit
+Standard configuration file spinit
 \end_layout
 
 \begin_layout Standard
@@ -52784,7 +52784,13 @@ spinit
 \family default
 \series default
 .
- spinit may be found in C:
+ 
+\family typewriter
+\series bold
+spinit
+\family default
+\series default
+ may be found in C:
 \backslash
 Spice
 \backslash
@@ -52795,10 +52801,21 @@ ngspice
 scripts (Windows) or /usr/local/share/ngspice/scripts (LINUX).
  The path may be overriden by setting the environmental variable SPICE_LIB_DIR
  to a path where /scripts will be added.
- ngspice for Windows will also search for spinit in the directory where
- ngspice.exe resides.
- If spinit is not found, a warning message is issued, but ngspice will continue
- (but of course without code models etc.).
+ ngspice for Windows will also search for 
+\family typewriter
+\series bold
+spinit
+\family default
+\series default
+ in the directory where ngspice.exe resides.
+ If 
+\family typewriter
+\series bold
+spinit
+\family default
+\series default
+ is not found, a warning message is issued, but ngspice will continue (but
+ of course without code models etc.).
 \end_layout
 
 \begin_layout Standard
@@ -52979,6 +52996,45 @@ set filetype=ascii
  The compatibility mode of ngspice has to be set in spinit by 
 \family typewriter
 set ngbehavior=all.
+\end_layout
+
+\begin_layout Section
+User defined configuration file .spiceinit
+\end_layout
+
+\begin_layout Standard
+In addition to 
+\family typewriter
+\series bold
+spinit
+\family default
+\series default
+ you may define a file 
+\family typewriter
+\series bold
+.spiceinit
+\family default
+\series default
+ and put it into the current directory or in your home directory.
+ This file will be read in and executed after 
+\family typewriter
+\series bold
+spinit
+\family default
+\series default
+, but before any other input file is read.
+ It may contain any script and override the commands given in 
+\family typewriter
+\series bold
+spinit
+\family default
+\series default
+.
+ If the command line option 
+\family typewriter
+-n
+\family default
+ is used upon ngspice startup, this file will be ignored.
 \end_layout
 
 \begin_layout Section
