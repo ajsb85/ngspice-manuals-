@@ -356,6 +356,7 @@ I want to acknowledge the work dome Emmanuel Rouat and Arno W.
  Williams (
 \begin_inset CommandInset href
 LatexCommand href
+name "Spice3f5 User Guide"
 target "http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/index.html#toc"
 
 \end_inset
@@ -403,6 +404,7 @@ Due to the wealth of new material and options in ngspice the actual order
  At the same time, located at 
 \begin_inset CommandInset href
 LatexCommand href
+name "ngspice manuals"
 target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-manuals/"
 
 \end_inset
@@ -750,27 +752,16 @@ Ngspice is an update of Spice3f5, the last Berkeley's release of Spice3
 \begin_layout Standard
 Ngspice has built-in models for the semiconductor devices, and the user
  need specify only the pertinent model parameter values.
- There are two models for BJT both based on the integral-charge model of
- Gummel and Poon; however, if the Gummel-Poon parameters are not specified,
- the model reduces to the simpler Ebers-Moll model.
+ There are three models for bipolar junction transistors, all based on the
+ integral-charge model of Gummel and Poon; however, if the Gummel-Poon parameter
+s are not specified, the basic model (BJT) reduces to the simpler Ebers-Moll
+ model.
  In either case and in either models, charge storage effects, ohmic resistances,
  and a current-dependent output conductance may be included.
- The second BJT model BJT2 adds dc current computation in the substrate
- diode 
-\emph on
-but is not fully implemented as of ngspice-rework-15
-\emph default
-
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-How is the situation today ?
-\end_layout
-
-\end_inset
-
-.
+ The second bipolar model BJT2 adds dc current computation in the substrate
+ diode.
+ The third model (VBIC) contains further enhancements for advanced bipolar
+ devices.
 \end_layout
 
 \begin_layout Standard
@@ -782,13 +773,48 @@ The semiconductor diode model can be used for either junction diodes or
  All the original six MOSFET models are implemented: MOS1 is described by
  a square-law I-V characteristic, MOS2 [1] is an analytical model, while
  MOS3 [1] is a semi-empirical model; MOS6 [2] is a simple analytic model
- accurate in the short channel region; MOS4 [3, 4] and MOS5 [5] are the
- BSIM (Berkeley Short-channel IGFET Model) and BSIM2.
- MOS2, MOS3, and MOS4 include second-order effects such as channel-length
+ accurate in the short channel region; MOS9, a physics based analytical
+ model for electrical circuit simulation and design for analogue applications
+ (
+\begin_inset CommandInset href
+LatexCommand href
+name "NXP MOS model 9 web page"
+target "http://www.nxp.com/models/mos_models/model9/index.html"
+
+\end_inset
+
+); BSIM 1 [3, 4]; BSIM2 [5] are the old BSIM (Berkeley Short-channel IGFET
+ Model) models.
+ MOS2, MOS3, and BSIM include second-order effects such as channel-length
  modulation, subthreshold conduction, scattering-limited velocity saturation,
  small-size effects, and charge controlled capacitances.
- Other MOS model have been implemented, like the new BSIM3 and BSIM4 models,
- the SOI models from the BSIMSOI family and the STAG one.
+ The recent MOS models for submicron devices are the BSIM3 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Berkeley BSIM3 web page"
+target "http://www-device.eecs.berkeley.edu/~bsim3/intro.html"
+
+\end_inset
+
+) and BSIM4 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Berkeley BSIM4 web page"
+target "http://www-device.eecs.berkeley.edu/~bsim3/bsim4_intro.html"
+
+\end_inset
+
+) models.
+ Silicon-on-insulator MOS transistors are described by the SOI models from
+ the BSIMSOI family (
+\begin_inset CommandInset href
+LatexCommand href
+name "Berkeley BSIMSOI web page"
+target "http://www-device.eecs.berkeley.edu/~bsimsoi/"
+
+\end_inset
+
+) and the STAG [18] one.
  There is partial support for a couple of HFET models and one model for
  MESA devices.
 \end_layout
@@ -810,7 +836,8 @@ CIDER: a mixed-level circuit and device simulator integrated into ngspice
 \end_layout
 
 \begin_layout Itemize
-GSS: GSS TCAD is a 2D simulator developed independently from ngspice.
+GSS: GSS (now called GENIUS) TCAD is a 2D simulator developed independently
+ from ngspice.
  The device simulator itself is free and not included into ngspice, but
  a socket interface is provided.
  
@@ -1062,13 +1089,13 @@ Ngspice can simulate numerical device models for diodes and transistors
  interfacing to GSS TCAD system.
  DSIM is an internal C-based device simulator which is part of the CIDER
  simulator, the mixed-level simulator based on spice3f5.
- In CIDER, spice3 provides circuit analyses, compact models for semiconductor
- devices, and an interactive user interface.
+ CIDER within ngspice provides circuit analyses, compact models for semiconducto
+r devices, and one- or two-dimesional numerical device models.
  
 \end_layout
 
 \begin_layout Subsubsection
-DSIM
+CIDER (DSIM)
 \end_layout
 
 \begin_layout Standard
@@ -1120,6 +1147,11 @@ GSS is a TCAD software which enables two-dimensional numerical simulation
  Supports DC sweep, transient and AC sweep calculations.
  The device can be stimulated by voltage or current source(s).
  
+\end_layout
+
+\begin_layout Standard
+GSS is no longer updated, but is still available as open source as a limited
+ edition of the commercial GENIUS TCAD tool.
 \end_layout
 
 \begin_layout Section
@@ -1359,7 +1391,8 @@ JFET,
 \end_layout
 
 \begin_layout Itemize
-MOSFETs (levels 1, 2, 3, 4/BSIM1, 5/BSIM2, and 6), 
+MOSFETs (levels 1, 2, 3, 6, 9, BSIM1, BSIM2, BSIM3, BSIM4 and BSIMSOI),
+ 
 \end_layout
 
 \begin_layout Itemize
@@ -9388,8 +9421,17 @@ aint2 %id(22 cc2) 3 time_count
 
 \begin_layout Plain Layout
 
-.model time_count int(in_offset=0.0 gain=1.0 + out_lower_limit=-1e12 out_upper_limi
-t=1e12 + limit_range=1e-9 out_ic=0.0)   
+.model time_count int(in_offset=0.0 gain=1.0 
+\end_layout
+
+\begin_layout Plain Layout
+
++ out_lower_limit=-1e12 out_upper_limit=1e12 
+\end_layout
+
+\begin_layout Plain Layout
+
++ limit_range=1e-9 out_ic=0.0)   
 \end_layout
 
 \begin_layout Plain Layout
@@ -21514,7 +21556,7 @@ BJT Models (NPN/PNP)
 \end_layout
 
 \begin_layout Standard
-Ngspice provides two BJT device models.
+Ngspice provides three BJT device models.
  The
 \family typewriter
 \series bold
@@ -21543,6 +21585,17 @@ level
 level=2 : This is a modified version of the original spice BJT that models
  both vertical and lateral devices and includes temperature corrections
  of collector, emitter and base resistors.
+\end_layout
+
+\begin_layout Itemize
+level=4: Advanced VBIC model (see 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.designers-guide.org/VBIC/"
+
+\end_inset
+
+ for details)
 \end_layout
 
 \begin_layout Standard
@@ -21811,6 +21864,15 @@ tnom
  .model
 \family default
  line.
+\end_layout
+
+\begin_layout Standard
+Level 4 model (VBIC) has the following improvements beyond the GP models:
+ Improved Early effect modeling, Quasi-saturation modeling, Parasitic substrate
+ transistor modeling, Parasitic fixed (oxide) capacitance modeling, Includes
+ an avalanche multiplication model, Improved temperature modeling, Base
+ current is decoupled from collector current, Electrothermal modeling, Smooth,
+ continuous mode.
 \end_layout
 
 \begin_layout Standard
@@ -33249,7 +33311,7 @@ This model contains many improvements over BSIM1 and is suitable for analog
 \end_layout
 
 \begin_layout Subsection
-BSIM3 model (levels ...)
+BSIM3 model (levels 8, 49)
 \end_layout
 
 \begin_layout Standard
@@ -33445,7 +33507,7 @@ BSIM3v2 and 3v3 models has proven for accurate use in 0.18
 \end_layout
 
 \begin_layout Subsection
-BSIM4 model
+BSIM4 model (levels 14, 54)
 \end_layout
 
 \begin_layout Standard
@@ -33463,7 +33525,7 @@ This is the newest class of the BSIM family and introduces noise modeling
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="10" columns="3">
+<lyxtabular version="3" rows="11" columns="3">
 <features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -33613,7 +33675,7 @@ BSIM4.2.1
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+*
 \end_layout
 
 \end_inset
@@ -33642,7 +33704,7 @@ BSIM4.3.0
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+*
 \end_layout
 
 \end_inset
@@ -33671,7 +33733,7 @@ BSIM4.4.0
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+*
 \end_layout
 
 \end_inset
@@ -33700,7 +33762,7 @@ BSIM4.5.0
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+*
 \end_layout
 
 \end_inset
@@ -33736,11 +33798,40 @@ BSIM4.6.0
 </cell>
 </row>
 <row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+...
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-BSIM4.6.1
+BSIM4.6.5
 \end_layout
 
 \end_inset
@@ -33749,7 +33840,7 @@ BSIM4.6.1
 \begin_inset Text
 
 \begin_layout Plain Layout
-05/18/2007
+09/09/2009
 \end_layout
 
 \end_inset
@@ -33758,7 +33849,7 @@ BSIM4.6.1
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+*
 \end_layout
 
 \end_inset
@@ -33771,6 +33862,15 @@ BSIM4.6.1
 
 \end_layout
 
+\begin_layout Standard
+*) supported in ngspice, using e.g.
+ the 
+\family typewriter
+version=4.6
+\family default
+ flag in the parameter file.
+\end_layout
+
 \begin_layout Subsection
 EKV model
 \end_layout
@@ -33778,20 +33878,18 @@ EKV model
 \begin_layout Standard
 Level 44 model (EKV) is not available in the standard distribution since
  it is not released in source form.
- To obtain the code please refer to the (http://legwww.epfl.ch/ekv/, EKV group
- home page).
+ To obtain the code please refer to the (
+\begin_inset CommandInset href
+LatexCommand href
+target "http://legwww.epfl.ch/ekv/"
+
+\end_inset
+
+, EKV group home page).
 \end_layout
 
 \begin_layout Subsection
-SOI models
-\end_layout
-
-\begin_layout Standard
-describe soi models
-\end_layout
-
-\begin_layout Subsection
-BSIMSOI model
+BSIMSOI models (levels 10, 58, 55, 56, 57)
 \end_layout
 
 \begin_layout Standard
@@ -33800,7 +33898,20 @@ BSIMSOI is a SPICE compact model for SOI (Silicon-On-Insulator) circuit
  This model is formulated on top of the BSIM3 framework.
  It shares the same basic equations with the bulk model so that the physical
  nature and smoothness of BSIM3v3 are retained.
+ Four models are supported in ngspice, those based on BSIM3 and modelling
+ fully depleted (FD, level 55), partially depleted (PD, level 57) and both
+ (DD, level 56), as well as the modern BSIMSOI version 4 model (levels 10,
+ 58).
+ Detailed descriptions are beyond the scope of this manual, but see e.g.
  
+\begin_inset CommandInset href
+LatexCommand href
+name "BSIMSOI_4.3.1_Users_manual"
+target "http://www-device.eecs.berkeley.edu/~bsimsoi/archive/bsimsoi4p31/BSIMSOI_4.3.1_Users_manual.pdf"
+
+\end_inset
+
+ for a very extensive description of the recent model version.
 \end_layout
 
 \begin_layout Subsection
@@ -33808,7 +33919,8 @@ SOI3 model
 \end_layout
 
 \begin_layout Standard
-da scrivere STAG SOI3 Model
+see literature citation [18] for a decription.
+ 
 \end_layout
 
 \begin_layout Chapter
@@ -63190,79 +63302,6 @@ Test sequences for ngspice control structures
 
 \begin_layout Plain Layout
 
-* test for while, repeat, if, break
-\end_layout
-
-\begin_layout Plain Layout
-
-  let loop = 0
-\end_layout
-
-\begin_layout Plain Layout
-
-  while loop < 4
-\end_layout
-
-\begin_layout Plain Layout
-
-    let index = 0
-\end_layout
-
-\begin_layout Plain Layout
-
-    repeat
-\end_layout
-
-\begin_layout Plain Layout
-
-      let index = index + 1
-\end_layout
-
-\begin_layout Plain Layout
-
-      if index > 4
-\end_layout
-
-\begin_layout Plain Layout
-
-        break
-\end_layout
-
-\begin_layout Plain Layout
-
-      end  
-\end_layout
-
-\begin_layout Plain Layout
-
-    end
-\end_layout
-
-\begin_layout Plain Layout
-
-    echo index "$&index"   loop "$&loop"
-\end_layout
-
-\begin_layout Plain Layout
-
-    let loop = loop + 1
-\end_layout
-
-\begin_layout Plain Layout
-
-  end
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
 * test sequence for while, dowhile  
 \end_layout
 
@@ -63418,12 +63457,108 @@ Test sequences for ngspice control structures
 
 \begin_layout Plain Layout
 
- 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Control structure examples (continued):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* test for while, repeat, if, break
 \end_layout
 
 \begin_layout Plain Layout
 
-  
+  let loop = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+  while loop < 4
+\end_layout
+
+\begin_layout Plain Layout
+
+    let index = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+    repeat
+\end_layout
+
+\begin_layout Plain Layout
+
+      let index = index + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+      if index > 4
+\end_layout
+
+\begin_layout Plain Layout
+
+        break
+\end_layout
+
+\begin_layout Plain Layout
+
+      end  
+\end_layout
+
+\begin_layout Plain Layout
+
+    end
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo index "$&index"   loop "$&loop"
+\end_layout
+
+\begin_layout Plain Layout
+
+    let loop = loop + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+  end
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -63647,6 +63782,39 @@ Test sequences for ngspice control structures
 
   
 \end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Control structure examples (continued):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
 
 \begin_layout Plain Layout
 
@@ -63916,97 +64084,6 @@ MISCELLANEOUS (old stuff, has to be checked for relevance)
 \end_layout
 
 \begin_layout Standard
-If there are subcircuits in the input file, ngspice expands instances of
- them.
- A subcircuit is delimited by the cards 
-\family typewriter
-.subckt
-\family default
- and 
-\family typewriter
-.ends
-\family default
-, or whatever the value of the variables 
-\family typewriter
-\series bold
-substart
-\family default
-\series default
- and 
-\family typewriter
-\series bold
-subend
-\family default
-\series default
- is, respectively.
- An instance of a subcircuit is created by specifying a device with type
- 'x' - the device line is written
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-xname node1 node2 ...
- subcktname
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-where the nodes are the node names that replace the formal parameters on
- the
-\family typewriter
- .subckt
-\family default
- line.
- All nodes that are not formal parameters are prepended with the name given
- to the instance and a ':', as are the names of the devices in the subcircuit.
- If there are several nested subcircuits, node and device names look like
- 
-\family typewriter
-subckt1:subckt2:...:
-\family default
- name.
-\end_layout
-
-\begin_layout Standard
-If the variable 
-\family typewriter
-\series bold
-subinvoke
-\family default
-\series default
- is set, then it is used as the prefix that specifies instances of subcircuits,
- instead of 'x'.
- 
-\end_layout
-
-\begin_layout Standard
 Ngnutmeg occasionally checks to see if it is getting close to running out
  of space, and warns the user if this is the case.
  (This is more likely to be useful with the ngspice front end.)
@@ -64074,10 +64151,7 @@ History substitutions, similar to C-shell history substitutions, are also
 
 \begin_layout Standard
 You may type multiple commands on one line, separated by semicolons.
- If you want to use a different mfbcap file than the default (usually ~cad/lib/m
-fbcap), you have to set the environment variable SPICE_MFBCAP before you
- start ngnutmeg or ngspice.
- The -m option and the mfbcap variable no longer work.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -64085,17 +64159,6 @@ If X is being used, the cursor may be positioned at any point on the screen
  when the window is up and characters typed at the keyboard are added to
  the window at that point.
  The window may then be sent to a printer using the xpr(1) program.
-\end_layout
-
-\begin_layout Standard
-Nutmeg can be run under VAX/VMS, as well as several other operating systems.
- Some features like command completion, expansion of *, ?, and [], backquote
- substitution, the shell command, and so forth do not work.
-\end_layout
-
-\begin_layout Standard
-On some systems you have to respond to the -moreprompt during plot with
- a carriage return instead of any key as you can do on UNIX.
 \end_layout
 
 \begin_layout Section
@@ -64107,15 +64170,7 @@ When defining aliases like
 \end_layout
 
 \begin_layout Standard
-@example
-\end_layout
-
-\begin_layout Standard
 alias pdb plot db( '!:1' - '!:2' )
-\end_layout
-
-\begin_layout Standard
-@end example
 \end_layout
 
 \begin_layout Standard
@@ -64137,15 +64192,7 @@ uses the plot.vec syntax.
 \end_layout
 
 \begin_layout Standard
-@example
-\end_layout
-
-\begin_layout Standard
 define check(v(1)) cos(tran1.v(1))
-\end_layout
-
-\begin_layout Standard
-@end example
 \end_layout
 
 \begin_layout Standard
@@ -64166,24 +64213,6 @@ The asciiplot command doesn't deal with log scales or the delta
 
 \begin_layout Standard
 keywords.
-\end_layout
-
-\begin_layout Standard
-Ngspice recognizes all the notations used in SPICE2 .plot cards, and
-\end_layout
-
-\begin_layout Standard
-translates vp(1) into ph(v(1)), and so forth.
- However, if there are
-\end_layout
-
-\begin_layout Standard
-spaces in these names it won't work.
- Hence v(1, 2) and (-.5, .5) aren't
-\end_layout
-
-\begin_layout Standard
-recognized.
 \end_layout
 
 \begin_layout Standard
@@ -64215,18 +64244,6 @@ you can set the variable "nobjthack" which forces BJTs to have 4 nodes
 \begin_layout Standard
 The @@name[param] notation might not work with trace, iplot, etc.
  yet.
-\end_layout
-
-\begin_layout Standard
-The first line of a command file should
-\end_layout
-
-\begin_layout Standard
-be a comment, otherwise NGSPICE may create an empty circuit.
-\end_layout
-
-\begin_layout Standard
-Files specified on the command line are read before .spinit is read.
 \end_layout
 
 \begin_layout Chapter
@@ -67059,6 +67076,33 @@ Code-Level Modeling in XSPICE
  Tynor, published in the Proceedings of the 1992 International Symposium
  on Circuits and Systems, San Diego, CA, May 1992, vol 2, pp.
  871-874.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "18"
+key "key-18"
+
+\end_inset
+
+
+\begin_inset Quotes erd
+\end_inset
+
+A Physically Based Compact Model of Partially Depleted SOI MOSFETs for Analog
+ Circuit Simulation
+\begin_inset Quotes erd
+\end_inset
+
+, Mike S.
+ L.
+ Lee, Bernard M.
+ Tenbroek, William Redman-White, James Benson, and Michael J.
+ Uren, IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL.
+ 36, NO.
+ 1, JANUARY 2001, pp.
+ 110-121
 \end_layout
 
 \begin_layout Chapter
