@@ -52626,9 +52626,8 @@ Options are:
 \begin_layout Standard
 \noindent
 \begin_inset Tabular
-<lyxtabular version="3" rows="12" columns="4">
+<lyxtabular version="3" rows="13" columns="3">
 <features>
-<column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="left" valignment="top" width="10cm">
@@ -52651,15 +52650,6 @@ Long option
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Parameter
-\end_layout
-
-\end_inset
-</cell>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
@@ -52676,15 +52666,6 @@ Meaning
 
 \begin_layout Plain Layout
 -
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
 \end_layout
 
 \end_inset
@@ -52729,15 +52710,6 @@ Don't try to load the default data file ("rawspice.raw") if no other files
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
 <cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
@@ -52755,7 +52727,7 @@ Don't try to source the file ".spiceinit" upon startup.
 \begin_inset Text
 
 \begin_layout Plain Layout
--t
+-t TERM
 \end_layout
 
 \end_inset
@@ -52764,16 +52736,7 @@ Don't try to source the file ".spiceinit" upon startup.
 \begin_inset Text
 
 \begin_layout Plain Layout
---terminal 
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
- term
+--terminal=TERM 
 \end_layout
 
 \end_inset
@@ -52803,15 +52766,6 @@ The program is being run on a terminal with mfb name term (obsolete).
 
 \begin_layout Plain Layout
 --batch 
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
 \end_layout
 
 \end_inset
@@ -52851,15 +52805,6 @@ Run in batch mode.
 
 \begin_layout Plain Layout
 --server 
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
 \end_layout
 
 \end_inset
@@ -52908,15 +52853,6 @@ cat adder.cir|ngspice -s|more
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
 <cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
@@ -52937,7 +52873,7 @@ Run in interactive mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
--r 
+-r FILE
 \end_layout
 
 \end_inset
@@ -52946,16 +52882,7 @@ Run in interactive mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
---rawfile
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-rawfile
+--rawfile=FILE
 \end_layout
 
 \end_inset
@@ -52991,15 +52918,6 @@ Use rawfile as the default file into which the results of the simulation
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
 <cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
@@ -53018,7 +52936,7 @@ e mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
--o 
+-o FILE
 \end_layout
 
 \end_inset
@@ -53027,16 +52945,7 @@ e mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
---output 
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-logfile
+--output=FILE
 \end_layout
 
 \end_inset
@@ -53070,15 +52979,6 @@ All logs generated during a batch run (-b) will be saved in outfile.
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
 <cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
@@ -53090,7 +52990,7 @@ A short help statement of the command line syntax.
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -53099,7 +52999,7 @@ A short help statement of the command line syntax.
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -53108,11 +53008,31 @@ A short help statement of the command line syntax.
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Prints a version information.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
+-a
+\end_layout
 
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+--autorun
 \end_layout
 
 \end_inset
@@ -53121,7 +53041,29 @@ A short help statement of the command line syntax.
 \begin_inset Text
 
 \begin_layout Plain Layout
-Prints a version information.
+Start simulation immediately, as if a control section
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+had been added to the input file.
 \end_layout
 
 \end_inset
