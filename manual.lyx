@@ -70,7 +70,7 @@ Version 20+
 \begin_inset Newline newline
 \end_inset
 
-(describes actual version from CVS sources)
+(describes actual ngspice version from CVS sources)
 \end_layout
 
 \begin_layout Author
@@ -252,7 +252,11 @@ LatexCommand tableofcontents
 \end_layout
 
 \begin_layout Chapter*
-Preface
+Prefaces
+\end_layout
+
+\begin_layout Section*
+Preface to the first edition
 \end_layout
 
 \begin_layout Standard
@@ -317,7 +321,15 @@ In writing this text I followed the cut of spice3f5 manual, both in the
 Ngspice is an open source software, users can download the source code,
  compile, and run it.
  This manual has an entire chapter describing program compilation and available
- options to help users in building ngspice.
+ options to help users in building ngspice (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Compilation-notes"
+
+\end_inset
+
+).
  The source package already comes with all 
 \begin_inset Quotes eld
 \end_inset
@@ -341,8 +353,14 @@ I want to acknowledge the work dome Emmanuel Rouat and Arno W.
  the changes for many years.
  A good source of ideas for this manual comes from the online spice3f manual
  written by Charles D.H.
- Williams, constantly updated and useful for some insight that he gives
- in it.
+ Williams (
+\begin_inset CommandInset href
+LatexCommand href
+target "http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/index.html#toc"
+
+\end_inset
+
+), constantly updated and useful for some insight that he gives in it.
 \end_layout
 
 \begin_layout Standard
@@ -370,21 +388,323 @@ within the limitations of the tools.
 Kevin Aylward , Warden of the Kings Ale
 \end_layout
 
+\begin_layout Section*
+Preface to the actual edition (as of 2010)
+\end_layout
+
+\begin_layout Standard
+Due to the wealth of new material and options in ngspice the actual order
+ of chapters has been revised.
+ Several new chapters have been added.
+ Thy lyx text processors has allowed adding internal cross references.
+ The pdf format has become the standard format for distribution of the manual.
+ Within each new ngspice distribution (starting with ngspice-21) a manual
+ edition is provided reflecting the ngspice status at the time of distribution.
+ At the same time, located at 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-manuals/"
+
+\end_inset
+
+, the manual is constantly updated.
+ Every new ngspice feature should enter this manual as soon as it has been
+ made available in the CVS source code.
+\end_layout
+
+\begin_layout Standard
+Holger Vogt
+\end_layout
+
+\begin_layout Standard
+Mülheim, 2010
+\end_layout
+
 \begin_layout Chapter*
 Acknowledgments
 \end_layout
 
-\begin_layout Standard
-Include AUTHORS file 
+\begin_layout Section*
+ngspice
 \end_layout
 
 \begin_layout Standard
-Nota per paolo: vedere come si può includere il file di testo con la lista
- degli autori incolonnati.
+Spice was originally written at The University of California at Berkeley
+ (USA).
+\end_layout
+
+\begin_layout Standard
+Since then, there have been many people working on the software, most of
+ them releasing patches to the original code through the Internet.
+ 
+\end_layout
+
+\begin_layout Standard
+The following people have contributed in some way:
+\end_layout
+
+\begin_layout Standard
+Vera Albrecht,
+\end_layout
+
+\begin_layout Standard
+Cecil Aswell,
+\end_layout
+
+\begin_layout Standard
+Giles C.
+ Billingsley,
+\end_layout
+
+\begin_layout Standard
+Phil Barker,
+\end_layout
+
+\begin_layout Standard
+Steven Borley,
+\end_layout
+
+\begin_layout Standard
+Stuart Brorson,
+\end_layout
+
+\begin_layout Standard
+Mansun Chan,
+\end_layout
+
+\begin_layout Standard
+Wayne A.
+ Christopher,
+\end_layout
+
+\begin_layout Standard
+Al Davis,
+\end_layout
+
+\begin_layout Standard
+Glao S.
+ Dezai,
+\end_layout
+
+\begin_layout Standard
+Jon Engelbert,
+\end_layout
+
+\begin_layout Standard
+Daniele Foci,
+\end_layout
+
+\begin_layout Standard
+Noah Friedman,
+\end_layout
+
+\begin_layout Standard
+David A.
+ Gates,
+\end_layout
+
+\begin_layout Standard
+Alan Gillespie,
+\end_layout
+
+\begin_layout Standard
+John Heidemann,
+\end_layout
+
+\begin_layout Standard
+Jeffrey M.
+ Hsu,
+\end_layout
+
+\begin_layout Standard
+JianHui Huang,
+\end_layout
+
+\begin_layout Standard
+S.
+ Hwang,
+\end_layout
+
+\begin_layout Standard
+Chris Inbody,
+\end_layout
+
+\begin_layout Standard
+Gordon M.
+ Jacobs,
+\end_layout
+
+\begin_layout Standard
+Min-Chie Jeng,
+\end_layout
+
+\begin_layout Standard
+Beorn Johnson,
+\end_layout
+
+\begin_layout Standard
+Stefan Jones,
+\end_layout
+
+\begin_layout Standard
+Kenneth H.
+ Keller,
+\end_layout
+
+\begin_layout Standard
+Robert Larice,
+\end_layout
+
+\begin_layout Standard
+Mathew Lew,
+\end_layout
+
+\begin_layout Standard
+Robert Lindsell,
+\end_layout
+
+\begin_layout Standard
+Weidong Liu,
+\end_layout
+
+\begin_layout Standard
+Kartikeya Mayaram,
+\end_layout
+
+\begin_layout Standard
+Richard D.
+ McRoberts,
+\end_layout
+
+\begin_layout Standard
+Manfred Metzger,
+\end_layout
+
+\begin_layout Standard
+Wolfgang Muees,
+\end_layout
+
+\begin_layout Standard
+Paolo Nenzi,
+\end_layout
+
+\begin_layout Standard
+Gary W.
+ Ng,
+\end_layout
+
+\begin_layout Standard
+Hong June Park,
+\end_layout
+
+\begin_layout Standard
+Arno Peters,
+\end_layout
+
+\begin_layout Standard
+Serban-Mihai Popescu,
+\end_layout
+
+\begin_layout Standard
+Georg Post,
+\end_layout
+
+\begin_layout Standard
+Thomas L.
+ Quarles,
+\end_layout
+
+\begin_layout Standard
+Emmanuel Rouat,
+\end_layout
+
+\begin_layout Standard
+Jean-Marc Routure,
+\end_layout
+
+\begin_layout Standard
+Jaijeet S.
+ Roychowdhury,
+\end_layout
+
+\begin_layout Standard
+Lionel Sainte Cluque,
+\end_layout
+
+\begin_layout Standard
+Takayasu Sakurai,
+\end_layout
+
+\begin_layout Standard
+AMAKAWA Shuhei,
+\end_layout
+
+\begin_layout Standard
+Kanwar Jit Singh,
+\end_layout
+
+\begin_layout Standard
+Bill Swartz,
+\end_layout
+
+\begin_layout Standard
+Hitoshi Tanaka,
+\end_layout
+
+\begin_layout Standard
+Steve Tell,
+\end_layout
+
+\begin_layout Standard
+Andrew Tuckey,
+\end_layout
+
+\begin_layout Standard
+Andreas Unger,
+\end_layout
+
+\begin_layout Standard
+Holger Vogt,
+\end_layout
+
+\begin_layout Standard
+Dietmar Warning,
+\end_layout
+
+\begin_layout Standard
+Michael Widlok,
+\end_layout
+
+\begin_layout Standard
+Charles D.H.
+ Williams,
+\end_layout
+
+\begin_layout Standard
+Antony Wilson,
+\end_layout
+
+\begin_layout Standard
+and many others...
+\end_layout
+
+\begin_layout Standard
+If someone helped in the development and has not been inserted in this list
+ then this omission was unintentional.
+ If you feel you should be on this list then please write to <
+\begin_inset CommandInset href
+LatexCommand href
+target "ngspice-devel@lists.sourceforge.net"
+type "mailto:"
+
+\end_inset
+
+>.
+ Do not be shy, we would like to make a list as complete as possible.
 \end_layout
 
 \begin_layout Section*
-XSPICE Acknowledgments 
+XSPICE
 \end_layout
 
 \begin_layout Standard
@@ -1657,6 +1977,7 @@ ion lines must immediately follow the line being continued).
  This feature in the ngspice input language dates back to the punched card
  times where elements were written on separate cards (and cards frequently
  fell off).
+ Leading white spaces in a line are ignored, as well as empty lines.
 \end_layout
 
 \begin_layout Standard
@@ -2273,7 +2594,31 @@ POWER AMPLIFIER CIRCUIT
 
 \begin_layout Plain Layout
 
+* additional lines following
+\end_layout
+
+\begin_layout Plain Layout
+
+*...
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
 Test of CAM cell
+\end_layout
+
+\begin_layout Plain Layout
+
+* additional lines following
+\end_layout
+
+\begin_layout Plain Layout
+
+*...
 \end_layout
 
 \end_inset
@@ -2333,7 +2678,7 @@ status open
 \end_layout
 
 \begin_layout Standard
-The "End" line must always be the last in the input file.
+The ".End" line must always be the last in the input file.
  Note that the period is an integral part of the name.
 \end_layout
 
@@ -2405,18 +2750,7 @@ status open
 \begin_layout Standard
 The asterisk in the first column indicates that this line is a comment line.
  Comment lines may be placed anywhere in the circuit description.
- Note that ngspice also considers any line with leading white space to be
- a comment
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Need to test this
-\end_layout
-
-\end_inset
-
-.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -5939,77 +6273,6 @@ Still to be implemented and written.
 Elementary Devices
 \end_layout
 
-\begin_layout Paragraph
-Initial Conditions 
-\end_layout
-
-\begin_layout Standard
-The simulator supports the specification of voltage and current initial
- conditions on capacitor and inductor models, respectively.
- 
-\series bold
-These models are not the standard ones supplied with SPICE3, but are in
- fact code models which can be substituted for the SPICE models when realistic
- initial conditions are required
-\series default
-.
- Partial XSPICE deck examples of usage of these models are shown below:
-\end_layout
-
-\begin_layout LyX-Code
-* 
-\end_layout
-
-\begin_layout LyX-Code
-* This circuit contains a capacitor and an inductor with 
-\end_layout
-
-\begin_layout LyX-Code
-* initial conditions on them.
- Each of the components 
-\end_layout
-
-\begin_layout LyX-Code
-* has a parallel resistor so that an exponential decay 
-\end_layout
-
-\begin_layout LyX-Code
-* of the initial condition occurs with a time constant of 
-\end_layout
-
-\begin_layout LyX-Code
-* 1 second.
- 
-\end_layout
-
-\begin_layout LyX-Code
-*
-\end_layout
-
-\begin_layout LyX-Code
-a1 1 0 cap .model cap capacitor (c=1000uf ic=1) 
-\end_layout
-
-\begin_layout LyX-Code
-r1 1 0 1k 
-\end_layout
-
-\begin_layout LyX-Code
-*
-\end_layout
-
-\begin_layout LyX-Code
-a2 2 0 ind .model ind inductor (l=1H ic=1) 
-\end_layout
-
-\begin_layout LyX-Code
-r2 2 0 1.0 
-\end_layout
-
-\begin_layout LyX-Code
-*
-\end_layout
-
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -6093,6 +6356,10 @@ RL 1 4 2K m=2
 
 \end_inset
 
+
+\end_layout
+
+\begin_layout Standard
 Ngspice has a fairly complex model for resistors.
  It can simulate both discrete and semiconductor resistors.
  Semiconductor resistors in ngspice means: resistors described by geometrical
@@ -10400,6 +10667,118 @@ plot i(vm)-i(vm21)
 
 \end_inset
 
+
+\end_layout
+
+\begin_layout Subsection
+Capacitor or inductor with initial conditions 
+\end_layout
+
+\begin_layout Standard
+The simulator supports the specification of voltage and current initial
+ conditions on capacitor and inductor models, respectively.
+ 
+\series bold
+These models are not the standard ones supplied with SPICE3, but are in
+ fact code models which can be substituted for the SPICE models when realistic
+ initial conditions are required
+\series default
+.
+ For details please refer to chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Behavioral-Modeling"
+
+\end_inset
+
+.
+ A XSPICE deck example using these models is shown below:
+\end_layout
+
+\begin_layout LyX-Code
+* 
+\end_layout
+
+\begin_layout LyX-Code
+* This circuit contains a capacitor and an inductor with 
+\end_layout
+
+\begin_layout LyX-Code
+* initial conditions on them.
+ Each of the components 
+\end_layout
+
+\begin_layout LyX-Code
+* has a parallel resistor so that an exponential decay 
+\end_layout
+
+\begin_layout LyX-Code
+* of the initial condition occurs with a time constant of 
+\end_layout
+
+\begin_layout LyX-Code
+* 1 second.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+*
+\end_layout
+
+\begin_layout LyX-Code
+a1 1 0 cap 
+\end_layout
+
+\begin_layout LyX-Code
+.model cap capacitor (c=1000uf ic=1) 
+\end_layout
+
+\begin_layout LyX-Code
+r1 1 0 1k 
+\end_layout
+
+\begin_layout LyX-Code
+*
+\end_layout
+
+\begin_layout LyX-Code
+a2 2 0 ind 
+\end_layout
+
+\begin_layout LyX-Code
+.model ind inductor (l=1H ic=1) 
+\end_layout
+
+\begin_layout LyX-Code
+r2 2 0 1.0 
+\end_layout
+
+\begin_layout LyX-Code
+*
+\end_layout
+
+\begin_layout LyX-Code
+.control
+\end_layout
+
+\begin_layout LyX-Code
+tran 0.01 3
+\end_layout
+
+\begin_layout LyX-Code
+plot v(1) v(2)
+\end_layout
+
+\begin_layout LyX-Code
+.endc
+\end_layout
+
+\begin_layout LyX-Code
+.end
+\end_layout
+
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -14759,8 +15138,12 @@ Btest2 2 0   I = pwl(v(1), 'x0','y0', 'x1','y1', 'x2','y2', 'x3','y3')
 
 \begin_layout Plain Layout
 
-Btest3 3 0   I = (v(1) < 'x0') ? 'y0' :  (v(1) < 'x3') ? pwl(v(1), 'x0','y0',
- 'x1','y1', 'x2','y2', 'x3','y3') : 'y3'
+Btest3 3 0   I = (v(1) < 'x0') ? 'y0' :  (v(1) < 'x3') ? 
+\end_layout
+
+\begin_layout Plain Layout
+
++ pwl(v(1), 'x0','y0', 'x1','y1', 'x2','y2', 'x3','y3') : 'y3'
 \end_layout
 
 \begin_layout Plain Layout
@@ -14956,9 +15339,17 @@ E41 4 0 vol = 'V(3)*V(3)-Offs'
 
 \end_inset
 
-Expression may be an equation or an expression containing node voltages
- or branch currents (in the form of i(vm)) and any other terms as given
- for the B source and described in chapter 
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Expression
+\series default
+ may be an equation or an expression containing node voltages or branch
+ currents (in the form of i(vm)) and any other terms as given for the B
+ source and described in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:B-source-(ASRC)"
@@ -15033,6 +15424,10 @@ G51 55 225 cur = 'V(3)*V(3)-Offs'
 
 \end_inset
 
+
+\end_layout
+
+\begin_layout Standard
 
 \series bold
 Expression
@@ -15418,9 +15813,16 @@ Note that this element models only one propagating mode.
  If all four nodes are distinct in the actual circuit, then two modes may
  be excited.
  To simulate such a situation, two transmission-line elements are required.
- (see the example in Appendix A for further clarification.) The (optional)
- initial condition specification consists of the voltage and current at
- each of the transmission line ports.
+ (see the example in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Transmission-Line-Inverter"
+
+\end_inset
+
+ for further clarification.) The (optional) initial condition specification
+ consists of the voltage and current at each of the transmission line ports.
  Note that the initial conditions (if any) apply 
 \begin_inset Quotes eld
 \end_inset
@@ -18138,6 +18540,10 @@ DCLMP 3 7 DMOD 3.0 IC=0.2
 
 \end_inset
 
+
+\end_layout
+
+\begin_layout Standard
 The pn junction (diode) implemented in ngspice expands the one in spice3f5.
  Perimetral effects and high injection level have been introduced into the
  original model and temperature dependence of some parameters has been added.
@@ -48294,8 +48700,15 @@ reference "sec:Batch-Output"
 
 \end_inset
 
-) may be used to record the value of internal device variables (see Appendix
- B).
+) may be used to record the value of internal device variables (see Appendix,
+ chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Model-and-Device"
+
+\end_inset
+
+).
  
 \end_layout
 
@@ -51438,7 +51851,15 @@ The vectors listed on the .SAVE line are recorded in the rawfile for use
  If no .SAVE line is given, then the default set of vectors are saved (node
  voltages and voltage source branch currents).
  If .SAVE lines are given, only those vectors specified are saved.
- For more discussion on internal device data, see Appendix B.
+ For more discussion on internal device data, see Appendix, chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Model-and-Device"
+
+\end_inset
+
+.
  See also the section on the interactive command interpreter for information
  on how to use the rawfile.
 \end_layout
@@ -54083,7 +54504,15 @@ Vector names in ngspice may have a name such as
 \family default
 , where name is either the name of a device instance or model.
  This denotes the value of the param parameter of the device or model.
- See Appendix B for details of what parameters are available.
+ See Appendix, chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Model-and-Device"
+
+\end_inset
+
+ for details of what parameters are available.
  The value is a vector of length 1.
  This function is also available with the show command, and is available
  with variables for convenience for command scripts.
@@ -68487,6 +68916,12 @@ X1     1  2  3  4  5  6  7  8  9 10 11 12  0 13 99 FOURBIT
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Transmission-Line-Inverter"
+
+\end_inset
+
 Transmission-Line Inverter
 \end_layout
 
@@ -86856,6 +87291,12 @@ BSIM4
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:Compilation-notes"
+
+\end_inset
+
 Compilation notes
 \end_layout
 
