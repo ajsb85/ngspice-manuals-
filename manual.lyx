@@ -66,11 +66,11 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 20+
+Version 21
 \begin_inset Newline newline
 \end_inset
 
-(describes actual ngspice version from CVS sources)
+
 \end_layout
 
 \begin_layout Author
@@ -51743,15 +51743,27 @@ status open
 
 \begin_layout Plain Layout
 
-.meas tran inv_delay2 trig v(in) val='vp/2' td=1n fall=1 targ v(out) val='vp/2'
- rise=1 
+.meas tran inv_delay2 trig v(in) val='vp/2' td=1n fall=1 targ v(out)
 \end_layout
 
 \begin_layout Plain Layout
 
-.meas tran test_data1 trig AT = 1n targ v(out) val='vp/2' rise=3 .meas tran
- out_slew trig v(out) val='0.2*vp' rise=2 targ v(out) val='0.8*vp' rise=2
- 
++val='vp/2' rise=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran test_data1 trig AT = 1n targ v(out) val='vp/2' rise=3 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran out_slew trig v(out) val='0.2*vp' rise=2 targ v(out)
+\end_layout
+
+\begin_layout Plain Layout
+
++val='0.8*vp' rise=2 
 \end_layout
 
 \begin_layout Plain Layout
@@ -51796,8 +51808,12 @@ status open
 
 \begin_layout Plain Layout
 
-.meas tran v0_integ integ i(v0) from='dfall' to='dfall+period' .meas tran
- v0_rms rms i(v0) from='dfall' to='dfall+period'
+.meas tran v0_integ integ i(v0) from='dfall' to='dfall+period' 
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran v0_rms rms i(v0) from='dfall' to='dfall+period'
 \end_layout
 
 \begin_layout Plain Layout
