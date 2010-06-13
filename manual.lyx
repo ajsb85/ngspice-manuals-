@@ -1,4 +1,4 @@
-#LyX 1.6.5 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -53750,6 +53750,144 @@ spinit
 \end_layout
 
 \begin_layout Section
+Environmental variables
+\end_layout
+
+\begin_layout Subsection
+Ngspice specific variables
+\end_layout
+
+\begin_layout Description
+SPICE_LIB_DIR default: /usr/local/share/ngspice (LINUX, CYGWIN), C:
+\backslash
+Spice
+\backslash
+share
+\backslash
+ngspice (Windows)
+\end_layout
+
+\begin_layout Description
+SPICE_EXEC_DIR default: /usr/local/bin (LINUX, CYGWIN), C:
+\backslash
+Spice
+\backslash
+bin (Windows)
+\end_layout
+
+\begin_layout Description
+SPICE_BUGADDR default: ngspice-bugs@lists.sourceforge.net
+\begin_inset Newline newline
+\end_inset
+
+Where to send bug report on ngspice.
+\end_layout
+
+\begin_layout Description
+SPICE_EDITOR default: vi (LINUX, CYGWIN), notepad.exe (MINGW, Visual Studio)
+ 
+\begin_inset Newline newline
+\end_inset
+
+Set the editor called in the 
+\series bold
+edit
+\series default
+ command.
+ Always overrides the EDITOR env.
+ variable.
+\end_layout
+
+\begin_layout Description
+SPICE_ASCIIRAWFILE default: 0 
+\begin_inset Newline newline
+\end_inset
+
+Format of the rawfile.
+ 0 for binary, and 1 for ascii.
+\end_layout
+
+\begin_layout Description
+SPICE_NEWS default: $SPICE_LIB_DIR/news 
+\begin_inset Newline newline
+\end_inset
+
+A file which is copied verbatim to stdout when ngspice starts in interactive
+ mode.
+\end_layout
+
+\begin_layout Description
+SPICE_HELP_DIR default: $SPICE_LIB_DIR/helpdir
+\begin_inset Newline newline
+\end_inset
+
+Help directory, not used in Windows mode
+\end_layout
+
+\begin_layout Description
+SPICE_HOST default: empty string
+\begin_inset Newline newline
+\end_inset
+
+Used in the
+\series bold
+ rspice
+\series default
+ command (probably obsolete, to be documented)
+\end_layout
+
+\begin_layout Description
+SPICE_SCRIPTS default: $SPICE_LIB_DIR/scripts 
+\begin_inset Newline newline
+\end_inset
+
+In this directory the spinit file will be searched.
+\end_layout
+
+\begin_layout Description
+SPICE_PATH default: $SPICE_EXEC_DIR/ngspice
+\begin_inset Newline newline
+\end_inset
+
+Used in the 
+\series bold
+aspice
+\series default
+ command (probably obsolete, to be documented) 
+\end_layout
+
+\begin_layout Description
+NGSPICE_MEAS_PRECISION default: 5
+\begin_inset Newline newline
+\end_inset
+
+Sets the number of digits if output values are printed by the
+\series bold
+ meas(ure)
+\series default
+ command.
+\end_layout
+
+\begin_layout Description
+SPICE_NO_DATASEG_CHECK default: undefined 
+\begin_inset Newline newline
+\end_inset
+
+If defined, will suppress memory resource info (probably obsolete, not used
+ on Windows or where the /proc information system is available.) 
+\end_layout
+
+\begin_layout Subsection
+Common environment variables
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+TERM LINES COLS DISPLAY HOME PATH EDITOR SHELL POSIXLY_CORRECT 
+\end_layout
+
+\begin_layout Section
 Memory usage
 \end_layout
 
@@ -64425,6 +64563,95 @@ The @@name[param] notation might not work with trace, iplot, etc.
  yet.
 \end_layout
 
+\begin_layout Section
+Transistors and Diodes (old stuff, has to be checked for relevance)
+\end_layout
+
+\begin_layout Standard
+The area factor used on the diode, BJT, JFET, and MESFET devices determines
+ the number of equivalent parallel devices of a specified model.
+ The affected parameters are marked with an asterisk under the heading 
+\begin_inset Quotes eld
+\end_inset
+
+area
+\begin_inset Quotes erd
+\end_inset
+
+ in the model descriptions below.
+ Several geometric factors associated with the channel and the drain and
+ source diffusions can be specified on the MOSFET device line.
+\end_layout
+
+\begin_layout Standard
+Two different forms of initial conditions may be specified for some devices.
+ The first form is included to improve the dc convergence for circuits that
+ contain more than one stable state.
+ If a device is specified 
+\family typewriter
+\series bold
+OFF
+\family default
+\series default
+, the dc operating point is determined with the terminal voltages for that
+ device set to zero.
+ After convergence is obtained, the program continues to iterate to obtain
+ the exact value for the terminal voltages.
+ If a circuit has more than one dc stable state, the 
+\family typewriter
+\series bold
+OFF
+\family default
+\series default
+ option can be used to force the solution to correspond to a desired state.
+ If a device is specified 
+\family typewriter
+\series bold
+OFF
+\family default
+\series default
+ when in reality the device is conducting, the program still obtains the
+ correct solution (assuming the solutions converge) but more iterations
+ are required since the program must independently converge to two separate
+ solutions.
+ The 
+\family typewriter
+.NODESET
+\family default
+ control line serves a similar purpose as the 
+\family typewriter
+\series bold
+OFF
+\family default
+\series default
+ option.
+ The 
+\family typewriter
+.NODESET
+\family default
+ option is easier to apply and is the preferred means to aid convergence.
+ The second form of initial conditions are specified for use with the transient
+ analysis.
+ These are true 
+\begin_inset Quotes eld
+\end_inset
+
+initial conditions
+\begin_inset Quotes erd
+\end_inset
+
+ as opposed to the convergence aids above.
+ See the description of the 
+\family typewriter
+.IC
+\family default
+ control line and the 
+\family typewriter
+.TRAN
+\family default
+ control line for a detailed explanation of initial conditions.
+\end_layout
+
 \begin_layout Chapter
 Graphical User Interfaces
 \end_layout
@@ -69496,97 +69723,7 @@ VCVS Voltage Controlled Voltage Source
 XSPICE Extended SPICE; synonymous with the ATESSE Version 2.0 Simulator.
 \end_layout
 
-\begin_layout Chapter
-materiale di appoggio
-\end_layout
-
-\begin_layout Section
-Transistors and Diodes
-\end_layout
-
 \begin_layout Standard
-The area factor used on the diode, BJT, JFET, and MESFET devices determines
- the number of equivalent parallel devices of a specified model.
- The affected parameters are marked with an asterisk under the heading 
-\begin_inset Quotes eld
-\end_inset
-
-area
-\begin_inset Quotes erd
-\end_inset
-
- in the model descriptions below.
- Several geometric factors associated with the channel and the drain and
- source diffusions can be specified on the MOSFET device line.
-\end_layout
-
-\begin_layout Standard
-Two different forms of initial conditions may be specified for some devices.
- The first form is included to improve the dc convergence for circuits that
- contain more than one stable state.
- If a device is specified 
-\family typewriter
-\series bold
-OFF
-\family default
-\series default
-, the dc operating point is determined with the terminal voltages for that
- device set to zero.
- After convergence is obtained, the program continues to iterate to obtain
- the exact value for the terminal voltages.
- If a circuit has more than one dc stable state, the 
-\family typewriter
-\series bold
-OFF
-\family default
-\series default
- option can be used to force the solution to correspond to a desired state.
- If a device is specified 
-\family typewriter
-\series bold
-OFF
-\family default
-\series default
- when in reality the device is conducting, the program still obtains the
- correct solution (assuming the solutions converge) but more iterations
- are required since the program must independently converge to two separate
- solutions.
- The 
-\family typewriter
-.NODESET
-\family default
- control line serves a similar purpose as the 
-\family typewriter
-\series bold
-OFF
-\family default
-\series default
- option.
- The 
-\family typewriter
-.NODESET
-\family default
- option is easier to apply and is the preferred means to aid convergence.
- The second form of initial conditions are specified for use with the transient
- analysis.
- These are true 
-\begin_inset Quotes eld
-\end_inset
-
-initial conditions
-\begin_inset Quotes erd
-\end_inset
-
- as opposed to the convergence aids above.
- See the description of the 
-\family typewriter
-.IC
-\family default
- control line and the 
-\family typewriter
-.TRAN
-\family default
- control line for a detailed explanation of initial conditions.
 \begin_inset Newpage newpage
 \end_inset
 
@@ -87161,10 +87298,6 @@ filename "Tables/CCCS.lyx"
 \end_inset
 
 
-\begin_inset Newpage pagebreak
-\end_inset
-
-
 \end_layout
 
 \begin_layout Subsection
@@ -87194,10 +87327,6 @@ VCCS - Voltage controlled current source
 LatexCommand input
 filename "Tables/VCCS.lyx"
 
-\end_inset
-
-
-\begin_inset Newpage pagebreak
 \end_inset
 
 
@@ -87509,8 +87638,35 @@ filename "Tables/BSIM2.lyx"
 BSIM3
 \end_layout
 
+\begin_layout Standard
+Detailed ewscriptions are still missing here.
+ Please refer to the excellent 
+\begin_inset CommandInset href
+LatexCommand href
+name "manual"
+target "http://www-device.eecs.berkeley.edu/~bsim3/ftpv330/Mod_doc/b3v33manu.tar"
+
+\end_inset
+
+ issued by University of Berkeley.
+\end_layout
+
 \begin_layout Subsection
 BSIM4
+\end_layout
+
+\begin_layout Standard
+Detailed ewscriptions are still missing here.
+ Please refer to the excellent 
+\begin_inset CommandInset href
+LatexCommand href
+name "manual"
+target "http://www-device.eecs.berkeley.edu/~bsim3/BSIM4/BSIM464/BSIM464_Manual.pdf "
+type "file:"
+
+\end_inset
+
+ issued by University of Berkeley.
 \end_layout
 
 \begin_layout Chapter
