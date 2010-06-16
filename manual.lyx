@@ -56001,6 +56001,12 @@ Change the current working directory to directory, or to the user's home
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Compose:-Compose-a"
+
+\end_inset
+
 Compose: Compose a vector
 \end_layout
 
@@ -57203,73 +57209,7 @@ jobs
 
 \end_inset
 
-input vector, see command above) containing the transformed data.
- 
-\end_layout
 
-\begin_layout Plain Layout
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-How compute the fft from a transient simulation output:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-ngspice 8 -> setplot tran1
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 9 -> linearize V(2)
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 9 -> set specwindow=blackman
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 10 -> fft V(2)
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 11 -> plot mag(V(2))
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-Linearize
-\family default
- will create a new vector
 \end_layout
 
 \end_inset
@@ -57332,79 +57272,58 @@ let name = expr
 \end_layout
 
 \begin_layout Standard
-Creates a new vector called name with the value specified by expr, an expressiin
-put vector, see command above) containing the transformed data.
- 
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-How compute the fft from a transient simulation output:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-ngspice 8 -> setplot tran1
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 9 -> linearize V(2)
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 9 -> set specwindow=blackman
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 10 -> fft V(2)
-\end_layout
-
-\begin_layout Plain Layout
-
-ngspice 11 -> plot mag(V(2))
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-Linearize
-\family default
- will create a new vectoron as described above.
+Creates a new vector called name with the value specified by expr, an expression
+ as described above.
  If expr is [] (a zero-length vector) then the vector becomes undefined.
  Individual elements of a vector may be modified by appending a subscript
  to name (ex.
  name[0]).
  If there are no arguments, let is the same as display.
+\end_layout
+
+\begin_layout Standard
+The command 
+\series bold
+let
+\series default
+ creates a vector in the current plot, use 
+\series bold
+setplot
+\series default
+ 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "sub:Setplot:-Switch-the"
+
+\end_inset
+
+ to create a new plot.
+\end_layout
+
+\begin_layout Standard
+See also 
+\series bold
+unlet
+\series default
+ 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "sub:Unlet:-Delete-the"
+
+\end_inset
+
+, 
+\series bold
+compose
+\series default
+ 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "sub:Compose:-Compose-a"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -58395,53 +58314,6 @@ Resume a simulation after a stop or interruption (control-C).
 \end_layout
 
 \begin_layout Subsection
-Rms: Root mean square of a vector
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-General Form:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-rms xilo xihi vector1 [vector2] ...
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-rms calculates the root mean square (rms) value of an output vector.
- Xilo and xihi are the left and right x axis limits.
- Only data values between these limits are used for the evaluation.
-\end_layout
-
-\begin_layout Subsection
 Rspice: Remote ngspice submission
 \end_layout
 
@@ -59265,6 +59137,12 @@ The current circuit is the one that is used for the simulation commands
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Setplot:-Switch-the"
+
+\end_inset
+
 Setplot: Switch the current set of vectors
 \end_layout
 
@@ -61438,6 +61316,70 @@ undefine function
 
 \begin_layout Standard
 Definitions for the named user-defined functions are deleted.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Unlet:-Delete-the"
+
+\end_inset
+
+Unlet: Delete the specified vector(s)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+unlet vector [ vector ...
+ ]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Delete the specified vector(s).
+ See also 
+\series bold
+let
+\series default
+ 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "sub:Let:-Assign-a"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
