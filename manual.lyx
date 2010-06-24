@@ -53972,6 +53972,604 @@ save <nodes>
  
 \end_layout
 
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Ngspice-on-multi-core"
+
+\end_inset
+
+Ngspice on multi-core processors using OpenMP
+\end_layout
+
+\begin_layout Subsection
+Introduction
+\end_layout
+
+\begin_layout Standard
+Todays computers typically come with CPUs having more than one core.
+ It will thus be useful to enhance ngspice to make use of such multi-core
+ processors.
+\end_layout
+
+\begin_layout Standard
+Using circuits comprising mostly of transistors and e.g.
+ the BSIM3 model, around 2/3 of the cpu time is spent in evaluating the
+ model equations (e.g.
+ in the BSIM3Load() function).
+ The same happens with other advanced transistor models.
+ Thus this function should be parallized, if possible.
+ Resulting from that the parrallel processing has to be within a dedicated
+ device model.
+ Interstingly solving the matrix takes only about 10% of the cpu time, so
+ parallelizing the matrix solver is of secondary interest here!
+\end_layout
+
+\begin_layout Standard
+A recent publication [1] has described a way to exactly do that using OpenMP,
+ which is available on many platforms and is easy to use, especially if
+ you want to parallelize processing of a for-loop.
+ 
+\end_layout
+
+\begin_layout Standard
+I have chosen the BSIM3 version 3.3.0 model, located in the BSIM3 directory,
+ as the first example.
+ The BSIM3load() function in b3ld.c contains two nested for-loops using linked
+ lists (models and instances, e.g.
+ individual transistors).
+ Unfortunately OpenMP requires a loop with an integer index.
+ So in file B3set.c an array is defined, filled with pointers to all instances
+ of BSIM3 and stored in model->BSIM3InstanceArray.
+\end_layout
+
+\begin_layout Standard
+BSIM3load() is now a wrapper function, calling the for-loop, which runs
+ through functions BSIM3LoadOMP(), once per instance.
+ Inside BSIM3LoadOMP() the model equations are caculated.
+\end_layout
+
+\begin_layout Standard
+Typically you now need to synchronize the activities, in that storing the
+ results into the matrix has to be guarded.
+ The trick offered by the authors now is that the storage is moved out of
+ the BSIM3LoadOMP() function.
+ Inside BSIM3LoadOMP() the updated data are stored in extra locations locally
+ per instance, defined in bsim3def.h.
+ Only after the complete for-loop is exercised, the update to the matrix
+ is done in an extra function BSIM3LoadRhsMat() in the main thread after
+ the parallelized loop.
+ No extra synchronisation is required.
+\end_layout
+
+\begin_layout Standard
+Then the thread programming needed is only a single line!!
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+#pragma omp parallel for num_threads(nthreads) private(here)
+\end_layout
+
+\begin_layout Standard
+introducing the for-loop.
+\end_layout
+
+\begin_layout Standard
+This of course is made possible only thanks to the OpenMP guys and the clever
+ trick on no synchronisation introduced by the above cited authors.
+\end_layout
+
+\begin_layout Standard
+The time-measuring function 
+\family typewriter
+getrusage()
+\family default
+ used with LINUX or Cygwin to determine the cpu time usage (with the 
+\family typewriter
+rusage
+\family default
+ option enabled) counts tics from every core, adds them up, and thus reports
+ a CPU time value enlarged by a factor of 8 if 8 threads have been chosen.
+ So now ngspice is forced to use 
+\family typewriter
+ftime
+\family default
+ for time measuring if OpenMP is selected.
+\end_layout
+
+\begin_layout Subsection
+Some results
+\end_layout
+
+\begin_layout Standard
+Some results on an inverter chain with 627 CMOS inverters, running for 200ns,
+ compiled with Visual Studio professional 2008 on Windows 7 (full optimization)
+ or gcc 4.4, SUSE LINUX 11.2, -O2, on a i7 860 machine with four real cores
+ (and 4 virtuals using hyperthreading):
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Caption
+
+\begin_layout Plain Layout
+OpenMP performance
+\end_layout
+
+\end_inset
+
+
+\begin_inset Tabular
+<lyxtabular version="3" rows="9" columns="3">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+Threads 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+CPU time [s]
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+CPU time [s]
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+Windows
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+LINUX
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+1 (standard)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+167
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+165
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+1 (OpenMP)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+174
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+167
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+110
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+110
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+95
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+94-120
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+83
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+107
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+94
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+90
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+8
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+93
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+91
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+So we see a ngspice speed up of nearly a factor of two! Even on an older
+ notebook with dual core processor, I have got more than 1.5x improvement
+ using two threads.
+\end_layout
+
+\begin_layout Subsection
+Usage
+\end_layout
+
+\begin_layout Standard
+To say it clearly: OpenMP is installed inside the model equations of a particula
+r model.
+ So for the moment it is available only in 
+\series bold
+BSIM3 version 3.3.0
+\series default
+, not in version 3.2.4 nor in any other BSIM3 or BSIM4 model.
+ This will change over time as more models will be enabled (probably firstly
+ BSIM4 version 4.6.5 and BSIMSOI version 4.3.1).
+\end_layout
+
+\begin_layout Standard
+Under 
+\series bold
+LINUX
+\series default
+ you may run
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+./autogen.sh
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+./configure ...
+ 
+\series bold
+--enable-openmp
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+make install
+\end_layout
+
+\begin_layout Standard
+The same has been tested under MS Windows with Cygwin and Mingw as well
+ and delivers similar results.
+\end_layout
+
+\begin_layout Standard
+Under 
+\series bold
+MS Windows
+\series default
+ with 
+\series bold
+Visual Studio Professional
+\series default
+ you have to place an additional preprocessor flag 
+\series bold
+USE_OMP
+\series default
+, and then enable 
+\series bold
+/openmp
+\series default
+.
+ Visual Studio Express is not sufficient due to lack of OpenMP support.
+ Even Visual Studio Professional lacks debugging support for OpenMP.
+\end_layout
+
+\begin_layout Standard
+The number of threads has to be set manually by placing
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set num_threads=4
+\end_layout
+
+\begin_layout Standard
+into spinit or .spiceinit.
+ If OpnenMP is enabled, but num_threads not set, a default value 
+\family typewriter
+num_threads=2
+\family default
+ is set internally.
+\end_layout
+
+\begin_layout Standard
+If you run a circuit, please keep in mind to select BSIM3 version 3.3.0 (by
+ placing this version number into your parameter files).
+\end_layout
+
+\begin_layout Standard
+If you run ./configure without 
+\family typewriter
+--enable-openmp
+\family default
+ (or without USE_OMP preprocessor flag under MS Windows), you will get the
+ standard, not parallelized BSIM3 model, as has been available from Berkeley.
+ If OpenMP is selected and the number of threads set to 1, there will be
+ only a very slight cpu time disadvantage (typ.
+ 3%) compared to the standard, non OpenMP build.
+\end_layout
+
+\begin_layout Subsection
+Literature
+\end_layout
+
+\begin_layout Standard
+[1] R.K.
+ Perng, T.-H.
+ Weng, and K.-C.
+ Li: "On Performance Enhancement of Circuit Simulation Using Multithreaded
+ Techniques", IEEE International Conference on Computational Science and
+ Engineering, 2009, pp.
+ 158-165
+\end_layout
+
 \begin_layout Chapter
 Interactive Interpreter
 \end_layout
@@ -63063,6 +63661,19 @@ numdgt
  should not be more than 16.
  If the number is negative, one fewer digit is printed to ensure constant
  widths in tables.
+\end_layout
+
+\begin_layout Description
+num_threads The number of of threads to be used if OpenMP (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-on-multi-core"
+
+\end_inset
+
+) is selected.
+ The default value is 2.
 \end_layout
 
 \begin_layout Description
