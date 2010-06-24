@@ -88822,6 +88822,26 @@ The following options are seldom used today, not tested, some may even no
  
 \end_layout
 
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-openmp
+\family default
+\series default
+ Compile ngspice for multi-core processors.
+ Parallelization is done by OpenMP (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-on-multi-core"
+
+\end_inset
+
+).
+ 
+\end_layout
+
 \begin_layout Subsubsection
 1.4.2 Options Useful for Debugging Ngspice
 \end_layout
