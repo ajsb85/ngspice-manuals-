@@ -54446,6 +54446,7 @@ LINUX
 So we see a ngspice speed up of nearly a factor of two! Even on an older
  notebook with dual core processor, I have got more than 1.5x improvement
  using two threads.
+ Similar results are to be expected from BSIM4.
 \end_layout
 
 \begin_layout Subsection
@@ -54459,9 +54460,15 @@ r model.
 \series bold
 BSIM3 version 3.3.0
 \series default
-, not in version 3.2.4 nor in any other BSIM3 or BSIM4 model.
- This will change over time as more models will be enabled (probably firstly
- BSIM4 version 4.6.5 and BSIMSOI version 4.3.1).
+, not in version 3.2.4 nor in any other BSIM3 model and in 
+\series bold
+BSIM4 version 4.6.5
+\series default
+, not an any other BSIM4 model.
+ Older parameter files of version 4.6.x (x any number up to 5) are accepted,
+ you have to check for compatibility.
+ This will change over time as more models will be enabled (probably the
+ next one will be BSIMSOI version 4.3.1).
 \end_layout
 
 \begin_layout Standard
@@ -54518,6 +54525,9 @@ USE_OMP
 .
  Visual Studio Express is not sufficient due to lack of OpenMP support.
  Even Visual Studio Professional lacks debugging support for OpenMP.
+ There are local preprocessor flags (USE_OMP3 in bsim3def.h and USE_OMP4
+ in bsim4def.h) which you may modify individually if you want to switch off
+ OpenMP in only one of the models BSIM3 or BSIM4.
 \end_layout
 
 \begin_layout Standard
@@ -54541,7 +54551,8 @@ num_threads=2
 
 \begin_layout Standard
 If you run a circuit, please keep in mind to select BSIM3 version 3.3.0 (by
- placing this version number into your parameter files).
+ placing this version number into your parameter files) or BSIM4 version
+ 4.6.5.
 \end_layout
 
 \begin_layout Standard
@@ -54550,7 +54561,8 @@ If you run ./configure without
 --enable-openmp
 \family default
  (or without USE_OMP preprocessor flag under MS Windows), you will get the
- standard, not parallelized BSIM3 model, as has been available from Berkeley.
+ standard, not parallelized BSIM3 and BSIM4 model, as has been available
+ from Berkeley.
  If OpenMP is selected and the number of threads set to 1, there will be
  only a very slight cpu time disadvantage (typ.
  3%) compared to the standard, non OpenMP build.
