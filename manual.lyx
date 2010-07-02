@@ -2648,11 +2648,11 @@ Every node must have at least two connections except for transmission line
 \end_layout
 
 \begin_layout Section
-Basics: Title Line, Comment Lines and .END Line
+Basics: Title Line, .TITLE line, Comment Lines and .END Line
 \end_layout
 
 \begin_layout Subsection
-Title Line
+Title Line, .TITLE line
 \end_layout
 
 \begin_layout Standard
@@ -2724,6 +2724,145 @@ Test of CAM cell
 \begin_layout Standard
 The title line must be the first in the input file.
  Its contents are printed verbatim as the heading for each section of output.
+\end_layout
+
+\begin_layout Standard
+As an alternative you may place a
+\family typewriter
+ .TITLE <any title>
+\family default
+ line anywhere in your input deck.
+ The first line of your input deck will be overriden by the contents of
+ this line following the .TITLE statement.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+.TITLE line example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+******************************
+\end_layout
+
+\begin_layout Plain Layout
+
+* additional lines following
+\end_layout
+
+\begin_layout Plain Layout
+
+*...
+\end_layout
+
+\begin_layout Plain Layout
+
+.TITLE Test of CAM cell
+\end_layout
+
+\begin_layout Plain Layout
+
+* additional lines following
+\end_layout
+
+\begin_layout Plain Layout
+
+*...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+will internally be replaced by
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Internal input deck:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Test of CAM cell
+\end_layout
+
+\begin_layout Plain Layout
+
+* additional lines following
+\end_layout
+
+\begin_layout Plain Layout
+
+*...
+\end_layout
+
+\begin_layout Plain Layout
+
+*TITLE Test of CAM cell
+\end_layout
+
+\begin_layout Plain Layout
+
+* additional lines following
+\end_layout
+
+\begin_layout Plain Layout
+
+*...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
