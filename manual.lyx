@@ -2648,7 +2648,7 @@ Every node must have at least two connections except for transmission line
 \end_layout
 
 \begin_layout Section
-Basics: Title Line, .TITLE line, Comment Lines and .END Line
+Basic lines
 \end_layout
 
 \begin_layout Subsection
@@ -6314,6 +6314,238 @@ status open
 \begin_layout Standard
 Further explanation missing, e.g.
  sequence of functions, where to use.
+\end_layout
+
+\begin_layout Section
+Parameters, functions, expression, and command scripts
+\end_layout
+
+\begin_layout Standard
+In ngspice there are several ways to describe functional dependencies.
+ In fact there are three independent function parsers.
+ So it might be due to have a few word on their interdepedencies.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Parameters"
+
+\end_inset
+
+Parameters
+\end_layout
+
+\begin_layout Standard
+Parameters (chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+) and functions, either defined within the
+\family typewriter
+ .param
+\family default
+ statement or with the
+\family typewriter
+ .func
+\family default
+ statement (chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:func"
+
+\end_inset
+
+) are evaluated 
+\series bold
+before
+\series default
+ any simulation is started, that is upon the setup of the input and the
+ circuitry.
+ Thus these statements may not contain any simulation output (voltage or
+ current vectors).
+ The syntax is described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+.
+ During the circuit setup all functions are evaluated, all parameters are
+ replaced by their resulting numerical values.
+ Thus it will not be possible to get feedback from a later stage (during
+ or after simulation) to change any of the parameters.
+\end_layout
+
+\begin_layout Subsection
+Nonlinear sources
+\end_layout
+
+\begin_layout Standard
+During the simulation, the B source (chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Non-linear-Dependent-Sources"
+
+\end_inset
+
+) and their associated E and G sorces, as well as some devices (R, C, L)
+ may contain expressions.
+ These expressions may contain parameters from above (evaluated immediately
+ upon start up), numerical data, but also node voltages and branch currents
+ which are resulting during the simulation.
+ The sources are continuously updated during the simulation.
+ Therefore these sources are powerful tools to define non-linear behaviour,
+ even devices by yourself.
+ Unfortunately the expression syntax (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+) may deviate from the one for parameters listed in 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Control commands, Command scripts
+\end_layout
+
+\begin_layout Standard
+Commands, as decribed in detail in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+, may be used interactively, but also as a command script enclosed in 
+\family typewriter
+.control ...
+ .endc
+\family default
+ lines.
+ The scripts may contain expressions (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Expressions,-Functions,-and"
+
+\end_inset
+
+).
+ The expressions may work upon simulation output vectors (of node voltages,
+ branch currents), as well as upon predefined or user defined vectors and
+ variables, and are invoked 
+\series bold
+after
+\series default
+ the simulation.
+ Parameters from 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+ are not allowed in these expressions.
+ Again the expression syntax (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Expressions,-Functions,-and"
+
+\end_inset
+
+) will deviate from the one for parameters or B sources listed in 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+If you want to use parameters from 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+inside your control script, you may do a trick by defining a voltage source
+ with the parameter as its value, and then have it availble as a vector
+ (e.g.
+ after a transient simulation) with a then constant ouput (the parameter).
+ A feedback from here into parameters (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Parameters"
+
+\end_inset
+
+) is never possible.
+ Also you cannot access non-linear sources of the preceeding simulation.
+ However you may start a first simulation inside your control script, then
+ evaluate its output, change some of the element or model parameters with
+ the 
+\family typewriter
+alter
+\family default
+ and 
+\family typewriter
+altermod
+\family default
+ statements (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Alter*:-Change-a"
+
+\end_inset
+
+) and then automatically start a new simulation.
+\end_layout
+
+\begin_layout Standard
+Expressions and scripting are powerful tools within ngspice, and we will
+ enhance the examples given in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Example-Circuits"
+
+\end_inset
+
+ continuously to describe these features.
+ 
 \end_layout
 
 \begin_layout Chapter
@@ -68364,6 +68596,12 @@ A Physically Based Compact Model of Partially Depleted SOI MOSFETs for Analog
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:Example-Circuits"
+
+\end_inset
+
 Example Circuits
 \end_layout
 
