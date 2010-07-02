@@ -27948,7 +27948,7 @@ A semi-empirical model (see [1])
 \begin_inset Text
 
 \begin_layout Plain Layout
-BSIM
+BSIM1
 \end_layout
 
 \end_inset
@@ -28161,7 +28161,7 @@ BSIM3
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+3.3.0
 \end_layout
 
 \end_inset
@@ -28273,7 +28273,7 @@ Alan Gillespie
 \begin_inset Text
 
 \begin_layout Plain Layout
-B3SOI
+B4SOI
 \end_layout
 
 \end_inset
@@ -28291,7 +28291,7 @@ B3SOI
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+4.3.1
 \end_layout
 
 \end_inset
@@ -28356,7 +28356,7 @@ BSIM4
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+4.6.5
 \end_layout
 
 \end_inset
@@ -28708,7 +28708,7 @@ EPFL
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+not in the standard distribution
 \end_layout
 
 \end_inset
@@ -29167,7 +29167,7 @@ MOS Level 6
 \end_layout
 
 \begin_layout Standard
-This model is describe in 
+This model is described in 
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-2"
@@ -33507,6 +33507,12 @@ This model contains many improvements over BSIM1 and is suitable for analog
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:BSIM3-model"
+
+\end_inset
+
 BSIM3 model (levels 8, 49)
 \end_layout
 
@@ -33680,7 +33686,7 @@ BSIM3v3.3
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Parallel processing with OpenMP is available for this model.
 \end_layout
 
 \end_inset
@@ -33699,10 +33705,41 @@ BSIM3v2 and 3v3 models has proven for accurate use in 0.18
 \end_inset
 
  technologies.
- The model is publicy available in source code form and 
+ The model is publicy available in source code form from University of Californi
+a, Berkeley at 
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www-device.eecs.berkeley.edu/~bsim3/get.html"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+A detailed description is given in the user's manual available at
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www-device.eecs.berkeley.edu/~bsim3/ftpv330/Mod_doc/b3v33manu.tar"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:BSIM4-model"
+
+\end_inset
+
 BSIM4 model (levels 14, 54)
 \end_layout
 
@@ -33715,8 +33752,15 @@ This is the newest class of the BSIM family and introduces noise modeling
  SPICE model for circuit simulation and CMOS technology development.
  It is developed by the BSIM Research Group in the Department of Electrical
  Engineering and Computer Sciences (EECS) at the University of California,
- Berkeley.
- BSIM4 has a long revision history, summarized below.
+ Berkeley (see 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www-device.eecs.berkeley.edu/~bsim3/bsim4_get.html"
+
+\end_inset
+
+).
+ BSIM4 has a long revision history, which is summarized below.
 \end_layout
 
 \begin_layout Standard
@@ -34045,7 +34089,7 @@ BSIM4.6.5
 \begin_inset Text
 
 \begin_layout Plain Layout
-*
+* **
 \end_layout
 
 \end_inset
@@ -34067,6 +34111,25 @@ version=4.6
  flag in the parameter file.
 \end_layout
 
+\begin_layout Standard
+**) Parallel processing using OpenMP support is available for this model.
+\end_layout
+
+\begin_layout Standard
+Details of any revision are to be found in the user's manual, a pdf download
+ from
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www-device.eecs.berkeley.edu/~bsim3/BSIM4/BSIM464/BSIM464_Manual.pdf"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Subsection
 EKV model
 \end_layout
@@ -34085,6 +34148,12 @@ target "http://legwww.epfl.ch/ekv/"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:BSIMSOI-models"
+
+\end_inset
+
 BSIMSOI models (levels 10, 58, 55, 56, 57)
 \end_layout
 
@@ -34108,6 +34177,7 @@ target "http://www-device.eecs.berkeley.edu/~bsimsoi/archive/bsimsoi4p31/BSIMSOI
 \end_inset
 
  for a very extensive description of the recent model version.
+ OpenMP support is available for levels 10, 58, version 4.3.1.
 \end_layout
 
 \begin_layout Subsection
@@ -54599,15 +54669,14 @@ r model.
 \series bold
 BSIM3 version 3.3.0
 \series default
-, not in version 3.2.4 nor in any other BSIM3 model and in 
+, not in version 3.2.4 nor in any other BSIM3 model, in 
 \series bold
 BSIM4 version 4.6.5
 \series default
-, not an any other BSIM4 model.
+, not an any other BSIM4 model, and in B4SOI, version 4.3.1, not in any other
+ SOI model.
  Older parameter files of version 4.6.x (x any number up to 5) are accepted,
  you have to check for compatibility.
- This will change over time as more models will be enabled (probably the
- next one will be BSIMSOI version 4.3.1).
 \end_layout
 
 \begin_layout Standard
@@ -54664,9 +54733,10 @@ USE_OMP
 .
  Visual Studio Express is not sufficient due to lack of OpenMP support.
  Even Visual Studio Professional lacks debugging support for OpenMP.
- There are local preprocessor flags (USE_OMP3 in bsim3def.h and USE_OMP4
- in bsim4def.h) which you may modify individually if you want to switch off
- OpenMP in only one of the models BSIM3 or BSIM4.
+ There are local preprocessor flags (USE_OMP3 in bsim3def.h, USE_OMP4 in
+ bsim4def.h, and USE_OMP4SOI in b4soidef.h) which you may modify individually
+ if you want to switch off OpenMP in only one of the models BSIM3, BSIM4,
+ or B4SOI.
 \end_layout
 
 \begin_layout Standard
@@ -54689,9 +54759,30 @@ num_threads=2
 \end_layout
 
 \begin_layout Standard
-If you run a circuit, please keep in mind to select BSIM3 version 3.3.0 (by
- placing this version number into your parameter files) or BSIM4 version
- 4.6.5.
+If you run a circuit, please keep in mind to select BSIM3 (levels 8, 49)
+ version 3.3.0 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM3-model"
+
+\end_inset
+
+), by placing this version number into your parameter files), BSIM4 (levels
+ 14, 54) version 4.6.5 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM4-model"
+
+\end_inset
+
+), or B4SOI (levels 10, 58) version 4.3.1 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIMSOI-models"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
