@@ -65480,6 +65480,114 @@ status open
 
 \end_layout
 
+\begin_layout Subsection
+Example script 'spectrum'
+\end_layout
+
+\begin_layout Standard
+A typical example script named 
+\series bold
+spectrum
+\series default
+ is delivered with the ngspice distribution.
+ Even if it is made obsolete by the internal 
+\series bold
+spec
+\series default
+ command (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Spec:-Create-a"
+
+\end_inset
+
+) and especially by the much faster 
+\series bold
+fft
+\series default
+ command (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:fft:-fast-Fourier"
+
+\end_inset
+
+), it may act as a good example for getting aquainted with the ngspice (or
+ nutmeg) post-processor language.
+ 
+\end_layout
+
+\begin_layout Standard
+As a suitable input for spectrum you may run a ring-oscillator, delivered
+ with ngspice in e.g.
+ test/bsim3soi/ring51_41.cir.
+ For an adequate resolution you will need a simulation time of 1 µs.
+ Then a small control script may start ngspice by loading the R.O.
+ simulation data and start 
+\series bold
+spectrum
+\series default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Small script to start ngspice, read the simulation data and start spectrum:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* test for script 'spectrum'
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+load ring51_41.out
+\end_layout
+
+\begin_layout Plain Layout
+
+spectrum 10MEG 2500MEG 1MEG v(out25) v(out50)
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Section
 MISCELLANEOUS (old stuff, has to be checked for relevance)
 \end_layout
