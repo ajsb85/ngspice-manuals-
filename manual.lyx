@@ -53018,7 +53018,7 @@ freq
 ov1
 \family default
 \series default
-, desired.
+ is the desired vector to be analysed.
  The Fourier analysis is performed over the interval <TSTOP-period, TSTOP>,
  where TSTOP is the final time specified for the transient analysis, and
  period is one period of the fundamental frequency.
@@ -54410,6 +54410,107 @@ save <nodes>
 \family default
  command will help to reduce memory requirements by saving only the data
  defined by the command.
+ 
+\end_layout
+
+\begin_layout Section
+Simulation time
+\end_layout
+
+\begin_layout Standard
+Simulating large circuits may take an considerable amount of cpu time.
+ If this is of importance, you should compile ngspice with the flags for
+ optimum speed, set during configuring ngspice compilation.
+ Under LINUX, MINGW, and CYGWIN you should select the following option to
+ disable the debug mode, which slows down ngspice:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+./configure --disable-debug
+\end_layout
+
+\begin_layout Standard
+Adding 
+\family typewriter
+--disable-debug
+\family default
+ will set the -O2 optimisation flag for compiling and linking.
+\end_layout
+
+\begin_layout Standard
+Under MS Visual Studio, you will have to select the 
+\series bold
+release
+\series default
+ version which includes optimization for speed.
+\end_layout
+
+\begin_layout Standard
+Unfortunately there is another option which slows down ngspice considerably.
+ If you have selected XSPICE (see chapters 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Behavioral-Modeling"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "par:XSPICE-Software-User's"
+
+\end_inset
+
+) as part of your compilation configuration (by adding the option 
+\family typewriter
+--enable-xspice
+\family default
+ to your 
+\family typewriter
+./configure
+\family default
+ command), this may double or even triple the cpu time needed for any transient
+ simulation.
+ The reason behind this is, that the amount of time steps and thus iteration
+ steps is more than doubled.
+ So, for optimum speed, and if you do not use any a...
+ device in your input file, you may opt to 
+\series bold
+not
+\series default
+ select 
+\family typewriter
+--enable-xspice
+\family default
+ (even if you then will miss may nice features for mixed signal simulation!).
+ For MS Visual Studio compilation there is currently no simple way to exclude
+ XSPICE.
+ 
+\end_layout
+
+\begin_layout Standard
+We have to investigate this issue further: Is doubling the number of time
+ points and iterations absolutely required or just there for historical
+ reasons? Or is there a means to make the decision for more time points
+ at run time (e.g.
+ when a...
+ devices are used), but not at compile time, so still allowing a unified
+ ngspice build?
+\end_layout
+
+\begin_layout Standard
+If your circuit comprises mostly of MOS transistors, and you have a multi-core
+ processor at hand, you may benefit from OpenMP parallel processing, as
+ decribed next (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-on-multi-core"
+
+\end_inset
+
+).
  
 \end_layout
 
@@ -70929,6 +71030,12 @@ XSPICE Extended SPICE; synonymous with the ATESSE Version 2.0 Simulator.
 \end_layout
 
 \begin_layout Part
+\begin_inset CommandInset label
+LatexCommand label
+name "par:XSPICE-Software-User's"
+
+\end_inset
+
 XSPICE Software User's Manual
 \end_layout
 
