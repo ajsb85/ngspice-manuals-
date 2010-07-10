@@ -15387,6 +15387,22 @@ plot vres#branch
 \end_layout
 
 \begin_layout Description
+par('expression'): The B source syntax may also be used in output lines
+ like 
+\family typewriter
+.plot
+\family default
+ as algebraic expressions for output (see chapt.
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:par('expression'):-Algebraic-expressions"
+
+\end_inset
+
+ ).
+\end_layout
+
+\begin_layout Description
 Piecewise
 \begin_inset space ~
 \end_inset
@@ -52405,7 +52421,13 @@ Batch Output
 \end_layout
 
 \begin_layout Subsection
-.SAVE Lines
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.SAVE-Lines"
+
+\end_inset
+
+.SAVE: Name vector(s) to be saved in raw file
 \end_layout
 
 \begin_layout Standard
@@ -53028,6 +53050,267 @@ ov1
 .tran
 \family default
  line) should be set to period/100.0 (or less for very high-Q circuits).
+\end_layout
+
+\begin_layout Subsection
+.PROBE: Name vector(s) to be saved in raw file
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.save vector <vector vector ...>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.probe i(vin) input output
+\end_layout
+
+\begin_layout Plain Layout
+
+.probe @m1[id]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Same as .SAVE (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.SAVE-Lines"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:par('expression'):-Algebraic-expressions"
+
+\end_inset
+
+par('expression'): Algebraic expressions for output
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+par('expression')
+\end_layout
+
+\begin_layout Plain Layout
+
+output=par('expression')  $ not in .measure
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.four 1001 sq1=par('v(1)*v(1)')
+\end_layout
+
+\begin_layout Plain Layout
+
+.measure dc vih find v(1) when par('(v(4)-v(2))/0.01')=-1 cross=2
+\end_layout
+
+\begin_layout Plain Layout
+
+.print tran output=par('v(1)/v(2)') v(1) v(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+.plot dc v(1) diff=par('(v(4)-v(2))/0.01') out222
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In the output lines
+\family typewriter
+ .four, .plot, .print, .save
+\family default
+ and in the 
+\family typewriter
+.measure
+\family default
+ evaluation it is possible to add algebraic expression for output, in addition
+ to vectors.
+ All of these output lines accept 
+\family typewriter
+\series bold
+par('expression')
+\family default
+\series default
+, where expression is any expression as has already been defined for the
+ B source (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+).
+ Thus 
+\family typewriter
+\series bold
+expression
+\family default
+\series default
+ may contain predefined functions, numerical values, constants, simulator
+ output like v(n1) or i(vdb), parameters predefined by a .param statement,
+ and the variables hertz, temper, and time.
+\end_layout
+
+\begin_layout Standard
+Internally expression is replaced by an internally generated voltage node,
+ which is the output of a B source, one node and B source per par('...').
+ Several par('...') are allowed in each line, up to 99 per input file.
+ The internal nodes are named pa_00 to pa_99.
+ If your input file already contains such node names, an error will occur,
+ unless you rename these nodes.
+\end_layout
+
+\begin_layout Standard
+In 
+\family typewriter
+.four, .plot, .print, .save,
+\family default
+ but not in 
+\family typewriter
+.measure,
+\family default
+ an alternative syntax 
+\family typewriter
+\series bold
+output=par('expression')
+\family default
+\series default
+ is possible.
+ 
+\family typewriter
+\series bold
+par('expression')
+\family default
+\series default
+ may be used as described above.
+ 
+\family typewriter
+\series bold
+output
+\family default
+\series default
+ is the name of the new node to replace the expression.
+ So 
+\family typewriter
+\series bold
+output
+\family default
+\series default
+ has to be unique and a valid node name.
+\end_layout
+
+\begin_layout Standard
+The syntax of 
+\family typewriter
+\series bold
+output=par('expression')
+\family default
+\series default
+ is strict, no spaces between par and (', or between ( and ', (' and ')
+ both are required.
+ Also there is not much error checking on your input, if there is an typo,
+ for example, an error may pop up at an unexpected place.
 \end_layout
 
 \begin_layout Chapter
