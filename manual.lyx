@@ -49817,10 +49817,18 @@ SRCSTEPS=x [*] a non-zero value causes SPICE to use a source-stepping method
 \end_layout
 
 \begin_layout Description
+\begin_inset CommandInset label
+LatexCommand label
+name "des:TRTOL"
+
+\end_inset
+
 TRTOL=x resets the transient error tolerance.
  The default value is 7.0.
  This parameter is an estimate of the factor by which ngspice overestimates
  the actual truncation error.
+ If XSPICE is enabled, the value is internally set to 1.0 for higher precision.
+ This will cost a facor of two in cpu time during transient analysis.
 \end_layout
 
 \begin_layout Subsubsection
@@ -54731,8 +54739,7 @@ release
 \end_layout
 
 \begin_layout Standard
-Unfortunately there is another option which slows down ngspice considerably.
- If you have selected XSPICE (see chapters 
+If you have selected XSPICE (see chapters 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Behavioral-Modeling"
@@ -54754,12 +54761,28 @@ reference "par:XSPICE-Software-User's"
 \family typewriter
 ./configure
 \family default
- command), this may double or even triple the cpu time needed for any transient
- simulation.
- The reason behind this is, that the amount of time steps and thus iteration
- steps is more than doubled.
- So, for optimum speed, and if you do not use any a...
- device in your input file, you may opt to 
+ command), the value of 
+\series bold
+trtol
+\series default
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "des:TRTOL"
+
+\end_inset
+
+) is set internally to 1 (insted of default 7) for higher precision.
+ This may double or even triple the cpu time needed for any transient simulation
+, because the amount of time steps and thus iteration steps is more than
+ doubled.
+ So, for optimum speed, and if you do not use any 
+\series bold
+a...
+
+\series default
+ device nor the poly option for voltage sources in your input file, you
+ may opt to 
 \series bold
 not
 \series default
@@ -54769,18 +54792,22 @@ not
 \family default
  (even if you then will miss may nice features for mixed signal simulation!).
  For MS Visual Studio compilation there is currently no simple way to exclude
- XSPICE.
+ XSPICE during compilation.
  
 \end_layout
 
 \begin_layout Standard
-We have to investigate this issue further: Is doubling the number of time
- points and iterations absolutely required or just there for historical
- reasons? Or is there a means to make the decision for more time points
- at run time (e.g.
- when a...
- devices are used), but not at compile time, so still allowing a unified
- ngspice build?
+Another way is to set the 
+\series bold
+option
+\series default
+ 
+\family typewriter
+trtol=7
+\family default
+ in your input file to obtain standard spice3 tolerances and a speed gain
+ of two.
+ Beware however of convergence or precision issues if you use XSPICE devices.
 \end_layout
 
 \begin_layout Standard
