@@ -49371,6 +49371,12 @@ reference "sec:Batch-Output"
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Simulator-Variables"
+
+\end_inset
+
 Simulator Variables (.options)
 \end_layout
 
@@ -49383,7 +49389,7 @@ Various parameters of the simulations available in Ngspice can be altered
 
 
 \family sans
-set
+option
 \family default
 
 \begin_inset Quotes erd
@@ -49393,7 +49399,7 @@ set
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Set:-Set-the"
+reference "sub:Option*:"
 
 \end_inset
 
@@ -49472,43 +49478,26 @@ status open
 \begin_layout Standard
 The options line allows the user to reset program control and user options
  for specific simulation purposes.
- Additional options for Ngnutmeg may be specified as well and take effect
- when Ngnutmeg reads the input file.
- Options specified to Nutmeg via the 
+ Options specified to Ngspice via the 
 \begin_inset Quotes eld
 \end_inset
 
 
-\family sans
-set
+\family typewriter
+\series bold
+option
 \family default
+\series default
 
 \begin_inset Quotes erd
 \end_inset
 
- command are also passed on to Ngspice as if specified on a 
+ command (see chapt.
+ ) are also passed on as if specified on a 
 \family typewriter
 .options
 \family default
  line.
- See the following section on the interactive command interpreter for the
- parameters which may be set with a 
-\family typewriter
-.options
-\family default
- line and the format of the 
-\begin_inset Quotes eld
-\end_inset
-
-
-\family sans
-set
-\family default
-
-\begin_inset Quotes erd
-\end_inset
-
- command.
  Any combination of the following options may be included, in any order.
  
 \begin_inset Quotes eld
@@ -50085,6 +50074,60 @@ reference "sub:Lossy-Transmission-Line"
 ).
  When specified, the simulator tries to condense LTRA transmission lines'
  past history of input voltages and currents.
+\end_layout
+
+\begin_layout Subsection
+Precedence of option and .options commands
+\end_layout
+
+\begin_layout Standard
+There are various ways to set the above mentioned options in Ngspice.
+ If no 
+\family typewriter
+option
+\family default
+ or 
+\family typewriter
+.options
+\family default
+ lines are set by the user, internal default values are given for each of
+ the simulator variables.
+\end_layout
+
+\begin_layout Standard
+You may set options in the init files 
+\series bold
+spinit
+\series default
+ or 
+\series bold
+.spiceinit
+\series default
+ via the 
+\family typewriter
+\series bold
+option
+\family default
+\series default
+ command (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Option*:"
+
+\end_inset
+
+).
+ The values given here will supersede the default values.
+ If you set options via the 
+\family typewriter
+.options
+\family default
+ line in your input file, their values will supersede the default and init
+ file data.
+ Finally if you set options inside a .control ...
+ .endc section, these values will supersede any values of the respective
+ simulator variables given so far.
 \end_layout
 
 \begin_layout Section
@@ -54805,8 +54848,25 @@ option
 \family typewriter
 trtol=7
 \family default
- in your input file to obtain standard spice3 tolerances and a speed gain
- of two.
+ in your 
+\series bold
+.spiceinit
+\series default
+ initialization file (via the option command 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Option*:"
+
+\end_inset
+
+) or in your circuit input file (via an .options line 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Simulator-Variables"
+
+\end_inset
+
+) to obtain standard spice3 tolerances and a speed gain of two.
  Beware however of convergence or precision issues if you use XSPICE devices.
 \end_layout
 
@@ -56973,6 +57033,10 @@ name "sec:Commands"
 Commands
 \end_layout
 
+\begin_layout Standard
+Commands marked with a * are only available in ngspice, not in ngnutmeg.
+\end_layout
+
 \begin_layout Subsection
 Ac*: Perform an AC, small-signal frequency response analysis
 \end_layout
@@ -57256,7 +57320,7 @@ alter @Vi[pwl] = [ 0 1.2 100p 0 ]
 \end_layout
 
 \begin_layout Subsection
-Altermod: Change a model parameter 
+Altermod*: Change a model parameter 
 \end_layout
 
 \begin_layout Standard
@@ -57394,7 +57458,7 @@ asciiplot args ...
 \end_layout
 
 \begin_layout Subsection
-Aspice: Asynchronous ngspice run
+Aspice*: Asynchronous ngspice run
 \end_layout
 
 \begin_layout Standard
@@ -58717,7 +58781,7 @@ iplot
 \end_layout
 
 \begin_layout Subsection
-Jobs: List active asynchronous ngspice runs
+Jobs*: List active asynchronous ngspice runs
 \end_layout
 
 \begin_layout Standard
@@ -58867,7 +58931,7 @@ reference "sub:Compose:-Compose-a"
 \end_layout
 
 \begin_layout Subsection
-Linearize*: Interpolate to a linear scale
+Linearize: Interpolate to a linear scale
 \end_layout
 
 \begin_layout Standard
@@ -58909,7 +58973,8 @@ linearize vec ...
 
 \begin_layout Standard
 Create a new plot with all of the vectors in the current plot, or only those
- mentioinput vector, see command above) containing the transformed data.
+ mentioned as arguments to the command, all data linearized onto an equidistant
+ time scale.
  
 \end_layout
 
@@ -58975,7 +59040,11 @@ ngspice 11 -> plot mag(V(2))tstep
 \family typewriter
 Linearize
 \family default
- will create a new vectorned if arguments are given.
+ will create new vectors 
+\series bold
+vec
+\series default
+ or renew all vectors of the current plot if no arguments are given.
  The new vectors are interpolated onto a linear time scale, which is determined
  by the values of 
 \family typewriter
@@ -59151,7 +59220,7 @@ Loads either binary or ascii format rawfile data from the files named.
 \end_layout
 
 \begin_layout Subsection
-Meas: Mesurements on simulation data
+Meas*: Mesurements on simulation data
 \end_layout
 
 \begin_layout Standard
@@ -59251,7 +59320,7 @@ reference "sub:.MEAS"
 \end_layout
 
 \begin_layout Subsection
-Noise: Noise analysis
+Noise*: Noise analysis
 \end_layout
 
 \begin_layout Standard
@@ -59426,6 +59495,252 @@ reference "sub:.OP:-Operating-Point"
 \end_inset
 
  for more details.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Option*:"
+
+\end_inset
+
+Option*: Set a ngsice option
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+option [option=val] [option=val] ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Set any of the simulator variables as listed in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Simulator-Variables"
+
+\end_inset
+
+.
+ See this chapter also for more information on the available options.
+ The 
+\family typewriter
+\series bold
+option
+\family default
+\series default
+ command without any argument lists the actual options set in the simulator
+ (to be verified).
+ Multiple options may be set in a single line.
+\end_layout
+
+\begin_layout Standard
+The following example demonstates a control section, which may be added
+ to your circuit file to test the influence of variable trtol on the number
+ of iterations and on the simulation time.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Command sequence for testing option trtol:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+set noinit
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+option trtol=1
+\end_layout
+
+\begin_layout Plain Layout
+
+echo 
+\end_layout
+
+\begin_layout Plain Layout
+
+echo trtol=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+rusage traniter trantime
+\end_layout
+
+\begin_layout Plain Layout
+
+reset
+\end_layout
+
+\begin_layout Plain Layout
+
+option trtol=3
+\end_layout
+
+\begin_layout Plain Layout
+
+echo
+\end_layout
+
+\begin_layout Plain Layout
+
+echo trtol=3 
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+rusage traniter trantime
+\end_layout
+
+\begin_layout Plain Layout
+
+reset
+\end_layout
+
+\begin_layout Plain Layout
+
+option trtol=5
+\end_layout
+
+\begin_layout Plain Layout
+
+echo
+\end_layout
+
+\begin_layout Plain Layout
+
+echo trtol=5 
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+rusage traniter trantime
+\end_layout
+
+\begin_layout Plain Layout
+
+reset
+\end_layout
+
+\begin_layout Plain Layout
+
+option trtol=7
+\end_layout
+
+\begin_layout Plain Layout
+
+echo
+\end_layout
+
+\begin_layout Plain Layout
+
+echo trtol=7
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+rusage traniter trantime
+\end_layout
+
+\begin_layout Plain Layout
+
+plot tran1.v(out25) tran1.v(out50) v(out25)  v(out50)
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -59854,7 +60169,7 @@ Resume a simulation after a stop or interruption (control-C).
 \end_layout
 
 \begin_layout Subsection
-Rspice: Remote ngspice submission
+Rspice*: Remote ngspice submission
 \end_layout
 
 \begin_layout Standard
@@ -62336,7 +62651,7 @@ string2
 \end_layout
 
 \begin_layout Subsection
-Sysinfo: Print system information
+Sysinfo*: Print system information
 \end_layout
 
 \begin_layout Standard
@@ -63198,7 +63513,7 @@ misccoms.c
 \end_layout
 
 \begin_layout Subsection
-Where: Identify troublesome node or device
+Where*: Identify troublesome node or device
 \end_layout
 
 \begin_layout Standard
