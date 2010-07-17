@@ -14898,7 +14898,7 @@ Functions of two variables are: min, max, pow
 \end_layout
 
 \begin_layout Description
-Functions of three variables are: a?b:c
+Functions of three variables are: a ? b:c
 \end_layout
 
 \begin_layout Standard
@@ -14935,7 +14935,11 @@ The following standard operators are defined: +, -, *, /, ^, unary -
 
 \begin_layout Standard
 Logical operators are !=, >=, <=, ==, |, &&, ! .
- A ternary function is defined as 
+ 
+\end_layout
+
+\begin_layout Standard
+A ternary function is defined as 
 \family typewriter
 a ? b : c
 \family default
@@ -14944,6 +14948,8 @@ a ? b : c
 IF a, THEN b, ELSE c
 \family default
 .
+ Be sure to place a space in front of '?' to allow the parser distinguishing
+ it from other tokens.
 \end_layout
 
 \begin_layout Standard
@@ -57882,6 +57888,99 @@ define min(x,y) (x < y) * x + (x >= y) * y
 \end_layout
 
 \begin_layout Subsection
+Deftype: Define a new type for a vector or plot
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+deftype [v | p] typename abbrev
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+defines types for vectors and plots.
+ abbrev will be used to parse things like abbrev(name) and to label axes
+ with M<abbrev>, instead of numbers.
+ It may be ommitted.
+ Also, the command "deftype p plottype pattern ..." will assign plottype as
+ the name to any plot with one of the patterns in its Name: field.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+deftype v capacitance F
+\end_layout
+
+\begin_layout Plain Layout
+
+settype capacitance moscap 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot moscap vs v(cc)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 Delete*: Remove a trace or breakpoint
 \end_layout
 
@@ -75429,7 +75528,7 @@ The Default_Type field specifies the type of a port.
  deck instance card (see Table 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cap:Standard-SPICE3C1-Elements"
+reference "cap:Port-Type-Modifiers"
 
 \end_inset
 
@@ -90304,7 +90403,7 @@ The following options are seldom used today, not tested, some may even no
 --enable-stepdebug
 \family default
 \series default
- Turns on debugging of convergence stepping?? 
+ Turns on debugging of convergence steps in transient analysis
 \end_layout
 
 \begin_layout Subsection
