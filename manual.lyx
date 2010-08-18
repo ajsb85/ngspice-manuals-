@@ -53682,6 +53682,10 @@ output=par('expression')
 Starting ngspice
 \end_layout
 
+\begin_layout Section
+Introduction
+\end_layout
+
 \begin_layout Standard
 Ngspice consists of a simulator and a front-end for data analysis and plotting.
  The front-end may be run as a separate "stand-alone" program under the
@@ -53731,6 +53735,69 @@ ngnutmeg is a subset of ngspice dedicated to data evaluation, still made
  Typically ngspice will give you access to all commands required for simulation
  and analysis.
  
+\end_layout
+
+\begin_layout Section
+Where to obtain ngspice
+\end_layout
+
+\begin_layout Standard
+The actual distribution of ngspice may be downloaded from the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice download web page"
+target "http://sourceforge.net/projects/ngspice/files/"
+
+\end_inset
+
+.
+ The installation for LINUX or MS Windows is described in the file 
+\series bold
+INSTALL
+\series default
+ to be found in the top level directory.
+\end_layout
+
+\begin_layout Standard
+If you want to check out the source code which is actually under development,
+ you may have a look at the ngspice source code repository, which is stored
+ using the concurrent version system (CVS).
+ The CVS repository may be browsed on the 
+\begin_inset CommandInset href
+LatexCommand href
+name "CVS web page"
+target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rework/"
+
+\end_inset
+
+, also useful for downloading individual files.
+ You may however download (or check out) the complete source code tree from
+ the console window (LINUX, CYGWIN or MSYS/MINGW) by issuing the command
+ (in a single line)
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice -lf
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+co -P ngspice/ng-spice-rework
+\end_layout
+
+\begin_layout Standard
+You need to have CVS installed, which is available for all three OSs.
+ The whole source tree is then available in <current directory>/ngspice/ng-spice
+-rework.
+ Compilation and local installation is again described in 
+\series bold
+INSTALL
+\series default
+.
 \end_layout
 
 \begin_layout Section
