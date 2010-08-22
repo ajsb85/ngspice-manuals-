@@ -36,7 +36,7 @@
 \use_amsmath 1
 \use_esint 1
 \cite_engine basic
-\use_bibtopic false
+\use_bibtopic true
 \paperorientation portrait
 \leftmargin 2.5cm
 \topmargin 2cm
@@ -25675,8 +25675,16 @@ temp
 JFET Models (NJF/PJF)
 \end_layout
 
+\begin_layout Subsection
+Model by Parker and Skellern
+\end_layout
+
 \begin_layout Standard
-The JFET model is derived from the FET model of Shichman and Hodges.
+The 
+\series bold
+level 1
+\series default
+ JFET model is derived from the FET model of Shichman and Hodges.
  The dc characteristics are defined by the parameters 
 \family typewriter
 \series bold
@@ -25758,7 +25766,14 @@ b
 \end_inset
 
  has been added.
- For details, see [9].
+ For details, see 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-9"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -26672,6 +26687,20 @@ Parameter measurement temperature
 
 \end_layout
 
+\begin_layout Subsection
+Modified Parker Skellern model
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+level 2
+\end_layout
+
+\begin_layout Standard
+to be written
+\end_layout
+
 \begin_layout Chapter
 MESFETs
 \end_layout
@@ -26740,9 +26769,24 @@ Z1 7 2 3 ZM1 OFF
 MESFET Models (NMF/PMF)
 \end_layout
 
+\begin_layout Subsection
+Model by Statz e.a.
+\end_layout
+
 \begin_layout Standard
-The MESFET model is derived from the GaAs FET model of Statz et al.
- as described in [11].
+The MESFET model 
+\series bold
+level 1
+\series default
+ is derived from the GaAs FET model of Statz et al.
+ as described in 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-11"
+
+\end_inset
+
+.
  The dc characteristics are defined by the parameters VTO, B, and BETA,
  which determine the variation of drain current with gate voltage, ALPHA,
  which determines saturation voltage, and LAMBDA, which determines the output
@@ -27626,6 +27670,136 @@ Coefficient for forward-bias depletion capacitance formula
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Device instance:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+z1 2 3 0 mesmod area=1.4
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Model:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.model mesmod nmf level=1 rd=46 rs=46 vt0=-1.3 
+\end_layout
+
+\begin_layout Plain Layout
+
++ lambda=0.03 alpha=3 beta=1.4e-3
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Model by Ytterdal e.a.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+level 2
+\series default
+ (and levels 3,4) Copyright 1993: T.
+ Ytterdal, K.
+ Lee, M.
+ Shur and T.
+ A.
+ Fjeldly
+\end_layout
+
+\begin_layout Standard
+to be written
+\end_layout
+
+\begin_layout Standard
+M.
+ Shur, T.A.
+ Fjeldly, T.
+ Ytterdal, K.
+ Lee, "Unified GaAs MESFET Model for Circuit Simulation", Int.
+ Journal of High Speed Electronics, vol.
+ 3, no.
+ 2, pp.
+ 201-233, 1992
+\end_layout
+
+\begin_layout Subsection
+hfet1
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+level 5
+\end_layout
+
+\begin_layout Standard
+to be written
+\end_layout
+
+\begin_layout Standard
+no documentation available
+\end_layout
+
+\begin_layout Subsection
+hfet2
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+level6
+\end_layout
+
+\begin_layout Standard
+to be written
+\end_layout
+
+\begin_layout Standard
+no documentation available
 \end_layout
 
 \begin_layout Chapter
@@ -53798,6 +53972,15 @@ You need to have CVS installed, which is available for all three OSs.
 INSTALL
 \series default
 .
+ If you later want to update your files and download the recent changes
+ from the repository, you just type
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice -lf
+ update -d -P
 \end_layout
 
 \begin_layout Section
@@ -69370,7 +69553,7 @@ create a0 vector
 
 \begin_layout Plain Layout
 
-create b0 vector
+create b0 vectorry
 \end_layout
 
 \begin_layout Plain Layout
@@ -69464,288 +69647,6 @@ Compiling
 
 \begin_layout Standard
 TBW
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-1"
-
-\end_inset
-
-A.
- Vladimirescu and S.
- Liu, The Simulation of MOS Integrated Circuits Using SPICE2 ERL Memo No.
- ERL M80/7, Electronics Research Laboratory University of California, Berkeley,
- October 1980
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-2"
-
-\end_inset
-
- T.
- Sakurai and A.
- R.
- Newton, A Simple MOSFET Model for Circuit Analysis and its application
- to CMOS gate delay analysis and series-connected MOSFET Structure ERL Memo
- No.
- ERL M90/19, Electronics Research Laboratory, University of California,
- Berkeley, March 1990
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-3"
-
-\end_inset
-
-B.
- J.
- Sheu, D.
- L.
- Scharfetter, and P.
- K.
- Ko, SPICE2 Implementation of BSIM ERL Memo No.
- ERL M85/42, Electronics Research Laboratory University of California, Berkeley,
- May 1985
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-4"
-
-\end_inset
-
-J.
- R.
- Pierret, A MOS Parameter Extraction Program for the BSIM Model ERL Memo
- Nos.
- ERL M84/99 and M84/100, Electronics Research Laboratory University of Californi
-a, Berkeley, November 1984
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-5"
-
-\end_inset
-
-Min-Chie Jeng, Design and Modeling of Deep Submicrometer MOSFETSs ERL Memo
- Nos.
- ERL M90/90, Electronics Research Labora tory University of California,
- Berkeley, October 1990
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-6"
-
-\end_inset
-
-Soyeon Park, Analysis and SPICE implementation of High Temperature Effects
- on MOSFET, Master's thesis, University of California, Berkeley, December
- 1986.
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-7"
-
-\end_inset
-
-Clement Szeto, Simulator of Temperature Effects in MOS FETs (STEIM), Master's
- thesis, University of California, Berkeley, May 1988.
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-8"
-
-\end_inset
-
-J.S.
- Roychowdhury and D.O.
- Pederson, Efficient Transient Simulation of Lossy Interconnect, Proc.
- of the 28th ACM/IEEE Design Automation Conference, June 17-21 1991, San
- Francisco
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-9"
-
-\end_inset
-
-A.
- E.
- Parker and D.
- J.
- Skellern, An Improved FET Model for Computer Simulators, IEEE Trans CAD,
- vol.
- 9, no.
- 5, pp.
- 551-553, May 1990.
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-10"
-
-\end_inset
-
-R.
- Saleh and A.
- Yang, Editors, Simulation and Modeling, IEEE Circuits and Devices, vol.
- 8, no.
- 3, pp.
- 7-8 and 49, May 1992.
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-11"
-
-\end_inset
-
-H.Statz et al., GaAs FET Device and Circuit Simulation in SPICE, IEEE Transactions
- on Electron Devices, V34, Number 2, February, 1987 pp160-169.
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-12"
-
-\end_inset
-
-Weidong Liu et al., BSIM3v3.2.2 MOSFET Model Users' Manual, http://www-device.eecs.be
-rkeley.edu/~bsim3/ftpv322/Mod_doc/V322manu.tar.Z 
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-key "key-13"
-
-\end_inset
-
-Weidong Lui et al.
- BSIM3.v3.2.3 MOSFET Model Users' Manual, http://www-device.eecs.berkeley.edu/~bsim3/f
-tpv323/Mod_doc/BSIM323_manu.tar
-\end_layout
-
-\begin_layout Bibliography
-
-\emph on
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-label "14"
-key "key-14"
-
-\end_inset
-
-SPICE3C.1 Nutmeg Programmer's Manual
-\emph default
-, Department of Electrical Engineering and Computer Sciences, University
- of California, Berkeley, California, April, 1987.
-\end_layout
-
-\begin_layout Bibliography
-
-\emph on
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-label "15"
-key "key-15"
-
-\end_inset
-
-SPICE3 Version 3C1 User's Guide
-\emph default
-, Thomas L.
- Quarles, Department of Electrical Engineering and Computer Sciences, University
- of California, Berkeley, California, April, 1989.
-\end_layout
-
-\begin_layout Bibliography
-
-\emph on
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-label "16"
-key "key-16"
-
-\end_inset
-
-The C Programming Language
-\emph default
-, Second Edition, Brian Kernighan and Dennis Ritchie, Prentice-Hall, Englewood
- Cliffs, New Jersey, 1988.
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-label "17"
-key "key-17"
-
-\end_inset
-
-
-\begin_inset Quotes eld
-\end_inset
-
-Code-Level Modeling in XSPICE
-\begin_inset Quotes erd
-\end_inset
-
-, F.L.
- Cox, W.B.
- Kuhn, J.P.
- Murray, and S.D.
- Tynor, published in the Proceedings of the 1992 International Symposium
- on Circuits and Systems, San Diego, CA, May 1992, vol 2, pp.
- 871-874.
-\end_layout
-
-\begin_layout Bibliography
-\begin_inset CommandInset bibitem
-LatexCommand bibitem
-label "18"
-key "key-18"
-
-\end_inset
-
-
-\begin_inset Quotes erd
-\end_inset
-
-A Physically Based Compact Model of Partially Depleted SOI MOSFETs for Analog
- Circuit Simulation
-\begin_inset Quotes erd
-\end_inset
-
-, Mike S.
- L.
- Lee, Bernard M.
- Tenbroek, William Redman-White, James Benson, and Michael J.
- Uren, IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL.
- 36, NO.
- 1, JANUARY 2001, pp.
- 110-121
 \end_layout
 
 \begin_layout Chapter
@@ -71964,6 +71865,288 @@ VCVS Voltage Controlled Voltage Source
 
 \begin_layout Description
 XSPICE Extended SPICE; synonymous with the ATESSE Version 2.0 Simulator.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-1"
+
+\end_inset
+
+A.
+ Vladimirescu and S.
+ Liu, The Simulation of MOS Integrated Circuits Using SPICE2 ERL Memo No.
+ ERL M80/7, Electronics Research Laboratory University of California, Berkeley,
+ October 1980
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-2"
+
+\end_inset
+
+ T.
+ Sakurai and A.
+ R.
+ Newton, A Simple MOSFET Model for Circuit Analysis and its application
+ to CMOS gate delay analysis and series-connected MOSFET Structure ERL Memo
+ No.
+ ERL M90/19, Electronics Research Laboratory, University of California,
+ Berkeley, March 1990
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-3"
+
+\end_inset
+
+B.
+ J.
+ Sheu, D.
+ L.
+ Scharfetter, and P.
+ K.
+ Ko, SPICE2 Implementation of BSIM ERL Memo No.
+ ERL M85/42, Electronics Research Laboratory University of California, Berkeley,
+ May 1985
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-4"
+
+\end_inset
+
+J.
+ R.
+ Pierret, A MOS Parameter Extraction Program for the BSIM Model ERL Memo
+ Nos.
+ ERL M84/99 and M84/100, Electronics Research Laboratory University of Californi
+a, Berkeley, November 1984
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-5"
+
+\end_inset
+
+Min-Chie Jeng, Design and Modeling of Deep Submicrometer MOSFETSs ERL Memo
+ Nos.
+ ERL M90/90, Electronics Research Labora tory University of California,
+ Berkeley, October 1990
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-6"
+
+\end_inset
+
+Soyeon Park, Analysis and SPICE implementation of High Temperature Effects
+ on MOSFET, Master's thesis, University of California, Berkeley, December
+ 1986.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-7"
+
+\end_inset
+
+Clement Szeto, Simulator of Temperature Effects in MOS FETs (STEIM), Master's
+ thesis, University of California, Berkeley, May 1988.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-8"
+
+\end_inset
+
+J.S.
+ Roychowdhury and D.O.
+ Pederson, Efficient Transient Simulation of Lossy Interconnect, Proc.
+ of the 28th ACM/IEEE Design Automation Conference, June 17-21 1991, San
+ Francisco
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-9"
+
+\end_inset
+
+A.
+ E.
+ Parker and D.
+ J.
+ Skellern, An Improved FET Model for Computer Simulators, IEEE Trans CAD,
+ vol.
+ 9, no.
+ 5, pp.
+ 551-553, May 1990.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-10"
+
+\end_inset
+
+R.
+ Saleh and A.
+ Yang, Editors, Simulation and Modeling, IEEE Circuits and Devices, vol.
+ 8, no.
+ 3, pp.
+ 7-8 and 49, May 1992.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-11"
+
+\end_inset
+
+H.Statz et al., GaAs FET Device and Circuit Simulation in SPICE, IEEE Transactions
+ on Electron Devices, V34, Number 2, February 1987, pp160-169.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-12"
+
+\end_inset
+
+Weidong Liu et al., BSIM3v3.2.2 MOSFET Model Users' Manual, http://www-device.eecs.be
+rkeley.edu/~bsim3/ftpv322/Mod_doc/V322manu.tar.Z 
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "key-13"
+
+\end_inset
+
+Weidong Lui et al.
+ BSIM3.v3.2.3 MOSFET Model Users' Manual, http://www-device.eecs.berkeley.edu/~bsim3/f
+tpv323/Mod_doc/BSIM323_manu.tar
+\end_layout
+
+\begin_layout Bibliography
+
+\emph on
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "14"
+key "key-14"
+
+\end_inset
+
+SPICE3C.1 Nutmeg Programmer's Manual
+\emph default
+, Department of Electrical Engineering and Computer Sciences, University
+ of California, Berkeley, California, April, 1987.
+\end_layout
+
+\begin_layout Bibliography
+
+\emph on
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "15"
+key "key-15"
+
+\end_inset
+
+SPICE3 Version 3C1 User's Guide
+\emph default
+, Thomas L.
+ Quarles, Department of Electrical Engineering and Computer Sciences, University
+ of California, Berkeley, California, April, 1989.
+\end_layout
+
+\begin_layout Bibliography
+
+\emph on
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "16"
+key "key-16"
+
+\end_inset
+
+The C Programming Language
+\emph default
+, Second Edition, Brian Kernighan and Dennis Ritchie, Prentice-Hall, Englewood
+ Cliffs, New Jersey, 1988.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "17"
+key "key-17"
+
+\end_inset
+
+
+\begin_inset Quotes eld
+\end_inset
+
+Code-Level Modeling in XSPICE
+\begin_inset Quotes erd
+\end_inset
+
+, F.L.
+ Cox, W.B.
+ Kuhn, J.P.
+ Murray, and S.D.
+ Tynor, published in the Proceedings of the 1992 International Symposium
+ on Circuits and Systems, San Diego, CA, May 1992, vol 2, pp.
+ 871-874.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "18"
+key "key-18"
+
+\end_inset
+
+
+\begin_inset Quotes erd
+\end_inset
+
+A Physically Based Compact Model of Partially Depleted SOI MOSFETs for Analog
+ Circuit Simulation
+\begin_inset Quotes erd
+\end_inset
+
+, Mike S.
+ L.
+ Lee, Bernard M.
+ Tenbroek, William Redman-White, James Benson, and Michael J.
+ Uren, IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL.
+ 36, NO.
+ 1, JANUARY 2001, pp.
+ 110-121
 \end_layout
 
 \begin_layout Standard
