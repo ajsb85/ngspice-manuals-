@@ -1,4 +1,4 @@
-#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.4 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -158,6 +158,10 @@ To Do
 \begin_layout Enumerate
 .measure chapt.
  16.3.10
+\end_layout
+
+\begin_layout Enumerate
+hfet1,2 model descriptions
 \end_layout
 
 \begin_layout Enumerate
@@ -56079,6 +56083,370 @@ Literature
  158-165
 \end_layout
 
+\begin_layout Section
+Server mode option -s
+\end_layout
+
+\begin_layout Standard
+Aprogram may write the spice input to the console.
+ This output is redirected to ngspice via '|'.
+ ngspice called with the -p option writes it output to the console, which
+ again is redirected to a receiving program by '|'.
+ In the following simple example 
+\series bold
+cat
+\series default
+ reads the input file and prints it content to the console, but by a first
+ pipe redirected to ngspice, which transfers its output to 
+\series bold
+more
+\series default
+ via another pipe.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+cat input.cir|ngspice -s|more
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Ngspice control via input, output fifos
+\end_layout
+
+\begin_layout Standard
+The following bash script (under LINUX)
+\end_layout
+
+\begin_layout Standard
+- launches ngspice in another thread.
+ 
+\end_layout
+
+\begin_layout Standard
+- writes some commands in ngspice input 
+\end_layout
+
+\begin_layout Standard
+- reads the output and prints them on the console.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+#!/usr/bin/env bash
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+NGSPICE_COMMAND="ngspice"
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+rm input.fifo
+\end_layout
+
+\begin_layout Plain Layout
+
+rm output.fifo
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+mkfifo input.fifo
+\end_layout
+
+\begin_layout Plain Layout
+
+mkfifo output.fifo
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+$NGSPICE_COMMAND  -p -i <input.fifo >output.fifo &
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+exec 3>input.fifo
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "I can write to input.fifo"
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "Start processing..."
+\end_layout
+
+\begin_layout Plain Layout
+
+echo ""
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "source circuit.cir" >&3
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "set noaskquit" >&3
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "set nobreak" >&3
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "tran 0.01ms 0.1ms">&3
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "print n0" >&3
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "quit" >&3
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "Try to open output.fifo ..."
+\end_layout
+
+\begin_layout Plain Layout
+
+exec 4<output.fifo
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "I can read from output.fifo"
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "Ready to read..."
+\end_layout
+
+\begin_layout Plain Layout
+
+while read output
+\end_layout
+
+\begin_layout Plain Layout
+
+do
+\end_layout
+
+\begin_layout Plain Layout
+
+      echo $output
+\end_layout
+
+\begin_layout Plain Layout
+
+done <&4
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+exec 3>&-
+\end_layout
+
+\begin_layout Plain Layout
+
+exec 4>&-
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+echo "End processing"
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The input file for 
+\series bold
+spice
+\series default
+ is:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Circuit.cir:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* Circuit.cir
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 n0 0 SIN(0 10 1kHz)
+\end_layout
+
+\begin_layout Plain Layout
+
+C1 n1 n0 3.3nF
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 0 n1 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Chapter
 Interactive Interpreter
 \end_layout
@@ -63516,6 +63884,124 @@ and input resistance
 \begin_layout Standard
 between the given output node and the given input source.
  The analysis assumes a small-signal DC (slowly varying) input.
+ The following example file
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example input file:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* Tf test circuit
+\end_layout
+
+\begin_layout Plain Layout
+
+vs    1    0    dc 5
+\end_layout
+
+\begin_layout Plain Layout
+
+r1    1    2    100
+\end_layout
+
+\begin_layout Plain Layout
+
+r2    2    3    50
+\end_layout
+
+\begin_layout Plain Layout
+
+r3    3    0    150
+\end_layout
+
+\begin_layout Plain Layout
+
+r4    2    0    200
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+tf v(3,5) vs
+\end_layout
+
+\begin_layout Plain Layout
+
+print all
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+will yield the following output:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+transfer_function = 3.750000e-001
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+output_impedance_at_v(3,5) = 6.662500e+001
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+vs#input_impedance = 2.000000e+002
 \end_layout
 
 \begin_layout Subsection
@@ -67090,6 +67576,10 @@ MS Windows
 If compiled properly (e.g.
  using the --with-windows flag for ./configure under MINGW), ngspice for
  Windows offers a simple graphical user interface.
+ In fact this interface does not offer much more for data input than a console
+ would offer, e.g.
+ command line inputs, command history and program text output.
+ First of all it applies the Windows api for data plotting.
  If you run the sample input file given below, you will get an output as
  shown in fig.
  16.1.
@@ -67439,6 +67929,137 @@ LINUX
 
 \begin_layout Standard
 to be written
+\end_layout
+
+\begin_layout Section
+Integration with CAD software and 
+\begin_inset Quotes eld
+\end_inset
+
+third party
+\begin_inset Quotes erd
+\end_inset
+
+ GUIs
+\end_layout
+
+\begin_layout Standard
+In this chapter you will find some links and comments on GIUs for ngspice
+ offered from other projects and on the integration of ngspice into a circuit
+ development flow.
+ The data given rely mostly on information available from the web and thus
+ is out of our control.
+ It also may be far from complete.
+ The GUIs KJWaves and GNUSpiceGUI help you to navigate the commands to need
+ to perform your simulation.
+ XCircuit and the GEDA tools gschem and gnetlist offer integrating schematic
+ capture and simulation.
+\end_layout
+
+\begin_layout Subsection
+KJWaves
+\end_layout
+
+\begin_layout Standard
+KJWaves was written to be a cross-platform SPICE tool in pure Java.
+ It aids in viewing, modifying, and simulating SPICE CIRCUIT files.
+ Output from SPICE3 (ngspice) can be read and displayed.
+ Resulting graphs may be printed and saved.
+ The Java executable will run under LINUX and Windows (and maybe other OSs).
+ The development site is available at 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://sourceforge.net/projects/kjwaves/"
+
+\end_inset
+
+.
+ You may find the project home page at 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.comefly.us/"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+GNU Spice GUI
+\end_layout
+
+\begin_layout Standard
+Another GUI, to be found at 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://sourceforge.net/projects/gspiceui/"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+XCircuit
+\end_layout
+
+\begin_layout Standard
+CYGWIN and especially LINUX users may find 
+\begin_inset CommandInset href
+LatexCommand href
+name "XCircuit"
+target "http://opencircuitdesign.com/xcircuit/"
+
+\end_inset
+
+ valuable to establish a development flow including 
+\begin_inset CommandInset href
+LatexCommand href
+name "schematic capture"
+target "http://opencircuitdesign.com/xcircuit/tutorial/tutorial2.html"
+
+\end_inset
+
+ and circuit simulation.
+\end_layout
+
+\begin_layout Subsection
+GEDA
+\end_layout
+
+\begin_layout Standard
+The 
+\begin_inset CommandInset href
+LatexCommand href
+name "gEDA project"
+target "http://www.gpleda.org/"
+
+\end_inset
+
+ is developing a full GPL‘d suite and toolkit of Electronic Design Automation
+ tools for use with a LINUX.
+ Ngspice may be integrated into the development flow.
+ Two web sites offer tutorials using gschem and gnetlist with ngspice: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+target "http://geda.seul.org/wiki/geda:csygas"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+target "http://geda.seul.org/wiki/geda:ngspice_and_gschem"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Chapter
