@@ -1,4 +1,4 @@
-#LyX 1.6.4 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -161,7 +161,11 @@ To Do
 \end_layout
 
 \begin_layout Enumerate
-hfet1,2 model descriptions
+.func
+\end_layout
+
+\begin_layout Enumerate
+hfet1,2, jfet2 model descriptions
 \end_layout
 
 \begin_layout Enumerate
@@ -710,7 +714,7 @@ Takayasu Sakurai,
 \end_layout
 
 \begin_layout Standard
-AMAKAWA Shuhei,
+Amakawa Shuhei,
 \end_layout
 
 \begin_layout Standard
@@ -6336,13 +6340,14 @@ Further explanation missing, e.g.
 \end_layout
 
 \begin_layout Section
-Parameters, functions, expression, and command scripts
+Parameters, functions, expressions, and command scripts
 \end_layout
 
 \begin_layout Standard
 In ngspice there are several ways to describe functional dependencies.
- In fact there are three independent function parsers.
- So it might be due to have a few word on their interdepedencies.
+ In fact there are three independent function parsers, being active before,
+ during, and after the simulation.
+ So it might be due to have a few words on their interdepedencies.
 \end_layout
 
 \begin_layout Subsection
@@ -6384,10 +6389,10 @@ reference "sec:func"
 \series bold
 before
 \series default
- any simulation is started, that is upon the setup of the input and the
- circuitry.
- Thus these statements may not contain any simulation output (voltage or
- current vectors).
+ any simulation is started, that is during the setup of the input and the
+ circuit.
+ Therefore these statements may not contain any simulation output (voltage
+ or current vectors), because it is simply not yet available.
  The syntax is described in chapt.
  
 \begin_inset CommandInset ref
@@ -6416,14 +6421,18 @@ reference "sec:Non-linear-Dependent-Sources"
 
 \end_inset
 
-) and their associated E and G sorces, as well as some devices (R, C, L)
+) and their associated E and G sources, as well as some devices (R, C, L)
  may contain expressions.
  These expressions may contain parameters from above (evaluated immediately
- upon start up), numerical data, but also node voltages and branch currents
- which are resulting during the simulation.
- The sources are continuously updated during the simulation.
- Therefore these sources are powerful tools to define non-linear behaviour,
- even devices by yourself.
+ upon ngspice start up), numerical data, predined functions, but also node
+ voltages and branch currents which are resulting from the simulation.
+ The source or device values are continuously updated 
+\series bold
+during
+\series default
+ the simulation.
+ Therefore the sources are powerful tools to define non-linear behaviour,
+ you may even create new 'devices' by yourself.
  Unfortunately the expression syntax (see chapt.
  
 \begin_inset CommandInset ref
@@ -6432,7 +6441,8 @@ reference "sec:B-source-(ASRC)"
 
 \end_inset
 
-) may deviate from the one for parameters listed in 
+) and the predfined functions may deviate from the ones for parameters listed
+ in 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.param-line"
@@ -6519,11 +6529,11 @@ reference "sub:.param-line"
 
 \end_inset
 
-inside your control script, you may do a trick by defining a voltage source
- with the parameter as its value, and then have it availble as a vector
- (e.g.
+ inside your control script, you may apply a trick by defining a voltage
+ source with the parameter as its value, and then have it available as a
+ vector (e.g.
  after a transient simulation) with a then constant ouput (the parameter).
- A feedback from here into parameters (
+ A feedback from here back into parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Parameters"
@@ -6533,8 +6543,8 @@ reference "sub:Parameters"
 ) is never possible.
  Also you cannot access non-linear sources of the preceeding simulation.
  However you may start a first simulation inside your control script, then
- evaluate its output, change some of the element or model parameters with
- the 
+ evaluate its output using expressions, change some of the element or model
+ parameters with the 
 \family typewriter
 alter
 \family default
