@@ -57868,6 +57868,51 @@ name.vector
 \end_layout
 
 \begin_layout Standard
+You may generate plots by yourself: 
+\family typewriter
+\series bold
+setplot new
+\family default
+\series default
+ will generate a new plot named unknown1, 
+\family typewriter
+\series bold
+set curplottitle=
+\begin_inset Quotes erd
+\end_inset
+
+a new plot
+\begin_inset Quotes erd
+\end_inset
+
+
+\family default
+\series default
+ will set a title, set 
+\family typewriter
+\series bold
+curplotname=myplot
+\family default
+\series default
+ will set its name as a short description, set 
+\family typewriter
+\series bold
+curplotdate=
+\begin_inset Quotes erd
+\end_inset
+
+Sat Aug 28 10:49:42 2010
+\begin_inset Quotes erd
+\end_inset
+
+
+\family default
+\series default
+ will set its date.
+ Note that strings with spaces have to be given with double quotes.
+\end_layout
+
+\begin_layout Standard
 Of course the notion 'plot' will be used by this manual also in its more
  common meaning, denoting a graphics plot or being a 
 \family typewriter
@@ -61955,6 +62000,8 @@ set [word = value] ...
 Set the value of word to be value, if it is present.
  You can set any word to be any value, numeric or string.
  If no value is given then the value is the boolean 'true'.
+ If you enter a string containing spaces, you have to enclose it with double
+ quotes.
 \end_layout
 
 \begin_layout Standard
@@ -61977,6 +62024,17 @@ reference "sec:Variables"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+Set
+\family default
+\series default
+ entered without any parameter will list all variables set, and their values,
+ if applicable.
 \end_layout
 
 \begin_layout Subsection
@@ -62023,8 +62081,14 @@ setcirc [circuit name]
 \begin_layout Standard
 The current circuit is the one that is used for the simulation commands
  below.
- When a circuit is loaded with the source command (see below) it becomes
- the current circuit.
+ When a circuit is loaded with the source command (see below, 
+\begin_inset CommandInset ref
+LatexCommand prettyref
+reference "sub:Source:-Read-a"
+
+\end_inset
+
+) it becomes the current circuit.
 \end_layout
 
 \begin_layout Subsection
@@ -63041,6 +63105,12 @@ letter:subcircuit:modelname
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Source:-Read-a"
+
+\end_inset
+
 Source: Read a ngspice input file
 \end_layout
 
@@ -65741,6 +65811,18 @@ cpdebug Print control debugging information.
 \end_layout
 
 \begin_layout Description
+curplotdate Sets the date of the current plot.
+\end_layout
+
+\begin_layout Description
+curplotname Sets the name of the current plot.
+\end_layout
+
+\begin_layout Description
+curplottitle Sets the title (a short description) of the current plot.
+\end_layout
+
+\begin_layout Description
 debug If set then a lot of debugging information is printed.
 \end_layout
 
@@ -66113,6 +66195,7 @@ program The name of the current program (argv[0]).
 \begin_layout Description
 prompt The prompt, with the character `!' replaced by the current event
  number.
+ Single quotes ' ' are required around the string entered!
 \end_layout
 
 \begin_layout Description
