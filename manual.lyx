@@ -56811,7 +56811,7 @@ The following functions are available:
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="30" columns="2">
+<lyxtabular version="3" rows="31" columns="2">
 <features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="left" valignment="top" width="10cm">
@@ -57413,11 +57413,36 @@ Returns the value of the vector element with minimum value.
 </cell>
 </row>
 <row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+sgauss(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns a vector of random numbers drawn from a Gaussian distribution (real
+ value, mean = 0 , standard deviation = 1).
+ The length of the vector returned is determined by the input vector.
+ The contents of the input vector will not be used.
+ A call to sgauss(0) will return a single value of a random number as a
+ vector of length 1..
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-sgauss(0)
+sunif(vector)
 \end_layout
 
 \end_inset
@@ -57426,9 +57451,13 @@ sgauss(0)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Return a random number per call with Gaussian distribution (real value,
- mean = 0 , standard deviation = 1).
- The argument to sgauss is required, but ignored.
+Returns a vector of random real numbers linearily distributed in the interval
+ [-1 ..
+ 1[.
+ The length of the vector returned is determined by the input vector.
+ The contents of the input vector will not be used.
+ A call to sunif(0) will return a single value of a random number as a vector
+ of length 1.
 \end_layout
 
 \end_inset
@@ -58389,6 +58418,12 @@ alter @Vi[pwl] = [ 0 1.2 100p 0 ]
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Altermod*:-Change-a"
+
+\end_inset
+
 Altermod*: Change a model parameter 
 \end_layout
 
@@ -58855,6 +58890,12 @@ reference "sub:.DC:-DC-Transfer"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Define:-Define-a"
+
+\end_inset
+
 Define: Define a function
 \end_layout
 
@@ -66290,8 +66331,8 @@ remote_shell Overrides the name used for generating rspice runs (default
 \end_layout
 
 \begin_layout Description
-rndseed Seed value for random number generator (used by agauss function
- and compose(vector) -- still to be implemented --).
+rndseed Seed value for random number generator (used by sgauss, sunif, and
+ rnd functions).
  If not set, the process Id is used as seed value.
 \end_layout
 
@@ -67720,8 +67761,8 @@ status open
 
 \begin_layout Plain Layout
 
-  let delta = 3e-11                   $ width of each bucket, depends on
- avar and sig
+  let delta = 3e-11                 $ width of each bucket, depends on avar
+ and sig
 \end_layout
 
 \begin_layout Plain Layout
@@ -67872,6 +67913,355 @@ status open
 \begin_layout Plain Layout
 
   
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Monte-Carlo Simulation
+\end_layout
+
+\begin_layout Standard
+The ngspice scripting language may be used to run Monte-Carlo simulations
+ with statistically varying device or model parameters.
+ Ngsspice contains a powerful random number generator running in the background.
+ Its seed value is derived from the process id upon startup of ngspice.
+ If you need reprodicible random numbers, you may start your script with
+ a call to 
+\family typewriter
+\series bold
+set rndseed=<int value>
+\family default
+\series default
+.
+ Calls to the functions sgauss(0) or sunif(0) (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Expressions,-Functions,-and"
+
+\end_inset
+
+) will return Gaussian or linearily distributed random numbers (real numbers),
+ stored in a vector.
+ You may define (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Define:-Define-a"
+
+\end_inset
+
+) your own function using sgauss or sunif, e.g.
+ to change the mean or range.
+ In a loop (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Control-Structures"
+
+\end_inset
+
+) then you may call the alter (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Alter*:-Change-a"
+
+\end_inset
+
+) or altermod (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Altermod*:-Change-a"
+
+\end_inset
+
+) statements with random parameters followed by an analysis like op, dc,
+ ac, tran or other.
+\end_layout
+
+\begin_layout Standard
+The following examples is a LC band pass filter, where L and C device parameters
+ will be changed 100 times.
+ Each change is followed by an ac analysis.
+ All graphs of output voltage versus frequency are plotted.
+ The file is available in the distribuition as /examples/control_structs/MonteCa
+rlo.sp.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Monte-Carlo example 1
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Perform Monte Carlo simulation in ngspice
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 N001 0 AC 1 DC 0
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 N002 N001 141
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+C1 OUT 0 1e-09
+\end_layout
+
+\begin_layout Plain Layout
+
+L1 OUT 0 10e-06
+\end_layout
+
+\begin_layout Plain Layout
+
+C2 N002 0 1e-09
+\end_layout
+
+\begin_layout Plain Layout
+
+L2 N002 0 10e-06
+\end_layout
+
+\begin_layout Plain Layout
+
+L3 N003 N002 40e-06
+\end_layout
+
+\begin_layout Plain Layout
+
+C3 OUT N003 250e-12
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 0 OUT 141
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+  let mc_runs = 100
+\end_layout
+
+\begin_layout Plain Layout
+
+  let run = 1
+\end_layout
+
+\begin_layout Plain Layout
+
+  set curplot = new       $ create a new plot
+\end_layout
+
+\begin_layout Plain Layout
+
+  set scratch = $curplot  $ store its name to 'scratch'
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+  define unif(nom, var) (nom + (nom*var) * sunif(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+  define aunif(nom, avar) (nom + avar * sunif(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+  define gauss(nom, var, sig) (nom + (nom*var)/sig * sgauss(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+  define agauss(nom, avar, sig) (nom + avar/sig * sgauss(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+  dowhile run <= mc_runs
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter c1 = unif(1e-09, 0.1)
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter l1 = aunif(10e-06, 2e-06)
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter c2 = aunif(1e-09, 100e-12)
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter l2 = unif(10e-06, 0.2)
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter l3 = aunif(40e-06, 8e-06)
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter c3 = unif(250e-12, 0.15)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter c1 = gauss(1e-09, 0.1, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter l1 = agauss(10e-06, 2e-06, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter c2 = agauss(1e-09, 100e-12, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter l2 = gauss(10e-06, 0.2, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter l3 = agauss(40e-06, 8e-06, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter c3 = gauss(250e-12, 0.15, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    ac oct 100 250K 10Meg
+\end_layout
+
+\begin_layout Plain Layout
+
+    set run ="$&run"     $ create a variable from the vector
+\end_layout
+
+\begin_layout Plain Layout
+
+    set dt = $curplot    $ store the current plot to dt
+\end_layout
+
+\begin_layout Plain Layout
+
+    setplot $scratch     $ make 'scratch' the active plot
+\end_layout
+
+\begin_layout Plain Layout
+
+    let vout{$run}={$dt}.v(out) $ store the output vector to plot 'scratch'
+\end_layout
+
+\begin_layout Plain Layout
+
+    setplot $dt          $ go back to the previous plot
+\end_layout
+
+\begin_layout Plain Layout
+
+    let run = run + 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+  end
+\end_layout
+
+\begin_layout Plain Layout
+
+  plot db({$scratch}.all)
 \end_layout
 
 \begin_layout Plain Layout
