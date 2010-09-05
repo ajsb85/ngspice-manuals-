@@ -1,4 +1,4 @@
-#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.7 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -57451,7 +57451,7 @@ sunif(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Returns a vector of random real numbers linearily distributed in the interval
+Returns a vector of random real numbers uniform distributed in the interval
  [-1 ..
  1[.
  The length of the vector returned is determined by the input vector.
@@ -67887,7 +67887,7 @@ status open
 
 \begin_layout Plain Layout
 
-    let value = Bucket[part] - 1
+    let value = bucket[part] - 1
 \end_layout
 
 \begin_layout Plain Layout
@@ -67950,7 +67950,7 @@ Monte-Carlo Simulation
 \begin_layout Standard
 The ngspice scripting language may be used to run Monte-Carlo simulations
  with statistically varying device or model parameters.
- Ngsspice contains a powerful random number generator running in the background.
+ Ngspice contains a powerful random number generator running in the background.
  Its seed value is derived from the process id upon startup of ngspice.
  If you need reprodicible random numbers, you may start your script with
  a call to 
@@ -67967,7 +67967,7 @@ reference "sec:Expressions,-Functions,-and"
 
 \end_inset
 
-) will return Gaussian or linearily distributed random numbers (real numbers),
+) will return Gaussian or uniform distributed random numbers (real numbers),
  stored in a vector.
  You may define (see 
 \begin_inset CommandInset ref
@@ -68131,7 +68131,7 @@ R2 0 OUT 141
 
 \begin_layout Plain Layout
 
-  define unif(nom, var) (nom + (nom*var) * sunif(0))
+  define unif(nom, var) (nom + nom*var * sunif(0))
 \end_layout
 
 \begin_layout Plain Layout
@@ -68141,7 +68141,7 @@ R2 0 OUT 141
 
 \begin_layout Plain Layout
 
-  define gauss(nom, var, sig) (nom + (nom*var)/sig * sgauss(0))
+  define gauss(nom, var, sig) (nom + nom*var/sig * sgauss(0))
 \end_layout
 
 \begin_layout Plain Layout
