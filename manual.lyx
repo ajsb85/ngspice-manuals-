@@ -1,4 +1,4 @@
-#LyX 1.6.7 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -59245,8 +59245,11 @@ nosort
  The information given is the name of the vector, the length, the type of
  the vector, and whether it is real or complex data.
  Additionally, one vector is labelled [scale].
- When a command such as plot is given without a vs argument, this scale
- is used for the X-axis.
+ When a command such as plot is given without a 
+\family sans
+vs
+\family default
+ argument, this scale is used for the X-axis.
  It is always the first vector in a rawfile, or the first vector defined
  in a new plot.
  If you undefine the scale (i.e, 
@@ -59254,6 +59257,22 @@ nosort
 let TIME = []
 \family default
 ), one of the remaining vectors becomes the new scale (which is undetermined).
+ You may set the scale to another vector of the plot with the command 
+\family typewriter
+\series bold
+ 
+\family sans
+\series default
+setscale
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Setscale:-Set-the"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -62309,6 +62328,59 @@ plot
  When more than one file is loaded in, or more than one plot is present
  in one file, ngspice keeps them separate and only shows you the vectors
  in the current plot.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Setscale:-Set-the"
+
+\end_inset
+
+Setscale: Set the scale vector for the current plot
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+setscale [vector]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Defines the scale vector for the current plot.
+ If no argument is given, the current scale vector is printed.
+ The scale vector delivers the values for the x-axis in a 2D plot.
 \end_layout
 
 \begin_layout Subsection
