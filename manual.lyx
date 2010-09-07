@@ -66,7 +66,11 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 22
+Version 21plus
+\begin_inset Newline newline
+\end_inset
+
+(describes the actual status of the CVS sources)
 \begin_inset Newline newline
 \end_inset
 
@@ -53023,6 +53027,27 @@ status open
 
 \end_layout
 
+\begin_layout Standard
+The 
+\family typewriter
+\series bold
+par('expression')
+\family default
+\series default
+ option (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:par('expression'):-Algebraic-expressions"
+
+\end_inset
+
+) allows to use algebraic expressions in the 
+\family typewriter
+.measure
+\family default
+ lines.
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -53433,6 +53458,24 @@ Output variables for the noise and distortion analyses have a different
 .print
 \family default
  lines for each type of analysis.
+ The 
+\family typewriter
+\series bold
+par('expression')
+\family default
+\series default
+ option (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:par('expression'):-Algebraic-expressions"
+
+\end_inset
+
+) allows to use algebraic expressions in the 
+\family typewriter
+.print
+\family default
+ lines.
 \end_layout
 
 \begin_layout Subsection
@@ -53533,9 +53576,12 @@ pltype
  The syntax for the 
 \family typewriter
 \series bold
-ovi
+ov
+\shape italic
+i
 \family default
 \series default
+\shape default
  is identical to that for the 
 \family typewriter
 .print
@@ -53566,6 +53612,24 @@ X
 .plot
 \family default
  lines specified for each type of analysis.
+ The 
+\family typewriter
+\series bold
+par('expression')
+\family default
+\series default
+ option (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:par('expression'):-Algebraic-expressions"
+
+\end_inset
+
+) allows to use algebraic expressions in the 
+\family typewriter
+.plot
+\family default
+ lines.
 \end_layout
 
 \begin_layout Subsection
@@ -53663,6 +53727,24 @@ ov1
 .tran
 \family default
  line) should be set to period/100.0 (or less for very high-Q circuits).
+ The 
+\family typewriter
+\series bold
+par('expression')
+\family default
+\series default
+ option (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:par('expression'):-Algebraic-expressions"
+
+\end_inset
+
+) allows to use algebraic expressions in the 
+\family typewriter
+.four
+\family default
+ lines.
 \end_layout
 
 \begin_layout Subsection
@@ -59195,6 +59277,12 @@ diff_vntol
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Display:-List-known"
+
+\end_inset
+
 Display: List known vectors and types
 \end_layout
 
@@ -61023,7 +61111,8 @@ plot exprs [ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
 \end_layout
 
 \begin_layout Standard
-Plot the given exprs on the screen (if you are on a graphics terminal).
+Plot the given vectors or exprs on the screen (if you are on a graphics
+ terminal).
  The xlimit and ylimit arguments determine the high and low x- and y-limits
  of the axes, respectively.
  The xindices arguments determine what range of points are to be plotted
@@ -61061,12 +61150,75 @@ The linear keyword is used to override a default logscale plot (as in the
 \end_layout
 
 \begin_layout Standard
-Finally, the keyword polar to generate a polar plot.
- To produce a smith plot, use the keyword smith.
+Finally, the keyword 
+\family typewriter
+\series bold
+polar
+\family default
+\series default
+ generates a polar plot.
+ To produce a smith plot, use the keyword 
+\family typewriter
+\series bold
+smith
+\family default
+\series default
+.
  Note that the data is transformed, so for smith plots you will see the
  data transformed by the function (x-1)/(x+1).
  To produce a polar plot with a smith grid but without performing the smith
- transform, use the keyword smithgrid.
+ transform, use the keyword 
+\family typewriter
+\series bold
+smithgrid
+\family default
+\series default
+.
+\end_layout
+
+\begin_layout Standard
+If you specify 
+\family typewriter
+\series bold
+plot all
+\family default
+\series default
+, all vectors (including the scale vector) are plotted versus the scale
+ vector (see commands display (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Display:-List-known"
+
+\end_inset
+
+) or setscale (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Setscale:-Set-the"
+
+\end_inset
+
+) on viweing the vectors of the current plot).
+ The command 
+\family typewriter
+\series bold
+plot ally
+\family default
+\series default
+ will not plot the scale vector, but all other 'real' y values.
+ The command 
+\family typewriter
+\series bold
+plot alli
+\family default
+\series default
+ will yield all current vectors, the command 
+\family typewriter
+\series bold
+plot allv
+\family default
+\series default
+ all voltage vectors.
 \end_layout
 
 \begin_layout Subsection
@@ -61111,7 +61263,7 @@ print [col] [line] expr ...
 \end_layout
 
 \begin_layout Standard
-Prints the vector described by the expression expr.
+Prints the vector(s) described by the expression expr.
  If the col argument is present, print the vectors named side by side.
  If line is given, the vectors are printed horizontally.
  col is the default, unless all the vectors named have a length of one,
@@ -61122,6 +61274,60 @@ Prints the vector described by the expression expr.
  Thus print col all > file prints everything in the file in SPICE2 format.
  The scale vector (time, frequency) is always in the first column unless
  the variable noprintscale is true.
+ You may use the vectors alli, allv, ally with the print command, but then
+ the scale vector will not be printed.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+set width=300
+\end_layout
+
+\begin_layout Plain Layout
+
+print all
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+set length=500
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
