@@ -1,4 +1,4 @@
-#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.4 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -52566,7 +52566,11 @@ name "sub:.MEAS"
 The .meas or .measure statement is used to analyse the output data of a tran,
  ac, or dc simulation.
  The command is executed immediately after the simulation has finished.
- .meas analysis may not be used in batch mode (
+ 
+\end_layout
+
+\begin_layout Standard
+.meas analysis may not be used in batch mode (
 \family typewriter
 \series bold
 -b
@@ -52603,7 +52607,7 @@ The .meas or .measure statement is used to analyse the output data of a tran,
 \begin_layout Standard
 
 \family typewriter
-ngspice inputfile.
+ngspice inputfile .
 \end_layout
 
 \begin_layout Standard
@@ -52679,6 +52683,437 @@ and start ngspice in interactive mode.
 \end_layout
 
 \begin_layout Standard
+The measure type 
+\series bold
+{DC|AC|TRAN|SP
+\series default
+} depends on the data which shall be evaluated, either originating from
+ a dc analysis, an ac analysis, a transient simulation or a spectrum from
+ the 
+\family typewriter
+spec
+\family default
+ or 
+\family typewriter
+fft
+\family default
+ commands.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+result
+\series default
+ will be a vector containing the result of the measurement.
+ 
+\series bold
+trig_variable
+\series default
+, 
+\series bold
+targ_variable
+\series default
+, and 
+\series bold
+out_variable
+\series default
+ are vectors stemming from the simulation, e.g.
+ as a voltage vector v(out).
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+VAL=val
+\series default
+ expects a real number val.
+ It may be a parameter in '' or {} expanding to a real number as well.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+TD=td
+\series default
+ and 
+\series bold
+AT=time
+\series default
+ expect a time value.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+CROSS=#
+\series default
+ requires an interger number #.
+ 
+\series bold
+CROSS=LAST
+\series default
+ is possible as well.
+ The same is requested by 
+\series bold
+RISE
+\series default
+ and 
+\series bold
+FALL
+\series default
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 1:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN|SP} result TRIG trig_variable VAL=val <TD=td> <CROSS=#
+ | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST> <TRIG AT=time> TARG
+ targ_variable VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST>
+ <FALL=#|FALL=LAST> <TRIG AT=time>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 2:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN|SP} result WHEN out_variable=val<TD=td> <FROM=val> <TO=val>
+ <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 3:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN|SP} result WHEN out_variable=out_variable2  <TD=td>
+ <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST
+>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 4:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN|SP} result FIND out_variable WHEN out_variable2=val
+ <TD=td> <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|F
+ALL=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 5:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN|SP} result FIND out_variable WHEN out_variable2=out_variable
+3  <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 6:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN|SP} result FIND out_variable AT=val <FROM=val> <TO=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 7:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN|SP} result {AVG|MIN|MAX|PP|RMS|MIN_AT|MAX_AT} out_variable
+ <TD=td> <FROM=val> <TO=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 8:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN|SP} result INTEG<RAL> out_variable <TD=td> <FROM=val>
+ <TO=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 \begin_inset Box Frameless
 position "t"
 hor_pos "c"
@@ -52703,10 +53138,7 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN} result TRIG trig_variable VAL=val <TD=td> <CROSS=#
- | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST> <TRIG AT=time> TARG
- targ_variable VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST>
- <FALL=#|FALL=LAST> <TRIG AT=time>
+.MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE> out_variable AT=val
 \end_layout
 
 \begin_layout Plain Layout
@@ -52715,85 +53147,7 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN} result WHEN out_variable=val<TD=td> <FROM=val> <TO=val>
- <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result WHEN out_variable=out_variable2  <TD=td> <FROM=val>
- <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result FIND out_variable WHEN out_variable2=val <TD=td>
- <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST
->
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result FIND out_variable WHEN out_variable2=out_variable3
-  <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result FIND out_variable AT=val <FROM=val> <TO=val>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result {AVG|MIN|MAX|PP|RMS} out_variable <TD=td> <FROM=val>
- <TO=val>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result INTEG<RAL> out_variable <TD=td> <FROM=val> <TO=val>
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable AT=val
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable WHEN out_variable2=val
+.MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE> out_variable WHEN out_variable2=val
     + <TD=td> 
 \end_layout
 
@@ -52808,7 +53162,7 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN} result DERIV<ATIVE> out_variable 
+.MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE> out_variable 
 \end_layout
 
 \begin_layout Plain Layout
@@ -52843,7 +53197,7 @@ status open
 \begin_layout Standard
 
 \family typewriter
-.MEASURE {DC|AC|TRAN} result DERIV<ATIVE>
+.MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE>
 \family default
  ...
  is not yet available.
