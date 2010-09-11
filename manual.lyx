@@ -1,4 +1,4 @@
-#LyX 1.6.4 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -60311,15 +60311,13 @@ plot5
 \end_layout
 
 \begin_layout Subsection
-Help: Print summaries of Ngspice commandsinput vector, see command above)
- containing the transformed data.
- 
+Help: Print summaries of Ngspice commands 
 \end_layout
 
 \begin_layout Standard
 Prints help.
- This help information, however, is spice3f5-like, not updated and thus
- outdated.
+ This help information, however, is spice3f5-like, stemming from 1991 and
+ thus is outdated.
  If the argument 
 \family typewriter
 \series bold
@@ -60330,7 +60328,11 @@ all
  printed.
  If commands are given, descriptions of those commands are printed.
  Otherwise help for only a few major commands is printed.
- On Windows this command is no longer available.
+ On Windows this 
+\series bold
+help
+\series default
+ command is no longer available.
  Spice3f5 compatible help may be found at 
 \begin_inset CommandInset href
 LatexCommand href
