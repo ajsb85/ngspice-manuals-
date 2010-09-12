@@ -1,4 +1,4 @@
-#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.4 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -52600,14 +52600,7 @@ The .meas or .measure statement is used to analyse the output data of a tran,
 .print
 \family default
  command.
- A better alternative may be to start ngspice in interactive mode, e.g.
- by running the command 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-ngspice inputfile .
+ A better alternative may be to start ngspice in interactive mode.
 \end_layout
 
 \begin_layout Standard
@@ -52643,12 +52636,37 @@ status open
 
 \begin_layout Plain Layout
 
+*input file
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 1ns 1000ns
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+*********************************
+\end_layout
+
+\begin_layout Plain Layout
+
 .control
 \end_layout
 
 \begin_layout Plain Layout
 
-tran 1ns 1000ns
+run
 \end_layout
 
 \begin_layout Plain Layout
@@ -52659,6 +52677,16 @@ write outputfile data
 \begin_layout Plain Layout
 
 .endc
+\end_layout
+
+\begin_layout Plain Layout
+
+*********************************
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
 \end_layout
 
 \end_inset
@@ -52672,7 +52700,16 @@ write outputfile data
 \end_layout
 
 \begin_layout Standard
-and start ngspice in interactive mode.
+and start ngspice in interactive mode, e.g.
+ by running the command 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice inputfile 
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -52687,7 +52724,7 @@ The measure type
 \series bold
 {DC|AC|TRAN|SP
 \series default
-} depends on the data which shall be evaluated, either originating from
+} depends on the data which are to be evaluated, either originating from
  a dc analysis, an ac analysis, a transient simulation or a spectrum from
  the 
 \family typewriter
@@ -52719,7 +52756,7 @@ targ_variable
 out_variable
 \series default
  are vectors stemming from the simulation, e.g.
- as a voltage vector v(out).
+ a voltage vector v(out).
 \end_layout
 
 \begin_layout Standard
@@ -52728,7 +52765,7 @@ out_variable
 VAL=val
 \series default
  expects a real number val.
- It may be a parameter in '' or {} expanding to a real number as well.
+ It may be as well a parameter in '' or {} expanding to a real number.
 \end_layout
 
 \begin_layout Standard
@@ -52749,13 +52786,13 @@ AT=time
 \series bold
 CROSS=#
 \series default
- requires an interger number #.
+ requires an integer number #.
  
 \series bold
 CROSS=LAST
 \series default
  is possible as well.
- The same is requested by 
+ The same is expected by 
 \series bold
 RISE
 \series default
@@ -52764,6 +52801,143 @@ RISE
 FALL
 \series default
 .
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+result
+\series default
+ may be used in a following .measure statement as 
+\series bold
+val
+\series default
+ or 
+\series bold
+time
+\series default
+.
+\end_layout
+
+\begin_layout Standard
+In the following lines you will get some explanation on the .measure commands.
+ A simple simulation file with two sines of different frequencies may serve
+ as an example:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 1:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+File: simple-meas-tran.sp
+\end_layout
+
+\begin_layout Plain Layout
+
+* Simple .measurement examples
+\end_layout
+
+\begin_layout Plain Layout
+
+* transient simulation of two sine signals with different frequencies
+\end_layout
+
+\begin_layout Plain Layout
+
+vac1 1 0 DC 0 sin(0 1 1k 0 0)
+\end_layout
+
+\begin_layout Plain Layout
+
+vac2 2 0 DC 0 sin(0 1.2 0.9k 0 0)
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 10u 5m
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.measure tran ...
+ $ for the different inputs see below!
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(1) v(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+After given the general syntax of the .measurement statement, some examples
+ may be posted, referring to the input file given above.
+\end_layout
+
+\begin_layout Standard
+.measure according to general form 1 measures the difference in dc voltage,
+ frequency or time between two points selected from one or two output vectors.
+ Measurements start after a delay time td.
 \end_layout
 
 \begin_layout Standard
@@ -52792,9 +52966,9 @@ status open
 \begin_layout Plain Layout
 
 .MEASURE {DC|AC|TRAN|SP} result TRIG trig_variable VAL=val <TD=td> <CROSS=#
- | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST> <TRIG AT=time> TARG
- targ_variable VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST>
- <FALL=#|FALL=LAST> <TRIG AT=time>
+ | CROSS=LAST> <RISE=# | RISE=LAST> <FALL=# | FALL=LAST> <TRIG AT=time>
+ TARG targ_variable VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=# | RISE=LAST>
+ <FALL=# | FALL=LAST> <TARG AT=time>
 \end_layout
 
 \begin_layout Plain Layout
@@ -52809,6 +52983,132 @@ status open
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Measure statement example (for use in the input file given above):
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran tdiff TRIG v(1) VAL=0.5 RISE=1 TARG v(1) VAL=0.5 RISE=2
+\end_layout
+
+\begin_layout Standard
+measures the time difference between v(1) reaching 0.5V for the first time
+ on its first rising slope (TRIG) versus reaching 0.5 V again on its second
+ rising slope (TARG).
+ I.e.
+ it measures the signal period.
+ 
+\end_layout
+
+\begin_layout Standard
+Output:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+tdiff = 1.000000e-003 targ= 1.083343e-003 trig= 8.334295e-005
+\end_layout
+
+\begin_layout Standard
+Measure statement example:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran tdiff TRIG v(1) VAL=0.5 RISE=1 TARG v(1) VAL=0.5 RISE=3
+\end_layout
+
+\begin_layout Standard
+measures the time difference between v(1) reaching 0.5V for the first time
+ on its rising slope versus reaching 0.5 on its rising slope for the third
+ time (i.e.
+ two periods).
+ 
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran tdiff TRIG v(1) VAL=0.5 RISE=1 TARG v(1) VAL=0.5 FALL=1
+\end_layout
+
+\begin_layout Standard
+measures the time difference between v(1) reaching 0.5V for the first time
+ on its rising slope versus reaching 0.5 V on its first falling slope.
+ 
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran tdiff TRIG v(1) VAL=0 FALL=3 TARG v(2) VAL=0 FALL=3
+\end_layout
+
+\begin_layout Standard
+measures the time difference between v(1) reaching 0V its third falling
+ slope versus v(2) reaching 0 V on its third falling slope.
+ 
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran tdiff TRIG v(1) VAL=-0.6 CROSS=1 TARG v(2) VAL=-0.8 CROSS=1
+\end_layout
+
+\begin_layout Standard
+measures the time difference between v(1) crossing -0.6V for the first time
+ (any slope) versus v(2) crossing -0.8 V for the first time (any slope).
+ 
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran tdiff TRIG AT=1m TARG v(2) VAL=-0.8 CROSS=3
+\end_layout
+
+\begin_layout Standard
+measures the time difference between the time point 1ms versus v(2) crossing
+ -0.8 V for the third time (any slope).
+ 
+\end_layout
+
+\begin_layout Standard
+The 
+\series bold
+FIND
+\series default
+ and 
+\series bold
+WHEN
+\series default
+ functions allow to measure any dependent or independent time, frequency,
+ or dc parameter, when two signals cross each other or cross a given value.
+ Measurements start after a delay TD and may be restricted to a range between
+ FROM and TO.
 \end_layout
 
 \begin_layout Standard
@@ -52836,8 +53136,8 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result WHEN out_variable=val<TD=td> <FROM=val> <TO=val>
- <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+.MEASURE {DC|AC|TRAN|SP} result WHEN out_variable=val <TD=td> <FROM=val>
+ <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
 \end_layout
 
 \begin_layout Plain Layout
