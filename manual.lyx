@@ -1,4 +1,4 @@
-#LyX 1.6.4 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -157,11 +157,6 @@ This manual is a work in progress.
 
 \begin_layout Subsection*
 To Do
-\end_layout
-
-\begin_layout Enumerate
-.measure chapt.
- 16.3.10
 \end_layout
 
 \begin_layout Enumerate
@@ -52806,23 +52801,51 @@ FALL
 \begin_layout Standard
 
 \series bold
-result
-\series default
- may be used in a following .measure statement as 
+*
+\end_layout
+
+\begin_layout Standard
+
 \series bold
-val
-\series default
- or 
+************
+\end_layout
+
+\begin_layout Standard
+
 \series bold
-time
-\series default
-.
+Be careful because not all of the .measure commands have been implemented
+ so far!
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+'out_variable=out_variable2' is missing for WHEN and FIND
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+'deriv' is missing
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+************
+\end_layout
+
+\begin_layout Standard
+*
 \end_layout
 
 \begin_layout Standard
 In the following lines you will get some explanation on the .measure commands.
  A simple simulation file with two sines of different frequencies may serve
- as an example:
+ as an example.
+ The transient simulation delivers time as the independent variable and
+ two voltages as output (dependent variables).
+ 
 \end_layout
 
 \begin_layout Standard
@@ -52839,7 +52862,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-General form 1:
+Input file:
 \end_layout
 
 \begin_layout Plain Layout
@@ -52930,14 +52953,18 @@ plot v(1) v(2)
 \end_layout
 
 \begin_layout Standard
-After given the general syntax of the .measurement statement, some examples
- may be posted, referring to the input file given above.
+After displaying the general syntax of the .measurement statement, some examples
+ are posted, referring to the input file given above.
 \end_layout
 
 \begin_layout Standard
 .measure according to general form 1 measures the difference in dc voltage,
  frequency or time between two points selected from one or two output vectors.
+ The current examples all are using transient simulation.
  Measurements start after a delay time td.
+ If you run other examples with ac simulation or spectrum analysis, time
+ may be replaced by frequency, after a dc simulation the independent variable
+ may become a voltage or current.
 \end_layout
 
 \begin_layout Standard
@@ -52996,7 +53023,7 @@ Measure statement example (for use in the input file given above):
 \end_layout
 
 \begin_layout Standard
-measures the time difference between v(1) reaching 0.5V for the first time
+measures the time difference between v(1) reaching 0.5 V for the first time
  on its first rising slope (TRIG) versus reaching 0.5 V again on its second
  rising slope (TARG).
  I.e.
@@ -53025,8 +53052,8 @@ Measure statement example:
 \end_layout
 
 \begin_layout Standard
-measures the time difference between v(1) reaching 0.5V for the first time
- on its rising slope versus reaching 0.5 on its rising slope for the third
+measures the time difference between v(1) reaching 0.5 V for the first time
+ on its rising slope versus reaching 0.5 V on its rising slope for the third
  time (i.e.
  two periods).
  
@@ -53075,7 +53102,7 @@ Measure statement:
 \end_layout
 
 \begin_layout Standard
-measures the time difference between v(1) crossing -0.6V for the first time
+measures the time difference between v(1) crossing -0.6 V for the first time
  (any slope) versus v(2) crossing -0.8 V for the first time (any slope).
  
 \end_layout
@@ -53091,8 +53118,8 @@ Measure statement:
 \end_layout
 
 \begin_layout Standard
-measures the time difference between the time point 1ms versus v(2) crossing
- -0.8 V for the third time (any slope).
+measures the time difference between the time point 1ms versus the time
+ when v(2) crosses -0.8 V for the third time (any slope).
  
 \end_layout
 
@@ -53106,7 +53133,8 @@ FIND
 WHEN
 \series default
  functions allow to measure any dependent or independent time, frequency,
- or dc parameter, when two signals cross each other or cross a given value.
+ or dc parameter, when two signals cross each other or a signal crosses
+ a given value.
  Measurements start after a delay TD and may be restricted to a range between
  FROM and TO.
 \end_layout
@@ -53137,7 +53165,7 @@ status open
 \begin_layout Plain Layout
 
 .MEASURE {DC|AC|TRAN|SP} result WHEN out_variable=val <TD=td> <FROM=val>
- <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+ <TO=val> <CROSS=# | CROSS=LAST> <RISE=# | RISE=LAST> <FALL=# | FALL=LAST>
 \end_layout
 
 \begin_layout Plain Layout
@@ -53152,6 +53180,21 @@ status open
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran teval WHEN v(2)=0.7 CROSS=LAST
+\end_layout
+
+\begin_layout Standard
+measures the time point when v(2) crosses 0.7 V for the last time (any slope).
+ 
 \end_layout
 
 \begin_layout Standard
@@ -53180,8 +53223,8 @@ status open
 \begin_layout Plain Layout
 
 .MEASURE {DC|AC|TRAN|SP} result WHEN out_variable=out_variable2  <TD=td>
- <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST
->
+ <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=# | RISE=LAST> <FALL=#
+ | FALL=LAST>
 \end_layout
 
 \begin_layout Plain Layout
@@ -53196,6 +53239,26 @@ status open
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran teval WHEN v(2)=v(1) RISE=LAST
+\end_layout
+
+\begin_layout Standard
+measures the time point when v(2) and v(1) are equal, v(2) rising for the
+ last time.
+
+\series bold
+ <-- FIXME: Not yet implemented!
+\series default
+ 
 \end_layout
 
 \begin_layout Standard
@@ -53224,8 +53287,8 @@ status open
 \begin_layout Plain Layout
 
 .MEASURE {DC|AC|TRAN|SP} result FIND out_variable WHEN out_variable2=val
- <TD=td> <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|F
-ALL=LAST>
+ <TD=td> <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=# | RISE=LAST>
+ <FALL=# | FALL=LAST>
 \end_layout
 
 \begin_layout Plain Layout
@@ -53240,6 +53303,24 @@ ALL=LAST>
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran yeval FIND v(2) WHEN v(1)=-0.4 FALL=LAST
+\end_layout
+
+\begin_layout Standard
+returns the dependent (y) variable drawn from v(2) at the time point when
+ v(1) equals a value of -0.4, v(2) falling for the last time.
+
+\series bold
+ <-- FIXME: Not yet implemented! 
 \end_layout
 
 \begin_layout Standard
@@ -53286,6 +53367,12 @@ status open
 \end_layout
 
 \begin_layout Standard
+
+\series bold
+<-- FIXME: Not yet implemented! 
+\end_layout
+
+\begin_layout Standard
 \begin_inset Box Frameless
 position "t"
 hor_pos "c"
@@ -53310,7 +53397,7 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result FIND out_variable AT=val <FROM=val> <TO=val>
+.MEASURE {DC|AC|TRAN|SP} result FIND out_variable AT=val
 \end_layout
 
 \begin_layout Plain Layout
@@ -53325,6 +53412,21 @@ status open
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran yeval FIND v(2) AT=2m
+\end_layout
+
+\begin_layout Standard
+returns the dependent (y) variable drawn from v(2) at the time point 2 ms
+ (given by AT=time).
 \end_layout
 
 \begin_layout Standard
@@ -53371,6 +53473,65 @@ status open
 \end_layout
 
 \begin_layout Standard
+Measure statements:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran ymax MAX v(2) from=2m to=3m
+\end_layout
+
+\begin_layout Standard
+returns the maximum value of v(2) inside the time interval between 2 ms
+ and 3 ms.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran tymax MAX_AT v(2) from=2m to=3m
+\end_layout
+
+\begin_layout Standard
+returns the time point of the maximum value of v(2) inside the time interval
+ between 2 ms and 3 ms.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran ypp PP v(1) from=2m to=4m
+\end_layout
+
+\begin_layout Standard
+returns the peak to peak value of v(1) inside the time interval between
+ 2 ms and 4 ms.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran yrms RMS v(1) from=2m to=4m
+\end_layout
+
+\begin_layout Standard
+returns the root mean square value of v(1) inside the time interval between
+ 2 ms and 4 ms.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran yavg AVG v(1) from=2m to=4m
+\end_layout
+
+\begin_layout Standard
+returns the average value of v(1) inside the time interval between 2 ms
+ and 4 ms.
+\end_layout
+
+\begin_layout Standard
 \begin_inset Box Frameless
 position "t"
 hor_pos "c"
@@ -53411,6 +53572,203 @@ status open
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran yint INTEG v(2) from=2m to=3m
+\end_layout
+
+\begin_layout Standard
+returns the area under v(2) inside the time interval between 2 ms and 3
+ ms.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 9:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN|SP} result  param='expression'
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.param fval=5
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran yadd param='fval + 7'
+\end_layout
+
+\begin_layout Standard
+will evaluate the given expression fval + 7 and return the value 12.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.param vout_diff=50k 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.meas tran bw_chk param='(vout_diff < 100k) ? 1 : 0'
+\end_layout
+
+\begin_layout Standard
+will evaluate the given ternary function and return the value 1.
+\end_layout
+
+\begin_layout Standard
+'Expression' is evaluated according to the rules given in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+ during start up of ngspice.
+ Thus it may not contain vectors like v(10), e.g.
+ anything resulting from a simulation.
+\end_layout
+
+\begin_layout Standard
+The 
+\family typewriter
+\series bold
+par('expression')
+\family default
+\series default
+ option (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:par('expression'):-Algebraic-expressions"
+
+\end_inset
+
+) allows to use algebraic expressions in the 
+\family typewriter
+.measure
+\family default
+ lines.
+ Every out_variable may be replaced by par('expression') within the general
+ forms 1-9 described above.
+ Internally par('expression') will be substituted by a vector according
+ to the rules of the B source (chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+).
+ A typical example of the general form is shown below:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form 10:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "breaklines=true"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MEASURE {DC|AC|TRAN|SP} result  FIND par('expression') AT=val
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Measure statement:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran vtest find par('(v(2)*v(1))') AT=2.3m
+\end_layout
+
+\begin_layout Standard
+will return the product of the two voltages at timne point 2.3 ms.
 \end_layout
 
 \begin_layout Standard
@@ -53497,10 +53855,18 @@ status open
 \begin_layout Standard
 
 \family typewriter
+\series bold
 .MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE>
 \family default
  ...
  is not yet available.
+\end_layout
+
+\begin_layout Standard
+Some other examples, also showing the use of parameters, are given below.
+ Corresponding demonstration input files are distributed with ngspice in
+ folder /examples/measure.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -53517,7 +53883,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Examples:
+Other examples:
 \end_layout
 
 \begin_layout Plain Layout
@@ -53679,27 +54045,6 @@ status open
 \end_inset
 
 
-\end_layout
-
-\begin_layout Standard
-The 
-\family typewriter
-\series bold
-par('expression')
-\family default
-\series default
- option (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:par('expression'):-Algebraic-expressions"
-
-\end_inset
-
-) allows to use algebraic expressions in the 
-\family typewriter
-.measure
-\family default
- lines.
 \end_layout
 
 \begin_layout Section
@@ -54541,7 +54886,7 @@ status open
 
 \begin_layout Plain Layout
 
-.measure dc vih find v(1) when par('(v(4)-v(2))/0.01')=-1 cross=2
+.measure tran vtest find par('(v(2)*v(1))') AT=2.3m
 \end_layout
 
 \begin_layout Plain Layout
