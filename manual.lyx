@@ -56261,6 +56261,32 @@ set filetype=ascii
 set ngbehavior=all.
 \end_layout
 
+\begin_layout Standard
+If the standard path for the libraries (see standard spinit above or 
+\family typewriter
+/usr/local/lib/spice
+\family default
+ under CYGWIN and LINUX) is not adeaquate, you may add for eaxample the
+ ./configure options 
+\family typewriter
+--prefix=/usr --libdir=/usr/lib64 
+\family default
+to set the codemodel search path to 
+\family typewriter
+/usr/lib64/spice
+\family default
+.
+ Besides the standard 
+\family typewriter
+lib
+\family default
+ only 
+\family typewriter
+lib64
+\family default
+ is aknowledged.
+\end_layout
+
 \begin_layout Section
 User defined configuration file .spiceinit
 \end_layout
@@ -57131,8 +57157,15 @@ make install
 \end_layout
 
 \begin_layout Standard
-The same has been tested under MS Windows with Cygwin and Mingw as well
- and delivers similar results.
+The same has been tested under MS Windows with 
+\series bold
+CYGWIN
+\series default
+ and 
+\series bold
+MINGW
+\series default
+ as well and delivers similar results.
 \end_layout
 
 \begin_layout Standard
@@ -93055,7 +93088,7 @@ Basic Install
 \end_layout
 
 \begin_layout Standard
-This covers installation from a tarball (for example ngspice-rework-20.tgz,
+This covers installation from a tarball (for example ngspice-rework-22.tgz,
  to be found at http://sourceforge.net/projects/ngspice/files/).
  After downloading the tar ball to a local directory unpack it using:
 \end_layout
@@ -93063,7 +93096,7 @@ This covers installation from a tarball (for example ngspice-rework-20.tgz,
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-rework-20.tgz 
+$ tar -zxvf ngspice-rework-22.tgz 
 \end_layout
 
 \begin_layout Standard
@@ -93150,9 +93183,18 @@ The following sections provide some guidance and descriptions for many,
 \series default
  ADMS is an experimental model compiler that translates Verilog-A compact
  models into C code that can be compiled into ngspice.
- This is (as of rework.18 )still experimental and not completely working.
- If you want to use it, please refer to the ADMS section on ngspice web
- site.
+ This is still experimental, but working with some limitations to the models
+ (e.g.
+ no noise models).
+ If you want to use it, please refer to the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ADMS section"
+target "http://ngspice.sourceforge.net/admshowto.html"
+
+\end_inset
+
+ on ngspice web site .
 \end_layout
 
 \begin_layout Standard
@@ -93176,8 +93218,24 @@ The following sections provide some guidance and descriptions for many,
 \series default
  Enable NDEV interface, (experimental) A TCP/IP interface to external device
  simulator such as GSS.
- For more information, please visit the homepage of GSS at http://gss-tcad.source
-forge.net --enable-newpred Enable the NEWPRED symbol in the code.
+ For more information, please visit the homepage of GSS at 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://gss-tcad.sourceforge.net"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-newpred 
+\family default
+\series default
+Enable the NEWPRED symbol in the code.
 \end_layout
 
 \begin_layout Standard
@@ -93189,7 +93247,21 @@ forge.net --enable-newpred Enable the NEWPRED symbol in the code.
 \series default
  Enable XSpice enhancements, (experimental) A mixed signal simulator built
  upon spice3 with codemodel dynamic loading support.
- See src/xspice/README for details.
+ See chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Behavioral-Modeling"
+
+\end_inset
+
+ and section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "par:XSPICE-Software-User's"
+
+\end_inset
+
+ for details.
  
 \end_layout
 
@@ -93201,8 +93273,15 @@ forge.net --enable-newpred Enable the NEWPRED symbol in the code.
 \family default
 \series default
  Enables the use of the BSD editline library (libedit).
- See http://www.thrysoee.dk/editline/ This is preferred over GNU readline
- due to licensing issues.
+ See 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.thrysoee.dk/editline/"
+
+\end_inset
+
+.
+ This is preferred over GNU readline due to licensing issues.
 \end_layout
 
 \begin_layout Standard
@@ -93226,6 +93305,26 @@ forge.net --enable-newpred Enable the NEWPRED symbol in the code.
 \series default
  When configured with this option the tcl module "tclspice" is compiled
  and installed instead of plain ngspice.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-openmp
+\family default
+\series default
+ Compile ngspice for multi-core processors.
+ Parallelization is done by OpenMP (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-on-multi-core"
+
+\end_inset
+
+).
+ 
 \end_layout
 
 \begin_layout Standard
@@ -93366,26 +93465,6 @@ The following options are seldom used today, not tested, some may even no
 \series default
  Compile the Xgraph plotting program.
  Xgraph is a plotting package for X11 and was once very popular.
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-openmp
-\family default
-\series default
- Compile ngspice for multi-core processors.
- Parallelization is done by OpenMP (see chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Ngspice-on-multi-core"
-
-\end_inset
-
-).
  
 \end_layout
 
@@ -94006,7 +94085,14 @@ $ make install
 \end_layout
 
 \begin_layout Standard
-MINGW and MSYS can be downloaded from http://www.mingw.org/.
+MINGW and MSYS can be downloaded from 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.mingw.org/"
+
+\end_inset
+
+.
  The making of the code models *.cm for XSpice requires installation of BISON
  and FLEX to MSYS.
  A typical installation was tested with: bison-2.0-MSYS.tar.gz flex-2.5.4a-1-bin.zip
@@ -94014,19 +94100,152 @@ MINGW and MSYS can be downloaded from http://www.mingw.org/.
 \end_layout
 
 \begin_layout Standard
-Bison 2.0 is now superseeded by newer releases (Bison 2.3, see http://sourceforge.n
-et/project/showfiles.php?group_id=2435&package_id=67879)
+Bison 2.0 is now superseeded by newer releases (Bison 2.3, see 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://sourceforge.net/project/showfiles.php?group_id=2435&package_id=67879"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Standard
-The last three are from http://sourceforge.net/project/showfiles.php?group_id=2361
-7.
+The last three are from
+\begin_inset CommandInset href
+LatexCommand href
+target " http://sourceforge.net/project/showfiles.php?group_id=23617"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
-You may also look at http://www.mingw.org/wiki/HOWTO_Install_the_MinGW_GCC_Compile
-r_Suite http://www.mingw.org/wiki/MSYS http://www.mingw.org/wiki/HOWTO_Create_an_MSY
-S_Build_Environment.
+You may also look at 
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.mingw.org/wiki/HOWTO_Install_the_MinGW_GCC_Compiler_Suite"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.mingw.org/wiki/MSYS "
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.mingw.org/wiki/HOWTO_Create_an_MSYS_Build_Environment."
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+64 Bit executables with MINGW-w64
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Procedure:
+\end_layout
+
+\begin_layout Standard
+Install MSYS, plus bison, flex, auto tools, perl, libiconv, libintl
+\end_layout
+
+\begin_layout Standard
+Install MINGW-w64, activate OpenMP support
+\end_layout
+
+\begin_layout Standard
+See either 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://mingw-w64.sourceforge.net/"
+
+\end_inset
+
+ or 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://tdm-gcc.tdragon.net/"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+(allows to generate both 32 or 64 bit executables by setting flag -m32 or
+ -m64)
+\end_layout
+
+\begin_layout Standard
+Set path to compiler in msys/xx/etc/fstab (e.g.
+ c:/MinGW64 /mingw)
+\end_layout
+
+\begin_layout Standard
+Start compiling with
+\end_layout
+
+\begin_layout Standard
+'./compile_min.sh' or './compile_min.sh 64'
+\end_layout
+
+\begin_layout Standard
+Options used in the script:
+\end_layout
+
+\begin_layout Standard
+--adms and --enable-adms will install extra HICUM, EKV and MEXTRAM models
+ via the adms interface.
+\end_layout
+
+\begin_layout Standard
+CIDER, XSPICE, and OpenMP may be selected at will.
+\end_layout
+
+\begin_layout Standard
+--disable-debug will give O2 optimization (versus O0 for debug) and removes
+ all debugging info.
+\end_layout
+
+\begin_layout Standard
+The install script will copy all files to C:
+\backslash
+Spice or C:
+\backslash
+Spice64, the code models for XSPICE will be stored in C:
+\backslash
+Spice
+\backslash
+lib
+\backslash
+spice or C:
+\backslash
+Spice64
+\backslash
+lib
+\backslash
+spice respectively.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -94034,21 +94253,24 @@ make ngspice with MS Visual Studio 2008
 \end_layout
 
 \begin_layout Standard
-ngspice may now be compiled with MS Visual Studio 2008.
+ngspice may be compiled with MS Visual Studio 2008.
+ Support for MS Visual Studio 2010 is not yet available.
+ 
 \end_layout
 
 \begin_layout Standard
 CIDER and XSPICE are included, but the code models for XSPICE (*.cm) are
  not (yet) made.
- You may however use the code models created with MINGW (which in fact are
- dlls), as e.g.
+ You may however use the code models (which in fact are dlls) created with
+ MINGW, as e.g.
  found in the ngspice binary distribution.
  There is currently no installation procedure provided, you may however
  install the executable manually as described in the installation tree below.
  The directory (visualc) with its files vngspice.sln (project starter) and
  vngspice.vcproj (project contents) allows to compile and link ngspice with
  MS Visual Studio 2008.
- The project is probably not compatible with Visual Studio 2005.
+ The project is probably not compatible with Visual Studio 2005 and not
+ yet with 2010.
 \end_layout
 
 \begin_layout Standard
@@ -94062,8 +94284,26 @@ CIDER and XSPICE are included, but the code models for XSPICE (*.cm) are
 \begin_layout Standard
 Install Microsoft Visual Studio 2008 C++ .
  The MS VS 2008 C++ Express Edition (which is available at no cost from
- http://www.microsoft.com/express/product/default.aspx) is adequate.
  
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.microsoft.com/express/product/default.aspx"
+
+\end_inset
+
+) is adequate, if you do not wish to have OpenMP or 64 bit support.
+ So the express edition will allow a 32 bit Release and a Debug version
+ of ngspice, using the Win32 flag.
+ In addition you may select a console version without graphics interface.
+ The professional edition will ofer Release and Debug and Console also for
+ 64 bit (flag x64), as well as an OpenMP variant for 32 or 64 bit.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Procedure:
 \end_layout
 
 \begin_layout Standard
