@@ -4396,6 +4396,26 @@ status open
 .param pippo=5
 \end_layout
 
+\begin_layout Plain Layout
+
+.param pp=6
+\end_layout
+
+\begin_layout Plain Layout
+
+.param pippp={pippo + pp}
+\end_layout
+
+\begin_layout Plain Layout
+
+.param p={pp}
+\end_layout
+
+\begin_layout Plain Layout
+
+.param pap='pp+p'
+\end_layout
+
 \end_inset
 
 
@@ -4415,7 +4435,16 @@ This line assigns numerical values to identifiers.
 \family default
  lines inside subcircuits are copied per call, like any other line.
  All assignments are executed sequentially through the expanded circuit.
- Before its first use, a name must have been assigned a value.
+ Before its first use, a parameter name must have been assigned a value.
+ Expression defining a parameter have to be put into braces 
+\family typewriter
+{p+p2}
+\family default
+, alternatively into single quotes 
+\family typewriter
+'p+p2'
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -4451,7 +4480,7 @@ status open
 
 \end_inset
 
-wattmeter
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -4470,7 +4499,15 @@ These are allowed in
 \family default
  lines and in device lines.
  A spice number is a floating point number with an optional scaling suffix,
- immediately glued to the numeric tokens (see below).
+ immediately glued to the numeric tokens (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+).
  Brace expressions ({..}) cannot be used to parametrize node names or parts
  of names.
  All identifiers used within an 
@@ -4749,7 +4786,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Subcircui example with parameters:
+Subcircuit example with parameters:
 \end_layout
 
 \begin_layout Plain Layout
