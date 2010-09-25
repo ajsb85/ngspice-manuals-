@@ -66,11 +66,11 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 21plus
+Version 22
 \begin_inset Newline newline
 \end_inset
 
-(describes the actual status of the CVS sources)
+
 \begin_inset Newline newline
 \end_inset
 
@@ -57668,6 +57668,54 @@ R1 0 n1 1k
 
 \end_layout
 
+\begin_layout Section
+REPORTING ERRORS
+\end_layout
+
+\begin_layout Standard
+Ngspice is a complex piece of software.
+ The source code contains over 1500 files.
+ Various models and simulation procedures are provided, some of them not
+ used and tested intensively.
+ Therefore errors may be found, some still eveloving from the original spice3f5
+ code, others introduced during the ongoing code enhancements.
+\end_layout
+
+\begin_layout Standard
+If you happen to experience an error during the usage of ngspice, please
+ send a report to the development team.
+ Ngspice is hosted on sourceforge, the preferred place to post a bug report
+ is the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice bug tracker"
+target "http://sourceforge.net/tracker/?group_id=38962&atid=423915"
+
+\end_inset
+
+.
+ We would prefer to have your bug tested against the actual source code
+ available at CVS, but of course a report using the most recent ngspice
+ release is welcome! Please provide the following information with your
+ report:
+\end_layout
+
+\begin_layout Standard
+Ngspice version
+\end_layout
+
+\begin_layout Standard
+Operating system
+\end_layout
+
+\begin_layout Standard
+Small input file to reproduce the bug
+\end_layout
+
+\begin_layout Standard
+Actual output versus the expected output
+\end_layout
+
 \begin_layout Chapter
 Interactive Interpreter
 \end_layout
@@ -66124,7 +66172,7 @@ ngspice 10 -> version
 
 \begin_layout Plain Layout
 
-** ngspice-15 : Circuit level simulation program
+** ngspice-22 : Circuit level simulation program
 \end_layout
 
 \begin_layout Plain Layout
@@ -94025,7 +94073,7 @@ The procedure of compiling a distribution (for example, a tarball from the
 \begin_layout Standard
 
 \family typewriter
-$ cd ng-spice-rework-20 
+$ cd ng-spice-rework
 \end_layout
 
 \begin_layout Standard
@@ -94090,7 +94138,7 @@ However, to compile code extracted from the CVS repository the procedure
 \begin_layout Standard
 
 \family typewriter
-$ cd ng-spice-rework-20 
+$ cd ng-spice-rework
 \end_layout
 
 \begin_layout Standard
@@ -94283,6 +94331,16 @@ lib
 \backslash
 spice respectively.
  
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+A word of caution:
+\series default
+ Be aware that there might be some bugs in your 64 bit code.
+ We still have some compiler warnings about integer incompatibility (e.g.
+ interger versus size_t etc.)! We will take care of that for the next release.
 \end_layout
 
 \begin_layout Subsection
@@ -95154,7 +95212,7 @@ according to http://www.geocrawler.com/lists/3/SourceForge/6013/0/7321042/
 \begin_layout Standard
 
 \family typewriter
-$ cd ng-spice-rework-20 
+$ cd ng-spice-rework
 \end_layout
 
 \begin_layout Standard
@@ -95214,7 +95272,7 @@ make ngspice with CYGWIN and internal MINGW32 (use config.h made above)
 \begin_layout Standard
 
 \family typewriter
-$ cd ng-spice-rework-20 
+$ cd ng-spice-rework
 \end_layout
 
 \begin_layout Standard
@@ -95278,6 +95336,53 @@ $ make 2> make.err
 \begin_layout Standard
 ToDo: find appropriate presets for variables ? rewrite tests for headers
  and libs (search exclusively in mingw directories) 
+\end_layout
+
+\begin_layout Section
+REPORTING ERRORS
+\end_layout
+
+\begin_layout Standard
+Setting up ngspice is a complex task.
+ The source code contains over 1500 files.
+ ngspice should run on various oprating systems.
+ Therefore errors may be found, some still eveloving from the original spice3f5
+ code, others introduced during the ongoing code enhancements.
+\end_layout
+
+\begin_layout Standard
+If you happen to experience an error during compilation of ngspice, please
+ send a report to the development team.
+ Ngspice is hosted on sourceforge, the preferred place to post a bug report
+ is the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice bug tracker"
+target "http://sourceforge.net/tracker/?group_id=38962&atid=423915"
+
+\end_inset
+
+.
+ We would prefer to have your bug tested against the actual source code
+ available at CVS, but of course a report using the most recent ngspice
+ release is welcome! Please provide the following information with your
+ report:
+\end_layout
+
+\begin_layout Standard
+Ngspice version
+\end_layout
+
+\begin_layout Standard
+Operating system
+\end_layout
+
+\begin_layout Standard
+Small input file to reproduce the bug (if to report a runtime error)
+\end_layout
+
+\begin_layout Standard
+Actual output versus the expected output
 \end_layout
 
 \end_body
