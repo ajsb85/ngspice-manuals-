@@ -66,7 +66,11 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 22
+Version 22plus
+\begin_inset Newline newline
+\end_inset
+
+(This manual describes the actual CVS version)
 \end_layout
 
 \begin_layout Author
@@ -2671,7 +2675,7 @@ Basic lines
 \end_layout
 
 \begin_layout Subsection
-Title Line, .TITLE line
+.TITLE line
 \end_layout
 
 \begin_layout Standard
@@ -4099,7 +4103,7 @@ reference "sub:Subcircuit-parameters"
 \end_layout
 
 \begin_layout Section
-GLOBAL
+.GLOBAL
 \end_layout
 
 \begin_layout Standard
@@ -4165,7 +4169,7 @@ t blocks independently from any circuit hierarchy.
 \end_layout
 
 \begin_layout Section
-INCLUDE
+.INCLUDE
 \end_layout
 
 \begin_layout Standard
@@ -4245,7 +4249,7 @@ There is no restriction on the file name imposed by ngspice beyond those
 \end_layout
 
 \begin_layout Section
-LIB
+.LIB
 \end_layout
 
 \begin_layout Standard
@@ -4323,7 +4327,7 @@ libname
 \end_layout
 
 \begin_layout Section
-Parametric netlists
+.PARAM Parametric netlists
 \end_layout
 
 \begin_layout Standard
@@ -6338,7 +6342,7 @@ name "sec:func"
 
 \end_inset
 
-func
+.func
 \end_layout
 
 \begin_layout Standard
@@ -42453,7 +42457,7 @@ A note should be made with respect to the use of hybrid models for other
  than simple digital-to-analog and analog-to-digital translations.
  The hybrid models represented in this section address that specific need,
  but in the development of user-defined nodes you may find a need to translate
- not only betweem digital and analog nodes, but also between real and digital,
+ not only between digital and analog nodes, but also between real and digital,
  real and int, etc.
  In most cases such translations will not need to be as involved or as detailed
  as shown in the following.
@@ -51110,6 +51114,106 @@ fstop
  source must have been specified with an ac value.
 \end_layout
 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Basic RC circuit
+\end_layout
+
+\begin_layout Plain Layout
+
+r 1 2 1.0
+\end_layout
+
+\begin_layout Plain Layout
+
+*l 1 2 1.0
+\end_layout
+
+\begin_layout Plain Layout
+
+c 2 0 1.0
+\end_layout
+
+\begin_layout Plain Layout
+
+vin 1 0  pulse (0 1) ac 1
+\end_layout
+
+\begin_layout Plain Layout
+
+.options noacct
+\end_layout
+
+\begin_layout Plain Layout
+
+.ac dec 10 .01 10
+\end_layout
+
+\begin_layout Plain Layout
+
+.plot ac  vdb(2) xlog
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In this ac (or 'small signal') analysis all non-linear devices are linearized
+ around their actual dc operating point.
+ All Ls and Cs get their imaginary value, depending on the actual frequency
+ step.
+ Each output vector will be calculated relative to the input voltage (current)
+ given by the ac value (Vin equals to 1 in the example above).
+ The resulting node voltages (and branch currents) are complex vectors.
+ Therefore you have to be careful using the plot command.
+ Especially you may use the variants of vxx(node) described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.PRINT-Lines"
+
+\end_inset
+
+ like 
+\family typewriter
+vdb(2)
+\family default
+ (see example above).
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -54179,6 +54283,12 @@ reference "cha:Model-and-Device"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.PRINT-Lines"
+
+\end_inset
+
 .PRINT Lines
 \end_layout
 
@@ -55030,9 +55140,9 @@ The syntax of
 output=par('expression')
 \family default
 \series default
- is strict, no spaces between par and (', or between ( and ', (' and ')
- both are required.
- Also there is not much error checking on your input, if there is an typo,
+ is strict, no spaces between par and (', or between ( and ' are allowed,
+ (' and ') both are required.
+ Also there is not much error checking on your input, if there is a typo,
  for example, an error may pop up at an unexpected place.
 \end_layout
 
@@ -57661,7 +57771,7 @@ R1 0 n1 1k
 \end_layout
 
 \begin_layout Section
-REPORTING ERRORS
+Reporting errors
 \end_layout
 
 \begin_layout Standard
@@ -59368,15 +59478,226 @@ ac ( DEC | OCT | LIN ) N Fstart Fstop
 \end_layout
 
 \begin_layout Standard
-Do an ac analysis.
- See chapter 
+Do an small signal ac analysis (see also chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.AC:-Small-Signal-AC"
 
 \end_inset
 
- of this manual for more details.
+) over the specified frequency range.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+DEC
+\family default
+\series default
+ decade variation, and 
+\family typewriter
+\series bold
+N
+\family default
+\series default
+ is the number of points per decade.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+OCT
+\family default
+\series default
+ stands for octave variation, and 
+\family typewriter
+\series bold
+N
+\family default
+\series default
+ is the number of points per octave.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+LIN
+\family default
+\series default
+ stands for linear variation, and 
+\family typewriter
+\series bold
+N
+\family default
+\series default
+ is the number of points.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+fstart
+\family default
+\series default
+ is the starting frequency, and 
+\family typewriter
+\series bold
+fstop
+\family default
+\series default
+ is the final frequency.
+\end_layout
+
+\begin_layout Standard
+Note that in order for this analysis to be meaningful, at least one independent
+ source must have been specified with an ac value.
+\end_layout
+
+\begin_layout Standard
+In this ac analysis all non-linear devices are linearized around their actual
+ dc operating point.
+ All Ls and Cs get their imaginary value, depending on the actual frequency
+ step.
+ Each output vector will be calculated relative to the input voltage (current)
+ given by the ac value (Iin equals to 1 in the example below).
+ The resulting node voltages (and branch currents) are complex vectors.
+ Therefore you have to be careful using the plot command.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* AC test
+\end_layout
+
+\begin_layout Plain Layout
+
+Iin 1 0 AC 1
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 1 2 100
+\end_layout
+
+\begin_layout Plain Layout
+
+L1 2 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+AC LIN 101 10 10K
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(2)       $ real part !
+\end_layout
+
+\begin_layout Plain Layout
+
+plot mag(v(2))  $ magnitude
+\end_layout
+
+\begin_layout Plain Layout
+
+plot db(v(2))   $ same as vdb(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+plot imag(v(2))
+\end_layout
+
+\begin_layout Plain Layout
+
+plot real(v(2))
+\end_layout
+
+\begin_layout Plain Layout
+
+plot phase(v(2))  $ phase in rad
+\end_layout
+
+\begin_layout Plain Layout
+
+plot 180/PI*phase(v(2)) $ phase in deg
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In addition to the plot examples given above you may use the variants of
+ vxx(node) described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.PRINT-Lines"
+
+\end_inset
+
+ like 
+\family typewriter
+vdb(2)
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -95331,7 +95652,7 @@ ToDo: find appropriate presets for variables ? rewrite tests for headers
 \end_layout
 
 \begin_layout Section
-REPORTING ERRORS
+Reporting errors
 \end_layout
 
 \begin_layout Standard
