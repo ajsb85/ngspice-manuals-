@@ -1,4 +1,4 @@
-#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.7 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -849,18 +849,9 @@ The semiconductor diode model can be used for either junction diodes or
  All the original six MOSFET models are implemented: MOS1 is described by
  a square-law I-V characteristic, MOS2 [1] is an analytical model, while
  MOS3 [1] is a semi-empirical model; MOS6 [2] is a simple analytic model
- accurate in the short channel region; MOS9, a physics based analytical
- model for electrical circuit simulation and design for analogue applications
- (
-\begin_inset CommandInset href
-LatexCommand href
-name "NXP MOS model 9 web page"
-target "http://www.nxp.com/models/mos_models/model9/index.html"
-
-\end_inset
-
-); BSIM 1 [3, 4]; BSIM2 [5] are the old BSIM (Berkeley Short-channel IGFET
- Model) models.
+ accurate in the short channel region; MOS9, is a slightly modified Level
+ 3 MOSFET model - not to confuse with Philips level 9; BSIM 1 [3, 4]; BSIM2
+ [5] are the old BSIM (Berkeley Short-channel IGFET Model) models.
  MOS2, MOS3, and BSIM include second-order effects such as channel-length
  modulation, subthreshold conduction, scattering-limited velocity saturation,
  small-size effects, and charge controlled capacitances.
@@ -34821,7 +34812,8 @@ Level 44 model (EKV) is not available in the standard distribution since
  To obtain the code please refer to the (
 \begin_inset CommandInset href
 LatexCommand href
-target "http://legwww.epfl.ch/ekv/"
+name "EKV model home page"
+target "http://ekv.epfl.ch/"
 
 \end_inset
 
@@ -49566,7 +49558,41 @@ Introduction
 \end_layout
 
 \begin_layout Standard
-To be written
+The ngspice-adms interface will implement extra HICUM level0 and level2
+ (
+\begin_inset CommandInset href
+LatexCommand href
+name "HICUM model web page"
+target "http://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html"
+
+\end_inset
+
+), MEXTRAM(
+\begin_inset CommandInset href
+LatexCommand href
+name "MEXTRAM model web page"
+target "http://mextram.ewi.tudelft.nl/"
+
+\end_inset
+
+), EKV(
+\begin_inset CommandInset href
+LatexCommand href
+name "EKV model web page"
+target "http://ekv.epfl.ch/"
+
+\end_inset
+
+) and PSP(
+\begin_inset CommandInset href
+LatexCommand href
+name "NXP MOS model 9 web page"
+target "http://www.nxp.com/models/mos_models/model9/index.html"
+
+\end_inset
+
+) models written in Verilog-A behaviour language.
+ 
 \end_layout
 
 \begin_layout Section
@@ -49574,7 +49600,7 @@ adms
 \end_layout
 
 \begin_layout Standard
-To compile Verilog-AMS compact models into ngspice-ready C models the the
+To compile Verilog-A compact models into ngspice-ready C models the the
  program admsXml is required.
  Details of this software are described in 
 \begin_inset CommandInset href
@@ -49589,15 +49615,44 @@ target "http://mot-adms.sourceforge.net"
 \end_layout
 
 \begin_layout Section
-How to generate a *.va model for ngspice
+How to integrate a Verilog-A model into ngspice
+\end_layout
+
+\begin_layout Subsection
+How to setup a *.va model for ngspice
 \end_layout
 
 \begin_layout Standard
-To be written
+The root entry for new Verilog-A models is 
+\backslash
+src
+\backslash
+spicelib
+\backslash
+devices
+\backslash
+adms.
+ Below the modelname entry the Verilog-A code should reside in folder admsva.
+ (e.g.: ng-spice-rework
+\backslash
+src
+\backslash
+spicelib
+\backslash
+devices
+\backslash
+adms
+\backslash
+ekv
+\backslash
+admsva
+\backslash
+ekv.va) The file extension is fixed to .va.
 \end_layout
 
-\begin_layout Section
-How to integrate a *.va model into ngspice
+\begin_layout Standard
+Certain files must modified to create the interface to ngspice - see the
+ guideline README.adms in the ngspice root.
 \end_layout
 
 \begin_layout Subsection
@@ -93097,7 +93152,7 @@ MOSFETs
 \end_layout
 
 \begin_layout Subsection
-MOS1 - Level 1 MOSfet model with Meyer capacitance model
+MOS1 - Level 1 MOSFET model with Meyer capacitance model
 \end_layout
 
 \begin_layout Standard
@@ -93115,7 +93170,7 @@ filename "Tables/MOS1.lyx"
 \end_layout
 
 \begin_layout Subsection
-MOS2 - Level 2 MOSfet model with Meyer capacitance model
+MOS2 - Level 2 MOSFET model with Meyer capacitance model
 \end_layout
 
 \begin_layout Standard
@@ -93133,7 +93188,7 @@ filename "Tables/MOS2.lyx"
 \end_layout
 
 \begin_layout Subsection
-MOS3 - Level 3 MOSfet model with Meyer capacitance model 
+MOS3 - Level 3 MOSFET model with Meyer capacitance model 
 \end_layout
 
 \begin_layout Standard
@@ -93151,7 +93206,7 @@ filename "Tables/MOS3.lyx"
 \end_layout
 
 \begin_layout Subsection
-MOS6 - Level 6 MOSfet model with Meyer capacitance model 
+MOS6 - Level 6 MOSFET model with Meyer capacitance model 
 \end_layout
 
 \begin_layout Standard
@@ -93169,7 +93224,7 @@ filename "Tables/MOS6.lyx"
 \end_layout
 
 \begin_layout Subsection
-MOS9 - Modified Level 3 MOSfet model 
+MOS9 - Modified Level 3 MOSFET model 
 \end_layout
 
 \begin_layout Standard
@@ -94612,8 +94667,20 @@ Options used in the script:
 \end_layout
 
 \begin_layout Standard
---adms and --enable-adms will install extra HICUM, EKV and MEXTRAM models
- via the adms interface.
+--adms and --enable-adms ADMS is an experimental model compiler that translates
+ Verilog-A compact models into C code that can be compiled into ngspice.
+ This is still experimental, but working with some limitations to the models
+ (e.g.
+ no noise models).
+ If you want to use it, please refer to the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ADMS section"
+target "http://ngspice.sourceforge.net/admshowto.html"
+
+\end_inset
+
+ on ngspice web site .
 \end_layout
 
 \begin_layout Standard
