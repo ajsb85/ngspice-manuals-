@@ -1,4 +1,4 @@
-#LyX 1.6.7 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -69768,13 +69768,31 @@ reference "sub:Altermod*:-Change-a"
  ac, tran or other.
 \end_layout
 
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Example-1"
+
+\end_inset
+
+Example 1
+\end_layout
+
 \begin_layout Standard
-The following examples is a LC band pass filter, where L and C device parameters
+The first examples is a LC band pass filter, where L and C device parameters
  will be changed 100 times.
  Each change is followed by an ac analysis.
  All graphs of output voltage versus frequency are plotted.
- The file is available in the distribuition as /examples/control_structs/MonteCa
-rlo.sp.
+ The file is available in the distribuition as /examples/Monte_Carlo/MonteCarlo.s
+p as well as from the 
+\begin_inset CommandInset href
+LatexCommand href
+name "CVS repository"
+target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rework/examples/Monte_Carlo/MonteCarlo.sp?view=log"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -70055,6 +70073,133 @@ R2 0 OUT 141
 \end_inset
 
 
+\end_layout
+
+\begin_layout Subsection
+Example 2
+\end_layout
+
+\begin_layout Standard
+A more sophisticated input file for Monte Carlo simulation is distributed
+ with the file /examples/Monte_Carlo/MCring.sp (
+\begin_inset CommandInset href
+LatexCommand href
+name "or CVS repository"
+target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rework/examples/Monte_Carlo/MC_ring.sp?view=log"
+
+\end_inset
+
+).
+ Due to its length it is not reproduced here, but some comments on its enhanceme
+nts over example 1 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Example-1"
+
+\end_inset
+
+) are presented in the following.
+\end_layout
+
+\begin_layout Standard
+A 25-stage ring oscillator is the circuit used with a transient simulation.
+ It comprises of CMOS inverters, modelled with BSIM3.
+ Several model parameters (vth, u0, tox, L, and W) shall be varied statistically
+ between each simulation run.
+ The frequency of oscillation will be measured by a fft and stored.
+ Finally a histogram of all measured frequencies will be plotted.
+ 
+\end_layout
+
+\begin_layout Standard
+The function calls to 
+\family typewriter
+sunif(0)
+\family default
+ and 
+\family typewriter
+sgauss(0)
+\family default
+ return uniformly or Gaussian distributed random numbers.
+ A function 
+\family typewriter
+unif
+\family default
+, defined by the line
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+define unif(nom, var) (nom + (nom*var) * sunif(0))
+\end_layout
+
+\begin_layout Standard
+will return a value with mean 
+\family typewriter
+nom
+\family default
+ and deviation 
+\family typewriter
+var
+\family default
+ relative to 
+\family typewriter
+nom
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+The line
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set n1vth0=@n1[vth0]
+\end_layout
+
+\begin_layout Standard
+will store the threshold voltage vth0, given by the model parameter set,
+ into a variable 
+\family typewriter
+n1vth0
+\family default
+, ready to be used by 
+\family typewriter
+unif
+\family default
+, 
+\family typewriter
+aunif
+\family default
+, 
+\family typewriter
+gauss
+\family default
+, or 
+\family typewriter
+agauss
+\family default
+ function calls.
+\end_layout
+
+\begin_layout Standard
+In the simulation loop the altermod command changes the model parameters
+ before a call to tran.
+ After the transient simulation the resulting vector is linearized, a fft
+ is calculated, and the maximum of the fft signal is measured by the 
+\family typewriter
+meas
+\family default
+ command and stored in a vector maxffts.
+ Finally the contents of the vector maxffts is plotted in a histogram.
+\end_layout
+
+\begin_layout Standard
+For more details, please have a look at the strongly commented input file
+ MCring.sp.
 \end_layout
 
 \begin_layout Section
