@@ -1,4 +1,4 @@
-#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.7 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -50624,7 +50624,8 @@ TRTOL=x resets the transient error tolerance.
  The default value is 7.0.
  This parameter is an estimate of the factor by which ngspice overestimates
  the actual truncation error.
- If XSPICE is enabled, the value is internally set to 1.0 for higher precision.
+ If XSPICE is enabled and 'A' devices included, the value is internally
+ set to 1.0 for higher precision.
  This will cost a facor of two in cpu time during transient analysis.
 \end_layout
 
@@ -56925,25 +56926,11 @@ reference "des:TRTOL"
 
 \end_inset
 
-) is set internally to 1 (insted of default 7) for higher precision.
+) is set internally to 1 (insted of default 7) for higher precision if 'A'
+ devices included in the circuit.
  This may double or even triple the cpu time needed for any transient simulation
 , because the amount of time steps and thus iteration steps is more than
  doubled.
- So, for optimum speed, and if you do not use any 
-\series bold
-a...
-
-\series default
- device nor the poly option for voltage sources in your input file, you
- may opt to 
-\series bold
-not
-\series default
- select 
-\family typewriter
---enable-xspice
-\family default
- (even if you then will miss may nice features for mixed signal simulation!).
  For MS Visual Studio compilation there is currently no simple way to exclude
  XSPICE during compilation.
  
@@ -56977,7 +56964,8 @@ reference "sec:Simulator-Variables"
 \end_inset
 
 ) to obtain standard spice3 tolerances and a speed gain of two.
- Beware however of convergence or precision issues if you use XSPICE devices.
+ Beware however of convergence or precision issues if you use XSPICE 'A'
+ devices.
 \end_layout
 
 \begin_layout Standard
