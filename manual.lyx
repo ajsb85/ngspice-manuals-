@@ -57694,7 +57694,7 @@ R1 0 n1 1k
 \end_layout
 
 \begin_layout Section
-Reporting errors
+Reporting bugs and errors
 \end_layout
 
 \begin_layout Standard
@@ -70281,9 +70281,10 @@ Touchstone® version 1
 \series default
  format file.
  The file follows the format according to The Toustone File Format Specification
-, Version 2.0, available at 
+, Version 2.0, available from 
 \begin_inset CommandInset href
 LatexCommand href
+name "here"
 target "http://www.eda.org/ibis/touchstone_ver2.0/"
 
 \end_inset
@@ -70296,17 +70297,359 @@ target "http://www.eda.org/ibis/touchstone_ver2.0/"
 S-parameter measurement basics
 \end_layout
 
+\begin_layout Standard
+S-parameters allow a two-port description not just by permutating
+\begin_inset Formula $I_{1}$
+\end_inset
+
+, 
+\begin_inset Formula $U_{1}$
+\end_inset
+
+, 
+\begin_inset Formula $I_{2}$
+\end_inset
+
+, 
+\begin_inset Formula $U_{2}$
+\end_inset
+
+, but using a superposition, leading to a power view of the port (We only
+ look at two-ports here, because multi-ports are not (yet?) implemented.).
+\end_layout
+
+\begin_layout Standard
+You may start with the effective power, being negative or positive
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+P=u\cdot i\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The value of 
+\begin_inset Formula $P$
+\end_inset
+
+ may be the difference of two real numbers, with 
+\begin_inset Formula $K$
+\end_inset
+
+ being another real number.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+ui=P=a^{2}-b^{2}=(a+b)(a-b)=(a+b)(KK^{-1})(a-b)=\left\{ K(a+b)\right\} \left\{ K^{-1}(a-b)\right\} \end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Thus you get
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+K^{-1}u=a+b\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+Ki=a-b\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+and finally
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+a=\frac{u+K^{2}i}{2K}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+b=\frac{u-K^{2}i}{2K}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Bei introducing the reference resistance 
+\begin_inset Formula $Z_{0}:=K^{2}>0$
+\end_inset
+
+ we get finally the Heaviside transformation
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+a=\frac{u+Z_{0}i}{2\sqrt{Z_{0}}},\quad b=\frac{u-Z_{0}i}{2\sqrt{Z_{0}}}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In case of our two-port we subject our variables to a Heaviside transformation
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+a_{1}=\frac{U_{1}+Z_{0}I_{1}}{2\sqrt{Z_{0}}}\quad b_{1}=\frac{U_{1}-Z_{0}I_{1}}{2\sqrt{Z_{0}}}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+a_{2}=\frac{U_{2}+Z_{0}I_{2}}{2\sqrt{Z_{0}}}\quad b_{2}=\frac{U_{2}-Z_{0}I_{2}}{2\sqrt{Z_{0}}}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The s-matrix for a two-port then is
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+\left(\begin{array}{c}
+b_{1}\\
+b_{2}\end{array}\right)=\left(\begin{array}{cc}
+s_{11} & s_{12}\\
+s_{21} & s_{22}\end{array}\right)\left(\begin{array}{c}
+a_{1}\\
+a_{2}\end{array}\right)\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Two obtain 
+\begin_inset Formula $s_{11}$
+\end_inset
+
+ we have to set 
+\begin_inset Formula $a_{2}=0$
+\end_inset
+
+.
+ This is accomplished by loading the output port exactly with the reference
+ resistance 
+\begin_inset Formula $Z_{0},$
+\end_inset
+
+ which sinks a current 
+\begin_inset Formula $I_{2}=-U_{2}/Z_{0}$
+\end_inset
+
+ from the port.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+s_{11}=\left(\frac{b_{1}}{a_{1}}\right)_{a_{2}=0}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+s_{11}=\frac{U_{1}-Z_{0}I_{1}}{U_{1}+Z_{0}I_{1}}\label{eq:}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Loading the input port from an ac source 
+\begin_inset Formula $U_{0}$
+\end_inset
+
+ via a resistor with resistance value 
+\begin_inset Formula $Z_{0}$
+\end_inset
+
+, we obtain the relation
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+U_{0}=Z_{0}I_{1}+U_{1}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Entering this into 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:"
+
+\end_inset
+
+, we get
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+s_{11}=\frac{2U_{1}-U_{0}}{U_{0}}\label{eq:-2}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+For 
+\begin_inset Formula $s_{21}$
+\end_inset
+
+ we obtain similarily
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+s_{21}=\left(\frac{b_{2}}{a_{1}}\right)_{a_{2}=0}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+s_{21}=\frac{U_{2}-Z_{0}I_{2}}{U_{1}+Z_{0}I_{1}}=\frac{2U_{2}}{U_{0}}\label{eq:-1}\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Equations 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:-2"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:-1"
+
+\end_inset
+
+ now tell us how to measure 
+\begin_inset Formula $s_{11}$
+\end_inset
+
+ and 
+\begin_inset Formula $s_{21}$
+\end_inset
+
+: Measure 
+\begin_inset Formula $U_{1}$
+\end_inset
+
+ at the input port, multiply by 2 using an E source, subtracting 
+\begin_inset Formula $U_{0}$
+\end_inset
+
+ which for simplicity is set to 1, and divide by 
+\begin_inset Formula $U_{0}$
+\end_inset
+
+.
+ At the same time measure 
+\begin_inset Formula $U_{2}$
+\end_inset
+
+ at the output port, multiply by 2 and divide by 
+\begin_inset Formula $U_{0}$
+\end_inset
+
+.
+ Biasing and measuring is done by subcircuit S_PARAM.
+ To obtain 
+\begin_inset Formula $s_{22}$
+\end_inset
+
+ and 
+\begin_inset Formula $s_{12}$
+\end_inset
+
+, you have to exchange the input and output ports of your two-port and do
+ the same measurement again.
+ This is achieved by switching resistors from low (
+\begin_inset Formula $1m\Omega$
+\end_inset
+
+) to high (
+\begin_inset Formula $1T\Omega$
+\end_inset
+
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+) and thus switching the input and output ports.
+\end_layout
+
 \begin_layout Subsection
 Usage
 \end_layout
 
 \begin_layout Standard
 Copy and then edit s-param.cir.
- 
+ You will find ths file in directory /examples/control_structs of the ngspice
+ distribution.
 \end_layout
 
 \begin_layout Standard
-The characteristic impedance for the measurements is added as a parameter
+The reference resistance (often called characteristic impedance) for the
+ measurements is added as a parameter
 \end_layout
 
 \begin_layout Standard
@@ -70368,12 +70711,12 @@ ac lin 100 2.5MEG 250MEG $ use for Tschebyschef
 
 \begin_layout Standard
 Be careful to keep both ac lines in the .control ...
- .endc section the same and only change both equally!
+ .endc section the same and only change both in equal measure!
 \end_layout
 
 \begin_layout Standard
-Select the plot commands (lin/log, smith grid) or the write to file commands
- (write, wrdata, or wrs2p) according to your needs.
+Select the plot commands (lin/log, or smith grid) or the 'write to file'
+ commands (write, wrdata, or wrs2p) according to your needs.
 \end_layout
 
 \begin_layout Standard
