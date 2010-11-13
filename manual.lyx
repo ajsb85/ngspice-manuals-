@@ -11381,6 +11381,17 @@ Switches
 \end_layout
 
 \begin_layout Standard
+Two types of switches are available: a voltage controlled switch (type SXXXXXX,
+ model SW) and a current controlled switch (type WXXXXXXX, model CSW).
+ A switching hysteresis may be defined, as well as on- and off-resistances
+ (
+\begin_inset Formula $0<R<\infty)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
 \begin_inset Box Frameless
 position "t"
 hor_pos "c"
@@ -11475,6 +11486,14 @@ Nodes 1 and 2 are the nodes between which the switch terminals are connected.
  the specified voltage source.
  The direction of positive controlling current flow is from the positive
  node, through the source, to the negative node.
+\end_layout
+
+\begin_layout Standard
+The instance parameters ON or OFF are required, when the controlling voltage
+ (current) starts inside the range of the hysteresis loop (different outputs
+ during forward vs.
+ backward voltage or current ramp).
+ Then ON or OFF detrmine the initial state of the switch.
 \end_layout
 
 \begin_layout Subsection
@@ -11587,7 +11606,7 @@ V
 \begin_inset Text
 
 \begin_layout Plain Layout
-S
+SW
 \end_layout
 
 \end_inset
@@ -11634,7 +11653,7 @@ A
 \begin_inset Text
 
 \begin_layout Plain Layout
-W
+CSW
 \end_layout
 
 \end_inset
@@ -11681,7 +11700,7 @@ V
 \begin_inset Text
 
 \begin_layout Plain Layout
-S
+SW
 \end_layout
 
 \end_inset
@@ -11728,7 +11747,7 @@ A
 \begin_inset Text
 
 \begin_layout Plain Layout
-W
+CSW
 \end_layout
 
 \end_inset
@@ -11778,7 +11797,7 @@ on resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-S,W
+SW,CSW
 \end_layout
 
 \end_inset
@@ -11849,7 +11868,7 @@ status open
 \begin_inset Text
 
 \begin_layout Plain Layout
-S,W
+SW,CSW
 \end_layout
 
 \end_inset
@@ -11909,6 +11928,237 @@ CHGTOL
  Suggested values for these two options are 1.0 and 1e-16 respectively.
  These changes inform ngspice to be more careful around the switch points
  so that no errors are made due to the rapid change in the circuit.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example input file:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Switch test
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 2us 5ms
+\end_layout
+
+\begin_layout Plain Layout
+
+*switch control voltage
+\end_layout
+
+\begin_layout Plain Layout
+
+v1 1 0 DC 0.0 PWL(0 0 2e-3 2 4e-3 0)
+\end_layout
+
+\begin_layout Plain Layout
+
+*switch control voltage starting inside hysteresis window 
+\end_layout
+
+\begin_layout Plain Layout
+
+*please note influence of instance parameters ON, OFF
+\end_layout
+
+\begin_layout Plain Layout
+
+v2 2 0 DC 0.0 PWL(0 0.9 2e-3 2 4e-3 0.4)
+\end_layout
+
+\begin_layout Plain Layout
+
+*switch control current
+\end_layout
+
+\begin_layout Plain Layout
+
+i3 3 0 DC 0.0 PWL(0 0 2e-3 2m 4e-3 0) $ <--- switch control current
+\end_layout
+
+\begin_layout Plain Layout
+
+*load voltage
+\end_layout
+
+\begin_layout Plain Layout
+
+v4 4 0 DC 2.0
+\end_layout
+
+\begin_layout Plain Layout
+
+*input load for current source i3
+\end_layout
+
+\begin_layout Plain Layout
+
+r3 3 33 10k
+\end_layout
+
+\begin_layout Plain Layout
+
+vm3 0 33 dc 0 $ <--- measure the current
+\end_layout
+
+\begin_layout Plain Layout
+
+* ouput load resistors
+\end_layout
+
+\begin_layout Plain Layout
+
+r10 4 10 10k
+\end_layout
+
+\begin_layout Plain Layout
+
+r20 4 20 10k
+\end_layout
+
+\begin_layout Plain Layout
+
+r30 4 30 10k
+\end_layout
+
+\begin_layout Plain Layout
+
+r40 4 40 10k
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+s1 10 0 1 0 switch1 OFF
+\end_layout
+
+\begin_layout Plain Layout
+
+s2 20 0 2 0 switch1 OFF
+\end_layout
+
+\begin_layout Plain Layout
+
+s3 30 0 2 0 switch1 ON
+\end_layout
+
+\begin_layout Plain Layout
+
+.model switch1 sw vt=1 vh=0.2 ron=1 roff=10k
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+w1 40 0 vm3 wswitch1 off
+\end_layout
+
+\begin_layout Plain Layout
+
+.model wswitch1 csw  it=1m ih=0.2m ron=1 roff=10k
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(1) v(10)
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(10) vs v(1) $ <-- get hysteresis loop
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(2) v(20) $ <--- different initial values
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(20) vs v(2) $ <-- get hysteresis loop
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(2) v(30) $ <--- different initial values
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(30) vs v(2) $ <-- get hysteresis loop
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(40) vs vm3#branch $ <--- current controlled switch hysteresis
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Chapter
@@ -43412,15 +43662,15 @@ PORT_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Port Name:          cntl_in                 clk 
+Port Name:          clk                     cntl_in 
 \end_layout
 
 \begin_layout LyX-Code
-Description:        "control input"         "clock input" 
+Description:        "clock input"           "control input" 
 \end_layout
 
 \begin_layout LyX-Code
-Direction:          in                      out 
+Direction:          in                      in 
 \end_layout
 
 \begin_layout LyX-Code
@@ -43440,7 +43690,7 @@ Vector_Bounds:      -                       -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no                      no
+Null_Allowed:       no                      yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -43452,35 +43702,35 @@ PORT_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Port Name:          out 
+Port Name:          clear                   out 
 \end_layout
 
 \begin_layout LyX-Code
-Description:        "output" 
+Description:        "clear signal"          "output" 
 \end_layout
 
 \begin_layout LyX-Code
-Direction:          out 
+Direction:          in                      out 
 \end_layout
 
 \begin_layout LyX-Code
-Default_Type:       v 
+Default_Type:       v                       v
 \end_layout
 
 \begin_layout LyX-Code
-Allowed_Types:      [v,vd,i,id] 
+Allowed_Types:      [v,vd,i,id]             [v,vd,i,id]
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             no 
+Vector:             no                      no
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      - 
+Vector_Bounds:      -                       -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no
+Null_Allowed:       yes                     no
 \end_layout
 
 \begin_layout LyX-Code
@@ -43731,9 +43981,12 @@ Description: This function is a controlled oneshot with parameterizable
  This value is used as the independent variable in the piecewise linear
  curve described by the coordinate points of the cntl_array and pw_array
  pairs.
- From the curve, a pulse width value is determined, and the oscillator will
- output a pulse of that width, delayed by the delay value, and with specified
+ From the curve, a pulse width value is determined.
+ The one-shot will output a pulse of that width, triggered by the clock
+ signal (rising or falling edge), delayed by the delay value, and with specified
  rise and fall times.
+ A positive slope on the clear input will immediately terminate the pulse,
+ which resets with its fall time.
 \begin_inset Newline newline
 \end_inset
 
@@ -52769,6 +53022,9 @@ fstop
  of the circuit over the specified frequency range.
  Note that in order for this analysis to be meaningful, at least one independent
  source must have been specified with an ac value.
+ Typically it does not make much sense to specify more than one ac source.
+ If you do, the result will be a superposition of all sources, thus difficult
+ to interpret.
 \end_layout
 
 \begin_layout Standard
@@ -52805,17 +53061,12 @@ r 1 2 1.0
 
 \begin_layout Plain Layout
 
-*l 1 2 1.0
-\end_layout
-
-\begin_layout Plain Layout
-
 c 2 0 1.0
 \end_layout
 
 \begin_layout Plain Layout
 
-vin 1 0  pulse (0 1) ac 1
+vin 1 0 dc 0 ac 1  $ <--- the ac source
 \end_layout
 
 \begin_layout Plain Layout
