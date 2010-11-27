@@ -43742,35 +43742,35 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter_Name:     clk_trig 
+Parameter_Name:     clk_trig                retrig
 \end_layout
 
 \begin_layout LyX-Code
-Description:        "clock trigger value" 
+Description:        "clock trigger value"   "retrigger switch"
 \end_layout
 
 \begin_layout LyX-Code
-Data_Type:          real 
+Data_Type:          real                    boolean
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      0.5 
+Default_Value:      0.5                     FALSE
 \end_layout
 
 \begin_layout LyX-Code
-Limits:             - 
+Limits:             -                       -
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             no 
+Vector:             no                      no
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      - 
+Vector_Bounds:      -                       -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no
+Null_Allowed:       no                      yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -43902,31 +43902,31 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter_Name:     delay                      rise_time 
+Parameter_Name:     fall_time               rise_time 
 \end_layout
 
 \begin_layout LyX-Code
-Description:        "output delay from trig."  "output rise time" 
+Description:        "output fall time"      "output rise time" 
 \end_layout
 
 \begin_layout LyX-Code
-Data_Type:          real                       real 
+Data_Type:          real                    real 
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      1.0e-9                     1.0e-9 
+Default_Value:      1.0e-9                  1.0e-9 
 \end_layout
 
 \begin_layout LyX-Code
-Limits:             -                          - 
+Limits:             -                       - 
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             no                         no 
+Vector:             no                      no 
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      -                          - 
+Vector_Bounds:      -                       - 
 \end_layout
 
 \begin_layout LyX-Code
@@ -43942,11 +43942,11 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter_Name:     fall_time 
+Parameter_Name:     rise_delay 
 \end_layout
 
 \begin_layout LyX-Code
-Description:        "output fall time" 
+Description:        "output delay from trigger" 
 \end_layout
 
 \begin_layout LyX-Code
@@ -43962,7 +43962,47 @@ Limits:             -
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             - 
+Vector:             no 
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      - 
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE: 
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     fall_delay 
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "output delay from pw" 
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real 
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-9 
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no 
 \end_layout
 
 \begin_layout LyX-Code
