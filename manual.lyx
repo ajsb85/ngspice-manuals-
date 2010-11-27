@@ -12222,7 +12222,7 @@ r2 2 0 1k
 \end_layout
 
 \begin_layout Section
-Independent Sources
+Independent Sources for Voltage or Current
 \end_layout
 
 \begin_layout Standard
@@ -14255,6 +14255,339 @@ V(t)=V_{O}+V_{A}\sin\left(2\pi FCt+MDI\sin\left(2\pi FSt\right)\right)\end{equat
 \end_inset
 
 
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Transient-noise-source"
+
+\end_inset
+
+Transient noise source
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+TRNOISE(NA NT NALPHA NAMP)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+VNoiw 1 0 DC 0 TRNOISE(20n 0.5n 0 0)      $ white 
+\end_layout
+
+\begin_layout Plain Layout
+
+VNoi1of 1 0 DC 0 TRNOISE(0 10p 1.1 12p)   $ 1/f
+\end_layout
+
+\begin_layout Plain Layout
+
+VNoiw1of 1 0 DC 0 TRNOISE(20 10p 1.1 12p) $ white and 1/f
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Transient noise is an experimental feature allowing (low frequency) transient
+ noise injection and analysis.
+ See chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Transient-noise-analysis"
+
+\end_inset
+
+ for a detailed description.
+ NA is the Gaussian noise rms voltage amplitude, NT is the time between
+ sample values (breakpoints will be enforced on mulitiples of this value).
+ NALPHA (exponent to the frequency dependency) and NAMP (rms voltage or
+ current amplitude) are the parameters for 1/f noise.
+ White Gaussian and 1/f noise may be combined into a single statement.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="4">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Parameter
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Default value
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Units
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+NA
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Rms noise amplitude (Gaussian)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $V$
+\end_inset
+
+, 
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+NT
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Time step
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $sec$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+NALPHA
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1/f exponent
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $0<\alpha<2$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+NAMP
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Amplitude (1/f)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $V$
+\end_inset
+
+, 
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The noise source for now is implemented only into the independent 
+\series bold
+voltage
+\series default
+ source (vsrc).
+ The current source (isrc) implementation is straightforward and will come
+ soon!
 \end_layout
 
 \begin_layout Chapter
@@ -54626,6 +54959,329 @@ uic
 \family default
 \series default
  is not specified.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Transient-noise-analysis"
+
+\end_inset
+
+Transient noise analysis (at low frequency)
+\end_layout
+
+\begin_layout Standard
+In contrast to the analysis types decribed above the transient noise simulation
+ (noise current or voltage versus time) is not implemented as a dot command,
+ but is integrated with the independent voltage source vsrc (isrc still
+ not yet available) (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Transient-noise-source"
+
+\end_inset
+
+) and used in combination with the 
+\series bold
+.tran
+\series default
+ transient analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.TRAN:-Transient-Analysis"
+
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Standard
+Transient noise analysis deals with noise currents or voltages added to
+ your circuits as a time dependent signal of randomly generated voltage
+ excursion on top of a fixed dc voltage.
+ The sequence of voltage values has random amplitude, but equidistant time
+ intervalls, selectable by the user (parameter NT).
+ The resulting voltage waveform is differentiable and thus does not require
+ any modifications of the matrix solving algorithms.
+\end_layout
+
+\begin_layout Standard
+White noise is generated by the ngspice random number generator, applying
+ the Box-Muller transform.
+ Values are generated on the fly, each time when a breakpoint is hit.
+\end_layout
+
+\begin_layout Standard
+The 1/f noise is generated with an algorithm provided by N.
+ J.
+ Kasdin (“Discrete simulation of colored noise and stochastic processes
+ and 
+\begin_inset Formula $1/f^{a}$
+\end_inset
+
+ power law noise generation”, Proceedings of the IEEE, Volume 83, Issue
+ 5, May 1995 Page(s):802 – 827).
+ The noise sequence (one for each voltage/current source with 1/f selected)
+ is generated upon start up of the simulator and stored for later use.
+ The number of point is determined by the total simulation time devided
+ by NT, rounded up the the nearest power of 2.
+ Each time a breakpoint (
+\begin_inset Formula $n\star NT$
+\end_inset
+
+, relevant to the noise signal) is hit, the next value is retrieved from
+ the sequence.
+\end_layout
+
+\begin_layout Standard
+If you want a random, but reproducible sequence, you may select a seed value
+ for the random number generator by adding
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set rndseed=nn
+\end_layout
+
+\begin_layout Standard
+to the spinit or .spiceinit file, nn being a positive integer number.
+\end_layout
+
+\begin_layout Standard
+The transient noise analysis will allow the simulation of the three most
+ important noise sources.
+ Thermal noise is decsribed by the Gaussian white noise.
+ Flicker noise (pink noise or 1 over f noise) with an exponent between 0
+ and 2 is provided as well.
+ Shot noise is dependent on the current flowing through a device and may
+ be simulated by applying a non-linear source as demonstrated in the following
+ example:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* Shot noise test with B source, diode
+\end_layout
+
+\begin_layout Plain Layout
+
+* voltage on device (diode, forward)
+\end_layout
+
+\begin_layout Plain Layout
+
+Vdev out 0 DC 0 PULSE(0.4 0.45 10u)
+\end_layout
+
+\begin_layout Plain Layout
+
+* diode, forward direction, to be modeled with noise
+\end_layout
+
+\begin_layout Plain Layout
+
+D1 mess 0 DMOD
+\end_layout
+
+\begin_layout Plain Layout
+
+.model DMOD D IS=1e-14 N=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+X1 0 mess out ishot
+\end_layout
+
+\begin_layout Plain Layout
+
+* device between 1 and 2
+\end_layout
+
+\begin_layout Plain Layout
+
+* new output terminals of device including noise: 1 and 3
+\end_layout
+
+\begin_layout Plain Layout
+
+.subckt ishot 1 2 3
+\end_layout
+
+\begin_layout Plain Layout
+
+* white noise source with rms 1V
+\end_layout
+
+\begin_layout Plain Layout
+
+* 20000 sample points
+\end_layout
+
+\begin_layout Plain Layout
+
+VNG 0 11 DC 0 NOISE(1 1n 0 0)
+\end_layout
+
+\begin_layout Plain Layout
+
+*measure the current i(v1)
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 2 3 DC 0
+\end_layout
+
+\begin_layout Plain Layout
+
+* calculate the shot noise
+\end_layout
+
+\begin_layout Plain Layout
+
+* sqrt(2*current*q*bandwidth)
+\end_layout
+
+\begin_layout Plain Layout
+
+BI 1 3 I=sqrt(2*abs(i(v1))*1.6e-19*1e7)*v(11)
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends ishot
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 1n 20u
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+plot (-1)*i(vdev)
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The selection of the delta time step (NT) is worth discussing.
+ Gaussian white noise has unlimited bandwidth and thus unlimited energy
+ content.
+ This is unrealistic.
+ The bandwidth of real noise is limited, but it is still called "White"
+ if it is the same level throughout the frequency range of interest, e.g.
+ the bandwidth of your system.
+ Thus you may select NT to be a factor of 10 smaller than the frequency
+ limit of your circuit.
+ A thorough analysis is still needed to clarify the appropriate factor!
+ The transient method is probably most suited for circuits including switches,
+ which are not amenable to the small signal .NOISE analysis (chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.NOISE:-Noise-Analysis"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+This is the price you have to pay for transient noise analysis: the number
+ of required time steps for simulation will increase, and thus the simulation
+ time.
+ But modern computers deliver a lot of speed, and it may be well worth of
+ trying and experimenting.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Anyhow this transient noise feature is still experimental!
+\series default
+ 
+\end_layout
+
+\begin_layout Standard
+The following questions (among others) are to be solved:
+\end_layout
+
+\begin_layout Itemize
+time step NT selection
+\end_layout
+
+\begin_layout Itemize
+calibration of noise spectral density
+\end_layout
+
+\begin_layout Itemize
+how to generate noise from a transistor model
+\end_layout
+
+\begin_layout Itemize
+application benefits and limits
 \end_layout
 
 \begin_layout Subsection
