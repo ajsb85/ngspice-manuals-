@@ -14581,6 +14581,46 @@ Amplitude (1/f)
 \end_layout
 
 \begin_layout Standard
+If you set NT to 0, the noise option TRNOISE ...
+ is ignored.
+ Thus you may switch off the noise contribution of an individual voltage
+ source VNOI by the command
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+alter @vnoi[trnoise] = [ 0 0 0 0 ] $ no noise
+\end_layout
+
+\begin_layout Standard
+See chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Alter*:-Change-a"
+
+\end_inset
+
+ for the alter command.
+\end_layout
+
+\begin_layout Standard
+You may switch off all TRNOISE noise sources by setting
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set notrnoise
+\end_layout
+
+\begin_layout Standard
+to your .spiceinit file (for all your simulations) or into your control section
+ in front of the next run or tran command (for a specific simulation).
+\end_layout
+
+\begin_layout Standard
 The noise source for now is implemented only into the independent 
 \series bold
 voltage
@@ -15641,7 +15681,7 @@ The following standard operators are defined: +, -, *, /, ^, unary -
 \end_layout
 
 \begin_layout Standard
-Logical operators are !=, >=, <=, ==,>,<, ||, &&, ! .
+Logical operators are !=, <>, >=, <=, ==, >, <, ||, &&, ! .
  
 \end_layout
 
@@ -70701,6 +70741,18 @@ noprintscale Don't print the scale in the leftmost column when a print col
 \end_layout
 
 \begin_layout Description
+notrnoise Switch off the transient noise sources (cahpt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Transient-noise-source"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
 numdgt The number of digits to print when printing tables of data (fourier,
  print col).
  The default precision is 6 digits.
@@ -70998,6 +71050,18 @@ noparse Don't attempt to parse input files when they are read in (useful
 
 \begin_layout Description
 nosubckt Don't expand subcircuits.
+\end_layout
+
+\begin_layout Description
+notrnoise Switch off the transient noise sources (cahpt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Transient-noise-source"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Description
