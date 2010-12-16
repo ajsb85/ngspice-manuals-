@@ -14617,17 +14617,31 @@ set notrnoise
 
 \begin_layout Standard
 to your .spiceinit file (for all your simulations) or into your control section
- in front of the next run or tran command (for a specific simulation).
+ in front of the next run or tran command (for this specific and all following
+ simulations).
+ The command
 \end_layout
 
 \begin_layout Standard
-The noise source for now is implemented only into the independent 
+
+\family typewriter
+unset notrnoise
+\end_layout
+
+\begin_layout Standard
+will reinstate all noise sources.
+\end_layout
+
+\begin_layout Standard
+The noise generators are implemented into the independent 
 \series bold
 voltage
 \series default
- source (vsrc).
- The current source (isrc) implementation is straightforward and will come
- soon!
+ (vsrc) and 
+\series bold
+current
+\series default
+ (isrc) sources.
 \end_layout
 
 \begin_layout Chapter
@@ -36628,6 +36642,25 @@ target "http://www-device.eecs.berkeley.edu/~bsim3/ftpv330/Mod_doc/b3v33manu.tar
 .
 \end_layout
 
+\begin_layout Standard
+We recommend that you use only the most recent BSIM3 model (version 3.3.0),
+ because it contains corrections to all known bugs.
+ To achieve that, change the version parameter in your modelcard files to
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+VERSION = 3.3.0
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+The older models will not be supported, they are made available for reference
+ only.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -37023,6 +37056,25 @@ target "http://www-device.eecs.berkeley.edu/~bsim3/BSIM4/BSIM464/BSIM464_Manual.
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Standard
+We recommend that you use only the most recent BSIM4 model (version 4.6.5),
+ because it contains corrections to all known bugs.
+ To achieve that, change the version parameter in your modelcard files to
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+VERSION = 4.6.5
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+The older models will not be supported, they are made available for reference
+ only.
 \end_layout
 
 \begin_layout Subsection
