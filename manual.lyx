@@ -14325,6 +14325,7 @@ VNoiw1of 1 0 DC 0 TRNOISE(20 10p 1.1 12p) $ white and 1/f
 
 \begin_layout Plain Layout
 
+IALL 10 0 DC 0 trnoise(1m 1u 1.0 0.1m 15m 22u 50u) $ white, 1/f, and RTS
 \end_layout
 
 \end_inset
@@ -14350,14 +14351,16 @@ reference "sub:Transient-noise-analysis"
  for a detailed description.
  NA is the Gaussian noise rms voltage amplitude, NT is the time between
  sample values (breakpoints will be enforced on mulitiples of this value).
- NALPHA (exponent to the frequency dependency) and NAMP (rms voltage or
- current amplitude) are the parameters for 1/f noise.
- White Gaussian and 1/f noise may be combined into a single statement.
+ NALPHA (exponent to the frequency dependency), NAMP (rms voltage or current
+ amplitude) are the parameters for 1/f noise, RTSAM the random telegraph
+ signal amplitude, RTSCAPT the mean of the exponential distribution of the
+ trap capture time, and RTSEMT its emission time mean.
+ White Gaussian, 1/f, and RTS noise may be combined into a single statement.
 \end_layout
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="5" columns="4">
+<lyxtabular version="3" rows="8" columns="4">
 <features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -14529,7 +14532,7 @@ NALPHA
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -14538,11 +14541,142 @@ NAMP
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 Amplitude (1/f)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $V$
+\end_inset
+
+, 
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+RTSAM
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Amplitude
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $V$
+\end_inset
+
+, 
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+RTSCAPT
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Trap capture time
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $sec$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+RTSEMT
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Trap emission time
 \end_layout
 
 \end_inset
@@ -14560,11 +14694,7 @@ Amplitude (1/f)
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $V$
-\end_inset
-
-, 
-\begin_inset Formula $A$
+\begin_inset Formula $sec$
 \end_inset
 
 
@@ -14581,7 +14711,7 @@ Amplitude (1/f)
 \end_layout
 
 \begin_layout Standard
-If you set NT to 0, the noise option TRNOISE ...
+If you set NT and RTSAM to 0, the noise option TRNOISE ...
  is ignored.
  Thus you may switch off the noise contribution of an individual voltage
  source VNOI by the command
@@ -14591,6 +14721,12 @@ If you set NT to 0, the noise option TRNOISE ...
 
 \family typewriter
 alter @vnoi[trnoise] = [ 0 0 0 0 ] $ no noise
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+alter @vrts[trnoise] = [ 0 0 0 0 0 0 0] $ no noise
 \end_layout
 
 \begin_layout Standard
@@ -55237,7 +55373,7 @@ X1 0 mess out ishot
 
 \begin_layout Plain Layout
 
-VNG 0 11 DC 0 NOISE(1 1n 0 0)
+VNG 0 11 DC 0 NOISE(1 1n 0 0)to be
 \end_layout
 
 \begin_layout Plain Layout
@@ -55346,6 +55482,195 @@ This is the price you have to pay for transient noise analysis: the number
  time.
  But modern computers deliver a lot of speed, and it may be well worth of
  trying and experimenting.
+\end_layout
+
+\begin_layout Standard
+In addition to white and 1/f noise the independent voltage and current source
+ offers a random telegraph signal (RTS) noise source.
+ For each voltage source an individual amplitude is required, as well as
+ a mean capture time and emission time.
+ The amplitude resembles the influence of a single trap on the current or
+ voltage.
+ The capture and emission times are generated from an random exponential
+ distribution with their respective mean values given by the user.
+ To simulate an ensemble of traps, you may combine several current or voltage
+ source with different parameters.
+ 
+\end_layout
+
+\begin_layout Standard
+All three sources (white, 1/f, and RTS) may be combined in a single command
+ line.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+RTS noise example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* white noise, 1/f noise, RTS noise
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* voltage source
+\end_layout
+
+\begin_layout Plain Layout
+
+VRTS2 13 12 DC 0 trnoise(0 0 0 0 5m 18u 30u)
+\end_layout
+
+\begin_layout Plain Layout
+
+VRTS3 11 0 DC 0 trnoise(0 0 0 0 10m 20u 40u) 
+\end_layout
+
+\begin_layout Plain Layout
+
+VALL 12 11 DC 0 trnoise(1m 1u 1.0 0.1m 15m 22u 50u)
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+VW1of 21 0 DC  trnoise(1m 1u 1.0 0.1m)
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* current source
+\end_layout
+
+\begin_layout Plain Layout
+
+IRTS2 10 0 DC 0 trnoise(0 0 0 0 5m 18u 30u)
+\end_layout
+
+\begin_layout Plain Layout
+
+IRTS3 10 0 DC 0 trnoise(0 0 0 0 10m 20u 40u) 
+\end_layout
+
+\begin_layout Plain Layout
+
+IALL 10 0 DC 0 trnoise(1m 1u 1.0 0.1m 15m 22u 50u)
+\end_layout
+
+\begin_layout Plain Layout
+
+R10 10 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+IW1of 9 0 DC  trnoise(1m 1u 1.0 0.1m)
+\end_layout
+
+\begin_layout Plain Layout
+
+Rall 9 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* sample points
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 1u 500u
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(13) v(21)
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(10) v(9)
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\begin_layout Plain Layout
+
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
