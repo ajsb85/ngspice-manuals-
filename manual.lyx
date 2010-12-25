@@ -55485,16 +55485,20 @@ This is the price you have to pay for transient noise analysis: the number
 \end_layout
 
 \begin_layout Standard
-In addition to white and 1/f noise the independent voltage and current source
- offers a random telegraph signal (RTS) noise source.
- For each voltage source an individual amplitude is required, as well as
- a mean capture time and emission time.
+In addition to white and 1/f noise the independent voltage and current sources
+ offer a random telegraph signal (RTS) noise source, also known as burst
+ noise or popcorn noise, again for transient analysis.
+ For each voltage (current) source offering RTS noise an individual noise
+ amplitude is required for input, as well as a mean capture time and a mean
+ emission time.
  The amplitude resembles the influence of a single trap on the current or
  voltage.
- The capture and emission times are generated from an random exponential
- distribution with their respective mean values given by the user.
+ The capture and emission times emulate the filling and emptying of the
+ trap, typically following a poisson process.
+ They are generated from an random exponential distribution with their respectiv
+e mean values given by the user.
  To simulate an ensemble of traps, you may combine several current or voltage
- source with different parameters.
+ sources with different parameters.
  
 \end_layout
 
@@ -55674,7 +55678,7 @@ plot v(10) v(9)
 \end_layout
 
 \begin_layout Standard
-Some details are available in an recent article 
+Some details on RTS noise modeling are available in a recent article 
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-20"
@@ -79216,7 +79220,8 @@ Integrating RTS Noise into Circuit Analysis
  B.
  Tang and A.
  F.
- Murray, IEEE ISCAS, 2009, 
+ Murray, IEEE ISCAS, 2009, Proc.
+ of IEEE ISCAS, Taipei, Taiwan, May 2009, pp 585-588 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.see.ed.ac.uk/~tbt/iscas09.pdf"
