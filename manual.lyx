@@ -5613,10 +5613,10 @@ The result of logical operators is 1 or 0 , for True or False.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="13" columns="2">
+<lyxtabular version="3" rows="21" columns="2">
 <features>
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="10cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
@@ -5647,7 +5647,7 @@ defined
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -5662,12 +5662,12 @@ returns 1 if symbol is defined, else 0
 \begin_inset Text
 
 \begin_layout Plain Layout
-sqr
+sqr(x)
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -5682,12 +5682,12 @@ sqr
 \begin_inset Text
 
 \begin_layout Plain Layout
-sqrt
+sqrt(x)
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -5702,12 +5702,12 @@ sqrt
 \begin_inset Text
 
 \begin_layout Plain Layout
-sin
+sin(x)
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -5722,12 +5722,12 @@ sin
 \begin_inset Text
 
 \begin_layout Plain Layout
-cos
+cos(x)
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -5742,12 +5742,12 @@ cos
 \begin_inset Text
 
 \begin_layout Plain Layout
-exp
+exp(x)
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -5762,12 +5762,12 @@ exp
 \begin_inset Text
 
 \begin_layout Plain Layout
-ln
+ln(x)
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -5782,12 +5782,12 @@ ln
 \begin_inset Text
 
 \begin_layout Plain Layout
-arctan
+arctan(x)
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -5802,12 +5802,12 @@ arctan
 \begin_inset Text
 
 \begin_layout Plain Layout
-abs
+abs(x)
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -5822,12 +5822,52 @@ abs
 \begin_inset Text
 
 \begin_layout Plain Layout
-pwr
+pow(x,y)
 \end_layout
 
 \end_inset
 </cell>
 <cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+x raised to the power of y (C runtime library)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+pwr(x,y)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+exp (y * ln (fabs (x)))
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+min(x, y)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -5842,16 +5882,139 @@ pwr
 \begin_inset Text
 
 \begin_layout Plain Layout
-min
+max(x, y)
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+sgn(x)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.0 for x > 0, 0.0 for x == 0, -1.0 for x < 0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ternary_fcn(x, y, z)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+x ? y : z
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+gauss(nom, rvar, sigma)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+nominal value plus variation drawn from Gaussian distribution with mean
+ 0 and standard deviation rvar (relativ to nominal), devided by sigma
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+agauss(nom, avar, sigma)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+nominal value plus variation drawn from Gaussian distribution with mean
+ 0 and standard deviation avar (absolute), devided by sigma
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+unif(nom, rvar)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+nominal value plus relativ variation (to nominal) uniformly distributed
+ between +/-rvar
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+aunif(nom, avar)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+nominal value plus absolute variation uniformly distributed between +/-avar
 \end_layout
 
 \end_inset
@@ -5862,16 +6025,17 @@ min
 \begin_inset Text
 
 \begin_layout Plain Layout
-max
+limit(nom, avar)
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+nominal value +/-avar, depending on random number in [-1, 1[ being > 0 or
+ < 0
 \end_layout
 
 \end_inset
@@ -6292,7 +6456,7 @@ status open
 \end_layout
 
 \begin_layout Standard
-Further explanation missing, e.g.
+Further explanation still missing, e.g.
  sequence of functions, where to use.
 \end_layout
 
@@ -61141,8 +61305,22 @@ eq
 \end_layout
 
 \begin_layout Standard
-These are useful when < and > might be confused with IO redirection (which
- is almost always).
+The operators are useful when < and > might be confused with IO redirection
+ (which is almost always).
+ It is however safe to use < and > with the 
+\family typewriter
+\series bold
+define
+\family default
+\series default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Define:-Define-a"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
@@ -61151,9 +61329,9 @@ The following functions are available:
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="31" columns="2">
+<lyxtabular version="3" rows="28" columns="2">
 <features>
-<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0cm">
 <column alignment="left" valignment="top" width="10cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
@@ -61501,27 +61679,6 @@ The vector normalized to 1 (i.e, the largest magnitude of any component is
 \begin_inset Text
 
 \begin_layout Plain Layout
-rnd(vector)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-A vector with each component a random integer between 0 and the absolute
- value of the vectors's corresponding component.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
 mean(vector)
 \end_layout
 
@@ -61733,7 +61890,7 @@ Returns the value of the vector element with maximum value.
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -61742,11 +61899,70 @@ vecmax(vector)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 Returns the value of the vector element with minimum value.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Several functions offering statistical procedures are listed in the following
+ table:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features>
+<column alignment="center" valignment="top" width="0cm">
+<column alignment="left" valignment="top" width="10cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Function
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+rnd(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+A vector with each component a random integer between 0 and the absolute
+ value of the input vectors's corresponding integer element value.
 \end_layout
 
 \end_inset
@@ -61778,7 +61994,7 @@ Returns a vector of random numbers drawn from a Gaussian distribution (real
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -61787,7 +62003,7 @@ sunif(vector)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -61803,6 +62019,53 @@ Returns a vector of random real numbers uniform distributed in the interval
 \end_inset
 </cell>
 </row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+poisson(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns a vector with its elements being integers drawn from a poisson distribut
+ion.
+ The elements of the input vector (real numbers) are the expected numbers
+ λ.
+ Complex vectors are allowed, real and imaginary values are treated separately.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+exponential(vector) 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns a vector with its elements (real numbers) drawn from an exponential
+ distribution.
+ The elements of the input vector are the respective mean values (real numbers).
+ Complex vectors are allowed, real and imaginary values are treated separately.
+\end_layout
+
+\end_inset
+</cell>
+</row>
 </lyxtabular>
 
 \end_inset
@@ -61811,8 +62074,9 @@ Returns a vector of random real numbers uniform distributed in the interval
 \end_layout
 
 \begin_layout Standard
-A vector may be either the name of a vector already defined or a floating-point
- number (a scalar).
+An input vector may be either the name of a vector already defined or a
+ floating-point number (a scalar).
+ A scalar will result in an output vector of length 1.
  A number may be written in any format acceptable to ngspice, such as 14.6Meg
  or -1.231e-4.
  Note that you can either use scientific notation or one of the abbreviations
@@ -61907,6 +62171,11 @@ TIME * rnd(v(9)) - 15 * cos(vin#branch) ^ [7.9e5 8]
 \begin_layout Plain Layout
 
 not ((ac3.FREQ[32] & tran1.TIME[10]) gt 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+(sunif(0) ge 0) ? 1.0 : 2.0
 \end_layout
 
 \end_inset
@@ -63349,51 +63618,6 @@ lin The number of points, linearly spaced..
 \end_layout
 
 \begin_layout Subsection
-Destroy: Delete a data set
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-General Form:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-destroy [plotnames | all]
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Release the memory holding the data for the specified runs.
-\end_layout
-
-\begin_layout Subsection
 Dc*: Perform a DC-sweep analysis
 \end_layout
 
@@ -63537,6 +63761,11 @@ define max(x,y) (x > y) * x + (x <= y) * y
 \begin_layout Plain Layout
 
 define min(x,y) (x < y) * x + (x >= y) * y
+\end_layout
+
+\begin_layout Plain Layout
+
+define limit(nom, avar) (nom + ((sgauss(0) >= 0) ? avar : -avar))  
 \end_layout
 
 \end_inset
@@ -63688,6 +63917,51 @@ delete [ debug-number ...
 Delete the specified breakpoints and traces.
  The debug numbers are those shown by the status command (unless you do
  status > file, in which case the debug numbers are not printed).
+\end_layout
+
+\begin_layout Subsection
+Destroy: Delete a data set
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+destroy [plotnames | all]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Release the memory holding the data for the specified runs.
 \end_layout
 
 \begin_layout Subsection
