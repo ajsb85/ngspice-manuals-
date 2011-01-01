@@ -6,7 +6,7 @@
 \use_default_options true
 \language english
 \inputencoding auto
-\font_roman default
+\font_roman times
 \font_sans default
 \font_typewriter default
 \font_default_family default
@@ -16,7 +16,7 @@
 \font_tt_scale 100
 
 \graphics default
-\paperfontsize 10
+\paperfontsize 12
 \spacing single
 \use_hyperref true
 \pdf_title "ngspice user manual"
@@ -47,7 +47,7 @@
 \footskip 2cm
 \secnumdepth 2
 \tocdepth 2
-\paragraph_separation indent
+\paragraph_separation skip
 \defskip medskip
 \quotes_language english
 \papercolumns 1
@@ -8540,7 +8540,7 @@ n-well
 \end_layout
 
 \begin_layout Subsection
-Resistors, dependent on expressions
+Resistors, dependent on expressions (behavioral resistor)
 \end_layout
 
 \begin_layout Standard
@@ -9948,7 +9948,7 @@ dtemp
 \end_layout
 
 \begin_layout Subsection
-Capacitors, dependent on expressions
+Capacitors, dependent on expressions (behavioral capacitor)
 \end_layout
 
 \begin_layout Standard
@@ -10062,7 +10062,7 @@ status open
 
 \begin_layout Plain Layout
 
-Dependent Capacitor   
+Behavioral Capacitor   
 \end_layout
 
 \begin_layout Plain Layout
@@ -11140,7 +11140,7 @@ dot
 \end_layout
 
 \begin_layout Subsection
-Inductors, dependent on expressions
+Inductors, dependent on expressions (behavioral inductor)
 \end_layout
 
 \begin_layout Standard
@@ -12330,62 +12330,6 @@ Voltage and Current Sources
 \end_layout
 
 \begin_layout Section
-Arbitrary Phase Sources 
-\end_layout
-
-\begin_layout Standard
-The XSPICE simulator supports arbitrary phase independent sources that output
- at TIME=0.0 a value corresponding to some specified phase shift.
- Other versions of SPICE use the TD (delay time) parameter to set phase-shifted
- sources to their time-zero value until the delay time has elapsed.
- The XSPICE phase parameter is specified in degrees and is included after
- the SPICE3 parameters normally used to specify an independent source.
- Partial XSPICE deck examples of usage for pulse and sine waveforms are
- shown below:
-\end_layout
-
-\begin_layout LyX-Code
-* Phase shift is specified after Berkeley defined parameters 
-\end_layout
-
-\begin_layout LyX-Code
-* on the independent source cards.
- Phase shift for both of the 
-\end_layout
-
-\begin_layout LyX-Code
-* following is specified as +45 degrees 
-\end_layout
-
-\begin_layout LyX-Code
-*
-\end_layout
-
-\begin_layout LyX-Code
-v1 1 0 0.0 sin(0 1 1k 0 0 45.0) 
-\end_layout
-
-\begin_layout LyX-Code
-r1 1 0 1k 
-\end_layout
-
-\begin_layout LyX-Code
-*
-\end_layout
-
-\begin_layout LyX-Code
-v2 2 0 0.0 pulse(-1 1 0 1e-5 1e-5 5e-4 1e-3 45.0) 
-\end_layout
-
-\begin_layout LyX-Code
-r2 2 0 1k 
-\end_layout
-
-\begin_layout LyX-Code
-*
-\end_layout
-
-\begin_layout Section
 Independent Sources for Voltage or Current
 \end_layout
 
@@ -12642,7 +12586,7 @@ Any independent source can be assigned a time-dependent value for transient
  analysis.
  If a source is assigned a time-dependent value, the time-zero value is
  used for dc analysis.
- There are five independent source functions: 
+ There are seven independent source functions: 
 \end_layout
 
 \begin_layout Itemize
@@ -12662,7 +12606,15 @@ piece-wise linear,
 \end_layout
 
 \begin_layout Itemize
-and single-frequency FM.
+single-frequency FM
+\end_layout
+
+\begin_layout Itemize
+AM
+\end_layout
+
+\begin_layout Itemize
+and transient noise.
  
 \end_layout
 
@@ -14422,6 +14374,348 @@ V(t)=V_{O}+V_{A}\sin\left(2\pi FCt+MDI\sin\left(2\pi FSt\right)\right)\end{equat
 \end_layout
 
 \begin_layout Subsection
+Amplitude modulated source (AM)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+AM(VA VO MF FC TD)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+V1 12 0 AM(0.5 1 20K 5MEG 1m)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="4">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Parameter
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Default value
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Units
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+VA
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Amplitude
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $V$
+\end_inset
+
+, 
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+VO
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Offset
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $V$
+\end_inset
+
+, 
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+MF
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Modulating frequency
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $Hz$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+FC
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Carrier frequency
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nicefrac{1}{TSTOP}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $Hz$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+TD
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Signal delay
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $s$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The shape of the waveform is described by the following equation:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula \begin{equation}
+V(t)=V_{A}*\left(VO+\sin\left(2\pi MFt\right)\right)*\sin\left(2\pi FCt\right)\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Transient-noise-source"
@@ -14455,7 +14749,7 @@ status open
 
 \begin_layout Plain Layout
 
-TRNOISE(NA NT NALPHA NAMP)
+TRNOISE(NA NT NALPHA NAMP RTSAM RTSCAPT RTSEMT)
 \end_layout
 
 \end_inset
@@ -14944,7 +15238,63 @@ current
  (isrc) sources.
 \end_layout
 
-\begin_layout Chapter
+\begin_layout Subsection
+Arbitrary Phase Sources 
+\end_layout
+
+\begin_layout Standard
+The XSPICE option supports arbitrary phase independent sources that output
+ at TIME=0.0 a value corresponding to some specified phase shift.
+ Other versions of SPICE use the TD (delay time) parameter to set phase-shifted
+ sources to their time-zero value until the delay time has elapsed.
+ The XSPICE phase parameter is specified in degrees and is included after
+ the SPICE3 parameters normally used to specify an independent source.
+ Partial XSPICE deck examples of usage for pulse and sine waveforms are
+ shown below:
+\end_layout
+
+\begin_layout LyX-Code
+* Phase shift is specified after Berkeley defined parameters 
+\end_layout
+
+\begin_layout LyX-Code
+* on the independent source cards.
+ Phase shift for both of the 
+\end_layout
+
+\begin_layout LyX-Code
+* following is specified as +45 degrees 
+\end_layout
+
+\begin_layout LyX-Code
+*
+\end_layout
+
+\begin_layout LyX-Code
+v1 1 0 0.0 sin(0 1 1k 0 0 45.0) 
+\end_layout
+
+\begin_layout LyX-Code
+r1 1 0 1k 
+\end_layout
+
+\begin_layout LyX-Code
+*
+\end_layout
+
+\begin_layout LyX-Code
+v2 2 0 0.0 pulse(-1 1 0 1e-5 1e-5 5e-4 1e-3 45.0) 
+\end_layout
+
+\begin_layout LyX-Code
+r2 2 0 1k 
+\end_layout
+
+\begin_layout LyX-Code
+*
+\end_layout
+
+\begin_layout Section
 Linear Dependent Sources
 \end_layout
 
@@ -15048,7 +15398,7 @@ reference "sec:Non-linear-Dependent-Sources"
 .
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Linear Voltage-Controlled Current Sources (VCCS)
 \end_layout
 
@@ -15149,7 +15499,7 @@ value
  is the transconductance (in mhos).
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Linear Voltage-Controlled Voltage Sources (VCVS)
 \end_layout
 
@@ -15249,7 +15599,7 @@ value
 voltage gain.
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Linear Current-Controlled Current Sources (CCCS)
 \end_layout
 
@@ -15349,7 +15699,7 @@ value
  is the current gain.
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Linear Current-Controlled Voltage Sources (CCVS)
 \end_layout
 
@@ -15447,7 +15797,7 @@ value
  is the transresistance (in ohms).
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Polynomial Source Compatibility 
 \end_layout
 
@@ -15735,7 +16085,36 @@ name "sec:Non-linear-Dependent-Sources"
 
 \end_inset
 
-Non-linear Dependent Sources
+Non-linear Dependent Sources (Behavioral Sources)
+\end_layout
+
+\begin_layout Standard
+The non-linear dependend sources B ( ee chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+), E (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:E-source-(non-linear"
+
+\end_inset
+
+), G see (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:G-source-(non-linear"
+
+\end_inset
+
+) described in this chapter allow to generate voltages or currents which
+ result from evaluating a mathematical expression.
+ Internally E and G sources are converted to the more general B source.
+ All three sources may be used to introduce behavioral modeling and analysis.
 \end_layout
 
 \begin_layout Section
@@ -16739,7 +17118,7 @@ Btest4 4 0   I = pwl(v(1),
 
 \begin_layout Plain Layout
 
-* controlled by current 
+* controlled by current simulator
 \end_layout
 
 \begin_layout Plain Layout
@@ -16836,6 +17215,12 @@ plot v(2) v(3) v(4)-0.5 v(5)+0.5
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:E-source-(non-linear"
+
+\end_inset
+
 E source (non-linear voltage source)*
 \end_layout
 
@@ -16921,6 +17306,12 @@ reference "sub:.param-line"
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:G-source-(non-linear"
+
+\end_inset
+
 G source (non-linear current source)*
 \end_layout
 
@@ -19583,9 +19974,7 @@ status open
 
 \begin_layout Plain Layout
 
-PXXXXXXX NI1 NI2 ...
- NIX GND1 NO1 NO2 ...
- NOX GND2 mname <LEN=LENGTH>
+PXXXXXXX NI1 NI2...NIX GND1 NO1 NO2...NOX GND2 mname <LEN=LENGTH>
 \end_layout
 
 \end_inset
@@ -20053,13 +20442,12 @@ status open
 
 \begin_layout Plain Layout
 
-DXXXXXXX n+ n- mname <area=val> <m=val> <pj=val> <off> <ic=vd> <temp=val>
- 
+DXXXXXXX n+ n- mname <area=val> <m=val> <pj=val> <off> <ic=vd>
 \end_layout
 
 \begin_layout Plain Layout
 
-+ <dtemp=val>
++ <temp=val> <dtemp=val>
 \end_layout
 
 \end_inset
@@ -29480,7 +29868,7 @@ pb
 <lyxtabular version="3" rows="14" columns="6">
 <features>
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="7cm">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -36983,7 +37371,8 @@ This is the newest class of the BSIM family and introduces noise modeling
  Berkeley (see 
 \begin_inset CommandInset href
 LatexCommand href
-target "http://www-device.eecs.berkeley.edu/~bsim3/bsim4_get.html"
+name "BSIM4 home page"
+target "http://www-device.eecs.berkeley.edu/~bsim3/bsim4_get.html "
 
 \end_inset
 
@@ -37444,11 +37833,12 @@ name "cha:Behavioral-Modeling"
 
 \end_inset
 
-Behavioral Modeling
+Mixed-Mode and Behavioral Modeling with XSPICE
 \end_layout
 
 \begin_layout Standard
-Ngspice implements XSPICE extensions for behavioral modeling.
+Ngspice implements XSPICE extensions for behavioral and mixed-mode (analog
+ and digital) modeling.
  In the XSPICE framework this is referred to as code level modeling.
  This chapter describes the predefined models available in ngspice, stemming
  from the original XSPICE simulator.
@@ -37464,7 +37854,7 @@ reference "cha:Code-Models-and"
 
 \begin_layout Standard
 To make use of the XSPICE extensions, you need to compile them in.
- LINX, CYGWIN, MINGW and other users may add the flag 
+ LINUX, CYGWIN, MINGW and other users may add the flag 
 \family typewriter
 --enable-xspice
 \family default
@@ -37727,7 +38117,12 @@ AXXXXXXX <%v,%i,%vd,%id,%g,%gd,%h,%hd, or %d>
 
 \begin_layout Plain Layout
 
-+ <[> <~><%v,%i,%vd,%id,%g,%gd,%h,%hd, or %d><NOUT1 or +NOUT1 -NOUT1>
++ <[> <~><%v,%i,%vd,%id,%g,%gd,%h,%hd, 
+\end_layout
+
+\begin_layout Plain Layout
+
+      or %d><NOUT1 or +NOUT1 -NOUT1>
 \end_layout
 
 \begin_layout Plain Layout
@@ -37878,7 +38273,7 @@ status open
 <lyxtabular version="3" rows="12" columns="2">
 <features>
 <column alignment="center" valignment="top" width="0">
-<column alignment="block" valignment="top" width="10cm">
+<column alignment="block" valignment="top" width="13cm">
 <row>
 <cell multicolumn="1" alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
@@ -38480,12 +38875,11 @@ a21 %i[1 %vd(2 5) 7 10] 3 sum2
 \end_layout
 
 \begin_layout LyX-Code
-a5 1 2 limit5 .model limit5 limit(in_offset=0.1 gain=2.5 out_lower.limit=-5.0
- 
+a5 1 2 limit5 .model limit5 limit(in_offset=0.1 gain=2.5 
 \end_layout
 
 \begin_layout LyX-Code
-+ out_upper_limit=5.0 limit_domain=0.10 
++ out_lower.limit=-5.0 out_upper_limit=5.0 limit_domain=0.10 
 \end_layout
 
 \begin_layout LyX-Code
@@ -39169,12 +39563,12 @@ a3 [1 2 3] 4 sigmult
 
 \begin_layout Plain Layout
 
-.model sigmult mult(in_offset=[0.1 0.1 -0.1] in_gain=[10.0 10.0 
+.model sigmult mult(in_offset=[0.1 0.1 -0.1] 
 \end_layout
 
 \begin_layout Plain Layout
 
-+ 10.0] out_gain=5.0 out_offset=0.05)
++ in_gain=[10.0 10.0 10.0] out_gain=5.0 out_offset=0.05)
 \end_layout
 
 \end_inset
@@ -40234,8 +40628,11 @@ Static_Var_Name:    last_x_value
 \end_layout
 
 \begin_layout LyX-Code
-Data_Type:          pointer Description:  "iteration holding variable for
- limiting"
+Data_Type:          pointer Description:  "iteration holding
+\end_layout
+
+\begin_layout LyX-Code
+                       variable for limiting"
 \end_layout
 
 \begin_layout Description
@@ -52250,8 +52647,12 @@ spicelib
 devices
 \backslash
 adms.
- Below the modelname entry the Verilog-A code should reside in folder admsva.
- (e.g.: ng-spice-rework
+ Below the modelname entry the Verilog-A code should reside in folder admsva
+ 
+\begin_inset Newline newline
+\end_inset
+
+(e.g.: ng-spice-rework
 \backslash
 src
 \backslash
@@ -52265,7 +52666,8 @@ ekv
 \backslash
 admsva
 \backslash
-ekv.va) The file extension is fixed to .va.
+ekv.va).
+ The file extension is fixed to .va.
 \end_layout
 
 \begin_layout Standard
@@ -52294,7 +52696,11 @@ target "http://ngspice.sourceforge.net/adms2/adms-svn-ngspice-src.zip"
 
 \begin_layout Standard
 Under OS LINUX (tested with SUSE 11.2, 64 bit) you may expand the zip file
- and run 
+ and run
+\begin_inset Newline newline
+\end_inset
+
+ 
 \family typewriter
 ./autogen_lin.sh
 \family default
@@ -52368,7 +52774,11 @@ $ admsXml -v
 \begin_layout Standard
 
 \family typewriter
-$ [usage..] release name="admsXml" version="2.3.0" date="Aug 4 2010" time="10:24:18"
+$ [usage..] release name="admsXml" version="2.3.0" date="Aug 4 2010"
+\begin_inset Newline newline
+\end_inset
+
+ time="10:24:18"
 \end_layout
 
 \begin_layout Standard
@@ -52496,6 +52906,7 @@ target "http://ngspice.sourceforge.net/gss.html"
  simulator, still available as open source 
 \begin_inset CommandInset href
 LatexCommand href
+name "cogenda genius"
 target "http://www.cogenda.com/downloads/category/7-genius-open-source-edition.html"
 
 \end_inset
@@ -53128,7 +53539,7 @@ Supply ramping option
 
 \begin_layout Plain Layout
 
-* This circuit demonstrates the use of the option 
+* This circuit demonstrates the use of the oin_gain=[10.0 10.0 ption 
 \end_layout
 
 \begin_layout Plain Layout
@@ -58319,7 +58730,11 @@ In
 \family typewriter
 .measure,
 \family default
- an alternative syntax 
+ an alternative syntax
+\begin_inset Newline newline
+\end_inset
+
+
 \family typewriter
 \series bold
 output=par('expression')
@@ -58463,14 +58878,11 @@ target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rewor
 \begin_layout Standard
 
 \family typewriter
-cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice -lf
- 
-\end_layout
+cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice
+\begin_inset Newline newline
+\end_inset
 
-\begin_layout Standard
-
-\family typewriter
-co -P ngspice/ng-spice-rework
+ -lf co -P ngspice/ng-spice-rework
 \end_layout
 
 \begin_layout Standard
@@ -58489,8 +58901,11 @@ INSTALL
 \begin_layout Standard
 
 \family typewriter
-cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice -lf
- update -d -P
+cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice
+\begin_inset Newline newline
+\end_inset
+
+ -lf update -d -P
 \end_layout
 
 \begin_layout Section
@@ -59408,7 +59823,11 @@ spinit
 spinit
 \family default
 \series default
- may be found in C:
+ may be found in
+\begin_inset Newline newline
+\end_inset
+
+ C:
 \backslash
 Spice
 \backslash
@@ -63816,6 +64235,10 @@ deftype [v | p] typename abbrev
 
 \end_inset
 
+
+\end_layout
+
+\begin_layout Standard
 defines types for vectors and plots.
  abbrev will be used to parse things like abbrev(name) and to label axes
  with M<abbrev>, instead of numbers.
@@ -64731,7 +65154,7 @@ help
  Spice3f5 compatible help may be found at 
 \begin_inset CommandInset href
 LatexCommand href
-name "http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/"
+name "Spice 3  User manual"
 target "http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/"
 
 \end_inset
@@ -68834,19 +69257,53 @@ less than or equal to
 \end_layout
 
 \begin_layout Standard
-IO redirection is disabled for the 
-\family sans
-stop
-\family default
- command, since the relational operations conflict with it (it doesn't produce
- any output anyway).
+Symbol or alias may be used alternatively.
  The values above may be node names in the running circuit, or real values.
  If more than one condition is given, e.g.
  
+\end_layout
+
+\begin_layout Standard
+
 \family typewriter
 stop after 4 when v(1) > 4 when v(2) < 2
 \family default
-, the conjunction of the conditions is implied.
+, 
+\end_layout
+
+\begin_layout Standard
+the conjunction of the conditions is implied.
+ In a transient simulation the '=' or 'eq' will only work with vector 'time'
+ in commands like 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+stop when time = 200n
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Internally a breakpoint will be set at the time requested.
+ If you try to stop at 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+stop when V(1) eq 1
+\family default
+ 
+\end_layout
+
+\begin_layout Standard
+(or similar) during a transient simulation, you probably will miss this
+ point, because it is not very likely that at any time step the vector v(1)
+ will have the exact value of 1.
+ Then ngspice simply will not stop.
 \end_layout
 
 \begin_layout Subsection
@@ -69821,7 +70278,7 @@ ngspice 10 -> version
 
 \begin_layout Plain Layout
 
-** Please submit bug-reports to: ngspice-devel@@lists.sourceforge.net
+** Please submit bug-reports to: ngspice-devel@lists.sourceforge.net
 \end_layout
 
 \begin_layout Plain Layout
@@ -69831,7 +70288,59 @@ ngspice 10 -> version
 
 \begin_layout Plain Layout
 
+************
+\end_layout
+
+\begin_layout Plain Layout
+
+** ngspice-22 : Circuit level simulation program
+\end_layout
+
+\begin_layout Plain Layout
+
+** The U.
+ C.
+ Berkeley CAD Group
+\end_layout
+
+\begin_layout Plain Layout
+
+** Copyright 1985-1994, Regents of the University of California.
+\end_layout
+
+\begin_layout Plain Layout
+
+** Please get your ngspice manual from
+\end_layout
+
+\begin_layout Plain Layout
+
+           http://ngspice.sourceforge.net/docs.html
+\end_layout
+
+\begin_layout Plain Layout
+
+** Please file your bug-reports at
+\end_layout
+
+\begin_layout Plain Layout
+
+           http://ngspice.sourceforge.net/bugrep.html
+\end_layout
+
+\begin_layout Plain Layout
+
+** Creation Date: Jan  1 2011   13:36:34
+\end_layout
+
+\begin_layout Plain Layout
+
 ******
+\end_layout
+
+\begin_layout Plain Layout
+
+ngspice 2 -> 
 \end_layout
 
 \begin_layout Plain Layout
@@ -69841,12 +70350,12 @@ ngspice 11 -> version 14
 
 \begin_layout Plain Layout
 
-Note: rawfile is version 14 (current version is 15)
+Note: rawfile is version 14 (current version is 22)
 \end_layout
 
 \begin_layout Plain Layout
 
-ngspice 12 -> version 15
+ngspice 12 -> version 22
 \end_layout
 
 \begin_layout Plain Layout
@@ -71594,8 +72103,12 @@ reference "sub:fft:-fast-Fourier"
 \end_inset
 
 ).
- May be on of the following: 
+ May be one of the following: 
 \family typewriter
+
+\begin_inset Newline newline
+\end_inset
+
 bartlet blackman cosine gaussian hamming hanning none rectangular triangle
 \family default
 .
@@ -72297,7 +72810,12 @@ status open
 
 \begin_layout Plain Layout
 
-    echo parameters: $outvar   $ foreach parameters are variables, not vectors!
+    echo parameters: $outvar   $ foreach parameters are variables, 
+\end_layout
+
+\begin_layout Plain Layout
+
+                               $ not vectors!
 \end_layout
 
 \begin_layout Plain Layout
@@ -72944,8 +73462,12 @@ status open
 
 \begin_layout Plain Layout
 
-* test the distribution by sorting the numbers into a histogram (buckets)
- 
+* test the distribution by sorting the numbers into 
+\end_layout
+
+\begin_layout Plain Layout
+
+* a histogram (buckets) 
 \end_layout
 
 \begin_layout Plain Layout
@@ -72974,18 +73496,22 @@ status open
 
 \begin_layout Plain Layout
 
-  let no_buck = 8                     $ number of buckets
+  let no_buck = 8                $ number of buckets
 \end_layout
 
 \begin_layout Plain Layout
 
-  let bucket = unitvec(no_buck)       $ each element contains 1
+  let bucket = unitvec(no_buck)  $ each element contains 1
 \end_layout
 
 \begin_layout Plain Layout
 
-  let delta = 3e-11                 $ width of each bucket, depends on avar
- and sig
+  let delta = 3e-11    $ width of each bucket, depends 
+\end_layout
+
+\begin_layout Plain Layout
+
+                       $ on avar and sig
 \end_layout
 
 \begin_layout Plain Layout
@@ -73040,7 +73566,12 @@ status open
 
 \begin_layout Plain Layout
 
-      if ((val < (lolimit + part*delta)) & (val > (lolimit + (part-1)*delta)))
+      if ((val < (lolimit + part*delta)) & 
+\end_layout
+
+\begin_layout Plain Layout
+
++ (val > (lolimit + (part-1)*delta)))
 \end_layout
 
 \begin_layout Plain Layout
@@ -73075,8 +73606,12 @@ status open
 
 \begin_layout Plain Layout
 
-        let bucket[no_buck - 1] = bucket[no_buck - 1] + 1   $ 'highest'
- bucket
+* 'highest' bucket
+\end_layout
+
+\begin_layout Plain Layout
+
+      let bucket[no_buck - 1] = bucket[no_buck - 1] + 1 
 \end_layout
 
 \begin_layout Plain Layout
@@ -73120,7 +73655,12 @@ status open
 
 \begin_layout Plain Layout
 
-    echo $value                                $ print the buckets' contents
+* print the buckets' contents
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo $value                                
 \end_layout
 
 \begin_layout Plain Layout
@@ -73482,7 +74022,12 @@ R2 0 OUT 141
 
 \begin_layout Plain Layout
 
-    let vout{$run}={$dt}.v(out) $ store the output vector to plot 'scratch'
+* store the output vector to plot 'scratch'
+\end_layout
+
+\begin_layout Plain Layout
+
+    let vout{$run}={$dt}.v(out) 
 \end_layout
 
 \begin_layout Plain Layout
@@ -75512,7 +76057,12 @@ status open
 
 \begin_layout Plain Layout
 
-# for {set i 0} {[expr $n - $i]} {incr i } { set v [expr {$vmin + $i * $pas}]
+# for {set i 0} {[expr $n - $i]} {incr i } 
+\end_layout
+
+\begin_layout Plain Layout
+
+#     { set v [expr {$vmin + $i * $pas}]
 \end_layout
 
 \begin_layout Plain Layout
@@ -75639,8 +76189,12 @@ status open
 
 \begin_layout Plain Layout
 
-spice::let err = real(mean(sqrt((Vex#branch-(2*Pi*i*frequency*Cim*V(5)-V(6)))^2)
-))
+spice::let err = real(mean(sqrt((Vex#branch-  
+\end_layout
+
+\begin_layout Plain Layout
+
+        (2*Pi*i*frequency*Cim*V(5)-V(6)))^2)))
 \end_layout
 
 \begin_layout Plain Layout
@@ -78524,7 +79078,7 @@ status open
 
 \begin_layout Plain Layout
 
-*   NODES:  INPUT(2), OUTPUT, VCC 
+* NODES:  INPUT(2), OUTPUT, VCC
 \end_layout
 
 \begin_layout Plain Layout
@@ -78609,12 +79163,12 @@ X9  11  7  5  6   NAND
 
 \begin_layout Plain Layout
 
-*   NODES:  INPUT - BIT0(2) / BIT1(2), OUTPUT - BIT0 / BIT1, 
+* NODES:  INPUT - BIT0(2) / BIT1(2), OUTPUT - BIT0 / BIT1, 
 \end_layout
 
 \begin_layout Plain Layout
 
-*           CARRY-IN, CARRY-OUT, VCC 
+*         CARRY-IN, CARRY-OUT, VCC 
 \end_layout
 
 \begin_layout Plain Layout
@@ -78680,7 +79234,12 @@ status open
 
 \begin_layout Plain Layout
 
-*       OUTPUT - BIT0 / BIT1 / BIT2 / BIT3, CARRY-IN, CARRY-OUT, VCC 
+*       OUTPUT - BIT0 / BIT1 / BIT2 / BIT3, CARRY-IN, 
+\end_layout
+
+\begin_layout Plain Layout
+
+*       CARRY-OUT, VCC 
 \end_layout
 
 \begin_layout Plain Layout
@@ -81045,8 +81604,8 @@ Lastly, note that a special resistor "rbig" with value "1e12" has been included
 \end_layout
 
 \begin_layout Standard
-To simulate this circuit, copy the file xspice.deck from the directory /usr/local
-/xspice-1-0/lib/sim/examples into a directory in your account.
+To simulate this circuit, copy the file xspice.deck from the directory /src/xspic
+e/examples into a directory in your account.
 \end_layout
 
 \begin_layout LyX-Code
@@ -81156,10 +81715,6 @@ Example Circuit C3
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Plain Layout
 
 \end_layout
 
@@ -81438,6 +81993,38 @@ clpf lpf_out oa_minus 0.01uF
 
 * 
 \end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example (continued):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
 
 \begin_layout Plain Layout
 
@@ -81781,8 +82368,11 @@ First, create the code model "d_to_real".
 \end_layout
 
 \begin_layout LyX-Code
-$ mkmoddir d_to_real SPICE model name [d_to_real]: C function name [ucm_d_to_rea
-l]:
+$ mkmoddir d_to_real SPICE model name [d_to_real]: 
+\begin_inset Newline newline
+\end_inset
+
+        C function name [ucm_d_to_real]:
 \end_layout
 
 \begin_layout LyX-Code
@@ -81846,8 +82436,17 @@ $ make
 
 \begin_layout LyX-Code
 /usr/local/xspice-1-0/bin/cmpp -ifs cc -g -I.
- -I/usr/local/xspice-1-0/include/sim -c ifspec.c /usr/local/xspice-1-0/bin/cmpp
- -mod cfunc.mod cc -g -I.
+\begin_inset Newline newline
+\end_inset
+
+ -I/usr/local/xspice-1-0/include/sim -c ifspec.c
+\begin_inset Newline newline
+\end_inset
+
+ /usr/local/xspice-1-0/bin/cmpp -mod cfunc.mod cc -g -I.
+\begin_inset Newline newline
+\end_inset
+
  -I/usr/local/xspice-1-0/include/sim -c cfunc.c
 \end_layout
 
@@ -85806,7 +86405,7 @@ Accessor Macros
 Table 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cap:Accessor-Macros"
+reference "tab:Accessor-macros"
 
 \end_inset
 
@@ -85841,15 +86440,9 @@ OUTPUT(out[PORT_SIZE(out)-1])
 \end_layout
 
 \begin_layout Standard
-\begin_inset Float table
-wide false
-sideways false
-status open
-
-\begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="31" columns="4">
-<features>
+<features islongtable="true">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
@@ -87259,21 +87852,31 @@ The total of all loads on the node attached to this event driven port.
 
 \end_layout
 
+\begin_layout Standard
+\begin_inset Float table
+wide false
+sideways false
+status open
+
 \begin_layout Plain Layout
 \begin_inset Caption
 
 \begin_layout Plain Layout
 \begin_inset CommandInset label
 LatexCommand label
-name "cap:Accessor-Macros"
+name "tab:Accessor-macros"
 
 \end_inset
 
-Accessor Macros
+Accessor macros
 \end_layout
 
 \end_inset
 
+
+\end_layout
+
+\begin_layout Plain Layout
 
 \end_layout
 
@@ -88228,64 +88831,64 @@ cm_climit_fcn(in, in_offset, cntl_upper, cntl_lower, lower_delta, upper_delta,
 \end_layout
 
 \begin_layout LyX-Code
-    double in;                      /* The input value */ 
+    double in;          /* The input value */ 
 \end_layout
 
 \begin_layout LyX-Code
-    double in-offset;               /* The input offset */ 
+    double in-offset;   /* The input offset */ 
 \end_layout
 
 \begin_layout LyX-Code
-    double cntl_upper;              /* The upper control input value */
- 
+    double cntl_upper;  /* The upper control input value */ 
 \end_layout
 
 \begin_layout LyX-Code
-    double cntl_lower;              /* The lower control input value */
- 
+    double cntl_lower;  /* The lower control input value */ 
 \end_layout
 
 \begin_layout LyX-Code
-    double lower_delta;             /* The delta from control to limit value
- */ 
+    double lower_delta; /* The delta from control to limit value */ 
 \end_layout
 
 \begin_layout LyX-Code
-    double upper_delta;             /* The delta from control to limit value
- */ 
+    double upper_delta; /* The delta from control to limit value */ 
 \end_layout
 
 \begin_layout LyX-Code
-    double limit_range;             /* The limiting range */ 
+    double limit_range; /* The limiting range */ 
 \end_layout
 
 \begin_layout LyX-Code
-    double gain;                    /* The gain from input to output */
- 
+    double gain;        /* The gain from input to output */ 
 \end_layout
 
 \begin_layout LyX-Code
-    int percent;                    /* The fraction vs.
+    int percent;        /* The fraction vs.
  absolute range flag */ 
 \end_layout
 
 \begin_layout LyX-Code
-    double *out_final;              /* The output value */ 
+    double *out_final;  /* The output value */ 
 \end_layout
 
 \begin_layout LyX-Code
-    double *pout_pin_final;         /* The partial of output wrt input */
- 
+    double *pout_pin_final; /* The partial of output wrt input */ 
 \end_layout
 
 \begin_layout LyX-Code
-    double *pout_pcntl_lower_final; /* The partial of output wrt lower control
- input */ 
+    double *pout_pcntl_lower_final; /* The partial of output wrt lower
 \end_layout
 
 \begin_layout LyX-Code
-    double *pout_pcntl_upper:final; /* The partial of output wrt upper control
- input */
+                                       control input */ 
+\end_layout
+
+\begin_layout LyX-Code
+    double *pout_pcntl_upper:final; /* The partial of output wrt upper
+\end_layout
+
+\begin_layout LyX-Code
+                                       control input */
 \end_layout
 
 \begin_layout LyX-Code
@@ -88565,8 +89168,11 @@ reference "cap:User-Defined-Node-Macros"
  The translations of the macros and of macros used in the function argument
  lists are defined in the document 
 \bar under
-Interface Design Document for the XSPICE Simulator of the Automatic Test
- Equipment Software Support Environment (ATESSE)
+Interface Design Document for the XSPICE Simulator of the
+\begin_inset Newline newline
+\end_inset
+
+ Automatic Test Equipment Software Support Environment (ATESSE)
 \bar default
 .
 \end_layout
@@ -90050,7 +90656,12 @@ void udn_int_dismantle(DISMANTLE_ARGS)
 \begin_layout Plain Layout
 
     /* Do nothing.
- There are no internally malloc'ed things to dismantle */
+ There are no internally 
+\end_layout
+
+\begin_layout Plain Layout
+
+       malloc'ed things to dismantle */
 \end_layout
 
 \begin_layout Plain Layout
@@ -93826,8 +94437,12 @@ status open
 
 \begin_layout Plain Layout
 
-doping [domains] profile-type [lateral-profile-type] [axis] [impurity-type1
- [constant-box] [profile-specifications]
+doping [domains] profile-type [lateral-profile-type] [axis]
+\end_layout
+
+\begin_layout Plain Layout
+
+    [impurity-type1 [constant-box] [profile-specifications]
 \end_layout
 
 \end_inset
@@ -97541,6 +98156,9 @@ This section describes how to install from source code taken direct from
 
 \begin_layout Standard
 Download source from CVS as described on the sourceforge project page (see
+\begin_inset Newline newline
+\end_inset
+
  http://sourceforge.net/projects/ngspice/ and click on the CVS link)
 \end_layout
 
@@ -97871,6 +98489,9 @@ reference "par:XSPICE-Software-User's"
 \family default
 \series default
  Enables the use of the BSD editline library (libedit).
+\begin_inset Newline newline
+\end_inset
+
  See 
 \begin_inset CommandInset href
 LatexCommand href
@@ -97879,7 +98500,6 @@ target "http://www.thrysoee.dk/editline/"
 \end_inset
 
 .
- This is preferred over GNU readline due to licensing issues.
 \end_layout
 
 \begin_layout Standard
@@ -98705,7 +99325,11 @@ target "http://www.mingw.org/"
 \end_layout
 
 \begin_layout Standard
-Bison 2.0 is now superseeded by newer releases (Bison 2.3, see 
+Bison 2.0 is now superseeded by newer releases
+\begin_inset Newline newline
+\end_inset
+
+ (Bison 2.3, see 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://sourceforge.net/project/showfiles.php?group_id=2435&package_id=67879"
