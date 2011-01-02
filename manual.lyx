@@ -1477,6 +1477,7 @@ DTEMP
 
 \begin_layout Standard
 \begin_inset Float algorithm
+placement H
 wide false
 sideways false
 status open
@@ -1764,7 +1765,7 @@ Convergence
 \end_layout
 
 \begin_layout Standard
-Ngspice use the Newton-Raphson algorithm to solve nonlinear equations arising
+Ngspice uses the Newton-Raphson algorithm to solve nonlinear equations arising
  from circuit description.
  The NR algorithm is interactive and terminates when both of the following
  conditions hold:
@@ -59806,6 +59807,12 @@ rusage all
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Standard-configuration-file"
+
+\end_inset
+
 Standard configuration file spinit
 \end_layout
 
@@ -60062,6 +60069,12 @@ lib64
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:User-defined-configuration"
+
+\end_inset
+
 User defined configuration file .spiceinit
 \end_layout
 
@@ -62108,7 +62121,7 @@ mean(vector)
 
 \begin_layout Plain Layout
 The result is a scalar (a length 1 vector) that is the mean of the elements
- of vector.
+ of vector (elements values added, devided by number of elements).
 \end_layout
 
 \end_inset
@@ -62129,6 +62142,11 @@ avg(vector)
 
 \begin_layout Plain Layout
 The average of a vector.
+\begin_inset Newline newline
+\end_inset
+
+Returns a vector where each element is the mean of the preceeding elements
+ of the input vector (including the actual element).
 \end_layout
 
 \end_inset
@@ -62960,8 +62978,8 @@ tran
 linearize
 \family default
 \series default
- command will linearize all vectors and store them in tran3, which then
- becomes the current plot.
+ command will linearize all vectors from tran2 and store them in tran3,
+ which then becomes the current plot.
  A 
 \family typewriter
 \series bold
@@ -67605,12 +67623,22 @@ The current circuit is the one that is used for the simulation commands
  below.
  When a circuit is loaded with the source command (see below, 
 \begin_inset CommandInset ref
-LatexCommand prettyref
+LatexCommand ref
 reference "sub:Source:-Read-a"
 
 \end_inset
 
 ) it becomes the current circuit.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+Setcirc
+\family default
+\series default
+ followed by 'return' without any parameter will list all circuits loaded.
 \end_layout
 
 \begin_layout Subsection
@@ -68709,11 +68737,11 @@ General Form:
 \begin_layout Plain Layout
 \begin_inset listings
 inline false
-status collapsed
+status open
 
 \begin_layout Plain Layout
 
-source file
+source infile
 \end_layout
 
 \end_inset
@@ -68727,7 +68755,11 @@ source file
 \end_layout
 
 \begin_layout Standard
-For ngspice: read the ngspice input file file.
+For ngspice: read the ngspice input file 
+\series bold
+infile
+\series default
+.
  Ngnutmeg and ngspice commands may be included in the file, and must be
  enclosed between the lines 
 \family typewriter
@@ -68747,16 +68779,44 @@ ac ...
  works the same as the corresponding .ac card.
  The first line in any input file is considered a title line and not parsed
  but kept as the name of the circuit.
- The exception to this rule is the file .spiceinit.
- Thus, a ngspice command script must begin with a blank line and then with
- a .control line.
- Also, any line starting with the characters *# is considered a control
- line.
- 
+ Thus, a ngspice command script in 
+\series bold
+infile
+\series default
+ must begin with a blank line and then with a .control line.
+ Also, any line starting with the characters *# is considered as a control
+ line (.control and .endc is placed around this line automatically.).
+ The exception to these rules are the files 
+\series bold
+spinit
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+) and 
+\series bold
+.spiceinit
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
-For ngutmeg: reads commands from the file filename.
+For ngutmeg: reads commands from the file 
+\series bold
+infile
+\series default
+.
  Lines beginning with the character * are considered comments and are ignored.
 \end_layout
 
@@ -69258,6 +69318,7 @@ less than or equal to
 
 \begin_layout Standard
 Symbol or alias may be used alternatively.
+ All stop commands have to be given in the control flow before the run command.
  The values above may be node names in the running circuit, or real values.
  If more than one condition is given, e.g.
  
@@ -69273,7 +69334,12 @@ stop after 4 when v(1) > 4 when v(2) < 2
 
 \begin_layout Standard
 the conjunction of the conditions is implied.
- In a transient simulation the '=' or 'eq' will only work with vector 'time'
+ If the condition is met, the simulation and control flow are interrupted,
+ and ngspice waits for user input.
+\end_layout
+
+\begin_layout Standard
+In a transient simulation the '=' or 'eq' will only work with vector 'time'
  in commands like 
 \end_layout
 
@@ -69288,7 +69354,18 @@ stop when time = 200n
 
 \begin_layout Standard
 Internally a breakpoint will be set at the time requested.
- If you try to stop at 
+ Multiple breakpoints may be set.
+ If the first stop condition is met, the simulation is interrupted, the
+ commands following run or tran (e.g.
+ alter or altermod) are executed, then the simulation may continue at the
+ first resume command.
+ The next breakpoint requires another resume to continue automatically.
+ Otherwise the simulation stops and ngspice waits for user input.
+ 
+\end_layout
+
+\begin_layout Standard
+If you try to stop at 
 \end_layout
 
 \begin_layout Standard
@@ -69501,12 +69578,9 @@ ngspice 2 ->
 
 \end_layout
 
-\begin_layout Quotation
-This command is tested under Windows OS and LINUX.
- It may not be available on your environment.
- If it is not available, please send analogous information when submitting
- bug reports.
- 
+\begin_layout Standard
+This command has been tested under Windows OS and LINUX.
+ It may not be available in your operating system environment.
 \end_layout
 
 \begin_layout Subsection
@@ -70278,38 +70352,6 @@ ngspice 10 -> version
 
 \begin_layout Plain Layout
 
-** Please submit bug-reports to: ngspice-devel@lists.sourceforge.net
-\end_layout
-
-\begin_layout Plain Layout
-
-** Creation Date: Sun Aug 24 00:35:57 CEST 2003
-\end_layout
-
-\begin_layout Plain Layout
-
-************
-\end_layout
-
-\begin_layout Plain Layout
-
-** ngspice-22 : Circuit level simulation program
-\end_layout
-
-\begin_layout Plain Layout
-
-** The U.
- C.
- Berkeley CAD Group
-\end_layout
-
-\begin_layout Plain Layout
-
-** Copyright 1985-1994, Regents of the University of California.
-\end_layout
-
-\begin_layout Plain Layout
-
 ** Please get your ngspice manual from
 \end_layout
 
@@ -70384,13 +70426,13 @@ version
 -f
 \family default
 \series default
- option is built at compile time using 
+ flag is built at compile time using 
 \family typewriter
 #ifdef
 \family default
  blocks.
- When new compile switch are added, if you want them to appear on the list,
- you have to modify the code in 
+ When new compile switches are added, if you want them to appear on the
+ list, you have to modify the code in 
 \family typewriter
 misccoms.c
 \family default
@@ -72445,7 +72487,7 @@ reference "sub:Let:-Assign-a"
 
 \end_inset
 
-inside a script.
+ inside a script.
  If a variable has a name of the form $&word, then 'word' is considered
  a vector, and its value is taken to be the value of the variable.
 \end_layout
@@ -74602,7 +74644,7 @@ Usage
 
 \begin_layout Standard
 Copy and then edit s-param.cir.
- You will find ths file in directory /examples/control_structs of the ngspice
+ You will find this file in directory /examples/control_structs of the ngspice
  distribution.
 \end_layout
 
@@ -79379,12 +79421,9 @@ Transmission-Line Inverter
 The following deck simulates a transmission-line inverter.
  Two transmission-line elements are required since two propagation modes
  are excited.
- In the case of a coaxial line, the first line (T1) models the
-\end_layout
-
-\begin_layout Standard
-inner conductor with respect to the shield, and the second line (T2) models
- the shield with respect to the outside world.
+ In the case of a coaxial line, the first line (T1) models the inner conductor
+ with respect to the shield, and the second line (T2) models the shield
+ with respect to the outside world.
 \end_layout
 
 \begin_layout Standard
@@ -81247,15 +81286,11 @@ In the preceding discussion, SPICE3C1 syntax was reviewed, and those features
  In addition to these features, there exist extensions to the SPICE3C1 capabilit
 ies that provide much more flexibility in describing and simulating a circuit.
  The following sections describe these capabilities, as well as the syntax
- required to make use of them
+ required to make use of them.
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout Paragraph
-3.3.2.3.6 Convergence Debugging Support 
+\begin_layout Subsubsection
+Convergence Debugging Support 
 \end_layout
 
 \begin_layout Standard
@@ -81268,8 +81303,8 @@ When a simulation is failing to converge, the simulator can be asked to
  directly to the terminal.
 \end_layout
 
-\begin_layout Paragraph
-3.3.2.3.7 Digital Nodes 
+\begin_layout Subsubsection
+Digital Nodes 
 \end_layout
 
 \begin_layout Standard
@@ -81306,8 +81341,8 @@ int
  nodes.
 \end_layout
 
-\begin_layout Paragraph
-3.3.2.3.8 User-Defined Nodes 
+\begin_layout Subsubsection
+User-Defined Nodes 
 \end_layout
 
 \begin_layout Standard
