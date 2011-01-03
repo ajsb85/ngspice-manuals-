@@ -14784,7 +14784,7 @@ VNoiw1of 1 0 DC 0 TRNOISE(20 10p 1.1 12p) $ white and 1/f
 
 \begin_layout Plain Layout
 
-IALL 10 0 DC 0 trnoise(1m 1u 1.0 0.1m 15m 22u 50u) $ white, 1/f, and RTS
+IALL 10 0 DC 0 trnoise(1m 1u 1.0 0.1m 15m 22u 50u) $ white, 1/f, RTS
 \end_layout
 
 \end_inset
@@ -53489,205 +53489,6 @@ TRTOL=x resets the transient error tolerance.
  This will cost a factor of two in cpu time during transient analysis.
 \end_layout
 
-\begin_layout Subsubsection
-Supply Ramping example
-\end_layout
-
-\begin_layout Standard
-A supply ramping function is provided by the simulator as an option to a
- transient analysis to simulate the turn-on of power supplies to a board
- level circuit.
- The supply ramping function linearly ramps the values of all independent
- sources and the capacitor and inductor code models (code model extension)
- with initial conditions toward their final value at a rate which you define.
- A complete ngspice deck example of usage of the 
-\family typewriter
-\series bold
-ramptime
-\family default
-\series default
- option is shown below.
-\end_layout
-
-\begin_layout LyX-Code
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-Example:
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-Supply ramping option
-\end_layout
-
-\begin_layout Plain Layout
-
-* 
-\end_layout
-
-\begin_layout Plain Layout
-
-* This circuit demonstrates the use of the oin_gain=[10.0 10.0 ption 
-\end_layout
-
-\begin_layout Plain Layout
-
-* "ramptime" which ramps independent sources and the 
-\end_layout
-
-\begin_layout Plain Layout
-
-* capacitor and inductor initial conditions from 
-\end_layout
-
-\begin_layout Plain Layout
-
-* zero to their final value during the time period 
-\end_layout
-
-\begin_layout Plain Layout
-
-* specified.
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-* 
-\end_layout
-
-\begin_layout Plain Layout
-
-*
-\end_layout
-
-\begin_layout Plain Layout
-
-.tran 0.1 5 
-\end_layout
-
-\begin_layout Plain Layout
-
-.option ramptime=0.2 
-\end_layout
-
-\begin_layout Plain Layout
-
-* a1 1 0 cap 
-\end_layout
-
-\begin_layout Plain Layout
-
-.model cap capacitor (c=1000uf ic=1) 
-\end_layout
-
-\begin_layout Plain Layout
-
-r1 1 0 1k 
-\end_layout
-
-\begin_layout Plain Layout
-
-* 
-\end_layout
-
-\begin_layout Plain Layout
-
-a2 2 0 ind 
-\end_layout
-
-\begin_layout Plain Layout
-
-.model ind inductor (l=1H ic=1) 
-\end_layout
-
-\begin_layout Plain Layout
-
-r2 2 0 1.0 
-\end_layout
-
-\begin_layout Plain Layout
-
-* 
-\end_layout
-
-\begin_layout Plain Layout
-
-v1 3 0 1.0 
-\end_layout
-
-\begin_layout Plain Layout
-
-r3 3 0 1k 
-\end_layout
-
-\begin_layout Plain Layout
-
-* 
-\end_layout
-
-\begin_layout Plain Layout
-
-i1 4 0 1e-3 
-\end_layout
-
-\begin_layout Plain Layout
-
-r4 4 0 1k 
-\end_layout
-
-\begin_layout Plain Layout
-
-*
-\end_layout
-
-\begin_layout Plain Layout
-
-v2 5 0 0.0 sin(0 1 0.3 0 0 45.0) 
-\end_layout
-
-\begin_layout Plain Layout
-
-r5 5 0 1k 
-\end_layout
-
-\begin_layout Plain Layout
-
-*
-\end_layout
-
-\begin_layout Plain Layout
-
-.end
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
 \begin_layout Subsection
 MOSFET Specific options
 \end_layout
@@ -55949,7 +55750,7 @@ X1 0 mess out ishot
 
 \begin_layout Plain Layout
 
-VNG 0 11 DC 0 NOISE(1 1n 0 0)to be
+VNG 0 11 DC 0 NOISE(1 1n 0 0)
 \end_layout
 
 \begin_layout Plain Layout
@@ -58012,7 +57813,7 @@ prtype
 <lyxtabular version="3" rows="3" columns="2">
 <features>
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="10cm">
+<column alignment="left" valignment="top" width="10cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
@@ -58023,30 +57824,16 @@ V(N1<,N2>)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
+\noindent
 specifies the voltage difference between nodes N1 and N2.
- If N2 (and
-\end_layout
-
-\begin_layout Plain Layout
-the preceding comma) is omitted, ground (0) is assumed.
- See the print
-\end_layout
-
-\begin_layout Plain Layout
-command in the previous section for more details.
- For compatibility
-\end_layout
-
-\begin_layout Plain Layout
-with spice2, the following five additional values can be accessed for
-\end_layout
-
-\begin_layout Plain Layout
-the ac analysis by replacing the "V" in V(N1,N2) with:
+ If N2 (and the preceding comma) is omitted, ground (0) is assumed.
+ See the print command in the previous section for more details.
+ For compatibility with spice2, the following five additional values can
+ be accessed for the ac analysis by replacing the "V" in V(N1,N2) with:
 \end_layout
 
 \end_inset
@@ -58191,15 +57978,11 @@ I(VXXXXXXX)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-specifies the current flowing in the independent voltage source named
-\end_layout
-
-\begin_layout Plain Layout
-VXXXXXXX.
+specifies the current flowing in the independent voltage source named VXXXXXXX.
  Positive current flows from the positive node, through the source, to the
  negative node.
  (Not yet implemented: For the ac analysis, the corresponding replacements
@@ -58541,7 +58324,7 @@ status open
 
 \begin_layout Plain Layout
 
-.save vector <vector vector ...>
+.probe vector <vector vector ...>
 \end_layout
 
 \end_inset
@@ -58818,7 +58601,7 @@ reference "sec:LINUX"
 \end_layout
 
 \begin_layout Standard
-The MS Windows vesrsions of ngspice and ngnutmeg will have a native gaphics
+The MS Windows versions of ngspice and ngnutmeg will have a native gaphics
  interface (see chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -58896,7 +58679,7 @@ INSTALL
 \series default
 .
  If you later want to update your files and download the recent changes
- from the repository, you just type
+ from the repository, cd into the ng-spice-rework directory and just type
 \end_layout
 
 \begin_layout Standard
@@ -59154,13 +58937,13 @@ Run in batch mode.
 Run in server mode.
  This is like batch mode, except that a temporary rawfile is used and then
  written to the standard output, preceded by a line with a single "@", after
- the sicmulation is done.
+ the simulation is done.
  This mode is used by the ngspice daemon.
  This option is valid for ngspice only.
 \end_layout
 
 \begin_layout Plain Layout
-Example from the console window: 
+Example for using pipes from the console window: 
 \end_layout
 
 \begin_layout Plain Layout
@@ -59262,8 +59045,8 @@ Use rawfile as the default file into which the results of the simulation
 \begin_layout Plain Layout
 Allow a program (e.g., xcircuit) to act as a GUI frontend for ngspice through
  a pipe.
- Thus ngspice will assume that the pipe is a tty and allows to run in interactiv
-e mode.
+ Thus ngspice will assume that the input pipe is a tty and allows to run
+ in interactive mode.
 \end_layout
 
 \end_inset
@@ -60347,8 +60130,8 @@ reference "des:TRTOL"
 
 \end_inset
 
-) is set internally to 1 (insted of default 7) for higher precision if 'A'
- devices included in the circuit.
+) is set internally to 1 (insted of default 7) for higher precision if XSPICE
+ code model 'A' devices included in the circuit.
  This may double or even triple the cpu time needed for any transient simulation
 , because the amount of time steps and thus iteration steps is more than
  doubled.
@@ -60358,7 +60141,7 @@ reference "des:TRTOL"
 \end_layout
 
 \begin_layout Standard
-Another way is to set the 
+You may enforce higher speed setting the 
 \series bold
 option
 \series default
@@ -60518,7 +60301,14 @@ Some results
 Some results on an inverter chain with 627 CMOS inverters, running for 200ns,
  compiled with Visual Studio professional 2008 on Windows 7 (full optimization)
  or gcc 4.4, SUSE LINUX 11.2, -O2, on a i7 860 machine with four real cores
- (and 4 virtuals using hyperthreading):
+ (and 4 virtuals using hyperthreading) are shown in table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:OpenMP-performance"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -60528,14 +60318,16 @@ sideways false
 status open
 
 \begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
 \align center
 \begin_inset Caption
 
 \begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:OpenMP-performance"
+
+\end_inset
+
 OpenMP performance
 \end_layout
 
@@ -60885,8 +60677,8 @@ Usage
 \end_layout
 
 \begin_layout Standard
-To say it clearly: OpenMP is installed inside the model equations of a particula
-r model.
+To state it clearly: OpenMP is installed inside the model equations of a
+ particular model.
  So for the moment it is available only in 
 \series bold
 BSIM3 version 3.3.0
@@ -60980,7 +60772,7 @@ set num_threads=4
 
 \begin_layout Standard
 into spinit or .spiceinit.
- If OpnenMP is enabled, but num_threads not set, a default value 
+ If OpenMP is enabled, but num_threads not set, a default value 
 \family typewriter
 num_threads=2
 \family default
@@ -60996,7 +60788,7 @@ reference "sub:BSIM3-model"
 
 \end_inset
 
-), by placing this version number into your parameter files), BSIM4 (levels
+), by placing this version number into your parameter files, BSIM4 (levels
  14, 54) version 4.6.5 (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -61048,7 +60840,7 @@ Server mode option -s
 \begin_layout Standard
 A program may write the spice input to the console.
  This output is redirected to ngspice via '|'.
- ngspice called with the -p option writes its output to the console, which
+ ngspice called with the -s option writes its output to the console, which
  again is redirected to a receiving program by '|'.
  In the following simple example 
 \series bold
@@ -62320,7 +62112,7 @@ vecmin(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Returns the value of the vector element with maximum value.
+Returns the value of the vector element with minimum value.
 \end_layout
 
 \end_inset
@@ -62340,7 +62132,7 @@ vecmax(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Returns the value of the vector element with minimum value.
+Returns the value of the vector element with maximum value.
 \end_layout
 
 \end_inset
@@ -62444,7 +62236,7 @@ sunif(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Returns a vector of random real numbers uniform distributed in the interval
+Returns a vector of random real numbers uniformly distributed in the interval
  [-1 ..
  1[.
  The length of the vector returned is determined by the input vector.
@@ -62518,8 +62310,7 @@ An input vector may be either the name of a vector already defined or a
  or -1.231e-4.
  Note that you can either use scientific notation or one of the abbreviations
  like MEG or G, but not both.
- As with ngspice, a number may have trailing alphabetic characters after
- it.
+ As with ngspice, a number may have trailing alphabetic characters.
 \end_layout
 
 \begin_layout Standard
@@ -62626,12 +62417,13 @@ not ((ac3.FREQ[32] & tran1.TIME[10]) gt 3)
 \end_layout
 
 \begin_layout Standard
-Vector names in ngspice may have a name such as 
+Vector names in ngspice may have look like 
 \family sans
-@name[param]
+@dname[param]
 \family default
-, where name is either the name of a device instance or model.
- This denotes the value of the param parameter of the device or model.
+, where dname is either the name of a device instance or of a device model.
+ This vector contains the value of the param parameter of the device or
+ model.
  See Appendix, chapt.
  
 \begin_inset CommandInset ref
@@ -62640,17 +62432,18 @@ reference "cha:Model-and-Device"
 
 \end_inset
 
- for details of what parameters are available.
+ for details of which parameters are available.
  The value is a vector of length 1.
  This function is also available with the show command, and is available
  with variables for convenience for command scripts.
- There are a number of pre-defined constants in nutmeg.
+ There are a number of pre-defined constants in ngspice, which you may use
+ by their name.
  They are:
 \end_layout
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="9" columns="3">
+<lyxtabular version="3" rows="13" columns="3">
 <features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -62660,7 +62453,7 @@ reference "cha:Model-and-Device"
 \begin_inset Text
 
 \begin_layout Plain Layout
-Constant
+Name
 \end_layout
 
 \end_inset
@@ -62669,7 +62462,7 @@ Constant
 \begin_inset Text
 
 \begin_layout Plain Layout
-Name
+Description
 \end_layout
 
 \end_inset
@@ -62689,10 +62482,7 @@ Value
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\pi$
-\end_inset
-
-
+pi
 \end_layout
 
 \end_inset
@@ -62701,7 +62491,10 @@ Value
 \begin_inset Text
 
 \begin_layout Plain Layout
-J
+\begin_inset Formula $\pi$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -62721,10 +62514,7 @@ J
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $e$
-\end_inset
-
-
+e
 \end_layout
 
 \end_inset
@@ -62733,7 +62523,10 @@ J
 \begin_inset Text
 
 \begin_layout Plain Layout
-e (the base of natural logarithms)
+\begin_inset Formula $e$
+\end_inset
+
+ (the base of natural logarithms)
 \end_layout
 
 \end_inset
@@ -62753,10 +62546,7 @@ e (the base of natural logarithms)
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $c$
-\end_inset
-
-
+c
 \end_layout
 
 \end_inset
@@ -62765,7 +62555,10 @@ e (the base of natural logarithms)
 \begin_inset Text
 
 \begin_layout Plain Layout
-c (the speed of light)
+\begin_inset Formula $c$
+\end_inset
+
+ (the speed of light)
 \end_layout
 
 \end_inset
@@ -62807,6 +62600,9 @@ i (the square root of -1)
 \begin_inset Text
 
 \begin_layout Plain Layout
+\begin_inset Formula $\sqrt{-1}$
+\end_inset
+
 
 \end_layout
 
@@ -62827,7 +62623,7 @@ kelvin
 \begin_inset Text
 
 \begin_layout Plain Layout
-kelvin (Absolute zero in Centigrade)
+(absolute zero in centigrade)
 \end_layout
 
 \end_inset
@@ -62851,7 +62647,7 @@ kelvin (Absolute zero in Centigrade)
 \begin_inset Text
 
 \begin_layout Plain Layout
-q
+echarge
 \end_layout
 
 \end_inset
@@ -62860,7 +62656,7 @@ q
 \begin_inset Text
 
 \begin_layout Plain Layout
-echarge (The charge of an electron)
+q (the charge of an electron)
 \end_layout
 
 \end_inset
@@ -62869,7 +62665,7 @@ echarge (The charge of an electron)
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.6021918e-19 C
+1.60219e-19 C
 \end_layout
 
 \end_inset
@@ -62880,7 +62676,7 @@ echarge (The charge of an electron)
 \begin_inset Text
 
 \begin_layout Plain Layout
-K
+boltz
 \end_layout
 
 \end_inset
@@ -62889,7 +62685,7 @@ K
 \begin_inset Text
 
 \begin_layout Plain Layout
-boltz (The Boltzman's constant)
+k (Boltzman's constant)
 \end_layout
 
 \end_inset
@@ -62898,7 +62694,7 @@ boltz (The Boltzman's constant)
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.3806226e-23
+1.38062e-23
 \begin_inset Formula $\nicefrac{J}{K}$
 \end_inset
 
@@ -62909,11 +62705,127 @@ boltz (The Boltzman's constant)
 </cell>
 </row>
 <row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+planck
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+h (Planck's constant)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6.62620e-34
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+yes
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+boolean
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+no
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+boolean
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+TRUE
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+boolean
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-h
+FALSE
 \end_layout
 
 \end_inset
@@ -62922,7 +62834,7 @@ h
 \begin_inset Text
 
 \begin_layout Plain Layout
-planck (The Planck's constant)
+boolean
 \end_layout
 
 \end_inset
@@ -62931,7 +62843,7 @@ planck (The Planck's constant)
 \begin_inset Text
 
 \begin_layout Plain Layout
-6.626200e-34
+0
 \end_layout
 
 \end_inset
@@ -62945,8 +62857,8 @@ planck (The Planck's constant)
 \end_layout
 
 \begin_layout Standard
-These are all in MKS units.
- If you have another variable with a name that conflicts with one of these
+These constants are all given in MKS units.
+ If you define another variable with a name that conflicts with one of these
  then it takes precedence.
 \end_layout
 
@@ -63086,8 +62998,23 @@ Command Interpretation
 \end_layout
 
 \begin_layout Standard
-If a word is typed as a command, and there is no built-in command with that
- name, the directories in the 
+On the ngspice console window (or into the Windows GIU) you may directly
+ type in any command from 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+.
+ IO redirection is available - the symbols >, >>, >&, >>&, and < have the
+ same effects as in the C-shell.
+\end_layout
+
+\begin_layout Standard
+You may type multiple commands on one line, separated by semicolons.
+ If a word is typed as a command, and there is no built-in command with
+ that name, the directories in the 
 \family typewriter
 sourcepath
 \family default
@@ -64097,14 +64024,14 @@ dc Source-Name Vstart Vstop Vincr [ Source2 Vstart2 Vstop2 Vincr2 ]
 
 \begin_layout Standard
 Do a dc transfer curve analysis.
- See the previous sections (chapter 
+ See the previous chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.DC:-DC-Transfer"
 
 \end_inset
 
-) for more details.
+ for more details.
 \end_layout
 
 \begin_layout Subsection
@@ -64449,9 +64376,9 @@ diff plot1 plot2 [vec ...]
 \begin_layout Standard
 Compare all the vectors in the specified plots, or only the named vectors
  if any are given.
- There are different vectors in the two plots, or any values in the vectors
- differ significantly the difference is reported.
- The variable 
+ If there are different vectors in the two plots, or any values in the vectors
+ differ significantly, the difference is reported.
+ The variables 
 \family sans
 diff_abstol
 \family default
@@ -64534,7 +64461,8 @@ vs
 \family sans
 let TIME = []
 \family default
-), one of the remaining vectors becomes the new scale (which is undetermined).
+), one of the remaining vectors becomes the new scale (which one is unpredictabl
+e).
  You may set the scale to another vector of the plot with the command 
 \family typewriter
 \series bold
@@ -64581,7 +64509,7 @@ status open
 
 \begin_layout Plain Layout
 
-echo [text...]
+echo [text...] [$variable] ["$&vector"]
 \end_layout
 
 \end_inset
@@ -64595,7 +64523,12 @@ echo [text...]
 \end_layout
 
 \begin_layout Standard
-Echos the given text to the screen.
+Echos the given text, variable or vector to the screen.
+ 
+\series bold
+echo
+\series default
+ without parameters issues a blank line.
 \end_layout
 
 \begin_layout Subsection
@@ -66390,7 +66323,7 @@ reference "sub:Setscale:-Set-the"
 
 \end_inset
 
-) on viweing the vectors of the current plot).
+) on viewing the vectors of the current plot).
  The command 
 \family typewriter
 \series bold
@@ -66667,8 +66600,22 @@ Throw out any intermediate data in the circuit (e.g, after a breakpoint or
  file.
  The circuit can then be re-run from it's initial state, overriding the
  affect of any set or alter commands.
- In Spice-3e and earlier versions this was done automatically by the run
- command.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Reset
+\series default
+ may be required in simulation loops preceeding any 
+\series bold
+run
+\series default
+ (or 
+\series bold
+tran
+\series default
+ ...) command.
 \end_layout
 
 \begin_layout Subsection
@@ -74299,7 +74246,7 @@ S-parameter measurement basics
 \end_layout
 
 \begin_layout Standard
-S-parameters allow a two-port description not just by permutating
+S-parameters allow a two-port description not just by permutating 
 \begin_inset Formula $I_{1}$
 \end_inset
 
@@ -74779,13 +74726,6 @@ History substitutions, similar to C-shell history substitutions, are also
  This makes them rather useless for typing algebraic expressions, so you
  should set noglob again after you are done with wildcard expansion.
  Note that the pattern [^abc] matchs all characters except a, b, and c.
- IO redirection is available - the symbols >, >>, >&, >>&, and < have the
- same effects as in the C-shell.
-\end_layout
-
-\begin_layout Standard
-You may type multiple commands on one line, separated by semicolons.
- 
 \end_layout
 
 \begin_layout Standard
@@ -81267,10 +81207,6 @@ The previous sections presented example circuit description input files.
 g, convergence options, and debugging support.
 \end_layout
 
-\begin_layout Paragraph
-
-\end_layout
-
 \begin_layout Standard
 
 \end_layout
@@ -81351,6 +81287,205 @@ Support is provided for User Defined Nodes that operate with the event-driven
  These nodes allow the passing of arbitrary data structures among models.
  The real and integer node types supplied with XSPICE are actually predefined
  User-Defined Node types.
+\end_layout
+
+\begin_layout Subsubsection
+Supply Ramping
+\end_layout
+
+\begin_layout Standard
+A supply ramping function is provided by the simulator as an option to a
+ transient analysis to simulate the turn-on of power supplies to a board
+ level circuit.
+ The supply ramping function linearly ramps the values of all independent
+ sources and the capacitor and inductor code models (code model extension)
+ with initial conditions toward their final value at a rate which you define.
+ A complete ngspice deck example of usage of the 
+\family typewriter
+\series bold
+ramptime
+\family default
+\series default
+ option is shown below.
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Supply ramping option
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+* This circuit demonstrates the use of the option 
+\end_layout
+
+\begin_layout Plain Layout
+
+* "ramptime" which ramps independent sources and the 
+\end_layout
+
+\begin_layout Plain Layout
+
+* capacitor and inductor initial conditions from 
+\end_layout
+
+\begin_layout Plain Layout
+
+* zero to their final value during the time period 
+\end_layout
+
+\begin_layout Plain Layout
+
+* specified.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 0.1 5 
+\end_layout
+
+\begin_layout Plain Layout
+
+.option ramptime=0.2 
+\end_layout
+
+\begin_layout Plain Layout
+
+* a1 1 0 cap 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model cap capacitor (c=1000uf ic=1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+r1 1 0 1k 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+a2 2 0 ind 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model ind inductor (l=1H ic=1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+r2 2 0 1.0 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+v1 3 0 1.0 
+\end_layout
+
+\begin_layout Plain Layout
+
+r3 3 0 1k 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+i1 4 0 1e-3 
+\end_layout
+
+\begin_layout Plain Layout
+
+r4 4 0 1k 
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+v2 5 0 0.0 sin(0 1 0.3 0 0 45.0) 
+\end_layout
+
+\begin_layout Plain Layout
+
+r5 5 0 1k 
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Chapter
