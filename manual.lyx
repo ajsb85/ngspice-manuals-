@@ -63900,6 +63900,251 @@ Change the current working directory to directory, or to the user's home
 \end_layout
 
 \begin_layout Subsection
+Cdump: Dump the control flow to the screen
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+cdump
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Dumps the control sequence to the screen (all statements inside the .control
+ ...
+ .endc structure before the line with cdump).
+ Indentations show the structure of the sequence.
+ The example below is printed if you add 
+\series bold
+cdump
+\series default
+ to /examples/Monte_Carlo/MonteCarlo.sp.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+let mc_runs=5
+\end_layout
+
+\begin_layout Plain Layout
+
+let run=0
+\end_layout
+
+\begin_layout Plain Layout
+
+set curplot=new
+\end_layout
+
+\begin_layout Plain Layout
+
+set scratch=$curplot
+\end_layout
+
+\begin_layout Plain Layout
+
+setplot $scratch
+\end_layout
+
+\begin_layout Plain Layout
+
+let bwh=unitvec(mc_runs)
+\end_layout
+
+\begin_layout Plain Layout
+
+define unif(nom, rvar) (nom + (nom*rvar) * sunif(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+define aunif(nom, avar) (nom + avar * sunif(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+define gauss(nom, rvar, sig) (nom + (nom*rvar)/sig * sgauss(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+define agauss(nom, avar, sig) (nom + avar/sig * sgauss(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+define limit(nom, avar) (nom + ((sgauss(0) >=0) ? avar : -avar))
+\end_layout
+
+\begin_layout Plain Layout
+
+dowhile run < mc_runs
+\end_layout
+
+\begin_layout Plain Layout
+
+  alter c1=unif(1e-09, 0.1)
+\end_layout
+
+\begin_layout Plain Layout
+
+  alter l1=unif(10e-06, 0.1)
+\end_layout
+
+\begin_layout Plain Layout
+
+  alter c2=unif(1e-09, 0.1)
+\end_layout
+
+\begin_layout Plain Layout
+
+  alter l2=unif(10e-06, 0.1)
+\end_layout
+
+\begin_layout Plain Layout
+
+  alter l3=unif(40e-06, 0.1)
+\end_layout
+
+\begin_layout Plain Layout
+
+  alter c3=limit(250e-12, 25e-12)
+\end_layout
+
+\begin_layout Plain Layout
+
+  ac oct 100 250k 10meg
+\end_layout
+
+\begin_layout Plain Layout
+
+  meas ac bw trig vdb(out) val=-10 rise=1 targ vdb(out) val=-10 fall=1
+\end_layout
+
+\begin_layout Plain Layout
+
+  set run="$&run"
+\end_layout
+
+\begin_layout Plain Layout
+
+  set dt=$curplot
+\end_layout
+
+\begin_layout Plain Layout
+
+  setplot $scratch
+\end_layout
+
+\begin_layout Plain Layout
+
+  let vout{$run}={$dt}.v(out)
+\end_layout
+
+\begin_layout Plain Layout
+
+  let bwh[run]={$dt}.bw
+\end_layout
+
+\begin_layout Plain Layout
+
+  setplot $dt
+\end_layout
+
+\begin_layout Plain Layout
+
+  let run=run + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+plot db({$scratch}.allv)
+\end_layout
+
+\begin_layout Plain Layout
+
+echo
+\end_layout
+
+\begin_layout Plain Layout
+
+print {$scratch}.bwh
+\end_layout
+
+\begin_layout Plain Layout
+
+cdump  
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Compose:-Compose-a"
