@@ -18328,7 +18328,7 @@ NOSTEPLIMIT
 \begin_inset Text
 
 \begin_layout Plain Layout
-don't limit timestep to less than line delay
+don't limit time-step to less than line delay
 \end_layout
 
 \end_inset
@@ -18375,7 +18375,7 @@ NOCONTROL
 \begin_inset Text
 
 \begin_layout Plain Layout
-don't do complex timestep control
+don't do complex time-step control
 \end_layout
 
 \end_inset
@@ -18610,7 +18610,7 @@ TRUNCNR
 \begin_inset Text
 
 \begin_layout Plain Layout
-use Newton-Raphson method for timestep control
+use Newton-Raphson method for time-step control
 \end_layout
 
 \end_inset
@@ -18657,7 +18657,7 @@ TRUNCDONTCUT
 \begin_inset Text
 
 \begin_layout Plain Layout
-don't limit timestep to keep impulse-response errors low
+don't limit time-step to keep impulse-response errors low
 \end_layout
 
 \end_inset
@@ -18805,8 +18805,8 @@ TRUNCNR
 \family default
 \series default
  is a flag that turns on the use of Newton-Raphson iterations to determine
- an appropriate timestep in the timestep control routines.
- The default is a trial and error procedure by cutting the previous timestep
+ an appropriate time-step in the time-step control routines.
+ The default is a trial and error procedure by cutting the previous time-step
  in half.
  
 \family typewriter
@@ -53418,7 +53418,7 @@ ITL3=x resets the lower transient analysis iteration limit.
 \end_layout
 
 \begin_layout Description
-ITL4=x resets the transient analysis timepoint iteration limit.
+ITL4=x resets the transient analysis time-point iteration limit.
  the default is 10.
  
 \end_layout
@@ -67223,11 +67223,11 @@ totiter Total iterations
 \end_layout
 
 \begin_layout Description
-accept Accepted timepoints
+accept Accepted time-points
 \end_layout
 
 \begin_layout Description
-rejected Rejected timepoints
+rejected Rejected time-points
 \end_layout
 
 \begin_layout Description
@@ -67251,7 +67251,7 @@ trantime Transient analysis time
 \end_layout
 
 \begin_layout Description
-tranpoints Transient timepoints
+tranpoints Transient time-points
 \end_layout
 
 \begin_layout Description
@@ -69119,7 +69119,7 @@ Display all of the traces and breakpoints currently in effect.
 \end_layout
 
 \begin_layout Subsection
-Step*: Run a fixed number of timepoints
+Step*: Run a fixed number of time-points
 \end_layout
 
 \begin_layout Standard
@@ -78111,7 +78111,7 @@ A Berkeley SPICE3 compatible circuit
 \family typewriter
 .TRAN 1E-5 2E-3
 \family default
- requesting a total simulated time of 2ms with a maximum timestep of 10us.
+ requesting a total simulated time of 2ms with a maximum time-step of 10us.
  The remainder of the lines in the circuit description describe the circuit
  of Figure C.1.
 \end_layout
@@ -80663,7 +80663,7 @@ In this example, the title of the circuit is `Small Signal Amplifier'.
 The control directive that begins with `.Tran' specifies that the simulator
  should carry out a simulation using the Transient analysis mode.
  In this example, the parameters to the transient analysis control directive
- specify that the maximum timestep allowed is 1 microsecond and that the
+ specify that the maximum time-step allowed is 1 microsecond and that the
  circuit should be simulated for 0.01 seconds of circuit time.
 \end_layout
 
@@ -80941,7 +80941,7 @@ This is the same basic circuit as in the initial example, with the addition
 \end_layout
 
 \begin_layout Paragraph
-3.1.2.2.1 Device Models 
+Device Models 
 \end_layout
 
 \begin_layout Standard
@@ -81036,7 +81036,7 @@ The optional parameters (`is', `rs', `n', `etc.') shown in this example configur
 \end_layout
 
 \begin_layout Paragraph
-3.1.2.2.2 Subcircuits 
+Subcircuits 
 \end_layout
 
 \begin_layout Standard
@@ -83087,7 +83087,7 @@ e-04 -3.302109e+00
 \begin_layout Standard
 **** Messages **** **** Statistics **** Operating point analog/event alternation
 s: 1 Operating point load calls: 37 Operating point event passes: 2 Transient
- analysis load calls: 4299 Transient analysis timestep backups: 87
+ analysis load calls: 4299 Transient analysis time-step backups: 87
 \end_layout
 
 \begin_layout Standard
@@ -83109,9 +83109,9 @@ Note that the eprint command also gives statistics from the event-driven
  required before the event nodes obtained stable values.
  Once the transient analysis commenced, there were 4299 total calls to event-dri
 ven code model functions.
- Lastly, the analog simulation algorithm performed 87 timestep backups that
- forced the event-driven simulator to backup its state data and its event
- queues.
+ Lastly, the analog simulation algorithm performed 87 time-step backups
+ that forced the event-driven simulator to backup its state data and its
+ event queues.
 \end_layout
 
 \begin_layout Standard
@@ -83136,7 +83136,7 @@ ngspice 5 -> eprint div8.out
 \begin_layout Standard
 **** Messages **** **** Statistics **** Operating point analog/event alternation
 s: 1 Operating point load calls: 37 Operating point event passes: 2 Transient
- analysis load calls: 4299 Transient analysis timestep backups: 87
+ analysis load calls: 4299 Transient analysis time-step backups: 87
 \end_layout
 
 \begin_layout Standard
@@ -83377,7 +83377,7 @@ The Model Definition File contains a C programming language function definition.
  Special macros are provided that allow the function to retrieve input data
  and return output data.
  Similarly, macros are provided to allow for such things as storage of informati
-on between iteration timepoints and sending of error messages.
+on between iteration time-points and sending of error messages.
  Section 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -86225,16 +86225,16 @@ INIT is an integer (int) that takes the value 1 or 0 depending on whether
 ANALYSIS is an enumerated integer that takes values of DC, AC, or TRANSIENT.
  FIRST TIMEPOINT is an integer that takes the value 1 or 0 depending on
  whether this is the first call for this instance at the current analysis
- step (i.e., timepoint) or not, respectively.
+ step (i.e., time-point) or not, respectively.
 \end_layout
 
 \begin_layout Description
 TIME is a double representing the current analysis time in a transient analysis.
- T(n) is a double vector giving the analysis time for a specified timepoint
+ T(n) is a double vector giving the analysis time for a specified time-point
  in a transient analysis, where n takes the value 0 or 1.
  T(0) is equal to TIME.
- T(1) is the last accepted timepoint.
- (T(0) - T(1)) is the timestep (i.e., the delta-time value) associated with
+ T(1) is the last accepted time-point.
+ (T(0) - T(1)) is the time-step (i.e., the delta-time value) associated with
  the current time.
 \end_layout
 
@@ -88700,7 +88700,7 @@ cm_event_alloc()
  allow you to allocate storage space for analog and event-driven model state
  information.
  The storage space is not static, but rather represents a storage vector
- of two values which rotate with each accepted simulator timepoint evaluation.
+ of two values which rotate with each accepted simulator time-point evaluation.
  This is explained more fully below.
  The 
 \begin_inset Quotes eld
@@ -88772,14 +88772,14 @@ tag
 \end_inset
 
  used to allocate the space, and an integer from 0 to 1 which specifies
- the timepoint with which the desired state variable is associated (e.g.
- timepoint = 0 will retrieve the address of storage for the current timepoint;
+ the time-point with which the desired state variable is associated (e.g.
+ timepoint = 0 will retrieve the address of storage for the current time-point;
  timepoint = 1 will retrieve the address of storage for the last accepted
- timepoint).
+ time-point).
  
 \series bold
-Note that once a model is exited, storage to the current timepoint state
- storage location (i.e., timepoint = 0) will, upon the next timepoint iteration,
+Note that once a model is exited, storage to the current time-point state
+ storage location (i.e., timepoint = 0) will, upon the next time-point iteration,
  be rotated to the previous location (i.e., timepoint = 1).
 
 \series default
@@ -88811,7 +88811,7 @@ timepoint = 0
 
  storage is not required.
  These features allow a model coder to constantly know which piece of state
- information is being dealt with within the model function at each timepoint.
+ information is being dealt with within the model function at each time-point.
 \end_layout
 
 \begin_layout Subsubsection
@@ -88901,7 +88901,7 @@ cm_analog_converge()
 \series default
  takes as an input the address of a state variable that was previously allocated
  using cm_analog_alloc() and *cm_analog_get_ptr().
- The function itself serves to notify the simulator that for each timestep
+ The function itself serves to notify the simulator that for each time-step
  taken, that variable must be iterated upon until it converges.
 \end_layout
 
@@ -88913,9 +88913,9 @@ cm_analog_not_converged()
  is a function that can and should be called by an analog model whenever
  it performs internal limiting of one or more of its inputs to aid in reaching
  convergence.
- This causes the simulator to call the model again at the current timepoint
+ This causes the simulator to call the model again at the current time-point
  and continue solving the circuit matrix.
- A new timepoint will not be attempted until the code model returns without
+ A new time-point will not be attempted until the code model returns without
  calling the cm_analog_not_converged() function.
  For circuits which have trouble reaching a converged state (often due to
  multiple inputs changing too quickly for the model to react in a reasonable
@@ -89108,10 +89108,10 @@ cm_analog_set_perm_bkpt()
  This value is posted to the analog simulator algorithm and is used to force
  the simulator to choose that value as a breakpoint at some time in the
  future.
- The simulator may choose as the next timepoint a value less than the input,
+ The simulator may choose as the next time-point a value less than the input,
  but not greater.
- Also, regardless of how many timepoints pass before the breakpoint is reached,
- it will not be removed from posting.
+ Also, regardless of how many time-points pass before the breakpoint is
+ reached, it will not be removed from posting.
  Thus, a breakpoint is guaranteed at the passed time value.
  Note that a breakpoint may also be set for a time prior to the current
  time, but this will result in an error if the posted breakpoint is prior
@@ -89125,12 +89125,12 @@ cm_analog_set_temp_bkpt()
 \series default
  takes as input a time value.
  This value is posted to the simulator and is used to force the simulator,
- for the next timestep only, to not exceed the passed time value.
- The simulator may choose as the next timepoint a value less than the input,
+ for the next time-step only, to not exceed the passed time value.
+ The simulator may choose as the next time-point a value less than the input,
  but not greater.
- In addition, once the next timestep is chosen, the posted value is removed
- regardless of whether it caused the break at the given timepoint.
- This function is useful in the event that a timepoint needs to be retracted
+ In addition, once the next time-step is chosen, the posted value is removed
+ regardless of whether it caused the break at the given time-point.
+ This function is useful in the event that a time-point needs to be retracted
  after its first posting in order to recalculate a new breakpoint based
  on new input data (for controlled oscillators, controlled one-shots, etc),
  since temporary breakpoints automatically 
@@ -89141,7 +89141,7 @@ go away
 \begin_inset Quotes erd
 \end_inset
 
- if not reposted each timestep.
+ if not reposted each time-step.
  Note that a breakpoint may also be set for a time prior to the current
  time, but this will result in an error if the posted breakpoint is prior
  to the last accepted time (i.e., T(1)).
@@ -92400,7 +92400,7 @@ Width of a vector line of the source file is incorrect.
 \end_layout
 
 \begin_layout Itemize
-A Timepoint value is duplicated or is otherwise not monotonically increasing.
+A time-point value is duplicated or is otherwise not monotonically increasing.
 \end_layout
 
 \begin_layout Itemize
@@ -94073,7 +94073,7 @@ DESCRIPTION
 
 \begin_layout Standard
 The properties of an electrode can be set using the contact card.
- The only changeable property is the workfunction of the electrode material
+ The only changeable property is the work-function of the electrode material
  and this only affects contacts made to an insulating material.
  All contacts to semiconductor material are assumed to be ohmic in nature.
  
@@ -94153,7 +94153,7 @@ ID number of the electrode
 \begin_inset Text
 
 \begin_layout Plain Layout
-Workfunction
+Work-function
 \end_layout
 
 \end_inset
@@ -94171,7 +94171,7 @@ Real
 \begin_inset Text
 
 \begin_layout Plain Layout
-Workfunction of electrode material.
+Work-function of electrode material.
  ( eV )
 \end_layout
 
@@ -94190,7 +94190,7 @@ EXAMPLES
 \end_layout
 
 \begin_layout Standard
-The following shows how the workfunction of the gate contact of a MOSFET
+The following shows how the work-function of the gate contact of a MOSFET
  might be changed to a value appropriate for a P+ polysilicon gate: 
 \end_layout
 
@@ -95800,7 +95800,7 @@ Highest Y location of constant box, (
 \begin_inset Text
 
 \begin_layout Plain Layout
-Conc | Peak.conc
+Conic | Peak.conic
 \end_layout
 
 \end_inset
@@ -97767,34 +97767,41 @@ DESCRIPTION
 \begin_layout Standard
 The method card controls which numerical methods are used during a simulation
  and the parameters of these methods.
- Most of these methods are optimizations that r time, but may sacrifice
+ Most of these methods are optimizations that reduce run time, but may sacrifice
  accuracy or reliable convergence.
 \end_layout
 
 \begin_layout Standard
-For majority-carrier devices such as MOSFETs, one carrier simulations ca
- to save simulation time.
- The systems of equations in AC analysis may be solved either directly or
- with successive-over-relaxation techniques.
- Successive-over-relaxation but at high frequencies, it may fail to converge
- or may converge to the wrong a some cases, it is desirable to obtain AC
- parameters as functions of DC bias c If necessary, a one-point AC analysis
- is performed at a predefined frequency ii obtain these small-signal parameters.
+For majority-carrier devices such as MOSFETs, one carrier simulations can
+ be used to save simulation time.
+ The systems of equations in AC analysis may be solved using either direct
+ or successive-over-relaxation techniques.
+ Successive-over-relaxation is faster, but at high frequencies, it may fail
+ to converge or may converge to the wrong answer.
+ In some cases, it is desirable to obtain AC parameters as functions of
+ DC bias conditions.
+ If necessary, a one-point AC analysis is performed at a predefined frequency
+ in order to obtain these small-signal parameters.
  The default for this frequency is 1 Hz.
- The matrix for DC and transient analyses can be simplified by ignoring
- the derivative mobility with respect to the solution variables.
- However, the resulting analysis convergence problems.
- Additionally, if they are ignored during AC analyses, results may be obtained.
- A damped Newton method is used as the primary solution technique for the
- dt partial differential equations.
- This algorithm is based on an iterative loop that tl when the error in
- the solution is small enough or the iteration limit is reach1 tolerances
- are used when determining if the error is “small enough”.
- The toler expressed in terms of an absolute, solution-independent error
- and a relative, dependent error.
+ The Jacobian matrix for DC and transient analyses can be simplified by
+ ignoring the derivatives of the mobility with respect to the solution variables.
+ However, the resulting analysis may have convergence problems.
+ Additionally, if they are ignored during AC analyses, incorrect results
+ may be obtained.
+ 
+\end_layout
+
+\begin_layout Standard
+A damped Newton method is used as the primary solution technique for the
+ device-level partial differential equations.
+ This algorithm is based on an iterative loop that terminates when the error
+ in the solution is small enough or the iteration limit is reached.
+ Error tolerances are used when determining if the error is “small enough”.
+ The tolerances are expressed in terms of an absolute, solution-independent
+ error and a relative, solution-dependent error.
  The absolute-error limit can be set on this card.
- The relati1 computed by multiplying the size of the solution by the circuit
- level SPICE I RELTOL.
+ The relative error is computed by multiplying the size of the solution
+ by the circuit level SPICE parameter RELTOL.
 \end_layout
 
 \begin_layout Part
@@ -97863,7 +97870,7 @@ save @m1[cgs]
 
 \begin_layout Standard
 given before a transient simulation causes the specified capacitance value
- to be saved at each timepoint, and a subsequent command such as
+ to be saved at each time-point, and a subsequent command such as
 \end_layout
 
 \begin_layout Standard
