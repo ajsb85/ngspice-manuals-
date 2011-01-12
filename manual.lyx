@@ -58028,6 +58028,18 @@ reference "sub:par('expression'):-Algebraic-expressions"
 .print
 \family default
  lines.
+ 
+\series bold
+.width
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.width"
+
+\end_inset
+
+) selects the maximum number of characters per line.
 \end_layout
 
 \begin_layout Subsection
@@ -58562,6 +58574,35 @@ output=par('expression')
  (' and ') both are required.
  Also there is not much error checking on your input, if there is a typo,
  for example, an error may pop up at an unexpected place.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.width"
+
+\end_inset
+
+.width
+\end_layout
+
+\begin_layout Standard
+Set the width of a print-out or plot with the following card:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.with out = 256
+\end_layout
+
+\begin_layout Standard
+Parameter 
+\series bold
+out
+\series default
+ yields the maximum number of characters plotted in a row, if printing in
+ columns or an ASCII-plot is selected.
 \end_layout
 
 \begin_layout Chapter
@@ -59221,7 +59262,14 @@ Further arguments to ngspice are taken to be ngspice input files, which
 \family typewriter
 .width
 \family default
- card, the effect is the same as 
+ card (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.width"
+
+\end_inset
+
+), the effect is the same as 
 \family sans
 set width = ....
 
@@ -72358,7 +72406,14 @@ wfont_size The size of the windows font.
 \end_layout
 
 \begin_layout Description
-width The width of the page for asciiplot and print col.
+width The width of the page for asciiplot and print col (see also 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.width"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Description
