@@ -46786,6 +46786,426 @@ a5 1 8 var_clock
 +                      rise_delay = 10e-9 fall_delay=8e-9)
 \end_layout
 
+\begin_layout Subsection
+Node bridge from digital to real with enable
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name: d_to_real
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:  ucm_d_to_real
+\end_layout
+
+\begin_layout LyX-Code
+Description: "Node bridge from digital to real with enable"
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:      in         enable     out
+\end_layout
+
+\begin_layout LyX-Code
+Description:    "input"    "enable"   "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:      in         in         out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:   d          d          real
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types: [d]        [d]        [real]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:         no         no         no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:  -          -           -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:   no         yes        no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name: zero            one            delay
+\end_layout
+
+\begin_layout LyX-Code
+Description:    "value for 0"   "value for 1"  "delay"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:      real            real           real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:  0.0             1.0            1e-9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:         -               -              [1e-15 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:         no              no             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:  -               -              -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:   yes             yes            yes
+\end_layout
+
+\begin_layout Subsection
+A Z**-1 block working on real data
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name: real_delay
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name: ucm_real_delay
+\end_layout
+
+\begin_layout LyX-Code
+Description: "A Z ** -1 block working on real data"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:         in         clk         out
+\end_layout
+
+\begin_layout LyX-Code
+Description:       "input"    "clock"     "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:         in         in          out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:      real       d           real
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:     [real]     [d]         [real]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:            no         no          no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -          -           -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:      no         no          no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:    delay
+\end_layout
+
+\begin_layout LyX-Code
+Description:       "delay from clk to out"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:         real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:     1e-9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:            [1e-15 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:            no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:      yes
+\end_layout
+
+\begin_layout Subsection
+A gain block for event-driven real data
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:      real_gain
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:       ucm_real_gain
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "A gain block for event-driven real data"
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:             in               out
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "input"          "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:             in               out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:          real             real
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:         [real]           [real]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:                no               no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:         -                -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:          no               no
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:        in_offset        gain            out_offset
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "input offset"   "gain"          "output offset"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:             real             real            real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:         0.0              1.0             0.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:                -                -               -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:                no               no              no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:         -                -               -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:          yes              yes             yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:        delay            ic
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "delay"          "initial condition"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:             real             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:         1.0e-9           0.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:                -                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:                no               no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:         -                -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:          yes              yes
+\end_layout
+
+\begin_layout Subsection
+Node bridge from real to analog voltage
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:      real_to_v
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:       ucm_real_to_v
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "Node bridge from real to analog voltage"
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:             in               out
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "input"          "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:             in               out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:          real             v
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:         [real]           [v, vd, i, id]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:                no               no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:         -                -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:          no               no
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:        gain             transition_time
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "gain"           "output transition time"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:             real             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:         1.0              1e-9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:                -                [1e-15 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:                no               no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:         -                -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:          yes              yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -53067,6 +53487,10 @@ int
  For inversion, the sign of the integer value is reversed.
  For node resolution, the resultant value at a node is the sum of all values
  output to that node.
+\end_layout
+
+\begin_layout Standard
+
 \end_layout
 
 \begin_layout Chapter
@@ -65325,6 +65749,61 @@ spinit
 
 \family typewriter
 set editor=C:/programs/notepad++.exe
+\end_layout
+
+\begin_layout Subsection
+Eprint*: Print an event driven node (only used with XSPICE option)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+eprint node
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Print an event driven node generated or use by an XSPICE 'A' device.
+ These nodes are vectors not organized in plots.
+ See chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Running-example-C3"
+
+\end_inset
+
+ for an example.
 \end_layout
 
 \begin_layout Subsection
@@ -82521,7 +83000,7 @@ e/examples into a directory in your account.
 \end_layout
 
 \begin_layout LyX-Code
-$ cp /examples/xspice_c2.cir xspice_c2.cir
+$ cp /examples/xspice/xspice_c2.cir xspice_c2.cir
 \end_layout
 
 \begin_layout Standard
@@ -83505,16 +83984,22 @@ XSPICE simulator created.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Running-example-C3"
+
+\end_inset
+
 Running example C3
 \end_layout
 
 \begin_layout Standard
-Now copy the file "mixed mode.deck" from directory /usr/local/xspice-1-0/lib/sim/
-examples into the "mysim" directory:
+Now copy the file "xspice_c3.cir" from directory /examples/xspice/ into the
+ current directory:
 \end_layout
 
 \begin_layout LyX-Code
-$ cp /examples/xspice_c3.cir xspice_c3.cir
+$ cp /examples/xspice/xspice_c3.cir xspice_c3.cir
 \end_layout
 
 \begin_layout Standard
@@ -83534,7 +84019,7 @@ ngspice 1 -> run
 \end_layout
 
 \begin_layout Standard
-After several seconds, the ngspice prompt should return.
+After a short time, the ngspice prompt should return.
  Results of this simulation are examined in the manner illustrated in the
  previous two examples.
  You can use the "plot" command to plot either analog nodes, event-driven
@@ -83543,23 +84028,37 @@ After several seconds, the ngspice prompt should return.
  and the analog lowpass filter output node as follows:
 \end_layout
 
-\begin_layout Subparagraph*
-Figure C.6 Nutmeg Plot of Filter Input and Output 
-\end_layout
-
 \begin_layout LyX-Code
 ngspice 2 -> plot filt_in lpf_out
 \end_layout
 
 \begin_layout Standard
 The plot shown in Figure C.6 should appear.
- You can also plot data from nodes inside a subcircuit.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename Images/Filter-IO.gif
+	scale 60
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Figure C.6 Nutmeg Plot of Filter Input and Output 
+\end_layout
+
+\begin_layout Standard
+You can also plot data from nodes inside a subcircuit.
  For example, to plot the data on node "x1a" in subcircuit "xfilter", create
- a pathname to this node in reverse order with a colon separator.
+ a pathname to this node with a dot separator.
 \end_layout
 
 \begin_layout LyX-Code
-ngspice 3 -> plot x1a:xfilter 
+ngspice 3 -> plot xfilter.x1a 
 \end_layout
 
 \begin_layout Standard
@@ -83574,77 +84073,140 @@ The output from this command is shown in Figure C.7.
 \begin_layout Standard
 Plotting nodes internal to subcircuits works for both analog and event-driven
  nodes.
- The reverse order format arises because instance names are expanded similarly
- when processing subcircuits and SPICE uses the first character of a name
- to determine the device type.
+ 
 \end_layout
 
-\begin_layout Subparagraph
+\begin_layout Standard
+\begin_inset Graphics
+	filename Images/Subc-filter.gif
+	scale 60
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 Figure C.7 Nutmeg Plot of Subcircuit Internal Node 
 \end_layout
 
 \begin_layout Standard
-Hence, by building the name in reverse order, the first character of the
- instance in the subcircuit is unchanged in the expanded name.
-\end_layout
-
-\begin_layout Standard
 To examine data such as the closely spaced events inside the subcircuit
- at node "x1a:xfilter", it is often convenient to use the "eprint" command
+ at node "xfilter.x1a", it is often convenient to use the "eprint" command
  to produce a tabular listing of events.
  Try this by entering the following command:
 \end_layout
 
 \begin_layout LyX-Code
-ngspice 4 -> eprint x1a:xfilter
+ngspice 4 -> eprint xfilter.x1a
 \end_layout
 
 \begin_layout Standard
-**** Results Data **** Time or Step x1a:xfilter
+**** Results Data ****
 \end_layout
 
 \begin_layout Standard
-0.000000000e+00 0.000000e+00 1.010030000e-04 2.000000e+00 1.010040000e-04 2.562500e+00
- 1.210020000e-04 2.812500e+00 1.210030000e-04 4.253906e+00
+Time or Step
 \end_layout
 
 \begin_layout Standard
-232
+xfilter.x1a
 \end_layout
 
 \begin_layout Standard
-XSPICE Simulator Software User's Manual
+0.000000000e+000 0.000000e+000
+\begin_inset space \qquad{}
+\end_inset
+
+ 1.010030000e-004 2.000000e+000
 \end_layout
 
 \begin_layout Standard
-XSPICE/Nutmeg Simulation Examples
+1.010040000e-004 2.562500e+000
+\begin_inset space \qquad{}
+\end_inset
+
+ 1.210020000e-004 2.812500e+000
 \end_layout
 
 \begin_layout Standard
-Simulation Example 3
+1.210030000e-004 4.253906e+000
+\begin_inset space \qquad{}
+\end_inset
+
+ 1.410020000e-004 2.332031e+000
 \end_layout
 
 \begin_layout Standard
-1.410020000e-04 2.332031e+00 1.410030000e-04 3.283447e+00 1.610020000e-04 2.014893e+00
- 1.610030000e-04 1.469009e+00 1.810020000e-04 2.196854e+00 1.810030000e-04 1.176232e+0
-0 1.810090000e-04 -2.823768e+00 1.810100000e-04 -3.948768e+00 2.010020000e-04
- -3.087939e+00 2.010030000e-04 -6.135439e+00 2.210020000e-04 -2.072106e+00 2.210030000
-e-04 -3.302109e+00
+1.410030000e-004 3.283447e+000
+\begin_inset space \qquad{}
+\end_inset
+
+ 1.610020000e-004 2.014893e+000
+\end_layout
+
+\begin_layout Standard
+1.610030000e-004 1.469009e+000
+\begin_inset space \qquad{}
+\end_inset
+
+ 1.810020000e-004 2.196854e+000
+\end_layout
+
+\begin_layout Standard
+1.810030000e-004 1.176232e+000
 \end_layout
 
 \begin_layout Standard
 ...
- 9.010090000e-04 3.049473e+00 9.010100000e-04 4.174473e+00 9.210020000e-04 2.867375e+0
-0 9.210030000e-04 5.380142e+00 9.410020000e-04 2.029786e+00 9.410030000e-04 2.707975e+
-00 9.610020000e-04 1.803723e+00 9.610030000e-04 3.006294e-01 9.810020000e-04
- 2.304755e+00 9.810030000e-04 9.506230e-01 9.810090000e-04 -3.049377e+00 9.810100000e-
-04 -4.174377e+00
 \end_layout
 
 \begin_layout Standard
-**** Messages **** **** Statistics **** Operating point analog/event alternation
-s: 1 Operating point load calls: 37 Operating point event passes: 2 Transient
- analysis load calls: 4299 Transient analysis time-step backups: 87
+9.610030000e-004 3.006294e-001
+\begin_inset space \qquad{}
+\end_inset
+
+ 9.810020000e-004 2.304755e+000
+\end_layout
+
+\begin_layout Standard
+9.810030000e-004 9.506230e-001
+\begin_inset space \qquad{}
+\end_inset
+
+ 9.810090000e-004 -3.049377e+000
+\end_layout
+
+\begin_layout Standard
+9.810100000e-004 -4.174377e+000
+\end_layout
+
+\begin_layout Standard
+**** Messages ****
+\end_layout
+
+\begin_layout Standard
+**** Statistics ****
+\end_layout
+
+\begin_layout Standard
+Operating point analog/event alternations: 1
+\end_layout
+
+\begin_layout Standard
+Operating point load calls: 37
+\end_layout
+
+\begin_layout Standard
+Operating point event passes: 2
+\end_layout
+
+\begin_layout Standard
+Transient analysis load calls: 4299
+\end_layout
+
+\begin_layout Standard
+Transient analysis timestep backups: 87
 \end_layout
 
 \begin_layout Standard
@@ -83677,23 +84239,95 @@ A similar output is obtained when printing the values of digital nodes.
 \end_layout
 
 \begin_layout LyX-Code
-ngspice 5 -> eprint div8.out
+ngspice 5 -> eprint div8_out
 \end_layout
 
 \begin_layout Standard
-**** Results Data **** Time or Step div8.out
+**** Results Data ****
 \end_layout
 
 \begin_layout Standard
-0.000000000e+00 1s 1.810070000e-04 0s 2.610070000e-04 1s 3.410070000e-04 0s
- 4.210070000e-04 1s 5.010070000e-04 0s 5.810070000e-04 1s 6.610070000e-04 0s
- 7.410070000e-04 1s 8.210070000e-04 0s 9.010070000e-04 1s 9.810070000e-04 0s
+Time or Step
 \end_layout
 
 \begin_layout Standard
-**** Messages **** **** Statistics **** Operating point analog/event alternation
-s: 1 Operating point load calls: 37 Operating point event passes: 2 Transient
- analysis load calls: 4299 Transient analysis time-step backups: 87
+div8_out
+\end_layout
+
+\begin_layout Standard
+0.000000000e+000 1s
+\end_layout
+
+\begin_layout Standard
+1.810070000e-004 0s
+\end_layout
+
+\begin_layout Standard
+2.610070000e-004 1s
+\end_layout
+
+\begin_layout Standard
+3.410070000e-004 0s
+\end_layout
+
+\begin_layout Standard
+4.210070000e-004 1s
+\end_layout
+
+\begin_layout Standard
+5.010070000e-004 0s
+\end_layout
+
+\begin_layout Standard
+5.810070000e-004 1s
+\end_layout
+
+\begin_layout Standard
+6.610070000e-004 0s
+\end_layout
+
+\begin_layout Standard
+7.410070000e-004 1s
+\end_layout
+
+\begin_layout Standard
+8.210070000e-004 0s
+\end_layout
+
+\begin_layout Standard
+9.010070000e-004 1s
+\end_layout
+
+\begin_layout Standard
+9.810070000e-004 0s
+\end_layout
+
+\begin_layout Standard
+**** Messages ****
+\end_layout
+
+\begin_layout Standard
+**** Statistics ****
+\end_layout
+
+\begin_layout Standard
+Operating point analog/event alternations: 1
+\end_layout
+
+\begin_layout Standard
+Operating point load calls: 37
+\end_layout
+
+\begin_layout Standard
+Operating point event passes: 2
+\end_layout
+
+\begin_layout Standard
+Transient analysis load calls: 4299
+\end_layout
+
+\begin_layout Standard
+Transient analysis timestep backups: 87
 \end_layout
 
 \begin_layout Standard
