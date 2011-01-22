@@ -65793,7 +65793,7 @@ eprint node
 \end_layout
 
 \begin_layout Standard
-Print an event driven node generated or use by an XSPICE 'A' device.
+Print an event driven node generated or used by an XSPICE 'A' device.
  These nodes are vectors not organized in plots.
  See chapt.
  
@@ -81254,14 +81254,15 @@ Integrating RTS Noise into Circuit Analysis
  Tang and A.
  F.
  Murray, IEEE ISCAS, 2009, Proc.
- of IEEE ISCAS, Taipei, Taiwan, May 2009, pp 585-588 
+ of IEEE ISCAS, Taipei, Taiwan, May 2009, pp 585-588 (
 \begin_inset CommandInset href
 LatexCommand href
+name "link"
 target "http://www.see.ed.ac.uk/~tbt/iscas09.pdf"
 
 \end_inset
 
-
+)
 \end_layout
 
 \begin_layout Standard
@@ -81286,13 +81287,93 @@ XSPICE Basics
 \end_layout
 
 \begin_layout Section
+ngspice with the XSPICE option
+\end_layout
+
+\begin_layout Standard
+The XSPICE option allows you to add event-driven simulation capabilities
+ to NGSPICE.
+ NGSPICE now is the main software program that performs mathematical simulation
+ of a circuit specified by you, the user.
+ It takes input in the form of commands and circuit descriptions and produces
+ output data (e.g.
+ voltages, currents, digital states, and waveforms) that describe the circuits's
+ behavior.
+\end_layout
+
+\begin_layout Standard
+Plain NGSPICE is designed for analog simulation and is beased exclusively
+ on matrix solution techniques.
+ The XSPICE option adds even-driven simulation capabilities.
+ Thus, desgns that contain significant portions of digital circuitry can
+ be efficiently simulated together with analog components.
+ NGSPICE with XSPICE option also includes a 
+\begin_inset Quotes eld
+\end_inset
+
+User-Defined Node
+\begin_inset Quotes erd
+\end_inset
+
+ capability that allows event-driven simulations to be carried out with
+ any type of data.
+\end_layout
+
+\begin_layout Standard
+The XSPICE option has been developed by the Computer Science and Information
+ Technology Laboratory at Georgia Tech Research Instituite of the Georgia
+ Institute of Technology, Atlanta, Gerorgia 30332 at around 1990 and enhanced
+ by the NGSPICE team.
+ The manual is based on the original XSPICE user's manual, made available
+ from 
+\begin_inset CommandInset href
+LatexCommand href
+name "Georgia Tech"
+target "http://users.ece.gatech.edu/~mrichard/Xspice/"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In the following, the term 
+\begin_inset Quotes eld
+\end_inset
+
+XSPICE
+\begin_inset Quotes erd
+\end_inset
+
+ may be read as 
+\begin_inset Quotes eld
+\end_inset
+
+NGSPICE with XSPICE code model subsystem enabled
+\begin_inset Quotes erd
+\end_inset
+
+.
+ You may enable the option by adding 
+\family typewriter
+--enable-xspice
+\family default
+ to the 
+\family typewriter
+./configure
+\family default
+ command.
+ The MS Windows distribution already contains the XSPICE option.
+\end_layout
+
+\begin_layout Section
 The XSPICE Code Model Subsystem 
 \end_layout
 
 \begin_layout Standard
-The second major component of XSPICE, the Code Model Subsystem, provides
- the tools needed to model the various parts of your system.
- While SPICE3 is targeted primarily at integrated circuit (IC) analysis,
+The new component of ngspice, the Code Model Subsystem, provides the tools
+ needed to model the various parts of your system.
+ While NGSPICE is targeted primarily at integrated circuit (IC) analysis,
  XSPICE includes features to model and simulate board-level and system-level
  designs as well.
  The Code Model Subsystem is central to this new capability, providing XSPICE
@@ -81301,7 +81382,7 @@ The second major component of XSPICE, the Code Model Subsystem, provides
 \end_layout
 
 \begin_layout Standard
-The SPICE3 simulator at the core of XSPICE includes built-in models for
+The NGSPICE simulator at the core of XSPICE includes built-in models for
  discrete components commonly found within integrated circuits.
  These 
 \begin_inset Quotes eld
@@ -81316,6 +81397,14 @@ model primitives
  First, it provides a library of over 40 additional primitives, including
  summers, integrators, digital gates, controlled oscillators, s-domain transfer
  functions, and digital state machines.
+ See chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Behavioral-Modeling"
+
+\end_inset
+
+ for a decription of the library entries.
  Second, it provides a set of programming utilities to make it easy for
  you to create your own models by writing them in the C programming language.
 \end_layout
@@ -81338,10 +81427,11 @@ reference "cap:XSPICE-Top-Level-Diagram"
 \end_inset
 
 .
- The XSPICE Simulator is made up of the SPICE3 core, the event-driven algorithm,
- circuit description syntax parser extensions, code model device routines,
- the Nutmeg user interface, and inter-process communications code used to
- integrate XSPICE with the ATESSE SI.
+ The XSPICE Simulator is made up of the NGSPICE core, the event-driven algorithm
+, circuit description syntax parser extensions, code model device routines,
+ and the Nutmeg user interface.
+ The former inter-process communications code used to integrate XSPICE with
+ the ATESSE SI is no longer supported.
  The XSPICE Code Model Subsystem consists of the Code Model Toolkit, the
  Code Model Library, the Node Type Library, and interfaces to User-Defined
  Code Models and to User-Defined Node Types.
@@ -81431,28 +81521,18 @@ Describing the Circuit
 \begin_layout Standard
 This section provides an overview of the circuit description syntax expected
  by the XSPICE simulator.
+ A general understanding of circuit description syntax will be helpful to
+ you should you encounter problems with your circuit and need to examine
+ the simulator's error messages, or should you wish to develop your own
+ models.
 \end_layout
 
 \begin_layout Standard
-If you are using the ATESSE SI user interface to the simulator, you do not
- need to create these circuit descriptions yourself.
- The ATESSE SI will automatically create a circuit description from your
- schematic and other information entered through menu selections.
- However, a general understanding of circuit description syntax will still
- be helpful to you should you encounter problems with your circuit and need
- to examine the simulator's error messages, or should you wish to develop
- your own models.
-\end_layout
-
-\begin_layout Standard
-If you are using the Nutmeg user interface, this section will introduce
- you to the creation of circuit description input files.
-\end_layout
-
-\begin_layout Standard
-In either case, note that this material is presented in an overview form.
+This section will introduce you to the creation of circuit description input
+ files using the Nutmeg user interface.
+ Note that this material is presented in an overview form.
  Details of circuit description syntax are given later in this chapter and
- in the references.
+ in the previous chapters of this manual.
 \end_layout
 
 \begin_layout Subsubsection
@@ -82140,7 +82220,7 @@ XSPICE Code Models
 
 \begin_layout Standard
 In the previous example, the specification of the amplifier was accomplished
- by using a SPICE Voltage Controlled Voltage Source device.
+ by using a NGSPICE Voltage Controlled Voltage Source device.
  This is an idealization of the actual amplifier.
  Practical amplifiers include numerous non-ideal effects, such as offset
  error voltages and non-ideal input and output impedances.
@@ -82370,10 +82450,10 @@ Practical Model Development
 \end_layout
 
 \begin_layout Standard
-In practice, developing models often involves using a combination of SPICE
+In practice, developing models often involves using a combination of NGSPICE
  passive devices, device models, subcircuits, and XSPICE Code Models.
  XSPICE's Code Models may be seen as an extension to the set of device models
- offered in standard SPICE.
+ offered in standard NGSPICE.
  The collection of over 40 predefined Code Models included with XSPICE provides
  you with an enriched set of modeling primitives with which to build subcircuit
  models.
@@ -82400,16 +82480,6 @@ Circuit Description Syntax
 \end_layout
 
 \begin_layout Standard
-If you are using the ATESSE system, you will enter most of the information
- about a circuit through graphical means, and the ATESSE Simulator Interface
- will automatically handle the translation of the graphical schematic into
- the XSPICE simulator's circuit description input language.
- Because of this, the circuit description language used by the simulator
- will rarely be visible to you unless you are developing models or need
- to examine error messages output by the simulator.
-\end_layout
-
-\begin_layout Standard
 If you need to debug a simulation, if you are planning to develop your own
  models, or if you are using the XSPICE simulator through the Nutmeg user
  interface, you will need to become familiar with the circuit description
@@ -82420,10 +82490,10 @@ If you need to debug a simulation, if you are planning to develop your own
 The previous sections presented example circuit description input files.
  The following sections provide more detail on XSPICE circuit descriptions
  with particular emphasis on the syntax for creating and using models.
- First, the language and syntax of the SPICE3 simulator are described and
+ First, the language and syntax of the NGSPICE simulator are described and
  references to additional information are given.
- Next, XSPICE extensions to the SPICE3 syntax are detailed.
- Finally, various enhancements to SPICE operation are discussed including
+ Next, XSPICE extensions to the NSPICE syntax are detailed.
+ Finally, various enhancements to NGSPICE operation are discussed including
  polynomial sources, arbitrary phase sources, supply ramping, matrix conditionin
 g, convergence options, and debugging support.
 \end_layout
@@ -82437,11 +82507,11 @@ XSPICE Syntax Extensions
 \end_layout
 
 \begin_layout Standard
-In the preceding discussion, SPICE3C1 syntax was reviewed, and those features
- of SPICE3C1 that are specifically supported by the XSPICE simulator were
+In the preceding discussion, NGSPICE syntax was reviewed, and those features
+ of NGSPICE that are specifically supported by the XSPICE simulator were
  enumerated.
- In addition to these features, there exist extensions to the SPICE3C1 capabilit
-ies that provide much more flexibility in describing and simulating a circuit.
+ In addition to these features, there exist extensions to the NGSPICE capabiliti
+es that provide much more flexibility in describing and simulating a circuit.
  The following sections describe these capabilities, as well as the syntax
  required to make use of them.
 \end_layout
@@ -82454,8 +82524,6 @@ Convergence Debugging Support
 When a simulation is failing to converge, the simulator can be asked to
  return convergence diagnostic information that may be useful in identifying
  the areas of the circuit in which convergence problems are occurring.
- When running the simulator with the ATESSE SI, these messages are included
- in the simulator text output.
  When running through the Nutmeg user interface, these messages are written
  directly to the terminal.
 \end_layout
@@ -82707,124 +82775,6 @@ r5 5 0 1k
 \end_inset
 
 
-\end_layout
-
-\begin_layout Chapter
-Code Model Data Type Definitions
-\end_layout
-
-\begin_layout Standard
-There are three data types which you can incorporate into a model and which
- have already been used extensively in the code model library included with
- the simulator.
- These are detailed below:
-\end_layout
-
-\begin_layout Paragraph
-Boolean_t 
-\end_layout
-
-\begin_layout Standard
-The Boolean type is an enumerated type which can take on values of FALSE
- (integer value 0) or TRUE (integer value 1).
- Alternative names for these enumerations are MIF FALSE and MIF TRUE, respective
-ly.
-\end_layout
-
-\begin_layout Paragraph
-Complex_t 
-\end_layout
-
-\begin_layout Standard
-The Complex type is a structure composed of two double values.
- The first of these is the .real type, and the second is the .imag type.
- Typically these values are accessed as shown:
-\end_layout
-
-\begin_layout Standard
-For complex value 
-\begin_inset Quotes eld
-\end_inset
-
-data
-\begin_inset Quotes erd
-\end_inset
-
-, the real portion is 
-\begin_inset Quotes eld
-\end_inset
-
-data.real
-\begin_inset Quotes erd
-\end_inset
-
-, and the imaginary portion is 
-\begin_inset Quotes eld
-\end_inset
-
-data.imag
-\begin_inset Quotes erd
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Paragraph
-Digital_State_t 
-\end_layout
-
-\begin_layout Standard
-The Digital State type is an enumerated value which can be either ZERO (integer
- value 0), ONE (integer value 1), or UNKNOWN (integer value 2).
-\end_layout
-
-\begin_layout Paragraph
-Digital_Strength_t 
-\end_layout
-
-\begin_layout Standard
-The Digital Strength type is an enumerated value which can be either STRONG
- (integer value 0), RESISTIVE (integer value 1), HI IMPEDANCE (integer value
- 2) or UNDETERMINED (integer value 3).
-\end_layout
-
-\begin_layout Paragraph
-Digital_t 
-\end_layout
-
-\begin_layout Standard
-The Digital type is a composite of the Digital_State_t and Digital_Strength_t
- enumerated data types.
- The actual variable names within the Digital type are .state and .strength
- and are accessed as shown below:
-\end_layout
-
-\begin_layout Standard
-For Digital_t value 
-\begin_inset Quotes eld
-\end_inset
-
-data
-\begin_inset Quotes erd
-\end_inset
-
-, the state portion is 
-\begin_inset Quotes eld
-\end_inset
-
-data.state
-\begin_inset Quotes erd
-\end_inset
-
-, and the strength portion is 
-\begin_inset Quotes eld
-\end_inset
-
-data.strength
-\begin_inset Quotes erd
-\end_inset
-
-.
 \end_layout
 
 \begin_layout Chapter
@@ -83943,46 +83893,6 @@ Save this edited file, return to the operating system prompt, and enter
 $ make 
 \end_layout
 
-\begin_layout Standard
-Running preprocessor on modpath.lst and udnpath.lst ...
- /usr/local/xspice-1-0/bin/cmpp -lst
-\end_layout
-
-\begin_layout Standard
-Compiling list of models and node types...
- cc -o temp.o -g -I.
- -I/usr/local/xspice-1-0/include/sim ...
-\end_layout
-
-\begin_layout Standard
-Linking XSPICE simulator ...
- cc -o xspice temp.o " /usr/local/xspice-1-0/lib/sim/object/core.o -L/usr/X11/lib
- ...
- /usr/local/xspice-1-0/src/cml/aswitch/*.o " /usr/local/xspice-1-0/src/cml/climit
-/*.o " /usr/local/xspice-1-0/src/cml/d.dt/*.o " /usr/local/xspice-1-0/src/cml/divid
-e/*.o " /usr/local/xspice-1-0/src/cml/gain/*.o " /usr/local/xspice-1-0/src/cml/hys
-t/*.o " /usr/local/xspice-1-0/src/cml/ilimit/*.o "
-\end_layout
-
-\begin_layout Standard
-...
- /usr/local/xspice-1-0/src/cml/d.dff/*.o " /usr/local/xspice-1-0/src/cml/d.jkff/*.o
- " /usr/local/xspice-1-0/src/cml/d.tff/*.o " /usr/local/xspice-1-0/src/cml/d.srff/*.
-o " /usr/local/xspice-1-0/src/cml/d.dlatch/*.o " /usr/local/xspice-1-0/src/cml/d.sr
-latch/*.o " /usr/local/xspice-1-0/src/cml/d.state/*.o " /usr/local/xspice-1-0/src/c
-ml/d.osc/*.o " ../d.to.real/*.o " ../real.to.v/*.o " ../real.gain/*.o " ../real.delay/*.o "
- /usr/local/xspice-1-0/src/udnl/real/*.o " /usr/local/xspice-1-0/src/udnl/int/*.o
-\end_layout
-
-\begin_layout Standard
-Deleting temporary files ...
-\end_layout
-
-\begin_layout Standard
-XSPICE simulator created.
- Type: "xspice !input deck?" to run.
-\end_layout
-
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -84267,31 +84177,7 @@ div8_out
 \end_layout
 
 \begin_layout Standard
-3.410070000e-004 0s
-\end_layout
-
-\begin_layout Standard
-4.210070000e-004 1s
-\end_layout
-
-\begin_layout Standard
-5.010070000e-004 0s
-\end_layout
-
-\begin_layout Standard
-5.810070000e-004 1s
-\end_layout
-
-\begin_layout Standard
-6.610070000e-004 0s
-\end_layout
-
-\begin_layout Standard
-7.410070000e-004 1s
-\end_layout
-
-\begin_layout Standard
-8.210070000e-004 0s
+...
 \end_layout
 
 \begin_layout Standard
@@ -84426,12 +84312,130 @@ Code Model Toolkit
 \end_layout
 
 \begin_layout Section
+Code Model Data Type Definitions
+\end_layout
+
+\begin_layout Standard
+There are three data types which you can incorporate into a model and which
+ have already been used extensively in the code model library included with
+ the simulator.
+ These are detailed below:
+\end_layout
+
+\begin_layout Paragraph
+Boolean_t 
+\end_layout
+
+\begin_layout Standard
+The Boolean type is an enumerated type which can take on values of FALSE
+ (integer value 0) or TRUE (integer value 1).
+ Alternative names for these enumerations are MIF FALSE and MIF TRUE, respective
+ly.
+\end_layout
+
+\begin_layout Paragraph
+Complex_t 
+\end_layout
+
+\begin_layout Standard
+The Complex type is a structure composed of two double values.
+ The first of these is the .real type, and the second is the .imag type.
+ Typically these values are accessed as shown:
+\end_layout
+
+\begin_layout Standard
+For complex value 
+\begin_inset Quotes eld
+\end_inset
+
+data
+\begin_inset Quotes erd
+\end_inset
+
+, the real portion is 
+\begin_inset Quotes eld
+\end_inset
+
+data.real
+\begin_inset Quotes erd
+\end_inset
+
+, and the imaginary portion is 
+\begin_inset Quotes eld
+\end_inset
+
+data.imag
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Paragraph
+Digital_State_t 
+\end_layout
+
+\begin_layout Standard
+The Digital State type is an enumerated value which can be either ZERO (integer
+ value 0), ONE (integer value 1), or UNKNOWN (integer value 2).
+\end_layout
+
+\begin_layout Paragraph
+Digital_Strength_t 
+\end_layout
+
+\begin_layout Standard
+The Digital Strength type is an enumerated value which can be either STRONG
+ (integer value 0), RESISTIVE (integer value 1), HI IMPEDANCE (integer value
+ 2) or UNDETERMINED (integer value 3).
+\end_layout
+
+\begin_layout Paragraph
+Digital_t 
+\end_layout
+
+\begin_layout Standard
+The Digital type is a composite of the Digital_State_t and Digital_Strength_t
+ enumerated data types.
+ The actual variable names within the Digital type are .state and .strength
+ and are accessed as shown below:
+\end_layout
+
+\begin_layout Standard
+For Digital_t value 
+\begin_inset Quotes eld
+\end_inset
+
+data
+\begin_inset Quotes erd
+\end_inset
+
+, the state portion is 
+\begin_inset Quotes eld
+\end_inset
+
+data.state
+\begin_inset Quotes erd
+\end_inset
+
+, and the strength portion is 
+\begin_inset Quotes eld
+\end_inset
+
+data.strength
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Section
 Creating Code Models 
 \end_layout
 
 \begin_layout Standard
 The first step in creating a new code model within XSPICE is to create a
- model directory containing a UNIX `Makefile' and the following template
+ model directory containing a LINUX `Makefile' and the following template
  files: `Makefile'.
 \end_layout
 
@@ -84449,7 +84453,7 @@ After this, the template Interface Specification File (ifspec.ifs) is edited
  You then edit the template Model Definition File (cfunc.mod) to include
  the C-language source code that defines the model behavior.
  Once this is done, the files are preprocessed by the XSPICE Code Model
- Toolkit under the direction of the UNIX Makefile and then compiled into
+ Toolkit under the direction of the LINUX Makefile and then compiled into
  object files ready to be linked into a simulator executable.
 \end_layout
 
@@ -84464,7 +84468,7 @@ mkmoddir
 \begin_inset Quotes erd
 \end_inset
 
- command in a UNIX shell as follows:
+ command in a LINUX shell as follows:
 \end_layout
 
 \begin_layout LyX-Code
@@ -84486,7 +84490,7 @@ Makefile
 \end_layout
 
 \begin_layout Enumerate
-In a UNIX shell, execute the command 
+In a LINUX shell, execute the command 
 \begin_inset Quotes eld
 \end_inset
 
@@ -84506,7 +84510,7 @@ Makefile
 \end_layout
 
 \begin_layout Enumerate
-Move into the newly created directory using the UNIX command 
+Move into the newly created directory using the LINUX command 
 \begin_inset Quotes eld
 \end_inset
 
@@ -84529,7 +84533,7 @@ Edit the model definition template file (cfunc.mod) to include the C-language
 \end_layout
 
 \begin_layout Enumerate
-Execute the UNIX command 
+Execute the LINUX command 
 \begin_inset Quotes eld
 \end_inset
 
@@ -84681,7 +84685,7 @@ mkudndir
 \begin_inset Quotes erd
 \end_inset
 
- command in a UNIX shell as follows:
+ command in a LINUX shell as follows:
 \end_layout
 
 \begin_layout LyX-Code
@@ -84704,7 +84708,7 @@ Makefile
 \end_layout
 
 \begin_layout Enumerate
-In a UNIX shell, execute the command 
+In a LINUX shell, execute the command 
 \begin_inset Quotes eld
 \end_inset
 
@@ -84724,7 +84728,7 @@ Makefile
 \end_layout
 
 \begin_layout Enumerate
-Move into the newly created directory using the UNIX command 
+Move into the newly created directory using the LINUX command 
 \begin_inset Quotes eld
 \end_inset
 
@@ -84748,7 +84752,7 @@ reference "sub:Interface-Specification-File"
 \end_layout
 
 \begin_layout Enumerate
-Execute the UNIX command 
+Execute the LINUX command 
 \begin_inset Quotes eld
 \end_inset
 
@@ -84844,7 +84848,7 @@ mksimdir
 \begin_inset Quotes erd
 \end_inset
 
- command in a UNIX shell as follows:
+ command in a LINUX shell as follows:
 \end_layout
 
 \begin_layout LyX-Code
@@ -84867,7 +84871,7 @@ Makefile
 \end_layout
 
 \begin_layout Enumerate
-In a UNIX shell, execute the command 
+In a LINUX shell, execute the command 
 \begin_inset Quotes eld
 \end_inset
 
@@ -84887,7 +84891,7 @@ Makefile
 \end_layout
 
 \begin_layout Enumerate
-Move into the newly created directory using the UNIX command 
+Move into the newly created directory using the LINUX command 
 \begin_inset Quotes eld
 \end_inset
 
@@ -93988,7 +93992,7 @@ CIDER User’s Manual
 
 \begin_layout Standard
 The CIDER User’s Manual that follows is organized as a series of individual
- UNIX-style manual pages.
+ LINUX-style manual pages.
  At the end of the manual, several examples illustrating the use of CIDER
  are given.
 \end_layout
@@ -95157,7 +95161,7 @@ DESCRIPTION
 Annotations can be added to a device definition using the comment card.
  All text on a comment card is ignored.
  Several popular commenting characters are also supported as aliases: '*'
- from SPICE, '$' from PISCES, and '#' from UNIX shell scripts.
+ from SPICE, '$' from PISCES, and '#' from LINUX shell scripts.
  
 \end_layout
 
@@ -95200,7 +95204,7 @@ $ CIDER and PISCES would ignore this , but SPICE wouldn't
 
 \begin_layout Plain Layout
 
-# CIDER and UNIX Shell scripts would ignore this input line
+# CIDER and LINUX Shell scripts would ignore this input line
 \end_layout
 
 \end_inset
