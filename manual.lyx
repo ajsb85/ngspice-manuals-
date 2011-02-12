@@ -1,4 +1,4 @@
-#LyX 1.6.6.1 created this file. For more info see http://www.lyx.org/
+#LyX 1.6.8 created this file. For more info see http://www.lyx.org/
 \lyxformat 345
 \begin_document
 \begin_header
@@ -163,7 +163,7 @@ Review of chapt.
 \end_layout
 
 \begin_layout Enumerate
-.func
+describe .func
 \end_layout
 
 \begin_layout Enumerate
@@ -176,16 +176,32 @@ tclspice compilation chapt.
 \end_layout
 
 \begin_layout Enumerate
-add a chapter on statistical analysis
-\end_layout
+more examples (chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Example-Circuits"
 
-\begin_layout Enumerate
-more examples
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Enumerate
 LINUX graphics interface chapt.
  19.2
+\end_layout
+
+\begin_layout Enumerate
+Complete the CIDER manual (chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:CIDER-User’s-Manual"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Subsection*
@@ -6458,8 +6474,27 @@ status open
 \end_layout
 
 \begin_layout Standard
-Further explanation still missing, e.g.
- sequence of functions, where to use.
+.func will initiate a replacement operation.
+ After reading the input files, and before parameters are evaluated, all
+ occurrences of the 
+\family typewriter
+icos(x)
+\family default
+ function will be replaced by 
+\family typewriter
+cos(x)-1
+\family default
+.
+ All occurrences of
+\family typewriter
+ f(x,y)
+\family default
+ will be replaced by 
+\family typewriter
+x*y
+\family default
+.
+ Function statements may be nested to a depth of t.b.d..
 \end_layout
 
 \begin_layout Section
@@ -15259,6 +15294,12 @@ current
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Random-voltage-source"
+
+\end_inset
+
 Random voltage source
 \end_layout
 
@@ -20919,6 +20960,12 @@ Diodes
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Junction-Diodes"
+
+\end_inset
+
 Junction Diodes
 \end_layout
 
@@ -53837,7 +53884,7 @@ target "http://ngspice.sourceforge.net/gss.html"
 \begin_inset CommandInset href
 LatexCommand href
 name "cogenda genius"
-target "http://www.cogenda.com/downloads/category/7-genius-open-source-edition.html"
+target "http://www.cogenda.com/article/download"
 
 \end_inset
 
@@ -57055,6 +57102,10 @@ The .meas or .measure statement is used to analyze the output data of a tran,
  
 \end_layout
 
+\begin_layout Subsubsection
+batch versus interactive mode
+\end_layout
+
 \begin_layout Standard
 .meas analysis may not be used in batch mode (
 \family typewriter
@@ -57205,6 +57256,10 @@ ngspice inputfile
  specified period and several other user defined values.
 \end_layout
 
+\begin_layout Subsubsection
+General remarks
+\end_layout
+
 \begin_layout Standard
 The measure type 
 \series bold
@@ -57263,7 +57318,37 @@ TD=td
 \series bold
 AT=time
 \series default
- expect a time value.
+ expect a time value if measure type is 
+\series bold
+tran
+\series default
+.
+ For 
+\series bold
+ac
+\series default
+ and 
+\series bold
+sp
+\series default
+ 
+\series bold
+AT
+\series default
+ will be a frequency value, TD is ignored.
+ For 
+\series bold
+dc
+\series default
+ analysis 
+\series bold
+AT
+\series default
+ is a voltage (or current), 
+\series bold
+TD
+\series default
+ is ignored as well.
  
 \end_layout
 
@@ -57287,6 +57372,13 @@ RISE
 FALL
 \series default
 .
+\end_layout
+
+\begin_layout Standard
+Frequency and time values may start at 0 and extend to positive real numbers.
+ Voltage (or current) inputs for the independent (scale) axis in a dc analysis
+ may start or end at arbitrary real valued numbers.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -57328,6 +57420,10 @@ Be careful because not all of the .measure commands have been implemented
 
 \begin_layout Standard
 *
+\end_layout
+
+\begin_layout Subsubsection
+Input
 \end_layout
 
 \begin_layout Standard
@@ -57448,14 +57544,32 @@ After displaying the general syntax of the .measurement statement, some examples
  are posted, referring to the input file given above.
 \end_layout
 
+\begin_layout Subsubsection
+Trig Targ
+\end_layout
+
 \begin_layout Standard
 .measure according to general form 1 measures the difference in dc voltage,
  frequency or time between two points selected from one or two output vectors.
  The current examples all are using transient simulation.
- Measurements start after a delay time td.
- If you run other examples with ac simulation or spectrum analysis, time
- may be replaced by frequency, after a dc simulation the independent variable
- may become a voltage or current.
+ Measurements for 
+\series bold
+tran
+\series default
+ analysis start after a delay time td.
+ If you run other examples with 
+\series bold
+ac
+\series default
+ simulation or 
+\series bold
+sp
+\series default
+ectrum analysis, time may be replaced by frequency, after a 
+\series bold
+dc
+\series default
+ simulation the independent variable may become a voltage or current.
 \end_layout
 
 \begin_layout Standard
@@ -57612,6 +57726,10 @@ Measure statement:
 measures the time difference between the time point 1ms versus the time
  when v(2) crosses -0.8 V for the third time (any slope).
  
+\end_layout
+
+\begin_layout Subsubsection
+Find When
 \end_layout
 
 \begin_layout Standard
@@ -57920,6 +58038,10 @@ returns the dependent (y) variable drawn from v(2) at the time point 2 ms
  (given by AT=time).
 \end_layout
 
+\begin_layout Subsubsection
+AVG|MIN|MAX|PP|RMS|MIN_AT|MAX_AT
+\end_layout
+
 \begin_layout Standard
 \begin_inset Box Frameless
 position "t"
@@ -58022,6 +58144,10 @@ returns the average value of v(1) inside the time interval between 2 ms
  and 4 ms.
 \end_layout
 
+\begin_layout Subsubsection
+Integ
+\end_layout
+
 \begin_layout Standard
 \begin_inset Box Frameless
 position "t"
@@ -58078,6 +58204,10 @@ Measure statement:
 \begin_layout Standard
 returns the area under v(2) inside the time interval between 2 ms and 3
  ms.
+\end_layout
+
+\begin_layout Subsubsection
+param
 \end_layout
 
 \begin_layout Standard
@@ -58172,6 +58302,10 @@ reference "sub:Syntax-of-expressions"
  anything resulting from a simulation.
 \end_layout
 
+\begin_layout Subsubsection
+par('expression')
+\end_layout
+
 \begin_layout Standard
 The 
 \family typewriter
@@ -58260,6 +58394,10 @@ Measure statement:
 
 \begin_layout Standard
 will return the product of the two voltages at time point 2.3 ms.
+\end_layout
+
+\begin_layout Subsubsection
+Deriv
 \end_layout
 
 \begin_layout Standard
@@ -58351,6 +58489,10 @@ status open
 \family default
  ...
  is not yet available.
+\end_layout
+
+\begin_layout Subsubsection
+More examples
 \end_layout
 
 \begin_layout Standard
@@ -65736,7 +65878,11 @@ Print the current ngspice input file into a file, call up the editor on
  the original file.
  If a file-name is given, then edit that file and load it, making the circuit
  the current one.
- The editor may be defined in 
+ The editor may be defined in
+\series bold
+ .spiceinit
+\series default
+ or 
 \series bold
 spinit
 \series default
@@ -65748,7 +65894,53 @@ spinit
 \begin_layout Standard
 
 \family typewriter
-set editor=C:/programs/notepad++.exe
+set editor=emacs
+\end_layout
+
+\begin_layout Standard
+Using MS Winows, to allow the 
+\series bold
+edit
+\series default
+ command calling an editor, you will have to add the editor's path to the
+ PATH variable of the command prompt windows (see 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://en.wikipedia.org/wiki/Environment_variable#Examples_of_DOS_environment_variables"
+
+\end_inset
+
+).
+ 
+\series bold
+edit
+\series default
+ then calls cmd.exe with e.g.
+ notepad++ and 
+\family typewriter
+file
+\family default
+ as parameter, if you have set
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set editor=notepad++.exe
+\end_layout
+
+\begin_layout Standard
+to 
+\series bold
+.spiceinit
+\series default
+ or 
+\series bold
+spinit
+\series default
+.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -68308,6 +68500,12 @@ everything All of the above.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Save*:-Save-a"
+
+\end_inset
+
 Save*: Save a set of outputs
 \end_layout
 
@@ -69640,6 +69838,12 @@ argv
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Show*:-List-device"
+
+\end_inset
+
 Show*: List device state
 \end_layout
 
@@ -70193,6 +70397,12 @@ Iterate number times, or once, and then stop.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Stop*:-Set-a"
+
+\end_inset
+
 Stop*: Set a breakpoint
 \end_layout
 
@@ -74917,505 +75127,6 @@ status open
 \end_layout
 
 \begin_layout Section
-Monte-Carlo Simulation
-\end_layout
-
-\begin_layout Standard
-The ngspice scripting language may be used to run Monte-Carlo simulations
- with statistically varying device or model parameters.
- Ngspice contains a powerful random number generator running in the background.
- Its seed value is derived from the process id upon startup of ngspice.
- If you need reproducible random numbers, you may start your script with
- a call to 
-\family typewriter
-\series bold
-set rndseed=<int value>
-\family default
-\series default
-.
- Calls to the functions sgauss(0) or sunif(0) (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Expressions,-Functions,-and"
-
-\end_inset
-
-) will return Gaussian or uniform distributed random numbers (real numbers),
- stored in a vector.
- You may define (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Define:-Define-a"
-
-\end_inset
-
-) your own function using sgauss or sunif, e.g.
- to change the mean or range.
- In a loop (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Control-Structures"
-
-\end_inset
-
-) then you may call the alter (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Alter*:-Change-a"
-
-\end_inset
-
-) or altermod (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Altermod*:-Change-a"
-
-\end_inset
-
-) statements with random parameters followed by an analysis like op, dc,
- ac, tran or other.
-\end_layout
-
-\begin_layout Subsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:Example-1"
-
-\end_inset
-
-Example 1
-\end_layout
-
-\begin_layout Standard
-The first examples is a LC band pass filter, where L and C device parameters
- will be changed 100 times.
- Each change is followed by an ac analysis.
- All graphs of output voltage versus frequency are plotted.
- The file is available in the distribution as /examples/Monte_Carlo/MonteCarlo.sp
- as well as from the 
-\begin_inset CommandInset href
-LatexCommand href
-name "CVS repository"
-target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rework/examples/Monte_Carlo/MonteCarlo.sp?view=log"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-Monte-Carlo example 1
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-Perform Monte Carlo simulation in ngspice
-\end_layout
-
-\begin_layout Plain Layout
-
-V1 N001 0 AC 1 DC 0
-\end_layout
-
-\begin_layout Plain Layout
-
-R1 N002 N001 141
-\end_layout
-
-\begin_layout Plain Layout
-
-*
-\end_layout
-
-\begin_layout Plain Layout
-
-C1 OUT 0 1e-09
-\end_layout
-
-\begin_layout Plain Layout
-
-L1 OUT 0 10e-06
-\end_layout
-
-\begin_layout Plain Layout
-
-C2 N002 0 1e-09
-\end_layout
-
-\begin_layout Plain Layout
-
-L2 N002 0 10e-06
-\end_layout
-
-\begin_layout Plain Layout
-
-L3 N003 N002 40e-06
-\end_layout
-
-\begin_layout Plain Layout
-
-C3 OUT N003 250e-12
-\end_layout
-
-\begin_layout Plain Layout
-
-*
-\end_layout
-
-\begin_layout Plain Layout
-
-R2 0 OUT 141
-\end_layout
-
-\begin_layout Plain Layout
-
-*
-\end_layout
-
-\begin_layout Plain Layout
-
-.control
-\end_layout
-
-\begin_layout Plain Layout
-
-  let mc_runs = 100
-\end_layout
-
-\begin_layout Plain Layout
-
-  let run = 1
-\end_layout
-
-\begin_layout Plain Layout
-
-  set curplot = new       $ create a new plot
-\end_layout
-
-\begin_layout Plain Layout
-
-  set scratch = $curplot  $ store its name to 'scratch'
-\end_layout
-
-\begin_layout Plain Layout
-
-*
-\end_layout
-
-\begin_layout Plain Layout
-
-  define unif(nom, var) (nom + nom*var * sunif(0))
-\end_layout
-
-\begin_layout Plain Layout
-
-  define aunif(nom, avar) (nom + avar * sunif(0))
-\end_layout
-
-\begin_layout Plain Layout
-
-  define gauss(nom, var, sig) (nom + nom*var/sig * sgauss(0))
-\end_layout
-
-\begin_layout Plain Layout
-
-  define agauss(nom, avar, sig) (nom + avar/sig * sgauss(0))
-\end_layout
-
-\begin_layout Plain Layout
-
-*
-\end_layout
-
-\begin_layout Plain Layout
-
-  dowhile run <= mc_runs
-\end_layout
-
-\begin_layout Plain Layout
-
-*    alter c1 = unif(1e-09, 0.1)
-\end_layout
-
-\begin_layout Plain Layout
-
-*    alter l1 = aunif(10e-06, 2e-06)
-\end_layout
-
-\begin_layout Plain Layout
-
-*    alter c2 = aunif(1e-09, 100e-12)
-\end_layout
-
-\begin_layout Plain Layout
-
-*    alter l2 = unif(10e-06, 0.2)
-\end_layout
-
-\begin_layout Plain Layout
-
-*    alter l3 = aunif(40e-06, 8e-06)
-\end_layout
-
-\begin_layout Plain Layout
-
-*    alter c3 = unif(250e-12, 0.15)
-\end_layout
-
-\begin_layout Plain Layout
-
-    alter c1 = gauss(1e-09, 0.1, 3)
-\end_layout
-
-\begin_layout Plain Layout
-
-    alter l1 = agauss(10e-06, 2e-06, 3)
-\end_layout
-
-\begin_layout Plain Layout
-
-    alter c2 = agauss(1e-09, 100e-12, 3)
-\end_layout
-
-\begin_layout Plain Layout
-
-    alter l2 = gauss(10e-06, 0.2, 3)
-\end_layout
-
-\begin_layout Plain Layout
-
-    alter l3 = agauss(40e-06, 8e-06, 3)
-\end_layout
-
-\begin_layout Plain Layout
-
-    alter c3 = gauss(250e-12, 0.15, 3)
-\end_layout
-
-\begin_layout Plain Layout
-
-    ac oct 100 250K 10Meg
-\end_layout
-
-\begin_layout Plain Layout
-
-    set run ="$&run"     $ create a variable from the vector
-\end_layout
-
-\begin_layout Plain Layout
-
-    set dt = $curplot    $ store the current plot to dt
-\end_layout
-
-\begin_layout Plain Layout
-
-    setplot $scratch     $ make 'scratch' the active plot
-\end_layout
-
-\begin_layout Plain Layout
-
-* store the output vector to plot 'scratch'
-\end_layout
-
-\begin_layout Plain Layout
-
-    let vout{$run}={$dt}.v(out) 
-\end_layout
-
-\begin_layout Plain Layout
-
-    setplot $dt          $ go back to the previous plot
-\end_layout
-
-\begin_layout Plain Layout
-
-    let run = run + 1 
-\end_layout
-
-\begin_layout Plain Layout
-
-  end
-\end_layout
-
-\begin_layout Plain Layout
-
-  plot db({$scratch}.all)
-\end_layout
-
-\begin_layout Plain Layout
-
-.endc
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-.end
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Example 2
-\end_layout
-
-\begin_layout Standard
-A more sophisticated input file for Monte Carlo simulation is distributed
- with the file /examples/Monte_Carlo/MCring.sp (
-\begin_inset CommandInset href
-LatexCommand href
-name "or CVS repository"
-target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rework/examples/Monte_Carlo/MC_ring.sp?view=log"
-
-\end_inset
-
-).
- Due to its length it is not reproduced here, but some comments on its enhanceme
-nts over example 1 (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Example-1"
-
-\end_inset
-
-) are presented in the following.
-\end_layout
-
-\begin_layout Standard
-A 25-stage ring oscillator is the circuit used with a transient simulation.
- It comprises of CMOS inverters, modeled with BSIM3.
- Several model parameters (vth, u0, tox, L, and W) shall be varied statistically
- between each simulation run.
- The frequency of oscillation will be measured by a fft and stored.
- Finally a histogram of all measured frequencies will be plotted.
- 
-\end_layout
-
-\begin_layout Standard
-The function calls to 
-\family typewriter
-sunif(0)
-\family default
- and 
-\family typewriter
-sgauss(0)
-\family default
- return uniformly or Gaussian distributed random numbers.
- A function 
-\family typewriter
-unif
-\family default
-, defined by the line
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-define unif(nom, var) (nom + (nom*var) * sunif(0))
-\end_layout
-
-\begin_layout Standard
-will return a value with mean 
-\family typewriter
-nom
-\family default
- and deviation 
-\family typewriter
-var
-\family default
- relative to 
-\family typewriter
-nom
-\family default
-.
-\end_layout
-
-\begin_layout Standard
-The line
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-set n1vth0=@n1[vth0]
-\end_layout
-
-\begin_layout Standard
-will store the threshold voltage vth0, given by the model parameter set,
- into a variable 
-\family typewriter
-n1vth0
-\family default
-, ready to be used by 
-\family typewriter
-unif
-\family default
-, 
-\family typewriter
-aunif
-\family default
-, 
-\family typewriter
-gauss
-\family default
-, or 
-\family typewriter
-agauss
-\family default
- function calls.
-\end_layout
-
-\begin_layout Standard
-In the simulation loop the altermod command changes the model parameters
- before a call to tran.
- After the transient simulation the resulting vector is linearized, a fft
- is calculated, and the maximum of the fft signal is measured by the 
-\family typewriter
-meas
-\family default
- command and stored in a vector maxffts.
- Finally the contents of the vector maxffts is plotted in a histogram.
-\end_layout
-
-\begin_layout Standard
-For more details, please have a look at the strongly commented input file
- MCring.sp.
-\end_layout
-
-\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Scattering-parameters"
@@ -75970,11 +75681,6 @@ When defining aliases like alias pdb plot db( '!:1' - '!:2' ) you must be
 In a user-defined function, the arguments cannot be part of a name that
  uses the plot.vec syntax.
  For example: define check(v(1)) cos(tran1.v(1)) does not work.
-\end_layout
-
-\begin_layout Standard
-If you type plot all all, or otherwise use a wildcard reference for one
- plot twice in a command, the effect is unpredictable.
 \end_layout
 
 \begin_layout Standard
@@ -80677,6 +80383,1646 @@ T2 2 0 4 0 Z0=100 TD=1NS
 \begin_layout Chapter
 \begin_inset CommandInset label
 LatexCommand label
+name "cha:Statistical-circuit-analysis"
+
+\end_inset
+
+Statistical circuit analysis
+\end_layout
+
+\begin_layout Section
+Introduction
+\end_layout
+
+\begin_layout Standard
+Real circuits do not operate in a world with fixed values of device parameters,
+ power supplies and environmental data.
+ Even if a ngspice output offers 5 digits or more of precision, this should
+ not mislead you thinking that your circuits will behave exactly the same.
+ All physical parameters influencing a circuit (e.g.
+ MOS Source/drain resistance, threshold voltage, transconductance) are distribut
+ed parameters, often following a Gaussian distribution with a mean value
+ 
+\begin_inset Formula $\mu$
+\end_inset
+
+and a standard deviation 
+\begin_inset Formula $\sigma$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+To obtain circuits operating reliably under varying parameters, it might
+ be necessary to simulate them taking certain parameter spreads into account.
+ ngspice offers several methods supporting this task.
+ A powerful random number generator is working in the background.
+ Its seed value is derived from the process id upon startup of ngspice.
+ If you need reproducible random numbers, you may start ngspice setting
+ the command 
+\family typewriter
+\series bold
+set rndseed=<int value>
+\family default
+\series default
+ into spinit or .spiceinit.
+ The following three chapters offer a short introduction to the statistical
+ methods available in ngspice.
+ The diversity of approaches stems from historical reasons, and from some
+ efforts to make ngspice compatible to other simulators.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Using-random-param(eters)"
+
+\end_inset
+
+Using random param(eters)
+\end_layout
+
+\begin_layout Standard
+The ngspice frontend (with its 'numparam' parser) contains the .param command
+ (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+).
+ Among the built-in functions supported (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+) you will find the following statistical functions:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="10cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Built-in function
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Notes
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+gauss(nom, rvar, sigma)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+nominal value plus variation drawn from Gaussian distribution with mean
+ 0 and standard deviation rvar (relative to nominal), divided by sigma
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+agauss(nom, avar, sigma)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+nominal value plus variation drawn from Gaussian distribution with mean
+ 0 and standard deviation avar (absolute), divided by sigma
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+unif(nom, rvar)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+nominal value plus relative variation (to nominal) uniformly distributed
+ between +/-rvar
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+aunif(nom, avar)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+nominal value plus absolute variation uniformly distributed between +/-avar
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+limit(nom, avar)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+nominal value +/-avar, depending on random number in [-1, 1[ being > 0 or
+ < 0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The frontend parser evaluates all 
+\family typewriter
+.param
+\family default
+ statements upon startup of ngspice, before the circuit is evaluated.
+ The parameters aga, aga2, lim obtain their numerical values once.
+ If the random function appears in a device card (e.g.
+ 
+\family typewriter
+v11 11 0 'agauss(1,2,3)'
+\family default
+), a new randon number is generated.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Numparam random number example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* random number tests
+\end_layout
+
+\begin_layout Plain Layout
+
+.param aga = agauss(1,2,3)
+\end_layout
+
+\begin_layout Plain Layout
+
+.param aga2='2*aga'
+\end_layout
+
+\begin_layout Plain Layout
+
+.param lim=limit(0,1.2)
+\end_layout
+
+\begin_layout Plain Layout
+
+.func rgauss(a,b,c) '5*agauss(a,b,c)'
+\end_layout
+
+\begin_layout Plain Layout
+
+* always same value as defined above
+\end_layout
+
+\begin_layout Plain Layout
+
+v1 1 0  'lim'
+\end_layout
+
+\begin_layout Plain Layout
+
+v2 2 0  'lim'
+\end_layout
+
+\begin_layout Plain Layout
+
+* may be a different value
+\end_layout
+
+\begin_layout Plain Layout
+
+v3 3 0  'limit(0,1.2)'
+\end_layout
+
+\begin_layout Plain Layout
+
+* always new random values
+\end_layout
+
+\begin_layout Plain Layout
+
+v11 11 0 'agauss(1,2,3)'
+\end_layout
+
+\begin_layout Plain Layout
+
+v12 12 0 'agauss(1,2,3)'
+\end_layout
+
+\begin_layout Plain Layout
+
+v13 13 0 'agauss(1,2,3)'
+\end_layout
+
+\begin_layout Plain Layout
+
+* same value as defined above
+\end_layout
+
+\begin_layout Plain Layout
+
+v14 14 0 'aga'
+\end_layout
+
+\begin_layout Plain Layout
+
+v15 15 0 'aga'
+\end_layout
+
+\begin_layout Plain Layout
+
+v16 16 0 'aga2'
+\end_layout
+
+\begin_layout Plain Layout
+
+* using .func, new random values
+\end_layout
+
+\begin_layout Plain Layout
+
+v17 17 0 'rgauss(0,2,3)'
+\end_layout
+
+\begin_layout Plain Layout
+
+v18 18 0 'rgauss(0,2,3)'
+\end_layout
+
+\begin_layout Plain Layout
+
+.op
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+print v(1) v(2) v(3) v(11) v(12) v(13)
+\end_layout
+
+\begin_layout Plain Layout
+
+print v(14) v(15) v(16) v(17) v(18)
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+So v1, v2, and v3 will get the same value, whereas v4 might differ.
+ v11, v12, and v13 will get different values, v14, v15, and v16 will obtain
+ the values set above in the .param statements.
+ 
+\family typewriter
+.func
+\family default
+ will start its replacement algorithm, 
+\family typewriter
+rgauss(a,b,c)
+\family default
+ will be replaced everywhere by 
+\family typewriter
+5*agauss(a,b,c)
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Thus device and model parameters may obtain statistically distributed starting
+ values.
+ You simply set a model parameter not to a fixed numerical value, but insert
+ a 'parameter' instead, which may consist of a token defined in a .param
+ card, by calling .func or by using a built-in function, including the statistica
+l functions described above.
+ The parameter values will be evaluated once immediately after reading the
+ input file.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+	
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Behavioral-sources-(B,"
+
+\end_inset
+
+Behavioral sources (B, E, G, R, L, C) with random control
+\end_layout
+
+\begin_layout Standard
+All sources listed in the section header may contain parameters, which will
+ be evaluated 
+\series bold
+before
+\series default
+ simulation starts, as described in the previous section (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Using-random-param(eters)"
+
+\end_inset
+
+).
+ In addition the nonlinear voltage or current sources (B-source, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Non-linear-Dependent-Sources"
+
+\end_inset
+
+) as well as their derivatives E and G, but also the behavioral R, L, and
+ C may be controlled 
+\series bold
+during
+\series default
+ simulation by a random independent voltage source V with TRRANDOM option
+ (chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Random-voltage-source"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+An example circuit, a Wien bridge oscillator from input file 
+\family typewriter
+/examples/Monte_Carlo/OpWien.sp
+\family default
+ is distributed with ngspice or available at CVS.
+ The two frequency determining pairs of R and C are varied statistically
+ using four independent Gaussian voltage sources as the controlling units.
+ An excerpt of this command sequence is shown below.
+ The total simulation time 
+\family typewriter
+ttime
+\family default
+ is devided into 100 equally spaced blocks.
+ Each block will get a new set of control voltages, e.g.
+ 
+\family typewriter
+VR2
+\family default
+, which is Gaussian distributed, mean 0 and absolute deviation 1.
+ The resistor value is calculated with ±10% spread, the factor 0.033 will
+ set this 10% to be a deviation of 1 sigma from nominal value.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Examples for control of a behavioral resistor:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* random resistor
+\end_layout
+
+\begin_layout Plain Layout
+
+.param res = 10k
+\end_layout
+
+\begin_layout Plain Layout
+
+.param ttime=12000m
+\end_layout
+
+\begin_layout Plain Layout
+
+.param varia=100 
+\end_layout
+
+\begin_layout Plain Layout
+
+.param ttime10 = 'ttime/varia'
+\end_layout
+
+\begin_layout Plain Layout
+
+* random control voltage (Gaussian distribution)
+\end_layout
+
+\begin_layout Plain Layout
+
+VR2 r2  0 dc 0 trrandom (2 'ttime10' 0 1)
+\end_layout
+
+\begin_layout Plain Layout
+
+* behavioral resistor
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 4 6  R = 'res + 0.033 * res*V(r2)'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+So within a single simulation run you will obtain 100 different frequency
+ values issued by the Wien bridge oscillator.
+ The voltage sequence VR2 is shown below.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename Images/vr2-trrandom.gif
+	scale 60
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+ngspice scripting language
+\end_layout
+
+\begin_layout Standard
+The ngspice scripting language is decribed in detail in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:SCRIPTS"
+
+\end_inset
+
+.
+ All commands listes in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+ are available, as well as the built-in functions decribed in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Expressions,-Functions,-and"
+
+\end_inset
+
+, the control structures listed in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Control-Structures"
+
+\end_inset
+
+, and the predefined variables from chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+.
+ Variables and functions are typically evaluated after a simulation run.
+ You may created loops with several simulation runs and change device and
+ model parameters with the 
+\series bold
+alter
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Alter*:-Change-a"
+
+\end_inset
+
+) or 
+\series bold
+altermod
+\series default
+ commands, as shown in the next section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Monte-Carlo-Simulation"
+
+\end_inset
+
+.
+ You may even interrupt a simulation run by proper usage of the 
+\series bold
+stop
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Stop*:-Set-a"
+
+\end_inset
+
+) and 
+\series bold
+resume
+\series default
+ commands, and in between device or model parameters may be changed as well.
+\end_layout
+
+\begin_layout Standard
+The statistical functions provided for scripting are listed in the following
+ table:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="10cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Function
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+rnd(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+A vector with each component a random integer between 0 and the absolute
+ value of the input vector's corresponding integer element value.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+sgauss(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns a vector of random numbers drawn from a Gaussian distribution (real
+ value, mean = 0 , standard deviation = 1).
+ The length of the vector returned is determined by the input vector.
+ The contents of the input vector will not be used.
+ A call to sgauss(0) will return a single value of a random number as a
+ vector of length 1..
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+sunif(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns a vector of random real numbers uniformly distributed in the interval
+ [-1 ..
+ 1[.
+ The length of the vector returned is determined by the input vector.
+ The contents of the input vector will not be used.
+ A call to sunif(0) will return a single value of a random number as a vector
+ of length 1.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+poisson(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns a vector with its elements being integers drawn from a Poisson distribut
+ion.
+ The elements of the input vector (real numbers) are the expected numbers
+ λ.
+ Complex vectors are allowed, real and imaginary values are treated separately.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+exponential(vector) 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns a vector with its elements (real numbers) drawn from an exponential
+ distribution.
+ The elements of the input vector are the respective mean values (real numbers).
+ Complex vectors are allowed, real and imaginary values are treated separately.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Monte-Carlo-Simulation"
+
+\end_inset
+
+Monte-Carlo Simulation
+\end_layout
+
+\begin_layout Standard
+The ngspice scripting language may be used to run Monte-Carlo simulations
+ with statistically varying device or model parameters.
+ Calls to the functions sgauss(0) or sunif(0) (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Expressions,-Functions,-and"
+
+\end_inset
+
+) will return Gaussian or uniform distributed random numbers (real numbers),
+ stored in a vector.
+ You may define (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Define:-Define-a"
+
+\end_inset
+
+) your own function using sgauss or sunif, e.g.
+ to change the mean or range.
+ In a loop (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Control-Structures"
+
+\end_inset
+
+) then you may call the alter (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Alter*:-Change-a"
+
+\end_inset
+
+) or altermod (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Altermod*:-Change-a"
+
+\end_inset
+
+) statements with random parameters followed by an analysis like op, dc,
+ ac, tran or other.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Example-1-1"
+
+\end_inset
+
+Example 1
+\end_layout
+
+\begin_layout Standard
+The first examples is a LC band pass filter, where L and C device parameters
+ will be changed 100 times.
+ Each change is followed by an ac analysis.
+ All graphs of output voltage versus frequency are plotted.
+ The file is available in the distribution as /examples/Monte_Carlo/MonteCarlo.sp
+ as well as from the 
+\begin_inset CommandInset href
+LatexCommand href
+name "CVS repository"
+target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rework/examples/Monte_Carlo/MonteCarlo.sp?view=log"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Monte-Carlo example 1
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Perform Monte Carlo simulation in ngspice
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 N001 0 AC 1 DC 0
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 N002 N001 141
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+C1 OUT 0 1e-09
+\end_layout
+
+\begin_layout Plain Layout
+
+L1 OUT 0 10e-06
+\end_layout
+
+\begin_layout Plain Layout
+
+C2 N002 0 1e-09
+\end_layout
+
+\begin_layout Plain Layout
+
+L2 N002 0 10e-06
+\end_layout
+
+\begin_layout Plain Layout
+
+L3 N003 N002 40e-06
+\end_layout
+
+\begin_layout Plain Layout
+
+C3 OUT N003 250e-12
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 0 OUT 141
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+  let mc_runs = 100
+\end_layout
+
+\begin_layout Plain Layout
+
+  let run = 1
+\end_layout
+
+\begin_layout Plain Layout
+
+  set curplot = new       $ create a new plot
+\end_layout
+
+\begin_layout Plain Layout
+
+  set scratch = $curplot  $ store its name to 'scratch'
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+  define unif(nom, var) (nom + nom*var * sunif(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+  define aunif(nom, avar) (nom + avar * sunif(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+  define gauss(nom, var, sig) (nom + nom*var/sig * sgauss(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+  define agauss(nom, avar, sig) (nom + avar/sig * sgauss(0))
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+  dowhile run <= mc_runs
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter c1 = unif(1e-09, 0.1)
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter l1 = aunif(10e-06, 2e-06)
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter c2 = aunif(1e-09, 100e-12)
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter l2 = unif(10e-06, 0.2)
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter l3 = aunif(40e-06, 8e-06)
+\end_layout
+
+\begin_layout Plain Layout
+
+*    alter c3 = unif(250e-12, 0.15)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter c1 = gauss(1e-09, 0.1, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter l1 = agauss(10e-06, 2e-06, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter c2 = agauss(1e-09, 100e-12, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter l2 = gauss(10e-06, 0.2, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter l3 = agauss(40e-06, 8e-06, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    alter c3 = gauss(250e-12, 0.15, 3)
+\end_layout
+
+\begin_layout Plain Layout
+
+    ac oct 100 250K 10Meg
+\end_layout
+
+\begin_layout Plain Layout
+
+    set run ="$&run"     $ create a variable from the vector
+\end_layout
+
+\begin_layout Plain Layout
+
+    set dt = $curplot    $ store the current plot to dt
+\end_layout
+
+\begin_layout Plain Layout
+
+    setplot $scratch     $ make 'scratch' the active plot
+\end_layout
+
+\begin_layout Plain Layout
+
+* store the output vector to plot 'scratch'
+\end_layout
+
+\begin_layout Plain Layout
+
+    let vout{$run}={$dt}.v(out) 
+\end_layout
+
+\begin_layout Plain Layout
+
+    setplot $dt          $ go back to the previous plot
+\end_layout
+
+\begin_layout Plain Layout
+
+    let run = run + 1 
+\end_layout
+
+\begin_layout Plain Layout
+
+  end
+\end_layout
+
+\begin_layout Plain Layout
+
+  plot db({$scratch}.all)
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Example 2
+\end_layout
+
+\begin_layout Standard
+A more sophisticated input file for Monte Carlo simulation is distributed
+ with the file /examples/Monte_Carlo/MCring.sp (
+\begin_inset CommandInset href
+LatexCommand href
+name "or CVS repository"
+target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rework/examples/Monte_Carlo/MC_ring.sp?view=log"
+
+\end_inset
+
+).
+ Due to its length it is not reproduced here, but some comments on its enhanceme
+nts over example 1 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Example-1-1"
+
+\end_inset
+
+) are presented in the following.
+\end_layout
+
+\begin_layout Standard
+A 25-stage ring oscillator is the circuit used with a transient simulation.
+ It comprises of CMOS inverters, modeled with BSIM3.
+ Several model parameters (vth, u0, tox, L, and W) shall be varied statistically
+ between each simulation run.
+ The frequency of oscillation will be measured by a fft and stored.
+ Finally a histogram of all measured frequencies will be plotted.
+ 
+\end_layout
+
+\begin_layout Standard
+The function calls to 
+\family typewriter
+sunif(0)
+\family default
+ and 
+\family typewriter
+sgauss(0)
+\family default
+ return uniformly or Gaussian distributed random numbers.
+ A function 
+\family typewriter
+unif
+\family default
+, defined by the line
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+define unif(nom, var) (nom + (nom*var) * sunif(0))
+\end_layout
+
+\begin_layout Standard
+will return a value with mean 
+\family typewriter
+nom
+\family default
+ and deviation 
+\family typewriter
+var
+\family default
+ relative to 
+\family typewriter
+nom
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+The line
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set n1vth0=@n1[vth0]
+\end_layout
+
+\begin_layout Standard
+will store the threshold voltage vth0, given by the model parameter set,
+ into a variable 
+\family typewriter
+n1vth0
+\family default
+, ready to be used by 
+\family typewriter
+unif
+\family default
+, 
+\family typewriter
+aunif
+\family default
+, 
+\family typewriter
+gauss
+\family default
+, or 
+\family typewriter
+agauss
+\family default
+ function calls.
+\end_layout
+
+\begin_layout Standard
+In the simulation loop the altermod command changes the model parameters
+ before a call to tran.
+ After the transient simulation the resulting vector is linearized, a fft
+ is calculated, and the maximum of the fft signal is measured by the 
+\family typewriter
+meas
+\family default
+ command and stored in a vector maxffts.
+ Finally the contents of the vector maxffts is plotted in a histogram.
+\end_layout
+
+\begin_layout Standard
+For more details, please have a look at the strongly commented input file
+ MCring.sp.
+\end_layout
+
+\begin_layout Section
+Data evaluation with Gnuplot
+\end_layout
+
+\begin_layout Standard
+Run the example file /examples/Monte_Carlo/OpWien.sp, described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Behavioral-sources-(B,"
+
+\end_inset
+
+.
+ Generate a plot with Gnuplot by the ngspice command
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+gnuplot
+\family default
+ 
+\family typewriter
+pl4mag v4mag xlimit 500 1500
+\end_layout
+
+\begin_layout Standard
+Open and run the command file in the Gnuplot command line window by
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+load 'pl-v4mag.p'
+\end_layout
+
+\begin_layout Standard
+A Gaussian curve will be fitted to the simulation data.
+ The mean oscillator frequency and its deviation are printed in the curve
+ fitting log in the Gnuplot window.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Gnuplot script for data evaluation:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ # This file: pl-v4mag.p
+\end_layout
+
+\begin_layout Plain Layout
+
+ # ngspice file OpWien.sp
+\end_layout
+
+\begin_layout Plain Layout
+
+ # ngspice command: 
+\end_layout
+
+\begin_layout Plain Layout
+
+ # gnuplot pl4mag v4mag xlimit 500 1500
+\end_layout
+
+\begin_layout Plain Layout
+
+ # a gnuplot manual:
+\end_layout
+
+\begin_layout Plain Layout
+
+ # http://www.duke.edu/~hpgavin/gnuplot.html
+\end_layout
+
+\begin_layout Plain Layout
+
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+ # Gauss function to be fitted
+\end_layout
+
+\begin_layout Plain Layout
+
+ f1(x)=(c1/(a1*sqrt(2*3.14159))*exp(-((x-b1)**2)/(2*a1**2)))
+\end_layout
+
+\begin_layout Plain Layout
+
+ # Gauss function to plot start graph
+\end_layout
+
+\begin_layout Plain Layout
+
+ f2(x)=(c2/(a2*sqrt(2*3.14159))*exp(-((x-b2)**2)/(2*a2**2)))
+\end_layout
+
+\begin_layout Plain Layout
+
+ # start values
+\end_layout
+
+\begin_layout Plain Layout
+
+ a1=50 ; b1=900 ; c1=50
+\end_layout
+
+\begin_layout Plain Layout
+
+ # keep start values in  a2, b2, c2
+\end_layout
+
+\begin_layout Plain Layout
+
+ a2=a1 ; b2=b1 ; c2=c1
+\end_layout
+
+\begin_layout Plain Layout
+
+ # curve fitting
+\end_layout
+
+\begin_layout Plain Layout
+
+ fit f1(x) 'pl4mag.data' using 1:2 via a1, b1, c1
+\end_layout
+
+\begin_layout Plain Layout
+
+ # plot original and fitted curves with new a1, b1, c1
+\end_layout
+
+\begin_layout Plain Layout
+
+ plot "pl4mag.data" using 1:2 with lines, f1(x), f2(x)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Graphics
+	filename Images/gnuplot-stat-an.gif
+	scale 50
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+pl4mag.data is the simulation data, f2(x) the starting curve, f1(x) the fitted
+ Gaussian distribution.
+\end_layout
+
+\begin_layout Standard
+This is just a simple example.
+ You might explore the powerful built-in functions of Gnuplot to do a much
+ more sophisticated statistical data analysis.
+\end_layout
+
+\begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
 name "cha:Notes"
 
 \end_inset
@@ -83066,6 +84412,7 @@ An equally important use of code models is in creating models for circuits
 
 \begin_layout Standard
 \begin_inset Float figure
+placement h
 wide false
 sideways false
 status open
@@ -83081,6 +84428,12 @@ status open
 \begin_inset Caption
 
 \begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Example-Circuit-C3"
+
+\end_inset
+
 Example Circuit C3
 \end_layout
 
@@ -83094,13 +84447,15 @@ Example Circuit C3
 
 \end_layout
 
-\begin_layout Subparagraph
-C.3 Simulation Example 3 
-\end_layout
-
 \begin_layout Standard
-The circuit shown in Figure C.3 is designed to demonstrate several of the
- more advanced features of XSPICE.
+The circuit shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Example-Circuit-C3"
+
+\end_inset
+
+ is designed to demonstrate several of the more advanced features of XSPICE.
  In this example, you will be introduced to the process of creating code
  models and linking them into a new version of the XSPICE simulator.
  You will also learn how to print and plot the results of event-driven analysis
@@ -83973,11 +85328,25 @@ ngspice 2 -> plot filt_in lpf_out
 \end_layout
 
 \begin_layout Standard
-The plot shown in Figure C.6 should appear.
+The plot shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Nutmeg-Plot-of-1"
+
+\end_inset
+
+ should appear.
  
 \end_layout
 
 \begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
 \begin_inset Graphics
 	filename Images/Filter-IO.gif
 	scale 60
@@ -83987,8 +85356,31 @@ The plot shown in Figure C.6 should appear.
 
 \end_layout
 
-\begin_layout Standard
-Figure C.6 Nutmeg Plot of Filter Input and Output 
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Nutmeg-Plot-of-1"
+
+\end_inset
+
+Nutmeg Plot of Filter Input and Output
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -84002,7 +85394,14 @@ ngspice 3 -> plot xfilter.x1a
 \end_layout
 
 \begin_layout Standard
-The output from this command is shown in Figure C.7.
+The output from this command is shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Nutmeg-Plot-of"
+
+\end_inset
+
+.
  Note that the waveform contains vertical segments.
  These segments are caused by the non-zero delays in the "real gain" models
  used within the subcircuit.
@@ -84017,6 +85416,13 @@ Plotting nodes internal to subcircuits works for both analog and event-driven
 \end_layout
 
 \begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
 \begin_inset Graphics
 	filename Images/Subc-filter.gif
 	scale 60
@@ -84026,8 +85432,31 @@ Plotting nodes internal to subcircuits works for both analog and event-driven
 
 \end_layout
 
-\begin_layout Standard
-Figure C.7 Nutmeg Plot of Subcircuit Internal Node 
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Nutmeg-Plot-of"
+
+\end_inset
+
+Nutmeg Plot of Subcircuit Internal Node
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -94309,17 +95738,17 @@ status open
 
 \begin_layout Plain Layout
 
-.MODEL M-NUMERICAL NUPD LEVEL=2
+.MODEL M_NUMERICAL NUPD LEVEL=2
 \end_layout
 
 \begin_layout Plain Layout
 
-+ cardnamel numberl-vall (number? valz), (number3 = va13) 
++ cardnamel numberl=val1 (number2 val2), (number3 = val3) 
 \end_layout
 
 \begin_layout Plain Layout
 
-+ cardname2 numberl=vall string1 = name1
++ cardname2 numberl=val1 string1 = name1
 \end_layout
 
 \begin_layout Plain Layout
@@ -94329,7 +95758,7 @@ status open
 
 \begin_layout Plain Layout
 
-+ cardname3 numberl=vall, flagl, ^flag2
++ cardname3 numberl=val1, flag1, ^flag2
 \end_layout
 
 \begin_layout Plain Layout
@@ -94360,7 +95789,7 @@ status open
 
 \begin_layout Plain Layout
 
-dl 1 2 M-NUMERICAL area=lOOpm"2 ic.file = "diode.IC" '
+dl 1 2 M_NUMERICAL area=lOOpm^2 ic.file = "diode.IC"
 \end_layout
 
 \end_inset
@@ -94400,12 +95829,12 @@ status open
 
 \begin_layout Plain Layout
 
-boundary domain lbounding-box1 [properties] 
+boundary domain [bounding-box] [properties] 
 \end_layout
 
 \begin_layout Plain Layout
 
-interface domain neighbor lbounding-box1 [properties]
+interface domain neighbor [bounding-box] [properties]
 \end_layout
 
 \end_inset
@@ -97252,12 +98681,12 @@ status open
 
 \begin_layout Plain Layout
 
-doping gauss lat.rotate n.type conc=l.Oel9 
+doping gauss lat.rotate n.type conc=l.0el9 
 \end_layout
 
 \begin_layout Plain Layout
 
-+ x.l=O.O x.h=0.5 y.l=O.O y.h=0.2 ratio-0.7 
++ x.l=0.0 x.h=0.5 y.l=0.0 y.h=0.2 ratio=0.7 
 \end_layout
 
 \end_inset
@@ -97294,12 +98723,12 @@ status open
 
 \begin_layout Plain Layout
 
-doping gauss lat.crfc conc-l.Oel9 
+doping gauss lat.erfc conc=l.0el9 
 \end_layout
 
 \begin_layout Plain Layout
 
-+ x.l=O.O x.h=O.5 y.l=O.O y.h=0.2 ratio=0.7
++ x.l=0.0 x.h=0.5 y.l=0.0 y.h=0.2 ratio=0.7
 \end_layout
 
 \end_inset
@@ -97352,12 +98781,12 @@ status open
 
 \begin_layout Plain Layout
 
-doping ascii suprem3 infile=implant.s3 1at.unif boron 
+doping ascii suprem3 infile=implant.s3 lat.unif boron 
 \end_layout
 
 \begin_layout Plain Layout
 
-+ x.1=1.0 x.h=3.0 y.l=O.O
++ x.l=1.0 x.h=3.0 y.l=0.0
 \end_layout
 
 \end_inset
@@ -97827,7 +99256,7 @@ status open
 
 \begin_layout Plain Layout
 
-electrode x.l=O.O x.h=0.5 y.l=O.O y.h=O.O 
+electrode x.l=0.0 x.h=0.5 y.l=0.0 y.h=0.0 
 \end_layout
 
 \begin_layout Plain Layout
@@ -97837,7 +99266,7 @@ electrode x.l=O.O x.h=0.5 y.l=O.O y.h=O.O
 
 \begin_layout Plain Layout
 
-electrode x.1=1.0 x.h=3.0 iy.l=O iy.h=O 
+electrode x.l=1.0 x.h=3.0 iy.l=0 iy.h=0 
 \end_layout
 
 \begin_layout Plain Layout
@@ -97847,7 +99276,7 @@ electrode x.1=1.0 x.h=3.0 iy.l=O iy.h=O
 
 \begin_layout Plain Layout
 
-electrode x.1=3.0 x.h=4.0 y.l=O.O y.h=O.O 
+electrode x.l=3.0 x.h=4.0 y.l=0.0 y.h=0.0 
 \end_layout
 
 \begin_layout Plain Layout
@@ -97857,7 +99286,7 @@ electrode x.1=3.0 x.h=4.0 y.l=O.O y.h=O.O
 
 \begin_layout Plain Layout
 
-electrode x.l=O.O x.h=4.0 y.l=2.0 y.h=2.0
+electrode x.l=0.0 x.h=4.0 y.l=2.0 y.h=2.0
 \end_layout
 
 \end_inset
@@ -97900,7 +99329,7 @@ status open
 
 \begin_layout Plain Layout
 
-electrode num=3 x.1=1.0 x.h=2.0 y.l=O.O y.h=O.O 
+electrode num=3 x.l=1.0 x.h=2.0 y.l=0.0 y.h=0.0 
 \end_layout
 
 \begin_layout Plain Layout
@@ -97910,12 +99339,12 @@ electrode num=3 x.1=1.0 x.h=2.0 y.l=O.O y.h=O.O
 
 \begin_layout Plain Layout
 
-electrode num=2 x.l=O.O x.h=0.5 y.l=O.O y.h=O.O 
+electrode num=2 x.l=0.0 x.h=0.5 y.l=0.0 y.h=0.0 
 \end_layout
 
 \begin_layout Plain Layout
 
-electrode num=2 x.1=2.5 x.h=3.0 y.l=O.O y.h=O.O 
+electrode num=2 x.l=2.5 x.h=3.0 y.l=0.0 y.h=0.0 
 \end_layout
 
 \begin_layout Plain Layout
@@ -97925,7 +99354,7 @@ electrode num=2 x.1=2.5 x.h=3.0 y.l=O.O y.h=O.O
 
 \begin_layout Plain Layout
 
-electrode num=l x.l=O.O x.h=3.0 y.l=l.O y.h-1.0
+electrode num=1 x.l=0.0 x.h=3.0 y.l=1.0 y.h=1.0
 \end_layout
 
 \end_inset
@@ -99348,7 +100777,7 @@ status open
 
 \begin_layout Plain Layout
 
-method devtol=le-10 itlim=15
+method devtol=1e-10 itlim=15
 \end_layout
 
 \end_inset
@@ -100131,6 +101560,3834 @@ The surface mobility model does not include temperature-dependence for the
  transverse-field parameters.
  Those parameters will need to be adjusted by hand.
  
+\end_layout
+
+\begin_layout Section
+MODELS 
+\end_layout
+
+\begin_layout Standard
+Specify which physical models should be simulated 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+models [model flags]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+DESCRIPTION 
+\end_layout
+
+\begin_layout Standard
+The models card indicates which physical effects should be modeled during
+ a simulation.
+ Initially, none of the effects are included.
+ A flag can be set false by preceding by a caret.
+\end_layout
+
+\begin_layout Subsection
+Parameters
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="11" columns="3">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Type
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Description
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+BGN
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Bandgap narrowing
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+SRH
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Shockley-Reed-Hall recombination
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ConcTau
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Concentration-dependent SRH lifetimes
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Auger
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Auger recombination
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Avalanche
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Local avalanche generation
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+TempMob
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Temperature-dependent mobility
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ConcMob
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Concentration-dependent mobility
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+FieldMob
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Lateral-field-dependent mobility
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+TransMob
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Transverse-field-dependent surface mobility
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+SurfMob
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Activate surface mobility model
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Examples
+\end_layout
+
+\begin_layout Standard
+Turn on bandgap narrowing, and all of the generation-recombination effects:
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+models bgn srh conctau auger aval
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Amend the first card by turning on lateral- and transverse-field-dependent
+ mobility in surface charge layers, and lateral-field-dependent mobility
+ in the bulk.
+ Also, this line turns avalanche generation modeling off.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+models surfmob transmob fieldmob ^aval
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+See also
+\end_layout
+
+\begin_layout Standard
+material, mobility
+\end_layout
+
+\begin_layout Subsection
+Bugs
+\end_layout
+
+\begin_layout Standard
+The local avalanche generation model for 2D devices does not compute the
+ necessary contributions to the device-level Jacobian matrix.
+ If this model is used, it may cause convergence difficulties and it will
+ cause AC analyses to produce incorrect results.
+\end_layout
+
+\begin_layout Section
+OPTIONS 
+\end_layout
+
+\begin_layout Standard
+Provide optional device-specific information
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+options [device-type] [initial-state] [dimensions]
+\end_layout
+
+\begin_layout Plain Layout
+
+    [measurement-temperature]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+DESCRIPTION 
+\end_layout
+
+\begin_layout Standard
+The options card functions as a catch-all for various information related
+ to the circuit-device interface.
+ The type of a device can be specified here, but will be defaulted if none
+ is given.
+ Device type is used primarily to determine how to limit the changes in
+ voltage between the terminals of a device.
+ It also helps determine what kind of boundary conditions are used as defaults
+ for the device electrodes.
+ 
+\end_layout
+
+\begin_layout Standard
+A previously calculated state, stored in the named initial-conditions file,
+ can be loaded at the beginning of an analysis.
+ If it is necessary for each instance of a numerical model to start in a
+ different state, then the unique flag can be used to generate unique filenames
+ for each instance by appending the instance name to the given filename.
+ This is the same method used by CIDER to generate unique filenames when
+ the states are originally saved.
+ If a particular state file does not fit.
+ this pattern, the filename can be entered directly on the instance line.
+ 
+\end_layout
+
+\begin_layout Standard
+Mask dimension defaults can be set so that device sizes can be specified
+ in terms of area or width.
+ Dimensions for the special lD BJT base contact can also be controlled.
+ The measurement temperature of material parameters, normally taken to be
+ the circuit default, can be overridden.
+\end_layout
+
+\begin_layout Subsection
+Parameters
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="17" columns="3">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Type
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Description
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Resistor
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Resistor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+: Capacitor
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Capacitor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+: Diode
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Diode
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+: Bipolar|BJT
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Bipolar transistor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+: MOSFET
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+MOS field-effect transistor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+: JFET
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Junction field-effect transistor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+: MESFET
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+MES field-effect transistor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+IC.File
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+String
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Initial-conditions filename
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Unique
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Append instance name to filename
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+DefA
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Default Mask Area, (m²)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+DefW
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Default Mask Width, (m)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+DefL
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Default Mask Length, (m)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Base.Area
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+lD BJT base area relative to emitter area
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Base.Length
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real lD BJT base contact length, (µm)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Base.Depth
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+lD BJT base contact depth, (µm)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+TNom
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Nominal measurement temperature, (°C)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Examples
+\end_layout
+
+\begin_layout Standard
+Normally, a 'numos' device model is used for MOSFET devices.
+ However, it can be changed into a bipolar-with-substrate-contact model,
+ by specifying a bipolar structure using the other cards, and indicating
+ the device-structure type as shown here.
+ The default length is set to 1.0 µm so that when mask area is specified
+ on the element line it can be devided by this default to obtain the device
+ width.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+options bipolar defl=1.0
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Specify that a 1D BJT has base area 1/10th that of the emitter, has an effective
+ depth of 0.2 µm and a length between the internal and external base contacts
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+options base.area=0.1 base.depth=0.2 base.len=1.5
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If a circuit contains two instances of a bipolar transistor model named
+ 'q1' and 'q2', the following line tells the simulator to look for initial
+ conditions in the 'OP1.q2', respectively.
+ The period in the middle of the names is added automatically:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+options unique ic.file="OP1"
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+See also
+\end_layout
+
+\begin_layout Standard
+numd, nbjt, numos
+\end_layout
+
+\begin_layout Section
+OUTPUT 
+\end_layout
+
+\begin_layout Standard
+Identify information to be printed or saved 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+output [debugging-flags] [general-info] [saved-solutions]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+DESCRIPTION 
+\end_layout
+
+\begin_layout Standard
+The output card is used to control the amount of information that is either
+ presented to or saved for the user.
+ Three types of information are available.
+ Debugging information is available as a means to monitor program execution.
+ This is useful during long simulations when one is unsure about whether
+ the program has become trapped at some stage of the simulation.
+ General information about a device such as material parameters and resource
+ usage can be obtained.
+ Finally, information about the internal and external states of a device
+ is available.
+ Since this data is best interpreted using a post-processor, a facility
+ is available for saving device solutions in auxiliary output files.
+ Solution filenames are automatically generated by the simulator.
+ If the named file already exists, the file will be overwritten.
+ A filename unique to a particular circuit or run can be generated by providing
+ a root filename.
+ This root name will be added onto the beginning of the automatically generated
+ name.
+ This feature can be used to store solutions in a directory other than the
+ current one by specifying the root filename as the path of the desired
+ directory.
+ Solutions are only saved for those devices that specify the ‘save’ parameter
+ on their instance lines.
+\end_layout
+
+\begin_layout Standard
+The various physical values that can be saved are named below.
+ By default, the following values are saved: the doping, the electron and
+ hole concentrations, the potential, the electric field, the electron and
+ hole current densities, and the displacement current density.
+ Values can be added to or deleted from this list by turning the appropriate
+ flag on or off.
+ For vector-valued quantities in two dimensions, both the X and Y components
+ are saved.
+ The vector magnitude can be obtained during post-processing.
+ 
+\end_layout
+
+\begin_layout Standard
+Saved solutions can be used in conjunction with the 
+\series bold
+options
+\series default
+ card and instance lines to reuse previously calculated solutions as initial
+ guesses for new solutions.For example, it is typical to initialize the device
+ to a known state prior to beginning any DC transfer curve or operating
+ point analysis.
+ This state is an ideal candidate to be saved for later use when it is known
+ that many analyses will be performed on a particular device structure.
+\end_layout
+
+\begin_layout Subsection
+Parameters
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="29" columns="3">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Type
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Description
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+All.Debug
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Debug all analyses
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+OP.Debug
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+.OP analyses
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+DC.Debug
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+.DC analyses
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+TRAN.Debug
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+.TRAN analyses
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+AC.Debug
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+.AC analyses
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PZ.Debug
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+.PZ analyses
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Material
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Physical material information
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Statistics | Resources
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Resource usage information
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+RootFile
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+String
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Root of output file names
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Psi
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Potential ( V )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Equ.Psi 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Equilibrium potential ( V )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Vac.Psi
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Vacuum potential ( V )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Doping
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Net doping ( cm³ )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+N.Conc
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Electron concentration ( cm³ )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+P.Conc
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Hole concentration ( cm³ )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PhiN
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Electron quasi-fermi potential ( V )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PhiP
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Hole quasi-fermi potential ( V )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PhiC
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Conduction band potential ( V )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PhiV
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Valence band potential ( V )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+E.Field
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Electric field ( V/cm )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+JC
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Conduction current density ( A/cm² )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+JD
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Displacement current density ( A/cm² )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+JN
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Electron current density ( A/cm² )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+JP
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Hole current density ( A/cm² )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+JT
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Total current density ( A/cm² )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Unet
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Net recombination ( 1/cm³ s )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+MuN
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Electron mobility (low-field) ( cm²/Vs ) 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+MuP
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Hole mobility (low-field) ( cm²/Vs )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Examples
+\end_layout
+
+\begin_layout Standard
+The following example activates all potentially valuable diagnostic output:
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+output all.debug mater stat
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Energy band diagrams generally contain the potential, the quasi-fermi levels,
+ the energies and the vacuum energy.
+ The following example enables saving of the r values needed to make energy
+ band diagrams: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+output phin phjp phic phiv vac.psi
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Sometimes it is desirable to save certain key solutions, and then reload
+ them subsequent simulations.
+ In such cases only the essential values ( 9,n, and p 1 saved.
+ This example turns off the nonessential default values (and indicates th
+ ones explicitly): 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+output psi n.conc p.conc ^e.f ^jn ^jp ^jd
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+SEE ALSO 
+\end_layout
+
+\begin_layout Standard
+options, numd, nbjt, numos 
+\end_layout
+
+\begin_layout Section
+TITLE
+\end_layout
+
+\begin_layout Standard
+Provide a label for this device’s output
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+title [text]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+DESCRIPTION 
+\end_layout
+
+\begin_layout Standard
+The title card provides a label for use as a heading in various output files.
+ The text can be any length, but titles that fit on a single line will produce
+ more aesthetically pleasing output.
+ 
+\end_layout
+
+\begin_layout Subsection
+EXAMPLES 
+\end_layout
+
+\begin_layout Standard
+Set the title for a minimum gate length NMOSFET in a 1.0µm BiCMOS proces
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+title L=1.0um NMOS Device, 1.0um BiCMOS Process
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+BUGS 
+\end_layout
+
+\begin_layout Standard
+The title is currently treated like a comment.
+ 
+\end_layout
+
+\begin_layout Section
+X.MESH, Y.MESH 
+\end_layout
+
+\begin_layout Standard
+Define locations of lines and nodes in a mesh 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+x.mesh position numbering-method [spacing-parameters]
+\end_layout
+
+\begin_layout Plain Layout
+
+y.mesh position numbering-method [spacing-parameters]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+DESCRIPTION 
+\end_layout
+
+\begin_layout Standard
+The domains of a device are discretized onto a rectangular finite-difference
+ mesh using x.mesh cards for 1D devices, or x.mesh and y.mesh cards for 2D
+ devices.
+ Both uniform and non-uniform meshes can be specified.
+ 
+\end_layout
+
+\begin_layout Standard
+A typical mesh for a 2D device is shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Typical-mesh-for"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/mesh-3a.gif
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Typical-mesh-for"
+
+\end_inset
+
+Typical mesh for 2D devices
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The mesh is divided into intervals by the
+\emph on
+ reference
+\emph default
+ lines.
+ The other lines in each interval are automatically generated by CIDER using
+ the mesh spacing parameters.
+ In general, each new mesh card adds one reference line and multiple automatic
+ lines to the mesh.
+ Conceptually, a 1D mesh is similar to a 2D mesh except that there are no
+ reference or automatic lines needed in the second dimension.
+ 
+\end_layout
+
+\begin_layout Standard
+The location of a reference line in the mesh must either be given explicitly
+ (using 
+\emph on
+Location
+\emph default
+) or defined implicitly relative to the location of the previous reference
+ line (by using 
+\emph on
+Width
+\emph default
+).
+ (If the first card in either direction is specified using 
+\emph on
+Width
+\emph default
+, an initial reference line is automatically generated at location 0.0.) The
+ line number of the reference line can be given explicitly, in which case
+ the automatic lines are evenly spaced within the interval, and the number
+ of lines is determined from the difference between the current line number
+ and that of the previous reference line.
+ However, if the interval width is given, then the line number is interpreted
+ directly as the number of additional lines to add to the mesh.
+\end_layout
+
+\begin_layout Standard
+For a nonuniformly spaced interval, the number of automatic lines has to
+ be determined using the mesh spacing parameters.
+ Nonuniform spacing is triggered by providing a desired ratio for the lengths
+ of the spaces between adjacent pairs of lines.
+ This ratio should always be greater than one, indicating the ratio of larger
+ spaces to smaller spaces.
+ In addition to the ratio, one or both of the space widths at the ends of
+ the interval must be provided.
+ If only one is given, it will be the smallest space and the largest space
+ will be at the opposite end of the interval.
+ If both are given, the largest space will be in the middle of the interval.
+ In certain cases it is desirable to limit the growth of space widths in
+ order to control the solution accuracy.
+ This can be accomplished by specifying a maximum space size, but this option
+ is only available when one of the two end lengths is given.
+ Note that once the number of new lines is determined using the desired
+ ratio, the actual spacing ratio may be adjusted so that the spaces exactly
+ fill the interval.
+ 
+\end_layout
+
+\begin_layout Subsection
+Parameters
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="8" columns="3">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Type
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Description
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Location
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Location of this mesh line, ( µm )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+:Width
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Width between this and previous mesh lines, ( µm ) 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Number | Node
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Integer
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Number of this mesh line
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+:Ratio
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Ratio of sizes of adjacent spaces
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+H.Start | H1 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Space size at start of interval, ( µm ) 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+H.End | H2 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Space size at end of interval, ( µm ) 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+H.Max | H3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Maximum space size inside interval, ( µm )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+EXAMPLES 
+\end_layout
+
+\begin_layout Standard
+A 50 node, uniform mesh for a 5 µm long semiconductor resistor can be specified
+ as:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+x.mesh loc=0.0 n=1
+\end_layout
+
+\begin_layout Plain Layout
+
+x.mesh loc=5.0 n=50
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+An accurate mesh for a 1D diode needs fine spacing near the junction.
+ In this example, the junction is assumed to be 0.75 µm deep.
+ The spacing near the diode ends is limited to a maximum of 0.1 µm: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+x.mesh w=0.75 h.e=0.001 h.m=0.l ratio=1.5
+\end_layout
+
+\begin_layout Plain Layout
+
+x.mesh w=2.25 h.s=0.001 h.m=0.l ratio=1.5 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The vertical mesh spacing of a MOSFET can generally be specified as uniform
+ through the gate oxide, very fine for the surface inversion layer, moderate
+ down to the so source/drain junction depth, and then increasing all the
+ way to the bulk contact: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+y.mesh loc=-0.04 node=1 
+\end_layout
+
+\begin_layout Plain Layout
+
+y.mesh loc=0.0 node=6 
+\end_layout
+
+\begin_layout Plain Layout
+
+y.mesh width=0.5 h.start=0.001 h.max=.05 ratio=2.0 
+\end_layout
+
+\begin_layout Plain Layout
+
+y.mesh width=2.5 h.start=0.05 ratio=2.0 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+SEE ALSO
+\end_layout
+
+\begin_layout Standard
+domain
+\end_layout
+
+\begin_layout Section
+NUMD 
+\end_layout
+
+\begin_layout Standard
+Diode / two-terminal numerical models and elements
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS Model:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MODEL model-name NUMD [level]
+\end_layout
+
+\begin_layout Plain Layout
+
++ ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS Element:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+DXXXXXXX nl n2 model-name [geometry] [temperature] [initial-conditions]
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS Output:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.SAVE [small-signal values]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+DESCRIPTION 
+\end_layout
+
+\begin_layout Standard
+NUMD is the name for a diode numerical model.
+ In addition, this same model can be used to simulate other two-terminal
+ structures such as semiconductor resistors and MOS capacitors.
+ See the 
+\series bold
+options
+\series default
+ card for more information on how to customize the device type.
+\end_layout
+
+\begin_layout Standard
+Both 1D and 2D devices are supported.
+ These correspond to the LEVEL=l and LEVEL=2 models, respectively.
+ If left unspecified, it is assumed that the device is one-dimensional.
+\end_layout
+
+\begin_layout Standard
+All numerical two-terminal element names begin with the letter ‘D.
+ The element name is then followed by the names of the positive (n1) and
+ negative (n2) nodes.
+ After this must come the name of the model used for the element.
+ The remaining information can come in any order.
+ The layout dimensions of an element are specified relative to the geometry
+ of a default device.
+ For 1D devices, the default device has an area of 1m², and for 2D devices,
+ the default device has a width of 1 m.
+ However, these defaults can be overridden on an 
+\series bold
+options
+\series default
+ card.
+ The operating temperature of a device can be set independently from that
+ of the rest of the circuit in order to simulate non-isothermal circuit
+ operation.
+ Finally, the name of a file containing an initial state for the device
+ can be specified.
+ Remember that if the filename contains capital letters, they must be protected
+ by surrounding the filename with double quotes.
+ Alternatively, the device can be placed in an OFF state (thermal equilibrium)
+ at the beginning of the analysis.
+ For more information on the use of initial conditions, see the NGSPICE
+ User’s Manual, chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Junction-Diodes"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+In addition to the element input parameters, there are output-only parameters
+ that can be shown using the NGSPICE 
+\family typewriter
+show
+\family default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Show*:-List-device"
+
+\end_inset
+
+) or captured using the 
+\family typewriter
+save/.SAVE (
+\family default
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Save*:-Save-a"
+
+\end_inset
+
+
+\family typewriter
+/
+\family default
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.SAVE-Lines"
+
+\end_inset
+
+
+\family typewriter
+)
+\family default
+ command.
+ These parameters are the elements of the indefinite conductance (G), capacitanc
+e (C), and admittance (Y) matrices where 
+\begin_inset Formula $Y=G+j\omega C$
+\end_inset
+
+.
+ By default, the parameters are computed at 1 Hz.
+ Each element is accessed using the name of the matrix (g, c or y) followed
+ by the node indices of the output terminal and the input terminal (e.g.
+ g11).
+ Beware that names are case-sensitive for 
+\family typewriter
+save/show
+\family default
+, so lower-case letters must be used.
+\end_layout
+
+\begin_layout Subsection
+Parameters
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="10" columns="3">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Type
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Description
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Level
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Integer
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Dimensionality of numerical model
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Area
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Multiplicative area factor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+W
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Multiplicative width factor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Temp
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Element operating temperature
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+IC.File
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+String
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Initial-conditions filename
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Off
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Device initially in OFF state
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+gIJ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Conductance element 
+\begin_inset Formula $G_{ij}$
+\end_inset
+
+, ( 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+cIJ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Capacitance element 
+\begin_inset Formula $C_{ij}$
+\end_inset
+
+, ( F ) 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+yIJ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Admittance element 
+\begin_inset Formula $Y_{ij}$
+\end_inset
+
+, ( 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+EXAMPLES 
+\end_layout
+
+\begin_layout Standard
+A one-dimensional numerical switching-diode element/model pair with an area
+ twice that of the default device (which has a size of l µm x 1 µm) can
+ be specified using: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+DSWITCH 1 2 M_SWITCH_DIODE AREA=2 
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL M_SWITCH_DIODE NUMD 
+\end_layout
+
+\begin_layout Plain Layout
+
++ options defa=1p ...
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
++ ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A two-dimensional two-terminal MOS capacitor with a width of 20 µm and an
+ initial condition of 3 V is created by: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+DMOSCAP 11 12 M_MOSCAP W=20um IC=3v 
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL M_MOSCAP NUMD LEVEL=2 
+\end_layout
+
+\begin_layout Plain Layout
+
++ options moscap defw=1m 
+\end_layout
+
+\begin_layout Plain Layout
+
++ ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The next example shows how both the width and area factors can be used to
+ create a power diode with area twice that of a 6µm-wide device (i.e.
+ a 12µm-wide device).
+ The device is assumed to be operating at a temperature of 100°C: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+D1 POSN NEGN POWERMOD AREA=2 W=6um TEMP=100.0 
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL POWERMOD NUMD LEVEL=2 
+\end_layout
+
+\begin_layout Plain Layout
+
++ ...
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This example saves all the small-signal parameters of the previous diode:
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.SAVE @d1[g11] @d1[g12] @d1[g21] @d1[g22] 
+\end_layout
+
+\begin_layout Plain Layout
+
+.SAVE @d1[c11] @d1[c12] @d1[c21] @d1[c22] 
+\end_layout
+
+\begin_layout Plain Layout
+
+.SAVE @d1[y11] @d1[y12] @d1[y21] @d1[y22] 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+SEE ALSO 
+\end_layout
+
+\begin_layout Standard
+options, output 
+\end_layout
+
+\begin_layout Subsection
+BUGS 
+\end_layout
+
+\begin_layout Standard
+Convergence problems may be experienced when simulating MOS capacitors due
+ to singularities in the current-continuity equations.
+ 
+\end_layout
+
+\begin_layout Section
+Examples
+\end_layout
+
+\begin_layout Standard
+The original 
+\begin_inset CommandInset href
+LatexCommand href
+name "Cider User's manual"
+target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1993/2382.html"
+
+\end_inset
+
+, in its Appendix A, lists a lot of examples, starting at page 226.
+ We do not reproduce these pages here, but ask you to refer to the original
+ document.
+ If you experience any difficulties downloading it, please send a note to
+ the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice users' mailing list"
+target "http://sourceforge.net/mailarchive/forum.php?forum_name=ngspice-users"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Part
