@@ -192,18 +192,6 @@ LINUX graphics interface chapt.
  19.2
 \end_layout
 
-\begin_layout Enumerate
-Complete the CIDER manual (chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cha:CIDER-User’s-Manual"
-
-\end_inset
-
-)
-\end_layout
-
 \begin_layout Subsection*
 \begin_inset Newpage newpage
 \end_inset
@@ -105359,11 +105347,1500 @@ BUGS
 \begin_layout Standard
 Convergence problems may be experienced when simulating MOS capacitors due
  to singularities in the current-continuity equations.
- 
 \end_layout
 
 \begin_layout Section
-Examples
+NBJT
+\end_layout
+
+\begin_layout Standard
+Bipolar / three-terminal numerical models and elements 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS Model:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MODEL model-name NBJT [level]
+\end_layout
+
+\begin_layout Plain Layout
+
++ ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS Element:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+QXXXXXXX nl n2 n3 model-name [geometry]
+\end_layout
+
+\begin_layout Plain Layout
+
++ [temperature] [initial-conditions] 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS Output:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.SAVE [small-signal values]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+DESCRIPTION
+\end_layout
+
+\begin_layout Standard
+NBJT is the name for a bipolar transistor numerical model.
+ In addition, the 2D model can be used to simulate other three-terminal
+ structures such as a JFET or MESFET.
+ However, the 1D model is customized with a special base contact, and cannot
+ be used for other purposes.
+ See the options card for more information on how to customize the device
+ type and setup the 1D base contact.
+ 
+\end_layout
+
+\begin_layout Standard
+Both 1”and 2D devices are supported.
+ These correspond to the LEVEL=l and models, respectively.
+ If left unspecified, it is assumed that the device is one-dimensional.
+\end_layout
+
+\begin_layout Standard
+All numerical three-terminal element names begin with the letter 'Q'.
+ If the device is a bipolar transistor, then the nodes are specified in
+ the order: collector (nl), base (n2), emitter (n3).
+ For a JFET or MESFET, the node order is: drain (n1), gate (n2), source
+ (n3).
+ After this must come the name of the model used for the element.
+ The remaining information can come in any order.
+ The layout dimensions of an element are specified relative to the geometry
+ of a default device.
+ For the 1D BJT, the default device has an area of lm², and for 2D devices,
+ the default device has a width of lm.
+ In addition, it is assumed that the default 1D BJT has a base contact with
+ area equal to the emitter area, length of 1µm and a depth automatically
+ determined from the device doping profile.
+ However, all these defaults can be overridden on an options card.
+ 
+\end_layout
+
+\begin_layout Standard
+The operating temperature of a device can be set independently from the
+ rest of that of the circuit in order to simulate non-isothermal circuit
+ operation.
+ Finally, the name of a file containing an initial state for the device
+ can be specified.
+ Remember that if the filename contains capital letters, they must be protected
+ by surrounding the filename with double quotes.
+ Alternatively, the device can be placed in an OFF state (thermal equilibrium)
+ at the beginning of the analysis.
+ For more information on the use of initial conditions, see the NGSPICE
+ User’s Manual.
+ 
+\end_layout
+
+\begin_layout Standard
+In addition to the element input parameters, there are output-only parameters
+ that can be shown using the SPICE showcommand or captured using the 
+\family typewriter
+save/.SAVE
+\family default
+ command.
+ These parameters are the elements of the indefinite conductance (G), capacitanc
+e (C), and admittance (Y) matrices where Y = G +jwC.
+ By default, the parameters are computed at 1Hz.
+ Each element is accessed using the name of the matrix (g, c or y) followed
+ by the node indices of the output terminal and the input terminal (e.g.
+ g11).
+ Beware that parameter names are case-sensitive for 
+\family typewriter
+save/show
+\family default
+, so lower-case letters must be used.
+ 
+\end_layout
+
+\begin_layout Subsection
+Parameters
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="10" columns="3">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Type
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Description
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Level
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Integer
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Dimensionality of numerical model
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Area
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Multiplicative area factor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+W
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Multiplicative width factor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Temp
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Element operating temperature
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+IC.File
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+String
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Initial-conditions filename
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Off
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Device initially in OFF state
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+gIJ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Conductance element 
+\begin_inset Formula $G_{ij}$
+\end_inset
+
+, ( 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+cIJ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Capacitance element 
+\begin_inset Formula $C_{ij}$
+\end_inset
+
+, ( F ) 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+yIJ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Admittance element 
+\begin_inset Formula $Y_{ij}$
+\end_inset
+
+, ( 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+EXAMPLES 
+\end_layout
+
+\begin_layout Standard
+A one-dimensional numerical bipolar transistor with an emitter stripe 4
+ times as wide as the default device is created using: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Q2 1 2 3 M_BJT AREA=4 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This example saves the output conductance (go), transconductance (gm) and
+ input conductance (gpi) of the previous transistor in that order:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.SAVE @q2[g11] @q2[g12] @q2[g22]  
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The second example is for a two-dimensional JFET with a width of 5pm and
+ initial conditions obtained from file "IC.jfet": 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+QJ1 11 12 13 M_JFET W=5um IC.FILE="IC.jfet"
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL M_JFET NBJT LEVEL=2
+\end_layout
+
+\begin_layout Plain Layout
+
++ options jfet
+\end_layout
+
+\begin_layout Plain Layout
+
++ ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A final example shows how to use symmetry to simulate half of a 2D BJT,
+ avoiding having the user double the area of each instance:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Q2 NC2 NB2 NE2 BJTMOD AREA=1
+\end_layout
+
+\begin_layout Plain Layout
+
+Q3 NC3 NB3 NE3 BJTMOD AREA=1
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL BJTMOD NBJT LEVEL=2
+\end_layout
+
+\begin_layout Plain Layout
+
++ options defw=2um
+\end_layout
+
+\begin_layout Plain Layout
+
++ * Define half of the device now
+\end_layout
+
+\begin_layout Plain Layout
+
++ ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+SEE ALSO 
+\end_layout
+
+\begin_layout Standard
+options, output 
+\end_layout
+
+\begin_layout Subsection
+BUGS 
+\end_layout
+
+\begin_layout Standard
+MESFETs cannot be simulated properly yet because Schottky contacts have
+ not been implemented.
+\end_layout
+
+\begin_layout Section
+NUMOS 
+\end_layout
+
+\begin_layout Standard
+MOSFET / four-terminal numerical models and elements
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS Model:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.MODEL model-name NUMOS [level]
+\end_layout
+
+\begin_layout Plain Layout
+
++ ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS Element:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+MXXXXXXX nl n2 n3 n4 model-name [geometry]
+\end_layout
+
+\begin_layout Plain Layout
+
++ [temperature] [initial-conditions] 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+SYNOPSIS Output:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.SAVE [small-signal values]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+DESCRIPTION
+\end_layout
+
+\begin_layout Standard
+NUMOS is the name for a MOSFET numerical model.
+ In addition, the 2D model can be used to simulate other four-terminal structure
+s such as integrated bipolar and JFET devices with substrate contacts.
+ However, silicon controlled rectifiers (SCRs) cannot be simulated because
+ of the snapback in the transfer characteristic.
+ See the 
+\series bold
+options
+\series default
+ card for more information on how to customize the device type.
+ The LEVEL parameter of two- and three-terminal devices is not needed, because
+ only 2D devices are supported.
+ However, it will accepted and ignored if provided.
+ 
+\end_layout
+
+\begin_layout Standard
+All numerical four-terminal element names begin with the letter ‘M’.
+ If the device is a MOSFET, or JFET with a bulk contact, then the nodes
+ are specified in the order: drain (n1), gate (n2), source (n3), bulk (n4).
+ If the device is a BJT, the node order is: collector (n1), base (n2), emitter
+ (n3), substrate (n4).
+ After this must come the name of the model 1used for the element.
+ The remaining information can come in any order.
+ The layout dimensions of an element are specified relative to the geometry
+ of a default device.
+ The default device has a width of lm.
+ However, this default can be overridden on an 
+\series bold
+options
+\series default
+ card.
+ In addition, the element line will accept a length parameter, L, but does
+ not use it in any calculations.
+ This is provided to enable somewhat greater compatibility between numerical
+ MOSFET models and the standard SPICE3 compact MOSFET models.
+ 
+\end_layout
+
+\begin_layout Standard
+The operating temperature of a device can be set independently from that
+ of the rest of the circuit in order to simulate non-isothermal circuit
+ operation.
+ Finally, the name of a file containing an initial state for the device
+ can be specified.
+ Remember that if the filename contains capital letters, they must be protected
+ by surrounding the filename with double quotes.
+ Alternatively, the device can be placed in an OFF state (thermal equilibrium)
+ at the beginning of the analysis.
+ For more information on the use of initial conditions, see the NGSPICE
+ User’s Manual.
+\end_layout
+
+\begin_layout Standard
+In addition to the element input parameters, there are output-only parameters
+ that can be shown using the SPICE 
+\family typewriter
+show
+\family default
+ command or captured using the 
+\family typewriter
+save/.SAVE
+\family default
+ command.
+\end_layout
+
+\begin_layout Standard
+These parameters are the elements of the indefinite conductance (G), capacitance
+ (C), and admittance (Y) matrices where Y = G+jwC.
+ By default, the parameters are computed at 1 Hz.
+ Each element is accessed using the name of the matrix (g, c or y) followed
+ by the node indices of the output terminal and the input terminal (e.g.
+ g11).
+ Beware that parameter names are case-sensitive for 
+\family typewriter
+save/show
+\family default
+, so lower-case letters must be used.
+\end_layout
+
+\begin_layout Subsection
+Parameters
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="11" columns="3">
+<features>
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<column alignment="center" valignment="top" width="0">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Name
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Type
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Description
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Level
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Integer
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Dimensionality of numerical model
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Area
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Multiplicative area factor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+W
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Multiplicative width factor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+L
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Unused length factor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Temp
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Element operating temperature
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+IC.File
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+String
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Initial-conditions filename
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Off
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Device initially in OFF state
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+gIJ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Conductance element 
+\begin_inset Formula $G_{ij}$
+\end_inset
+
+, ( 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+cIJ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Capacitance element 
+\begin_inset Formula $C_{ij}$
+\end_inset
+
+, ( F ) 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+yIJ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flag
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Admittance element 
+\begin_inset Formula $Y_{ij}$
+\end_inset
+
+, ( 
+\begin_inset Formula $\Omega$
+\end_inset
+
+ )
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+EXAMPLES 
+\end_layout
+
+\begin_layout Standard
+A numerical MOSFET with a gate width of 5µm and length of 1µm is described
+ below.
+ However, the model can only be used for lµm length devices, so the length
+ parameter is redundant.
+ The device is initially biased near its threshhold by taking an initialstate
+ from the file "NM1.vth".
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+M1 1 2 3 4 M_NMOS_1UM W=5um L=1um IC.FILE="NM1.vth"
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL MNMOS_1UM NUMOS 
+\end_layout
+
+\begin_layout Plain Layout
+
++ * Description of a lum device
+\end_layout
+
+\begin_layout Plain Layout
+
++ ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This example saves the definite admittance matrix of the previous MOSFET
+ where the source terminal (3) is used as the reference.
+ (The definite admittance matrix is formed by deleting the third row and
+ column from the indefinite admittance matrix.)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.SAVE @m1[y11] @m1[y12] @ml[y14] 
+\end_layout
+
+\begin_layout Plain Layout
+
+.SAVE @m1[y21] @m1[y22] @ml[y24] 
+\end_layout
+
+\begin_layout Plain Layout
+
+.SAVE @m1[y41] @m1[y42] @ml[y44]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Bipolar transistors are usually specified in terms of their area relative
+ to a unit device.
+ The following example creates a unit-sized device:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+MQ1 NC NB NE NS N_BJT
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL M_BJT NUMOS LEVEL=2 
+\end_layout
+
+\begin_layout Plain Layout
+
++ options bipolar defw=5um
+\end_layout
+
+\begin_layout Plain Layout
+
++ ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+SEE ALSO 
+\end_layout
+
+\begin_layout Standard
+options, output 
+\end_layout
+
+\begin_layout Section
+Cider examples
 \end_layout
 
 \begin_layout Standard
