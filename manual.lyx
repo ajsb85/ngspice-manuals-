@@ -57073,24 +57073,47 @@ how to generate noise from a transistor model
 application benefits and limits
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:.MEAS"
 
 \end_inset
 
-.MEAS: Measurements after Op, Ac and Transient Analysis
+Measurements after Op, Ac, and Transient Analysis
+\end_layout
+
+\begin_layout Subsection
+.meas(ure)
 \end_layout
 
 \begin_layout Standard
-The .meas or .measure statement is used to analyze the output data of a tran,
- ac, or dc simulation.
+The 
+\series bold
+.meas
+\series default
+ or 
+\series bold
+.measure
+\series default
+ statement (and its equivalent 
+\series bold
+meas
+\series default
+ command, see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Meas*:-Mesurements-on"
+
+\end_inset
+
+) are used to analyze the output data of a tran, ac, or dc simulation.
  The command is executed immediately after the simulation has finished.
  
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 batch versus interactive mode
 \end_layout
 
@@ -57244,7 +57267,7 @@ ngspice inputfile
  specified period and several other user defined values.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 General remarks
 \end_layout
 
@@ -57254,8 +57277,12 @@ The measure type
 {DC|AC|TRAN|SP
 \series default
 } depends on the data which are to be evaluated, either originating from
- a dc analysis, an ac analysis, a transient simulation or a spectrum from
- the 
+ a dc analysis, an ac analysis, a transient simulation.
+ 
+\series bold
+SP
+\series default
+ to analyse a spectrum from the 
 \family typewriter
 spec
 \family default
@@ -57263,7 +57290,18 @@ spec
 \family typewriter
 fft
 \family default
- commands.
+ commands is only available when executed in a 
+\family typewriter
+meas
+\family default
+ command, see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Meas*:-Mesurements-on"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -57391,13 +57429,7 @@ Be careful because not all of the .measure commands have been implemented
 \begin_layout Standard
 
 \series bold
-'out_variable=out_variable2' is missing for WHEN and FIND
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-'deriv' is missing
+'deriv' and 'error' is missing
 \end_layout
 
 \begin_layout Standard
@@ -57410,7 +57442,7 @@ Be careful because not all of the .measure commands have been implemented
 *
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Input
 \end_layout
 
@@ -57532,7 +57564,7 @@ After displaying the general syntax of the .measurement statement, some examples
  are posted, referring to the input file given above.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Trig Targ
 \end_layout
 
@@ -57716,8 +57748,9 @@ measures the time difference between the time point 1ms versus the time
  
 \end_layout
 
-\begin_layout Subsubsection
-Find When
+\begin_layout Subsection
+Find ...
+ When
 \end_layout
 
 \begin_layout Standard
@@ -57851,11 +57884,6 @@ Measure statement:
 \begin_layout Standard
 measures the time point when v(2) and v(1) are equal, v(2) rising for the
  last time.
-
-\series bold
- <-- FIXME: Not yet implemented!
-\series default
- 
 \end_layout
 
 \begin_layout Standard
@@ -57914,10 +57942,7 @@ Measure statement:
 
 \begin_layout Standard
 returns the dependent (y) variable drawn from v(2) at the time point when
- v(1) equals a value of -0.4, v(2) falling for the last time.
-
-\series bold
- <-- FIXME: Not yet implemented! 
+ v(1) equals a value of -0.4, v(1) falling for the last time.
 \end_layout
 
 \begin_layout Standard
@@ -57964,9 +57989,18 @@ status open
 \end_layout
 
 \begin_layout Standard
+Measure statement:
+\end_layout
 
-\series bold
-<-- FIXME: Not yet implemented! 
+\begin_layout Standard
+
+\family typewriter
+.measure tran yeval FIND v(2) WHEN v(1)=v(3) FALL=2
+\end_layout
+
+\begin_layout Standard
+returns the dependent (y) variable drawn from v(2) at the time point when
+ v(1) crosses v(3), v(1) falling for the second time.
 \end_layout
 
 \begin_layout Standard
@@ -58026,7 +58060,7 @@ returns the dependent (y) variable drawn from v(2) at the time point 2 ms
  (given by AT=time).
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 AVG|MIN|MAX|PP|RMS|MIN_AT|MAX_AT
 \end_layout
 
@@ -58132,7 +58166,7 @@ returns the average value of v(1) inside the time interval between 2 ms
  and 4 ms.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Integ
 \end_layout
 
@@ -58194,7 +58228,7 @@ returns the area under v(2) inside the time interval between 2 ms and 3
  ms.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 param
 \end_layout
 
@@ -58290,7 +58324,7 @@ reference "sub:Syntax-of-expressions"
  anything resulting from a simulation.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 par('expression')
 \end_layout
 
@@ -58384,7 +58418,7 @@ Measure statement:
 will return the product of the two voltages at time point 2.3 ms.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Deriv
 \end_layout
 
@@ -58479,7 +58513,7 @@ status open
  is not yet available.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 More examples
 \end_layout
 
@@ -67049,6 +67083,12 @@ Loads either binary or ascii format rawfile data from the files named.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Meas*:-Mesurements-on"
+
+\end_inset
+
 Meas*: Mesurements on simulation data
 \end_layout
 
@@ -67076,7 +67116,7 @@ status open
 
 \begin_layout Plain Layout
 
-MEAS {DC|AC|TRAN} result TRIG trig_variable VAL=val <TD=td> 
+MEAS {DC|AC|TRAN|SP} result TRIG trig_variable VAL=val <TD=td> 
 \end_layout
 
 \begin_layout Plain Layout
@@ -67114,16 +67154,12 @@ reference "sub:.MEAS"
 
  may be used here with the command 
 \family typewriter
-\series bold
 meas
 \family default
-\series default
  instead of 
 \family typewriter
-\series bold
 .meas(ure)
 \family default
-\series default
 .
  Using meas inside the .control ...
  .endc section offers additional features compared to the .meas use.
@@ -67146,6 +67182,19 @@ reference "sub:.MEAS"
 \end_inset
 
 .
+ The measurement type 
+\series bold
+SP
+\series default
+ is only available here, because a 
+\family typewriter
+fft
+\family default
+ command will prepare the data for 
+\series bold
+SP
+\series default
+ measurement.
 \end_layout
 
 \begin_layout Subsection
