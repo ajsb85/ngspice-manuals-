@@ -75163,6 +75163,168 @@ status open
 
 \end_layout
 
+\begin_layout Subsection
+Parameter sweep
+\end_layout
+
+\begin_layout Standard
+While there is no direct command to sweep a device parameter during simulation,
+ you may use a script to emulate such behaviour.
+ The example input file contains of an resistive divider with R1 and R2,
+ where R1 is swept from a start to a stop value inside of the control section,
+ using the 
+\family typewriter
+alter
+\family default
+ command (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Alter*:-Change-a"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Input file with parameter sweep 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+parameter sweep
+\end_layout
+
+\begin_layout Plain Layout
+
+* resistive divider, R1 swept from start_r to stop_r
+\end_layout
+
+\begin_layout Plain Layout
+
+VDD 1 0 DC 1
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 1 2 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 2 0 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+let start_r = 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+let stop_r = 10k
+\end_layout
+
+\begin_layout Plain Layout
+
+let delta_r = 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+let r_act = start_r
+\end_layout
+
+\begin_layout Plain Layout
+
+* loop
+\end_layout
+
+\begin_layout Plain Layout
+
+while r_act le stop_r
+\end_layout
+
+\begin_layout Plain Layout
+
+  alter r1 r_act
+\end_layout
+
+\begin_layout Plain Layout
+
+  op
+\end_layout
+
+\begin_layout Plain Layout
+
+  print v(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+  let r_act = r_act + delta_r
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -78615,7 +78777,14 @@ AC coupled transistor amplifier
 \end_layout
 
 \begin_layout Standard
-The circuit shown in Figure C.1 is a simple one-transistor amplifier.
+The circuit shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cap:Transistor-Amplifier-Simulation"
+
+\end_inset
+
+ is a simple one-transistor amplifier.
  The input signal is amplified with a gain of approximately -(Rc/Re) = -(3.9K/1K)
  = -3.9.
  The circuit description file for this example is shown below.
@@ -78892,7 +79061,14 @@ A Berkeley SPICE3 compatible circuit
 \family default
  requesting a total simulated time of 2ms with a maximum time-step of 10us.
  The remainder of the lines in the circuit description describe the circuit
- of Figure C.1.
+ of Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cap:Transistor-Amplifier-Simulation"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
