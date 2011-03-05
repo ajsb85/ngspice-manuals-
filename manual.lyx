@@ -86879,6 +86879,16 @@ Supply Ramping
 A supply ramping function is provided by the simulator as an option to a
  transient analysis to simulate the turn-on of power supplies to a board
  level circuit.
+ To enable this option, the compile time flag 
+\series bold
+XSPICE_EXP
+\series default
+ has to be set, e.g.
+ by adding 
+\family typewriter
+CFLAGS="-DXSPICE_EXP"
+\family default
+ to the ./configure command line.
  The supply ramping function linearly ramps the values of all independent
  sources and the capacitor and inductor code models (code model extension)
  with initial conditions toward their final value at a rate which you define.
