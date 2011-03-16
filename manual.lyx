@@ -69849,7 +69849,7 @@ MEAS {DC|AC|TRAN|SP} result TRIG trig_variable VAL=val <TD=td>
 \end_layout
 
 \begin_layout Standard
-All of the input forms found in 
+Most of the input forms found in 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.MEAS"
@@ -69899,6 +69899,83 @@ fft
 SP
 \series default
  measurement.
+\end_layout
+
+\begin_layout Standard
+Unfortunately 
+\series bold
+par('expression')
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:par('expression'):-Algebraic-expressions"
+
+\end_inset
+
+) will not work here, i.e.
+ inside the .control section.
+ You may use an expression by the 
+\series bold
+let
+\series default
+ command instead, giving 
+\family typewriter
+let vec_new = expression
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Replacement for par('expression') in meas inside the .control section
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+let vdiff = v(n1)-v(n0) 
+\end_layout
+
+\begin_layout Plain Layout
+
+meas tran vtest find vdiff at=0.04e-3 
+\end_layout
+
+\begin_layout Plain Layout
+
+*the following will not do here:
+\end_layout
+
+\begin_layout Plain Layout
+
+*meas tran vtest find par('v(n1)-v(n0)') at=0.04e-3
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
