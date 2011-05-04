@@ -36034,7 +36034,7 @@ Berkeley
 \begin_inset Text
 
 \begin_layout Plain Layout
-62
+61
 \end_layout
 
 \end_inset
@@ -36099,7 +36099,7 @@ Southampton
 \begin_inset Text
 
 \begin_layout Plain Layout
-64
+62
 \end_layout
 
 \end_inset
@@ -36108,16 +36108,7 @@ Southampton
 \begin_inset Text
 
 \begin_layout Plain Layout
-HISIM1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
+HiSIM_HV
 \end_layout
 
 \end_inset
@@ -36127,6 +36118,15 @@ HISIM1
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.2.1
 \end_layout
 
 \end_inset
@@ -36153,7 +36153,7 @@ Hiroshima
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+High Voltage Version for LDMOS
 \end_layout
 
 \end_inset
@@ -36164,7 +36164,7 @@ Hiroshima
 \begin_inset Text
 
 \begin_layout Plain Layout
-65
+64
 \end_layout
 
 \end_inset
@@ -36173,7 +36173,7 @@ Hiroshima
 \begin_inset Text
 
 \begin_layout Plain Layout
-HISIM1_HV
+HiSIM1
 \end_layout
 
 \end_inset
@@ -36191,7 +36191,7 @@ HISIM1_HV
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.2.1
+1.2.0
 \end_layout
 
 \end_inset
@@ -41407,12 +41407,38 @@ target "http://www-device.eecs.berkeley.edu/~bsimsoi/archive/bsimsoi4p31/BSIMSOI
 \end_layout
 
 \begin_layout Subsection
-SOI3 model (level 62)
+SOI3 model (level 61)
 \end_layout
 
 \begin_layout Standard
 see literature citation [18] for a description.
  
+\end_layout
+
+\begin_layout Subsection
+HiSIM models of the University of Hiroshima
+\end_layout
+
+\begin_layout Standard
+There are two model implementations available - see also 
+\begin_inset CommandInset href
+LatexCommand href
+name "HiSIM Research Center"
+target "http://www.hisim.hiroshima-u.ac.jp/"
+
+\end_inset
+
+:
+\end_layout
+
+\begin_layout Enumerate
+HiSIM1 model: Surface-Potential-Based MOSFET Model for Circuit Simulation
+ version 1.2.0 - level 64
+\end_layout
+
+\begin_layout Enumerate
+HiSIM_HV model: Surface-Potential-Based HV/LD-MOSFET Model for Circuit Simulatio
+n version 1.2.1 - level 62
 \end_layout
 
 \begin_layout Chapter
