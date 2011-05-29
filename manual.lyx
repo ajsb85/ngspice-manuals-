@@ -68,11 +68,11 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 22plus
+Version 23
 \begin_inset Newline newline
 \end_inset
 
-(This manual describes the actual CVS version)
+
 \end_layout
 
 \begin_layout Author
@@ -76682,8 +76682,13 @@ ngbehavior Sets the compatibility mode of ngspice.
 \family typewriter
 'all'
 \family default
- has to be defined in spinit and will allow hspice and pspice compatibility.
- This value may be set as a standard in the future.
+ has to be defined in spinit and will inprove compatibility to commercial
+ simulators.
+ Full compatibility is however 
+\series bold
+not
+\series default
+ the intension of ngspice! This value may be set as a standard in the future.
 \end_layout
 
 \begin_layout Description
