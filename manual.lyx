@@ -42522,7 +42522,10 @@ Example 1: - Specifies two differential voltage connections, one
 \end_layout
 
 \begin_layout LyX-Code
-  
+\begin_inset VSpace defskip
+\end_inset
+
+
 \end_layout
 
 \begin_layout LyX-Code
@@ -42530,6 +42533,9 @@ Example 1: - Specifies two differential voltage connections, one
 \end_layout
 
 \begin_layout LyX-Code
+\begin_inset VSpace bigskip
+\end_inset
+
 
 \end_layout
 
@@ -42546,7 +42552,10 @@ Example 2: - Specifies two single-ended connections to node 1 and
 \end_layout
 
 \begin_layout LyX-Code
-   
+\begin_inset VSpace defskip
+\end_inset
+
+
 \end_layout
 
 \begin_layout LyX-Code
@@ -42554,6 +42563,9 @@ Example 2: - Specifies two single-ended connections to node 1 and
 \end_layout
 
 \begin_layout LyX-Code
+\begin_inset VSpace bigskip
+\end_inset
+
 
 \end_layout
 
@@ -42566,6 +42578,9 @@ Example 3: - Identical to the previous example...parenthesis
 \end_layout
 
 \begin_layout LyX-Code
+\begin_inset VSpace defskip
+\end_inset
+
 
 \end_layout
 
@@ -42574,6 +42589,9 @@ Example 3: - Identical to the previous example...parenthesis
 \end_layout
 
 \begin_layout LyX-Code
+\begin_inset VSpace bigskip
+\end_inset
+
 
 \end_layout
 
@@ -42600,7 +42618,10 @@ Example 4: - Specifies that the node numbers are to be treated in the
 \end_layout
 
 \begin_layout LyX-Code
-  
+\begin_inset VSpace defskip
+\end_inset
+
+
 \end_layout
 
 \begin_layout LyX-Code
@@ -42608,6 +42629,9 @@ Example 4: - Specifies that the node numbers are to be treated in the
 \end_layout
 
 \begin_layout LyX-Code
+\begin_inset VSpace bigskip
+\end_inset
+
 
 \end_layout
 
@@ -49621,7 +49645,7 @@ Example SPICE Usage:
 \end_layout
 
 \begin_layout LyX-Code
-abridge1 7 2 dac1 
+abridge1 [7] [2] dac1 
 \end_layout
 
 \begin_layout LyX-Code
@@ -49868,7 +49892,7 @@ Example SPICE Usage:
 \end_layout
 
 \begin_layout LyX-Code
-abridge2 1 8 adc_buff 
+abridge2 [1] [8] adc_buff 
 \end_layout
 
 \begin_layout LyX-Code
@@ -53057,11 +53081,11 @@ Allowed_Types:      [d]                    [d]
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             yes                    yes 
+Vector:             no                     no 
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      [2 -]                  j 
+Vector_Bounds:      -                      -
 \end_layout
 
 \begin_layout LyX-Code
@@ -53479,11 +53503,11 @@ Allowed_Types:      [d]                    [d]
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             yes                    no 
+Vector:             no                     no 
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      [2 -]                  - 
+Vector_Bounds:      -                      - 
 \end_layout
 
 \begin_layout LyX-Code
