@@ -68,11 +68,11 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 23
+Version 23plus
 \begin_inset Newline newline
 \end_inset
 
-
+(reflects the actual source code on CVS)
 \end_layout
 
 \begin_layout Author
@@ -68913,7 +68913,7 @@ Delete the specified breakpoints and traces.
 \end_layout
 
 \begin_layout Subsection
-Destroy: Delete a data set
+Destroy: Delete an output data set
 \end_layout
 
 \begin_layout Standard
@@ -68954,7 +68954,8 @@ destroy [plotnames | all]
 \end_layout
 
 \begin_layout Standard
-Release the memory holding the data for the specified runs.
+Release the memory holding the output data (the given plot or all plots)
+ for the specified runs.
 \end_layout
 
 \begin_layout Subsection
