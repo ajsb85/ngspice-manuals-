@@ -44789,6 +44789,395 @@ a7 2 4 xfer_cntl1
 \end_layout
 
 \begin_layout Subsection
+Filesource
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:       cm_filesource
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:      filesource
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "File Source"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:             out
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:             out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:          v
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:         [v,vd,i,id]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:                yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:         [1 -]
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:          no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     timeoffset       timescale
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "time offset"    "timescale"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.0              1.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no               no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes              yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     timerelative     amplstep
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "relative time"  "step amplitude"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          boolean          boolean
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      FALSE            FALSE
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no               no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes              yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     amploffset       amplscale
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "ampl offset"    "amplscale"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      -                -
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             yes              yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      [1 -]            [1 -]
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes              yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     file
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "file name"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          string
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      "filesource.txt"
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Description
+Description: The File Source is similar to the Piece-Wise Linear Source,
+ except that the waveform data is read from a file instead of being taken
+ from parameter vectors.
+\begin_inset Newline newline
+\end_inset
+
+ The file format is line oriented ASCII.
+ # and ; are comment characters; all characters from a comment character
+ until the end of the line are ignored.
+\begin_inset Newline newline
+\end_inset
+
+Each line consists of two or more real values.
+ The first value is the time; subsequent values correspond to the outputs.
+ Values are separated by spaces.
+\begin_inset Newline newline
+\end_inset
+
+Time values are absolute and must be monotonically increasing, unless timerelati
+ve is set to TRUE, in which case the values specify the interval between
+ two samples and must be positive.
+ Waveforms may be scaled and shifted in the time dimension by setting timescale
+ and timeoffset.
+\begin_inset Newline newline
+\end_inset
+
+Amplitudes can also be scaled and shifted using amplscale and amploffset.
+ Amplitudes are normally interpolated between two samples, unless amplstep
+ is set to TRUE.
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage: 
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+a8 %vd([1 0 2 0]) filesrc
+\end_layout
+
+\begin_layout LyX-Code
+.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+.model filesrc filesource (file="sine.m" amploffset=[0 0] amplscale=[1 1]
+\end_layout
+
+\begin_layout LyX-Code
++                          timeoffset=0 timescale=1
+\end_layout
+
+\begin_layout LyX-Code
++                          timerelative=false amplstep=false)
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset VSpace 1cm
+\end_inset
+
+
+\end_layout
+
+\begin_layout LyX-Code
+Example input file:
+\end_layout
+
+\begin_layout LyX-Code
+# name: sine.m
+\end_layout
+
+\begin_layout LyX-Code
+# two output ports
+\end_layout
+
+\begin_layout LyX-Code
+# column 1: time
+\end_layout
+
+\begin_layout LyX-Code
+# columns 2, 3: values
+\end_layout
+
+\begin_layout LyX-Code
+ 0 0 1
+\end_layout
+
+\begin_layout LyX-Code
+ 3.90625e-09 0.02454122852291229 0.9996988186962042
+\end_layout
+
+\begin_layout LyX-Code
+ 7.8125e-09 0.04906767432741801 0.9987954562051724
+\end_layout
+
+\begin_layout LyX-Code
+ 1.171875e-08 0.07356456359966743 0.9972904566786902 
+\end_layout
+
+\begin_layout LyX-Code
+ ...
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Subsection
 Analog Switch
 \end_layout
 
@@ -65267,7 +65656,11 @@ BSIM3 version 3.3.0
 \series default
 , not in version 3.2.4 nor in any other BSIM3 model, in 
 \series bold
-BSIM4 version 4.6.5
+BSIM4 versions 4.6.5
+\series default
+ or 
+\series bold
+4.7
 \series default
 , not an any other BSIM4 model, and in B4SOI, version 4.3.1, not in any other
  SOI model.
@@ -65371,7 +65764,7 @@ reference "sub:BSIM3-model"
 \end_inset
 
 ), by placing this version number into your parameter files, BSIM4 (levels
- 14, 54) version 4.6.5 (
+ 14, 54) version 4.6.5 or 4.7 (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:BSIM4-model"
