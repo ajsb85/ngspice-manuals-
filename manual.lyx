@@ -65005,6 +65005,15 @@ If defined, will suppress memory resource info (probably obsolete, not used
  on Windows or where the /proc information system is available.) 
 \end_layout
 
+\begin_layout Description
+NGSPICE_INPUT_DIR default: undefined 
+\begin_inset Newline newline
+\end_inset
+
+If defined, using a valid directory name,, will add the given directory
+ to the search path when looking for input files (*.cir, *.inc, *.lib).
+\end_layout
+
 \begin_layout Subsection
 Common environment variables
 \end_layout
@@ -87297,7 +87306,7 @@ To determine the quiescent operating point of the circuit, the following
 \end_layout
 
 \begin_layout Standard
-A fourth analysis type supported by XSPICE is swept DC analysis.
+A fourth analysis type supported by ngspice is swept DC analysis.
  An example control statement for the analysis mode is
 \end_layout
 
@@ -87319,10 +87328,11 @@ Models and Subcircuits
 \begin_layout Standard
 The file discussed in the previous section illustrated the most basic syntax
  rules of a circuit description file.
- However, XSPICE (and other SPICE-based simulators) include many other features
- which allow for accurate modeling of semiconductor devices such as diodes
- and transistors and for grouping elements of a circuit into a macro or
- `subcircuit' description which can be reused throughout a circuit description.
+ However, ngspice (and other SPICE-based simulators) include many other
+ features which allow for accurate modeling of semiconductor devices such
+ as diodes and transistors and for grouping elements of a circuit into a
+ macro or `subcircuit' description which can be reused throughout a circuit
+ description.
  For instance, the file shown below is a representation of the schematic
  shown in Figure 
 \begin_inset CommandInset ref
@@ -88291,7 +88301,7 @@ reference "cap:Example-Circuit-2"
 \end_inset
 
  using the XSPICE gain block code model to substitute for the more complex
- and computationally expensive SPICE3 transistor model.
+ and computationally expensive ngspice transistor model.
  This example illustrates one way in which XSPICE code models can be used
  to raise the level of abstraction in circuit modeling to improve simulation
  speed.
@@ -88305,7 +88315,7 @@ reference "fig:Example-Circuit-C3"
 
 \end_inset
 
-, illustrates many of the more advanced features offered by: XSPICE.
+, illustrates many of the more advanced features offered by XSPICE.
  This circuit is a mixed-mode design incorporating digital data, analog
  data, and User-Defined Node data together in the same simulation.
  Some of the important features illustrated include:
@@ -88341,7 +88351,7 @@ Throughout these examples, we assume that ngspice with XSPICE option has
 
 \begin_layout Standard
 The examples also assume that you are running under LINUX and will use standard
- LINUXX commands such as 
+ LINUX commands such as 
 \begin_inset Quotes eld
 \end_inset
 
@@ -88380,8 +88390,14 @@ gain
 \end_layout
 
 \begin_layout Standard
-The circuit shown in Figure C.2 is an abstract model of the circuit shown
- in Figure C.1, constructed using the XSPICE code model "gain".
+The circuit, as has been shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cap:Example-Circuit-2"
+
+\end_inset
+
+, is extended here by using the XSPICE code model "gain".
  The ngspice circuit description for this circuit is shown below.
 \end_layout
 
@@ -88667,10 +88683,10 @@ reference "fig:Example-Circuit-C3"
 
  is designed to demonstrate several of the more advanced features of XSPICE.
  In this example, you will be introduced to the process of creating code
- models and linking them into a new version of the XSPICE simulator.
+ models and linking them into ngspice.
  You will also learn how to print and plot the results of event-driven analysis
  data.
- The XSPICE circuit description for this example is shown below.
+ The ngspice/XSPICE circuit description for this example is shown below.
 \end_layout
 
 \begin_layout Standard
@@ -88835,10 +88851,37 @@ adiv8 div8_out div4_out NULL NULL NULL div8_out dff
 .model dff d_dff 
 \end_layout
 
-\begin_layout Plain Layout
+\end_inset
 
-* 
+
 \end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example (continued):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
 
 \begin_layout Plain Layout
 
@@ -88912,55 +88955,13 @@ clpf lpf_out oa_minus 0.01uF
 
 \begin_layout Plain Layout
 
-* 
+***************************************
 \end_layout
 
 \begin_layout Plain Layout
 
-* 
+.subckt dig_filter filt_in clk filt_out
 \end_layout
-
-\begin_layout Plain Layout
-
-.subckt dig_filter filt_in clk filt_out 
-\end_layout
-
-\begin_layout Plain Layout
-
-* 
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-Example (continued):
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
 
 \begin_layout Plain Layout
 
@@ -89134,23 +89135,40 @@ az2b x2b clk filt_out zm1
 
 \begin_layout Plain Layout
 
-* 
-\end_layout
-
-\begin_layout Plain Layout
-
 .ends dig_filter 
 \end_layout
 
-\begin_layout Plain Layout
+\end_inset
 
-* 
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example (continued):
 \end_layout
 
 \begin_layout Plain Layout
-
-* 
-\end_layout
+\begin_inset listings
+inline false
+status open
 
 \begin_layout Plain Layout
 
