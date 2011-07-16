@@ -163,33 +163,19 @@ Review of chapt.
 \end_layout
 
 \begin_layout Enumerate
-describe .func
-\end_layout
-
-\begin_layout Enumerate
 hfet1,2, jfet2 model descriptions
 \end_layout
 
 \begin_layout Enumerate
 tclspice compilation chapt.
- 20.5
-\end_layout
-
-\begin_layout Enumerate
-more examples (chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:Example-Circuits"
+reference "sec:Compiling"
 
 \end_inset
 
-)
-\end_layout
 
-\begin_layout Enumerate
-LINUX graphics interface chapt.
- 19.2
 \end_layout
 
 \begin_layout Subsection*
@@ -65681,7 +65667,7 @@ BSIM4 versions 4.6.5
 \series bold
 4.7
 \series default
-, not an any other BSIM4 model, and in B4SOI, version 4.3.1, not in any other
+, not in any other BSIM4 model, and in B4SOI, version 4.3.1, not in any other
  SOI model.
  Older parameter files of version 4.6.x (x any number up to 5) are accepted,
  you have to check for compatibility.
@@ -70238,6 +70224,12 @@ reference "sub:.FOUR:-Fourier-Analysis"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Gnuplot:-Graphics-output"
+
+\end_inset
+
 Gnuplot: Graphics output via Gnuplot
 \end_layout
 
@@ -71553,6 +71545,12 @@ plot tran1.v(out25) tran1.v(out50) v(out25)  v(out50)
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Plot:-Plot-values"
+
+\end_inset
+
 Plot: Plot values on the display
 \end_layout
 
@@ -72065,6 +72063,12 @@ This command changes the dimensions of a vector or a set of vectors.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Resume*:-Continue-a"
+
+\end_inset
+
 Resume*: Continue a simulation after a stop
 \end_layout
 
@@ -74091,7 +74095,7 @@ For ngspice: read the ngspice input file
 \series bold
 infile
 \series default
-.
+, containing a circuit netlist.
  Ngnutmeg and ngspice commands may be included in the file, and must be
  enclosed between the lines 
 \family typewriter
@@ -79824,7 +79828,20 @@ The @@name[param] notation might not work with trace, iplot, etc.
 \end_layout
 
 \begin_layout Chapter
-Graphical User Interfaces
+Ngspice User Interfaces
+\end_layout
+
+\begin_layout Standard
+ngspice offers a variety of user interfaces.
+ For an overwiev (several screen shots) please have a look at the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice web page"
+target "http://sourceforge.net/project/screenshots.php?group_id=38962"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -79834,7 +79851,7 @@ name "sec:MS-Windows"
 
 \end_inset
 
-MS Windows
+MS Windows Graphical User Interface
 \end_layout
 
 \begin_layout Standard
@@ -80183,6 +80200,50 @@ Plotting with white background
 \end_layout
 
 \begin_layout Section
+MS Windows Console
+\end_layout
+
+\begin_layout Standard
+If the --with-windows flag for ./configure under MINGW is omitted or console_debu
+g or console_release is selected in the MS Visual Studio configuration manager,
+ then ngspice will compile without any internal graphical input or output
+ capability.
+ This may be useful if you apply ngspice in a pipe inside the MSYS window,
+ or use it being called from another program, and just generating output
+ files from a given input.
+ The 
+\family typewriter
+plot
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Plot:-Plot-values"
+
+\end_inset
+
+) command will not do and leads to an error message.
+\end_layout
+
+\begin_layout Standard
+You still may generate graphics output plots or prints by gnuplot (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Gnuplot:-Graphics-output"
+
+\end_inset
+
+) or selecting a suitable printing option (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Printing-options"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:LINUX"
@@ -80193,10 +80254,308 @@ LINUX
 \end_layout
 
 \begin_layout Standard
-to be written
+If ngspice is compiled with the --with-x flag for ./configure, the standard
+ user interface is a console for input and the X11 graphics system for output
+ with the interactive 
+\family typewriter
+plot
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Plot:-Plot-values"
+
+\end_inset
+
+) command.
+ For more sophisticated input user interfaces please have a look at chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Integration-with-CAD"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
+CygWin
+\end_layout
+
+\begin_layout Standard
+The CygWin interface is similar to the LINUX interface (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:LINUX"
+
+\end_inset
+
+), i.e.
+ console input and X11 graphics output.
+ To avoid the warning of a missing graphical user interface, you have to
+ start the X11 window manager by issuing the commands
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ export DISPLAY=:0.0
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ xwin -multiwindow -clipboard &
+\end_layout
+
+\begin_layout Standard
+inside of the CygWin window before starting ngspice.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Printing-options"
+
+\end_inset
+
+Postscript printing options
+\end_layout
+
+\begin_layout Standard
+This info is compiled from Roger L.
+ Traylor's 
+\begin_inset CommandInset href
+LatexCommand href
+name "web page"
+target "http://web.engr.oregonstate.edu/~traylor/ece391/ngspice_printing"
+
+\end_inset
+
+.
+ All the commands and variables you can set are described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+.
+ The corresponding input file for the examples given below is listed in
+ chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:AC-coupled-transistor"
+
+\end_inset
+
+.
+ Just add the .control section to this file and run in interactive mode by
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice xspice_c1_print.cir
+\end_layout
+
+\begin_layout Standard
+================================================================
+\end_layout
+
+\begin_layout Standard
+One way is to setup your printing like this:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.control
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set hcopydevtype=postscript
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+op
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+run
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+plot vcc coll emit
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+hardcopy temp.ps vcc coll emit
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.endc
+\end_layout
+
+\begin_layout Standard
+Then print the postscript file temp.ps to a postscript printer.
+\end_layout
+
+\begin_layout Standard
+================================================================
+\end_layout
+
+\begin_layout Standard
+You can add color traces to it if you wish:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.control
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set hcopydevtype=postscript
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+* allow color and set background color if set to value > 0
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set hcopypscolor=1
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+*color0 is background color
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+*color1 is the grid and text color
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+*colors 2-15 are for the vectors
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set color0=rgb:f/f/f
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set color1=rgb:0/0/0
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+op
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+run
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+hardcopy temp.ps vcc coll emit
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.endc
+\end_layout
+
+\begin_layout Standard
+Then print the postscript file temp.ps to a postscript printer.
+\end_layout
+
+\begin_layout Standard
+================================================================
+\end_layout
+
+\begin_layout Standard
+You can also direct your output directly to a designated printer (not available
+ in MS Windows):
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.control
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set hcopydevtype=postscript
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+*send output to the printer kec3112-clr 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set hcopydev=kec3112-clr
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+hardcopy out.tmp vcc coll emit
+\end_layout
+
+\begin_layout Standard
+=================================================================
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Integration-with-CAD"
+
+\end_inset
+
 Integration with CAD software and 
 \begin_inset Quotes eld
 \end_inset
@@ -82537,6 +82896,12 @@ bltupdate .chart element create a0 -color red -xdata stime -ydata a0
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Compiling"
+
+\end_inset
+
 Compiling
 \end_layout
 
@@ -82654,6 +83019,12 @@ classical
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:AC-coupled-transistor"
+
+\end_inset
+
 AC coupled transistor amplifier
 \end_layout
 
@@ -82829,7 +83200,7 @@ xspice_c1.cir
 \end_layout
 
 \begin_layout LyX-Code
-$ cp /examples/xspice/xspice_c2.cir xspice_c1.cir
+$ cp /examples/xspice/xspice_c1.cir xspice_c1.cir
 \end_layout
 
 \begin_layout Standard
@@ -84567,8 +84938,8 @@ Using random param(eters)
 \end_layout
 
 \begin_layout Standard
-The ngspice frontend (with its 'numparam' parser) contains the .param command
- (see chapt.
+The ngspice frontend (with its 'numparam' parser) contains the .param (see
+ chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -84576,7 +84947,15 @@ reference "sub:.param-line"
 
 \end_inset
 
-).
+) and .func (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:func"
+
+\end_inset
+
+) commands.
  Among the built-in functions supported (see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -84819,6 +85198,10 @@ The frontend parser evaluates all
 \family typewriter
 .param
 \family default
+ or 
+\family typewriter
+.func
+\family default
  statements upon startup of ngspice, before the circuit is evaluated.
  The parameters aga, aga2, lim obtain their numerical values once.
  If the random function appears in a device card (e.g.
@@ -85027,9 +85410,16 @@ rgauss(a,b,c)
 Thus device and model parameters may obtain statistically distributed starting
  values.
  You simply set a model parameter not to a fixed numerical value, but insert
- a 'parameter' instead, which may consist of a token defined in a .param
- card, by calling .func or by using a built-in function, including the statistica
-l functions described above.
+ a 'parameter' instead, which may consist of a token defined in a 
+\family typewriter
+.param
+\family default
+ card, by calling 
+\family typewriter
+.func
+\family default
+ or by using a built-in function, including the statistical functions described
+ above.
  The parameter values will be evaluated once immediately after reading the
  input file.
  
@@ -85226,7 +85616,7 @@ reference "sec:SCRIPTS"
 \end_inset
 
 .
- All commands listes in chapter 
+ All commands listed in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Commands"
@@ -85273,7 +85663,14 @@ reference "sub:Alter*:-Change-a"
 \series bold
 altermod
 \series default
- commands, as shown in the next section 
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Altermod*:-Change-a"
+
+\end_inset
+
+) commands, as shown in the next section 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Monte-Carlo-Simulation"
@@ -85296,7 +85693,16 @@ reference "sub:Stop*:-Set-a"
 \series bold
 resume
 \series default
- commands, and in between device or model parameters may be changed as well.
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Resume*:-Continue-a"
+
+\end_inset
+
+) commands.
+ After stop you may change device or model parameters and then go on with
+ resume, continuing the simulation with the new paramater values.
 \end_layout
 
 \begin_layout Standard
@@ -85952,6 +86358,12 @@ For more details, please have a look at the strongly commented input file
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Data-evaluation-with"
+
+\end_inset
+
 Data evaluation with Gnuplot
 \end_layout
 
