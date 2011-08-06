@@ -67152,6 +67152,27 @@ Phase of vector.
 \begin_inset Text
 
 \begin_layout Plain Layout
+cph(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Phase of vector.
+ Continuous values, no discontinuity at ±PI.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 j(vector)
 \end_layout
 
@@ -67622,7 +67643,7 @@ The length of vector.
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -67631,7 +67652,7 @@ interpolate(plot.vector)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -67639,30 +67660,6 @@ The result of interpolating the named vector onto the scale of the current
  plot.
  This function uses the variable polydegree to determine the degree of interpola
 tion.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-deriv(vector)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Calculates the derivative of the given vector.
- This uses numeric differentiation by interpolating a polynomial and may
- not produce satisfactory results (particularly with iterated differentiation).
- The implementation only calculates the derivative with respect to the real
- component of that vector's scale.
 \end_layout
 
 \end_inset
@@ -67677,7 +67674,7 @@ Calculates the derivative of the given vector.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="4" columns="2">
+<lyxtabular version="3" rows="5" columns="2">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -67696,6 +67693,30 @@ Name
 
 \begin_layout Plain Layout
 Function
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+deriv(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Calculates the derivative of the given vector.
+ This uses numeric differentiation by interpolating a polynomial and may
+ not produce satisfactory results (particularly with iterated differentiation).
+ The implementation only calculates the derivative with respect to the real
+ component of that vector's scale.
 \end_layout
 
 \end_inset
