@@ -70181,6 +70181,185 @@ Release the memory holding the output data (the given plot or all plots)
 \end_layout
 
 \begin_layout Subsection
+Devhelp: information on available devices
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+devhelp [[-csv] device_name [parameter]]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Devhelp command shows the user information about the devices available in
+ the simulator.
+ If called without arguments, it simply displays the list of available devices
+ in the simulator.
+ The name of the device is the name used inside the simulator to access
+ that device.
+ If the user specifies a device name, then all the parameters of that device
+ (model and instance parameters) will be printed.
+ Parameter description includes the internal ID of the parameter (id#),
+ the name used in the model card or on the instance line (Name), the direction
+ (Dir) and the description of the parameter (Description).
+ All the fields are self-explanatory, except the 
+\begin_inset Quotes eld
+\end_inset
+
+direction
+\begin_inset Quotes erd
+\end_inset
+
+.
+ Direction can be 
+\begin_inset Quotes eld
+\end_inset
+
+in
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+out
+\begin_inset Quotes erd
+\end_inset
+
+ or 
+\begin_inset Quotes eld
+\end_inset
+
+inout
+\begin_inset Quotes erd
+\end_inset
+
+ and corresponds to a 
+\begin_inset Quotes eld
+\end_inset
+
+write-only
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+read-only
+\begin_inset Quotes erd
+\end_inset
+
+ or a 
+\begin_inset Quotes eld
+\end_inset
+
+read/write
+\begin_inset Quotes erd
+\end_inset
+
+ parameter.
+ Read-only parameters can be read but not set, write only can be set but
+ not read and read/write can be both set and read by the user.
+ 
+\end_layout
+
+\begin_layout Standard
+The 
+\begin_inset Quotes eld
+\end_inset
+
+-csv
+\begin_inset Quotes erd
+\end_inset
+
+ option prints the fields separated by a comma, for direct import into a
+ spreadsheet.
+ This option is used to generate the simulator documentation.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+devhelp 
+\end_layout
+
+\begin_layout Plain Layout
+
+devhelp resistor 
+\end_layout
+
+\begin_layout Plain Layout
+
+devhelp capacitor ic
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 Diff: Compare vectors
 \end_layout
 
@@ -71046,6 +71225,53 @@ plot5
 \family default
 \series default
 , and can be printed by either the plot(1) program or lpr with the -g flag.
+\end_layout
+
+\begin_layout Subsection
+Inventory: Print circuit inventory
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+inventory
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This commands accepts no argument and simply prints the number of instances
+ of a particular device in a loaded netlist.
 \end_layout
 
 \begin_layout Subsection
