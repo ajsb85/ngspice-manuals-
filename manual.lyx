@@ -61204,7 +61204,7 @@ status open
 
 \begin_layout Plain Layout
 
-.pss gfreq tstab oscnob psspoints harms <uic> sciter steadycoeff
+.pss gfreq tstab oscnob psspoints harms sciter steadycoeff <uic>
 \end_layout
 
 \end_inset
@@ -61223,17 +61223,17 @@ status open
 
 \begin_layout Plain Layout
 
-.pss 150 200e-3 2 1024 11 uic 50 5e-3
+.pss 150 200e-3 2 1024 11 50 5e-3 uic
 \end_layout
 
 \begin_layout Plain Layout
 
-.pss 624e6 1u v_plus 1024 10 uic 150 5e-3
+.pss 624e6 1u v_plus 1024 10 150 5e-3 uic
 \end_layout
 
 \begin_layout Plain Layout
 
-.pss 624e6 500n bout 1024 10 uic 100 5e-3
+.pss 624e6 500n bout 1024 10 100 5e-3 uic
 \end_layout
 
 \end_inset
@@ -61352,41 +61352,6 @@ harms
 
 \family typewriter
 \series bold
-uic
-\family default
-\series default
- (use initial conditions) is an optional keyword which indicates that the
- user does not want ngspice to solve for the quiescent operating point before
- beginning the transient analysis.
- If this keyword is specified, ngspice uses the values specified using IC=...
- on the various elements as the initial transient condition and proceeds
- with the analysis.
- If the 
-\family typewriter
-.ic
-\family default
- control line has been specified, then the node voltages on the 
-\family typewriter
-.ic
-\family default
- line are used to compute the initial conditions for the devices.
- Look at the description on the 
-\family typewriter
-.ic
-\family default
- control line for its interpretation when 
-\family typewriter
-\series bold
-uic
-\family default
-\series default
- is not specified.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
 sciter
 \family default
 \series default
@@ -61419,6 +61384,41 @@ sciter
 \series default
  number.
  Default is 1e-3.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+uic
+\family default
+\series default
+ (use initial conditions) is an optional keyword which indicates that the
+ user does not want ngspice to solve for the quiescent operating point before
+ beginning the transient analysis.
+ If this keyword is specified, ngspice uses the values specified using IC=...
+ on the various elements as the initial transient condition and proceeds
+ with the analysis.
+ If the 
+\family typewriter
+.ic
+\family default
+ control line has been specified, then the node voltages on the 
+\family typewriter
+.ic
+\family default
+ line are used to compute the initial conditions for the devices.
+ Look at the description on the 
+\family typewriter
+.ic
+\family default
+ control line for its interpretation when 
+\family typewriter
+\series bold
+uic
+\family default
+\series default
+ is not specified.
 \end_layout
 
 \begin_layout Section
