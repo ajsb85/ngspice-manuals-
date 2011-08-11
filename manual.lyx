@@ -71164,8 +71164,8 @@ file.eps
  On Windows a gnuplot command console window is opened as well as the plot
  window.
  Of course you have to have gnuplot installed properly on your system.
- This option will work with Gnuplot version 4.2.6, but unfortunately not with
- version 4.4 (as of March 2010).
+ This option will work with Gnuplot version 4.2.6, not with version 4.4, but
+ again with 4.5 (as of August 2011).
 \end_layout
 
 \begin_layout Subsection
@@ -81286,7 +81286,14 @@ reference "sub:Gnuplot:-Graphics-output"
 
 \end_inset
 
-) or selecting a suitable printing option (
+), if installed properly (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Gnuplot"
+
+\end_inset
+
+), or by selecting a suitable printing option (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Printing-options"
@@ -81600,6 +81607,39 @@ hardcopy out.tmp vcc coll emit
 
 \begin_layout Standard
 =================================================================
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Gnuplot"
+
+\end_inset
+
+Gnuplot
+\end_layout
+
+\begin_layout Standard
+Install GnuPlot (on LINUX available from the distribution, on Windows available
+ 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://www.tatsuromatsuoka.com/gnuplot/Eng/winbin/"
+
+\end_inset
+
+).
+ On Windows expand the zip file to a directory of your choice, add the path
+ <any dirctory>/gnuplot/bin to the PATH variable, and go...
+ The command to invoke Gnuplot (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Gnuplot:-Graphics-output"
+
+\end_inset
+
+) is limited however to x/y plots (no polar etc.).
 \end_layout
 
 \begin_layout Section
