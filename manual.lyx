@@ -9002,7 +9002,7 @@ status open
 
 \begin_layout Plain Layout
 
-@C1 15 5 cstd
+C1 15 5 cstd
 \end_layout
 
 \begin_layout Plain Layout
@@ -60227,10 +60227,6 @@ General form:
 \end_layout
 
 \begin_layout Plain Layout
-@example
-\end_layout
-
-\begin_layout Plain Layout
 \begin_inset listings
 inline false
 status open
@@ -60261,15 +60257,7 @@ status open
 \end_layout
 
 \begin_layout Plain Layout
-@end example
-\end_layout
-
-\begin_layout Plain Layout
 Examples:
-\end_layout
-
-\begin_layout Plain Layout
-@example
 \end_layout
 
 \begin_layout Plain Layout
@@ -60295,10 +60283,6 @@ status open
 \end_inset
 
 
-\end_layout
-
-\begin_layout Plain Layout
-@end example
 \end_layout
 
 \end_inset
@@ -63136,6 +63120,11 @@ status open
 .save @m1[id]
 \end_layout
 
+\begin_layout Plain Layout
+
+.save all @m2[vdsat]
+\end_layout
+
 \end_inset
 
 
@@ -63154,7 +63143,8 @@ The vectors listed on the .SAVE line are recorded in the rawfile for use
  If no .SAVE line is given, then the default set of vectors are saved (node
  voltages and voltage source branch currents).
  If .SAVE lines are given, only those vectors specified are saved.
- For more discussion on internal device data, see Appendix, chapt.
+ For more discussion on internal device data, e.g.
+ @m1[id], see Appendix, chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -63163,8 +63153,20 @@ reference "cha:Model-and-Device"
 \end_inset
 
 .
- See also the section on the interactive command interpreter for information
- on how to use the rawfile.
+ If you want to save internal data in addition to the default vector set,
+ add the parameter 
+\series bold
+all
+\series default
+ to the vectors to be saved.
+ See also the section on the interactive command interpreter (chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+) for information on how to use the rawfile.
 \end_layout
 
 \begin_layout Subsection
@@ -73676,6 +73678,64 @@ reference "sec:Expressions,-Functions,-and"
 \end_inset
 
 ).
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+save
+\family default
+ may store data from a device residing indside of a subcircuit:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Save internal parameters:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+save @m.xmos3.mn1[gm]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Please see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Model-and-Device"
+
+\end_inset
+
+ for an explanation of the syntax.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -112859,9 +112919,187 @@ Some variables are listed as both input and output, and their output simply
 \end_layout
 
 \begin_layout Standard
-Please note that these tables do not provide the detailed information available
- about the parameters provided in the section on each device and model,
- but are provided as a quick reference guide.
+If you want to access a device parameter of a device used inside of a subcircuit
+, you may use the syntax as shown below.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+@device_identifier.subcircuit_name.<subcircuit_name_nn>
+\end_layout
+
+\begin_layout Plain Layout
+
++.device_name[parameter]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example input file:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* transistor output characteristics 
+\end_layout
+
+\begin_layout Plain Layout
+
+* two nested subcircuits 
+\end_layout
+
+\begin_layout Plain Layout
+
+vdd d1 0 2.0 
+\end_layout
+
+\begin_layout Plain Layout
+
+vss vsss 0 0 
+\end_layout
+
+\begin_layout Plain Layout
+
+vsig g1 vsss 0
+\end_layout
+
+\begin_layout Plain Layout
+
+xmos1 d1 g1 vsss level1
+\end_layout
+
+\begin_layout Plain Layout
+
+.subckt level1 d3 g3 v3 
+\end_layout
+
+\begin_layout Plain Layout
+
+xmos2  d3 g3 v3 level2 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends
+\end_layout
+
+\begin_layout Plain Layout
+
+.subckt level2 d4 g4 v4 
+\end_layout
+
+\begin_layout Plain Layout
+
+m1 d4 g4 v4 v4 nmos w=1e-5 l=3.5e-007 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends
+\end_layout
+
+\begin_layout Plain Layout
+
+.dc vdd 0 5 0.1 vsig 0 5 1
+\end_layout
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+save all @m.xmos1.xmos2.m1[vdsat] 
+\end_layout
+
+\begin_layout Plain Layout
+
+run 
+\end_layout
+
+\begin_layout Plain Layout
+
+plot vss#branch   $ current measured at the top level
+\end_layout
+
+\begin_layout Plain Layout
+
+plot @m.xmos1.xmos2.m1[vdsat] 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL NMOS NMOS  LEVEL   = 8 
+\end_layout
+
+\begin_layout Plain Layout
+
++VERSION = 3.2.4  TNOM    = 27  TOX     = 7.4E-9
+\end_layout
+
+\begin_layout Plain Layout
+
+.end 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The device identifier is the first letter extracted from the device name,
+ e.g.
+ m for a MOS transistor.
+\end_layout
+
+\begin_layout Standard
+Please note that the parameter tables presented below do not provide the
+ detailed information available about the parameters provided in the section
+ on each device and model, but are provided as a quick reference guide.
 \end_layout
 
 \begin_layout Section
