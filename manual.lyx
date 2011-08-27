@@ -196,6 +196,18 @@ reference "sec:Compiling"
 
 \end_layout
 
+\begin_layout Enumerate
+Review of chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Creating-Code-Models"
+
+\end_inset
+
+ ff.
+\end_layout
+
 \begin_layout Subsection*
 \begin_inset Newpage newpage
 \end_inset
@@ -89949,7 +89961,33 @@ reference "cha:Code-Models-and"
 \end_layout
 
 \begin_layout Standard
-Cd to ng-spice-rework/src/xspice/icm/xtradev
+You should have downloaded ngspice, either the most recent distribution
+ or from the CVS sources, and compiled and installed it properly according
+ to your operating system and the instructions given in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Compilation-notes"
+
+\end_inset
+
+ of the Appendix, especially chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Compilation-using-an"
+
+\end_inset
+
+ (for LINUX users), or chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:How-to-make"
+
+\end_inset
+
+ for MINGW and MS Windows (MS Visual Studio will not do!) .
+ Then Cd into directory ng-spice-rework/src/xspice/icm/xtradev.
 \end_layout
 
 \begin_layout Standard
@@ -91949,6 +91987,12 @@ data.strength
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Creating-Code-Models"
+
+\end_inset
+
 Creating Code Models 
 \end_layout
 
@@ -113955,7 +113999,8 @@ $ ./autogen.sh
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --enable-xspice --enable-cider --disable-debug --with-editline=yes
+$ ./configure --with-x --enable-xspice --enable-cider --disable-debug --with-read
+line=yes
 \end_layout
 
 \begin_layout Standard
@@ -114078,7 +114123,7 @@ Basic Install
 \end_layout
 
 \begin_layout Standard
-This covers installation from a tarball (for example ngspice-rework-22.tgz,
+This covers installation from a tarball (for example ngspice-rework-23.tgz,
  to be found at http://sourceforge.net/projects/ngspice/files/).
  After downloading the tar ball to a local directory unpack it using:
 \end_layout
@@ -114086,7 +114131,7 @@ This covers installation from a tarball (for example ngspice-rework-22.tgz,
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-rework-22.tgz 
+$ tar -zxvf ngspice-rework-23.tgz 
 \end_layout
 
 \begin_layout Standard
@@ -114101,13 +114146,8 @@ You should be able to do:
 \begin_layout Standard
 
 \family typewriter
-$ ./autogen.sh 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./configure 
+$ ./configure --with-x --enable-xspice --disable-debug --with-readline=yes
+ 
 \end_layout
 
 \begin_layout Standard
@@ -114997,7 +115037,13 @@ $ cd ng-spice-rework
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --with-windows 
+$ cd release
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ../configure --with-windows 
 \family default
 ...and other options
 \family typewriter
@@ -115049,6 +115095,23 @@ The useful options are:
 \end_layout
 
 \begin_layout Standard
+A complete ngspice (release version, no debug info, optimized executable)
+ may be made available just by
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cd ng-spice-rework
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./compile_min.sh
+\end_layout
+
+\begin_layout Standard
 However, to compile code extracted from the CVS repository the procedure
  is a little different, thus:
 \end_layout
@@ -115068,7 +115131,19 @@ $ ./autogen.sh
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --enable-maintainer-mode --with-windows
+$ mkdir release
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cd release 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ../configure --with-windows
 \family default
  ...and other options
 \family typewriter
@@ -115088,9 +115163,8 @@ $ make install
 \end_layout
 
 \begin_layout Standard
-You may use a user defined build tree for storing the object files, instead
- of putting them into the source tree, for example by creating both a release
- and a debug tree.
+The user defined build tree saves the object files, instead of putting them
+ into the source tree, in a release (and a debug) tree.
  Please see chapt.
  
 \begin_inset CommandInset ref
