@@ -89921,6 +89921,379 @@ r5 5 0 1k
 
 \end_layout
 
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:How-to-create"
+
+\end_inset
+
+How to create code models
+\end_layout
+
+\begin_layout Standard
+The following instruction to create an additional code model uses the ngspice
+ infrastructure and some 'intelligent' copy and paste.
+ As an example an extra code model d_xxor is created in the xtradev library,
+ reusing the existing d_xor model from the digital library.
+ The formerly advertized XSPICE Code Model Toolkit is not required to support
+ XSPICE integration into ngspice.
+ More detailed information will be made available in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Code-Models-and"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Cd to ng-spice-rework/src/xspice/icm/xtradev
+\end_layout
+
+\begin_layout Standard
+Create a new directory
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+mkdir d_xxor
+\end_layout
+
+\begin_layout Standard
+Copy the two files cfunc.mod and ifspec.ifs from ng-spice-rework/src/xspice/icm/di
+gital/d_xor to ng-spice-rework/src/xspice/icm/xtradev/d_xxor.
+\end_layout
+
+\begin_layout Standard
+Edit the new cfunc.mod: In lines 5, 28, 122, 138, 167, 178 replace the old
+ name (d_xor) by the new name d_xxor.
+\end_layout
+
+\begin_layout Standard
+Edit the new ifspec.ifs: In lines 16, 23, 24 replace cm_d_xor by cm_d_xxor
+ and d_xor by d_xxor.
+\end_layout
+
+\begin_layout Standard
+Make ngspice aware of the new code model by editing file
+\begin_inset Newline newline
+\end_inset
+
+ng-spice-rework/src/xspice/icm/xtradev/modpath.lst:
+\end_layout
+
+\begin_layout Standard
+Add a line with the new model name d_xxor.
+\end_layout
+
+\begin_layout Standard
+Redo ngspice by entering directory ng-spice-rework/release, and issuing
+ the commands:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+make
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+sudo make install
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+And that's it!
+\series default
+ In ng-spice-rework/release/src/xspice/icm/xtradev/ you now will find cfunc.c
+ and ifspec.c and the corresponding object files.
+ The new code model d_xxor resides in xtradev.cm, and is availble after ngspice
+ is started.
+ As a test example you may edit 
+\begin_inset Newline newline
+\end_inset
+
+ng-spice-rework/src/xspice/examples/digital_models1.deck, and change line
+ 60 to the new model:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.model d_xor1 d_xxor (rise_delay=1.0e-6 fall_delay=2.0e-6 input_load=1.0e-12)
+\end_layout
+
+\begin_layout Standard
+The complete input file follows:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Code Model Test: new xxor
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+*** analysis type ***
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran .01s 4s
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+*** input sources ***
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+v2 200 0 DC PWL( (0 0.0) (2 0.0) (2.0000000001 1.0) (3 1.0) ) 
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+v1 100 0 DC PWL( (0 0.0) (1.0 0.0) (1.0000000001 1.0) (2 1.0) 
+\end_layout
+
+\begin_layout Plain Layout
+
++     (2.0000000001 0.0) (3 0.0) (3.0000000001 1.0) (4 1.0) )
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+*** resistors to ground ***
+\end_layout
+
+\begin_layout Plain Layout
+
+r1 100 0 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+r2 200 0 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+*** adc_bridge blocks ***
+\end_layout
+
+\begin_layout Plain Layout
+
+aconverter [200 100] [2 1] adc_bridge1
+\end_layout
+
+\begin_layout Plain Layout
+
+.model adc_bridge1 adc_bridge (in_low=0.1 in_high=0.9 
+\end_layout
+
+\begin_layout Plain Layout
+
++                  rise_delay=1.0e-12 fall_delay=1.0e-12)
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+*** xor block ***
+\end_layout
+
+\begin_layout Plain Layout
+
+a7 [1 2] 70 d_xor1 
+\end_layout
+
+\begin_layout Plain Layout
+
+.model d_xor1 d_xxor (rise_delay=1.0e-6 fall_delay=2.0e-6
+\end_layout
+
+\begin_layout Plain Layout
+
++                    input_load=1.0e-12)
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+*** dac_bridge blocks ****
+\end_layout
+
+\begin_layout Plain Layout
+
+abridge1 [70] [out] dac1
+\end_layout
+
+\begin_layout Plain Layout
+
+.model dac1 dac_bridge(out_low = 0.7 out_high = 3.5
+\end_layout
+
+\begin_layout Plain Layout
+
++ out_undef = 2.2 input_load = 5.0e-12 t_rise = 50e-9
+\end_layout
+
+\begin_layout Plain Layout
+
++ t_fall = 20e-9)
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+*** simulation and plotting ***
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+plot allv
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Standard
+An anlag input, delivered by the pwl voltage sources, is transformed into
+ the digital domain by an adc_bridge, processed by the new code model d_xxor,
+ and then translated back into the analog domain.
+ 
+\end_layout
+
+\begin_layout Standard
+If you want to change the functionality of the new model, you have to edit
+ ifspec.ifs for the code model interface and cfunc.mod for the detailed functional
+ity of the new model.
+ Please see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Code-Models-and"
+
+\end_inset
+
+, especially chapters 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interface-Specification-File"
+
+\end_inset
+
+ ff.
+ for any details.
+\end_layout
+
 \begin_layout Chapter
 Example circuits
 \end_layout
@@ -90921,230 +91294,6 @@ The resulting analog waveform is then passed through an opamp-based lowpass
 \end_layout
 
 \begin_layout Subsection
-How to create code models
-\end_layout
-
-\begin_layout Standard
-The following instruction to create the missing code models is obsolete,
- because the code models used in the above example are part of ngspice.
- It may be instructive however to see how to create additional code models.
- More detailed information is available in chapter 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cha:Code-Models-and"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Standard
-The four additional code models (compared to original XSPICE) used in the
- circuit are:
-\end_layout
-
-\begin_layout Standard
-d_to_real, real_to_v, real_gain, real_delay.
-\end_layout
-
-\begin_layout Standard
-To construct these models, we will use the XSPICE Code Model Toolkit.
- However, to avoid typing in all of the model code, we will be copying files
- from the "examples" directory once the model directories have been created.
-\end_layout
-
-\begin_layout Standard
-First, create the code model "d_to_real".
- To do so, move into a directory under your user account and invoke the
- Code Model Toolkit's "mkmoddir" command:
-\end_layout
-
-\begin_layout LyX-Code
-$ mkmoddir d_to_real SPICE model name [d_to_real]: 
-\begin_inset Newline newline
-\end_inset
-
-        C function name [ucm_d_to_real]:
-\end_layout
-
-\begin_layout LyX-Code
-Model Directory "d_to_real" created.
- 
-\end_layout
-
-\begin_layout Standard
-Edit files "ifspec.ifs" and "cfunc.mod" to define your model.
- Then run "make" to preprocess and compile it.
-\end_layout
-
-\begin_layout Standard
-and press RETURN to accept the defaults when prompted for data.
- This creates a model directory named "d_to_real" and installs three files
- in it - a "Makefile", an Interface Specification File, and a Model Definition
- File.
-\end_layout
-
-\begin_layout Standard
-Now move into this new directory:
-\end_layout
-
-\begin_layout LyX-Code
-$ cd d_to_real 
-\end_layout
-
-\begin_layout Standard
-and examine the Interface Specification and Model Definition files (ifspec.ifs
- and cfunc.mod).
- As explained in Chapter 3 of this document, these files are used to specify
- the model's inputs, output, and parameters, and to code the models behavior
- in the C programming language with help from the Code Model Toolkit's "accessor
- macros" and function library.
-\end_layout
-
-\begin_layout Standard
-To save time in this example, we will copy these files from the directory
- /usr/local/xspice-1-0/lib/sim/examples/d.to.real.
-\end_layout
-
-\begin_layout LyX-Code
-$ cp /usr/local/xspice-1-0/lib/sim/examples/d.to.real/ifspec.ifs ifspec.ifs
- 
-\end_layout
-
-\begin_layout LyX-Code
-$ cp /usr/local/xspice-1-0/lib/sim/examples/d.to.real/cfunc.mod cfunc.mod
-\end_layout
-
-\begin_layout Standard
-You may wish to examine these files once you have copied them.
- When you are done, issue the UNIX "make" command to send them through the
- XSPICE Code Model Preprocessor utility ("cmpp") and then through the C
- compiler to create the necessary object files to be bound in with the simulator.
-\end_layout
-
-\begin_layout LyX-Code
-$ make 
-\end_layout
-
-\begin_layout LyX-Code
-/usr/local/xspice-1-0/bin/cmpp -ifs cc -g -I.
-\begin_inset Newline newline
-\end_inset
-
- -I/usr/local/xspice-1-0/include/sim -c ifspec.c
-\begin_inset Newline newline
-\end_inset
-
- /usr/local/xspice-1-0/bin/cmpp -mod cfunc.mod cc -g -I.
-\begin_inset Newline newline
-\end_inset
-
- -I/usr/local/xspice-1-0/include/sim -c cfunc.c
-\end_layout
-
-\begin_layout Standard
-Now move back up to the parent directory:
-\end_layout
-
-\begin_layout LyX-Code
-$ cd ..
- 
-\end_layout
-
-\begin_layout Standard
-and repeat this process for the three remaining code models required for
- the simulation (real_to_v, real_gain, and real_delay).
- Note that the process of compiling code models is automated by the XSPICE
- Code Model Toolkit and the associated UNIX "make" command.
- Once the interface specifications and model definitions for the models
- are developed, the process of compiling the models is reduced to three
- easy-to-remember steps:
-\end_layout
-
-\begin_layout Itemize
-Create the model with the "mkmoddir" command.
- 
-\end_layout
-
-\begin_layout Itemize
-Edit the template files "ifspec.ifs" and "cfunc.mod" to specify the model's
- interface and it's behavior.
-\end_layout
-
-\begin_layout Itemize
-Build the model by typing "make".
-\end_layout
-
-\begin_layout Standard
-The body of this document tells you how to go about designing and coding
- a model's interface and behavior.
- In addition, numerous examples can be found in the form of the models in
- the XSPICE code model library.
-\end_layout
-
-\begin_layout Standard
-Now that our models are ready, the remaining step is to link them with the
- ngspice "core" to create a new XSPICE executable.
- For this, we use the Code Model Toolkit's "mksimdir" command.
- Move to the directory in which all the models were created if you are not
- already there.
- Then enter the command:
-\end_layout
-
-\begin_layout LyX-Code
-$ mksimdir mysim 
-\end_layout
-
-\begin_layout Standard
-Simulator directory "mysim" created.
- Edit files "modpath.lst" and "udnpath.lst" to specify desired models and
- node types respectively.
- Then run "make" to build the simulator executable.
-\end_layout
-
-\begin_layout Standard
-When the operating system prompt returns, move into this new directory,
- and edit the file "modpath.lst".
- This file holds the pathnames to model directories containing models to
- be included in the simulator.
- The file initially includes all the models in the XSPICE Code Model Library.
- You may add and/or delete files from the list according to your anticipated
- needs.
- For this example, we will simply add the four models we have just compiled
- at the bottom of the file, with one pathname per line.
-\end_layout
-
-\begin_layout Standard
-Add the following lines at the bottom of the file:
-\end_layout
-
-\begin_layout LyX-Code
-../d_to_real 
-\end_layout
-
-\begin_layout LyX-Code
-../real_to_v 
-\end_layout
-
-\begin_layout LyX-Code
-../real_gain 
-\end_layout
-
-\begin_layout LyX-Code
-../real_delay
-\end_layout
-
-\begin_layout Standard
-Save this edited file, return to the operating system prompt, and enter
- the UNIX "make" command (Note: Making the simulator may take a couple of
- minutes depending on the number of models included).
-\end_layout
-
-\begin_layout LyX-Code
-$ make 
-\end_layout
-
-\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Running-example-C3"
@@ -91588,8 +91737,8 @@ Code Models and User-Defined Nodes
 \begin_layout Standard
 The following sections explain the steps required to create code models
  and User-Defined Nodes (UDNs) and link them into the simulator.
- The XSPICE simulator includes libraries of predefined models and node types
- that span the analog and digital domains.
+ The ngspsice simulator includes XSPICE libraries of predefined models and
+ node types that span the analog and digital domains.
  These have been detailed earlier in this document (see Sections 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91612,9 +91761,9 @@ reference "sec:XSPICE-Digital-Models"
 \end_inset
 
 ).
- However, the real power of the XSPICE simulator is in its support for extending
- these libraries with new models written by users.
- In order to provide this capability, XSPICE includes a 
+ However, the real power of the XSPICE is in its support for extending these
+ libraries with new models written by users.
+ The original manual here cited a XSPICE 
 \begin_inset Quotes eld
 \end_inset
 
@@ -91622,19 +91771,63 @@ Code Model Toolkit
 \begin_inset Quotes erd
 \end_inset
 
- that enables you to define new models and node data types to be passed
+ that enabled one to define new models and node data types to be passed
  between them.
- These models are handled by XSPICE in a manner analogous to its handling
- of SPICE devices and XSPICE Predefined Code Models.The basic steps required
- to create code models or User-Defined Nodes and link them into the XSPICE
- simulator are similar.
+ Whereas this Toolkit is still available in the original source code distributio
+n at the 
+\begin_inset CommandInset href
+LatexCommand href
+name "XSPICE web page"
+target "http://users.ece.gatech.edu/~mrichard/Xspice/"
+
+\end_inset
+
+, nobody has taken care since then to support this toolkit and especially
+ make these UNIX based tools available under modern OSs like LINUX or MS
+ Windows.
+ If somebody is interested in contributing this work, please let us (ngspice
+ maintainers) know.
+\end_layout
+
+\begin_layout Standard
+In the meantime: Why not make use of the exsisting XSPICE infrastructure
+ provided with ngspice to create new code models? With an 'intelligent'
+ copy and paste, and the many available code models serving as a guide you
+ will be quickly able to create your own models.
+ You have to have a compiler (gcc) available under LINUX, MS Windows (Cygwin,
+ MINGW), maybe also for other OSs, anyhow.
+ The slight disadvantage of this approach is that you have to recompile
+ the wole ngspice from time to time to get your code model integrated.
+ But on a modern machine this may take only a few minutes, especially under
+ LINUX.
+ The compilation procedures are described in detail in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Compilation-notes"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+These new code models are handled by ngspice in a manner analogous to its
+ handling of SPICE devices and XSPICE Predefined Code Models.
+ The basic steps required to create code models or User-Defined Nodes and
+ link them into ngspice are similar.
  They consist of 1) creating the code model or UserDefined Node (UDN) directory
  and its associated model or data files, and 2) creating a simulator directory
  (or returning to the existing simulator directory) and linking the new
- files into a new XSPICE simulator executable.
- Once the simulator executable has been created, instances of models, can
- be placed into any simulator deck that describes a circuit of interest
- and simulated along with all of the other components in that circuit.
+ files into a new (or existing) code model executable.
+ All code models reside in dynamically linkable libraries (*.cm), which in
+ fact are .so files under LINUX or dlls under MS Windows.
+ Currently we have 5 of them (analog.cm, digital.cm, spice2poly.cm, xtradev.cm,
+ xtraevt.cm).
+ Upon start up of ngspice they are dynamically linked into the simulator.
+ Once you have added your new code model into one of these libraries (or
+ have created a new library file my-own.cm), instances of the model can be
+ placed into any simulator deck that describes a circuit of interest and
+ simulated along with all of the other components in that circuit.
 \end_layout
 
 \begin_layout Section
@@ -91757,6 +91950,40 @@ data.strength
 
 \begin_layout Section
 Creating Code Models 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+The following text (chapters 26.2 til 26.4) is not yet up to date, as the
+ cited XSPICE Code Model Toolkit is not supported!
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Please see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:How-to-create"
+
+\end_inset
+
+ for details how to create the model directory structure, any details on
+ available functions for the new model are available in the following (chapters
+ 
+\series default
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interface-Specification-File"
+
+\end_inset
+
+
+\series bold
+ ff).
+ 
 \end_layout
 
 \begin_layout Standard
@@ -114706,6 +114933,12 @@ NGSPICE COMPILATION UNDER WINDOWS OS
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:How-to-make"
+
+\end_inset
+
 How to make ngspice with MINGW and MSYS 
 \end_layout
 
