@@ -69755,6 +69755,59 @@ cdump
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
+name "sub:Codemodel:-Load-an"
+
+\end_inset
+
+Codemodel: Load an XSPICE code model library
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+codemodel [directory]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Change the current working directory to directory, or to the user's home
+ directory if none is given.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
 name "sub:Compose:-Compose-a"
 
 \end_inset
@@ -88553,8 +88606,18 @@ reference "cha:Behavioral-Modeling"
 \end_inset
 
  for a decription of the library entries.
- Second, it provides a set of programming utilities to make it easy for
- you to create your own models by writing them in the C programming language.
+ Second, it adds a code model generator to ngspice which provides a set
+ of programming utilities to make it easy for you to create your own models
+ by writing them in the C programming language.
+\end_layout
+
+\begin_layout Standard
+The code models are generated upon compiling ngspice.
+ They are stored in shared libraries, which may be distributed idependently
+ from the ngspice sources.
+ Upon runtime ngspice will load the code model libraries and make the code
+ model instances available for simulation.
+ 
 \end_layout
 
 \begin_layout Section
@@ -88562,27 +88625,27 @@ XSPICE Top-Level Diagram
 \end_layout
 
 \begin_layout Standard
-A top-level diagram of the XSPICE system outlined in the paragraphs above
- is shown in Figure 
+A top-level diagram of the XSPICE system integrated into ngspice is shown
+ in Figure 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cap:XSPICE-Top-Level-Diagram"
+reference "cap:ngspice/XSPICE-Top-Level-Diagram"
 
 \end_inset
 
 .
  The XSPICE Simulator is made up of the NGSPICE core, the event-driven algorithm
-, circuit description syntax parser extensions, code model device routines,
- and the Nutmeg user interface.
- The former inter-process communications code used to integrate XSPICE with
- the ATESSE SI is no longer supported.
- The XSPICE Code Model Subsystem consists of the Code Model Toolkit, the
- Code Model Library, the Node Type Library, and interfaces to User-Defined
+, circuit description syntax parser extensions, a loading routine for code
+ models, and the Nutmeg user interface.
+ The XSPICE Code Model Subsystem consists of the Code Model Generator, 5
+ standard code model library sources with more than 40 code models, the
+ sources for Node Type Libraries, and all the interfaces to User-Defined
  Code Models and to User-Defined Node Types.
 \end_layout
 
 \begin_layout Standard
 \begin_inset Float figure
+placement h
 wide false
 sideways false
 status open
@@ -88603,11 +88666,11 @@ status open
 \begin_layout Plain Layout
 \begin_inset CommandInset label
 LatexCommand label
-name "cap:XSPICE-Top-Level-Diagram"
+name "cap:ngspice/XSPICE-Top-Level-Diagram"
 
 \end_inset
 
-XSPICE Top-Level Diagram
+ngspice/XSPICE Top-Level Diagram
 \end_layout
 
 \end_inset
@@ -89946,10 +90009,8 @@ How to create code models
 \begin_layout Standard
 The following instruction to create an additional code model uses the ngspice
  infrastructure and some 'intelligent' copy and paste.
- As an example an extra code model d_xxor is created in the xtradev library,
- reusing the existing d_xor model from the digital library.
- The formerly advertized XSPICE Code Model Toolkit is not required to support
- XSPICE integration into ngspice.
+ As an example an extra code model d_xxor is created in the xtradev shared
+ library, reusing the existing d_xor model from the digital library.
  More detailed information will be made available in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -89986,7 +90047,9 @@ reference "sub:How-to-make"
 
 \end_inset
 
- for MINGW and MS Windows (MS Visual Studio will not do!) .
+ for MINGW and MS Windows (MS Visual Studio will not do, because we not
+ yet have integrated the code model generator into this compiler! You may
+ however use all code models later with any ngspice executable.) .
  Then Cd into directory ng-spice-rework/src/xspice/icm/xtradev.
 \end_layout
 
@@ -90052,8 +90115,8 @@ And that's it!
 \series default
  In ng-spice-rework/release/src/xspice/icm/xtradev/ you now will find cfunc.c
  and ifspec.c and the corresponding object files.
- The new code model d_xxor resides in xtradev.cm, and is availble after ngspice
- is started.
+ The new code model d_xxor resides in the shared library xtradev.cm, and
+ is availble after ngspice is started.
  As a test example you may edit 
 \begin_inset Newline newline
 \end_inset
@@ -91779,9 +91842,10 @@ Code Models and User-Defined Nodes
 
 \begin_layout Standard
 The following sections explain the steps required to create code models
- and User-Defined Nodes (UDNs) and link them into the simulator.
- The ngspsice simulator includes XSPICE libraries of predefined models and
- node types that span the analog and digital domains.
+ and User-Defined Nodes (UDNs), store them in shared libraries and load
+ them into the simulator at runtime.
+ The ngspsice simulator already includes XSPICE libraries of predefined
+ models and node types that span the analog and digital domains.
  These have been detailed earlier in this document (see Sections 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91806,12 +91870,13 @@ reference "sec:XSPICE-Digital-Models"
 ).
  However, the real power of the XSPICE is in its support for extending these
  libraries with new models written by users.
- In fact adding code models to ngspice will not require the toolkit, the
- model definition plus some simple file operations are sufficient.
+ ngspice includes an XSPICE code model generator.
+ Adding code models to ngspice will require a model definition plus some
+ simple file operations, which are explained in this chapter.
 \end_layout
 
 \begin_layout Standard
-The original manual here cited a XSPICE 
+The original manual cited an XSPICE 
 \begin_inset Quotes eld
 \end_inset
 
@@ -91830,11 +91895,7 @@ target "http://users.ece.gatech.edu/~mrichard/Xspice/"
 
 \end_inset
 
-, nobody has taken care since then to support this toolkit and especially
- make these UNIX based tools available under modern OSs like LINUX or MS
- Windows.
- If somebody is interested in contributing this work, please let us (ngspice
- maintainers) know.
+, it is neither required nor supported any more.
  
 \end_layout
 
@@ -91856,20 +91917,40 @@ reference "cha:Compilation-notes"
 
 .
  Adding a code model may then require defining the functionality , interface,
- and eventually user defined nodes, compiling and linking to ngspice is
- only a simple 'make'.
+ and eventually user defined nodes.
+ Compiling into a shared library is only a simple 'make', loading the shared
+ lib(s) into ngspice is done by the ngspice command 
+\series bold
+codemodel
+\series default
+...
+ (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Codemodel:-Load-an"
+
+\end_inset
+
+).
+ This will allow you to either add some code model to an exsiting library,
+ or you may generate a new library with your own code models.
+ The latter is of interest if you want to distribute your code models independen
+tly from the ngspice sources or executables.
 \end_layout
 
 \begin_layout Standard
 These new code models are handled by ngspice in a manner analogous to its
- handling of SPICE devices and XSPICE Predefined Code Models.
- The basic steps required to create code models or User-Defined Nodes and
- link them into ngspice are similar.
+ treating of SPICE devices and XSPICE Predefined Code Models.
+ The basic steps required to create sources for new code models or User-Defined
+ Nodes, compile them and load them into ngspice are similar.
  They consist of 1) creating the code model or UserDefined Node (UDN) directory
- and its associated model or data files, and 2) inform ngspice about which
- code model or UDN directories have to be compiled and linked into ngspice.
- All code models finally reside in dynamically linkable libraries (*.cm),
- which in fact are .so files under LINUX or dlls under MS Windows.
+ and its associated model or data files, 2) inform ngspice about which code
+ model or UDN directories have to be compiled and linked into ngspice, 3)
+ compile them into a shared lib, and 4) load them into the ngspice simulator
+ upon runtime.
+ All code models finally reside in dynamically linkable shared libraries
+ (*.cm), which in fact are .so files under LINUX or dlls under MS Windows.
  Currently we have 5 of them (analog.cm, digital.cm, spice2poly.cm, xtradev.cm,
  xtraevt.cm).
  Upon start up of ngspice they are dynamically loaded into the simulator
@@ -91877,11 +91958,20 @@ These new code models are handled by ngspice in a manner analogous to its
 \series bold
 codemodel
 \series default
- command (see file .spinit).
+ command (which is located in file .spinit (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+) for the standard code models).
  Once you have added your new code model into one of these libraries (or
- have created a new library file my-own.cm), instances of the model can be
- placed into any simulator deck that describes a circuit of interest and
- simulated along with all of the other components in that circuit.
+ have created a new library file, e.g.
+ my-own.cm), instances of the model can be placed into any simulator deck
+ that describes a circuit of interest and simulated along with all of the
+ other components in that circuit.
 \end_layout
 
 \begin_layout Standard
