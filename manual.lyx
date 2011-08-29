@@ -197,15 +197,15 @@ reference "sec:Compiling"
 \end_layout
 
 \begin_layout Enumerate
-Review of chapt.
+Add chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:Creating-Code-Models"
+reference "sec:Adding-a-new"
 
 \end_inset
 
- ff.
+
 \end_layout
 
 \begin_layout Subsection*
@@ -69759,7 +69759,7 @@ name "sub:Codemodel:-Load-an"
 
 \end_inset
 
-Codemodel: Load an XSPICE code model library
+Codemodel*: Load an XSPICE code model library
 \end_layout
 
 \begin_layout Standard
@@ -69787,7 +69787,7 @@ status open
 
 \begin_layout Plain Layout
 
-codemodel [directory]
+codemodel [library file]
 \end_layout
 
 \end_inset
@@ -69801,8 +69801,11 @@ codemodel [directory]
 \end_layout
 
 \begin_layout Standard
-Change the current working directory to directory, or to the user's home
- directory if none is given.
+Load a XSPICE code model shared library file (e.g.
+ analog.cm ...).
+ Only available if ngspice is compiled with the XSPICE option (--enable-xspice)
+ or with the Windows executable distributed since ngspice21.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -91589,21 +91592,25 @@ To examine data such as the closely spaced events inside the subcircuit
 
 \begin_layout LyX-Code
 ngspice 4 -> eprint xfilter.x1a
+\begin_inset Newline newline
+\end_inset
+
+
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 **** Results Data ****
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Time or Step
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 xfilter.x1a
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 0.000000000e+000 0.000000e+000
 \begin_inset space \qquad{}
 \end_inset
@@ -91611,7 +91618,7 @@ xfilter.x1a
  1.010030000e-004 2.000000e+000
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 1.010040000e-004 2.562500e+000
 \begin_inset space \qquad{}
 \end_inset
@@ -91619,7 +91626,7 @@ xfilter.x1a
  1.210020000e-004 2.812500e+000
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 1.210030000e-004 4.253906e+000
 \begin_inset space \qquad{}
 \end_inset
@@ -91627,7 +91634,7 @@ xfilter.x1a
  1.410020000e-004 2.332031e+000
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 1.410030000e-004 3.283447e+000
 \begin_inset space \qquad{}
 \end_inset
@@ -91635,7 +91642,7 @@ xfilter.x1a
  1.610020000e-004 2.014893e+000
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 1.610030000e-004 1.469009e+000
 \begin_inset space \qquad{}
 \end_inset
@@ -91643,15 +91650,15 @@ xfilter.x1a
  1.810020000e-004 2.196854e+000
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 1.810030000e-004 1.176232e+000
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 ...
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 9.610030000e-004 3.006294e-001
 \begin_inset space \qquad{}
 \end_inset
@@ -91659,7 +91666,7 @@ xfilter.x1a
  9.810020000e-004 2.304755e+000
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 9.810030000e-004 9.506230e-001
 \begin_inset space \qquad{}
 \end_inset
@@ -91667,35 +91674,35 @@ xfilter.x1a
  9.810090000e-004 -3.049377e+000
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 9.810100000e-004 -4.174377e+000
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 **** Messages ****
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 **** Statistics ****
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Operating point analog/event alternations: 1
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Operating point load calls: 37
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Operating point event passes: 2
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Transient analysis load calls: 4299
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Transient analysis timestep backups: 87
 \end_layout
 
@@ -91730,69 +91737,73 @@ A similar output is obtained when printing the values of digital nodes.
 
 \begin_layout LyX-Code
 ngspice 5 -> eprint div8_out
+\begin_inset Newline newline
+\end_inset
+
+
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 **** Results Data ****
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Time or Step
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 div8_out
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 0.000000000e+000 1s
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 1.810070000e-004 0s
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 2.610070000e-004 1s
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 ...
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 9.010070000e-004 1s
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 9.810070000e-004 0s
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 **** Messages ****
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 **** Statistics ****
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Operating point analog/event alternations: 1
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Operating point load calls: 37
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Operating point event passes: 2
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Transient analysis load calls: 4299
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 Transient analysis timestep backups: 87
 \end_layout
 
@@ -92357,104 +92368,51 @@ int
 
  are also provided with the simulator.
  These were created using the User-Defined Node (UDN) creation facilities
- described below.
+ described below and may serve as a template for further node types.
 \end_layout
 
 \begin_layout Standard
 The first step in creating a new node type within XSPICE is to set up a
  node type directory along with the appropriate template files needed.
- After this, the UDN Definition File (cfunc.udn) is edited to provide the
- node-specific functions which will be needed to support code models using
- this node type.
-\end_layout
-
-\begin_layout Standard
-The first step in the process of producing a UDN type, that of creating
- the UDN directory and the associated template files, is handled automatically.
- You simply execute the 
-\begin_inset Quotes eld
-\end_inset
-
-mkudndir
-\begin_inset Quotes erd
-\end_inset
-
- command in a LINUX shell as follows:
+ 
 \end_layout
 
 \begin_layout LyX-Code
-mkudndir <directory name>
+
+\family typewriter
+cd ng-spice-rework/src/xspice/icm/xtraevt
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+mkdir 
+\family default
+<directory name>
 \end_layout
 
 \begin_layout Standard
-This command creates the named directory, a 
-\begin_inset Quotes eld
-\end_inset
-
-Makefile
-\begin_inset Quotes erd
-\end_inset
-
-, and the template file udnfunc.c.
- You may then edit the template file as described below.
- A complete list of the steps necessary to create a User-Defined Node type
- follows:
+<directory name> should be the name of the new type to be defined.
+ Copy file udnfunc.c from /icm/xtraevt/int into the new directory.
+ Edit this file according to the new type you want to create.
 \end_layout
 
-\begin_layout Enumerate
-In a LINUX shell, execute the command 
-\begin_inset Quotes eld
+\begin_layout Standard
+Notify ngspice about this new UDN directory by editing 
+\begin_inset Newline newline
 \end_inset
 
-mkudndir
-\begin_inset Quotes erd
-\end_inset
-
- to create a directory containing a 
-\begin_inset Quotes eld
-\end_inset
-
-Makefile
-\begin_inset Quotes erd
-\end_inset
-
- and a template for a udnfunc.c file.
-\end_layout
-
-\begin_layout Enumerate
-Move into the newly created directory using the LINUX command 
-\begin_inset Quotes eld
-\end_inset
-
-cd
-\begin_inset Quotes erd
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Enumerate
-Edit the udnfunc.c template file to code the required C functions (see Section
+ng-spice-rework/src/xspice/icm/xtraevt/udnpath.lst.
+ Add a new line containing <directory name>.
+ For compiling and linking see chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interface-Specification-File"
+reference "sec:Compiling-and-linking"
 
 \end_inset
 
- for details).
-\end_layout
-
-\begin_layout Enumerate
-Execute the LINUX command 
-\begin_inset Quotes eld
-\end_inset
-
-make
-\begin_inset Quotes erd
-\end_inset
-
- to preprocess and compile the node functions.
+.
 \end_layout
 
 \begin_layout Standard
@@ -92464,7 +92422,7 @@ The UDN Definition File contains a set of C language functions.
  Section 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interface-Specification-File"
+reference "sec:User-Defined-Node-Definition"
 
 \end_inset
 
@@ -92489,7 +92447,7 @@ name "sec:Compiling-and-linking"
 
 \end_inset
 
-Compiling and linking the new code model
+Compiling and loading the new code model
 \end_layout
 
 \begin_layout Standard
@@ -92517,6 +92475,37 @@ reference "sub:Compilation-using-an"
 \end_inset
 
 .
+ This procedure will install the code model libraries into a directory <prefix>/
+lib/spice/, e.g.
+ C:/Spice/lib/spice/ for standard Windows install or /usr/local/lib/spice/
+ for LINUX.
+\end_layout
+
+\begin_layout Standard
+Thus te code model libraries are not linked into ngspice at compile time,
+ by may be loaded at runtime using the codemodel command (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Codemodel:-Load-an"
+
+\end_inset
+
+).
+ This is done automatically for the predefined code model libraries upon
+ starting ngspice.
+ The appropriate commands are provides in the start up file spinit (see
+ chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+).
+ So if you have added a new code model inside of one of the existing libraries,
+ nothing has to be done, you will have immediate access to your new model.
 \end_layout
 
 \begin_layout Standard
@@ -92530,6 +92519,7 @@ If you have generated a new code model library, e.g.
 
 \begin_layout Standard
 to spinit.in in ng-spice-rework/src.
+ This will create a new spinit if ngspice is recompiled.
 \end_layout
 
 \begin_layout Standard
@@ -92543,6 +92533,8 @@ codemodel C:/Spice/lib/spice/new_lib.cm
 
 \begin_layout Standard
 (OS MS Windows) or the appropriate LINUX equivalent.
+ Upon starting ngspice, the new library will be loaded and you have access
+ to the new code model(s).
 \end_layout
 
 \begin_layout Section
@@ -98241,6 +98233,12 @@ cm_complex_div()
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:User-Defined-Node-Definition"
+
+\end_inset
+
 User-Defined Node Definition File
 \end_layout
 
