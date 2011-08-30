@@ -196,18 +196,6 @@ reference "sec:Compiling"
 
 \end_layout
 
-\begin_layout Enumerate
-Add chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Adding-a-new"
-
-\end_inset
-
-
-\end_layout
-
 \begin_layout Subsection*
 \begin_inset Newpage newpage
 \end_inset
@@ -69805,7 +69793,22 @@ Load a XSPICE code model shared library file (e.g.
  analog.cm ...).
  Only available if ngspice is compiled with the XSPICE option (--enable-xspice)
  or with the Windows executable distributed since ngspice21.
+ This command has to be called from spinit (see chapt.
  
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+) (or .spiceinit for personal code models, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -91986,7 +91989,8 @@ reference "sec:Standard-configuration-file"
 \end_layout
 
 \begin_layout Standard
-A quick entry to get a new code model is already presented in chapter 
+A quick entry to get a new code model has already been presented in chapter
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:How-to-create"
@@ -92293,14 +92297,6 @@ Creating User-Defined Nodes
 \end_layout
 
 \begin_layout Standard
-
-\series bold
-The following text is not yet up to date, as the cited XSPICE Code Model
- Toolkit is not supported, and the interface to ngspice is much easier to
- achieve!
-\end_layout
-
-\begin_layout Standard
 In addition to providing the capability of adding new models to the simulator,
  a facility exists which allows node types other than those found in standard
  SPICE to be created.
@@ -92440,6 +92436,52 @@ name "sec:Adding-a-new"
 Adding a new code model library
 \end_layout
 
+\begin_layout Standard
+A group of code models may be assembled into a library.
+ A new library is a means to distribute new code models, independenly from
+ the existing ones.
+ This is the way to generate a new code model library:
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+cd ng-spice-rework/src/xspice/icm/
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+mkdir 
+\family default
+<directory name>
+\end_layout
+
+\begin_layout Standard
+<directory name> is the name of the new library.
+ Copy empty files modpath.lst and udnpath.lst into this directory.
+\end_layout
+
+\begin_layout Standard
+Edit file ng-spice-rework/src/xspice/icm/GNUmakefile.in, add <directory name>
+ to the end of line 10, which starts with CMDIRS = ...
+ .
+\end_layout
+
+\begin_layout Standard
+That's all you have to do about a new library! Of course it is empty right
+ now, so you have to define at least one code model according to the procedure
+ described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Creating-Code-Models"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -92447,7 +92489,7 @@ name "sec:Compiling-and-linking"
 
 \end_inset
 
-Compiling and loading the new code model
+Compiling and loading the new code model (library)
 \end_layout
 
 \begin_layout Standard
@@ -92482,8 +92524,12 @@ lib/spice/, e.g.
 \end_layout
 
 \begin_layout Standard
-Thus te code model libraries are not linked into ngspice at compile time,
- by may be loaded at runtime using the codemodel command (see chapt.
+Thus the code model libraries are not linked into ngspice at compile time,
+ by may be loaded at runtime using the 
+\series bold
+codemodel
+\series default
+ command (see chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -92494,7 +92540,7 @@ reference "sub:Codemodel:-Load-an"
 ).
  This is done automatically for the predefined code model libraries upon
  starting ngspice.
- The appropriate commands are provides in the start up file spinit (see
+ The appropriate commands are provided in the start up file spinit (see
  chapt.
  
 \begin_inset CommandInset ref
@@ -92519,7 +92565,7 @@ If you have generated a new code model library, e.g.
 
 \begin_layout Standard
 to spinit.in in ng-spice-rework/src.
- This will create a new spinit if ngspice is recompiled.
+ This will create a new spinit if ngspice is recompiled from scratch.
 \end_layout
 
 \begin_layout Standard
@@ -92535,6 +92581,19 @@ codemodel C:/Spice/lib/spice/new_lib.cm
 (OS MS Windows) or the appropriate LINUX equivalent.
  Upon starting ngspice, the new library will be loaded and you have access
  to the new code model(s).
+ The 
+\series bold
+codemodel
+\series default
+ command has to be executed upon startup of ngspice, so that the model informati
+on is available as soon as the circuit is parsed.
+ Failing to do so will lead to an error message of a model missing.
+ So spinit (or .spiceinit for personal code model libraries) is the correct
+ place for 
+\series bold
+codemodel
+\series default
+.
 \end_layout
 
 \begin_layout Section
