@@ -233,7 +233,7 @@ The spice3f5 manual,
 \end_layout
 
 \begin_layout Enumerate
-the Xspice user's manual,
+the XSPICE user's manual,
 \end_layout
 
 \begin_layout Enumerate
@@ -818,7 +818,7 @@ GSS: GSS (now called GENIUS) TCAD is a 2D simulator developed independently
 \begin_layout Standard
 Ngspice supports mixed-signal simulation through the integration of XSPICE
  code into it.
- Xspice software, developed as an extension to Spice3C1 from GeorgiaTech,
+ XSPICE software, developed as an extension to Spice3C1 from GeorgiaTech,
  has been ported to ngspice to provide 
 \begin_inset Quotes eld
 \end_inset
@@ -1430,7 +1430,7 @@ PSS is a radio frequency periodical large-signal dedicated analysis.
  circuits, meaning that it is only able to predict fundamental frequency
  and amplitude (and also harmonics) for oscillators, VCOs, etc..
  The algorithm is based on a minimum search of the error vector taken as
- the difference of RHS vectors between two occurrences of estimated period.
+ the difference of RHS vectors between two occurrences of an estimated period.
  The convergence is reached when the mean of error vector decrease below
  a given threshold that can be set as a analysis parameter.
  Results of this analysis are the basis of every periodical large-signal
@@ -37078,8 +37078,8 @@ NGSPICE level 1, 2, 3 and 6 parameters
 <column alignment="center" valignment="top" width="30text%">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
-<row endhead="true" endfirsthead="true">
+<column alignment="center" valignment="top" width="0pt">
+<row endhead="true">
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
@@ -65314,7 +65314,7 @@ unset __flag
 \end_layout
 
 \begin_layout Standard
-spinit contains a script which is run upon startup of ngspice.
+spinit contains a script which is run upon start up of ngspice.
  You may find details of scripting in the next chapter.
  Aliases (name equivalences) are set.
  
@@ -65409,7 +65409,7 @@ spinit
 \family typewriter
 -n
 \family default
- is used upon ngspice startup, this file will be ignored.
+ is used upon ngspice start up, this file will be ignored.
 \end_layout
 
 \begin_layout Section
@@ -65568,8 +65568,8 @@ Ngspice started with batch option (-b) and rawfile output (-r rawfile) will
  store all simulation data immediately into the rawfile without keeping
  them in memory.
  Thus very large circuits may be simulated, the memory requested upon ngspice
- startup will depend on the circuit size, but will not increase during simulatio
-n.
+ start up will depend on the circuit size, but will not increase during
+ simulation.
 \end_layout
 
 \begin_layout Standard
@@ -73964,7 +73964,7 @@ set [word = value] ...
 \begin_layout Standard
 Set the value of word to be value, if it is present.
  You can set any word to be any value, numeric or string.
- If no value is given then the value is the boolean 'true'.
+ If no value is given then the value is the Boolean 'true'.
  If you enter a string containing spaces, you have to enclose it with double
  quotes.
 \end_layout
@@ -78948,7 +78948,7 @@ $?foo
 $#foo
 \family default
  evaluates to the number of elements in foo if it is a list, 1 if it is
- a number or string, and 0 if it is a boolean variable.
+ a number or string, and 0 if it is a Boolean variable.
 \end_layout
 
 \begin_layout Subsection
@@ -80255,7 +80255,7 @@ Parameter sweep
 
 \begin_layout Standard
 While there is no direct command to sweep a device parameter during simulation,
- you may use a script to emulate such behaviour.
+ you may use a script to emulate such behavior.
  The example input file contains of an resistive divider with R1 and R2,
  where R1 is swept from a start to a stop value inside of the control section,
  using the 
@@ -80935,12 +80935,6 @@ MISCELLANEOUS (old stuff, has to be checked for relevance)
 \end_layout
 
 \begin_layout Standard
-Ngnutmeg occasionally checks to see if it is getting close to running out
- of space, and warns the user if this is the case.
- (This is more likely to be useful with the ngspice front end.)
-\end_layout
-
-\begin_layout Standard
 C-shell type quoting with 
 \begin_inset Quotes eld
 \end_inset
@@ -81015,7 +81009,7 @@ Ngspice User Interfaces
 
 \begin_layout Standard
 ngspice offers a variety of user interfaces.
- For an overwiev (several screen shots) please have a look at the 
+ For an overview (several screen shots) please have a look at the 
 \begin_inset CommandInset href
 LatexCommand href
 name "ngspice web page"
@@ -81762,7 +81756,7 @@ target "http://www.tatsuromatsuoka.com/gnuplot/Eng/winbin/"
 
 ).
  On Windows expand the zip file to a directory of your choice, add the path
- <any dirctory>/gnuplot/bin to the PATH variable, and go...
+ <any directory>/gnuplot/bin to the PATH variable, and go...
  The command to invoke Gnuplot (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -81911,6 +81905,12 @@ target "http://geda.seul.org/wiki/geda:ngspice_and_gschem"
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:TCLspice"
+
+\end_inset
+
 TCLspice
 \end_layout
 
@@ -81918,14 +81918,14 @@ TCLspice
 Spice historically comes as a simulation engine with a Command Line Interface.
  Spice engine now can be used with friendly Graphical User Interfaces.
  Tclspice represent a third approach to interfacing ngspice simulation functiona
-lities.
+lity.
  Tclspice is nothing more than a new way of compiling and using spice source
  code Spice is no longer considered as a standalone program but as a library
  invoked by a TCL interpreter.
  It either permits direct simulation in a friendly TCL shell (this is quite
- analogous to the cli interface), or it permits the elaboration of more
- complex, more specific, or more user friendly simulation programs, by writing
- TCL scripts.
+ analogous to the command line interface of ngspice), or it permits the
+ elaboration of more complex, more specific, or more user friendly simulation
+ programs, by writing TCL scripts.
 \end_layout
 
 \begin_layout Section
@@ -81933,19 +81933,26 @@ tclspice framework
 \end_layout
 
 \begin_layout Standard
-The technical difference between the CLI interface and tclspice is that
- the CLI interface is compiled as a standalone program, whereas tclspice
- is a shared object.
- Tclspice is designed to work with tools that expands the capabilities of
- spice: TCL for the scripting and programming language interface and BLT
+The technical difference between the ngspice CLI interface and tclspice
+ is that the CLI interface is compiled as a standalone program, whereas
+ tclspice is a shared object.
+ Tclspice is designed to work with tools that expand the capabilities of
+ ngspice: TCL for the scripting and programming language interface and BLT
  for data processing and display.
- This two tools give tclspice all of its relevance, with the insurance the
- functionality is maintained by competent people.
+ This two tools give tclspice all of its relevance, with the insurance that
+ the functionality is maintained by competent people.
  
 \end_layout
 
 \begin_layout Standard
-Making tclspice produces two files: libspice.so and pkgIndex.tcl.
+Making tclspice (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Compiling"
+
+\end_inset
+
+) produces two files: libspice.so and pkgIndex.tcl.
  libspice.so is the executable binary that the TCL interpreter calls to handle
  spice commands.
  pkgIndex.tcl take place in the TCL directory tree, providing the spice package
@@ -81966,6 +81973,30 @@ BLT is a TCL package.
  It is quite well documented.
  It permits to handle mathematical vector data structure for calculus and
  display, in a Tk interpreter like wish.
+\end_layout
+
+\begin_layout Section
+tclspice documentation
+\end_layout
+
+\begin_layout Standard
+A detailed documentation on 
+\begin_inset CommandInset href
+LatexCommand href
+name "tclspice commands"
+target "http://tclspice.sourceforge.net/docs/tclspice_com.html"
+
+\end_inset
+
+ is available on the 
+\begin_inset CommandInset href
+LatexCommand href
+name "original tclspice web page"
+target "http://tclspice.sourceforge.net/"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -82954,6 +82985,12 @@ pack .checkvd
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Optimization-of-a"
+
+\end_inset
+
 Optimization of a linearization circuit for a Thermistor
 \end_layout
 
@@ -83067,7 +83104,7 @@ The simulation result remains in memory until the libspice library is unloaded
  Be aware of that.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 testbench3.tcl
 \end_layout
 
@@ -84164,8 +84201,56 @@ name "sec:Compiling"
 Compiling
 \end_layout
 
+\begin_layout Subsection
+LINUX
+\end_layout
+
 \begin_layout Standard
-TBW
+Get tcl8.4 from your distribution.
+ You will need the blt plotting package (compatible to the old tcl 8.4 only)
+ from 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://sourceforge.net/projects/blt/files/BLT/BLT%202.4z/"
+
+\end_inset
+
+.
+ See also the actual 
+\begin_inset CommandInset href
+LatexCommand href
+name "blt wiki"
+target "http://wiki.tcl.tk/199"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout LyX-Code
+./configure --with-tcl ..
+\end_layout
+
+\begin_layout LyX-Code
+make
+\end_layout
+
+\begin_layout LyX-Code
+sudo make install
+\end_layout
+
+\begin_layout Subsection
+MS Windows
+\end_layout
+
+\begin_layout Standard
+Can be done, but is tedious (Windows XP, 32 bit).
+ Not tested on Windows 7.
+\end_layout
+
+\begin_layout Standard
+T.b.d.
 \end_layout
 
 \begin_layout Chapter
@@ -86180,7 +86265,7 @@ To obtain circuits operating reliably under varying parameters, it might
  be necessary to simulate them taking certain parameter spreads into account.
  ngspice offers several methods supporting this task.
  A powerful random number generator is working in the background.
- Its seed value is derived from the process id upon startup of ngspice.
+ Its seed value is derived from the process id upon start-up of ngspice.
  If you need reproducible random numbers, you may start ngspice setting
  the command 
 \family typewriter
@@ -86470,14 +86555,14 @@ The frontend parser evaluates all
 \family typewriter
 .func
 \family default
- statements upon startup of ngspice, before the circuit is evaluated.
+ statements upon start-up of ngspice, before the circuit is evaluated.
  The parameters aga, aga2, lim obtain their numerical values once.
  If the random function appears in a device card (e.g.
  
 \family typewriter
 v11 11 0 'agauss(1,2,3)'
 \family default
-), a new randon number is generated.
+), a new random number is generated.
  
 \end_layout
 
@@ -86496,7 +86581,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Numparam random number example:
+Random number example using parameters:
 \end_layout
 
 \begin_layout Plain Layout
@@ -86768,7 +86853,7 @@ An example circuit, a Wien bridge oscillator from input file
 \family typewriter
 ttime
 \family default
- is devided into 100 equally spaced blocks.
+ is divided into 100 equally spaced blocks.
  Each block will get a new set of control voltages, e.g.
  
 \family typewriter
@@ -86878,7 +86963,7 @@ ngspice scripting language
 \end_layout
 
 \begin_layout Standard
-The ngspice scripting language is decribed in detail in chapter 
+The ngspice scripting language is described in detail in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:SCRIPTS"
@@ -86893,7 +86978,7 @@ reference "sec:Commands"
 
 \end_inset
 
- are available, as well as the built-in functions decribed in chapter 
+ are available, as well as the built-in functions decried in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Expressions,-Functions,-and"
@@ -86972,7 +87057,7 @@ reference "sub:Resume*:-Continue-a"
 
 ) commands.
  After stop you may change device or model parameters and then go on with
- resume, continuing the simulation with the new paramater values.
+ resume, continuing the simulation with the new parameter values.
 \end_layout
 
 \begin_layout Standard
@@ -87828,6 +87913,257 @@ This is just a simple example.
 \end_layout
 
 \begin_layout Chapter
+Circuit optimization with ngspice
+\end_layout
+
+\begin_layout Section
+Optimization of a circuit
+\end_layout
+
+\begin_layout Standard
+Your circuit design (analog, maybe mixed-signal) has already the best circuit
+ topology.
+ There might be still some room for parameter selection, e.g.
+ the geometries of transistors or values of passive elements, to best fit
+ the specific purpose.
+ This is, what (automatic) circuit optimization will deliver.
+ In addition you may fine-tune, optimize and verify the circuit over voltage,
+ process or temperature corners.
+ So circuit optimization is a valuable tool in the hands of an experienced
+ designer.
+ It will relieve you from the routine task of 'endless' repetitions of re-simula
+ting your design.
+\end_layout
+
+\begin_layout Standard
+You have to choose circuit variables as parameters to be varied during optimizat
+ion (e.g.
+ device size, component values, bias inputs etc.).
+ Then you may pose performance constraints onto you circuits (e.g.
+ Vnode < 1.2V, gain > 50 etc.).
+ Optimization objectives are the variables to be minimized or maximized.
+ The n objectives and m constraints are assembled into a cost function.
+\end_layout
+
+\begin_layout Standard
+The optimization flow is now the following: The circuit is loaded.
+ Several (perhaps only one) simulations are started with a suitable starter
+ set of variables.
+ Measurements are done on the simulator output to check for the performance
+ constraints and optimization objectives.
+ These data are fed into the optimizer to evaluate the cost function.
+ A sophisticated algorithm now determines a new set of circuit variables
+ for the next simulator run(s).
+ Stop conditions have to be defined by the user to tell the simulator when
+ to finish (e.g.
+ fall below a cost function value, parameter changes fall below a certain
+ threshold, number of iterations exceeded).
+\end_layout
+
+\begin_layout Standard
+The optimizer algorithms, its parameters and the starting point influence
+ the convergence behavior.
+ The algorithms have to provide measures to reaching the global optimum,
+ not to stick to a local one, and thus are tantamount for the quality of
+ the optimizer.
+\end_layout
+
+\begin_layout Standard
+ngspice does not have an integral optimization processor.
+ Thus this chapter will rely on work done by third parties to introduce
+ ngspice optimization capability.ngspice provides the simulation engine,
+ a script or program controls the simulator and provides the optimizer functiona
+lity.
+\end_layout
+
+\begin_layout Standard
+Four optimizers are presented here, using ngspice scripting language, using
+ tclspice, using a Python script, and using ASCO, a c-coded optimization
+ program.
+ 
+\end_layout
+
+\begin_layout Section
+ngspice optimizer using ngspice scripts
+\end_layout
+
+\begin_layout Standard
+Friedrich Schmidt (see 
+\begin_inset CommandInset href
+LatexCommand href
+name "his web site"
+target "http://members.aon.at/fschmid7/page_2_1.html"
+
+\end_inset
+
+) has intensively used circuit optimization during his development of Nonlinear
+ loadflow computation with Spice based simulators.
+ He has provided an optimizer using the internal ngspice scripting language
+ (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:SCRIPTS"
+
+\end_inset
+
+).
+ His original scripts are found 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://members.aon.at/fschmid7/examples_new.zip"
+
+\end_inset
+
+.
+ A slightly modified and concentrated set of his scripts is available from
+ the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice optimizer directory"
+target "http://ngspice.sourceforge.net/optimizers/ngspice-optimizer.7z"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The simple example given in the scripts is o.k.
+ with current ngspice.
+ Real circuits have still to be tested.
+\end_layout
+
+\begin_layout Section
+ngspice optimizer using tclspice
+\end_layout
+
+\begin_layout Standard
+ngspice offers another scripting capability, namely the tcl/tk based tclspice
+ option (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:TCLspice"
+
+\end_inset
+
+).
+ An optimization procedure may be written using a tcl script.
+ An example is provided in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Optimization-of-a"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Section
+ngspice optimizer using a Python script
+\end_layout
+
+\begin_layout Standard
+Werner Hoch has developed a ngspice optimization procedure based on the
+ 'differential evolution' algorithm 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-21"
+
+\end_inset
+
+.
+ On his 
+\begin_inset CommandInset href
+LatexCommand href
+name "web page"
+target "http://www.h-renrew.de/h/python_spice/optimisation.html"
+
+\end_inset
+
+ he provides a Python script containing the control flow and algorithms.
+\end_layout
+
+\begin_layout Section
+ngspice optimizer using ASCO
+\end_layout
+
+\begin_layout Standard
+The 
+\begin_inset CommandInset href
+LatexCommand href
+name "ASCO optimizer"
+target "http://asco.sourceforge.net/index.html"
+
+\end_inset
+
+, developed by Joao Ramos, also applies the 'differential evolution' algorithm
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-21"
+
+\end_inset
+
+.
+ An enhanced version 0.4.7.1, adding ngspice as a simulation engine, may be
+ downloaded 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://ngspice.sourceforge.net/optimizers/asco-dist-110909.7z"
+
+\end_inset
+
+ (7z archive format).
+ Included are executable files (asco, asco-mpi, ngspice-c for MS Windows).
+ The source code should also compile and function under LINUX (not yet tested).
+ 
+\end_layout
+
+\begin_layout Standard
+ASCO is a standalone executable, which communicates with ngspice via ngspice
+ input and output files.
+ Several optimization examples, originally provided by J.
+ Ramos for other simulators, are prepared for use with ngspice.
+ Parallel processing on a multi-core computer has been tested using MPI
+ (
+\begin_inset CommandInset href
+LatexCommand href
+name "MPICH2"
+target "http://www.mcs.anl.gov/research/projects/mpich2/"
+
+\end_inset
+
+) under MS Windows.
+ A processor network will be supported as well.
+ A MS Windows console application ngspice_c.exe is included in the archive.
+ Several stand alone tools are provided, but not tested yet.
+\end_layout
+
+\begin_layout Standard
+Setting up an optimization project with ASCO requires advanced know-how
+ of using ngspice.
+ There are several sources of information.
+ First of all the examples provided with the distribution give hints how
+ to start with ASCO.
+ The original ASCO manual is provided as well, or is available 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://asco.sourceforge.net/manual.html"
+
+\end_inset
+
+.
+ It elaborates on the examples, using a commercial simulator, and provides
+ a detailed description how to set up ASCO.
+ Installation of ASCO and MPI (under Windows) is described in a file INSTALL.
+\end_layout
+
+\begin_layout Chapter
 \begin_inset CommandInset label
 LatexCommand label
 name "cha:Notes"
@@ -87858,8 +88194,8 @@ card A logical SPICE input line.
 \begin_layout Description
 code model A model of a device, function, component, etc.
  which is based solely on a C programming language-based function.
- In addition to the code models included with the XSPICE simulator, you
- can use code models that you develop for circuit modeling.
+ In addition to the code models included with the XSPICE option of the ngspice
+ simulator, you can use code models that you develop for circuit modeling.
 \end_layout
 
 \begin_layout Description
@@ -87889,7 +88225,7 @@ element
 \series bold
 card
 \series default
- A single, logical line in an XSPICE circuit description deck which describes
+ A single, logical line in an ngspice circuit description deck which describes
  a circuit element.
  Circuit elements are connected to each other to form circuits (e.g., a logical
  card which describes a resistor, such as R1 2 0 10K, is an element card).
@@ -87924,22 +88260,21 @@ put and parameter-passing operations within the Model Definition File.
 \end_layout
 
 \begin_layout Description
-.mod Refers to the Model Definition File.
+.mod Refers to the Model Definition File in XSPICE.
  The file suffix reflects the file-name of the model definition file: cfunc.mod.
 \end_layout
 
 \begin_layout Description
-.model Refers to a model card associated with an element card in XSPICE.
+.model Refers to a model card associated with an element card in ngspice.
  A model card allows for data defining an instance to be conveniently located
- in the XSPICE deck such that the general layout of the elements is more
+ in the ngspice deck such that the general layout of the elements is more
  readable.
 \end_layout
 
 \begin_layout Description
-Nutmeg The SPICE3C1 default post-processor.
+Nutmeg The ngspice default post-processor.
  This provides a simple stand-alone simulator interface which can be used
- with the ATESSE simulator (see referenced documents section for additional
- information on Nutmeg).
+ with the ngspice simulator to display and plot simulator raw files.
 \end_layout
 
 \begin_layout Description
@@ -87951,9 +88286,9 @@ device
 \begin_inset Quotes erd
 \end_inset
 
- within an XSPICE deck which is defined in terms of a group of element cards
- and which can be referenced in other parts of the XSPICE deck through element
- cards.
+ within an ngspice deck which is defined in terms of a group of element
+ cards and which can be referenced in other parts of the ngspice deck through
+ element cards.
 \end_layout
 
 \begin_layout Section
@@ -87965,25 +88300,16 @@ ATE Automatic Test Equipment
 \end_layout
 
 \begin_layout Description
-ATESSE Automatic Test Equipment Software Support Environment 
-\end_layout
-
-\begin_layout Description
 CAE Computer-Aided Engineering 
 \end_layout
 
 \begin_layout Description
 CCCS Current Controlled Current Source.
- In some cases, this is abbreviated ICIS.
 \end_layout
 
 \begin_layout Description
 CCVS Current Controlled Voltage Source.
- Also abbreviated as ICVS.
-\end_layout
-
-\begin_layout Description
-CSCI Computer Software Configuration Item 
+ 
 \end_layout
 
 \begin_layout Description
@@ -87996,8 +88322,8 @@ IDD Interface Design Document
 
 \begin_layout Description
 IFS Refers to the Interface Specification File.
- The abbreviation reflects the filename of the Interface Specification File:
- ifspec.ifs.
+ The abbreviation reflects the file name of the Interface Specification
+ File: ifspec.ifs.
 \end_layout
 
 \begin_layout Description
@@ -88029,12 +88355,9 @@ SI Simulator Interface
 \end_layout
 
 \begin_layout Description
-SIM The ATESSE Version 2.0 Simulator
-\end_layout
-
-\begin_layout Description
 SPICE Simulation Program with Integrated Circuit Emphasis.
- This program was developed at the University of California at Berkeley.
+ This program was developed at the University of California at Berkeley
+ and is the origin of ngspice.
 \end_layout
 
 \begin_layout Description
@@ -88060,11 +88383,6 @@ UDN User-Defined Node(s)
 
 \begin_layout Description
 VCCS Voltage Controlled Current Source.
- This is also sometimes abbreviated as VCIS.
-\end_layout
-
-\begin_layout Description
-VCIS Voltage Controlled Current Source.
  
 \end_layout
 
@@ -88073,13 +88391,15 @@ VCVS Voltage Controlled Voltage Source
 \end_layout
 
 \begin_layout Description
-XSPICE Extended SPICE; synonymous with the ATESSE Version 2.0 Simulator.
+XSPICE Extended SPICE; option to ngspice integrating predefined or user
+ defined code models for event-driven mixed-signal simulation.
 \end_layout
 
 \begin_layout Bibliography
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "1"
 key "key-1"
 
 \end_inset
@@ -88095,6 +88415,7 @@ A.
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "2"
 key "key-2"
 
 \end_inset
@@ -88119,6 +88440,7 @@ target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1990/1429.html"
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "3"
 key "key-3"
 
 \end_inset
@@ -88138,6 +88460,7 @@ B.
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "4"
 key "key-4"
 
 \end_inset
@@ -88154,6 +88477,7 @@ a, Berkeley, November 1984
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "5"
 key "key-5"
 
 \end_inset
@@ -88174,6 +88498,7 @@ target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1990/1601.html"
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "6"
 key "key-6"
 
 \end_inset
@@ -88187,6 +88512,7 @@ Soyeon Park, Analysis and SPICE implementation of High Temperature Effects
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "7"
 key "key-7"
 
 \end_inset
@@ -88199,6 +88525,7 @@ Clement Szeto, Simulation of Temperature Effects in MOSFETs (STEIM), Master's
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "8"
 key "key-8"
 
 \end_inset
@@ -88214,6 +88541,7 @@ J.S.
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "9"
 key "key-9"
 
 \end_inset
@@ -88233,6 +88561,7 @@ A.
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "10"
 key "key-10"
 
 \end_inset
@@ -88249,6 +88578,7 @@ R.
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "11"
 key "key-11"
 
 \end_inset
@@ -88261,11 +88591,20 @@ H.Statz et al., GaAs FET Device and Circuit Simulation in SPICE, IEEE Transactio
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "12"
 key "key-12"
 
 \end_inset
 
-Weidong Liu et al., BSIM3v3.2.3 MOSFET Model User's Manual, 
+Weidong Liu et al.: 
+\begin_inset Quotes eld
+\end_inset
+
+BSIM3v3.2.3 MOSFET Model User's Manual
+\begin_inset Quotes erd
+\end_inset
+
+, 
 \begin_inset CommandInset href
 LatexCommand href
 name "BSIM3v3.2.3"
@@ -88280,12 +88619,20 @@ target "http://www-device.eecs.berkeley.edu/~bsim3/ftpv323/Mod_doc/BSIM3v323_man
 \labelwidthstring Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+label "13"
 key "key-13"
 
 \end_inset
 
-Weidong Lui et al.
- BSIM3.v3.3.0 MOSFET Model User's Manual, 
+Weidong Lui et al.: 
+\begin_inset Quotes eld
+\end_inset
+
+BSIM3.v3.3.0 MOSFET Model User's Manual
+\begin_inset Quotes erd
+\end_inset
+
+, 
 \begin_inset CommandInset href
 LatexCommand href
 name "BSIM3v3.3.0"
@@ -88298,8 +88645,6 @@ target "http://www-device.eecs.berkeley.edu/~bsim3/ftpv330/Mod_doc/b3v33manu.tar
 
 \begin_layout Bibliography
 \labelwidthstring Bibliography
-
-\emph on
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
 label "14"
@@ -88307,16 +88652,20 @@ key "key-14"
 
 \end_inset
 
- SPICE3C.1 Nutmeg Programmer's Manual
-\emph default
+
+\begin_inset Quotes eld
+\end_inset
+
+SPICE3.C1 Nutmeg Programmer's Manual
+\begin_inset Quotes erd
+\end_inset
+
 , Department of Electrical Engineering and Computer Sciences, University
  of California, Berkeley, California, April, 1987.
 \end_layout
 
 \begin_layout Bibliography
 \labelwidthstring Bibliography
-
-\emph on
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
 label "15"
@@ -88324,8 +88673,6 @@ key "key-15"
 
 \end_inset
 
-
-\emph default
 Thomas L.
  Quarles: 
 \begin_inset CommandInset href
@@ -88341,8 +88688,6 @@ target "www.eecs.berkeley.edu/Pubs/TechRpts/1989/ERL-89-46.pdf"
 
 \begin_layout Bibliography
 \labelwidthstring Bibliography
-
-\emph on
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
 label "16"
@@ -88350,10 +88695,15 @@ key "key-16"
 
 \end_inset
 
+Brian Kernighan and Dennis Ritchie: 
+\begin_inset Quotes eld
+\end_inset
+
 The C Programming Language
-\emph default
-, Second Edition, Brian Kernighan and Dennis Ritchie, Prentice-Hall, Englewood
- Cliffs, New Jersey, 1988.
+\begin_inset Quotes erd
+\end_inset
+
+, Second Edition, Prentice-Hall, Englewood Cliffs, New Jersey, 1988.
 \end_layout
 
 \begin_layout Bibliography
@@ -88472,6 +88822,44 @@ target "http://www.see.ed.ac.uk/~tbt/iscas09.pdf"
 )
 \end_layout
 
+\begin_layout Bibliography
+\labelwidthstring Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "21"
+key "key-21"
+
+\end_inset
+
+R.
+ Storn, and K.
+ Price: 
+\begin_inset Quotes eld
+\end_inset
+
+Differential Evolution
+\begin_inset Quotes erd
+\end_inset
+
+, technical report TR-95-012, ICSI, March 1995, see 
+\begin_inset CommandInset href
+LatexCommand href
+name "report download"
+target "http://www.icsi.berkeley.edu/~storn/TR-95-012.pdf"
+
+\end_inset
+
+, or the 
+\begin_inset CommandInset href
+LatexCommand href
+name "DE web page"
+target "http://www.icsi.berkeley.edu/~storn/code.html"
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Standard
 \begin_inset Newpage newpage
 \end_inset
@@ -88504,15 +88892,15 @@ The XSPICE option allows you to add event-driven simulation capabilities
  of a circuit specified by you, the user.
  It takes input in the form of commands and circuit descriptions and produces
  output data (e.g.
- voltages, currents, digital states, and waveforms) that describe the circuits's
+ voltages, currents, digital states, and waveforms) that describe the circuit’s
  behavior.
 \end_layout
 
 \begin_layout Standard
-Plain NGSPICE is designed for analog simulation and is beased exclusively
+Plain NGSPICE is designed for analog simulation and is based exclusively
  on matrix solution techniques.
  The XSPICE option adds even-driven simulation capabilities.
- Thus, desgns that contain significant portions of digital circuitry can
+ Thus, designs that contain significant portions of digital circuitry can
  be efficiently simulated together with analog components.
  NGSPICE with XSPICE option also includes a 
 \begin_inset Quotes eld
@@ -88528,8 +88916,8 @@ User-Defined Node
 
 \begin_layout Standard
 The XSPICE option has been developed by the Computer Science and Information
- Technology Laboratory at Georgia Tech Research Instituite of the Georgia
- Institute of Technology, Atlanta, Gerorgia 30332 at around 1990 and enhanced
+ Technology Laboratory at Georgia Tech Research Institute of the Georgia
+ Institute of Technology, Atlanta, Georgia 30332 at around 1990 and enhanced
  by the NGSPICE team.
  The manual is based on the original XSPICE user's manual, made available
  from 
@@ -88611,7 +88999,7 @@ reference "cha:Behavioral-Modeling"
 
 \end_inset
 
- for a decription of the library entries.
+ for a description of the library entries.
  Second, it adds a code model generator to ngspice which provides a set
  of programming utilities to make it easy for you to create your own models
  by writing them in the C programming language.
@@ -88619,7 +89007,7 @@ reference "cha:Behavioral-Modeling"
 
 \begin_layout Standard
 The code models are generated upon compiling ngspice.
- They are stored in shared libraries, which may be distributed idependently
+ They are stored in shared libraries, which may be distributed independently
  from the ngspice sources.
  Upon runtime ngspice will load the code model libraries and make the code
  model instances available for simulation.
@@ -88719,8 +89107,8 @@ This section introduces the concepts of circuit simulation and modeling.
  with circuit simulators, and also for those who have not used circuit simulator
 s recently.
  However, experienced SPICE users may wish to scan the material presented
- here since it provides background for the capabilities of XSPICE's new
- Code Model and User-Defined Node capabilities.
+ here since it provides background for new Code Model and User-Defined Node
+ capabilities of the XSPICE option.
 \end_layout
 
 \begin_layout Standard
@@ -88981,8 +89369,8 @@ In this example, the title of the circuit is `Small Signal Amplifier'.
  The first device in the circuit is voltage source `Vin', which is connected
  between node `Input' and `0' (ground).
  The parameters after the nodes specify that the source has an initial value
- of 0, a waveshape of `SIN', and a DC offset, amplitude, and frequency of
- 0, .1, and 500 respectively.
+ of 0, a wave shape of `SIN', and a DC offset, amplitude, and frequency
+ of 0, .1, and 500 respectively.
  The next device in the circuit is resistor `R_Source', which is connected
  between nodes `Input' and `Amp_In', with a value of 100 Ohms.
  The remaining device lines in the file are interpreted similarly.
@@ -89706,7 +90094,7 @@ The previous sections presented example circuit description input files.
  with particular emphasis on the syntax for creating and using models.
  First, the language and syntax of the NGSPICE simulator are described and
  references to additional information are given.
- Next, XSPICE extensions to the NSPICE syntax are detailed.
+ Next, XSPICE extensions to the ngspice syntax are detailed.
  Finally, various enhancements to NGSPICE operation are discussed including
  polynomial sources, arbitrary phase sources, supply ramping, matrix conditionin
 g, convergence options, and debugging support.
@@ -90078,7 +90466,7 @@ gital/d_xor to ng-spice-rework/src/xspice/icm/xtradev/d_xxor.
 \begin_layout Standard
 For simplicity reasons we do only a very simple editing to these files here,
  in fact the functionality is not changed, just the name translated to a
- mnew model.
+ new model.
  Edit the new cfunc.mod: In lines 5, 28, 122, 138, 167, 178 replace the old
  name (d_xor) by the new name d_xxor.
  Edit the new ifspec.ifs: In lines 16, 23, 24 replace cm_d_xor by cm_d_xxor
@@ -90122,7 +90510,7 @@ And that's it!
  In ng-spice-rework/release/src/xspice/icm/xtradev/ you now will find cfunc.c
  and ifspec.c and the corresponding object files.
  The new code model d_xxor resides in the shared library xtradev.cm, and
- is availble after ngspice is started.
+ is available after ngspice is started.
  As a test example you may edit 
 \begin_inset Newline newline
 \end_inset
@@ -90374,7 +90762,7 @@ plot allv
 \end_layout
 
 \begin_layout Standard
-An anlag input, delivered by the pwl voltage sources, is transformed into
+An analog input, delivered by the pwl voltage sources, is transformed into
  the digital domain by an adc_bridge, processed by the new code model d_xxor,
  and then translated back into the analog domain.
  
@@ -91369,10 +91757,10 @@ This circuit is a high-level design of a sampled-data filter.
  as "v1" and converted to digital by code model instance "abridge".
  This digital data is used to enable a Nand-Gate oscillator ("aclk") after
  a short delay.
- The Nand-Gate oscillator generates a squarewave clock signal with a period
+ The Nand-Gate oscillator generates a square-wave clock signal with a period
  of approximately two times the gate delay, which is specified as 1e-5 seconds.
  This 50 KHz clock is divided by a series of D Flip Flops ("adiv2", "adiv4",
- "adiv8") to produce a squarewave at approximately 6.25 KHz.
+ "adiv8") to produce a square-wave at approximately 6.25 KHz.
  Note particularly the use of the reserved word "NULL" for certain nodes
  on the D Flip Flops.
  This tells the code model that there is no node connected to these ports
@@ -91391,16 +91779,16 @@ The divide-by-8 and enable waveforms are converted by the instance "abridge2"
 
 \begin_layout Standard
 This signal is then passed through subcircuit "xfilter" which contains a
- digital lowpass filter clocked by node "clk".
- The result of passing this squarewave through the digital lowpass filter
+ digital low-pass filter clocked by node "clk".
+ The result of passing this square-wave through the digital low-pass filter
  is the production of a sampled sine wave (the filter passes only the fundamenta
-l of the squarewave input) on node "filt_out".
+l of the square-wave input) on node "filt_out".
  This signal is then converted back to ngspice analog data on node "a_out"
  by node bridge instance "abridge3".
 \end_layout
 
 \begin_layout Standard
-The resulting analog waveform is then passed through an opamp-based lowpass
+The resulting analog waveform is then passed through an op-amp-based low-pass
  analog filter constructed around subcircuit "xlpf" to produce the final
  output at analog node "lpf_out".
 \end_layout
@@ -91447,7 +91835,7 @@ After a short time, the ngspice prompt should return.
  You can use the "plot" command to plot either analog nodes, event-driven
  nodes, or both.
  For example, you can plot the values of the sampled-data filter input node
- and the analog lowpass filter output node as follows:
+ and the analog low-pass filter output node as follows:
 \end_layout
 
 \begin_layout LyX-Code
@@ -91858,8 +92246,8 @@ Code Models and User-Defined Nodes
 The following sections explain the steps required to create code models
  and User-Defined Nodes (UDNs), store them in shared libraries and load
  them into the simulator at runtime.
- The ngspsice simulator already includes XSPICE libraries of predefined
- models and node types that span the analog and digital domains.
+ The ngspice simulator already includes XSPICE libraries of predefined models
+ and node types that span the analog and digital domains.
  These have been detailed earlier in this document (see Sections 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91914,7 +92302,7 @@ target "http://users.ece.gatech.edu/~mrichard/Xspice/"
 \end_layout
 
 \begin_layout Standard
-So we make use of the exsisting XSPICE infrastructure provided with ngspice
+So we make use of the existing XSPICE infrastructure provided with ngspice
  to create new code models.
  With an 'intelligent' copy and paste, and the many available code models
  serving as a guide you will be quickly able to create your own models.
@@ -91947,7 +92335,7 @@ reference "sub:Codemodel:-Load-an"
 \end_inset
 
 ).
- This will allow you to either add some code model to an exsiting library,
+ This will allow you to either add some code model to an existing library,
  or you may generate a new library with your own code models.
  The latter is of interest if you want to distribute your code models independen
 tly from the ngspice sources or executables.
@@ -92139,7 +92527,7 @@ Creating Code Models
 \begin_layout Standard
 The following description deals with extending one of the five existing
  code model libraries.
- Adding a new library is decribed in chapter 
+ Adding a new library is described in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Adding-a-new"
@@ -92438,7 +92826,7 @@ Adding a new code model library
 
 \begin_layout Standard
 A group of code models may be assembled into a library.
- A new library is a means to distribute new code models, independenly from
+ A new library is a means to distribute new code models, independently from
  the existing ones.
  This is the way to generate a new code model library:
 \end_layout
@@ -92585,8 +92973,8 @@ codemodel C:/Spice/lib/spice/new_lib.cm
 \series bold
 codemodel
 \series default
- command has to be executed upon startup of ngspice, so that the model informati
-on is available as soon as the circuit is parsed.
+ command has to be executed upon start-up of ngspice, so that the model
+ information is available as soon as the circuit is parsed.
  Failing to do so will lead to an error message of a model missing.
  So spinit (or .spiceinit for personal code model libraries) is the correct
  place for 
@@ -93141,7 +93529,7 @@ Vector:
 \begin_inset Quotes erd
 \end_inset
 
- keyword followed by a boolean value: 
+ keyword followed by a Boolean value: 
 \begin_inset Quotes eld
 \end_inset
 
