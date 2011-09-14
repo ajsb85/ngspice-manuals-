@@ -69295,11 +69295,6 @@ status open
 
 \begin_layout Plain Layout
 
-altermod mod = <expression>
-\end_layout
-
-\begin_layout Plain Layout
-
 altermod mod param = <expression>
 \end_layout
 
@@ -69324,7 +69319,12 @@ status open
 
 \begin_layout Plain Layout
 
-altermod m1 vth0 = 0.7
+altermod nc1 tox = 10e-9
+\end_layout
+
+\begin_layout Plain Layout
+
+altermod @nc1[tox] = 10e-9
 \end_layout
 
 \end_inset
@@ -69338,14 +69338,73 @@ altermod m1 vth0 = 0.7
 \end_layout
 
 \begin_layout Standard
-Altermod is a version of the alter (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Alter*:-Change-a"
+Altermod operates on models and is used to change model parameters.
+ The above example will change the parameter 
+\family typewriter
+tox
+\family default
+ in all devices using the model 
+\family typewriter
+nc1
+\family default
+, which is defined as
+\end_layout
 
-\end_inset
+\begin_layout LyX-Code
+*** BSIM3v3 model
+\end_layout
 
-) command which operates on models and is used in the same manner.
+\begin_layout LyX-Code
+.MODEL nc1 nmos LEVEL=8 version = 3.2.2
+\end_layout
+
+\begin_layout LyX-Code
++ acm = 2 mobmod = 1 capmod = 1 noimod = 1
+\end_layout
+
+\begin_layout LyX-Code
++ rs = 2.84E+03 rd = 2.84E+03 rsh = 45
+\end_layout
+
+\begin_layout LyX-Code
++ tox = 20E-9 xj = 0.25E-6 nch = 1.7E+17
+\end_layout
+
+\begin_layout LyX-Code
++ ...
+\end_layout
+
+\begin_layout Standard
+If you invoke the model by the MOS device
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+M1 d g s b nc1 w=10u l=1u
+\end_layout
+
+\begin_layout Standard
+you might also insert the device name M1 for 
+\family typewriter
+mod
+\family default
+ as in 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+altermod M1 tox = 10e-9
+\end_layout
+
+\begin_layout Standard
+The model parameter 
+\family typewriter
+tox
+\family default
+ will be modified, however not only for device M1, but for all devices using
+ the associated MOS model nc1!
 \end_layout
 
 \begin_layout Subsection
