@@ -75019,65 +75019,22 @@ show devices [ : parameters ] , ...
 
 \begin_layout Standard
 The show command prints out tables summarizing the operating condition of
- selected devices (much like the spice2 operation point summary).
- If device is missing, a default set of devices are listed, if device is
- a single letter, devices of that type are listed; if device is a subcircuit
- name (beginning and ending in 
-\begin_inset Quotes eld
-\end_inset
-
-:
-\begin_inset Quotes erd
-\end_inset
-
-) only devices in that subcircuit are shown (end the name in a double-
-\begin_inset Quotes erd
-\end_inset
-
-:
-\begin_inset Quotes erd
-\end_inset
-
- to get devices within sub-subcircuits recursively).
- The second and third forms may be combined (
-\begin_inset Quotes eld
-\end_inset
-
-letter:subcircuit:
-\begin_inset Quotes erd
-\end_inset
-
-) or (
-\begin_inset Quotes eld
-\end_inset
-
-letter:subcircuit::
-\begin_inset Quotes erd
-\end_inset
-
-) to select a specific type of device from a subcircuit.
+ selected devices.
+ If 
+\family typewriter
+devices
+\family default
+ is missing, a default set of devices are listed, if 
+\family typewriter
+devices
+\family default
+ is a single letter, devices of that type are listed.
  A device's full name may be specified to list only that device.
  Finally, devices may be selected by model by using the form 
 \begin_inset Quotes eld
 \end_inset
 
 #modelname
-\begin_inset Quotes erd
-\end_inset
-
- or 
-\begin_inset Quotes eld
-\end_inset
-
-:subcircuit#modelname
-\begin_inset Quotes erd
-\end_inset
-
- or 
-\begin_inset Quotes eld
-\end_inset
-
-letter:subcircuit#modelname
 \begin_inset Quotes erd
 \end_inset
 
@@ -75170,39 +75127,10 @@ showmod models [ : parameters ] , ...
 The showmod command operates like the show command (above) but prints out
  model parameter values.
  The applicable forms for models are a single letter specifying the device
- type letter, 
-\begin_inset Quotes eld
-\end_inset
-
-letter:subckt:
-\begin_inset Quotes erd
-\end_inset
-
-, 
-\begin_inset Quotes eld
-\end_inset
-
-modelname
-\begin_inset Quotes erd
-\end_inset
-
-, 
-\begin_inset Quotes eld
-\end_inset
-
-:subckt:modelname
-\begin_inset Quotes erd
-\end_inset
-
-, or 
-\begin_inset Quotes eld
-\end_inset
-
-letter:subcircuit:modelname
-\begin_inset Quotes erd
-\end_inset
-
-.
+ type letter (e.g.
+ m, or c), a device name (e.g.
+ m.xbuf22.m4b), or #modelname (e.g.
+ #p1).
 \end_layout
 
 \begin_layout Subsection
