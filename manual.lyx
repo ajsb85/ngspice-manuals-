@@ -69267,7 +69267,7 @@ name "sub:Altermod*:-Change-a"
 
 \end_inset
 
-Altermod*: Change a model parameter 
+Altermod*: Change model parameter(s) 
 \end_layout
 
 \begin_layout Standard
@@ -69405,6 +69405,124 @@ tox
 \family default
  will be modified, however not only for device M1, but for all devices using
  the associated MOS model nc1!
+\end_layout
+
+\begin_layout Standard
+If you want to run corner simulations within a single simulation flow, the
+ following option of altermod may be of help.
+ The parameter set 
+\family typewriter
+mod
+\family default
+ may be overrun by the altermod command specifying a model file.
+ All parameter values fitting to the existing model underlying the selected
+ 
+\family typewriter
+mod
+\family default
+ will be modified.
+ As usual the 'reset' command (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Reset*:-Reset-an"
+
+\end_inset
+
+) restores the old values.
+ The model file has to use the standard specifications for an input file,
+ the .model section is the relevant part.
+ If two or more .model sections reside in the file, only the first occurence
+ is selected.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+altermod mod file = <file name>
+\end_layout
+
+\begin_layout Plain Layout
+
+altermod mod file  <file name>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+altermod nch file = BSIM3_nmos.mod
+\end_layout
+
+\begin_layout Plain Layout
+
+altermod pch file BSIM4_pmos.mod
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Be careful that the new model file corresponds to the existing model selected
+ by 
+\family typewriter
+mod
+\family default
+.
+ There is no checking other than parameters not available in 
+\family typewriter
+mod
+\family default
+, but in the file will not be considered.
+ The model name, type and the version and level parameters from the model
+ input file are however ignored.
+ So for example accidental inversion of nmos and pmos parameter sets may
+ yield strange results! 
+\end_layout
+
+\begin_layout Standard
+So no new model is selectable, but the parameters of the existing model
+ may be changed (partially, completely, temporarily).
 \end_layout
 
 \begin_layout Subsection
@@ -72998,6 +73116,12 @@ Recalculate the internal hash tables used when looking up UNIX commands,
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Reset*:-Reset-an"
+
+\end_inset
+
 Reset*: Reset an analysis
 \end_layout
 
