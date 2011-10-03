@@ -12787,7 +12787,7 @@ Any independent source can be assigned a time-dependent value for transient
  analysis.
  If a source is assigned a time-dependent value, the time-zero value is
  used for dc analysis.
- There are seven independent source functions: 
+ There are eight independent source functions: 
 \end_layout
 
 \begin_layout Itemize
@@ -12815,7 +12815,11 @@ AM
 \end_layout
 
 \begin_layout Itemize
-and transient noise.
+transient noise
+\end_layout
+
+\begin_layout Itemize
+and random voltages or currents.
  
 \end_layout
 
@@ -64752,7 +64756,18 @@ set width = ....
 
 \begin_layout Standard
 For ngnutmeg, further arguments are taken to be data files in binary or
- ASCII format (see ngsconvert(1)) which are loaded into ngnutmeg.
+ ASCII raw file format (generated with -r in batch mode or the 
+\series bold
+write
+\series default
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Write:-Write-data"
+
+\end_inset
+
+) command) which are loaded into ngnutmeg.
  If the file is in binary format, it may be only partially completed (useful
  for examining output before the simulation is finished).
  One file may contain any number of data sets from different analyses.
@@ -77275,6 +77290,12 @@ status open
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Write:-Write-data"
+
+\end_inset
+
 Write: Write data to a file (Spice3f5 format)
 \end_layout
 
@@ -77334,10 +77355,10 @@ First vectors are grouped together by plots, and written out as such (i.e,
 \end_layout
 
 \begin_layout Standard
-The default format is binary, but this can be changed to ASCII with the
- 
+The default format is a compact binary, but this can be changed to ASCII
+ with the 
 \family sans
-set filetype
+set filetype=ascii
 \family default
  command.
  The default file name is 
@@ -78399,11 +78420,12 @@ ascii
 binary
 \family default
 \series default
-, and determines what format are.
+, and determines the format of the raw file (compact binary or text editor
+ readable ascii).
  The default is 
 \family typewriter
 \series bold
-ascii
+binary
 \family default
 \series default
 .
