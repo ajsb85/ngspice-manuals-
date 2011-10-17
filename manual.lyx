@@ -12,6 +12,14 @@
 \newcommand{\b@xcite}[2][\%]{\def\def@pt{\%}\def\pas@pt{#1}
   \mbox{\ifx\def@pt\pas@pt\cite@rig{#2}\else\cite@rig[#1]{#2}\fi}}
 \renewcommand{\underbar}[1]{{\let\cite\b@xcite\uline{#1}}}
+% Added by lyx2lyx
+%  for proper underlining
+\PassOptionsToPackage{normalem}{ulem}
+\usepackage{ulem}
+\let\cite@rig\cite
+\newcommand{\b@xcite}[2][\%]{\def\def@pt{\%}\def\pas@pt{#1}
+  \mbox{\ifx\def@pt\pas@pt\cite@rig{#2}\else\cite@rig[#1]{#2}\fi}}
+\renewcommand{\underbar}[1]{{\let\cite\b@xcite\uline{#1}}}
 \end_preamble
 \use_default_options true
 \language english
@@ -72771,8 +72779,29 @@ plot allv
  all voltage vectors.
 \end_layout
 
+\begin_layout Standard
+If the vector name to be plotted contains -, or / or other tokens which
+ may be taken for operators of an expression, and plotting fails, try enclosing
+ the name in double quotes, e.g.
+ 
+\family typewriter
+\series bold
+plot 
+\begin_inset Quotes eld
+\end_inset
+
+/vout
+\begin_inset Quotes erd
+\end_inset
+
+
+\family default
+\series default
+.
+\end_layout
+
 \begin_layout Subsection
-Print: Print values
+.Print: Print values
 \end_layout
 
 \begin_layout Standard
