@@ -1,29 +1,30 @@
-#LyX 2.0 created this file. For more info see http://www.lyx.org/
-\lyxformat 413
+#LyX 2.0.0 created this file. For more info see http://www.lyx.org/
+\lyxformat 345
 \begin_document
 \begin_header
 \textclass book
+\begin_preamble
+% Added by lyx2lyx
+%  for proper underlining
+\PassOptionsToPackage{normalem}{ulem}
+\usepackage{ulem}
+\let\cite@rig\cite
+\newcommand{\b@xcite}[2][\%]{\def\def@pt{\%}\def\pas@pt{#1}
+  \mbox{\ifx\def@pt\pas@pt\cite@rig{#2}\else\cite@rig[#1]{#2}\fi}}
+\renewcommand{\underbar}[1]{{\let\cite\b@xcite\uline{#1}}}
+\end_preamble
 \use_default_options true
-\maintain_unincluded_children false
 \language english
-\language_package default
 \inputencoding auto
-\fontencoding global
 \font_roman times
 \font_sans helvet
 \font_typewriter lmtt
 \font_default_family default
-\use_non_tex_fonts false
 \font_sc false
 \font_osf false
 \font_sf_scale 100
 \font_tt_scale 100
-
 \graphics default
-\default_output_format default
-\output_sync 0
-\bibtex_command default
-\index_command default
 \paperfontsize 12
 \spacing single
 \use_hyperref true
@@ -45,18 +46,9 @@
 \use_geometry true
 \use_amsmath 1
 \use_esint 1
-\use_mhchem 1
-\use_mathdots 1
 \cite_engine basic
 \use_bibtopic true
-\use_indices false
 \paperorientation portrait
-\suppress_date false
-\use_refstyle 0
-\index Index
-\shortcut idx
-\color #008000
-\end_index
 \leftmargin 2.5cm
 \topmargin 2cm
 \rightmargin 2.5cm
@@ -74,9 +66,6 @@
 \paperpagestyle default
 \tracking_changes false
 \output_changes false
-\html_math_output 0
-\html_css_as_file 0
-\html_be_strict false
 \end_header
 
 \begin_body
@@ -2135,7 +2124,7 @@ status open
 \align center
 \begin_inset Tabular
 <lyxtabular version="3" rows="11" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -2615,7 +2604,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -2698,7 +2686,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -2765,7 +2752,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -2832,7 +2818,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -2879,7 +2864,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -3009,7 +2993,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -3121,7 +3104,7 @@ status open
 \align center
 \begin_inset Tabular
 <lyxtabular version="3" rows="17" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <row>
@@ -3565,7 +3548,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -3807,7 +3789,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -3912,7 +3893,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -3984,7 +3964,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4059,7 +4038,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4126,7 +4104,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4207,7 +4184,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4302,7 +4278,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4404,7 +4379,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4482,7 +4456,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4617,7 +4590,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4728,7 +4700,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4930,7 +4901,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4993,7 +4963,7 @@ As expected, atoms, built-in function calls and stuff within parentheses
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="18" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -5698,7 +5668,7 @@ The result of logical operators is 1 or 0 , for True or False.
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="21" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="10cm">
 <row>
@@ -6139,7 +6109,7 @@ The scaling suffixes (any decorative alphanumeric string may follow):
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="9" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <row>
@@ -6485,7 +6455,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -6875,7 +6844,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -7164,7 +7132,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -7280,7 +7247,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "80col%"
 special "none"
 height "1in"
@@ -7339,7 +7305,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -7417,7 +7382,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -7482,7 +7446,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -7652,7 +7615,7 @@ The resistor model consists of process-related device data that allow the
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="5">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -8359,7 +8322,7 @@ N.
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -8696,7 +8659,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -8784,7 +8746,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -8887,7 +8848,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -8994,7 +8954,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -9048,7 +9007,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -9122,7 +9080,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -9263,7 +9220,7 @@ The capacitor model contains process information that may be used to compute
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="13" columns="5">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -10131,7 +10088,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10219,7 +10175,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10381,7 +10336,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10478,7 +10432,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10542,7 +10495,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10631,7 +10583,7 @@ The inductor model contains physical and geometrical information that may
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="9" columns="5">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -11246,7 +11198,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -11346,7 +11297,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -11434,7 +11384,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -11760,7 +11709,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -11875,7 +11823,7 @@ The switch model allows an almost ideal switch to be described in ngspice.
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="5">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -12300,7 +12248,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -12540,7 +12487,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -12856,7 +12802,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -12909,7 +12854,7 @@ VIN 3 0 PULSE(-1 1 2NS 2NS 2NS 50NS 100NS)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -13246,7 +13191,7 @@ A single pulse so specified is described by the following table:
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <row>
@@ -13411,7 +13356,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -13464,7 +13408,7 @@ VIN 3 0 SIN(0 1 100MEG 1NS 1E10)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -13756,7 +13700,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -13809,7 +13752,7 @@ VIN 3 0 EXP(-4 -1 2NS 30NS 60NS 40NS)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -14139,7 +14082,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -14257,7 +14199,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -14310,7 +14251,7 @@ V1 12 0 SFFM(0 1M 20K 5 1K)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -14602,7 +14543,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -14655,7 +14595,7 @@ V1 12 0 AM(0.5 1 20K 5MEG 1m)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -14953,7 +14893,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -15041,7 +14980,7 @@ reference "sub:Transient-noise-analysis"
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -15565,7 +15504,7 @@ TYPE determines the random variates generated: 1 is uniformly distributed,
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="8">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -16019,7 +15958,7 @@ Ngspice allows circuits to contain linear dependent sources characterized
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="1" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -16122,7 +16061,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -16224,7 +16162,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -16325,7 +16262,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -16426,7 +16362,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -16543,7 +16478,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <row>
@@ -16851,7 +16786,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -17117,7 +17051,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -17242,7 +17175,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -17325,7 +17257,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -17368,7 +17299,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -17594,7 +17524,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -17643,7 +17572,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -17696,7 +17624,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -17956,7 +17883,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -18048,7 +17974,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -18131,7 +18056,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -18351,7 +18275,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -18535,7 +18458,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -18647,7 +18569,7 @@ The uniform RLC/RC/LC/RG transmission line model (referred to as the LTRA
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="16" columns="5">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="5cm">
 <column alignment="center" valignment="top" width="0">
@@ -19640,7 +19562,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -19794,7 +19715,7 @@ RSPERL
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="6">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -20277,7 +20198,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -20361,7 +20281,7 @@ The TXL model takes a number of parameters:
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="5">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="5cm">
 <column alignment="center" valignment="top" width="0">
@@ -20690,7 +20610,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -20824,7 +20743,7 @@ The CPL model takes a number of parameters:
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="5">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="5cm">
 <column alignment="center" valignment="top" width="0">
@@ -21165,7 +21084,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -21408,7 +21326,7 @@ Junction DC parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="9" columns="6">
-<features tabularvalignment="middle">
+<features>
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -21978,7 +21896,7 @@ Junction capacitance parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="6">
-<features tabularvalignment="middle">
+<features>
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="6cm">
 <column alignment="center" valignment="top" width="0">
@@ -22589,7 +22507,7 @@ Temperature effects
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="17" columns="6">
-<features tabularvalignment="middle">
+<features>
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -23637,7 +23555,7 @@ Noise modeling
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="6">
-<features tabularvalignment="middle">
+<features>
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -24483,7 +24401,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -25007,7 +24924,7 @@ Gummel-Poon BJT Parameters (incl.
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="92" columns="6">
-<features islongtable="true" longtabularalignment="center">
+<features islongtable="true">
 <column alignment="center" valignment="top" width="0">
 <column alignment="left" valignment="top" width="6cm">
 <column alignment="center" valignment="top" width="0">
@@ -30427,7 +30344,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -30660,7 +30576,7 @@ key "key-9"
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="15" columns="6">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="6cm">
 <column alignment="center" valignment="top" width="0">
@@ -31650,7 +31566,7 @@ key "key-19"
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="43" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -33317,7 +33233,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -33449,7 +33364,7 @@ pb
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="14" columns="6">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="7cm">
 <column alignment="center" valignment="top" width="0">
@@ -34284,7 +34199,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -34439,7 +34353,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -34804,7 +34717,7 @@ mulu0
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="5">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -35010,7 +34923,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="25" columns="7">
-<features rotate="true" tabularvalignment="middle">
+<features rotate="true">
 <column alignment="right" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
@@ -37083,7 +36996,7 @@ NGSPICE level 1, 2, 3 and 6 parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="43" columns="5">
-<features islongtable="true" longtabularalignment="center">
+<features islongtable="true">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="30text%">
 <column alignment="center" valignment="top" width="0">
@@ -39380,7 +39293,7 @@ Ngspice BSIM (level 4) parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="40" columns="4">
-<features islongtable="true" longtabularalignment="center">
+<features islongtable="true">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="50text%">
 <column alignment="center" valignment="top" width="0">
@@ -41162,7 +41075,7 @@ The following table summarizes the story of this model:
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="50text%">
@@ -41411,7 +41324,7 @@ target "http://www-device.eecs.berkeley.edu/~bsim3/bsim4_get.html "
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -42141,7 +42054,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -42198,7 +42110,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -42285,7 +42196,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -42429,7 +42339,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -42484,7 +42393,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="block" valignment="top" width="13cm">
 <row>
@@ -43327,7 +43236,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -43574,7 +43482,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -43780,7 +43687,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -58147,7 +58053,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -58677,7 +58582,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -58761,7 +58665,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -58932,7 +58835,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -59071,7 +58973,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -59177,7 +59078,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -59319,7 +59219,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -59782,7 +59681,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -59971,7 +59869,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -60038,7 +59935,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -60225,7 +60121,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -60325,7 +60220,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -60424,7 +60318,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -60725,7 +60618,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -60944,7 +60836,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -61180,7 +61071,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -61509,7 +61399,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -61805,7 +61694,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -61943,7 +61831,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62121,7 +62008,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62180,7 +62066,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62240,7 +62125,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62300,7 +62184,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62359,7 +62242,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62421,7 +62303,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62528,7 +62409,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62591,7 +62471,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62722,7 +62601,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62783,7 +62661,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62886,7 +62763,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63085,7 +62961,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63196,7 +63071,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63280,7 +63154,7 @@ prtype
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="left" valignment="top" width="10cm">
 <row>
@@ -63519,7 +63393,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63680,7 +63553,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63790,7 +63662,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63874,7 +63745,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -64217,7 +64087,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -64263,7 +64132,7 @@ Options are:
 \noindent
 \begin_inset Tabular
 <lyxtabular version="3" rows="13" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="left" valignment="top" width="10cm">
@@ -64868,7 +64737,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -64961,7 +64829,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -65059,7 +64926,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -65188,7 +65054,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -65882,7 +65747,7 @@ OpenMP performance
 
 \begin_inset Tabular
 <lyxtabular version="3" rows="9" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -66411,7 +66276,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66470,7 +66334,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66699,7 +66562,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66871,7 +66733,7 @@ x + j(y)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <row>
@@ -67107,7 +66969,7 @@ The following functions are available:
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="28" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
 <row>
@@ -67698,7 +67560,7 @@ tion.
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
 <row>
@@ -67820,7 +67682,7 @@ Several functions offering statistical procedures are listed in the following
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0cm">
 <column alignment="left" valignment="top" width="10cm">
 <row>
@@ -68033,7 +67895,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -68112,7 +67973,7 @@ reference "cha:Model-and-Device"
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="13" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -68793,7 +68654,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -68927,7 +68787,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69059,7 +68918,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69117,7 +68975,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69171,7 +69028,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69230,7 +69086,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69298,7 +69153,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69476,7 +69330,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69593,7 +69446,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69652,7 +69504,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69701,7 +69552,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69755,7 +69605,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69808,7 +69657,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69858,7 +69706,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69991,7 +69838,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70062,7 +69908,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70139,7 +69984,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70199,7 +70043,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70251,7 +70094,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70303,7 +70145,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70350,7 +70191,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70402,7 +70242,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70451,7 +70290,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70498,7 +70336,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70625,7 +70462,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70677,7 +70513,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70745,7 +70580,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70828,7 +70662,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70879,7 +70712,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70992,7 +70824,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71054,7 +70885,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71158,7 +70988,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71347,7 +71176,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71420,7 +71248,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71486,7 +71313,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71545,7 +71371,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71628,7 +71453,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71679,7 +71503,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71731,7 +71554,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71786,7 +71608,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71883,7 +71704,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71928,7 +71748,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72049,7 +71868,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72128,7 +71946,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72182,7 +71999,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72313,7 +72129,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72394,7 +72209,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72496,7 +72310,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72556,7 +72369,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72622,7 +72434,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72804,7 +72615,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72972,7 +72782,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73027,7 +72836,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73083,7 +72891,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73135,7 +72942,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73189,7 +72995,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73255,7 +73060,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73335,7 +73139,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73381,7 +73184,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73548,7 +73350,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73601,7 +73402,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73760,7 +73560,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73862,7 +73661,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73943,7 +73741,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74006,7 +73803,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74060,7 +73856,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74165,7 +73960,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74253,7 +74047,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74324,7 +74117,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74422,7 +74214,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74470,7 +74261,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74513,7 +74303,7 @@ Change the type of the named vectors to
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="11" columns="5">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -75054,7 +74844,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75101,7 +74890,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75167,7 +74955,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75273,7 +75060,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75334,7 +75120,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75448,7 +75233,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75498,7 +75282,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75566,7 +75349,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75612,7 +75394,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75664,7 +75445,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75724,7 +75504,7 @@ when value cond value
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -76016,7 +75796,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76076,7 +75855,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76145,7 +75923,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76219,7 +75996,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76283,7 +76059,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76405,7 +76180,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76454,7 +76228,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76508,7 +76281,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76570,7 +76342,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76632,7 +76403,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76678,7 +76448,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76730,7 +76499,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76789,7 +76557,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76835,7 +76602,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76944,7 +76710,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77087,7 +76852,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77147,7 +76911,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77206,7 +76969,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77306,7 +77068,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77392,7 +77153,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77478,7 +77238,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77558,7 +77317,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77654,7 +77412,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77716,7 +77473,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77777,7 +77533,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77839,7 +77594,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77920,7 +77674,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77998,7 +77751,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78045,7 +77797,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78091,7 +77842,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78159,7 +77909,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78208,7 +77957,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79204,7 +78952,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79425,7 +79172,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79755,7 +79501,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80093,7 +79838,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80155,7 +79899,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80457,7 +80200,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -81228,7 +80970,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -81448,7 +81189,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82203,7 +81943,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82264,7 +82003,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82308,7 +82046,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82353,7 +82090,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82444,7 +82180,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82482,7 +82217,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82525,7 +82259,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82563,7 +82296,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82617,7 +82349,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82671,7 +82402,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82764,7 +82494,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82802,7 +82531,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82840,7 +82568,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82878,7 +82605,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82947,7 +82673,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82990,7 +82715,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83028,7 +82752,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83081,7 +82804,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83120,7 +82842,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83210,7 +82931,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83297,7 +83017,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83362,7 +83081,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83401,7 +83119,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83439,7 +83156,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83518,7 +83234,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83599,7 +83314,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83663,7 +83377,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83763,7 +83476,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83850,7 +83562,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83890,7 +83601,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83988,7 +83698,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84038,7 +83747,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84126,7 +83834,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84186,7 +83893,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84237,7 +83943,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84571,7 +84276,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -85264,7 +84968,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -85387,7 +85090,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -85482,7 +85184,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -85574,7 +85275,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -85692,7 +85392,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -85981,7 +85680,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -86174,7 +85872,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -86324,7 +86021,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -86500,7 +86196,7 @@ reference "sub:Syntax-of-expressions"
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="10cm">
 <row>
@@ -86751,7 +86447,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -87049,7 +86744,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -87246,7 +86940,7 @@ The statistical functions provided for scripting are listed in the following
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="2">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="10cm">
 <row>
@@ -87485,7 +87179,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -87947,7 +87640,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90961,7 +90653,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91280,7 +90971,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91659,7 +91349,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91948,7 +91637,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -92121,7 +91809,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -92409,7 +92096,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -92969,7 +92655,6 @@ So long.
 \begin_layout Standard
 \begin_inset CommandInset index_print
 LatexCommand printindex
-type "idx"
 
 \end_inset
 
@@ -94317,7 +94002,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -96771,7 +96456,7 @@ OUTPUT(out[PORT_SIZE(out)-1])
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="31" columns="4">
-<features islongtable="true" longtabularalignment="center">
+<features islongtable="true">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
@@ -99521,7 +99206,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="13" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="6.5cm">
@@ -103047,7 +102732,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -103139,7 +102823,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -103221,7 +102904,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="15" columns="4">
-<features tabularvalignment="middle">
+<features>
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
@@ -103922,7 +103605,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -103996,7 +103678,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -104048,7 +103729,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -104098,7 +103778,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -104213,7 +103893,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -104263,7 +103942,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -104332,7 +104010,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="11" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -104693,7 +104371,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -104736,7 +104413,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -104791,7 +104467,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -105009,7 +104684,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="31" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -105966,7 +105641,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -106005,7 +105679,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -106048,7 +105721,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -106107,7 +105779,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -106162,7 +105833,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -106246,7 +105916,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -106579,7 +106249,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -106653,7 +106322,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -106733,7 +106401,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -106790,7 +106457,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -106861,7 +106527,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="25" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -107669,7 +107335,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -107708,7 +107373,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -107758,7 +107422,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -107840,7 +107503,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -108070,7 +107733,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -108113,7 +107775,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -108155,7 +107816,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -108251,7 +107911,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="16" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -108742,7 +108402,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -108820,7 +108479,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -108860,7 +108518,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -108931,7 +108588,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -108980,7 +108636,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="11" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -109326,7 +108982,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -109368,7 +109023,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -109429,7 +109083,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -109509,7 +109162,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="17" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -110034,7 +109687,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -110073,7 +109725,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -110114,7 +109765,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -110164,7 +109814,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -110258,7 +109907,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="29" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -111126,7 +110775,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111167,7 +110815,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111209,7 +110856,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111259,7 +110905,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111316,7 +110961,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111367,7 +111011,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111536,7 +111179,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -111795,7 +111438,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111840,7 +111482,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111886,7 +111527,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111951,7 +111591,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111994,7 +111633,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112033,7 +111671,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112186,7 +111823,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -112524,7 +112161,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112579,7 +112215,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112635,7 +112270,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112685,7 +112319,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112754,7 +112387,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112797,7 +112429,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112840,7 +112471,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112954,7 +112584,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -113291,7 +112921,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113330,7 +112959,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113369,7 +112997,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113423,7 +113050,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113507,7 +113133,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113550,7 +113175,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113593,7 +113217,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113716,7 +113339,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="11" columns="3">
-<features tabularvalignment="middle">
+<features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -114086,7 +113709,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -114142,7 +113764,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -114192,7 +113813,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -114389,7 +114009,6 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
-use_makebox 0
 width "100col%"
 special "none"
 height "1in"
