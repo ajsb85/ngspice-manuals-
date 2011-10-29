@@ -1982,6 +1982,7 @@ General Structure and Conventions
 The circuit to be analyzed is described to ngspice by a set of element lines,
  which define the circuit topology and element values, and a set of control
  lines, which define the model parameters and the run controls.
+ All lines are assembled in an input file to be read by ngspice.
  Two lines are essential:
 \end_layout
 
@@ -21130,7 +21131,7 @@ DBRIDGE 2 10 DIODE1
 
 \begin_layout Plain Layout
 
-DCLMP 3 7 DMOD 3.0 IC=0.2
+DCLMP 3 7 DMOD AREA=3.0 IC=0.2
 \end_layout
 
 \end_inset
@@ -21144,7 +21145,8 @@ DCLMP 3 7 DMOD 3.0 IC=0.2
 \end_layout
 
 \begin_layout Standard
-The pn junction (diode) implemented in ngspice expands the one in spice3f5.
+The pn junction (diode) implemented in ngspice expands the one found in
+ spice3f5.
  Perimeter effects and high injection level have been introduced into the
  original model and temperature dependence of some parameters has been added.
  
@@ -21166,19 +21168,32 @@ n-
 mname
 \family default
 \series default
- is the model name, 
+ is the model name.
+ Instance parameters may follow, dedicated to only the diode described in
+ the respective line.
+
 \family typewriter
 \series bold
-area
+ area
 \family default
 \series default
- is the area factor, 
+ is the area scale factor, which may scale the saturation current given
+ by the model parameters (and others, see table below).
+ 
 \family typewriter
 \series bold
 pj
 \family default
 \series default
- is the perimeter factor, and
+ is the perimeter scale factor, scaling the sidewall saturation current
+ and it's associated capacitance.
+ 
+\family typewriter
+\series bold
+m
+\family default
+\series default
+ is a multiplier to area and perimeter, and
 \family typewriter
 \series bold
  off
@@ -23749,6 +23764,68 @@ Flicker noise exponent
 </cell>
 </row>
 </lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Diode models may be described in the input file (or an file included by
+ .inc) according to the following example:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.model mname type(pname1=pval1 pname2=pval2 ...
+ )
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.model DMOD D (bf=50 is=1e-13 vbf=50)
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
