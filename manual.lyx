@@ -114849,6 +114849,11 @@ X11
 \end_layout
 
 \begin_layout Standard
+The X11 headers are typically available in an X11 development package from
+ your LINUX distribution.
+\end_layout
+
+\begin_layout Standard
 If you want to compile the CVS source you need additional software: 
 \series bold
 autoconf, automake, libtool, texinfo
@@ -114871,8 +114876,8 @@ Install from CVS
 \begin_layout Standard
 This section describes how to install from source code taken direct from
  CVS.
- It is intended more for developers than for users as the code in CVS may
- be unstable.
+ This will give you access to the most recent enhancements and corrections.
+ However be careful as the code in CVS may be unstable.
  For user install instructions using source from released distributions,
  please see the sections titled 'Basic Install' and 'Advanced Install'.
 \end_layout
@@ -114882,7 +114887,7 @@ Download source from CVS as described on the sourceforge project page (see
 \begin_inset Newline newline
 \end_inset
 
- http://sourceforge.net/projects/ngspice/ and click on the CVS link)
+ http://sourceforge.net/projects/ngspice/ and click on the CVS link).
 \end_layout
 
 \begin_layout Standard
@@ -115002,12 +115007,12 @@ reference "cha:CIDER-User’s-Manual"
 
 \family typewriter
 \series bold
---with-editline=yes
+--with-readline=yes
 \family default
 \series default
  Include an editor for the input command line (command history, backspace,
  insert etc.).
- If editline is not available, readline may be used.
+ If readline is not available, editline may be used.
 \end_layout
 
 \begin_layout Standard
@@ -115890,8 +115895,9 @@ How to make ngspice with MINGW and MSYS
 \begin_layout Standard
 Creating ngspice with MINGW is now a straight forward procedure, if you
  have MSYS/MINGW installed properly.
- Unfortunately this is rather tedious because you will need several enhancements
- to the standard install, especially if you want to include XSpice.
+ Unfortunately the installation is rather tedious because you will need
+ several enhancements to the standard install, especially if you want to
+ include XSpice.
  Some links are given below which describe the procedures.
  The default installation location of ngspice is the Windows path C:
 \backslash
@@ -115929,8 +115935,9 @@ Put the install path you desire inside "", e.g.
 \end_layout
 
 \begin_layout Standard
-The procedure of compiling a distribution (for example, a tarball from the
- ngspice website), is as follows:
+The procedure of compiling a distribution (for example, a the most recent
+ stable distribution from the ngspice website, e.g.
+ ngspice-23.tar.gz), is as follows:
 \end_layout
 
 \begin_layout Standard
@@ -116017,8 +116024,18 @@ $ ./compile_min.sh
 \end_layout
 
 \begin_layout Standard
-However, to compile code extracted from the CVS repository the procedure
- is a little different, thus:
+If you want to compile the CVS source you need additional software packages
+ 
+\series bold
+autoconf, automake, libtool,
+\series default
+ available from the MSYS distribution
+\series bold
+.
+ 
+\series default
+To compile code extracted from the CVS repository the procedure is a little
+ different, thus:
 \end_layout
 
 \begin_layout Standard
@@ -116090,8 +116107,8 @@ target "http://www.mingw.org/"
 \end_inset
 
 .
- The making of the code models *.cm for XSpice requires installation of BISON
- and FLEX to MSYS.
+ The making of the code models *.cm for XSpice and one of the ngspice parsers
+ require the installation of BISON and FLEX to MSYS.
  A typical installation was tested with: bison-2.0-MSYS.tar.gz flex-2.5.4a-1-bin.zip
  libiconv-1.9.2-1-bin.zip libintl-0.14.4-bin.zip
 \end_layout
