@@ -114765,16 +114765,16 @@ BSIM3
 \end_layout
 
 \begin_layout Standard
-Detailed descriptions are still missing here.
+Detailed descriptions will not be given here.
  Please refer to the excellent 
 \begin_inset CommandInset href
 LatexCommand href
-name "manual"
+name "pdf manual"
 target "http://www-device.eecs.berkeley.edu/~bsim3/ftpv330/Mod_doc/b3v33manu.tar"
 
 \end_inset
 
- issued by University of Berkeley.
+ issued by University of California at Berkeley.
 \end_layout
 
 \begin_layout Subsection
@@ -114782,17 +114782,16 @@ BSIM4
 \end_layout
 
 \begin_layout Standard
-Detailed descriptions are still missing here.
+Detailed descriptions will not be given here.
  Please refer to the excellent 
 \begin_inset CommandInset href
 LatexCommand href
-name "manual"
-target "http://www-device.eecs.berkeley.edu/~bsim3/BSIM4/BSIM464/BSIM464_Manual.pdf "
-type "file:"
+name "pdf manual"
+target "http://www-device.eecs.berkeley.edu/~bsim3/BSIM4/BSIM470/BSIM470_Manual.pdf"
 
 \end_inset
 
- issued by University of Berkeley.
+ issued by University of California at Berkeley.
 \end_layout
 
 \begin_layout Chapter
@@ -114839,18 +114838,18 @@ bison
 \series default
 , 
 \series bold
-flex
+flex,
 \series default
  and 
 \series bold
 X11
 \series default
-.
+ headers and libs.
 \end_layout
 
 \begin_layout Standard
-The X11 headers are typically available in an X11 development package from
- your LINUX distribution.
+The X11 headers and libraries are typically available in an X11 development
+ package from your LINUX distribution.
 \end_layout
 
 \begin_layout Standard
@@ -114866,7 +114865,7 @@ autoconf, automake, libtool, texinfo
 The following software may be needed when enabling additional features:
  
 \series bold
-editline, tcl/tk
+editline, tcl/tk, blt.
 \end_layout
 
 \begin_layout Subsection
@@ -114883,16 +114882,41 @@ This section describes how to install from source code taken direct from
 \end_layout
 
 \begin_layout Standard
-Download source from CVS as described on the sourceforge project page (see
-\begin_inset Newline newline
+Download source from CVS as described on the 
+\begin_inset CommandInset href
+LatexCommand href
+name "sourceforge ngspice CVS page"
+target "http://sourceforge.net/scm/?type=cvs&group_id=38962"
+
 \end_inset
 
- http://sourceforge.net/projects/ngspice/ and click on the CVS link).
+.
+ Define and enter a directory of your choice, e.g.
+ 
+\family typewriter
+/home/myname/software/
+\family default
+.
+ Download the source code from CVS, for example by anonymous access by issuing
+ the command
+\end_layout
+
+\begin_layout LyX-Code
+cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice co
+ -P ngspice/ng-spice-rework
 \end_layout
 
 \begin_layout Standard
-Now change directories in to the top-level source directory (where this
- INSTALL file can be found).
+You will find the sources in directory 
+\family typewriter
+/home/myname/software/ngspice/ng-spice-rework
+\family default
+.
+ Now enter the ngspice top level directory 
+\family typewriter
+ng-spice-rework
+\family default
+ (where the file INSTALL can be found).
 \end_layout
 
 \begin_layout Standard
@@ -114923,12 +114947,6 @@ $ make
 
 \family typewriter
 $ sudo make install
-\end_layout
-
-\begin_layout Standard
-At present it is normal for there to be some warning generated during this
- process.
- 
 \end_layout
 
 \begin_layout Standard
@@ -115029,7 +115047,8 @@ If a problem is found with the build process, please submit a report to
 \end_layout
 
 \begin_layout Subsection
-Basic Install
+Install from a tarball, e.g.
+ ngspice-rework-23.tgz
 \end_layout
 
 \begin_layout Standard
@@ -115111,7 +115130,7 @@ The following sections provide some guidance and descriptions for many,
 \end_layout
 
 \begin_layout Subsubsection
-1.4.1 Options Specific to Using Ngspice
+Options Specific to Using Ngspice
 \end_layout
 
 \begin_layout Standard
@@ -115418,7 +115437,7 @@ The following options are seldom used today, not tested, some may even no
 \end_layout
 
 \begin_layout Subsubsection
-1.4.2 Options Useful for Debugging Ngspice
+Options Useful for Debugging Ngspice
 \end_layout
 
 \begin_layout Standard
@@ -116027,15 +116046,39 @@ $ ./compile_min.sh
 If you want to compile the CVS source you need additional software packages
  
 \series bold
-autoconf, automake, libtool,
+cvs, autoconf, automake, libtool,
 \series default
  available from the MSYS distribution
 \series bold
 .
  
-\series default
-To compile code extracted from the CVS repository the procedure is a little
- different, thus:
+\end_layout
+
+\begin_layout Standard
+Define and enter a directory of your choice, e.g.
+ /d/spice/.
+ Download the source code from CVS, for example by anonymous access by issuing
+ the command
+\end_layout
+
+\begin_layout LyX-Code
+cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice co
+ -P ngspice/ng-spice-rework
+\end_layout
+
+\begin_layout Standard
+You will find the sources in directory 
+\family typewriter
+/d/spice/ngspice/ng-spice-rework
+\family default
+.
+ Now enter the ngspice top level directory 
+\family typewriter
+ng-spice-rework
+\family default
+.
+ To compile the code just obtained from the CVS repository the procedure
+ is a little bit different:
 \end_layout
 
 \begin_layout Standard
@@ -116096,6 +116139,19 @@ reference "sub:Compilation-using-an"
 \end_inset
 
  for instructions.
+\end_layout
+
+\begin_layout Standard
+If you need updating your local source code tree from CVS, just enter 
+\family typewriter
+ng-spice-rework
+\family default
+ and issue the command
+\end_layout
+
+\begin_layout LyX-Code
+cvs -z3 -q -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice
+ -lf update -d -P
 \end_layout
 
 \begin_layout Standard
@@ -117385,30 +117441,62 @@ IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR
 \end_layout
 
 \begin_layout Subsection
-XSPICE SOFTWARE USER'S MANUAL copyright
+XSPICE SOFTWARE copyright
+\end_layout
+
+\begin_layout Standard
+\noindent
+Code added to SPICE3 to create the XSPICE Simulator and the XSPICE Code
+ Model Subsystem was developed at the Computer Science and Information Technolog
+y Laboratory, Georgia Tech Research Institute, Atlanta GA, and is covered
+ by license agreement the following copyright:
 \end_layout
 
 \begin_layout Standard
 \noindent
 Copyright © 1992 Georgia Tech Research Corporation All Rights Reserved.
- 
-\begin_inset Newline newline
-\end_inset
-
-This material may be reproduced by or for the U.S.
+ This material may be reproduced by or for the U.S.
  Government pursuant to the copyright license under the clause at DFARS
  252.227-7013 (Oct.
  1988)
 \end_layout
 
+\begin_layout Standard
+\noindent
+Refer to U.C.
+ Berkeley and Georgia Tech license agreements for additional information.
+\end_layout
+
 \begin_layout Subsection
-CIDER RESEARCH SOFTWARE AGREEMENT 
+CIDER RESEARCH SOFTWARE AGREEMENT (superseded by 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:New,-modified-BSD"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Standard
 This chapter specifies the terms under which the CIDER software and documentatio
 n coming with the original distribution are provided.
- 
+ This agreement is superseded by 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:New,-modified-BSD"
+
+\end_inset
+
+, the 
+\begin_inset Quotes eld
+\end_inset
+
+modified
+\begin_inset Quotes erd
+\end_inset
+
+ BSD licence.
 \end_layout
 
 \begin_layout Standard
@@ -117517,7 +117605,8 @@ Modified
 \begin_inset Quotes erd
 \end_inset
 
- BSD license as well.
+ BSD license as well for all of its source code (except of tclspice, which
+ is under LGPLv2)!
 \end_layout
 
 \begin_layout Standard
