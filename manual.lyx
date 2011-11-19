@@ -186,6 +186,74 @@ reference "sec:Compiling"
 \end_layout
 
 \begin_layout Subsection*
+How to use this manual
+\end_layout
+
+\begin_layout Standard
+The manual is a 
+\begin_inset Quotes eld
+\end_inset
+
+work in progress
+\begin_inset Quotes erd
+\end_inset
+
+.
+ It may accompany a specific ngspice release, e.g.
+ ngspice-23 as manual version 23.
+ If its name contains 
+\begin_inset Quotes eld
+\end_inset
+
+Version xxplus
+\begin_inset Quotes erd
+\end_inset
+
+, it describes the actual code status, found at the date of issue in the
+ concurrent version system (CVS).
+ The manual is intended to provide a complete description of the ngspice
+ functionality, its features, commands, or procedures.
+ It is not a book about learning spice usage, but the novice user may find
+ some hints how to start using ngspice.
+ Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:AC-coupled-transistor"
+
+\end_inset
+
+ gives a short introduction how to set up and simulate a small circuit.
+ Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Compilation-notes"
+
+\end_inset
+
+ is about compiling and installing ngspice from a tarball or the actual
+ CVS source code, which you may find on the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice web pages"
+target "http://ngspice.sourceforge.net/download.html"
+
+\end_inset
+
+.
+ If you are running a specific LINUX distribution, you may check if it provides
+ ngspice as part of the package.
+ Some are listed 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://ngspice.sourceforge.net/packages.html"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection*
 \begin_inset Newpage newpage
 \end_inset
 
@@ -4801,10 +4869,6 @@ V1 input 0 AC {amplitude}
 
 \end_layout
 
-\begin_layout Standard
-More text
-\end_layout
-
 \begin_layout Subsection
 Symbol scope
 \end_layout
@@ -4879,6 +4943,19 @@ params:
  xx, there will be three versions of 'xx' in the symbol table but only the
  most local one - belonging to C - is visible.
  
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+A word of caution:
+\series default
+ Ngspice allows to define circuits with nested subcircuits.
+ Currently it is not possible however to issue .param statements inside of
+ a .subckt ...
+ .ends section, when there are additional, nested .subckt ...
+ .ends in the same section.
+ This is a bug, which will be removed asap.
 \end_layout
 
 \begin_layout Subsection
@@ -114902,8 +114979,11 @@ target "http://sourceforge.net/scm/?type=cvs&group_id=38962"
 \end_layout
 
 \begin_layout LyX-Code
-cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice co
- -P ngspice/ng-spice-rework
+cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice
+\begin_inset Newline newline
+\end_inset
+
+    co -P ngspice/ng-spice-rework
 \end_layout
 
 \begin_layout Standard
@@ -114933,8 +115013,11 @@ $ ./autogen.sh
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --with-x --enable-xspice --enable-cider --disable-debug --with-read
-line=yes
+$ ./configure --with-x --enable-xspice --enable-cider
+\begin_inset Newline newline
+\end_inset
+
+ --disable-debug --with-readline=yes
 \end_layout
 
 \begin_layout Standard
