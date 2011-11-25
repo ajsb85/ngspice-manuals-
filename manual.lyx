@@ -68690,8 +68690,16 @@ reference "sec:Commands"
 \end_inset
 
 .
- IO redirection is available - the symbols >, >>, >&, >>&, and < have the
- same effects as in the C-shell.
+ IO redirection is available (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Output-redirection"
+
+\end_inset
+
+ for an example) - the symbols >, >>, >&, >>&, and < have the same effects
+ as in the C-shell.
 \end_layout
 
 \begin_layout Standard
@@ -77226,6 +77234,14 @@ status open
 
 \end_layout
 
+\begin_layout Standard
+If variable 
+\series bold
+appendwrite
+\series default
+ is set, the data may be added to an existing file.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -77309,6 +77325,14 @@ rawspice.raw
 \series default
  flag on the command line, if there was one, and the default expression
  list is all.
+\end_layout
+
+\begin_layout Standard
+If variable 
+\series bold
+appendwrite
+\series default
+ is set, the data may be added to an existing file.
 \end_layout
 
 \begin_layout Subsection
@@ -79594,6 +79618,39 @@ status open
   
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Control structure examples (continued):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
 \begin_layout Plain Layout
 
 * test for label, nested goto
@@ -79656,41 +79713,7 @@ status open
 
 \begin_layout Plain Layout
 
-  
 \end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-Control structure examples (continued):
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-lstparams "basicstyle={\ttfamily},showstringspaces=false"
-inline false
-status open
 
 \begin_layout Plain Layout
 
@@ -79797,14 +79820,42 @@ status open
   
 \end_layout
 
-\begin_layout Plain Layout
+\end_inset
 
-* test goto in while loop
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Control structure examples (continued):
 \end_layout
 
 \begin_layout Plain Layout
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
 
-  echo
+\begin_layout Plain Layout
+
+* test goto in while loop
 \end_layout
 
 \begin_layout Plain Layout
@@ -79878,17 +79929,7 @@ status open
 
 \begin_layout Plain Layout
 
-*test for using variables
-\end_layout
-
-\begin_layout Plain Layout
-
-* simple test for label, goto
-\end_layout
-
-\begin_layout Plain Layout
-
-  echo
+*test for using variables, simple test for label, goto
 \end_layout
 
 \begin_layout Plain Layout
@@ -80121,10 +80162,6 @@ status open
 
 \begin_layout Plain Layout
 
-\end_layout
-
-\begin_layout Plain Layout
-
   let mc_runs = 200
 \end_layout
 
@@ -80324,15 +80361,7 @@ status open
 
 \begin_layout Plain Layout
 
-\end_layout
-
-\begin_layout Plain Layout
-
 .end
-\end_layout
-
-\begin_layout Plain Layout
-
 \end_layout
 
 \end_inset
@@ -80490,6 +80519,211 @@ end
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Output-redirection"
+
+\end_inset
+
+Output redirection
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Input file with output redirection > and >>
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+** MOSFET Gain Stage (AC): Benchmarking Implementation of BSIM4.0.0 by Weidong
+ Liu 5/16/2000.
+\end_layout
+
+\begin_layout Plain Layout
+
+** output redirection into file
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+M1 3 2 0 0 N1 L=1u W=4u
+\end_layout
+
+\begin_layout Plain Layout
+
+Rsource 1 2 100k
+\end_layout
+
+\begin_layout Plain Layout
+
+Rload 3 vdd 25k
+\end_layout
+
+\begin_layout Plain Layout
+
+Vdd vdd 0 1.8 
+\end_layout
+
+\begin_layout Plain Layout
+
+Vin 1 0 1.2 ac 0.1
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+ac dec 10 100 1000Meg
+\end_layout
+
+\begin_layout Plain Layout
+
+plot v(2) v(3)
+\end_layout
+
+\begin_layout Plain Layout
+
+let flen = length(frequency) $ length of the vector
+\end_layout
+
+\begin_layout Plain Layout
+
+let loopcounter = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+echo output test > text.txt  $ start new file test.txt
+\end_layout
+
+\begin_layout Plain Layout
+
+* loop
+\end_layout
+
+\begin_layout Plain Layout
+
+while loopcounter lt flen
+\end_layout
+
+\begin_layout Plain Layout
+
+  let vout2 = v(2)[loopcounter]  $ generate a single point complex vector
+\end_layout
+
+\begin_layout Plain Layout
+
+  let vout2re = real(vout2)  $ generate a single point real vector
+\end_layout
+
+\begin_layout Plain Layout
+
+  let vout2im = imag(vout2)  $ generate a single point imaginary vector
+\end_layout
+
+\begin_layout Plain Layout
+
+  let vout3 = v(3)[loopcounter]  $ generate a single point complex vector
+  
+\end_layout
+
+\begin_layout Plain Layout
+
+  let vout3re = real(vout3)  $ generate a single point real vector
+\end_layout
+
+\begin_layout Plain Layout
+
+  let vout3im = imag(vout3)  $ generate a single point imaginary vector
+\end_layout
+
+\begin_layout Plain Layout
+
+  let freq = frequency[loopcounter] $ generate a single point vector
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo  bbb "$&freq" "$&vout2re" "$&vout2im" "$&vout3re" "$&vout3im" >>
+\end_layout
+
+\begin_layout Plain Layout
+
++text.txt   $ append text and data to file (continued fromm line above)
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loopcounter = loopcounter + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL N1 NMOS LEVEL=14 VERSION=4.3.0 TNOM=27
 \end_layout
 
 \begin_layout Plain Layout
@@ -81044,17 +81278,6 @@ C-shell type quoting with
  substitution is done.
  Any text between backquotes is replaced by the result of executing the
  text as a command to the shell.
- 
-\end_layout
-
-\begin_layout Standard
-Tenex-style ('set filec' in the 4.3 C-shell) command, filename, and keyword
- completion is possible: If EOF (control-D) is typed after the first character
- on the line, a list of the commands or possible arguments is printed (If
- it is alone on the line it exits nutmeg).
- If escape is typed, then nutmeg tries to complete what the user has already
- typed.
- To get a list of all commands, the user should type <space> ^D.
  
 \end_layout
 
