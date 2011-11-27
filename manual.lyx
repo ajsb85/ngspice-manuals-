@@ -70814,6 +70814,12 @@ reference "sub:Setscale:-Set-the"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Echo:-Print-text"
+
+\end_inset
+
 Echo: Print text
 \end_layout
 
@@ -72955,7 +72961,13 @@ plot
 \end_layout
 
 \begin_layout Subsection
-.Print: Print values
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Print:-Print-values"
+
+\end_inset
+
+Print: Print values
 \end_layout
 
 \begin_layout Standard
@@ -73159,6 +73171,78 @@ rehash
 Recalculate the internal hash tables used when looking up UNIX commands,
  and make all UNIX commands in the user's PATH available for command completion.
  This is useless unless you have set unixcom first (see above).
+\end_layout
+
+\begin_layout Subsection
+Remcirc*: Remove the current circuit
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+remcirc
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This command removes the current circuit from the list of circuits sourced
+ into ngspice.
+ To select a specific circuit, use 
+\series bold
+setcirc
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Setcirc*:-Change-the"
+
+\end_inset
+
+).
+ To load another circuit, refer to 
+\series bold
+source
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Source:-Read-a"
+
+\end_inset
+
+).
+ The new actual circuit will the circuit on top of the list of the remaining
+ circuits.
 \end_layout
 
 \begin_layout Subsection
@@ -74220,6 +74304,12 @@ Set
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Setcirc*:-Change-the"
+
+\end_inset
+
 Setcirc*: Change the current circuit
 \end_layout
 
@@ -80544,6 +80634,47 @@ name "sub:Output-redirection"
 \end_inset
 
 Output redirection
+\end_layout
+
+\begin_layout Standard
+The console outputs delivered by commands like 
+\series bold
+print
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Print:-Print-values"
+
+\end_inset
+
+), 
+\series bold
+echo
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Echo:-Print-text"
+
+\end_inset
+
+), or others may be redirected into a text file.
+ 
+\family typewriter
+'print vec > filename'
+\family default
+ will generate a new file or overwrite an existing file named 'filename',
+ 
+\family typewriter
+'echo text >> filename'
+\family default
+ will append the new data to the file 'filename'.
+ Output redirection may be mixed with commands like 
+\series bold
+wrdata
+\series default
+.
 \end_layout
 
 \begin_layout Standard
