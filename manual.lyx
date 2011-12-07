@@ -45497,6 +45497,216 @@ Example input file:
 \end_layout
 
 \begin_layout Subsection
+multi_input_pwl block
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:    cm_multi_input_pwl
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:   multi_input_pwl
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "multi_input_pwl block"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:          in                   out
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "input array"        "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:          in                   out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:       vd                   vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:      [vd,id]              [vd,id]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             yes                  no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      [2 -]                -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no                   no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     x                    y
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "x array"            "y array"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                 real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.0                  0.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                    -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             yes                  yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      [2 -]                [2 -]
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no                   no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     model
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "model type"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          string
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      "and"
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout Description
+Description: Multi-input gate voltage controlled voltage source that supports
+ 
+\series bold
+and
+\series default
+ or 
+\series bold
+or
+\series default
+ gating.
+ The x's and y's represent the piecewise linear variation of output (y)
+ as a function of input (x).
+ Only one input determines the state of the outputs, seleczable by the parameter
+ 
+\family typewriter
+model
+\family default
+.
+ 
+\series bold
+and
+\series default
+: the smallest value of all the inputs is chosen as the controlling input
+ and determines the output value, 
+\series bold
+or
+\series default
+: the smallest value of all the inputs is chosen as the controlling input
+ and determines the output value.
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage: 
+\end_layout
+
+\begin_layout LyX-Code
+a82 [1 0 2 0 3 0] 7 0 pwlm 
+\end_layout
+
+\begin_layout LyX-Code
+.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+.model pwlm multi_input_pwl((x_array=[-2.0 -1.0 2.0 4.0 5.0] 
+\end_layout
+
+\begin_layout LyX-Code
++                            y_array=[-0.2 -0.2 0.1 2.0 10.0]
+\end_layout
+
+\begin_layout LyX-Code
++                            model="and")
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Subsection
 Analog Switch
 \end_layout
 
