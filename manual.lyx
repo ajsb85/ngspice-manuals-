@@ -58241,23 +58241,45 @@ target "http://www.cogenda.com/article/download"
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Analyses-and-Output"
+
+\end_inset
+
 Analyses and Output Control
 \end_layout
 
 \begin_layout Standard
-The following command lines are for specifying analyses or plots within
- the circuit description file.
- Parallel commands exist in the interactive command interpreter (detailed
- in the following section).
- Specifying analyses and plots (or tables) in the input file is useful for
- batch runs.
+The command lines described in this chapter are specifying analyses and
+ outpus within the circuit description file.
+ They start with a 
+\begin_inset Quotes eld
+\end_inset
+
+.
+\begin_inset Quotes erd
+\end_inset
+
+ (dot commands).
+ Specifying analyses and plots (or tables) in the input file with dot commands
+ is used with batch runs.
  Batch mode is entered when either the 
 \family typewriter
 \series bold
 -b
 \family default
 \series default
- option is given or when the default input source is redirected from a file.
+ option is given or when the default input source is redirected from a file
+ (see also chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Batch-mode"
+
+\end_inset
+
+).
  In batch mode, the analyses specified by the control lines in the input
  file (e.g.
  
@@ -58284,19 +58306,7 @@ The following command lines are for specifying analyses or plots within
 \begin_inset Quotes erd
 \end_inset
 
-, etc.) are immediately executed (unless 
-\begin_inset Quotes eld
-\end_inset
-
-
-\family typewriter
-.control
-\family default
-
-\begin_inset Quotes erd
-\end_inset
-
- lines exists; see the section on the interactive command interpreter).
+, etc.) are immediately executed.
  If the 
 \family typewriter
 \series bold
@@ -58305,8 +58315,27 @@ The following command lines are for specifying analyses or plots within
 \series default
  rawfile option is given then all data generated is written to a ngspice
  rawfile.
- The rawfile may be read by either the interactive mode of ngspice or by
- ngnutmeg; see the previous section for details.
+ The rawfile may later be read by the interactive mode of ngspice using
+ the 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family sans
+load
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ command (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Load:-Load-rawfile"
+
+\end_inset
+
+).
  In this case, the 
 \family typewriter
 .save
@@ -58360,6 +58389,84 @@ reference "sec:Batch-Output"
 
 .
  
+\end_layout
+
+\begin_layout Standard
+If ngspice is started in interactive mode (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interactive-mode"
+
+\end_inset
+
+), the dot commands are not executed immediately, but are waiting for manually
+ giving the command 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family sans
+run
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+A a much larger set of commands (including command similar to the dot commands)
+ exists in the interactive command interpreter (detailed in section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Interactive-Interpreter"
+
+\end_inset
+
+).
+ These commands are used inside 
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+.control
+\end_layout
+
+\begin_layout LyX-Code
+< commands >
+\end_layout
+
+\begin_layout LyX-Code
+.endc
+\end_layout
+
+\begin_layout Standard
+sections (.control ...
+ .endc sections) of the input file like a script.
+ Ngspice may now be started in interactive mode (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interactive-mode-with"
+
+\end_inset
+
+), but still executing the dot commands immediately, if command 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family sans
+run
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ is added to the script.
 \end_layout
 
 \begin_layout Section
@@ -64318,29 +64425,26 @@ Introduction
 \end_layout
 
 \begin_layout Standard
-Ngspice consists of a simulator and a front-end for data analysis and plotting.
- The front-end may be run as a separate "stand-alone" program under the
- name ngnutmeg.
- Ngnutmeg will read in the "raw" data output file created by ngspice -r
- or with the write command in an interactive ngspice session.
- Ngnutmeg or interactive ngspice can plot data from a simulation on a graphics
- terminal or a workstation display.
- Most of the commands available in the interactive Ngspice front end are
- available in nutmeg; where this is not the case, ngspice-only commands
- have been marked with an asterisk ("*").
+Ngspice consists of the simulator and a front-end for data analysis and
+ plotting.
+ Input to the simulator is a netlist file, including commands for circuit
+ analysis and output control.
+ Interactive ngspice can plot data from a simulation on a PC or a workstation
+ display.
  
 \end_layout
 
 \begin_layout Standard
-Ngspice and ngnutmeg use the X Window System for plotting (see chapter 
+Ngspice on LINUX (and OSs like Cygwin, BCD, Solaris ...) uses the X Window
+ System for plotting (see chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:LINUX"
 
 \end_inset
 
-) if they find the environment variable DISPLAY (OS LINUX, Cygwin, BCD ...).
- Otherwise, a terminal independent (non-graphical) interface is used.
+) if the environment variable DISPLAY is available.
+ Otherwise, a console mode (non-graphical) interface is used.
  If you are using X on a workstation, the DISPLAY variable should already
  be set; if you want to display graphics on a system different from the
  one you are running ngspice or ngutmeg on, DISPLAY should be of the form
@@ -64361,11 +64465,12 @@ reference "sec:MS-Windows"
 \end_layout
 
 \begin_layout Standard
-ngnutmeg is a subset of ngspice dedicated to data evaluation, still made
+The front-end may be run as a separate "stand-alone" program under the name
+ ngnutmeg.
+ ngnutmeg is a subset of ngspice dedicated to data evaluation, still made
  available for historical reasons.
- Typically ngspice will give you access to all commands required for simulation
- and analysis.
- 
+ Ngnutmeg will read in the "raw" data output file created by ngspice -r
+ or by the write command during an interactive ngspice session.
 \end_layout
 
 \begin_layout Section
@@ -65011,6 +65116,12 @@ Starting options
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Batch-mode"
+
+\end_inset
+
 Batch mode
 \end_layout
 
@@ -65044,6 +65155,12 @@ ngspice will start, simulate according to the .tran command and store the
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Interactive-mode"
+
+\end_inset
+
 Interactive mode 
 \end_layout
 
@@ -65076,6 +65193,12 @@ reference "sec:Commands"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Interactive-mode-with"
+
+\end_inset
+
 Interactive mode with control file or control section
 \end_layout
 
@@ -67025,7 +67148,124 @@ Actual output versus the expected output
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Interactive-Interpreter"
+
+\end_inset
+
 Interactive Interpreter
+\end_layout
+
+\begin_layout Section
+Introduction
+\end_layout
+
+\begin_layout Standard
+The simulation flow in ngspice (input, simulation, output) may be controlled
+ by dot commands (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Analyses-and-Output"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Batch-mode"
+
+\end_inset
+
+) in batch mode.
+ There is, however, a much more powerful control scheme available in ngspice,
+ traditionally coined 
+\begin_inset Quotes eld
+\end_inset
+
+Interactive Interpreter
+\begin_inset Quotes erd
+\end_inset
+
+, but being much more than just that.
+ In fact there are several ways to use this feature, truely interactively
+ by typing commands to the input, but also running command sequences as
+ scripts or as part of your input deck in a quasi batch mode.
+\end_layout
+
+\begin_layout Standard
+You may type in expressions, functions (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Expressions,-Functions,-and"
+
+\end_inset
+
+) or commands (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+) into the input console to elaborate on data already achieved from the
+ interactive simulation session.
+\end_layout
+
+\begin_layout Standard
+Sequences of commands, functions and control structures (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Control-Structures"
+
+\end_inset
+
+) may be assembled as a script (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:SCRIPTS"
+
+\end_inset
+
+) into a file, and then activated by just typing the file name into the
+ console input of an interactive ngspice session.
+\end_layout
+
+\begin_layout Standard
+Finally, and most useful, is it to add a script to the input file, in addition
+ the the netlist and dot commands.
+ This is achieved by enclosing the script into 
+\family typewriter
+.control ...
+ .endc
+\family default
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interactive-mode-with"
+
+\end_inset
+
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Parameter-sweep"
+
+\end_inset
+
+ for an example).
+ This feature enables a wealth of control options.
+ You may set internal (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) and other variables, start a simulation, evaluate the simulation output,
+ start a new simulation based on these data, and finally make use of many
+ options for outputting the data (graphically or into output files).
 \end_layout
 
 \begin_layout Section
@@ -67039,19 +67279,34 @@ Expressions, Functions, and Constants
 \end_layout
 
 \begin_layout Standard
-Ngspice and ngnutmeg data is in the form of vectors: time, voltage, etc.
+Ngspice and ngnutmeg store data in the form of vectors: time, voltage, etc.
  Each vector has a type, and vectors can be operated on and combined algebraical
 ly in ways consistent with their types.
- Vectors are normally created when a data file is read in (see the 
+ Vectors are normally created as the output of a simulation, or when a data
+ file (output raw file) is read in again (ngspice, ngnutmeg, see the 
 \family sans
 load
 \family default
- command below), and when the initial data-file is loaded.
+ command 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Load:-Load-rawfile"
+
+\end_inset
+
+), or when the initial data-file is loaded directly into ngnutmeg.
  They can also be created with the 
 \family sans
 let
 \family default
- command.
+ command 8
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Let:-Assign-a"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
@@ -80675,6 +80930,12 @@ status open
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Parameter-sweep"
+
+\end_inset
+
 Parameter sweep
 \end_layout
 
