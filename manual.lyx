@@ -17457,6 +17457,38 @@ Bx   1    0    v = -1 / {rb} / sqrt(HERTZ) * v(pos, neg)
 Rx   2    0    1 
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example: Non linear resistor (continued)
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
 \begin_layout Plain Layout
 
 * Vx: Ammeter to measure current into the resistor 
@@ -17814,7 +17846,12 @@ Btest3 3 0   I = (v(1) < 'x0') ? 'y0' :  (v(1) < 'x3') ?
 
 \begin_layout Plain Layout
 
-* more efficient and elegant TABLE function with limits:
+* more efficient and elegant TABLE function with limits
+\end_layout
+
+\begin_layout Plain Layout
+
+*(voltage controlled):
 \end_layout
 
 \begin_layout Plain Layout
@@ -17844,16 +17881,17 @@ Btest4 4 0   I = pwl(v(1),
 
 \begin_layout Plain Layout
 
+*
 \end_layout
 
 \begin_layout Plain Layout
 
-* controlled by current simulator
+* more efficient and elegant TABLE function with limits
 \end_layout
 
 \begin_layout Plain Layout
 
-* more efficient and elegant TABLE function with limits:
+* (controlled by current):
 \end_layout
 
 \begin_layout Plain Layout
@@ -18033,6 +18071,63 @@ reference "sub:.param-line"
 \end_inset
 
 ).
+ ' or {, } may be used to delimit the function.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Optional syntax:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+EXXXXXXX n+ n- value={expr}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+E41 4 0 value = {V(3)*V(3)-Offs}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
@@ -18124,7 +18219,67 @@ reference "sub:.param-line"
 \end_inset
 
 ).
- An example file is given below.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Optional syntax:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+GXXXXXXX n+ n- value='expr'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+G51 55 225 value = 'V(3)*V(3)-Offs'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+An example file is given below.
 \end_layout
 
 \begin_layout Standard
@@ -18313,6 +18468,10 @@ plot i(vm) i(vm5)
 *) To get this functionality, the compatibility mode has to be set in 
 \series bold
 spinit
+\series default
+ or 
+\series bold
+.spiceinit
 \series default
  by 
 \family typewriter
