@@ -78786,10 +78786,28 @@ set
 \begin_inset Quotes erd
 \end_inset
 
- command.
- In addition to the variables mentioned below, the set command in ngspice
- also affect the behavior of the simulator via the options previously described
- under the section on 
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Set:-Set-the"
+
+\end_inset
+
+).
+ In addition to the variables mentioned below, the 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family sans
+set
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ command in ngspice also affects the behavior of the simulator via the options
+ previously described under the section on 
 \begin_inset Quotes eld
 \end_inset
 
@@ -78801,8 +78819,16 @@ set
 \begin_inset Quotes erd
 \end_inset
 
-.
- You also may define new variables inside .control ...
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Simulator-Variables"
+
+\end_inset
+
+).
+ You also may define new variables or alter existing variables inside .control
+ ...
  .endc for later use in your user-defined script (see chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -78815,8 +78841,22 @@ reference "sec:SCRIPTS"
 
 \begin_layout Standard
 The following list is in alphabetical order.
- The predefined variables meaningful to ngspice (ngnutmeg) which may be
- altered by the set command are:
+ All of them are acknowledged by ngspice.
+ Frontend variables (e.g.
+ on circuits and simulation) are not defined in ngnutmeg.
+ The predefined variables which may be set or altered by the 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family sans
+set
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ command are:
 \end_layout
 
 \begin_layout Description
@@ -78907,6 +78947,10 @@ diff
 
 \begin_layout Description
 echo Print out each command before it is executed.
+\end_layout
+
+\begin_layout Description
+editor The editor to use for the edit command.
 \end_layout
 
 \begin_layout Description
@@ -79072,6 +79116,14 @@ printf(3s)
 \end_layout
 
 \begin_layout Description
+modelcard The name of the model card (normally 
+\family typewriter
+.MODEL
+\family default
+)
+\end_layout
+
+\begin_layout Description
 nfreqs The number of frequencies to compute in the Fourier command.
  (Defaults to 10.)
 \end_layout
@@ -79092,6 +79144,12 @@ not
 \end_layout
 
 \begin_layout Description
+noaskquit Do not check to make sure that there are no circuits suspended
+ and no plots unsaved.
+ Normally ngspice warns the user when he tries to quit if this is the case.
+\end_layout
+
+\begin_layout Description
 nobjthack BJTs can have either 3 or 4 nodes, which makes it difficult for
  the subcircuit expansion routines to decide what to rename.
  If the fourth parameter has been declared as a model name, then it is assumed
@@ -79107,6 +79165,10 @@ nobreak Don't have asciiplot and print col break between pages.
 \begin_layout Description
 noasciiplotvalue Don't print the first vector plotted to the left when doing
  an asciiplot.
+\end_layout
+
+\begin_layout Description
+nobjthack Assume that BJTs have 4 nodes.
 \end_layout
 
 \begin_layout Description
@@ -79132,12 +79194,22 @@ nonomatch If noglob is unset and a global expression cannot be matched,
 \end_layout
 
 \begin_layout Description
-nosort Don't have display sort the variable names.
+noparse Don't attempt to parse input files when they are read in (useful
+ for debugging).
+ Of course, they cannot be run if they are not parsed.
 \end_layout
 
 \begin_layout Description
 noprintscale Don't print the scale in the leftmost column when a print col
  command is given.
+\end_layout
+
+\begin_layout Description
+nosort Don't have display sort the variable names.
+\end_layout
+
+\begin_layout Description
+nosubckt Don't expand subcircuits.
 \end_layout
 
 \begin_layout Description
@@ -79262,6 +79334,11 @@ remote_shell Overrides the name used for generating rspice runs (default
 \end_layout
 
 \begin_layout Description
+renumber Renumber input lines when an input file has .includes.
+ 
+\end_layout
+
+\begin_layout Description
 rndseed Seed value for random number generator (used by sgauss, sunif, and
  rnd functions).
  If not set, the process Id is used as seed value.
@@ -79347,6 +79424,58 @@ spicepath The program to use for the aspice command.
 \end_layout
 
 \begin_layout Description
+strict_errorhandling If set by the user, an error detected during circuit
+ parsing will immediately lead ngspice to exit with exit code 1 (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Error-handling"
+
+\end_inset
+
+).
+ May be set in files spinit (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+) or .spiceinit (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+) only.
+\end_layout
+
+\begin_layout Description
+subend The card to end subcircuits (normally 
+\family typewriter
+.ends
+\family default
+).
+\end_layout
+
+\begin_layout Description
+subinvoke The prefix to invoke subcircuits (normally 
+\family typewriter
+X
+\family default
+).
+ 
+\end_layout
+
+\begin_layout Description
+substart The card to begin subcircuits (normally 
+\family typewriter
+.subckt
+\family default
+).
+\end_layout
+
+\begin_layout Description
 term The mfb name of the current terminal.
 \end_layout
 
@@ -79418,85 +79547,6 @@ xbrushwidth Linewidth for grid, border and graph.
 \begin_layout Description
 xfont Set the font for the graphics plot in X11 (LINUX, Cygwin, etc.).
  Input format has still to be checked.
-\end_layout
-
-\begin_layout Standard
-There are several set variables that ngspice uses but ngutmeg does not.
- They are:
-\end_layout
-
-\begin_layout Description
-editor The editor to use for the edit command.
-\end_layout
-
-\begin_layout Description
-modelcard The name of the model card (normally 
-\family typewriter
-.MODEL
-\family default
-)
-\end_layout
-
-\begin_layout Description
-noaskquit Do not check to make sure that there are no circuits suspended
- and no plots unsaved.
- Normally ngspice warns the user when he tries to quit if this is the case.
-\end_layout
-
-\begin_layout Description
-nobjthack Assume that BJTs have 4 nodes.
-\end_layout
-
-\begin_layout Description
-noparse Don't attempt to parse input files when they are read in (useful
- for debugging).
- Of course, they cannot be run if they are not parsed.
-\end_layout
-
-\begin_layout Description
-nosubckt Don't expand subcircuits.
-\end_layout
-
-\begin_layout Description
-notrnoise Switch off the transient noise sources (chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Transient-noise-source"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Description
-renumber Renumber input lines when an input file has .includes.
- 
-\end_layout
-
-\begin_layout Description
-subend The card to end subcircuits (normally 
-\family typewriter
-.ends
-\family default
-).
-\end_layout
-
-\begin_layout Description
-subinvoke The prefix to invoke subcircuits (normally 
-\family typewriter
-X
-\family default
-).
- 
-\end_layout
-
-\begin_layout Description
-substart The card to begin subcircuits (normally 
-\family typewriter
-.subckt
-\family default
-).
 \end_layout
 
 \begin_layout Section
@@ -82414,6 +82464,86 @@ $ xwin -multiwindow -clipboard &
 
 \begin_layout Standard
 inside of the CygWin window before starting ngspice.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Error-handling"
+
+\end_inset
+
+Error handling
+\end_layout
+
+\begin_layout Standard
+Error messages and error handling in ngspice have grown over the years,
+ include a lot of 
+\begin_inset Quotes eld
+\end_inset
+
+traditional
+\begin_inset Quotes erd
+\end_inset
+
+ behaviour und thus are not very systematic and consistent.
+\end_layout
+
+\begin_layout Standard
+Error messages may occur with the token 'Error:'.
+ Often the errors are non-recoverable and will lead to exiting ngspice with
+ error code 1.
+ Sometimes, however, you will get an error message, but ngspice will continue,
+ and may either bail out later because the error has propagated into the
+ simulation, sometimes ngspice will continue, deliver wrong results and
+ exit with error code 0 (no error detected!).
+\end_layout
+
+\begin_layout Standard
+In addition ngspice may issue warning messages like 'Warning: ...'.
+ These should cover recoverable errors only.
+\end_layout
+
+\begin_layout Standard
+So there is still work to be done to define a consistent error messaging,
+ recovery or exiting.
+ A first step is the user defiable variable 
+\family sans
+\series bold
+strict_errorhandling
+\family default
+\series default
+.
+ This variable may be set in files spinit (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+) or .spiceinit (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+) to immediately stop ngspice, after an error is detected during parsing
+ the circuit.
+ An error message is sent, the ngspice exit code is 1.
+ This behaviour deviates from traditional spice errror handling and thus
+ is introduced as an option only.
+\end_layout
+
+\begin_layout Standard
+XSPICE error messages are explained in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Error-Messages"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -102268,6 +102398,12 @@ Evt_Udn_Info_t udn_int_info = {
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Error-Messages"
+
+\end_inset
+
 Error Messages 
 \end_layout
 
