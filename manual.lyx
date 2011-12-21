@@ -16857,6 +16857,10 @@ name "sec:B-source-(ASRC)"
 B source (ASRC)
 \end_layout
 
+\begin_layout Subsection
+Syntax and usage
+\end_layout
+
 \begin_layout Standard
 \begin_inset Box Frameless
 position "t"
@@ -17594,9 +17598,12 @@ plot vres#branch
 
 \end_layout
 
-\begin_layout Description
-par('expression'): The B source syntax may also be used in output lines
- like 
+\begin_layout Subsection
+par('expression')
+\end_layout
+
+\begin_layout Standard
+The B source syntax may also be used in output lines like 
 \family typewriter
 .plot
 \family default
@@ -17610,7 +17617,13 @@ reference "sub:par('expression'):-Algebraic-expressions"
  ).
 \end_layout
 
-\begin_layout Description
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:PiecewiseLinearFunction:-pwl"
+
+\end_inset
+
 Piecewise
 \begin_inset space ~
 \end_inset
@@ -17992,6 +18005,10 @@ name "sec:E-source-(non-linear"
 E source (non-linear voltage source)*
 \end_layout
 
+\begin_layout Subsection
+VOL
+\end_layout
+
 \begin_layout Standard
 \begin_inset Box Frameless
 position "t"
@@ -18074,6 +18091,10 @@ reference "sub:.param-line"
  ' or {, } may be used to delimit the function.
 \end_layout
 
+\begin_layout Subsection
+VALUE
+\end_layout
+
 \begin_layout Standard
 \begin_inset Box Frameless
 position "t"
@@ -18130,6 +18151,121 @@ E41 4 0 value = {V(3)*V(3)-Offs}
 
 \end_layout
 
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:table"
+
+\end_inset
+
+TABLE
+\end_layout
+
+\begin_layout Standard
+Data may be entered from the listings of a data table similar to the pwl
+ B-Source (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:PiecewiseLinearFunction:-pwl"
+
+\end_inset
+
+).
+ Data are grouped into x, y pairs.
+ 
+\series bold
+Expression
+\series default
+ may be an equation or an expression containing node voltages or branch
+ currents (in the form of i(vm)) and any other terms as given for the B
+ source and described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+.
+ It may contain parameters (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.param-line"
+
+\end_inset
+
+).
+ ' or {, } may be used to delimit the function.
+ 
+\series bold
+Expression
+\series default
+ delivers the x-value, which is used to generate a corresponding y-value,
+ according to the tabulated value pairs, using linear interpolation.
+ If the x-value is below x0 , y0 is returned, above x2 y2 is returned (limiting
+ function).
+ The value pairs have to be real numbers, parameters are 
+\series bold
+not
+\series default
+ allowed!
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Syntax for data entry from table:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Exxx n1 n2 TABLE {expression} = (x0, y0) (x1, y1) (x2, y2)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example (simple comparator):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ECMP 11 0 TABLE {V(10,9)} = (-5MV, 0V) (5MV, 5V) 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -18138,6 +18274,10 @@ name "sec:G-source-(non-linear"
 \end_inset
 
 G source (non-linear current source)*
+\end_layout
+
+\begin_layout Subsection
+CUR
 \end_layout
 
 \begin_layout Standard
@@ -18222,6 +18362,10 @@ reference "sub:.param-line"
  
 \end_layout
 
+\begin_layout Subsection
+VALUE
+\end_layout
+
 \begin_layout Standard
 \begin_inset Box Frameless
 position "t"
@@ -18276,6 +18420,10 @@ G51 55 225 value = 'V(3)*V(3)-Offs'
 \end_inset
 
 
+\end_layout
+
+\begin_layout Subsection
+Example
 \end_layout
 
 \begin_layout Standard
@@ -18478,6 +18626,84 @@ spinit
 set ngbehavior=all
 \family default
 .
+\end_layout
+
+\begin_layout Subsection
+TABLE
+\end_layout
+
+\begin_layout Standard
+A data entry by a tabulated listing is available with syntax similar to
+ the E-Source (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:table"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Syntax for data entry from table:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Gxxx n1 n2 TABLE {expression} = (x0, y0) (x1, y1) (x2, y2)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example (simple comparator with current output and voltage control):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+GCMP 0 11 TABLE {V(10,9)} = (-5MV, 0V) (5MV, 5V)
+\end_layout
+
+\begin_layout Plain Layout
+
+R 11 0 1k
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Chapter
