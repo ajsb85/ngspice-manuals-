@@ -12408,7 +12408,7 @@ r3 3 33 10k
 
 \begin_layout Plain Layout
 
-vm3 0 33 dc 0 $ <--- measure the current
+vm3 33 0 dc 0 $ <--- measure the current
 \end_layout
 
 \begin_layout Plain Layout
@@ -47925,6 +47925,7 @@ s
 
  that allows for flexible modulation of the frequency domain characteristics
  of a signal.
+ Ac and transient simulations are supported.
  The code model may be configured to produce an arbitrary s-domain transfer
  function with the following restrictions:
 \end_layout
@@ -47968,11 +47969,15 @@ s
 \end_layout
 
 \begin_layout LyX-Code
-.model filter s_xfer(gain=0.139713 num_coeff=[1.0 0.0 0.07464102]
+.model filter s_xfer(gain=0.139713 int_ic=[0 0 0]
 \end_layout
 
 \begin_layout LyX-Code
-+                                  den_coeff=[1.0 0.998942 0.01170077])
++ num_coeff=[1.0 0.0 0.07464102] 
+\end_layout
+
+\begin_layout LyX-Code
++ den_coeff=[1.0 0.998942 0.01170077])
 \end_layout
 
 \begin_layout LyX-Code
@@ -47992,8 +47997,15 @@ s
 \end_layout
 
 \begin_layout Standard
-The s-domain transfer function includes gain and input offset parameters
- to allow for tailoring of the required signal.
+The s-domain transfer function includes 
+\series bold
+gain
+\series default
+ and 
+\series bold
+in_offset
+\series default
+ (input offset) parameters to allow for tailoring of the required signal.
  There are no limits on the internal signal values or on the output value
  of the s-domain transfer function, so you are cautioned to specify gain
  and coefficient values that will not cause the model to produce excessively
@@ -48003,8 +48015,11 @@ s of the total s-domain transfer function at each frequency of interest.
 \end_layout
 
 \begin_layout Standard
-The denormalized freq term allows you to specify coefficients for a normalized
- filter (i.e.
+The 
+\series bold
+denormalized_freq
+\series default
+ term allows you to specify coefficients for a normalized filter (i.e.
  one in which the frequency of interest is 1 rad/s).
  Once these coefficients are included, specifying the denormalized frequency
  value 
@@ -48035,7 +48050,7 @@ In order to define an s_xfer model for the above, but with the corner frequency
 \end_layout
 
 \begin_layout LyX-Code
-a12 cheby1 
+a12 node1 node2 cheby1 
 \end_layout
 
 \begin_layout LyX-Code
@@ -48043,12 +48058,12 @@ a12 cheby1
 \end_layout
 
 \begin_layout LyX-Code
-+                    denormalized_freq=1500)
++                    int_ic=[0 0 0] denormalized_freq=1500)
 \end_layout
 
 \begin_layout Standard
-In the above, you add the normalized coefficients and scales the filter
- through the use of the denormalized freq parameter.
+In the above, you add the normalized coefficients and scale the filter through
+ the use of the denormalized freq parameter.
  Similar results could have been achieved by performing the denormalization
  prior to specification of the coefficients, and setting denormalized freq
  to the value 1.0 (or not specifying the frequency, as the default is 1.0
@@ -48061,6 +48076,21 @@ Truncation error checking is included in the s-domain transfer block.
  This should provide for more accurate simulations, since the model will
  inherently request smaller time increments between simulation points if
  truncation errors would otherwise be excessive.
+\end_layout
+
+\begin_layout Standard
+The 
+\series bold
+int_ic
+\series default
+ parameter is an array that must be of the same size as the array of values
+ specified for the 
+\series bold
+den_coeff
+\series default
+ parameter.
+ Even if a 0 start value is required, you have to add the specific int_ic
+ vector to the set of coefficients (see the examples above and below).
 \end_layout
 
 \begin_layout LyX-Code
@@ -48086,7 +48116,11 @@ a14 9 22 cheby_LP_3KHz
 \end_layout
 
 \begin_layout LyX-Code
-.model cheby_LP_3KHz s_xfer(in_offset=0.0 gain=1.0 num_coeff=[1.0] 
+.model cheby_LP_3KHz s_xfer(in_offset=0.0 gain=1.0 int_ic=[0 0 0]
+\end_layout
+
+\begin_layout LyX-Code
++                           num_coeff=[1.0] 
 \end_layout
 
 \begin_layout LyX-Code
