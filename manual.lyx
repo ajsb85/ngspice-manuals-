@@ -4243,6 +4243,12 @@ There is no restriction on the file name imposed by ngspice beyond those
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:.LIB"
+
+\end_inset
+
 .LIB
 \end_layout
 
@@ -18266,6 +18272,369 @@ ECMP 11 0 TABLE {V(10,9)} = (-5MV, 0V) (5MV, 5V)
 
 \end_layout
 
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:POLY"
+
+\end_inset
+
+POLY
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+EXXXX N+ N- (POLY (ND)) NC1+ NC1- (NC2+ NC2-...) P0 (P1...)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ENONLIN 100 101 POLY(2) 3 0 4 0 0.0 13.6 0.2 0.005 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+POLY(ND) Specifies the number of dimensions of the polynomial.
+ The number of pairs of controlling nodes must be equal to the number of
+ dimensions.
+\end_layout
+
+\begin_layout Standard
+(N+) and (N-) nodes are output nodes.
+ Positive current flows from the (+) node through the source to the (-)
+ node.
+\end_layout
+
+\begin_layout Standard
+The <NC1+> and <NC1-> are in pairs and define a set of controlling voltages.
+ A particular node can appear more than once, and the output and controlling
+ nodes need not be different.
+ 
+\end_layout
+
+\begin_layout Standard
+The example yields a voltage output controlled by two input voltages v(3,0)
+ and v(4,0).
+ Four polynomal coefficients are given.
+ The equivalent function to generate the output is:
+\end_layout
+
+\begin_layout LyX-Code
+0 + 13.6 * v(3) + 0.2 * v(4) + 0.005 * v(3) * v(3)
+\end_layout
+
+\begin_layout Standard
+Generally you will set the equation according to
+\end_layout
+
+\begin_layout LyX-Code
+POLY(1) y = p0 + k1*X1  + p2*X1*X1    + p3*X1*X1*X1 + ...
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+POLY(2) y = p0 + p1*X1         + p2*X2 + 
+\end_layout
+
+\begin_layout LyX-Code
+               + p3*X1*X1      + p4*X2*X1    + p5*X2*X2    + 
+\end_layout
+
+\begin_layout LyX-Code
+               + p6*X1*X1*X1   + p7*X2*X1*X1 + p8*X2*X2*X1 +    
+\end_layout
+
+\begin_layout LyX-Code
+               + p9*X2*X2*X2   + ...
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+POLY(3) y = p0 + p1*X1    + p2*X2    + p3*X3    + 
+\end_layout
+
+\begin_layout LyX-Code
+               + p4*X1*X1 + p5*X2*X1 + p6*X3*X1 + 
+\end_layout
+
+\begin_layout LyX-Code
+               + p7*X2*X2 + p8*X2*X3 + p9*X3*X3 + ...
+\end_layout
+
+\begin_layout Standard
+where X1 is the voltage difference of the first input node pair, X2 of the
+ second pair and so on.
+ Keeping track of all polynomal coefficient obviously becomes rather tedious
+ for larger polynomals.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:LAPLACE"
+
+\end_inset
+
+LAPLACE
+\end_layout
+
+\begin_layout Standard
+Currently ngspice does not offer a direct E-Source element with the LAPLACE
+ option.
+ There is however, a XSPICE code model equivalent called 
+\series bold
+x_fer
+\series default
+ (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:S-Domain-Transfer-Function"
+
+\end_inset
+
+), which you may invoke manually.
+ The XSPICE option has to enabled (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-Installation-under"
+
+\end_inset
+
+).
+ AC (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.AC:-Small-Signal-AC"
+
+\end_inset
+
+) and transient analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.TRAN:-Transient-Analysis"
+
+\end_inset
+
+) is supported.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+The following E-Source:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ELOPASS 4 0 LAPLACE {V(1)} {10 / (s/6800 + 1)}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+may be replaced by:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+AELOPASS 1 int_4 filter1
+\end_layout
+
+\begin_layout Plain Layout
+
+.model filter1 x_fer(gain=10 int_ic=[0 0] num_coeff=[1]
+\end_layout
+
+\begin_layout Plain Layout
+
++                    den_coeff=[1 1.47e-4]
+\end_layout
+
+\begin_layout Plain Layout
+
+ELOPASS 4 0 int_4 0 1
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+where you have the voltage of node 1 as input, an intermediate output node
+ int_4 and an E-source as buffer, so to keep the name 'ELOPASS' available
+ if further processing is required.
+\end_layout
+
+\begin_layout Standard
+If the controlling expression is more complex than just a voltage node,
+ you may add a B-Source (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:B-source-(ASRC)"
+
+\end_inset
+
+) for evaluating the expression before enmtering the A-device.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+E-Source with complex controlling expression:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ELOPASS 4 0 LAPLACE {V(1)*v(2)} {10 / (s/6800 + 1)}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+may be replaced by:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+BELOPASS int_1 0 V=V(1)*v(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+AELOPASS int_1 int_4 filter1
+\end_layout
+
+\begin_layout Plain Layout
+
+.model filter1 x_fer(gain=10 int_ic=[0 0] num_coeff=[1]
+\end_layout
+
+\begin_layout Plain Layout
+
++                    den_coeff=[1 1.47e-4]
+\end_layout
+
+\begin_layout Plain Layout
+
+ELOPASS 4 0 int_4 0 1
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -18420,6 +18789,116 @@ G51 55 225 value = 'V(3)*V(3)-Offs'
 \end_inset
 
 
+\end_layout
+
+\begin_layout Subsection
+TABLE
+\end_layout
+
+\begin_layout Standard
+A data entry by a tabulated listing is available with syntax similar to
+ the E-Source (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:table"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Syntax for data entry from table:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Gxxx n1 n2 TABLE {expression} = (x0, y0) (x1, y1) (x2, y2)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example (simple comparator with current output and voltage control):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+GCMP 0 11 TABLE {V(10,9)} = (-5MV, 0V) (5MV, 5V)
+\end_layout
+
+\begin_layout Plain Layout
+
+R 11 0 1k
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+POLY
+\end_layout
+
+\begin_layout Standard
+see E-Source at chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:POLY"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+LAPLACE
+\end_layout
+
+\begin_layout Standard
+See E-Source, chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:LAPLACE"
+
+\end_inset
+
+ , for an equivalent code model replacement.
 \end_layout
 
 \begin_layout Subsection
@@ -18626,84 +19105,6 @@ spinit
 set ngbehavior=all
 \family default
 .
-\end_layout
-
-\begin_layout Subsection
-TABLE
-\end_layout
-
-\begin_layout Standard
-A data entry by a tabulated listing is available with syntax similar to
- the E-Source (see chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:table"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-Syntax for data entry from table:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-Gxxx n1 n2 TABLE {expression} = (x0, y0) (x1, y1) (x2, y2)
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-Example (simple comparator with current output and voltage control):
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-GCMP 0 11 TABLE {V(10,9)} = (-5MV, 0V) (5MV, 5V)
-\end_layout
-
-\begin_layout Plain Layout
-
-R 11 0 1k
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \begin_layout Chapter
@@ -42501,7 +42902,21 @@ Mixed-Mode and Behavioral Modeling with XSPICE
 Ngspice implements XSPICE extensions for behavioral and mixed-mode (analog
  and digital) modeling.
  In the XSPICE framework this is referred to as code level modeling.
- This chapter describes the predefined models available in ngspice, stemming
+ Behavioral modelling may benefit dramatically because XSPICE offers a means
+ to add analog functionality programmed in C.
+ Many examples (amplifiers, oscillators, filters ...) are presented in the
+ following.
+ Even more flexibility is available because you may define your own models
+ and use them in addition and in combination with all the already existing
+ ngspice functionality.
+ Mixed mode simulation is speeded up significantly by simulating the digital
+ part in an event driven manner, in that state equations use only a few
+ allowed states and are evaluated only during switching, and not continuously
+ in time and signal as in a pure analog simulator.
+\end_layout
+
+\begin_layout Standard
+This chapter describes the predefined models available in ngspice, stemming
  from the original XSPICE simulator.
  The instructions for writing new code models are given in chapter 
 \begin_inset CommandInset ref
@@ -47879,6 +48294,12 @@ a13 7 12 time_count
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:S-Domain-Transfer-Function"
+
+\end_inset
+
 S-Domain Transfer Function
 \end_layout
 
@@ -67501,6 +67922,341 @@ C1 n1 n0 3.3nF
 \begin_layout Plain Layout
 
 R1 0 n1 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Compatibility
+\end_layout
+
+\begin_layout Standard
+ngspice is a direct derivative of spice3f5 from UC Berkeley and thus inherits
+ all of the commands available in its predecessor.
+ Thanks to the open source policy of UCB (original spice3 from 1994 is still
+ available 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
+
+\end_inset
+
+), several commercial variants have sprung off, either being more dedicated
+ to IC design or more concentrating on simulating discrete and board level
+ electronics.
+ None of the commercial and almost none of the freely downloadable spice
+ providers publishes the source code.
+ All of them have proceeded with the development, by adding functionality,
+ or by adding a more dedicated user interface.
+ Some have kept the original spice syntax for their netlist description,
+ others have quickly changed some if not many of the commands, functions
+ and procedures.
+ Thus it is difficult, if not impossible, to offer a simulator which aknowledges
+ all of these netlist dialects.
+ ngspice includes some features which enhance compatibility which are included
+ automatically.
+ Others may be invoked by the user by small additions to the netlist input
+ file.
+ Some of them are listed in this chapter, some will be integrated into ngspice
+ at a later stage, others will be added if they are reported by users.
+\end_layout
+
+\begin_layout Subsection
+Missing functions
+\end_layout
+
+\begin_layout Standard
+You may add one or more function definitions to your input file, as listed
+ below.
+\end_layout
+
+\begin_layout LyX-Code
+.func LIMIT(x,a,b) {min(max(x, a), b)}
+\end_layout
+
+\begin_layout LyX-Code
+.func PWR(x,a) {abs(x) ** a}
+\end_layout
+
+\begin_layout LyX-Code
+.func PWRS(x,a) {sgn(x) * PWR(x,a)}
+\end_layout
+
+\begin_layout LyX-Code
+.func stp(x) {u(x)}
+\end_layout
+
+\begin_layout Subsection
+Devices
+\end_layout
+
+\begin_layout Subsubsection
+E Source with LAPLACE
+\end_layout
+
+\begin_layout Standard
+see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:LAPLACE"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsubsection
+VSwitch
+\end_layout
+
+\begin_layout Standard
+The VSwitch
+\end_layout
+
+\begin_layout LyX-Code
+S1 2 3 11 0 SW 
+\end_layout
+
+\begin_layout LyX-Code
+.MODEL SW VSWITCH(VON=5V VOFF=0V RON=0.1 ROFF=100K)
+\end_layout
+
+\begin_layout Standard
+may become
+\end_layout
+
+\begin_layout LyX-Code
+a1 11 (2 3) sw
+\end_layout
+
+\begin_layout LyX-Code
+.MODEL SW aswitch(cntl_off=0.0 cntl_on=5.0 r_off=1e5
+\end_layout
+
+\begin_layout LyX-Code
++ r_on=0.1 log=TRUE)
+\end_layout
+
+\begin_layout Standard
+The XSPICE option has to be enabled.
+\end_layout
+
+\begin_layout Subsection
+Controls and commands
+\end_layout
+
+\begin_layout Subsubsection
+.lib
+\end_layout
+
+\begin_layout Standard
+The ngspice .lib command (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.LIB"
+
+\end_inset
+
+) requires two parameters, a file name followed by a library name.
+ If no library name is given, the line
+\end_layout
+
+\begin_layout LyX-Code
+.lib filename
+\end_layout
+
+\begin_layout Standard
+should be replaced by
+\end_layout
+
+\begin_layout LyX-Code
+.inc filename
+\end_layout
+
+\begin_layout Subsubsection
+.step
+\end_layout
+
+\begin_layout Standard
+Repeated analysis in ngspice if offered by a short script inside of a .control
+ section (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Parameter-sweep"
+
+\end_inset
+
+) added to the input file.
+ A simple application (multiple dc sweeps) is shown below.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Input file with parameter sweep 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+parameter sweep
+\end_layout
+
+\begin_layout Plain Layout
+
+* resistive divider, R1 swept from start_r to stop_r
+\end_layout
+
+\begin_layout Plain Layout
+
+* replaces .STEP R1 1k 10k 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 1 2 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 2 0 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+VDD 1 0 DC 1
+\end_layout
+
+\begin_layout Plain Layout
+
+.dc VDD 0 1 .1
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+let start_r = 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+let stop_r = 10k
+\end_layout
+
+\begin_layout Plain Layout
+
+let delta_r = 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+let r_act = start_r
+\end_layout
+
+\begin_layout Plain Layout
+
+* loop
+\end_layout
+
+\begin_layout Plain Layout
+
+while r_act le stop_r
+\end_layout
+
+\begin_layout Plain Layout
+
+  alter r1 r_act
+\end_layout
+
+\begin_layout Plain Layout
+
+  run
+\end_layout
+
+\begin_layout Plain Layout
+
+  write dc-sweep.out v(2)
+\end_layout
+
+\begin_layout Plain Layout
+
+  set appendwrite
+\end_layout
+
+\begin_layout Plain Layout
+
+  let r_act = r_act + delta_r
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+plot dc1.v(2) dc2.v(2) dc3.v(2) dc4.v(2) dc5.v(2) 
+\end_layout
+
+\begin_layout Plain Layout
+
++ dc6.v(2) dc7.v(2) dc8.v(2) dc9.v(2) dc10.v(2) 
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \begin_layout Plain Layout
