@@ -5751,7 +5751,7 @@ The result of logical operators is 1 or 0 , for True or False.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="21" columns="2">
+<lyxtabular version="3" rows="23" columns="2">
 <features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="10cm">
@@ -5950,6 +5950,46 @@ abs(x)
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+floor(x)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Largest integer that is less than or equal to x
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ceil(x)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Smallest integer that is greater than or equal to x
 \end_layout
 
 \end_inset
@@ -6454,7 +6494,7 @@ Warning: this is NOT possible in embedded .control parts of a source file,
 \end_layout
 
 \begin_layout Standard
-Now, there is some possible confusion in Spice because of multiple numerical
+Now, there is some possible confusion in ngspice because of multiple numerical
  expression features.
  The .param lines and the braces expressions (see next chapter 
 \begin_inset CommandInset ref
@@ -6465,7 +6505,7 @@ reference "sec:func"
 
 ) are evaluated in the front-end, that is, just after the subcircuit expansion.
  (Technically, the X lines are kept as comments in the expanded circuit
- so that the actual parameters can correctly be substituted ).
+ so that the actual parameters can correctly be substituted).
  So, after the netlist expansion and before the internal data setup, all
  number attributes in the circuit are known constants.
  However, there are some circuit elements in Spice which accept arithmetic
@@ -6481,9 +6521,9 @@ reference "sec:Non-linear-Dependent-Sources"
 ), as well as E- and G-sources and R-, L-, or C-devices.
  The syntactic difference is that "compile-time" expressions are within
  braces, but "run-time" expressions have no braces.
- To make things more complicated, the back-end language JDML also accepts
- arithmetic/logic expressions that operate on its own scalar or vector data
- sets (
+ To make things more complicated, the back-end ngspice scripting language
+ also accepts arithmetic/logic expressions that operate on its own scalar
+ or vector data sets (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Expressions,-Functions,-and"
@@ -17070,7 +17110,7 @@ logarithmic: exp, ln, log
 \end_layout
 
 \begin_layout Description
-Other: abs, sqrt, u, u2, uramp, 
+Other: abs, sqrt, u, u2, uramp, floor, ceil
 \end_layout
 
 \begin_layout Description
@@ -68762,7 +68802,7 @@ The following functions are available:
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="28" columns="2">
+<lyxtabular version="3" rows="29" columns="2">
 <features>
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -69172,6 +69212,46 @@ The hyperbolic tangent of vector.
 \begin_inset Text
 
 \begin_layout Plain Layout
+floor(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Largest integer that is less than or equal to vector.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ceil(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Smallest integer that is greater than or equal to vector.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 norm(vector)
 \end_layout
 
@@ -69302,7 +69382,7 @@ The result is a vector of length number, all elements having a value 1.
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -69311,34 +69391,11 @@ length(vector)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The length of vector.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-interpolate(plot.vector)
-\end_layout
-
-\end_inset
-</cell>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-The result of interpolating the named vector onto the scale of the current
- plot.
- This function uses the variable polydegree to determine the degree of interpola
-tion.
+The length of vector.
 \end_layout
 
 \end_inset
@@ -69353,7 +69410,7 @@ tion.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="5" columns="2">
+<lyxtabular version="3" rows="6" columns="2">
 <features>
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -69372,6 +69429,29 @@ Name
 
 \begin_layout Plain Layout
 Function
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+interpolate(plot.vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The result of interpolating the named vector onto the scale of the current
+ plot.
+ This function uses the variable polydegree to determine the degree of interpola
+tion.
 \end_layout
 
 \end_inset
