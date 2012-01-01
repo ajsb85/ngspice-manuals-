@@ -4163,6 +4163,12 @@ t blocks independently from any circuit hierarchy.
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:.INCLUDE"
+
+\end_inset
+
 .INCLUDE
 \end_layout
 
@@ -4318,12 +4324,68 @@ The
 \series bold
 libname
 \series default
- may be selected.
+ will be selected.
  The statements of each library inside the *.lib file are enclosed in 
 \family typewriter
 .LIB libname <...> .ENDL
 \family default
  statements.
+\end_layout
+
+\begin_layout Standard
+If the compatibility mode (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Compatibility"
+
+\end_inset
+
+) is set to 
+\family typewriter
+'ps'
+\family default
+ by 
+\family typewriter
+set ngbehavior=ps
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) in spinit (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+) or .spiceinit (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+), then a simplyfied syntax 
+\family typewriter
+.LIB filename
+\family default
+ is available: a warning is issued and 
+\family typewriter
+filename
+\family default
+ is simply included as described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.INCLUDE"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -6655,6 +6717,181 @@ x*y
 \family default
 .
  Function statements may be nested to a depth of t.b.d..
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:.csparam"
+
+\end_inset
+
+.csparam
+\end_layout
+
+\begin_layout Standard
+Create a constant vector (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Vectors"
+
+\end_inset
+
+) from a parameter in plot (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Plots"
+
+\end_inset
+
+) 
+\begin_inset Quotes eld
+\end_inset
+
+const
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.csparam <ident> = <expr>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.param pippo=5
+\end_layout
+
+\begin_layout Plain Layout
+
+.param pp=6
+\end_layout
+
+\begin_layout Plain Layout
+
+.csparam pippp={pippo + pp}
+\end_layout
+
+\begin_layout Plain Layout
+
+.param p={pp}
+\end_layout
+
+\begin_layout Plain Layout
+
+.csparam pap='pp+p'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In the example shown, vectors pippp, and pap are added to the constants,
+ which already reside in plot 
+\begin_inset Quotes eld
+\end_inset
+
+const
+\begin_inset Quotes erd
+\end_inset
+
+, with length one and real values.
+ These vectors are generated during circuit parsing and thus cannot be changed
+ later (same as with ordinary parameters).
+ They may be used in ngspice scripts and .control sections (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Interactive-Interpreter"
+
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Standard
+The use of .csparam is still experimental and has to be tested.
+ A simple usage is shown below.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+* test csparam
+\end_layout
+
+\begin_layout LyX-Code
+.param TEMPS = 27
+\end_layout
+
+\begin_layout LyX-Code
+.csparam newt = {3*TEMPS} 
+\end_layout
+
+\begin_layout LyX-Code
+.csparam mytemp = '2 + TEMPS'
+\end_layout
+
+\begin_layout LyX-Code
+.control
+\end_layout
+
+\begin_layout LyX-Code
+echo $&newt $&mytemp
+\end_layout
+
+\begin_layout LyX-Code
+.endc
+\end_layout
+
+\begin_layout LyX-Code
+.end 
 \end_layout
 
 \begin_layout Section
@@ -67980,6 +68217,12 @@ R1 0 n1 1k
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Compatibility"
+
+\end_inset
+
 Compatibility
 \end_layout
 
@@ -68009,10 +68252,85 @@ target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
  all of these netlist dialects.
  ngspice includes some features which enhance compatibility which are included
  automatically.
+ This selection may be controlled to some extend by setting the compitibility
+ mode.
  Others may be invoked by the user by small additions to the netlist input
  file.
  Some of them are listed in this chapter, some will be integrated into ngspice
  at a later stage, others will be added if they are reported by users.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Compatibility-mode"
+
+\end_inset
+
+Compatibility mode
+\end_layout
+
+\begin_layout Standard
+The variable (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) ngbehavior sets the compatibility mode.
+ 
+\family typewriter
+'all'
+\family default
+ is set as the default value.
+ 
+\family typewriter
+'spice3'
+\family default
+ as invoked by the command 
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+set ngbehavior=spice3
+\family default
+ 
+\end_layout
+
+\begin_layout Standard
+in 
+\family typewriter
+\series bold
+spinit
+\family default
+\series default
+ or 
+\family typewriter
+\series bold
+.spiceinit
+\family default
+\series default
+ will disable some of the advanced ngspice features.
+ 
+\family typewriter
+'ps'
+\family default
+ will enable including a library by a simple 
+\family typewriter
+.lib <lib_filename>
+\family default
+ statement which is not compatible to the more comfortable library handling
+ described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.LIB"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -68126,6 +68444,21 @@ should be replaced by
 
 \begin_layout LyX-Code
 .inc filename
+\end_layout
+
+\begin_layout Standard
+Alternatively, the compatibility mode (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Compatibility-mode"
+
+\end_inset
+
+) may be set to 
+\family typewriter
+'ps'
+\family default
+.
 \end_layout
 
 \begin_layout Subsubsection
@@ -69839,9 +70172,28 @@ reference "cha:Model-and-Device"
  The value is a vector of length 1.
  This function is also available with the show command, and is available
  with variables for convenience for command scripts.
- There are a number of pre-defined constants in ngspice, which you may use
+ 
+\end_layout
+
+\begin_layout Standard
+There are a number of pre-defined constants in ngspice, which you may use
  by their name.
- They are:
+ They are stored in plot (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Plots"
+
+\end_inset
+
+) 
+\begin_inset Quotes eld
+\end_inset
+
+const
+\begin_inset Quotes erd
+\end_inset
+
+ and are listed in the table below:
 \end_layout
 
 \begin_layout Standard
@@ -70265,7 +70617,25 @@ These constants are all given in MKS units.
  then it takes precedence.
 \end_layout
 
+\begin_layout Standard
+Additional constants may be generated during circuit setup (see .csparam,
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.csparam"
+
+\end_inset
+
+).
+\end_layout
+
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Plots"
+
+\end_inset
+
 Plots
 \end_layout
 
@@ -80385,17 +80755,52 @@ nfreqs The number of frequencies to compute in the Fourier command.
 
 \begin_layout Description
 ngbehavior Sets the compatibility mode of ngspice.
- Its value 
+ To be set in spinit (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+) or .spiceinit (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+).Its value 
 \family typewriter
 'all'
 \family default
- has to be defined in spinit and will inprove compatibility to commercial
- simulators.
+ will inprove compatibility to commercial simulators.
  Full compatibility is however 
 \series bold
 not
 \series default
  the intension of ngspice! This value may be set as a standard in the future.
+ 
+\family typewriter
+'ps'
+\family default
+, 
+\family typewriter
+'hs'
+\family default
+ and 
+\family typewriter
+'spice3'
+\family default
+ are available.
+ See chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Compatibility"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Description
@@ -80937,6 +81342,12 @@ $#foo
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Vectors"
+
+\end_inset
+
 Vectors
 \end_layout
 
