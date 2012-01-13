@@ -67910,6 +67910,19 @@ cat input.cir|ngspice -s|more
 
 \end_layout
 
+\begin_layout Standard
+Under MS Windows you will need to compile ngspice as a console application
+ (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:ngspice-mingw-or"
+
+\end_inset
+
+) for this server mode usage.
+\end_layout
+
 \begin_layout Section
 Ngspice control via input, output fifos
 \end_layout
@@ -120055,6 +120068,40 @@ $ make 2> make.err
 \begin_layout Standard
 To-Do: find appropriate presets for variables ? rewrite tests for headers
  and libs (search exclusively in mingw directories) 
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:ngspice-mingw-or"
+
+\end_inset
+
+ngspice mingw or cygwin console executable
+\end_layout
+
+\begin_layout Standard
+If you omit the configure flag 
+\begin_inset Quotes eld
+\end_inset
+
+--with-windows
+\begin_inset Quotes erd
+\end_inset
+
+, you will obtain a console application.
+\end_layout
+
+\begin_layout LyX-Code
+./configure --enable-xspice --enable-cider --enable-openmp
+\begin_inset Newline newline
+\end_inset
+
+ --disable-debug CFLAGS=-m32 LDFLAGS=-m32 prefix=C:/Spice
+\end_layout
+
+\begin_layout Standard
+is an example for TDM mingw, 32 Bit ngspice console.
 \end_layout
 
 \begin_layout Section
