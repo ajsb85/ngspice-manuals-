@@ -67865,10 +67865,11 @@ A program may write the spice input to the console.
 \series bold
 cat
 \series default
- reads the input file and prints it content to the console, which is by
- a first pipe redirected to ngspice, which transfers its output to 
+ reads the input file and prints it content to the console, which is redirected
+ to ngspice by a first pipe, ngspice transfers its output (similar to a
+ raw file, see below) to 
 \series bold
-more
+less
 \series default
  via another pipe.
 \end_layout
@@ -67887,7 +67888,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Example:
+Example command line:
 \end_layout
 
 \begin_layout Plain Layout
@@ -67897,7 +67898,7 @@ status open
 
 \begin_layout Plain Layout
 
-cat input.cir|ngspice -s|more
+cat input.cir|ngspice -s|less
 \end_layout
 
 \end_inset
@@ -67921,6 +67922,236 @@ reference "sub:ngspice-mingw-or"
 \end_inset
 
 ) for this server mode usage.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example input file:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+test -s
+\end_layout
+
+\begin_layout Plain Layout
+
+v1 1 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+r1 1 0 2k
+\end_layout
+
+\begin_layout Plain Layout
+
+.options filetype=ascii
+\end_layout
+
+\begin_layout Plain Layout
+
+.save i(v1)
+\end_layout
+
+\begin_layout Plain Layout
+
+.dc v1 -1 1 0.5
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If you start ngspice console with
+\end_layout
+
+\begin_layout LyX-Code
+ngspice -s
+\end_layout
+
+\begin_layout Standard
+you may type in the above circuit line by line (not to forget the first
+ line, which is a title and will be ignored).
+ If you close your input with
+\family typewriter
+ ctrl Z
+\family default
+, and
+\family typewriter
+ return
+\family default
+, you will get the following output (this is valid for MINGW only) on the
+ console, like a raw file:
+\end_layout
+
+\begin_layout LyX-Code
+Circuit: test -s
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+Title: test -s
+\end_layout
+
+\begin_layout LyX-Code
+Date: Sun Jan 15 18:57:13 2012
+\end_layout
+
+\begin_layout LyX-Code
+Plotname: DC transfer characteristic
+\end_layout
+
+\begin_layout LyX-Code
+Flags: real
+\end_layout
+
+\begin_layout LyX-Code
+No.
+ Variables: 2
+\end_layout
+
+\begin_layout LyX-Code
+No.
+ Points: 0
+\end_layout
+
+\begin_layout LyX-Code
+Variables:
+\end_layout
+
+\begin_layout LyX-Code
+No.
+ of Data Columns : 2
+\end_layout
+
+\begin_layout LyX-Code
+0 v(v-sweep) voltage
+\end_layout
+
+\begin_layout LyX-Code
+1 i(v1) current
+\end_layout
+
+\begin_layout LyX-Code
+Values:
+\end_layout
+
+\begin_layout LyX-Code
+0   -1.000000000000000e+000
+\end_layout
+
+\begin_layout LyX-Code
+   5.000000000000000e-004
+\end_layout
+
+\begin_layout LyX-Code
+1   -5.000000000000000e-001
+\end_layout
+
+\begin_layout LyX-Code
+   2.500000000000000e-004
+\end_layout
+
+\begin_layout LyX-Code
+2    0.000000000000000e+000
+\end_layout
+
+\begin_layout LyX-Code
+   0.000000000000000e+000
+\end_layout
+
+\begin_layout LyX-Code
+3    5.000000000000000e-001
+\end_layout
+
+\begin_layout LyX-Code
+  -2.500000000000000e-004
+\end_layout
+
+\begin_layout LyX-Code
+4    1.000000000000000e+000
+\end_layout
+
+\begin_layout LyX-Code
+  -5.000000000000000e-004
+\end_layout
+
+\begin_layout LyX-Code
+@@@ 122 5
+\end_layout
+
+\begin_layout Standard
+The number 
+\family typewriter
+5
+\family default
+ of the last line 
+\family typewriter
+@@@ 122 5
+\family default
+ shows the number of data points, which is missing in the above line
+\family typewriter
+ No.
+ Points: 0
+\family default
+ because at the time of writing to the console it has not yet been available.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ctrl Z
+\family default
+ is not usable here in LINUX, a patch to install 
+\family typewriter
+ctrl D
+\family default
+ instead is being evaluated.
+\end_layout
+
+\begin_layout LyX-Code
+
 \end_layout
 
 \begin_layout Section
