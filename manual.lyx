@@ -75,11 +75,15 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 23plus
+Version 24
 \begin_inset Newline newline
 \end_inset
 
-(reflects the actual source code on CVS)
+
+\end_layout
+
+\begin_layout Standard
+
 \end_layout
 
 \begin_layout Author
@@ -200,7 +204,7 @@ work in progress
 
 .
  It may accompany a specific ngspice release, e.g.
- ngspice-23 as manual version 23.
+ ngspice-24 as manual version 24.
  If its name contains 
 \begin_inset Quotes eld
 \end_inset
@@ -1476,7 +1480,11 @@ The noise analysis portion of Ngspice does analysis device-generated noise
 \end_layout
 
 \begin_layout Subsection
-Periodic Steady State Analysis
+Periodic Steady State Analysis 
+\end_layout
+
+\begin_layout Standard
+(Experimental code, not yet made publicly available!)
 \end_layout
 
 \begin_layout Standard
@@ -12510,28 +12518,7 @@ off resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\nicefrac{1}{GMIN}$
-\end_inset
-
-
-\begin_inset Foot
-status open
-
-\begin_layout Plain Layout
-(See the
-\family typewriter
- .OPTIONS
-\family default
- control line for a description of 
-\begin_inset Formula $GMIN$
-\end_inset
-
-, its default value results in an off-resistance of 1.0e+12 ohms.)
-\end_layout
-
-\end_inset
-
-
+1.0e+12 (*)
 \end_layout
 
 \end_inset
@@ -12551,6 +12538,33 @@ SW,CSW
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+(*) Or 
+\begin_inset Formula $1/GMIN$
+\end_inset
+
+, if you have set 
+\begin_inset Formula $GMIN$
+\end_inset
+
+ to any other value, see the
+\family typewriter
+ .OPTIONS
+\family default
+ control line (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:DC-Solution-Options"
+
+\end_inset
+
+) for a description of 
+\begin_inset Formula $GMIN$
+\end_inset
+
+, its default value results in an off-resistance of 1.0e+12 ohms.
 \end_layout
 
 \begin_layout Standard
@@ -62653,6 +62667,10 @@ name "sub:.PSS:-Periodic_Steady_State-Analysis"
 \end_layout
 
 \begin_layout Standard
+(Experimental code, not yet made publicly available!)
+\end_layout
+
+\begin_layout Standard
 \begin_inset Box Frameless
 position "t"
 hor_pos "c"
@@ -79344,7 +79362,7 @@ ngspice 10 -> version
 
 \begin_layout Plain Layout
 
-** ngspice-23 : Circuit level simulation program
+** ngspice-24 : Circuit level simulation program
 \end_layout
 
 \begin_layout Plain Layout
@@ -79401,12 +79419,12 @@ ngspice 11 -> version 14
 
 \begin_layout Plain Layout
 
-Note: rawfile is version 14 (current version is 23)
+Note: rawfile is version 14 (current version is 24)
 \end_layout
 
 \begin_layout Plain Layout
 
-ngspice 12 -> version 23
+ngspice 12 -> version 24
 \end_layout
 
 \begin_layout Plain Layout
@@ -118002,11 +118020,11 @@ If a problem is found with the build process, please submit a report to
 
 \begin_layout Subsection
 Install from a tarball, e.g.
- ngspice-rework-23.tgz
+ ngspice-rework-24.tgz
 \end_layout
 
 \begin_layout Standard
-This covers installation from a tarball (for example ngspice-rework-23.tgz,
+This covers installation from a tarball (for example ngspice-rework-24.tgz,
  to be found at http://sourceforge.net/projects/ngspice/files/).
  After downloading the tar ball to a local directory unpack it using:
 \end_layout
@@ -118014,7 +118032,7 @@ This covers installation from a tarball (for example ngspice-rework-23.tgz,
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-rework-23.tgz 
+$ tar -zxvf ngspice-rework-24.tgz 
 \end_layout
 
 \begin_layout Standard
@@ -118910,7 +118928,7 @@ Put the install path you desire inside "", e.g.
 \begin_layout Standard
 The procedure of compiling a distribution (for example, a the most recent
  stable distribution from the ngspice website, e.g.
- ngspice-23.tar.gz), is as follows:
+ ngspice-24.tar.gz), is as follows:
 \end_layout
 
 \begin_layout Standard
