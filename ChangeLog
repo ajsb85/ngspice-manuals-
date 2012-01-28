@@ -1,5 +1,11 @@
  ============================ ngspice-24 ==================================
 
+2012-01-28 Robert Larice
+  fix incompatibility with lyx 1.6
+  caused by an empty layout section:
+    \begin_layout Standard
+    \end_layout
+
 2012-01-27 Holger Vogt
  * small updates, prepare release 24
 
@@ -8,10 +14,10 @@
 
 2012-01-01 Holger Vogt
  * 16.11, 31.2.7
- 
+
 2012-01-01 Holger Vogt
  * 2.10, 16.13
- 
+
 2011-12-26 Holger Vogt
  * floor, ceil functions
 
@@ -20,7 +26,7 @@
 
 2011-12-21 Holger Vogt
  * usage of int_ic in s_xfer chapt. 12.2.16
- * update chapts. 5.2, 5.3: E- or G-Source with TABLE 
+ * update chapts. 5.2, 5.3: E- or G-Source with TABLE
 
 2011-12-17 Holger Vogt
  * error handling chapt. 18.5
@@ -40,10 +46,10 @@
 
 2011-11-20 Holger Vogt
  * small update in intro
- 
+
 2011-11-05 Holger Vogt
  * small update to chapt. 31, 32
- 
+
 2011-11-01 Holger Vogt
  * small update to chapt. 31
 
@@ -52,7 +58,7 @@
 
 2011-10-29 Holger Vogt
  * small updates to chapts. 2 and 6
- 
+
 2011-10-22 Holger Vogt
  * bug no. 3426444
  * conversion to lyx16 improved
@@ -67,19 +73,19 @@
 2011-10-02 Holger Vogt
  * chapt. 17.4.4 altermod updated
  * chapt. 22.5.2 ASCO inv updated
- 
+
 2011-09-18 Holger Vogt
  * chapt. 17.4.4 altermod updated
- 
+
 2011-09-16 Holger Vogt
  * chapt. 22 updated
- 
+
 2011-09-15 Holger Vogt
  * chapt. 17.4.59 60 update on show, showmod
 
 2011-09-14 Holger Vogt
  * chapt. 17.4.4 update on altermod
- 
+
 2011-09-11 Holger Vogt
  * chapt. 22 extended by op-amp example
 
@@ -92,7 +98,7 @@
 
 2011-08-29 Holger Vogt
  * chapt. 26
- 
+
 2011-08-28 Holger Vogt
  * chapt. 23, 26
  * images/XSPICE-Toplevel.gif
@@ -126,10 +132,10 @@
 
 2011-07-10 Holger Vogt
  * 17.1 add NGSPICE_INPUT_DIR
- 
+
 2011-07-09 Holger Vogt
  * Update to chapters 20, 25
- 
+
 2011-07-03 Holger Vogt
  * 7.3
 
@@ -141,7 +147,7 @@
 
 2011-06-05 Holger Vogt
  * update command 'destroy'
- 
+
  ============================ ngspice-23 ==================================
 2011-06-01 Holger Vogt
  * bug no. 3310132 fixed
@@ -151,7 +157,7 @@
 
 2011-05-24 Holger Vogt
  * update to MOS models (HiSIM)
- 
+
 2011-05-07  Dietmar Warning
  * MOS instance parameter delvto and mulu0
  * First binning description
@@ -167,7 +173,7 @@
 
 2011-03-16 Holger Vogt
  * 17.4.33 par('expression') not applicable
- 
+
 2011-03-05 Holger Vogt
  * 24.2.1.4 supply ramping updated
 
@@ -239,7 +245,7 @@
 2010-11-27  Holger Vogt
  * 13.2.21 controlled one-shot
  * 4.2.6, 16.3.10 transient noise
- 
+
 2010-11-13  Holger Vogt
  * 3.2.14, 3.2.15 switch
  * 13.2.21 controlled one-shot
@@ -255,11 +261,11 @@
 
 2010-10-25  Holger Vogt
  * scattering parameters in chapt. 18.9.2
- 
+
 2010-10-16  Holger Vogt
  * scattering parameters in chapt. 18.9
  * new command wrs2p in chapt. 18.4.75
- 
+
 2010-10-15  Holger Vogt
  * more on licenses (now chapt. 32)
 
@@ -268,7 +274,7 @@
 
 2010-10-12  Holger Vogt
  * on licenses (readline linking)
- 
+
 2010-10-09  Holger Vogt
  * more on Monte Carlo (18.8)
 
@@ -283,7 +289,7 @@
 
 2010-09-20  Holger Vogt
  * chapt. 2.8.1
- 
+
 2010-09-19  Holger Vogt
  * MINGW 64 bit support
 
@@ -299,22 +305,22 @@
 
 2010-09-06  Holger Vogt
  * Version 22
- 
+
 2010-09-05  Holger Vogt
  * 18.4.50 Setscale
- 
+
 2010-09-02  Holger Vogt
  * 18.8 Monte-Carlo Simulation
- 
+
 2010-08-28  Holger Vogt
  * update 18.4, 18.7
- 
+
 2010-08-25  Holger Vogt
  * update 2.10
- 
+
 2010-08-24  Holger Vogt
  * tf, pipe, server etc.
- 
+
 2010-08-22  Holger Vogt
  * JFET, MESFET
 
@@ -323,29 +329,29 @@
 
 2010-08-17  Holger Vogt
  * Add a new chapter 14 on adms
- 
+
 2010-07-17  Holger Vogt
  * deftype 17.4.13 (already existing in ngspice)
- 
+
 2010-07-11  Holger Vogt
  * Chapt. 15.1.6 on options, new command 'option' 17.4.33
 
 2010-07-11  Holger Vogt
  * Chapt. 16.7 update on trtol
- 
+
 2010-07-10  Holger Vogt
  * Chapt. 15.4.6 par('expression'): Algebraic expressions for output
 
 2010-07-08  Holger Vogt
  * Chapt. 16.7 on simulation time added
- 
+
 2010-07-02  Holger Vogt
  * Chapt. 17.7.5 Example script 'spectrum'
 
 2010-07-02  Holger Vogt
  * Chapt. 2.2.1 .TITLE added
  * Chapt. 16 BSOI OpenMP added
- * Chapt. 2.10 on parameters, non-linear sources and control 
+ * Chapt. 2.10 on parameters, non-linear sources and control
    scripts
 
 2010-06-28  Holger Vogt
@@ -353,13 +359,13 @@
 
 2010-06-22  Holger Vogt
  * version 21plus
- 
+
 ****************** rework-21 *******************
 
 2010-06-20  Holger Vogt
  * manual.lyx, COPYING: copyright updates
  * NEWS small intro
-   
+
 2010-06-20  Robert Larice
  * Makefile:
 	removed
@@ -412,7 +418,7 @@
 
 2010-05-13 Holger Vogt
  * update on vectors, new links added
- 
+
 2010-05-09 Holger Vogt
  * variable ngbehavior, some updates
 
@@ -441,7 +447,7 @@
 
 2010-03-06 Holger Vogt
  * small updates, fixes
- 
+
 2010-03-02 Holger Vogt
  * option 'param' added to command 'listing'
  * pdf with hyperlinks inside the text
@@ -451,14 +457,14 @@
 
 2010-02-28 Holger Vogt
  * ternary function in B source (chapt. 5.6)
- 
+
 2010-02-27 Holger Vogt
  * Independent voltage source PWL update, Chapt. 4.2.4
  * new command wrdata
 
 2010-01-12 Holger Vogt
  * some updates on the fft and noise commands, section on plots added.
- 
+
 2010-01-27 Dietmar Warning
  * update kspice transmissionline chapter
 
@@ -474,7 +480,7 @@
 
 2009-12-30 Holger Vogt
  * update on variable plotstyle
- 
+
 2009-12-28 Holger Vogt
  * some formatting, update to manual.pdf
    chapters 15, 16 reorganized, started to describe scripting
@@ -493,7 +499,7 @@
 
 2009-12-07 Holger Vogt
  * chapt. 15 command line options updated
- 
+
 2009-12-06 Holger Vogt
  * chapt. 15.3 alter and altermod modified
 
@@ -506,9 +512,9 @@
 
 2009-11-21 Holger Vogt
  * chapter 16 on GUIs introduced
- 
+
 2009-11-21 Holger Vogt
- * formatting the output (still much to be done!) 
+ * formatting the output (still much to be done!)
    chapter 15.1 functions added
 
 2009-11-20 Holger Vogt
@@ -516,7 +522,7 @@
 
 2009-11-19 Holger Vogt
  * variable hcopypscolor
- 
+
 2009-11-07 Holger Vogt
  * replace . by _ in several codemodel descriptions
    of chapter 12
