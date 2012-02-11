@@ -59250,12 +59250,12 @@ name "chap:Analyses-and-Output"
 
 \end_inset
 
-Analyses and Output Control
+Analyses and Output Control (batch mode)
 \end_layout
 
 \begin_layout Standard
 The command lines described in this chapter are specifying analyses and
- outpus within the circuit description file.
+ outputs within the circuit description file.
  They start with a 
 \begin_inset Quotes eld
 \end_inset
@@ -66159,6 +66159,15 @@ ngspice -b -r adder.raw -o adder.log adder-mos.cir
 ngspice will start, simulate according to the .tran command and store the
  output data in a rawfile adder.raw.
  Comments, warnings and infos go to log file adder.log.
+ Commands for batch mode operation are described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Analyses-and-Output"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -66182,14 +66191,24 @@ ngspice adder-mos.cir
 \end_layout
 
 \begin_layout Standard
-ngspice will start, load the circuit file, parse the circuit and then wait
- for your input.
- You may then start the simulation by issuing the
+ngspice will start, load the circuit file, parse the circuit (same circuit
+ file as above, containing only dot commands (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Analyses-and-Output"
+
+\end_inset
+
+) for analysis and output control).
+ ngspice then just waits for your input.
+ You may start the simulation by issuing the
 \family typewriter
  run
 \family default
- command, and following completion you may analyze the data by any of the
- commands given in chapter 
+ command.
+ Following completion of the simulation you may analyze the data by any
+ of the commands given in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Commands"
