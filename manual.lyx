@@ -120277,7 +120277,7 @@ IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR
 \end_layout
 
 \begin_layout Subsection
-XSPICE SOFTWARE copyright
+XSPICE SOFTWARE (documentation) copyright
 \end_layout
 
 \begin_layout Standard
@@ -120301,6 +120301,18 @@ Copyright © 1992 Georgia Tech Research Corporation All Rights Reserved.
 \noindent
 Refer to U.C.
  Berkeley and Georgia Tech license agreements for additional information.
+\end_layout
+
+\begin_layout Standard
+This license is now superceeded by chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:XSPICE"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -120423,7 +120435,11 @@ Modified
 
  BSD license
 \series default
-, (see 
+, 
+\begin_inset Newline newline
+\end_inset
+
+(see 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
@@ -120433,6 +120449,10 @@ target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
 ).
  
 \series bold
+
+\begin_inset Newline newline
+\end_inset
+
 ngspice adopts this 
 \begin_inset Quotes eld
 \end_inset
@@ -120441,13 +120461,24 @@ Modified
 \begin_inset Quotes erd
 \end_inset
 
- BSD license as well for all of its source code (except of tclspice, which
- is under LGPLv2)!
+ BSD license as well for all of its source code (except of tclspice, and
+ numparam which are under LGPLv2, and XSPICE, which is public domain (see
+ 
+\series default
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:XSPICE"
+
+\end_inset
+
+
+\series bold
+))!
 \end_layout
 
 \begin_layout Standard
-********************************************************************************
-*************
+*****************************************************************************
 \end_layout
 
 \begin_layout Standard
@@ -120479,8 +120510,7 @@ IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR
 \end_layout
 
 \begin_layout Standard
-********************************************************************************
-**************
+*****************************************************************************
 \end_layout
 
 \begin_layout Subsection
@@ -120518,7 +120548,11 @@ modified
 \begin_inset Quotes erd
 \end_inset
 
- BSD license according to the following publication (see 
+ BSD license according to the following publication 
+\begin_inset Newline newline
+\end_inset
+
+(see 
 \begin_inset CommandInset href
 LatexCommand href
 target "ftp://ftp.cs.berkeley.edu/pub/4bsd/README.Impt.License.Change"
@@ -120572,6 +120606,48 @@ Director, Office of Technology Licensing
 
 \begin_layout Standard
 University of California, Berkeley
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:XSPICE"
+
+\end_inset
+
+XSPICE
+\end_layout
+
+\begin_layout Standard
+According to 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://users.ece.gatech.edu/~mrichard/Xspice/"
+
+\end_inset
+
+ (as of Feb.
+ 2012) the XSPICE source code and documentation have been put into the public
+ domain by the Georgia Institute of Technology.
+\end_layout
+
+\begin_layout Subsection
+tclspice, numparam
+\end_layout
+
+\begin_layout Standard
+Both software packages are copyrighted and are released under LGPLv2 
+\begin_inset Newline newline
+\end_inset
+
+(see 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.gnu.org/licenses/lgpl-2.1.html"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
