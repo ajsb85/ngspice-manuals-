@@ -65572,6 +65572,14 @@ target "http://sourceforge.net/projects/ngspice/files/"
 INSTALL
 \series default
  to be found in the top level directory.
+ You may also have a look at chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Compilation-notes"
+
+\end_inset
+
+ of this manual for compiling instructions.
 \end_layout
 
 \begin_layout Standard
@@ -65610,7 +65618,14 @@ You need to have CVS installed, which is available for all three OSs.
 \series bold
 INSTALL
 \series default
-.
+ (or chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Compilation-notes"
+
+\end_inset
+
+).
  If you later want to update your files and download the recent changes
  from the repository, cd into the ng-spice-rework directory and just type
 \end_layout
@@ -87321,12 +87336,146 @@ MS Windows
 \end_layout
 
 \begin_layout Standard
-Can be done, but is tedious (Windows XP, 32 bit).
- Not tested on Windows 7.
+Can be done, but is tedious.
+ I will describe my procedure on Windows 7, 64 Bit Home Edition.
 \end_layout
 
 \begin_layout Standard
-T.b.d.
+download tcl8.6b2-src.zip from http://www.tcl.tk/software/tcltk/download.html
+\end_layout
+
+\begin_layout Standard
+download tk8.6b2-src.zip
+\end_layout
+
+\begin_layout Standard
+expand both to d:
+\backslash
+software
+\end_layout
+
+\begin_layout Subsubsection
+Tcl
+\end_layout
+
+\begin_layout Standard
+double click on D:
+\backslash
+software
+\backslash
+tcl8.6b2
+\backslash
+win
+\backslash
+tcl.dsw
+\end_layout
+
+\begin_layout Standard
+convert to MS visual Studio 2008 project
+\end_layout
+
+\begin_layout Standard
+select release or debug
+\end_layout
+
+\begin_layout Standard
+create tcl
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Subsubsection
+Tk
+\end_layout
+
+\begin_layout Standard
+edit D:
+\backslash
+software
+\backslash
+tk8.6b2
+\backslash
+win
+\backslash
+buildall.vc.bat
+\end_layout
+
+\begin_layout Standard
+line 31 to
+\end_layout
+
+\begin_layout Standard
+call "C:
+\backslash
+Program Files (x86)
+\backslash
+Microsoft Visual Studio 9.0
+\backslash
+VC
+\backslash
+vcvarsall.bat"
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Standard
+line 53 to
+\end_layout
+
+\begin_layout Standard
+if "%TCLDIR%" == "" set TCLDIR=..
+\backslash
+..
+\backslash
+tcl8.6b2
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout Standard
+open cmd window
+\end_layout
+
+\begin_layout Standard
+cd to
+\end_layout
+
+\begin_layout Standard
+d:
+\backslash
+software
+\backslash
+tk8.6b2
+\backslash
+win>
+\end_layout
+
+\begin_layout Standard
+then
+\end_layout
+
+\begin_layout Standard
+d:
+\backslash
+software
+\backslash
+tk8.6b2
+\backslash
+win> buildall.vc.bat debug
+\end_layout
+
+\begin_layout Standard
+tk will be made.
+\end_layout
+
+\begin_layout Subsubsection
+blt
 \end_layout
 
 \begin_layout Chapter
@@ -120962,7 +121111,7 @@ target "http://www.gnu.org/licenses/license-list.html"
 \series bold
 modified BSD license
 \series default
-, thus also the ngspice license, belong to the family of 
+, thus also the ngspice license, belongs to the family of 
 \series bold
 GPL-Compatible Free Software Licenses
 \series default
