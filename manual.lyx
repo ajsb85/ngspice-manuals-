@@ -82,7 +82,7 @@ Version 24plus
 \begin_inset Newline newline
 \end_inset
 
-(Describes ngspice made from actual sources in CVS)
+(Describes ngspice made from actual sources in Git)
 \end_layout
 
 \begin_layout Author
@@ -141,7 +141,7 @@ target "http://sourceforge.net/projects/ngspice/files/"
 \end_layout
 
 \begin_layout Standard
-CVS source download 
+Git source download 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://sourceforge.net/scm/?type=cvs&group_id=38962"
@@ -177,15 +177,7 @@ hfet1,2, jfet2 model descriptions
 \end_layout
 
 \begin_layout Enumerate
-tclspice compilation chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Compiling"
-
-\end_inset
-
-
+update CVS --> Git
 \end_layout
 
 \begin_layout Subsection*
@@ -213,7 +205,7 @@ Version xxplus
 \end_inset
 
 , it describes the actual code status, found at the date of issue in the
- concurrent version system (CVS).
+ Git Source Code Management (SCM) tool.
  The manual is intended to provide a complete description of the ngspice
  functionality, its features, commands, or procedures.
  It is not a book about learning spice usage, but the novice user may find
@@ -234,7 +226,7 @@ reference "cha:Compilation-notes"
 \end_inset
 
  is about compiling and installing ngspice from a tarball or the actual
- CVS source code, which you may find on the 
+ Git source code, which you may find on the 
 \begin_inset CommandInset href
 LatexCommand href
 name "ngspice web pages"
@@ -436,7 +428,7 @@ target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-manua
 
 , the manual is constantly updated.
  Every new ngspice feature should enter this manual as soon as it has been
- made available in the CVS source code.
+ made available in the Git source code.
 \end_layout
 
 \begin_layout Standard
@@ -65585,35 +65577,30 @@ reference "cha:Compilation-notes"
 \begin_layout Standard
 If you want to check out the source code which is actually under development,
  you may have a look at the ngspice source code repository, which is stored
- using the concurrent version system (CVS).
- The CVS repository may be browsed on the 
+ using the Git Source Code Management (SCM) tool.
+ The Git repository may be browsed on the 
 \begin_inset CommandInset href
 LatexCommand href
-name "CVS web page"
-target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rework/"
+name "Git web page"
+target "http://sourceforge.net/scm/?type=git&group_id=38962"
 
 \end_inset
 
 , also useful for downloading individual files.
- You may however download (or check out) the complete source code tree from
- the console window (LINUX, CYGWIN or MSYS/MINGW) by issuing the command
- (in a single line)
+ You may however download (or clone) the complete repository including all
+ source code trees from the console window (LINUX, CYGWIN or MSYS/MINGW)
+ by issuing the command (in a single line)
 \end_layout
 
 \begin_layout Standard
 
 \family typewriter
-cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice
-\begin_inset Newline newline
-\end_inset
-
- -lf co -P ngspice/ng-spice-rework
+git clone git://ngspice.git.sourceforge.net/gitroot/ngspice/ngspice
 \end_layout
 
 \begin_layout Standard
-You need to have CVS installed, which is available for all three OSs.
- The whole source tree is then available in <current directory>/ngspice/ng-spice
--rework.
+You need to have Git installed, which is available for all three OSs.
+ The whole source tree is then available in <current directory>/ngspice.
  Compilation and local installation is again described in 
 \series bold
 INSTALL
@@ -65627,17 +65614,13 @@ reference "cha:Compilation-notes"
 
 ).
  If you later want to update your files and download the recent changes
- from the repository, cd into the ng-spice-rework directory and just type
+ from the repository, cd into the ngspice directory and just type
 \end_layout
 
 \begin_layout Standard
 
 \family typewriter
-cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice
-\begin_inset Newline newline
-\end_inset
-
- -lf update -d -P
+t.b.d.
 \end_layout
 
 \begin_layout Section
@@ -85028,6 +85011,32 @@ target "http://geda.seul.org/wiki/geda:ngspice_and_gschem"
 \end_inset
 
 
+\end_layout
+
+\begin_layout Subsection
+CppSim
+\end_layout
+
+\begin_layout Standard
+A complete simulation environment called 
+\begin_inset CommandInset href
+LatexCommand href
+name "CppSim"
+target "http://www.cppsim.com/index.html"
+
+\end_inset
+
+ has been developed and made available for system level simulation of complex
+ mixed signal circuits.
+ ngspice has been integrated into the simulation flow, as described 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://www.cppsim.com/about_ngspice.html"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Chapter
