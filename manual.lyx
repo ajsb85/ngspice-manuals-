@@ -65614,13 +65614,44 @@ reference "cha:Compilation-notes"
 
 ).
  If you later want to update your files and download the recent changes
- from the repository, cd into the ngspice directory and just type
+ from sourceforge into your local repository, cd into the ngspice directory
+ and just type
 \end_layout
 
 \begin_layout Standard
 
 \family typewriter
-t.b.d.
+git pull
+\end_layout
+
+\begin_layout Standard
+git pull will deny to overwrite modified files in your working directory.
+ To drop your local changes first, you can run
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+git reset --hard
+\end_layout
+
+\begin_layout Standard
+To learn more about git, which can be both powerful and difficult to master,
+ please consult 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://git-scm.com/"
+
+\end_inset
+
+, especially: 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://git-scm.com/documentation"
+
+\end_inset
+
+ which has pointers to documentation and tutorials.
 \end_layout
 
 \begin_layout Section
