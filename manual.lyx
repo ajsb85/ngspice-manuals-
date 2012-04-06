@@ -68929,7 +68929,7 @@ target "http://sourceforge.net/tracker/?group_id=38962&atid=423915"
 
 .
  We would prefer to have your bug tested against the actual source code
- available at CVS, but of course a report using the most recent ngspice
+ available at Git, but of course a report using the most recent ngspice
  release is welcome! Please provide the following information with your
  report:
 \end_layout
@@ -73874,52 +73874,6 @@ plot5
 \end_layout
 
 \begin_layout Subsection
-Inventory: Print circuit inventory
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-General Form:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-inventory
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-This commands accepts no argument and simply prints the number of instances
- of a particular device in a loaded netlist.
-\end_layout
-
-\begin_layout Subsection
 Help: Print summaries of Ngspice commands 
 \end_layout
 
@@ -74003,6 +73957,52 @@ number
 \family default
  commands typed at the keyboard.
  
+\end_layout
+
+\begin_layout Subsection
+Inventory: Print circuit inventory
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+inventory
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This commands accepts no argument and simply prints the number of instances
+ of a particular device in a loaded netlist.
 \end_layout
 
 \begin_layout Subsection
@@ -84499,9 +84499,8 @@ LINUX
 \end_layout
 
 \begin_layout Standard
-If ngspice is compiled with the --with-x flag for ./configure, the standard
- user interface is a console for input and the X11 graphics system for output
- with the interactive 
+The standard user interface is a console for input and the X11 graphics
+ system for output with the interactive 
 \family typewriter
 plot
 \family default
@@ -84513,6 +84512,8 @@ reference "sub:Plot:-Plot-values"
 \end_inset
 
 ) command.
+ If ngspice is compiled with the --without-x flag for ./configure, a console
+ application without graphical interface results.
  For more sophisticated input user interfaces please have a look at chapt.
  
 \begin_inset CommandInset ref
@@ -90100,7 +90101,7 @@ An example circuit, a Wien bridge oscillator from input file
 \family typewriter
 /examples/Monte_Carlo/OpWien.sp
 \family default
- is distributed with ngspice or available at CVS.
+ is distributed with ngspice or available at Git.
  The two frequency determining pairs of R and C are varied statistically
  using four independent Gaussian voltage sources as the controlling units.
  An excerpt of this command sequence is shown below.
@@ -94208,7 +94209,7 @@ reference "cha:Code-Models-and"
 
 \begin_layout Standard
 You should have downloaded ngspice, either the most recent distribution
- or from the CVS sources, and compiled and installed it properly according
+ or from the Git repository, and compiled and installed it properly according
  to your operating system and the instructions given in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -96093,7 +96094,7 @@ So we make use of the existing XSPICE infrastructure provided with ngspice
  serving as a guide you will be quickly able to create your own models.
  You have to have a compiler (gcc) available under LINUX, MS Windows (Cygwin,
  MINGW), maybe also for other OSs, including supporting software (Flex,
- Bison, and the autotools if you start from CVS sources).
+ Bison, and the autotools if you start from Git sources).
  The compilation procedures for ngspice are described in detail in chapter
  
 \begin_inset CommandInset ref
@@ -118117,7 +118118,7 @@ The X11 headers and libraries are typically available in an X11 development
 \end_layout
 
 \begin_layout Standard
-If you want to compile the CVS source you need additional software: 
+If you want to compile the Git source you need additional software: 
 \series bold
 autoconf, automake, libtool, texinfo
 \series default
@@ -118133,24 +118134,39 @@ editline, tcl/tk, blt.
 \end_layout
 
 \begin_layout Subsection
-Install from CVS
+Install from Git
 \end_layout
 
 \begin_layout Standard
 This section describes how to install from source code taken direct from
- CVS.
+ Git.
  This will give you access to the most recent enhancements and corrections.
- However be careful as the code in CVS may be unstable.
+ However be careful as the code in Git may be under development and thus
+ still unstable.
  For user install instructions using source from released distributions,
- please see the sections titled 'Basic Install' and 'Advanced Install'.
+ please see the sections titled 'Install from tarball' (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Install-from-a"
+
+\end_inset
+
+) and 'Advanced Install' (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Advanced-Install"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
-Download source from CVS as described on the 
+Download source from Git as described on the 
 \begin_inset CommandInset href
 LatexCommand href
-name "sourceforge ngspice CVS page"
-target "http://sourceforge.net/scm/?type=cvs&group_id=38962"
+name "sourceforge ngspice Git page"
+target "http://sourceforge.net/scm/?type=git&group_id=38962"
 
 \end_inset
 
@@ -118161,27 +118177,23 @@ target "http://sourceforge.net/scm/?type=cvs&group_id=38962"
 /home/myname/software/
 \family default
 .
- Download the source code from CVS, for example by anonymous access by issuing
- the command
+ Download the complete ngspice repository from Git, for example by anonymous
+ access issuing the command
 \end_layout
 
 \begin_layout LyX-Code
-cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice
-\begin_inset Newline newline
-\end_inset
-
-    co -P ngspice/ng-spice-rework
+git clone git://ngspice.git.sourceforge.net/gitroot/ngspice/ngspice
 \end_layout
 
 \begin_layout Standard
 You will find the sources in directory 
 \family typewriter
-/home/myname/software/ngspice/ng-spice-rework
+/home/myname/software/ngspice
 \family default
 .
  Now enter the ngspice top level directory 
 \family typewriter
-ng-spice-rework
+ngspice
 \family default
  (where the file INSTALL can be found).
 \end_layout
@@ -118200,7 +118212,7 @@ $ ./autogen.sh
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --with-x --enable-xspice --enable-cider
+$ ./configure --enable-xspice --enable-cider
 \begin_inset Newline newline
 \end_inset
 
@@ -118220,8 +118232,14 @@ $ sudo make install
 \end_layout
 
 \begin_layout Standard
-See the section titled 'Advanced Install' for instructions about arguments
- that can be passed to 
+See the section titled 'Advanced Install' (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Advanced-Install"
+
+\end_inset
+
+) for instructions about arguments that can be passed to 
 \family typewriter
 ./configure
 \family default
@@ -118316,7 +118334,57 @@ If a problem is found with the build process, please submit a report to
  from you.
 \end_layout
 
+\begin_layout Standard
+If you need updating your local source code tree from Git, just enter 
+\family typewriter
+ngspice
+\family default
+ directory and issue the command
+\end_layout
+
+\begin_layout LyX-Code
+git pull
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+git pull
+\family default
+ will deny to overwrite modified files in your working directory.
+ To drop your local changes first, you can run
+\end_layout
+
+\begin_layout LyX-Code
+git reset --hard
+\end_layout
+
+\begin_layout Standard
+To learn more about Git, which can be both powerful and difficult to master,
+ please consult 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://git-scm.com/"
+
+\end_inset
+
+, especially: 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://git-scm.com/documentation"
+
+\end_inset
+
+ which has pointers to documentation and tutorials.
+\end_layout
+
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Install-from-a"
+
+\end_inset
+
 Install from a tarball, e.g.
  ngspice-rework-24.tgz
 \end_layout
@@ -118345,8 +118413,7 @@ You should be able to do:
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --with-x --enable-xspice --disable-debug --with-readline=yes
- 
+$ ./configure --enable-xspice --disable-debug --with-readline=yes 
 \end_layout
 
 \begin_layout Standard
@@ -118375,6 +118442,12 @@ See the section titled 'Advanced Install' for instructions about arguments
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Advanced-Install"
+
+\end_inset
+
 Advanced Install
 \end_layout
 
@@ -118492,6 +118565,41 @@ reference "par:XSPICE-Software-User's"
 
  for details.
  
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--without-x
+\family default
+\series default
+ Disable the X-Windows graphical system.
+ Compile without needing X headers and X libraries.
+ The 
+\family typewriter
+plot
+\family default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Plot:-Plot-values"
+
+\end_inset
+
+) is now disabled.
+ You may use 
+\family typewriter
+gnuplot
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Gnuplot:-Graphics-output"
+
+\end_inset
+
+) instead.
 \end_layout
 
 \begin_layout Standard
@@ -119168,7 +119276,7 @@ Operation Controls
 \end_layout
 
 \begin_layout Section
-NGSPICE COMPILATION UNDER WINDOWS OS 
+Ngspice Compilation under WINDOWS OS 
 \end_layout
 
 \begin_layout Subsection
@@ -119313,48 +119421,67 @@ $ ./compile_min.sh
 \end_layout
 
 \begin_layout Standard
-If you want to compile the CVS source you need additional software packages
+If you want to compile the Git source you need additional software packages
  
 \series bold
-cvs, autoconf, automake, libtool,
+autoconf, automake, libtool,
 \series default
- available from the MSYS distribution
+ available from the MSYS distribution and 
+\series bold
+git, 
+\series default
+available for example 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://msysgit.github.com/"
+
+\end_inset
+
+
 \series bold
 .
  
 \end_layout
 
 \begin_layout Standard
-Define and enter a directory of your choice, e.g.
+Download source from Git as described on the 
+\begin_inset CommandInset href
+LatexCommand href
+name "sourceforge ngspice Git page"
+target "http://sourceforge.net/scm/?type=git&group_id=38962"
+
+\end_inset
+
+.
+ Define and enter a directory of your choice, e.g.
  /d/spice/.
- Download the source code from CVS, for example by anonymous access by issuing
- the command
+ Download the complete ngspice repository from Git, for example by anonymous
+ access issuing the command
 \end_layout
 
 \begin_layout LyX-Code
-cvs -z3 -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice co
- -P ngspice/ng-spice-rework
+git clone git://ngspice.git.sourceforge.net/gitroot/ngspice/ngspice
 \end_layout
 
 \begin_layout Standard
 You will find the sources in directory 
 \family typewriter
-/d/spice/ngspice/ng-spice-rework
+/d/spice/ngspice/
 \family default
 .
  Now enter the ngspice top level directory 
 \family typewriter
-ng-spice-rework
+ngspice
 \family default
 .
- To compile the code just obtained from the CVS repository the procedure
- is a little bit different:
+ This is the procedure for compilation:
 \end_layout
 
 \begin_layout Standard
 
 \family typewriter
-$ cd ng-spice-rework
+$ cd ngspice
 \end_layout
 
 \begin_layout Standard
@@ -119412,16 +119539,47 @@ reference "sub:Compilation-using-an"
 \end_layout
 
 \begin_layout Standard
-If you need updating your local source code tree from CVS, just enter 
+If you need updating your local source code tree from Git, just enter 
 \family typewriter
-ng-spice-rework
+ngspice
 \family default
- and issue the command
+ directory and issue the command
 \end_layout
 
 \begin_layout LyX-Code
-cvs -z3 -q -d:pserver:anonymous@ngspice.cvs.sourceforge.net:/cvsroot/ngspice
- -lf update -d -P
+git pull
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+git pull
+\family default
+ will deny to overwrite modified files in your working directory.
+ To drop your local changes first, you can run
+\end_layout
+
+\begin_layout LyX-Code
+git reset --hard
+\end_layout
+
+\begin_layout Standard
+To learn more about Git, which can be both powerful and difficult to master,
+ please consult 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://git-scm.com/"
+
+\end_inset
+
+, especially: 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://git-scm.com/documentation"
+
+\end_inset
+
+ which has pointers to documentation and tutorials.
 \end_layout
 
 \begin_layout Standard
@@ -120677,7 +120835,7 @@ target "http://sourceforge.net/tracker/?group_id=38962&atid=423915"
 
 .
  We would prefer to have your bug tested against the actual source code
- available at CVS, but of course a report using the most recent ngspice
+ available at Git, but of course a report using the most recent ngspice
  release is welcome! Please provide the following information with your
  report:
 \end_layout
