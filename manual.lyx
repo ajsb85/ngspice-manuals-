@@ -4415,7 +4415,7 @@ status open
 
 \begin_layout Plain Layout
 
-.param <ident> = <expr> ; <ident> = <expr> ....
+.param <ident> = <expr>  <ident> = <expr> ....
 \end_layout
 
 \end_inset
@@ -4439,7 +4439,7 @@ status open
 
 \begin_layout Plain Layout
 
-.param pp=6
+.param po=6 pp=7.8
 \end_layout
 
 \begin_layout Plain Layout
@@ -4469,7 +4469,7 @@ status open
 
 \begin_layout Standard
 This line assigns numerical values to identifiers.
- More than one assignment per line is possible using the ';' separator.
+ More than one assignment per line is possible using a space as separator.
  The 
 \family typewriter
 .param
