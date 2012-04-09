@@ -176,10 +176,6 @@ Review of chapt.
 hfet1,2, jfet2 model descriptions
 \end_layout
 
-\begin_layout Enumerate
-update CVS --> Git
-\end_layout
-
 \begin_layout Subsection*
 How to use this manual
 \end_layout
@@ -4439,7 +4435,7 @@ status open
 
 \begin_layout Plain Layout
 
-.param po=6 pp=7.8
+.param po=6 pp=7.8 pap={AGAUSS(pippo, 1, 1.67)}
 \end_layout
 
 \begin_layout Plain Layout
@@ -4454,7 +4450,7 @@ status open
 
 \begin_layout Plain Layout
 
-.param pap='pp+p'
+.param pop='pp+p'
 \end_layout
 
 \end_inset
@@ -4483,7 +4479,11 @@ This line assigns numerical values to identifiers.
 \family default
 , alternatively into single quotes 
 \family typewriter
-'p+p2'
+'
+\family default
+AGAUSS(pippo, 1, 1.67)
+\family typewriter
+'
 \family default
 .
 \end_layout
