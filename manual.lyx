@@ -1108,7 +1108,7 @@ Ngspice can simulate numerical device models for diodes and transistors
  DSIM is an internal C-based device simulator which is part of the CIDER
  simulator, the mixed-level simulator based on spice3f5.
  CIDER within ngspice provides circuit analyses, compact models for semiconducto
-r devices, and one- or two-dimesional numerical device models.
+r devices, and one- or two-dimensional numerical device models.
  
 \end_layout
 
@@ -4348,7 +4348,7 @@ reference "sec:User-defined-configuration"
 
 \end_inset
 
-), then a simplyfied syntax 
+), then a simplified syntax 
 \family typewriter
 .LIB filename
 \family default
@@ -7038,7 +7038,23 @@ reference "sub:.param-line"
 
 \end_inset
 
- are not allowed in these expressions.
+ defined by the 
+\family typewriter
+.param
+\family default
+ statement are not allowed in these expressions.
+ However you may define such parameters with 
+\family typewriter
+.csparam
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.csparam"
+
+\end_inset
+
+).
  Again the expression syntax (see chapt.
  
 \begin_inset CommandInset ref
@@ -7073,9 +7089,19 @@ reference "sub:.param-line"
 
 \end_inset
 
- inside your control script, you may apply a trick by defining a voltage
- source with the parameter as its value, and then have it available as a
- vector (e.g.
+ inside your control script, you may use 
+\family typewriter
+.csparam
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.csparam"
+
+\end_inset
+
+) or apply a trick by defining a voltage source with the parameter as its
+ value, and then have it available as a vector (e.g.
  after a transient simulation) with a then constant output (the parameter).
  A feedback from here back into parameters (
 \begin_inset CommandInset ref
@@ -7303,7 +7329,7 @@ Model binning
 Binning is a kind of range partitioning for geometry dependent models like
  MOSFET's.
  The purpose is to cover larger geometry ranges (Width and Length) with
- higher accuracy then the model built-in geometry formulaes.
+ higher accuracy then the model built-in geometry formulas.
  Each size range described by the additional model parameters LMIN, LMAX,
  WMIN and WMAX has its own model parameter set.
  These model cards are defined by a number extension, like 
@@ -15800,7 +15826,7 @@ VR1 r1  0 dc 0 trrandom (2 10m 0 1) $ Gaussian
 TYPE determines the random variates generated: 1 is uniformly distributed,
  2 Gaussian, 3 exponential, 4 Poisson.
  TS is the duration of an individual voltage value.
- TD is a time delay with 0 V output before the random volage values start
+ TD is a time delay with 0 V output before the random voltage values start
  up.
  PARAM1 and PARAM2 depend on the type selected.
 \end_layout
@@ -17213,7 +17239,7 @@ V
 \end_layout
 
 \begin_layout Standard
-A simple model is implemented for temperature behaviour by the formula:
+A simple model is implemented for temperature behavior by the formula:
 \end_layout
 
 \begin_layout Standard
@@ -18653,7 +18679,7 @@ The <NC1+> and <NC1-> are in pairs and define a set of controlling voltages.
 \begin_layout Standard
 The example yields a voltage output controlled by two input voltages v(3,0)
  and v(4,0).
- Four polynomal coefficients are given.
+ Four polynomial coefficients are given.
  The equivalent function to generate the output is:
 \end_layout
 
@@ -18708,8 +18734,8 @@ POLY(3) y = p0 + p1*X1    + p2*X2    + p3*X3    +
 \begin_layout Standard
 where X1 is the voltage difference of the first input node pair, X2 of the
  second pair and so on.
- Keeping track of all polynomal coefficient obviously becomes rather tedious
- for larger polynomals.
+ Keeping track of all polynomial coefficient obviously becomes rather tedious
+ for larger polynomials.
 \end_layout
 
 \begin_layout Subsection
@@ -18849,7 +18875,7 @@ reference "sec:B-source-(ASRC)"
 
 \end_inset
 
-) for evaluating the expression before enmtering the A-device.
+) for evaluating the expression before entering the A-device.
 \end_layout
 
 \begin_layout Standard
@@ -25941,7 +25967,7 @@ rb
 \family default
 \series default
  can be high current dependent.
- Base charge storage is modelled by forward and reverse transit times, 
+ Base charge storage is modeled by forward and reverse transit times, 
 \family typewriter
 \series bold
 tf
@@ -37786,7 +37812,7 @@ This model is also known as the
 \begin_inset Quotes eld
 \end_inset
 
-Schichman-Hodges
+Shichman-Hodges
 \begin_inset Quotes erd
 \end_inset
 
@@ -38167,7 +38193,15 @@ nrs
 \end_layout
 
 \begin_layout Subsubsection*
+\noindent
 NGSPICE level 1, 2, 3 and 6 parameters
+\end_layout
+
+\begin_layout Standard
+\begin_inset space ~
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -39256,7 +39290,7 @@ JS
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -59045,7 +59079,7 @@ adms.
 \begin_inset Newline newline
 \end_inset
 
-(e.g.: ng-spice-rework
+(e.g.: ngspice
 \backslash
 src
 \backslash
@@ -59986,7 +60020,7 @@ TRTOL=x resets the transient error tolerance.
  the actual truncation error.
  If XSPICE is enabled and 'A' devices included, the value is internally
  set to 1 for higher precision.
- This will cost a factor of two in cpu time during transient analysis.
+ This will cost a factor of two in CPU time during transient analysis.
 \end_layout
 
 \begin_layout Subsection
@@ -62731,7 +62765,7 @@ tstab
 \family default
 \series default
 , e.g.
- perfoming a separate TRAN analysis before to run PSS analysis.
+ performing a separate TRAN analysis before to run PSS analysis.
 \end_layout
 
 \begin_layout Standard
@@ -62793,7 +62827,7 @@ sciter
 steady_coeff
 \family default
 \series default
- is the weighting ceofficient for calculating the Global Convergence Error
+ is the weighting coefficient for calculating the Global Convergence Error
  (GCE) which is the reference value in order to infer is convergence is
  reached.
  The lower 
@@ -68503,11 +68537,11 @@ target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
  Some have kept the original spice syntax for their netlist description,
  others have quickly changed some if not many of the commands, functions
  and procedures.
- Thus it is difficult, if not impossible, to offer a simulator which aknowledges
- all of these netlist dialects.
+ Thus it is difficult, if not impossible, to offer a simulator which acknowledge
+s all of these netlist dialects.
  ngspice includes some features which enhance compatibility which are included
  automatically.
- This selection may be controlled to some extend by setting the compitibility
+ This selection may be controlled to some extend by setting the compatibility
  mode.
  Others may be invoked by the user by small additions to the netlist input
  file.
@@ -68992,7 +69026,7 @@ Interactive Interpreter
 \end_inset
 
 , but being much more than just that.
- In fact there are several ways to use this feature, truely interactively
+ In fact there are several ways to use this feature, truly interactively
  by typing commands to the input, but also running command sequences as
  scripts or as part of your input deck in a quasi batch mode.
 \end_layout
@@ -73281,7 +73315,7 @@ set editor=emacs
 \end_layout
 
 \begin_layout Standard
-Using MS Winows, to allow the 
+Using MS Windows, to allow the 
 \series bold
 edit
 \series default
@@ -73720,7 +73754,7 @@ fourier fundamental_frequency [value ...]
 \end_layout
 
 \begin_layout Standard
-Does a fourier analysis of each of the given values, using the first 10
+Does a Fourier analysis of each of the given values, using the first 10
  multiples of the fundamental frequency (or the first nfreqs, if that variable
  is set - see below).
  The output is like that of the 
@@ -74502,7 +74536,7 @@ name "sub:Meas*:-Mesurements-on"
 
 \end_inset
 
-Meas*: Mesurements on simulation data
+Meas*: Measurements on simulation data
 \end_layout
 
 \begin_layout Standard
@@ -75856,7 +75890,7 @@ Throw out any intermediate data in the circuit (e.g, after a breakpoint or
 \series bold
 Reset
 \series default
- may be required in simulation loops preceeding any 
+ may be required in simulation loops preceding any 
 \series bold
 run
 \series default
@@ -76611,7 +76645,7 @@ reference "sec:Expressions,-Functions,-and"
 \family typewriter
 save
 \family default
- may store data from a device residing indside of a subcircuit:
+ may store data from a device residing inside of a subcircuit:
 \end_layout
 
 \begin_layout Standard
@@ -81234,12 +81268,12 @@ reference "sec:User-defined-configuration"
 \family typewriter
 'all'
 \family default
- will inprove compatibility to commercial simulators.
+ will improve compatibility to commercial simulators.
  Full compatibility is however 
 \series bold
 not
 \series default
- the intension of ngspice! This value may be set as a standard in the future.
+ the intention of ngspice! This value may be set as a standard in the future.
  
 \family typewriter
 'ps'
@@ -84579,7 +84613,7 @@ traditional
 \begin_inset Quotes erd
 \end_inset
 
- behaviour und thus are not very systematic and consistent.
+ behaviour and thus are not very systematic and consistent.
 \end_layout
 
 \begin_layout Standard
@@ -84600,7 +84634,7 @@ In addition ngspice may issue warning messages like 'Warning: ...'.
 \begin_layout Standard
 So there is still work to be done to define a consistent error messaging,
  recovery or exiting.
- A first step is the user defiable variable 
+ A first step is the user definable variable 
 \family sans
 \series bold
 strict_errorhandling
@@ -84624,7 +84658,7 @@ reference "sec:User-defined-configuration"
 ) to immediately stop ngspice, after an error is detected during parsing
  the circuit.
  An error message is sent, the ngspice exit code is 1.
- This behaviour deviates from traditional spice errror handling and thus
+ This behaviour deviates from traditional spice error handling and thus
  is introduced as an option only.
 \end_layout
 
@@ -87381,6 +87415,10 @@ Can be done, but is tedious.
  I will describe my procedure on Windows 7, 64 Bit Home Edition.
 \end_layout
 
+\begin_layout Subsubsection
+Downloads
+\end_layout
+
 \begin_layout Standard
 download tcl8.6b2-src.zip from http://www.tcl.tk/software/tcltk/download.html
 \end_layout
@@ -87390,7 +87428,11 @@ download tk8.6b2-src.zip
 \end_layout
 
 \begin_layout Standard
-expand both to d:
+download blt from http://ngspice.sourceforge.net/experimental/blt2.4z.7z
+\end_layout
+
+\begin_layout Standard
+expand all to d:
 \backslash
 software
 \end_layout
@@ -87420,7 +87462,7 @@ select release or debug
 \end_layout
 
 \begin_layout Standard
-create tcl
+create tcl as tcl86t.dll.
 \end_layout
 
 \begin_layout Standard
@@ -87512,11 +87554,76 @@ win> buildall.vc.bat debug
 \end_layout
 
 \begin_layout Standard
-tk will be made.
+tk will be made as tk86t.dll, in addition wish86t.exe is generated.
 \end_layout
 
 \begin_layout Subsubsection
 blt
+\end_layout
+
+\begin_layout Standard
+blt sorce files have been downloaded from the 
+\begin_inset CommandInset href
+LatexCommand href
+name "blt web page"
+target "ftp://www.sourceforge.net/projects/blt/files/BLT2.4z.tar.gz"
+
+\end_inset
+
+ and modified for compatibility with TCL8.6.
+ To facilitate making blt24.dll, the modified source code is available as
+ a 
+\begin_inset CommandInset href
+LatexCommand href
+name "7z compressed file"
+target "http://ngspice.sourceforge.net/experimental/blt2.4z.7z"
+
+\end_inset
+
+, including a project file for MS Visual Studio 2008.
+\end_layout
+
+\begin_layout Subsubsection
+tclspice
+\end_layout
+
+\begin_layout Standard
+ngspice is compiled and linked into a dll called spice.dll which may be loaded
+ by wish86t.exe.
+ MS Visual Studio 2008 is the compiler applied.
+ A project file may be downloaded as a 
+\begin_inset CommandInset href
+LatexCommand href
+name "7z compressed file"
+target "http://ngspice.sourceforge.net/experimental/visualc-tcl.7z"
+
+\end_inset
+
+.
+ Expand this file in the ngspice main directory.
+ The links to tcl and tk are hard-coded, so both have to be installed in
+ the places described above (d:
+\backslash
+software
+\backslash
+...).
+ spice.dll may be generated in Debug, Release or ReleaseOMP mode.
+\end_layout
+
+\begin_layout Section
+MS Windows 32 Bit binaries
+\end_layout
+
+\begin_layout Standard
+You may download the compiled binaries, including tcl, tk, blt and tclspice,
+ plus the examples, slightly modified, from 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://ngspice.sourceforge.net/experimental/tclspice-24.7z"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Chapter
@@ -91507,7 +91614,7 @@ This is the basic circuit description.
  determined by the optimization algorithm.
  The .control ...
  .endc section is specific to ngspice.
- Entries to this section may deliver work-arounds of some commands not available
+ Entries to this section may deliver workarounds of some commands not available
  in ngspice, but used in other simulators.
  You may also define additional measurements, get access to variables and
  vectors, or define some data manipulation.
@@ -91677,7 +91784,7 @@ Tutorial #1
 \end_inset
 
  from the ASCO manual.
- In addition to the features alreday mentioned above, it adds Monte-Carlo
+ In addition to the features already mentioned above, it adds Monte-Carlo
  and corner simulations.
  The file inv.cfg contains the following section:
 \end_layout
@@ -94236,7 +94343,7 @@ reference "sub:How-to-make"
  for MINGW and MS Windows (MS Visual Studio will not do, because we not
  yet have integrated the code model generator into this compiler! You may
  however use all code models later with any ngspice executable.) .
- Then Cd into directory ng-spice-rework/src/xspice/icm/xtradev.
+ Then Cd into directory ngspice/src/xspice/icm/xtradev.
 \end_layout
 
 \begin_layout Standard
@@ -94250,8 +94357,8 @@ mkdir d_xxor
 \end_layout
 
 \begin_layout Standard
-Copy the two files cfunc.mod and ifspec.ifs from ng-spice-rework/src/xspice/icm/di
-gital/d_xor to ng-spice-rework/src/xspice/icm/xtradev/d_xxor.
+Copy the two files cfunc.mod and ifspec.ifs from ngspice/src/xspice/icm/digital/d_
+xor to ngspice/src/xspice/icm/xtradev/d_xxor.
  These two files may serve as a template for your new model!
 \end_layout
 
@@ -94270,7 +94377,7 @@ Make ngspice aware of the new code model by editing file
 \begin_inset Newline newline
 \end_inset
 
-ng-spice-rework/src/xspice/icm/xtradev/modpath.lst:
+ngspice/src/xspice/icm/xtradev/modpath.lst:
 \end_layout
 
 \begin_layout Standard
@@ -94278,8 +94385,7 @@ Add a line with the new model name d_xxor.
 \end_layout
 
 \begin_layout Standard
-Redo ngspice by entering directory ng-spice-rework/release, and issuing
- the commands:
+Redo ngspice by entering directory ngspice/release, and issuing the commands:
 \end_layout
 
 \begin_layout Standard
@@ -94299,16 +94405,16 @@ sudo make install
 \series bold
 And that's it!
 \series default
- In ng-spice-rework/release/src/xspice/icm/xtradev/ you now will find cfunc.c
- and ifspec.c and the corresponding object files.
+ In ngspice/release/src/xspice/icm/xtradev/ you now will find cfunc.c and
+ ifspec.c and the corresponding object files.
  The new code model d_xxor resides in the shared library xtradev.cm, and
  is available after ngspice is started.
  As a test example you may edit 
 \begin_inset Newline newline
 \end_inset
 
-ng-spice-rework/src/xspice/examples/digital_models1.deck, and change line
- 60 to the new model:
+ngspice/src/xspice/examples/digital_models1.deck, and change line 60 to the
+ new model:
 \end_layout
 
 \begin_layout Standard
@@ -94580,8 +94686,8 @@ reference "sub:Interface-Specification-File"
  ff.
  for any details.
  And of course you make take the existing analog, digital, mixed signal
- and other existing code models (to be found in the subdirectories to ng-spice-r
-ework/release/src/xspice/icm) as stimulating examples for your work.
+ and other existing code models (to be found in the subdirectories to ngspice/re
+lease/src/xspice/icm) as stimulating examples for your work.
  
 \end_layout
 
@@ -96339,7 +96445,7 @@ digital
 \begin_layout LyX-Code
 
 \family typewriter
-cd ng-spice-rework/src/xspice/icm/digital
+cd ngspice/src/xspice/icm/digital
 \end_layout
 
 \begin_layout LyX-Code
@@ -96388,7 +96494,7 @@ reference "sec:Model-Definition-File"
 \series bold
 modpath.lst
 \series default
- which resides in the library directory ng-spice-rework/src/xspice/icm/digital.
+ which resides in the library directory ngspice/src/xspice/icm/digital.
  Just add the entry 
 \series bold
 d_counter
@@ -96550,7 +96656,7 @@ The first step in creating a new node type within XSPICE is to set up a
 \begin_layout LyX-Code
 
 \family typewriter
-cd ng-spice-rework/src/xspice/icm/xtraevt
+cd ngspice/src/xspice/icm/xtraevt
 \end_layout
 
 \begin_layout LyX-Code
@@ -96572,7 +96678,7 @@ Notify ngspice about this new UDN directory by editing
 \begin_inset Newline newline
 \end_inset
 
-ng-spice-rework/src/xspice/icm/xtraevt/udnpath.lst.
+ngspice/src/xspice/icm/xtraevt/udnpath.lst.
  Add a new line containing <directory name>.
  For compiling and linking see chapt.
  
@@ -96620,7 +96726,7 @@ A group of code models may be assembled into a library.
 \begin_layout LyX-Code
 
 \family typewriter
-cd ng-spice-rework/src/xspice/icm/
+cd ngspice/src/xspice/icm/
 \end_layout
 
 \begin_layout LyX-Code
@@ -96637,8 +96743,8 @@ mkdir
 \end_layout
 
 \begin_layout Standard
-Edit file ng-spice-rework/src/xspice/icm/GNUmakefile.in, add <directory name>
- to the end of line 10, which starts with CMDIRS = ...
+Edit file ngspice/src/xspice/icm/GNUmakefile.in, add <directory name> to
+ the end of line 10, which starts with CMDIRS = ...
  .
 \end_layout
 
@@ -96671,7 +96777,7 @@ Compiling is now as simple as issuing the commands
 \end_layout
 
 \begin_layout LyX-Code
-cd ng-spice-rework/release
+cd ngspice/release
 \end_layout
 
 \begin_layout LyX-Code
@@ -96738,7 +96844,7 @@ If you have generated a new code model library, e.g.
 \end_layout
 
 \begin_layout Standard
-to spinit.in in ng-spice-rework/src.
+to spinit.in in ngspice/src.
  This will create a new spinit if ngspice is recompiled from scratch.
 \end_layout
 
@@ -105837,8 +105943,8 @@ target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1993/2382.html"
  Gates from UC Berkeley.
  Unfortunately the manual here is not yet complete, so please refer to the
  thesis for detailed information.
- Literatur on CODECS, the predecessor of CIDER, is available here from UCB:
- 
+ Literature on CODECS, the predecessor of CIDER, is available here from
+ UCB: 
 \begin_inset CommandInset href
 LatexCommand href
 name "TechRpt ERL-90-96"
@@ -113039,7 +113145,7 @@ Normally, a 'numos' device model is used for MOSFET devices.
  by specifying a bipolar structure using the other cards, and indicating
  the device-structure type as shown here.
  The default length is set to 1.0 µm so that when mask area is specified
- on the element line it can be devided by this default to obtain the device
+ on the element line it can be divided by this default to obtain the device
  width.
 \end_layout
 
@@ -114206,10 +114312,10 @@ output phin phjp phic phiv vac.psi
 
 \begin_layout Standard
 Sometimes it is desirable to save certain key solutions, and then reload
- them subsequent simulations.
- In such cases only the essential values ( 9,n, and p 1 saved.
- This example turns off the nonessential default values (and indicates th
- ones explicitly): 
+ them for use in subsequent simulations.
+ In such cases only the essential values ( Ψ, n, and p ) need to be saved.
+ This example turns off the nonessential default values (and indicates the
+ essential ones explicitly): 
 \end_layout
 
 \begin_layout Standard
@@ -114314,7 +114420,7 @@ EXAMPLES
 \end_layout
 
 \begin_layout Standard
-Set the title for a minimum gate length NMOSFET in a 1.0µm BiCMOS proces
+Set the title for a minimum gate length NMOSFET in a 1.0µm BiCMOS process
 \end_layout
 
 \begin_layout Standard
@@ -115927,7 +116033,7 @@ save/.SAVE
 \family default
  command.
  These parameters are the elements of the indefinite conductance (G), capacitanc
-e (C), and admittance (Y) matrices where Y = G +jwC.
+e (C), and admittance (Y) matrices where Y = G +jωC.
  By default, the parameters are computed at 1Hz.
  Each element is accessed using the name of the matrix (g, c or y) followed
  by the node indices of the output terminal and the input terminal (e.g.
@@ -116683,7 +116789,7 @@ save/.SAVE
 
 \begin_layout Standard
 These parameters are the elements of the indefinite conductance (G), capacitance
- (C), and admittance (Y) matrices where Y = G+jwC.
+ (C), and admittance (Y) matrices where Y = G+jωC.
  By default, the parameters are computed at 1 Hz.
  Each element is accessed using the name of the matrix (g, c or y) followed
  by the node indices of the output terminal and the input terminal (e.g.
@@ -117061,8 +117167,8 @@ A numerical MOSFET with a gate width of 5µm and length of 1µm is described
  below.
  However, the model can only be used for lµm length devices, so the length
  parameter is redundant.
- The device is initially biased near its threshhold by taking an initialstate
- from the file "NM1.vth".
+ The device is initially biased near its threshold by taking an initial
+ state from the file "NM1.vth".
 \end_layout
 
 \begin_layout Standard
@@ -123053,9 +123159,9 @@ n step) into the directories where the sources (*.c) are located.
 ./configure --disable-debug
 \family default
 ).
- So if you intend to create a separate object file tree like ng-spice-rework/ngb
-uild/release, you may do the following, starting from the default directory
- ng-spice-rework: 
+ So if you intend to create a separate object file tree like ngspice/ngbuild/rel
+ease, you may do the following, starting from the default directory ngspice:
+ 
 \end_layout
 
 \begin_layout Standard
@@ -123092,8 +123198,8 @@ This will create an object file directory tree, similar to the source file
 \family typewriter
 ./configure
 \family default
- in ng-spice-rework, you have to do a maintainer-clean, before the above
- procedure will work.
+ in ngspice, you have to do a maintainer-clean, before the above procedure
+ will work.
 \end_layout
 
 \begin_layout Subsection
@@ -123415,7 +123521,7 @@ The procedure of compiling a distribution (for example, a the most recent
 \begin_layout Standard
 
 \family typewriter
-$ cd ng-spice-rework
+$ cd ngspice
 \end_layout
 
 \begin_layout Standard
@@ -123486,7 +123592,7 @@ A complete ngspice (release version, no debug info, optimized executable)
 \begin_layout Standard
 
 \family typewriter
-$ cd ng-spice-rework
+$ cd ngspice
 \end_layout
 
 \begin_layout Standard
@@ -123906,7 +124012,7 @@ Procedure:
 \end_layout
 
 \begin_layout Standard
-Goto /ng-spice-rework/visualc.
+Goto /ngspice/visualc.
  
 \end_layout
 
@@ -124381,7 +124487,7 @@ ngspice.1
 \length 5mm
 \end_inset
 
-ng-spice-rework
+ngspice
 \backslash
  
 \end_layout
@@ -124644,7 +124750,7 @@ MySpice, you have to edit /visualc/include/config.h and alter the following
 \begin_layout Standard
 
 \family typewriter
-#define NGSPICEDATADIR "C:/Spice/share/ng-spice-rework" 
+#define NGSPICEDATADIR "C:/Spice/share/ngspice" 
 \end_layout
 
 \begin_layout Standard
@@ -124660,7 +124766,7 @@ to
 \begin_layout Standard
 
 \family typewriter
-#define NGSPICEDATADIR "D:/MySpice/share/ng-spice-rework"
+#define NGSPICEDATADIR "D:/MySpice/share/ngspice"
 \family default
  
 \end_layout
@@ -124724,7 +124830,7 @@ according to http://www.geocrawler.com/lists/3/SourceForge/6013/0/7321042/
 \begin_layout Standard
 
 \family typewriter
-$ cd ng-spice-rework
+$ cd ngspice
 \end_layout
 
 \begin_layout Standard
@@ -124784,7 +124890,7 @@ make ngspice with CYGWIN and internal MINGW32 (use config.h made above)
 \begin_layout Standard
 
 \family typewriter
-$ cd ng-spice-rework
+$ cd ngspice
 \end_layout
 
 \begin_layout Standard
@@ -125005,7 +125111,7 @@ Refer to U.C.
 \end_layout
 
 \begin_layout Standard
-This license is now superceeded by chapt.
+This license is now superseded by chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -125045,7 +125151,7 @@ modified
 \begin_inset Quotes erd
 \end_inset
 
- BSD licence.
+ BSD license.
 \end_layout
 
 \begin_layout Standard
