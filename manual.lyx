@@ -9063,6 +9063,11 @@ status open
 R1 rr 0 r = 'V(rr) < {Vt} ? {R0} : {2*R0}' tc1=2e-03 tc2=3.3e-06
 \end_layout
 
+\begin_layout Plain Layout
+
+R2 r2 rr r = {5k + 50*TEMPER}
+\end_layout
+
 \end_inset
 
 
@@ -17334,6 +17339,11 @@ I
 \series default
  are available in a transient analysis, reflecting the actual simulation
  time and circuit temperature.
+ 
+\series bold
+'temper'
+\series default
+ returns the circuit temperature, given in degree C.
  The variable
 \series bold
  'hertz'
