@@ -1405,16 +1405,15 @@ BJT,
 \end_layout
 
 \begin_layout Itemize
-JFET,
+JFET (level 1),
 \end_layout
 
 \begin_layout Itemize
-MOSFETs (levels 1, 2, 3, 6, 9, BSIM1, BSIM2, BSIM3, BSIM4 and BSIMSOI),
- 
+MOSFETs (levels 1, 2, 3, 9, and BSIM1), 
 \end_layout
 
 \begin_layout Itemize
-MESFETS.
+MESFET (level 1).
  
 \end_layout
 
@@ -1423,6 +1422,11 @@ All linear devices are automatically supported by distortion analysis.
  If there are switches present in the circuit, the analysis continues to
  be accurate provided the switches do not change state under the small excitatio
 ns used for distortion calculations.
+\end_layout
+
+\begin_layout Standard
+If a device model does not support direct small signal distortion anlysis,
+ please use the fourier statement and evaluate the output per scripting.
 \end_layout
 
 \begin_layout Subsection
@@ -61247,6 +61251,33 @@ f2overf1
  together should it be necessary.
 \end_layout
 
+\begin_layout Standard
+Only a subset of the ngspice nonlinear device models supports distortion
+ analysis.
+ These are
+\end_layout
+
+\begin_layout Itemize
+Diodes (DIO),
+\end_layout
+
+\begin_layout Itemize
+BJT,
+\end_layout
+
+\begin_layout Itemize
+JFET (level 1),
+\end_layout
+
+\begin_layout Itemize
+MOSFETs (levels 1, 2, 3, 9, and BSIM1), 
+\end_layout
+
+\begin_layout Itemize
+MESFET (level 1).
+ 
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -71404,17 +71435,22 @@ plot db(v(2))   $ same as vdb(2)
 
 \begin_layout Plain Layout
 
-plot imag(v(2))
+plot imag(v(2)) $ imaginary part of v(2)
 \end_layout
 
 \begin_layout Plain Layout
 
-plot real(v(2))
+plot real(v(2)) $ same as plot v(2)
 \end_layout
 
 \begin_layout Plain Layout
 
 plot phase(v(2))  $ phase in rad
+\end_layout
+
+\begin_layout Plain Layout
+
+plot cph(v(2))  $ phase in rad, continuous beyond pi
 \end_layout
 
 \begin_layout Plain Layout
@@ -72783,6 +72819,12 @@ plot moscap vs v(cc)
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Delete*:-Remove-a"
+
+\end_inset
+
 Delete*: Remove a trace or breakpoint
 \end_layout
 
@@ -75553,6 +75595,19 @@ plot
 \family default
 \series default
 .
+\end_layout
+
+\begin_layout Standard
+Plotting of complex vectors, as may occur after an ac simulation, require
+ some special considerations.
+ Please see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Ac*:-Perform-an"
+
+\end_inset
+
+ for details.
 \end_layout
 
 \begin_layout Subsection
@@ -79082,7 +79137,18 @@ trace [ node ...]
 For every step of an analysis, the value of the node is printed.
  Several traces may be active at once.
  Tracing is not applicable for all analyses.
- To remove a trace, use the delete command.
+ To remove a trace, use the 
+\series bold
+delete
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Delete*:-Remove-a"
+
+\end_inset
+
+) command.
 \end_layout
 
 \begin_layout Subsection
@@ -79136,6 +79202,26 @@ reference "sub:.TRAN:-Transient-Analysis"
 \end_inset
 
  of this manual for more details.
+\end_layout
+
+\begin_layout Standard
+An interactive transient analysis may be interrupted by issuing a 
+\series bold
+ctrl-c
+\series default
+ (control-C) command.
+ The analysis then can be resumed by the 
+\series bold
+resume
+\series default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Resume*:-Continue-a"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
