@@ -74457,6 +74457,12 @@ linearize
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Listing*:-Print-a"
+
+\end_inset
+
 Listing*: Print a listing of the current circuit
 \end_layout
 
@@ -76494,7 +76500,7 @@ status open
 
 \begin_layout Plain Layout
 
-save [all | allv | alli | output ...]
+save [all | allv | alli | alldevi | output ...]
 \end_layout
 
 \end_inset
@@ -76508,7 +76514,19 @@ save [all | allv | alli | output ...]
 \end_layout
 
 \begin_layout Standard
-Save a set of outputs, discarding the rest.
+Save a set of outputs, discarding the rest (if not keyword 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family sans
+all
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ is given).
  Maybe used to dramatically reduce memory (RAM) requirements if only a few
  useful nodes or branches are saved.
  If a node has been mentioned in a save command, it appears in the working
@@ -76532,21 +76550,13 @@ all
 \begin_inset Quotes erd
 \end_inset
 
- or the keyword 
-\begin_inset Quotes eld
-\end_inset
-
-
-\family sans
-allv
-\family default
-
-\begin_inset Quotes erd
-\end_inset
-
-, appears in the save command, all node voltages, voltage source currents
+ appears in the save command, all node voltages, voltage source currents
  and inductor currents are saved in addition to any other values listed.
- If the keyword 
+ 
+\end_layout
+
+\begin_layout Standard
+The keywords 
 \begin_inset Quotes eld
 \end_inset
 
@@ -76558,11 +76568,45 @@ alli
 \begin_inset Quotes erd
 \end_inset
 
- appears in the save command, all device currents are saved.
-\end_layout
+, 
+\begin_inset Quotes eld
+\end_inset
 
-\begin_layout Standard
-Note: the current implementation saves only the currents of devices which
+
+\family sans
+allv
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ and 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family sans
+alldevi
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ are not yet implementd correctly.
+ What it should do: If the keyword 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family sans
+alldevi
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ appears in the save command, all device currents are saved.
+ Note: the current implementation saves only the currents of devices which
  have internal nodes, i.e.
  MOSFETs with non zero RD and RS; BJTs with non-zero RC, RB and RE; DIODEs
  with non-zero RS; etc.
@@ -76710,7 +76754,45 @@ reference "sec:Expressions,-Functions,-and"
 \family typewriter
 save
 \family default
- may store data from a device residing inside of a subcircuit:
+ may store data from nodes or devices residing inside of a subcircuit:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Save voltage on node 3 and (inside subcircuits) node 8 and current through
+ vmeas:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+save 3 x1.x2.x1.x2.8 v.x1.x1.x1.vmeas#branch
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -76751,14 +76833,41 @@ save @m.xmos3.mn1[gm]
 \end_layout
 
 \begin_layout Standard
-Please see chapter 
+Use commands 
+\family typewriter
+listing expand (
+\family default
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Listing*:-Print-a"
+
+\end_inset
+
+
+\family typewriter
+, 
+\family default
+before the simulation) or 
+\family typewriter
+display
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Display:-List-known"
+
+\end_inset
+
+, after simulation) to obtain a list of all nodes and currents available.
+ Please see chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Model-and-Device"
 
 \end_inset
 
- for an explanation of the syntax.
+ for an explanation of the syntax for internal parameters.
  
 \end_layout
 
