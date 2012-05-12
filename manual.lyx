@@ -43125,6 +43125,12 @@ see literature citation [18] for a description.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:HiSIM-models-of"
+
+\end_inset
+
 HiSIM models of the University of Hiroshima
 \end_layout
 
@@ -68978,6 +68984,87 @@ plot dc1.v(2) dc2.v(2) dc3.v(2) dc4.v(2) dc5.v(2)
 \end_layout
 
 \begin_layout Section
+Tests
+\end_layout
+
+\begin_layout Standard
+The ngspice distribution is accompanied by a suite of test input and output
+ files, located in the directory 
+\family typewriter
+ngspice/tests
+\family default
+.
+ Originally this suite was meant to see if ngspice with all models was made
+ and installed properly.
+ It used to be started by 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make check
+\end_layout
+
+\begin_layout Standard
+from within your compilation and development shell.
+ A sequence of simulations is thus started, its outputs compared to given
+ output files by comparisons string by string.
+ This feature is momentarily not maintained, will start but fail quickly,
+ due to the fact that some output formats have changed since the old spice3f4
+ times.
+ Still the input files may serve as light-weight examples for invoking devices
+ and simple circuits.
+\end_layout
+
+\begin_layout Standard
+Today's very complex device models (BSIM4 (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM4-model"
+
+\end_inset
+
+), HiSIM (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:HiSIM-models-of"
+
+\end_inset
+
+) and others) require a different strategy for verification.
+ Under development for ngspice is the CMC Regression test by Colin McAndrew,
+ which accompanies every new model.
+ A major advantage is the scalability of the diff comparisons, which check
+ for equality within a given tolerance.
+ A set of Perl modules cares for input, output and comparisons of the models.
+ Currently BSIM4, HiSIM, and HiSIMHV models implement the new test.
+ You may invoke it by running 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make -i check 2>&1 | tee results
+\end_layout
+
+\begin_layout Standard
+-i will make 
+\family typewriter
+make
+\family default
+ to ignore any errors, tee will provide console output as well as printing
+ to file 'results'.
+ Be aware that under MS Windows you will need the console binary (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:ngspice-mingw-or"
+
+\end_inset
+
+) to run the CMC tests, and you have to have Perl installed!
+\end_layout
+
+\begin_layout Section
 Reporting bugs and errors
 \end_layout
 
@@ -69441,8 +69528,15 @@ eq
 \end_layout
 
 \begin_layout Standard
-The operators are useful when < and > might be confused with IO redirection
- (which is almost always).
+The operators are useful when < and > might be confused with the internal
+ IO redirection (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Command-Interpretation"
+
+\end_inset
+
+, which is almost always happening).
  It is however safe to use < and > with the 
 \family typewriter
 \series bold
@@ -71012,10 +71106,19 @@ display
  
 \family typewriter
 \series bold
-Setplot
+Echo $plots
 \family default
 \series default
- followed by Return will show all plots.
+ followed by Return lists all plots generated so far
+\family typewriter
+\series bold
+.
+ Setplot
+\family default
+\series default
+ followed by Return will show all plots and ask for a (new) plot to become
+ current.
+ A simple Return will end the command.
  
 \family typewriter
 \series bold
@@ -71097,6 +71200,12 @@ plot
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Command-Interpretation"
+
+\end_inset
+
 Command Interpretation
 \end_layout
 
@@ -71110,7 +71219,7 @@ reference "sec:Commands"
 \end_inset
 
 .
- IO redirection is available (see chapt.
+ Within a command sequence Input/output redirection is available (see chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -71120,6 +71229,16 @@ reference "sub:Output-redirection"
 
  for an example) - the symbols >, >>, >&, >>&, and < have the same effects
  as in the C-shell.
+ This I/O-redirection is internal to ngspice commands, and should not be
+ mixed up with the 
+\begin_inset Quotes eld
+\end_inset
+
+external
+\begin_inset Quotes erd
+\end_inset
+
+ I/O-redirection offered by the usual shells (LINUX, MSYS etc.), see.
 \end_layout
 
 \begin_layout Standard
@@ -74140,6 +74259,17 @@ iplot
 \family default
  command can be used with the where command to find trouble spots in a transient
  simulation.
+\end_layout
+
+\begin_layout Standard
+The @name[param] notation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Accessing-internal-device"
+
+\end_inset
+
+) might not work yet.
 \end_layout
 
 \begin_layout Subsection
@@ -84299,11 +84429,6 @@ In a user-defined function, the arguments cannot be part of a name that
  For example: define check(v(1)) cos(tran1.v(1)) does not work.
 \end_layout
 
-\begin_layout Standard
-The @@name[param] notation might not work with trace, iplot, etc.
- yet.
-\end_layout
-
 \begin_layout Chapter
 Ngspice User Interfaces
 \end_layout
@@ -84681,10 +84806,16 @@ MS Windows Console
 \end_layout
 
 \begin_layout Standard
-If the --with-windows flag for ./configure under MINGW is omitted or console_debu
-g or console_release is selected in the MS Visual Studio configuration manager,
- then ngspice will compile without any internal graphical input or output
- capability.
+If the --with-windows flag for ./configure under MINGW is omitted (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:ngspice-mingw-or"
+
+\end_inset
+
+) or console_debug or console_release is selected in the MS Visual Studio
+ configuration manager, then ngspice will compile without any internal graphical
+ input or output capability.
  This may be useful if you apply ngspice in a pipe inside the MSYS window,
  or use it being called from another program, and just generating output
  files from a given input.
@@ -84700,6 +84831,24 @@ reference "sub:Plot:-Plot-values"
 \end_inset
 
 ) command will not do and leads to an error message.
+\end_layout
+
+\begin_layout Standard
+Only on the ngspice console binary in MS Windows input/output redirection
+ is possible, if ngspice is called (e.g.
+ within a MSYS shell or from a shell script) like
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ngspice < input.
+\end_layout
+
+\begin_layout Standard
+This feature is used in the new CMC model test suite (to be described elsewhere)
+, thus requires a console binary.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -84924,7 +85073,7 @@ reference "sec:AC-coupled-transistor"
 \begin_layout Standard
 
 \family typewriter
-ngspice xspice_c1_print.cir
+$ ngspice xspice_c1_print.cir
 \end_layout
 
 \begin_layout Standard
@@ -94890,9 +95039,9 @@ reference "sub:Interface-Specification-File"
 
  ff.
  for any details.
- And of course you make take the existing analog, digital, mixed signal
- and other existing code models (to be found in the subdirectories to ngspice/re
-lease/src/xspice/icm) as stimulating examples for your work.
+ And of course you may take the existing analog, digital, mixed signal and
+ other existing code models (to be found in the subdirectories to ngspice/releas
+e/src/xspice/icm) as stimulating examples for your work.
  
 \end_layout
 
@@ -97010,7 +97159,7 @@ lib/spice/, e.g.
 
 \begin_layout Standard
 Thus the code model libraries are not linked into ngspice at compile time,
- by may be loaded at runtime using the 
+ but may be loaded at runtime using the 
 \series bold
 codemodel
 \series default
@@ -125020,11 +125169,55 @@ reference "sec:Ngspice-Installation-under"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:ngspice-mingw-or"
+
+\end_inset
+
+ngspice mingw or cygwin console executable
+\end_layout
+
+\begin_layout Standard
+If you omit the configure flag 
+\begin_inset Quotes eld
+\end_inset
+
+--with-windows
+\begin_inset Quotes erd
+\end_inset
+
+, you will obtain a console application.
+\end_layout
+
+\begin_layout LyX-Code
+./configure --enable-xspice --enable-cider --enable-openmp
+\begin_inset Newline newline
+\end_inset
+
+ --disable-debug CFLAGS=-m32 LDFLAGS=-m32 prefix=C:/Spice
+\end_layout
+
+\begin_layout Standard
+is an example for TDM mingw, 32 Bit ngspice console.
+ No graphics interface is provided.
+ A warning message will be issued upon starting ngspice.
+ However, you may invoke 'gnuplot' for plotting (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Gnuplot:-Graphics-output"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Subsection
 make ngspice with CYGWIN and external MINGW32
 \end_layout
 
 \begin_layout Subsubsection*
-The next two compilation options are deprecated and not tested.
+The next two compilation options are deprecated and not tested any more!
  
 \end_layout
 
@@ -125159,40 +125352,6 @@ $ make 2> make.err
 \begin_layout Standard
 To-Do: find appropriate presets for variables ? rewrite tests for headers
  and libs (search exclusively in mingw directories) 
-\end_layout
-
-\begin_layout Subsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:ngspice-mingw-or"
-
-\end_inset
-
-ngspice mingw or cygwin console executable
-\end_layout
-
-\begin_layout Standard
-If you omit the configure flag 
-\begin_inset Quotes eld
-\end_inset
-
---with-windows
-\begin_inset Quotes erd
-\end_inset
-
-, you will obtain a console application.
-\end_layout
-
-\begin_layout LyX-Code
-./configure --enable-xspice --enable-cider --enable-openmp
-\begin_inset Newline newline
-\end_inset
-
- --disable-debug CFLAGS=-m32 LDFLAGS=-m32 prefix=C:/Spice
-\end_layout
-
-\begin_layout Standard
-is an example for TDM mingw, 32 Bit ngspice console.
 \end_layout
 
 \begin_layout Section
