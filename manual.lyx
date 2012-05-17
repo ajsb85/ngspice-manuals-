@@ -60195,6 +60195,11 @@ status open
 .NODESET V(NODNUM)=VAL V(NODNUM)=VAL ...
 \end_layout
 
+\begin_layout Plain Layout
+
+.NODESET ALL=VAL
+\end_layout
+
 \end_inset
 
 
@@ -60212,6 +60217,11 @@ status open
 \begin_layout Plain Layout
 
 .NODESET V(12)=4.5 V(4)=2.23
+\end_layout
+
+\begin_layout Plain Layout
+
+.NODESET ALL=1.5
 \end_layout
 
 \end_inset
@@ -60238,7 +60248,18 @@ The
 .nodeset
 \family default
  line may be necessary for convergence on bistable or a-stable circuits.
- In general, this line should not be necessary.
+ 
+\family typewriter
+.nodeset all=val
+\family default
+ allows to set all starting node voltages (except for the ground node) in
+ a single line.
+ In general, the 
+\family typewriter
+.nodeset
+\family default
+ line should not be necessary.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -75892,6 +75913,11 @@ status open
 quit
 \end_layout
 
+\begin_layout Plain Layout
+
+quit [exitcode]
+\end_layout
+
 \end_inset
 
 
@@ -75910,6 +75936,15 @@ Quit ngnutmeg or ngspice.
 'set noaskquit'
 \series default
  is specified, ngspice will terminate immediately.
+\end_layout
+
+\begin_layout Standard
+The optional parameter 
+\series bold
+exitcode
+\series default
+ is an integer which set the exit code for ngspice, useful to return a success/f
+ail value to the operating system.
 \end_layout
 
 \begin_layout Subsection
