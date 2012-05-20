@@ -40375,8 +40375,15 @@ BSIM Models
 \end_layout
 
 \begin_layout Standard
-Ngspice implements many of the BSIM models developed by Berkeley's device
- group.
+Ngspice implements many of the BSIM models developed by 
+\begin_inset CommandInset href
+LatexCommand href
+name "Berkeley's BSIM group"
+target "http://www-device.eecs.berkeley.edu/bsim/"
+
+\end_inset
+
+ .
  BSIM stands for Berkeley Short-Channel IGFET Model and groups a class of
  models that are continuously updated.
  In general, all parameters of BSIM model are obtained from process characteriza
@@ -42278,8 +42285,15 @@ BSIM3 solves the numerical problems of previous models with the introduction
  It adopts a single equation to describe device characteristics in the operating
  regions.
  This approach eliminates the discontinuities in the I-V and C-V characteristics.
- The original model, BSIM3 evolved through three versions: BSIM3v1, BSIM3v2
- and BSIM3v3.
+ The original model, 
+\begin_inset CommandInset href
+LatexCommand href
+name "BSIM3"
+target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM3"
+
+\end_inset
+
+ evolved through three versions: BSIM3v1, BSIM3v2 and BSIM3v3.
  Both BSIM3v1 and BSIM3v2 had suffered from many mathematical problems and
  were replaced by BSIM3v3.
  The latter is the only surviving release and has itself a long revision
@@ -42461,32 +42475,27 @@ BSIM3v2 and 3v3 models has proved for accurate use in 0.18
 \end_inset
 
  technologies.
- The model is publicly available in source code form from University of
- California, Berkeley at 
-\end_layout
-
-\begin_layout Standard
+ The model is publicly available as 
 \begin_inset CommandInset href
 LatexCommand href
-target "http://www-device.eecs.berkeley.edu/~bsim3/get.html"
+name "source code"
+target "http://www-device.eecs.berkeley.edu/~bsim/Files/BSIM3/ftpv330/src/BSIM3v330.tar.Z"
 
 \end_inset
 
-.
+ form from University of California, Berkeley.
 \end_layout
 
 \begin_layout Standard
-A detailed description is given in the user's manual available at
-\end_layout
-
-\begin_layout Standard
+A detailed description is given in the user's manual available from 
 \begin_inset CommandInset href
 LatexCommand href
-target "http://www-device.eecs.berkeley.edu/~bsim3/ftpv330/Mod_doc/b3v33manu.tar"
+name "here"
+target "http://www-device.eecs.berkeley.edu/~bsim/Files/BSIM3/ftpv330/Mod_doc/b3v33manu.tar"
 
 \end_inset
 
-.
+ .
 \end_layout
 
 \begin_layout Standard
@@ -42531,7 +42540,7 @@ This is the newest class of the BSIM family and introduces noise modeling
 \begin_inset CommandInset href
 LatexCommand href
 name "BSIM4 home page"
-target "http://www-device.eecs.berkeley.edu/~bsim3/bsim4_get.html "
+target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM4"
 
 \end_inset
 
@@ -43037,11 +43046,11 @@ Details of any revision are to be found in the Berkeley user's manuals,
 \begin_inset CommandInset href
 LatexCommand href
 name "here"
-target "http://www-device.eecs.berkeley.edu/~bsim3/BSIM4/BSIM470/BSIM470_Manual.pdf"
+target "http://www-device.eecs.berkeley.edu/~bsim/Files/BSIM4/BSIM470/BSIM470_Manual.pdf"
 
 \end_inset
 
-.
+ .
 \end_layout
 
 \begin_layout Standard
@@ -43094,7 +43103,15 @@ BSIMSOI models (levels 10, 58, 55, 56, 57)
 
 \begin_layout Standard
 BSIMSOI is a SPICE compact model for SOI (Silicon-On-Insulator) circuit
- design.
+ design, created by 
+\begin_inset CommandInset href
+LatexCommand href
+name "University of California at Berkeley"
+target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIMSOI"
+
+\end_inset
+
+ .
  This model is formulated on top of the BSIM3 framework.
  It shares the same basic equations with the bulk model so that the physical
  nature and smoothness of BSIM3v3 are retained.
@@ -43106,13 +43123,13 @@ BSIMSOI is a SPICE compact model for SOI (Silicon-On-Insulator) circuit
  
 \begin_inset CommandInset href
 LatexCommand href
-name "BSIMSOI_4.3.1_Users_manual"
-target "http://www-device.eecs.berkeley.edu/~bsimsoi/archive/bsimsoi4p31/BSIMSOI_4.3.1_Users_manual.pdf"
+name "BSIMSOIv4.4 User Manual"
+target "http://www-device.eecs.berkeley.edu/~bsim/Files/BSIMSOI/bsimsoi4p4/BSIMSOIv4.4_UsersManual.pdf"
 
 \end_inset
 
  for a very extensive description of the recent model version.
- OpenMP support is available for levels 10, 58, version 4.3.1.
+ OpenMP support is available for levels 10, 58, version 4.4.
 \end_layout
 
 \begin_layout Subsection
