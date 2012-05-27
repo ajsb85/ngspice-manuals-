@@ -46512,6 +46512,30 @@ Amplitudes can also be scaled and shifted using amplscale and amploffset.
 
 \end_layout
 
+\begin_layout Description
+Note: The parameter
+\family typewriter
+ <filename>
+\family default
+ in 
+\family typewriter
+file=<filename>
+\family default
+ has to give an absolute path or name a file placed in an input directory
+ specified with the environmental variable NGSPICE_INPUT_DIR (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Environmental-variables"
+
+\end_inset
+
+).
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
 \begin_layout LyX-Code
 Example SPICE Usage: 
 \end_layout
@@ -67033,6 +67057,12 @@ spinit
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Environmental-variables"
+
+\end_inset
+
 Environmental variables
 \end_layout
 
@@ -69034,7 +69064,7 @@ ngspice/tests
 .
  Originally this suite was meant to see if ngspice with all models was made
  and installed properly.
- It used to be started by 
+ It is started by 
 \end_layout
 
 \begin_layout Standard
@@ -69047,11 +69077,26 @@ $ make check
 from within your compilation and development shell.
  A sequence of simulations is thus started, its outputs compared to given
  output files by comparisons string by string.
- This feature is momentarily not maintained, will start but fail quickly,
- due to the fact that some output formats have changed since the old spice3f4
- times.
- Still the input files may serve as light-weight examples for invoking devices
- and simple circuits.
+ This feature is momentarily used only to check for the BSIM3 model (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM3-model"
+
+\end_inset
+
+) and the XSPICE extension (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Behavioral-Modeling"
+
+\end_inset
+
+).
+ Several other input files located in directory 
+\series bold
+ngspice/tests
+\series default
+ may serve as light-weight examples for invoking devices and simple circuits.
 \end_layout
 
 \begin_layout Standard
@@ -69075,8 +69120,9 @@ reference "sub:HiSIM-models-of"
  A major advantage is the scalability of the diff comparisons, which check
  for equality within a given tolerance.
  A set of Perl modules cares for input, output and comparisons of the models.
- Currently BSIM4, HiSIM, and HiSIMHV models implement the new test.
- You may invoke it by running 
+ Currently BSIM4, BSIMSOI4, HiSIM, and HiSIMHV models implement the new
+ test.
+ You may invoke it by running the command given above or by
 \end_layout
 
 \begin_layout Standard
@@ -69086,12 +69132,19 @@ $ make -i check 2>&1 | tee results
 \end_layout
 
 \begin_layout Standard
--i will make 
+
+\family typewriter
+-i
+\family default
+ will make 
 \family typewriter
 make
 \family default
- to ignore any errors, tee will provide console output as well as printing
- to file 'results'.
+ to ignore any errors, 
+\family typewriter
+tee
+\family default
+ will provide console output as well as printing to file 'results'.
  Be aware that under MS Windows you will need the console binary (see 
 \begin_inset CommandInset ref
 LatexCommand ref
