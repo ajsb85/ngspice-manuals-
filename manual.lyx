@@ -19440,6 +19440,195 @@ set ngbehavior=all
 .
 \end_layout
 
+\begin_layout Section
+Debugging a behavioral source
+\end_layout
+
+\begin_layout Standard
+The B, E, G, sources and the behavioral R, C, L elements are powerful tools
+ to set up user defined models.
+ Unfortunately debugging these models is not very comfortable.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example input file with bug (log(-2)):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+B source debugging
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 1 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+V2 2 0 -2
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+E41 4 0 vol = 'V(1)*log(V(2))'
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 1 1
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The input file given above results in an error message, if variable ngdebug
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) is set.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Error message for input file with bug (log(-2)):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Error: -2 out of range for log
+\end_layout
+
+\begin_layout Plain Layout
+
+calling PTeval, tree = 
+\end_layout
+
+\begin_layout Plain Layout
+
+	(v0) * (log (v1))
+\end_layout
+
+\begin_layout Plain Layout
+
+d / d v0 : log (v1)
+\end_layout
+
+\begin_layout Plain Layout
+
+d / d v1 : (v0) * ((0.434294) / (v1))
+\end_layout
+
+\begin_layout Plain Layout
+
+values:   var0 = 1
+\end_layout
+
+\begin_layout Plain Layout
+
+          var1 = -2
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If variable strict_errorhandling (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) is set, ngspice exits after this message.
+ If not, gmin and source stepping may be started, typically without success.
+\end_layout
+
 \begin_layout Chapter
 Transmission Lines
 \end_layout
@@ -71866,8 +72055,8 @@ Using the old style, its first form is used by simple devices which have
  is for more complex devices (bjt's, etc.).
  Model parameters can be changed with the second form if the name contains
  a "#".
- For specifying vectors as values, start the vector with "[", followed by
- the values in the vector, and end with "]".
+ For specifying a list of parameters as values, start it with "[", followed
+ by the values in the list, and end with "]".
  Be sure to place a space between each of the values and before and after
  the "[" and "]".
 \end_layout
@@ -71921,6 +72110,70 @@ alter  @vg[sin] [ -1 1.5 2MEG ]
 \begin_layout Plain Layout
 
 alter @Vi[pwl] = [ 0 1.2 100p 0 ] 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+alter
+\series default
+ may have vectors (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Vectors"
+
+\end_inset
+
+) or variables (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Variables"
+
+\end_inset
+
+) as parameters.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Examples (vector or variable in parameter list):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+alter  @vg[sin] [ -1 1.5 $&newfreq ]
+\end_layout
+
+\begin_layout Plain Layout
+
+alter @Vi[pwl] = [ 0 1.2 $newperiod 0 ] 
 \end_layout
 
 \end_inset
@@ -72010,7 +72263,11 @@ altermod @nc1[tox] = 10e-9
 \end_layout
 
 \begin_layout Standard
-Altermod operates on models and is used to change model parameters.
+
+\series bold
+Altermod
+\series default
+ operates on models and is used to change model parameters.
  The above example will change the parameter 
 \family typewriter
 tox
@@ -76910,7 +77167,11 @@ save
 \family typewriter
 save
 \family default
- should occur before the 
+ 
+\series bold
+must
+\series default
+ occur before the 
 \family typewriter
 run
 \family default
@@ -76921,10 +77182,8 @@ tran
  command to become effective.
  
 \family typewriter
-\series bold
 Save
 \family default
-\series default
  allows to store and later access internal device parameters.
  e.g.
  in a command like
@@ -81329,7 +81588,7 @@ name "sec:Variables"
 
 \end_inset
 
-Variables
+Internally predefined variables
 \end_layout
 
 \begin_layout Standard
@@ -82185,6 +82444,12 @@ source
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Variables"
+
+\end_inset
+
 Variables
 \end_layout
 
