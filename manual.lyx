@@ -19539,7 +19539,26 @@ tran 1 1
 \end_layout
 
 \begin_layout Standard
-The input file given above results in an error message, if variable ngdebug
+The input file given above results in an error message:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+Error: -2 out of range for log
+\end_layout
+
+\begin_layout Standard
+In this trivial example, the reason and location for the bug is obvious.
+ However, if you have several equations using behavioral sources, and several
+ occurrencies of the log function, then debugging is nearly impossible.
+\end_layout
+
+\begin_layout Standard
+However, if the variable 
+\series bold
+ngdebug
+\series default
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -19547,7 +19566,13 @@ reference "sec:Variables"
 
 \end_inset
 
-) is set.
+) is set (e.g.
+ in file 
+\series bold
+.spiceinit
+\series default
+), a more distinctive error message is issued, which (after some closer
+ investigation) will reveal the location and value of the buggy parameter.
 \end_layout
 
 \begin_layout Standard
@@ -19564,7 +19589,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Error message for input file with bug (log(-2)):
+Detailed error message for input file with bug (log(-2)):
 \end_layout
 
 \begin_layout Plain Layout
@@ -19618,7 +19643,11 @@ values:   var0 = 1
 \end_layout
 
 \begin_layout Standard
-If variable strict_errorhandling (see 
+If variable 
+\series bold
+strict_errorhandling
+\series default
+ (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Variables"
