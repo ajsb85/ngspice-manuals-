@@ -100098,9 +100098,17 @@ INIT is an integer (int) that takes the value 1 or 0 depending on whether
 
 \begin_layout Description
 ANALYSIS is an enumerated integer that takes values of DC, AC, or TRANSIENT.
- FIRST TIMEPOINT is an integer that takes the value 1 or 0 depending on
- whether this is the first call for this instance at the current analysis
- step (i.e., time-point) or not, respectively.
+ 
+\end_layout
+
+\begin_layout Description
+FIRST 
+\series bold
+TIMEPOINT
+\series default
+ is an integer that takes the value 1 or 0 depending on whether this is
+ the first call for this instance at the current analysis step (i.e., time-point)
+ or not, respectively.
 \end_layout
 
 \begin_layout Description
@@ -103365,59 +103373,11 @@ Macros
 \end_layout
 
 \begin_layout Standard
-You must code the functions described in the following section using the
- macros appropriate for the particular function.
- You may elect whether not to provide the optional functions.
-\end_layout
-
-\begin_layout Standard
-It is an error to use a macro not defined for a function.
- Note that a review of the sample directories for the 
-\begin_inset Quotes eld
-\end_inset
-
-real
-\begin_inset Quotes erd
-\end_inset
-
- and 
-\begin_inset Quotes eld
-\end_inset
-
-int
-\begin_inset Quotes erd
-\end_inset
-
- UDN types will make the function usage clearer.
-\end_layout
-
-\begin_layout Standard
-The macros used in the User-Defined Node Definition File to access and assign
- data values are defined in Table 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cap:User-Defined-Node-Macros"
-
-\end_inset
-
-.
- The translations of the macros and of macros used in the function argument
- lists are defined in the document 
-\bar under
-Interface Design Document for the XSPICE Simulator of the
-\begin_inset Newline newline
-\end_inset
-
- Automatic Test Equipment Software Support Environment (ATESSE)
-\bar default
-.
-\end_layout
-
-\begin_layout Standard
 \begin_inset Float table
+placement H
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \begin_inset Tabular
@@ -104454,6 +104414,55 @@ User-Defined Node Macros
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+You must code the functions described in the following section using the
+ macros appropriate for the particular function.
+ You may elect whether not to provide the optional functions.
+\end_layout
+
+\begin_layout Standard
+It is an error to use a macro not defined for a function.
+ Note that a review of the sample directories for the 
+\begin_inset Quotes eld
+\end_inset
+
+real
+\begin_inset Quotes erd
+\end_inset
+
+ and 
+\begin_inset Quotes eld
+\end_inset
+
+int
+\begin_inset Quotes erd
+\end_inset
+
+ UDN types will make the function usage clearer.
+\end_layout
+
+\begin_layout Standard
+The macros used in the User-Defined Node Definition File to access and assign
+ data values are defined in Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cap:User-Defined-Node-Macros"
+
+\end_inset
+
+.
+ The translations of the macros and of macros used in the function argument
+ lists are defined in the 
+\begin_inset CommandInset href
+LatexCommand href
+name "Interface Diesign Document for the XSPICE Simulator"
+target "http://users.ece.gatech.edu/~mrichard/Xspice/XSpice_InterfaceDesignDoc_Sep92.pdf"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
