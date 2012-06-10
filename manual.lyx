@@ -103355,9 +103355,18 @@ The User-Defined Node Definition File (udnfunc.c) defines the C functions
 \end_layout
 
 \begin_layout Standard
-When a directory is created for a new User-Defined Node with `mkudndir',
- a structure of type 'Evt_Udn_Info_t' is placed at the bottom of the User-Define
-d Node Definition File.
+When you create a directory for a new User-Defined Node, e.g.
+ /ngspice/src/xspice/icm/xtraevt/new_type/, add a new User-Defined Node
+ Definition File udnfunc.c (see the example in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Example-UDN-Definition"
+
+\end_inset
+
+), and place a structure of type 'Evt_Udn_Info_t' at its bottom.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -104472,23 +104481,8 @@ Function Library
 \begin_layout Standard
 The functions (required and optional) that define a User-Defined Node are
  listed below.
- For optional functions, the function 
-\begin_inset Quotes eld
-\end_inset
-
-stub
-\begin_inset Quotes erd
-\end_inset
-
- can be deleted from the udnfunc.c file template created by 
-\begin_inset Quotes eld
-\end_inset
-
-mkudndir
-\begin_inset Quotes erd
-\end_inset
-
-, and the pointer in the Evt_Udn_Info_t structure can be changed to NULL.
+ For optional functions not used, the pointer in the Evt_Udn_Info_t structure
+ can be changed to NULL.
 \end_layout
 
 \begin_layout Standard
@@ -104644,16 +104638,7 @@ ipc_val
 \begin_layout Standard
 The required actions for each of these functions are described in the following
  subsections.
- In each function, 
-\begin_inset Quotes eld
-\end_inset
-
-mkudndir
-\begin_inset Quotes erd
-\end_inset
-
- replaces the XXX with the node type name specified by you when mkudndir
- is invoked.
+ In each function, you have to replace the XXX with the node type name specified.
  The macros used in implementing the functions are described in a later
  section.
 \end_layout
@@ -104718,7 +104703,7 @@ Assign STRUCT_PTR to a pointer variable of the defined type, and then invert
 \end_layout
 
 \begin_layout Subsubsection
-Function udn XXX resolve 
+Function udn_XXX_resolve 
 \end_layout
 
 \begin_layout Standard
@@ -104771,7 +104756,7 @@ If the string is not static, a new string should be allocated on each call.
 \end_layout
 
 \begin_layout Subsubsection
-Function udn XXX ipc val 
+Function udn_XXX_ipc_val 
 \end_layout
 
 \begin_layout Standard
@@ -104786,6 +104771,12 @@ Assign to IPC_VAL_SIZE an integer representing the size of the binary data
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Example-UDN-Definition"
+
+\end_inset
+
 Example UDN Definition File 
 \end_layout
 
@@ -104793,8 +104784,7 @@ Example UDN Definition File
 The following is an example UDN Definition File which is included with the
  XSPICE system.
  It illustrates the definition of the functions described above for a User-Defin
-ed Node type which is included with the XSPICE system: in this case, the
- 
+ed Node type 
 \begin_inset Quotes eld
 \end_inset
 
@@ -104810,7 +104800,7 @@ integer
 \begin_inset Quotes erd
 \end_inset
 
-) node type.
+ node type), to be found in file /ngspice/src/xspice/icm/xtraevt/int/udnfunc.c.
 \end_layout
 
 \begin_layout LyX-Code
@@ -104820,37 +104810,63 @@ status open
 
 \begin_layout Plain Layout
 
-#include "EVTudn.h" 
+#include <stdio.h>
 \end_layout
 
 \begin_layout Plain Layout
 
- 
+#include "ngspice/cm.h"
 \end_layout
 
 \begin_layout Plain Layout
 
-void *malloc(unsigned); 
+#include "ngspice/evtudn.h"
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-/* ---------------------------------------------------------- */
+void *tmalloc(size_t);
 \end_layout
 
 \begin_layout Plain Layout
 
- 
+#define TMALLOC(t,n)  (t*) tmalloc(sizeof(t)*(size_t)(n))
 \end_layout
 
 \begin_layout Plain Layout
 
-void udn_int_create(CREATE_ARGS) 
+\end_layout
+
+\begin_layout Plain Layout
+
+/* macro to ignore unused variables and parameters */
+\end_layout
+
+\begin_layout Plain Layout
+
+#define NG_IGNORE(x)  (void)x
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+/* ************************************************* */
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+static void udn_int_create(CREATE_ARGS)
 \end_layout
 
 \begin_layout Plain Layout
@@ -104860,12 +104876,12 @@ void udn_int_create(CREATE_ARGS)
 
 \begin_layout Plain Layout
 
-    /* Malloc space for an int */ 
+    /* Malloc space for an int */
 \end_layout
 
 \begin_layout Plain Layout
 
-    MALLOCED_PTR = malloc(sizeof(int));
+    MALLOCED_PTR = TMALLOC(int, 1);
 \end_layout
 
 \begin_layout Plain Layout
@@ -104875,88 +104891,41 @@ void udn_int_create(CREATE_ARGS)
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-/* ---------------------------------------------------------- */
+/* ************************************************* */
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-void udn_int_dismantle(DISMANTLE_ARGS)
+static void udn_int_dismantle(DISMANTLE_ARGS)
 \end_layout
 
 \begin_layout Plain Layout
 
 {
+\end_layout
+
+\begin_layout Plain Layout
+
+    NG_IGNORE(STRUCT_PTR);
 \end_layout
 
 \begin_layout Plain Layout
 
     /* Do nothing.
- There are no internally 
+  There are no internally malloc'ed 
 \end_layout
 
 \begin_layout Plain Layout
 
-       malloc'ed things to dismantle */
-\end_layout
-
-\begin_layout Plain Layout
-
-}
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-/* ---------------------------------------------------------- */ 
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-void udn_int_initialize(INITIALIZE_ARGS)
-\end_layout
-
-\begin_layout Plain Layout
-
-{
-\end_layout
-
-\begin_layout Plain Layout
-
-    int *int_struct = STRUCT_PTR;
-\end_layout
-
-\begin_layout Plain Layout
-
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* Initialize to zero */ 
-\end_layout
-
-\begin_layout Plain Layout
-
-    *int.struct = 0;
+       things to dismantle */
 \end_layout
 
 \begin_layout Plain Layout
@@ -104966,22 +104935,20 @@ void udn_int_initialize(INITIALIZE_ARGS)
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-/* ---------------------------------------------------------- */ 
+/* ************************************************* */
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-void udn_int_invert(INVERT_ARGS)
+static void udn_int_initialize(INITIALIZE_ARGS)
 \end_layout
 
 \begin_layout Plain Layout
@@ -104991,22 +104958,21 @@ void udn_int_invert(INVERT_ARGS)
 
 \begin_layout Plain Layout
 
-    int *int_struct = STRUCT_PTR;
+    int  *int_struct = (int *) STRUCT_PTR;
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Invert the state */ 
+    /* Initialize to zero */
 \end_layout
 
 \begin_layout Plain Layout
 
-    *int_struct = -(*int.struct);
+    *int_struct = 0;
 \end_layout
 
 \begin_layout Plain Layout
@@ -105016,22 +104982,20 @@ void udn_int_invert(INVERT_ARGS)
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-/* ---------------------------------------------------------- */ 
+/* ************************************************* */
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-void udn_int_copy(COPY_ARGS)
+static void udn_int_invert(INVERT_ARGS)
 \end_layout
 
 \begin_layout Plain Layout
@@ -105041,22 +105005,68 @@ void udn_int_copy(COPY_ARGS)
 
 \begin_layout Plain Layout
 
-    int *int_from_struct = INPUT_STRUCT_PTR; 
+    int      *int_struct = (int *) STRUCT_PTR;
 \end_layout
 
 \begin_layout Plain Layout
 
-    int *int_to_struct   = OUTPUT_STRUCT_PTR;
 \end_layout
 
 \begin_layout Plain Layout
 
- 
+    /* Invert the state */
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Copy the structure */ 
+    *int_struct = -(*int_struct);
+\end_layout
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+/* ************************************************* */
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+static void udn_int_copy(COPY_ARGS)
+\end_layout
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\begin_layout Plain Layout
+
+    int  *int_from_struct = (int *) INPUT_STRUCT_PTR;
+\end_layout
+
+\begin_layout Plain Layout
+
+    int  *int_to_struct   = (int *) OUTPUT_STRUCT_PTR;
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    /* Copy the structure */
 \end_layout
 
 \begin_layout Plain Layout
@@ -105071,22 +105081,20 @@ void udn_int_copy(COPY_ARGS)
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-/* ---------------------------------------------------------- */ 
+/* ************************************************* */
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-void udn_int_resolve(RESOLVE_ARGS)
+static void udn_int_resolve(RESOLVE_ARGS)
 \end_layout
 
 \begin_layout Plain Layout
@@ -105096,42 +105104,45 @@ void udn_int_resolve(RESOLVE_ARGS)
 
 \begin_layout Plain Layout
 
-    int **array    = INPUT_STRUCT_PTR_ARRAY; 
+    int **array    = (int**)INPUT_STRUCT_PTR_ARRAY;
 \end_layout
 
 \begin_layout Plain Layout
 
-    int *out       = OUTPUT_STRUCT_PTR; 
+    int *out       = (int *) OUTPUT_STRUCT_PTR;
 \end_layout
 
 \begin_layout Plain Layout
 
-    int num.struct = INPUT_STRUCT_PTR_ARRAY_SIZE;
+    int num_struct = INPUT_STRUCT_PTR_ARRAY_SIZE;
 \end_layout
 
 \begin_layout Plain Layout
 
-    int sum; 
 \end_layout
 
 \begin_layout Plain Layout
 
-    int i;
+    int         sum;
 \end_layout
 
 \begin_layout Plain Layout
 
- 
+    int         i;
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Sum the values */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-    for(i = 0, sum = 0; i ! num_struct; i++)
+    /* Sum the values */
+\end_layout
+
+\begin_layout Plain Layout
+
+    for(i = 0, sum = 0; i < num_struct; i++)
 \end_layout
 
 \begin_layout Plain Layout
@@ -105141,12 +105152,11 @@ void udn_int_resolve(RESOLVE_ARGS)
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Assign the result */ 
+    /* Assign the result */
 \end_layout
 
 \begin_layout Plain Layout
@@ -105161,22 +105171,20 @@ void udn_int_resolve(RESOLVE_ARGS)
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-/* ---------------------------------------------------------- */
+/* ************************************************* */
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-void udn_int_compare(COMPARE_ARGS)
+static void udn_int_compare(COMPARE_ARGS)
 \end_layout
 
 \begin_layout Plain Layout
@@ -105186,22 +105194,21 @@ void udn_int_compare(COMPARE_ARGS)
 
 \begin_layout Plain Layout
 
-    int *int_struct1 = STRUCT_PTR_1; 
+    int  *int_struct1 = (int *) STRUCT_PTR_1;
 \end_layout
 
 \begin_layout Plain Layout
 
-    int *int_struct2 = STRUCT_PTR_2;
+    int  *int_struct2 = (int *) STRUCT_PTR_2;
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Compare the structures */ 
+    /* Compare the structures */
 \end_layout
 
 \begin_layout Plain Layout
@@ -105211,7 +105218,7 @@ void udn_int_compare(COMPARE_ARGS)
 
 \begin_layout Plain Layout
 
-        EQUAL = TRUE; 
+        EQUAL = TRUE;
 \end_layout
 
 \begin_layout Plain Layout
@@ -105235,17 +105242,16 @@ void udn_int_compare(COMPARE_ARGS)
 
 \begin_layout Plain Layout
 
-/* ---------------------------------------------------------- */ 
+/* ************************************************* */
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-void udn_int_plot_val(PLOT_VAL_ARGS)
+static void udn_int_plot_val(PLOT_VAL_ARGS)
 \end_layout
 
 \begin_layout Plain Layout
@@ -105255,17 +105261,21 @@ void udn_int_plot_val(PLOT_VAL_ARGS)
 
 \begin_layout Plain Layout
 
-    int *int_struct = STRUCT_PTR;
+    int   *int_struct = (int *) STRUCT_PTR;
 \end_layout
 
 \begin_layout Plain Layout
 
- 
+    NG_IGNORE(STRUCT_MEMBER_ID);
 \end_layout
 
 \begin_layout Plain Layout
 
-    /* Output a value for the int struct */ 
+\end_layout
+
+\begin_layout Plain Layout
+
+    /* Output a value for the int struct */
 \end_layout
 
 \begin_layout Plain Layout
@@ -105280,22 +105290,20 @@ void udn_int_plot_val(PLOT_VAL_ARGS)
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-/* ---------------------------------------------------------- */
+/* ************************************************* */
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-void udn_int_print_val(PRINT_VAL_ARGS)
+static void udn_int_print_val(PRINT_VAL_ARGS)
 \end_layout
 
 \begin_layout Plain Layout
@@ -105305,22 +105313,12 @@ void udn_int_print_val(PRINT_VAL_ARGS)
 
 \begin_layout Plain Layout
 
-    int *int_struct = STRUCT_PTR;
+    int   *int_struct = (int *) STRUCT_PTR;
 \end_layout
 
 \begin_layout Plain Layout
 
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* Allocate space for the printed value */ 
-\end_layout
-
-\begin_layout Plain Layout
-
-    PRINT_VAL = malloc(30);
+    NG_IGNORE(STRUCT_MEMBER_ID);
 \end_layout
 
 \begin_layout Plain Layout
@@ -105329,7 +105327,21 @@ void udn_int_print_val(PRINT_VAL_ARGS)
 
 \begin_layout Plain Layout
 
-    /* Print the value into the string */ 
+    /* Allocate space for the printed value */
+\end_layout
+
+\begin_layout Plain Layout
+
+    PRINT_VAL = TMALLOC(char, 30);
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    /* Print the value into the string */
 \end_layout
 
 \begin_layout Plain Layout
@@ -105344,22 +105356,20 @@ void udn_int_print_val(PRINT_VAL_ARGS)
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-/* ---------------------------------------------------------- */
+/* ************************************************* */
 \end_layout
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-void udn_int_ipc_val(IPC_VAL_ARGS)
+static void udn_int_ipc_val(IPC_VAL_ARGS)
 \end_layout
 
 \begin_layout Plain Layout
@@ -105374,7 +105384,7 @@ void udn_int_ipc_val(IPC_VAL_ARGS)
 
 \begin_layout Plain Layout
 
-    IPC_VAL = STRUCT_PTR; 
+    IPC_VAL = STRUCT_PTR;
 \end_layout
 
 \begin_layout Plain Layout
@@ -105389,17 +105399,6 @@ void udn_int_ipc_val(IPC_VAL_ARGS)
 
 \begin_layout Plain Layout
 
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-/* ---------------------------------------------------------- */
-\end_layout
-
-\begin_layout Plain Layout
-
- 
 \end_layout
 
 \begin_layout Plain Layout
@@ -105409,12 +105408,7 @@ Evt_Udn_Info_t udn_int_info = {
 
 \begin_layout Plain Layout
 
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-    "int", 
+    "int",
 \end_layout
 
 \begin_layout Plain Layout
@@ -105424,62 +105418,56 @@ Evt_Udn_Info_t udn_int_info = {
 
 \begin_layout Plain Layout
 
- 
 \end_layout
 
 \begin_layout Plain Layout
 
-    udn_int_create, 
+    udn_int_create,
 \end_layout
 
 \begin_layout Plain Layout
 
-    udn_int_dismantle, 
+    udn_int_dismantle,
 \end_layout
 
 \begin_layout Plain Layout
 
-    udn_int_initialize, 
+    udn_int_initialize,
 \end_layout
 
 \begin_layout Plain Layout
 
-    udn_int_invert, 
+    udn_int_invert,
 \end_layout
 
 \begin_layout Plain Layout
 
-    udn_int_copy, 
+    udn_int_copy,
 \end_layout
 
 \begin_layout Plain Layout
 
-    udn_int_resolve, 
+    udn_int_resolve,
 \end_layout
 
 \begin_layout Plain Layout
 
-    udn_int_compare, 
+    udn_int_compare,
 \end_layout
 
 \begin_layout Plain Layout
 
-    udn_int_plot_val, 
+    udn_int_plot_val,
 \end_layout
 
 \begin_layout Plain Layout
 
-    udn_int_print_val, 
+    udn_int_print_val,
 \end_layout
 
 \begin_layout Plain Layout
 
     udn_int_ipc_val
-\end_layout
-
-\begin_layout Plain Layout
-
- 
 \end_layout
 
 \begin_layout Plain Layout
