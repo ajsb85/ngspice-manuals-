@@ -51723,6 +51723,228 @@ atest2 1 2 ltest
 .model ltest lmeter(gain=1.0e6)
 \end_layout
 
+\begin_layout Subsection
+Memristor
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE: 
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:     cm_memristor 
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:    memristor 
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "Memristor Interface"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:             memris
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "memristor terminals"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:          gd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:         [gd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:          no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:        rmin                      rmax
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "minimum resistance"      "maximum resistance"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:             real                      real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:         10.0                      10000.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:                -                         -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:                no                        no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:         -                         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:          no                        no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:        rinit                     vt
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "initial resistance"      "threshold"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:             real                      real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:         7000.0                    0.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:                -                         -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:                no                        no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:         -                         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:          no                        no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:        alpha                     beta
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "model parameter 1"       "model parameter 2"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:             real                      real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:         0.0                       1.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:                -                         -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:                no                        no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:         -                         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:          no                        no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Description
+Description: The memristor is a two-terminal resistor with memory, whose
+ resistance depends on the time integral of the voltage across its terminals.
+ rmin and rmax provide the lower and upper limits of the resistance, rinit
+ is its starting value (no voltage applied so far).
+ The voltage has to be above a threshold vt to become effective in changing
+ the resistance.
+ alpha and beta are two model parameters.
+ The code model is derived from a spice subcircuit published in 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-23"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+amen 11 2 memr
+\end_layout
+
+\begin_layout LyX-Code
+.model memr memristor (rmin=1k rmax=10k rinit=7k 
+\end_layout
+
+\begin_layout LyX-Code
++ alpha=0 beta=2e13 vt=1.6)
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -93511,6 +93733,28 @@ Matching Properties of MOS Transistors
  5, Oct.
  1989, pp.
  1433-1440
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "23"
+key "key-23"
+
+\end_inset
+
+ Y.
+ V.
+ Pershin, M.
+ Di Ventra: "SPICE model of memristive devices with threshold", arXiv:1204.2600v1
+ [physics.comp-ph] 12 Apr 2012, 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://arxiv.org/pdf/1204.2600.pdf"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
