@@ -51915,7 +51915,8 @@ Description: The memristor is a two-terminal resistor with memory, whose
  The voltage has to be above a threshold vt to become effective in changing
  the resistance.
  alpha and beta are two model parameters.
- The code model is derived from a spice subcircuit published in 
+ The memristor code model is derived from a spice subcircuit published in
+ 
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-23"
@@ -51934,7 +51935,7 @@ Example SPICE Usage:
 \end_layout
 
 \begin_layout LyX-Code
-amen 11 2 memr
+amen 1 2 memr
 \end_layout
 
 \begin_layout LyX-Code
