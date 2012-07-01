@@ -91932,8 +91932,8 @@ A more sophisticated input file for Monte Carlo simulation is distributed
  with the file /examples/Monte_Carlo/MCring.sp (
 \begin_inset CommandInset href
 LatexCommand href
-name "or CVS repository"
-target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rework/examples/Monte_Carlo/MC_ring.sp?view=log"
+name "or git repository"
+target "http://ngspice.git.sourceforge.net/git/gitweb.cgi?p=ngspice/ngspice;a=blob;f=examples/Monte_Carlo/MC_ring.sp;h=58e5c141f5abcb6aa1e22cfcc0d22acabae56170;hb=HEAD"
 
 \end_inset
 
@@ -99618,7 +99618,7 @@ void code.model(ARGS) /* private structure accessed by
 
 \begin_layout Plain Layout
 
-                         accessor macros                      */
+                         accessor macros              */
 \end_layout
 
 \begin_layout Plain Layout
@@ -99628,25 +99628,29 @@ void code.model(ARGS) /* private structure accessed by
 
 \begin_layout Plain Layout
 
- /* The following code fragments are intended to show how     */
+/* The following code fragments are intended to show how
 \end_layout
 
 \begin_layout Plain Layout
 
- /* information in the argument list is accessed.
- The reader  */ 
+   information in the argument list is accessed.
+ The reader
 \end_layout
 
 \begin_layout Plain Layout
 
- /* should not attempt to relate one fragment to another.
-     */ 
+   should not attempt to relate one fragment to another.
 \end_layout
 
 \begin_layout Plain Layout
 
- /* Consider each fragment as a separate example.
-             */
+   Consider each fragment as a separate example.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+*/
 \end_layout
 
 \begin_layout Plain Layout
@@ -99678,12 +99682,12 @@ void code.model(ARGS) /* private structure accessed by
 
 \begin_layout Plain Layout
 
-   int i,   /* indexing variable for use in the following       */
+   int i,   /* indexing variable for use in the following */
 \end_layout
 
 \begin_layout Plain Layout
 
-       j;   /* indexing variable for use in the following       */
+       j;   /* indexing variable for use in the following */
 \end_layout
 
 \begin_layout Plain Layout
@@ -99693,22 +99697,22 @@ void code.model(ARGS) /* private structure accessed by
 
 \begin_layout Plain Layout
 
-   UDN_Example_Type *a_ptr, /* A pointer used to access a User-
+   UDN_Example_Type *a_ptr, /* A pointer used to access a 
 \end_layout
 
 \begin_layout Plain Layout
 
-                                Defined Node type */ 
+                                User-Defined Node type */ 
 \end_layout
 
 \begin_layout Plain Layout
 
-                    *y_ptr; /* A pointer used to access a User-
+                    *y_ptr; /* A pointer used to access a 
 \end_layout
 
 \begin_layout Plain Layout
 
-                                Defined Node type */
+                                User-Defined Node type */
 \end_layout
 
 \begin_layout Plain Layout
