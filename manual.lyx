@@ -62600,6 +62600,13 @@ tstep
 \end_layout
 
 \begin_layout Standard
+An initial transient operating point at time zero is calculated according
+ to the following procedure: all independent voltages and currents are applied
+ with their time zero values, all capacitances are opened, inductances are
+ shorted, the non linear device equations are solved iteratively.
+\end_layout
+
+\begin_layout Standard
 
 \family typewriter
 \series bold
@@ -62616,16 +62623,45 @@ uic
 \family typewriter
 .ic
 \family default
- control line has been specified, then the node voltages on the 
+ control line has been specified (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.IC:-Set-Initial"
+
+\end_inset
+
+), then the node voltages on the 
 \family typewriter
 .ic
 \family default
  line are used to compute the initial conditions for the devices.
- Look at the description on the 
+ IC=...
+ will take precedence over the values given in the 
 \family typewriter
 .ic
 \family default
- control line for its interpretation when 
+ control line.
+ If neither IC=...
+ nor the 
+\family typewriter
+.ic
+\family default
+ control line is given for a specific node, node voltage zero is assumed.
+\end_layout
+
+\begin_layout Standard
+Look at the description on the 
+\family typewriter
+.ic
+\family default
+ control line (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.IC:-Set-Initial"
+
+\end_inset
+
+) for its interpretation when 
 \family typewriter
 \series bold
 uic
