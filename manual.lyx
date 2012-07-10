@@ -72474,6 +72474,61 @@ alter @Vi[pwl] = [ 0 1.2 $newperiod 0 ]
 
 \end_layout
 
+\begin_layout Standard
+You may change a parameter of a device residing in a subcircuit, e.g.
+ of MOS transistor msub1 in subcircuit xm1 (see also chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Accessing-internal-device"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Examples (parameter of device in subcircuit):
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+alter m.xm1.msub1 w = 20u
+\end_layout
+
+\begin_layout Plain Layout
+
+alter @m.xm1.msub1[w] = 20u
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
