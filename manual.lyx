@@ -46427,6 +46427,12 @@ a7 2 4 xfer_cntl1
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Filesource"
+
+\end_inset
+
 Filesource
 \end_layout
 
@@ -46733,13 +46739,17 @@ Amplitudes can also be scaled and shifted using amplscale and amploffset.
 \begin_layout Description
 Note: The parameter
 \family typewriter
- <filename>
+ filename
 \family default
  in 
 \family typewriter
-file=<filename>
+file=
 \family default
- has to give an absolute path or name a file placed in an input directory
+"
+\family typewriter
+filename
+\family default
+" has to give an absolute path or name a file placed in an input directory
  specified with the environmental variable NGSPICE_INPUT_DIR (see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -52323,6 +52333,12 @@ abridge1 [7] [2] dac1
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Analog-to-Digital-Node-Bridge"
+
+\end_inset
+
 Analog-to-Digital Node Bridge
 \end_layout
 
@@ -52562,6 +52578,12 @@ abridge2 [1] [8] adc_buff
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Controlled-Digital-Oscillator"
+
+\end_inset
+
 Controlled Digital Oscillator
 \end_layout
 
@@ -57872,6 +57894,12 @@ a4 12 4 5 6 3 14 16 latch2
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:State-Machine"
+
+\end_inset
+
 State Machine
 \end_layout
 
@@ -58443,10 +58471,16 @@ a4 [2 3 4 5] 1 12 [22 23 24 25 26 27 28 29] state1
 \end_layout
 
 \begin_layout LyX-Code
-+                     state_file = newstate.txt reset_state = 2)
++                     state_file = "newstate.txt" reset_state = 2)
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Frequency-Divider"
+
+\end_inset
+
 Frequency Divider
 \end_layout
 
@@ -59147,6 +59181,12 @@ a4 [3 4 5 6] [3 4 5 6] [12 13 14 15 16 17 18 19] 30 [22 23 24] ram2
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Digital-Source"
+
+\end_inset
+
 Digital Source
 \end_layout
 
@@ -59388,7 +59428,7 @@ The format of the input file is as shown below.
 
 \begin_layout Standard
 Note that in the example shown, whitespace (any combination of blanks, tabs,
- commas) is used to separate the time and strength/state tokens.
+ commas) is used to separate the time and state/strength tokens.
  The order of the input columns is important; the first column is always
  interpreted to mean 
 \begin_inset Quotes eld
@@ -59433,14 +59473,59 @@ a3 [2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17] input_vector
 \end_layout
 
 \begin_layout Section
-Predefined Node Types 
+Predefined Node Types for event driven simulation 
 \end_layout
 
 \begin_layout Standard
 The following prewritten node types are included with the XSPICE simulator.
- These, along with the digital node type built into the simulator, should
- provide you not only with valuable event-driven modeling capabilities,
- but also with examples to use for guidance in creating new UDN types.
+ These should provide you not only with valuable event-driven modeling capabilit
+ies, but also with examples to use for guidance in creating new UDN (user
+ defined node) types.
+ You may access these node data by the plot (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Plot:-Plot-values"
+
+\end_inset
+
+) or eprint (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Eprint*:-Print-an"
+
+\end_inset
+
+) commands.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Digital-Node-Type"
+
+\end_inset
+
+Digital Node Type
+\end_layout
+
+\begin_layout Standard
+The 
+\begin_inset Quotes eld
+\end_inset
+
+digital
+\begin_inset Quotes erd
+\end_inset
+
+ node type is directly built into the simulator.
+ 12 digital node values are available.
+ They are decribed by a two character string (the state/strength token).
+ The first character (0, 1, or U) gives the state of the node (logic zero,
+ logic one, or unknown logic state).
+ The second character (s, r, z, u) gives the "strength" of the logic state
+ (strong, resistive, hi-impedance, or undetermined).
+ So these are the values we have: 0s, 1s, Us, 0r, 1r, Ur, 0z, 1z, Uz, 0u,
+ 1u, Uu.
 \end_layout
 
 \begin_layout Subsection
@@ -59464,6 +59549,8 @@ real
  For inversion, the sign of the value is reversed.
  For node resolution, the resultant value at a node is the sum of all values
  output to that node.
+ The node is implemented as a user defined node in ngspice/src/xspice/icm/xtraev
+t/real.
 \end_layout
 
 \begin_layout Subsection
@@ -59487,6 +59574,111 @@ int
  For inversion, the sign of the integer value is reversed.
  For node resolution, the resultant value at a node is the sum of all values
  output to that node.
+ The node is implemented as a user defined node in ngspice/src/xspice/icm/xtraev
+t/int.
+\end_layout
+
+\begin_layout Subsection
+(Digital) Input/Output
+\end_layout
+
+\begin_layout Standard
+The analog code models use the standard (analog) nodes provided by ngspice
+ and thus are using all the commands for sourcing, storing, printing, and
+ plotting data.
+\end_layout
+
+\begin_layout Standard
+I/O for event nodes (digital, real, int, and UDNs) currently is much more
+ limited to a few tools.
+ For output you may use the plot (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Plot:-Plot-values"
+
+\end_inset
+
+) or eprint (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Eprint*:-Print-an"
+
+\end_inset
+
+) commands.
+ For input, you may create a test bench with existing code models (oscillator
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Controlled-Digital-Oscillator"
+
+\end_inset
+
+), frequency divider (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Frequency-Divider"
+
+\end_inset
+
+), state machine (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:State-Machine"
+
+\end_inset
+
+) etc.).
+ Reading data from a file is offered by d_source (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Digital-Source"
+
+\end_inset
+
+).
+ Some 
+\begin_inset CommandInset href
+LatexCommand href
+name "comments and hints"
+target "http://sourceforge.net/projects/ngspice/forums/forum/133842/topic/4835459"
+
+\end_inset
+
+ have been provided by Sdaau.
+ You may also use the analog input from file, (filesource 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Filesource"
+
+\end_inset
+
+) and convert its analog input to the digital type by the adc_bridge (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Analog-to-Digital-Node-Bridge"
+
+\end_inset
+
+).
+ If you want reading data from a 
+\begin_inset CommandInset href
+LatexCommand href
+name "VCD"
+target "http://en.wikipedia.org/wiki/Value_change_dump"
+
+\end_inset
+
+ file, you may have a look at 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice-users forum"
+target "http://sourceforge.net/projects/ngspice/forums/forum/133842/topic/4839104 "
+
+\end_inset
+
+ and apply a python script provided by Sdaau to translate the VCD data to
+ d_source or filesource input.
 \end_layout
 
 \begin_layout Standard
@@ -74223,6 +74415,12 @@ spinit
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Eprint*:-Print-an"
+
+\end_inset
+
 Eprint*: Print an event driven node (only used with XSPICE option)
 \end_layout
 
@@ -74250,7 +74448,12 @@ status open
 
 \begin_layout Plain Layout
 
-eprint node
+eprint node [node]
+\end_layout
+
+\begin_layout Plain Layout
+
+eprint node [node] > nodeout.txt ; output redirected
 \end_layout
 
 \end_inset
@@ -74275,6 +74478,7 @@ reference "sub:Running-example-C3"
 \end_inset
 
  for an example.
+ Output redirection into a file is available.
 \end_layout
 
 \begin_layout Subsection
