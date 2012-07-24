@@ -16390,7 +16390,7 @@ reference "sec:Non-linear-Dependent-Sources"
 \end_layout
 
 \begin_layout Subsection
-Linear Voltage-Controlled Current Sources (VCCS)
+Gxxxx: Linear Voltage-Controlled Current Sources (VCCS)
 \end_layout
 
 \begin_layout Standard
@@ -16491,7 +16491,7 @@ value
 \end_layout
 
 \begin_layout Subsection
-Linear Voltage-Controlled Voltage Sources (VCVS)
+Exxxx: Linear Voltage-Controlled Voltage Sources (VCVS)
 \end_layout
 
 \begin_layout Standard
@@ -16591,7 +16591,7 @@ voltage gain.
 \end_layout
 
 \begin_layout Subsection
-Linear Current-Controlled Current Sources (CCCS)
+Fxxxx: Linear Current-Controlled Current Sources (CCCS)
 \end_layout
 
 \begin_layout Standard
@@ -16691,7 +16691,7 @@ value
 \end_layout
 
 \begin_layout Subsection
-Linear Current-Controlled Voltage Sources (CCVS)
+Hxxxx: Linear Current-Controlled Voltage Sources (CCVS)
 \end_layout
 
 \begin_layout Standard
@@ -16806,10 +16806,19 @@ reference "cap:Dependent-Polynomial-Sources"
 \end_inset
 
 .
+ For details on its usage please see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:POLY"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
 \begin_inset Float table
+placement h
 wide false
 sideways false
 status open
@@ -16919,7 +16928,7 @@ POLYNOMIAL VCVS
 \bar no
 \noun off
 \color none
-EXXXXXXX N+ N- (POLY (ND)) NC1+ NC1- P0 (P1...)
+EXXXXXXX N+ N- POLY(ND) NC1+ NC1- P0 (P1...)
 \end_layout
 
 \end_inset
@@ -16957,7 +16966,7 @@ POLYNOMIAL VCCS
 \bar no
 \noun off
 \color none
-GXXXXXXX N+ N- (POLY (ND)) NC1+ NC1- P0 (P1...)
+GXXXXXXX N+ N- POLY(ND) NC1+ NC1- P0 (P1...)
 \end_layout
 
 \end_inset
@@ -16995,7 +17004,7 @@ POLYNOMIAL CCCS
 \bar no
 \noun off
 \color none
-FXXXXXXX N+ N- (POLY (ND)) VNAM1 !VNAM2...? P0 (P1...)
+FXXXXXXX N+ N- POLY(ND) VNAM1 !VNAM2...? P0 (P1...)
 \end_layout
 
 \end_inset
@@ -17033,7 +17042,7 @@ POLYNOMIAL CCVS
 \bar no
 \noun off
 \color none
-HXXXXXXX N+ N- (POLY (ND)) VNAM1 !VNAM2...? P0 (P1...)
+HXXXXXXX N+ N- POLY(ND) VNAM1 !VNAM2...? P0 (P1...)
 \end_layout
 
 \end_inset
@@ -17115,7 +17124,7 @@ name "sec:B-source-(ASRC)"
 
 \end_inset
 
-B source (ASRC)
+Bxxxx: Nonlinear dependent source (ASRC)
 \end_layout
 
 \begin_layout Subsection
@@ -18341,7 +18350,7 @@ name "sec:E-source-(non-linear"
 
 \end_inset
 
-E source (non-linear voltage source)*
+Exxxx: non-linear voltage source*
 \end_layout
 
 \begin_layout Subsection
@@ -18616,6 +18625,17 @@ POLY
 \end_layout
 
 \begin_layout Standard
+Polynomial sources are only available when the XSPICE option (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Compilation-notes"
+
+\end_inset
+
+) is enabled.
+\end_layout
+
+\begin_layout Standard
 \begin_inset Box Frameless
 position "t"
 hor_pos "c"
@@ -18639,7 +18659,7 @@ status open
 
 \begin_layout Plain Layout
 
-EXXXX N+ N- (POLY (ND)) NC1+ NC1- (NC2+ NC2-...) P0 (P1...)
+EXXXX N+ N- POLY(ND) NC1+ NC1- (NC2+ NC2-...) P0 (P1...)
 \end_layout
 
 \end_inset
@@ -18975,7 +18995,7 @@ name "sec:G-source-(non-linear"
 
 \end_inset
 
-G source (non-linear current source)*
+Gxxxx: non-linear current source*
 \end_layout
 
 \begin_layout Subsection
