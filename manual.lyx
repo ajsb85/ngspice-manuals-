@@ -123831,6 +123831,26 @@ reference "cha:CIDER-User’s-Manual"
 \end_layout
 
 \begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-openmp
+\family default
+\series default
+ Compile ngspice for multi-core processors.
+ Paralleling is done by OpenMP (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-on-multi-core"
+
+\end_inset
+
+), and is enabled for certain MOS models.
+ 
+\end_layout
+
+\begin_layout Standard
 If a problem is found with the build process, please submit a report to
  the Ngspice development team.
  Please provide information about your system and any 
@@ -123942,12 +123962,81 @@ The default install dir is /usr/local/bin
 \end_layout
 
 \begin_layout Standard
-See the section titled 'Advanced Install' for instructions about arguments
- that can be passed to 
+See the section titled 'Advanced Install' (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Advanced-Install"
+
+\end_inset
+
+) for instructions about arguments that can be passed to 
 \family typewriter
 ./configure
 \family default
  to customize the build and installation.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Compilation-using-an"
+
+\end_inset
+
+Compilation using an user defined directory tree for object files 
+\end_layout
+
+\begin_layout Standard
+The procedures described above will store the *.o files (output of the compilatio
+n step) into the directories where the sources (*.c) are located.
+ This may not be the best option if you want for example to maintain a debug
+ version and in parallel a release version of ngspice (
+\family typewriter
+./configure --disable-debug
+\family default
+).
+ So if you intend to create a separate object file tree like ngspice/ngbuild/rel
+ease, you may do the following, starting from the default directory ngspice:
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+mkdir -p release 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+cd release 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+../configure --enable-xspice --disable-debug --with-readline=yes <more options>
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+make install 
+\end_layout
+
+\begin_layout Standard
+This will create an object file directory tree, similar to the source file
+ directory tree, the object files are now separated from the source files.
+ For the debug version, you may do the same as described above, replacing
+ 'release' by 'debug', and obtain another separated object file directory
+ tree.
+ If you already have run 
+\family typewriter
+./configure
+\family default
+ in ngspice, you have to do a maintainer-clean, before the above procedure
+ will work.
 \end_layout
 
 \begin_layout Subsection
@@ -123989,64 +124078,20 @@ Options Specific to Using Ngspice
 
 \family typewriter
 \series bold
---enable-adms
+--enable-openmp
 \family default
 \series default
- ADMS is an experimental model compiler that translates Verilog-A compact
- models into C code that can be compiled into ngspice.
- This is still experimental, but working with some limitations to the models
- (e.g.
- no noise models).
- If you want to use it, please refer to the 
-\begin_inset CommandInset href
-LatexCommand href
-name "ADMS section"
-target "http://ngspice.sourceforge.net/admshowto.html"
+ Compile ngspice for multi-core processors.
+ Paralleling is done by OpenMP (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-on-multi-core"
 
 \end_inset
 
- on ngspice web site .
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-cider
-\family default
-\series default
- Cider is a mixed-level simulator that couples Spice3 and DSIM to simulate
- devices from their technological parameters.
- This part of the simulator is not compiled by default.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-ndev
-\family default
-\series default
- Enable NDEV interface, (experimental) A TCP/IP interface to external device
- simulator such as GSS.
- For more information, please visit the homepage of GSS at 
-\begin_inset CommandInset href
-LatexCommand href
-target "http://gss-tcad.sourceforge.net"
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-newpred 
-\family default
-\series default
-Enable the NEWPRED symbol in the code.
+).
+ 
 \end_layout
 
 \begin_layout Standard
@@ -124074,6 +124119,81 @@ reference "par:XSPICE-Software-User's"
 
  for details.
  
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-readline=yes
+\family default
+\series default
+ Enable  
+\begin_inset CommandInset href
+LatexCommand href
+name "GNU readline support"
+target "http://tiswww.case.edu/php/chet/readline/rltop.html"
+
+\end_inset
+
+ for the command line interface.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-cider
+\family default
+\series default
+ Cider is a mixed-level simulator that couples Spice3 and DSIM to simulate
+ devices from their technological parameters.
+ This part of the simulator is not compiled by default.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-adms
+\family default
+\series default
+ ADMS is an experimental model compiler that translates Verilog-A compact
+ models into C code that can be compiled into ngspice.
+ This is still experimental, but working with some limitations to the models
+ (e.g.
+ no noise models).
+ If you want to use it, please refer to the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ADMS section"
+target "http://ngspice.sourceforge.net/admshowto.html"
+
+\end_inset
+
+ on ngspice web site .
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-editline=yes
+\family default
+\series default
+ Enables the use of the BSD editline library (libedit).
+\begin_inset Newline newline
+\end_inset
+
+ See 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.thrysoee.dk/editline/"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -124115,46 +124235,6 @@ reference "sub:Gnuplot:-Graphics-output"
 
 \family typewriter
 \series bold
---with-editline=yes
-\family default
-\series default
- Enables the use of the BSD editline library (libedit).
-\begin_inset Newline newline
-\end_inset
-
- See 
-\begin_inset CommandInset href
-LatexCommand href
-target "http://www.thrysoee.dk/editline/"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---with-readline=yes
-\family default
-\series default
- Enable  
-\begin_inset CommandInset href
-LatexCommand href
-name "GNU readline support"
-target "http://tiswww.case.edu/php/chet/readline/rltop.html"
-
-\end_inset
-
- for the command line interface.
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
 --with-tcl=tcldir
 \family default
 \series default
@@ -124166,20 +124246,19 @@ target "http://tiswww.case.edu/php/chet/readline/rltop.html"
 
 \family typewriter
 \series bold
---enable-openmp
+--enable-ndev
 \family default
 \series default
- Compile ngspice for multi-core processors.
- Paralleling is done by OpenMP (see chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Ngspice-on-multi-core"
+ Enable NDEV interface, (experimental) A TCP/IP interface to external device
+ simulator such as GSS.
+ For more information, please visit the homepage of GSS at 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://gss-tcad.sourceforge.net"
 
 \end_inset
 
-).
- 
+
 \end_layout
 
 \begin_layout Standard
@@ -124264,6 +124343,16 @@ The following options are seldom used today, not tested, some may even no
 
 \family typewriter
 \series bold
+--enable-newpred 
+\family default
+\series default
+Enable the NEWPRED symbol in the code.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
 --enable-newtrunc
 \family default
 \series default
@@ -124335,8 +124424,14 @@ Options Useful for Debugging Ngspice
 \family default
 \series default
  This option will remove the '-g' option passed to the compiler.
- This speeds up execution time (and compilation) a *lot*, and is recommended
+ This speeds up execution time, creates a small executable, and is recommended
  for normal use.
+ If you want to run ngspice in a debugger (e.g.
+ gdb), you should 
+\series bold
+not
+\series default
+ select this option.
 \end_layout
 
 \begin_layout Standard
@@ -124466,68 +124561,6 @@ The following options are seldom used today, not tested, some may even no
 \family default
 \series default
  Turns on debugging of convergence steps in transient analysis
-\end_layout
-
-\begin_layout Subsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:Compilation-using-an"
-
-\end_inset
-
-Compilation using an user defined directory tree for object files 
-\end_layout
-
-\begin_layout Standard
-The procedures described above will store the *.o files (output of the compilatio
-n step) into the directories where the sources (*.c) are located.
- This may not be the best option if you want for example to maintain a debug
- version and in parallel a release version of ngspice (
-\family typewriter
-./configure --disable-debug
-\family default
-).
- So if you intend to create a separate object file tree like ngspice/ngbuild/rel
-ease, you may do the following, starting from the default directory ngspice:
- 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-mkdir -p release 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-cd release 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-../configure <some options> 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-make install 
-\end_layout
-
-\begin_layout Standard
-This will create an object file directory tree, similar to the source file
- directory tree, the object files are now separated from the source files.
- For the debug version, you may do the same as described above, replacing
- 'release' by 'debug', and obtain another separated object file directory
- tree.
- If you already have run 
-\family typewriter
-./configure
-\family default
- in ngspice, you have to do a maintainer-clean, before the above procedure
- will work.
 \end_layout
 
 \begin_layout Subsection
