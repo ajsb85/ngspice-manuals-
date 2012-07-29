@@ -67927,6 +67927,12 @@ save <nodes>
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Simulation-time"
+
+\end_inset
+
 Simulation time
 \end_layout
 
@@ -68005,35 +68011,29 @@ reference "des:TRTOL"
 \end_layout
 
 \begin_layout Standard
-You may enforce higher speed setting the 
+You may enforce higher speed by setting the 
 \series bold
-option
+variable
 \series default
- 
-\family typewriter
-trtol=7
-\family default
- in your 
+ xtrtol in your 
 \series bold
 .spiceinit
 \series default
- initialization file (via the option command 
+ initialization file or in the .control section in front of the tran command
+ (via 
+\family typewriter
+set xtrtol=2
+\family default
+ using the set command 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Option*:"
+reference "sub:Set:-Set-the"
 
 \end_inset
 
-) or in your circuit input file (via an .options line 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Simulator-Variables"
-
-\end_inset
-
-) to obtain standard spice3 tolerances and a speed gain of two.
- Beware however of convergence or precision issues if you use XSPICE 'A'
- devices.
+) and override the above trtol reduction.
+ Beware however of precision or convergence issues if you use XSPICE 'A'
+ devices, especially if xtrtol is set to values larger than 2.
 \end_layout
 
 \begin_layout Standard
@@ -82968,6 +82968,20 @@ xbrushwidth Linewidth for grid, border and graph.
 \begin_layout Description
 xfont Set the font for the graphics plot in X11 (LINUX, Cygwin, etc.).
  Input format has still to be checked.
+\end_layout
+
+\begin_layout Description
+xtrtol Set trtol, e.g.
+ to 7, so to avoid the speed reduction with XSPICE (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Simulation-time"
+
+\end_inset
+
+).
+ Be aware of potential precision degradation or convergence issues using
+ this option.
 \end_layout
 
 \begin_layout Section
