@@ -60086,8 +60086,17 @@ The command lines described in this chapter are specifying analyses and
 -b
 \family default
 \series default
- option is given or when the default input source is redirected from a file
- (see also chapt.
+ option is given upon starting ngspice
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice -b -r rawfile.raw circuitfile.cir
+\end_layout
+
+\begin_layout Standard
+or when the default input source is redirected from a file (see also chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -60096,7 +60105,17 @@ reference "sub:Batch-mode"
 \end_inset
 
 ).
- In batch mode, the analyses specified by the control lines in the input
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice < circuitfile.cir
+\end_layout
+
+\begin_layout Standard
+In batch mode, the analyses specified by the control lines in the input
  file (e.g.
  
 \begin_inset Quotes eld
@@ -60216,8 +60235,26 @@ reference "sub:Interactive-mode"
 
 \end_inset
 
-), the dot commands are not executed immediately, but are waiting for manually
- giving the command 
+), like
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice circuitfile.cir
+\end_layout
+
+\begin_layout Standard
+and no control section (.control ...
+ .endc, see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interactive-mode-with"
+
+\end_inset
+
+) is provided in the circuit file, the dot commands are not executed immediately
+, but are waiting for manually receiving the command 
 \begin_inset Quotes eld
 \end_inset
 
@@ -60230,59 +60267,6 @@ run
 \end_inset
 
 .
-\end_layout
-
-\begin_layout Standard
-A a much larger set of commands (including command similar to the dot commands)
- exists in the interactive command interpreter (detailed in section 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Interactive-Interpreter"
-
-\end_inset
-
-).
- These commands are used inside 
-\end_layout
-
-\begin_layout LyX-Code
-
-\family typewriter
-.control
-\end_layout
-
-\begin_layout LyX-Code
-< commands >
-\end_layout
-
-\begin_layout LyX-Code
-.endc
-\end_layout
-
-\begin_layout Standard
-sections (.control ...
- .endc sections) of the input file like a script.
- Ngspice may now be started in interactive mode (see chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Interactive-mode-with"
-
-\end_inset
-
-), but still executing the dot commands immediately, if command 
-\begin_inset Quotes eld
-\end_inset
-
-
-\family sans
-run
-\family default
-
-\begin_inset Quotes erd
-\end_inset
-
- is added to the script.
 \end_layout
 
 \begin_layout Section
@@ -67121,6 +67105,64 @@ If you call
 \begin_layout Standard
 
 \family typewriter
+ngspice 
+\end_layout
+
+\begin_layout Standard
+ngspice will start, load spinit (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+) and .spiceinit (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+, if available), and then waits for your manual input.
+ Any of the commands described in 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+ may be chosen, but many of them are useful only after a circuit has been
+ loaded by 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice 1 -> source adder-mos.cir
+\end_layout
+
+\begin_layout Standard
+others require the simulation being done already (e.g.
+ plot):
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice 2 ->run
+\begin_inset Newline newline
+\end_inset
+
+ngspice 3 ->plot allv
+\end_layout
+
+\begin_layout Standard
+If you call ngspice from the command line with a circuit file as parameter:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
 ngspice adder-mos.cir
 \end_layout
 
@@ -67159,7 +67201,7 @@ name "sub:Interactive-mode-with"
 
 \end_inset
 
-Interactive mode with control file or control section
+Control mode (Interactive mode with control file or control section)
 \end_layout
 
 \begin_layout Standard
@@ -67174,7 +67216,8 @@ ngspice adder-mos.cir
 \end_layout
 
 \begin_layout Standard
-and see ngspice starting, simulating and then plotting immediately.
+from the command line and see ngspice starting, simulating and then plotting
+ immediately.
 \end_layout
 
 \begin_layout Standard
@@ -67436,6 +67479,17 @@ rusage all
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+A warning is due however: If your circuit file contains such a control section
+ (.control ...
+ .endc), you should 
+\series bold
+not
+\series default
+ start ngspice in batch mode (with -b as parameter).
+ The outcome may be unpredictable!
 \end_layout
 
 \begin_layout Section
@@ -124243,25 +124297,6 @@ reference "sub:Gnuplot:-Graphics-output"
 \end_layout
 
 \begin_layout Standard
-
-\family typewriter
-\series bold
---enable-ndev
-\family default
-\series default
- Enable NDEV interface, (experimental) A TCP/IP interface to external device
- simulator such as GSS.
- For more information, please visit the homepage of GSS at 
-\begin_inset CommandInset href
-LatexCommand href
-target "http://gss-tcad.sourceforge.net"
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
 The following options are seldom used today, not tested, some may even no
  longer be implemented.
 \end_layout
@@ -124357,6 +124392,25 @@ Enable the NEWPRED symbol in the code.
 \family default
 \series default
  Enable the newtrunc option
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-ndev
+\family default
+\series default
+ Enable NDEV interface, (experimental) A TCP/IP interface to external device
+ simulator such as GSS.
+ For more information, please visit the homepage of GSS at 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://gss-tcad.sourceforge.net"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
