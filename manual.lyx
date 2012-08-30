@@ -65356,12 +65356,12 @@ status open
 
 \begin_layout Plain Layout
 
-.save i(vin) input output
+.save i(vin) node1 v(node2)
 \end_layout
 
 \begin_layout Plain Layout
 
-.save @m1[id]
+.save @m1[id] vsource#branch
 \end_layout
 
 \begin_layout Plain Layout
@@ -65384,7 +65384,15 @@ The vectors listed on the .SAVE line are recorded in the rawfile for use
  later with ngspice or ngnutmeg (ngnutmeg is just the data-analysis half
  of ngspice, without the ability to simulate).
  The standard vector names are accepted.
- If no .SAVE line is given, then the default set of vectors are saved (node
+ Node voltages may be saved by giving the nodename or v(nodename).
+ Currents through an independent voltage source are given by i(sourcename)
+ or sourcename#branch.
+ Internal device data are accepted as @dev[param].
+ 
+\end_layout
+
+\begin_layout Standard
+If no .SAVE line is given, then the default set of vectors is saved (node
  voltages and voltage source branch currents).
  If .SAVE lines are given, only those vectors specified are saved.
  For more discussion on internal device data, e.g.
@@ -65402,7 +65410,7 @@ reference "sec:Accessing-internal-device"
 \series bold
 all
 \series default
- to the vectors to be saved.
+ to the additional vectors to be saved.
  See also the section on the interactive command interpreter (chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -77613,7 +77621,7 @@ status open
 
 \begin_layout Plain Layout
 
-save [all | allv | alli | alldevi | output ...]
+save [all | outvec ...]
 \end_layout
 
 \end_inset
@@ -77641,13 +77649,101 @@ all
 
  is given).
  Maybe used to dramatically reduce memory (RAM) requirements if only a few
- useful nodes or branches are saved.
- If a node has been mentioned in a save command, it appears in the working
- plot after a run has completed, or in the rawfile if ngspice is run in
- batch mode.
- If a node is traced or plotted (see below) it is also saved.
+ useful node voltages or branch currents are saved.
+\end_layout
+
+\begin_layout Standard
+Node voltages may be saved by giving the nodename or v(nodename).
+ Currents through an independent voltage source are given by i(sourcename)
+ or sourcename#branch.
+ Internal device data (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Accessing-internal-device"
+
+\end_inset
+
+) are accepted as @dev[param].
+ The syntax is identical to the .save command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.SAVE-Lines"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+Note: In the 
+\family typewriter
+.control ....
+ .endc
+\family default
+ section 
+\family typewriter
+save
+\family default
+ 
+\series bold
+must
+\series default
+ occur before the 
+\family typewriter
+run
+\family default
+ or 
+\family typewriter
+tran
+\family default
+ command to become effective.
+ 
+\end_layout
+
+\begin_layout Standard
+If a node has been mentioned in a 
+\family typewriter
+save
+\family default
+ command, it appears in the working plot after a run has completed, or in
+ the rawfile written by the write (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Write:-Write-data"
+
+\end_inset
+
+) command.
  For backward compatibility, if there are no save commands given, all outputs
  are saved.
+ If you want to trace (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Trace*:-Trace-nodes"
+
+\end_inset
+
+) or plot (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Plot:-Plot-values"
+
+\end_inset
+
+) a node, you have to save it explicitely, except for 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family sans
+all
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ given or no save command at all.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -77664,67 +77760,7 @@ all
 \end_inset
 
  appears in the save command, all node voltages, voltage source currents
- and inductor currents are saved in addition to any other values listed.
- 
-\end_layout
-
-\begin_layout Standard
-The keywords 
-\begin_inset Quotes eld
-\end_inset
-
-
-\family sans
-alli
-\family default
-
-\begin_inset Quotes erd
-\end_inset
-
-, 
-\begin_inset Quotes eld
-\end_inset
-
-
-\family sans
-allv
-\family default
-
-\begin_inset Quotes erd
-\end_inset
-
- and 
-\begin_inset Quotes eld
-\end_inset
-
-
-\family sans
-alldevi
-\family default
-
-\begin_inset Quotes erd
-\end_inset
-
- are not yet implementd correctly.
- What it should do: If the keyword 
-\begin_inset Quotes eld
-\end_inset
-
-
-\family sans
-alldevi
-\family default
-
-\begin_inset Quotes erd
-\end_inset
-
- appears in the save command, all device currents are saved.
- Note: the current implementation saves only the currents of devices which
- have internal nodes, i.e.
- MOSFETs with non zero RD and RS; BJTs with non-zero RC, RB and RE; DIODEs
- with non-zero RS; etc.
- Resistor and capacitor currents are not saved with this option.
- These deficiencies will be addressed in a later revision.
+ and inductor currents are saved in addition to any other vectors listed.
  
 \end_layout
 
@@ -77752,7 +77788,7 @@ status open
 
 \begin_layout Plain Layout
 
-save vd_node vs#branch
+save vd_node vs#branch v(vs_node) i(vs2)
 \end_layout
 
 \end_inset
@@ -77766,42 +77802,7 @@ save vd_node vs#branch
 \end_layout
 
 \begin_layout Standard
-Note: 
-\family typewriter
-save
-\family default
- will not accept vectors (in contrast to 
-\family typewriter
-.save
-\family default
-).
- Nodes or branches have to be specified for 
-\family typewriter
-<output>
-\family default
- ! In the 
-\family typewriter
-.control ....
- .endc
-\family default
- section 
-\family typewriter
-save
-\family default
- 
-\series bold
-must
-\series default
- occur before the 
-\family typewriter
-run
-\family default
- or 
-\family typewriter
-tran
-\family default
- command to become effective.
- 
+
 \family typewriter
 Save
 \family default
@@ -77848,7 +77849,7 @@ save all @mn1[gm]
 \end_layout
 
 \begin_layout Standard
-which saves all analysis output data plus 
+which saves all standard analysis output data plus 
 \family typewriter
 \series bold
 gm
@@ -77857,7 +77858,7 @@ gm
  of transistor mn1 to the internal memory (see also 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:Expressions,-Functions,-and"
+reference "sec:Accessing-internal-device"
 
 \end_inset
 
@@ -77886,8 +77887,8 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Save voltage on node 3 and (inside subcircuits) node 8 and current through
- vmeas:
+Save voltage on node 3 (top level), node 8 (from inside subcircuit x2) and
+ current through vmeas (from subcircuit x1):
 \end_layout
 
 \begin_layout Plain Layout
@@ -77924,7 +77925,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Save internal parameters:
+Save internal parameters within subcircuit:
 \end_layout
 
 \begin_layout Plain Layout
@@ -80317,6 +80318,12 @@ vs#input_impedance = 2.000000e+002
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Trace*:-Trace-nodes"
+
+\end_inset
+
 Trace*: Trace nodes
 \end_layout
 
