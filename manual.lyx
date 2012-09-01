@@ -4198,7 +4198,7 @@ status open
 
 \begin_layout Plain Layout
 
-.INCLUDE /users/spice/common/wattmeter.cir
+.INCLUDE /users/spice/common/bsim3-param.mod
 \end_layout
 
 \end_inset
@@ -7350,7 +7350,21 @@ nch.1
 \end_layout
 
 \begin_layout Standard
-This is implemented for BSIM3 and BSIM4 model.
+This is implemented for BSIM3 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM3-model"
+
+\end_inset
+
+) and BSIM4 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM4-model"
+
+\end_inset
+
+) models.
 \end_layout
 
 \begin_layout Subsection
@@ -26032,7 +26046,19 @@ BJT Models (NPN/PNP)
 \end_layout
 
 \begin_layout Standard
-Ngspice provides three BJT device models.
+Ngspice provides three BJT device models, which are selected by the .model
+ card.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.model QMOD1 BJT level=2
+\end_layout
+
+\begin_layout Standard
+This is the minimal version, further optional parameters listed in the table
+ below may replace the ngspice default parameters.
  The
 \family typewriter
 \series bold
@@ -35798,6 +35824,12 @@ Ngspice supports all the original mosfet models present in spice3f5 and
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:MOSFET-devices"
+
+\end_inset
+
 MOSFET devices
 \end_layout
 
@@ -35861,12 +35893,12 @@ M1 24 2 0 20 TYPE1
 
 \begin_layout Plain Layout
 
-M31 2 17 6 10 MODM L=5U W=2U
+M31 2 17 6 10 MOSN L=5U W=2U
 \end_layout
 
 \begin_layout Plain Layout
 
-M1 2 9 3 0 MOD1 L=10U W=5U AD=100P AS=100P PD=40U PS=40U
+M1 2 9 3 0 MOSP L=10U W=5U AD=100P AS=100P PD=40U PS=40U
 \end_layout
 
 \end_inset
@@ -35917,7 +35949,14 @@ p
 \end_layout
 
 \begin_layout Standard
-In the instance card, 
+The instance card for MOS devices starts with the letter '
+\family typewriter
+\series bold
+M
+\family default
+\series default
+'.
+ 
 \family typewriter
 \series bold
 nd
@@ -36337,16 +36376,84 @@ MOSFET models (NMOS/PMOS)
 MOSFET models are the central part of ngspice, probably because they are
  the most widely used devices in the electronics world.
  Ngspice provides all the MOSFETs implemented in the original Spice3f and
- adds several models developed by Berkeley's Device Group and other independent
- groups.
- The variable 
+ adds several models developed by 
+\begin_inset CommandInset href
+LatexCommand href
+name "UC Berkeley's Device Group"
+target "http://www-device.eecs.berkeley.edu/bsim/"
+
+\end_inset
+
+ and other independent groups.
+ 
+\end_layout
+
+\begin_layout Standard
+Each model is invoked with a .model card.
+ A minimal version is:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.model MOSN NMOS level=8 version=3.3.0
+\end_layout
+
+\begin_layout Standard
+The model name MOSN corresponds to the model name in the instance card (see
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:MOSFET-devices"
+
+\end_inset
+
+).
+ Parameter NMOS selects an n-channel device, PMOS would point to a p-channel
+ transistor.
+ The 
 \family typewriter
 \series bold
 level
 \family default
 \series default
- specifies the model to be used and a short summary of available device
- is show in 
+ and 
+\family typewriter
+\series bold
+version
+\family default
+\series default
+ parameters select the specific model.
+ Further model parameters are optional and replace ngspice default values.
+ Due to the large number of parameters (more than 100 for modern models),
+ model cards may be stored in extra files and loaded into the netlist by
+ the .include (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.INCLUDE"
+
+\end_inset
+
+) command.
+ Model cards are specific for a an IC manufacturing process and are typically
+ provided by the IC foundry.
+ Some generic parameter sets, not linked to a specific process, are made
+ available by the model developers, e.g.
+ 
+\begin_inset CommandInset href
+LatexCommand href
+name "UC Berkeley's Device Group"
+target "http://www-device.eecs.berkeley.edu/bsim/"
+
+\end_inset
+
+ for BSIM4 and BSIMSOI.
+\end_layout
+
+\begin_layout Standard
+Ngspice provides several MOSFET device models, which differ in the formulation
+ of the I-V characteristic, and are of varying complexity.
+ Models available are listed in table 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:MOSFET-model-summary"
@@ -36354,18 +36461,36 @@ reference "tab:MOSFET-model-summary"
 \end_inset
 
 .
- 
-\end_layout
+ Current models for IC design are BSIM3 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM3-model"
 
-\begin_layout Standard
-Note: not all models below are included in the standard ngspice distribution
- because of copyright restrictions.
- 
-\end_layout
+\end_inset
 
-\begin_layout Standard
-Ngspice provides four MOSFET device models, which differ in the formulation
- of the I-V characteristic.
+, down to channel length of 0.35 µm), BSIM4 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM4-model"
+
+\end_inset
+
+, below 0.35 µm), BSIMSOI (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIMSOI-models"
+
+\end_inset
+
+, silicon-on-insulator devices), HiSIM2 and HiSIM_HV (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:HiSIM-models-of"
+
+\end_inset
+
+, surface potential models for standard and high voltage/high power MOS
+ devices).
  
 \end_layout
 
@@ -38070,9 +38195,9 @@ Shichman-Hodges
 
  model.
  This is the first model written and the one often described in the introductory
- textbooks of electronics.
- This model i applicable only to long channel devices and, the use of Meyer's
- model for the C-V part makes it non charge conserving.
+ textbooks for electronics.
+ This model is applicable only to long channel devices.
+ The use of Meyer's model for the C-V part makes it non charge conserving.
 \end_layout
 
 \begin_layout Subsection
@@ -38081,10 +38206,11 @@ MOS Level 2
 
 \begin_layout Standard
 This model tries to overcome the limitations of the Level 1 model addressing
- several short-channel effect, like velocity saturation.
+ several short-channel effects, like velocity saturation.
  The implementation of this model is complicated and this leads to many
  convergence problems.
- C-V calculations can be done with the original Meyer model (non conserving).
+ C-V calculations can be done with the original Meyer model (non charge
+ conserving).
 \end_layout
 
 \begin_layout Subsection
@@ -38092,9 +38218,9 @@ MOS Level 3
 \end_layout
 
 \begin_layout Standard
-This is a semi-empirical model derived from the Level 2 one.
- This model is often used for digital design and, in the years, has proved
- to be robust.
+This is a semi-empirical model derived from the Level 2 model.
+ In the 80s this model has often been used for digital design and, over
+ the years, has proved to be robust.
  A discontinuity in the model with respect to the KAPPA parameter has been
  detected (see [10]).
  The supplied fix has been implemented in Spice3f2 and later.
@@ -40621,11 +40747,11 @@ target "http://www-device.eecs.berkeley.edu/bsim/"
 
 \end_inset
 
- .
+.
  BSIM stands for Berkeley Short-Channel IGFET Model and groups a class of
- models that are continuously updated.
- In general, all parameters of BSIM model are obtained from process characteriza
-tion, in particular level 4 and level 5 (BSIM1 and BSIM2) parameters are
+ models that is continuously updated.
+ In general, all parameters of BSIM models are obtained from process characteriz
+ation, in particular level 4 and level 5 (BSIM1 and BSIM2) parameters are
  can be generated automatically.
  J.
  Pierret [4] describes a means of generating a 
@@ -40731,7 +40857,21 @@ Note that unlike the other models in ngspice, the BSIM models are designed
  For an example set of parameters and the format of a process file, see
  the SPICE2 implementation notes[3].
  For more information on BSIM2, see reference [5].
- 
+ BSIM3 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM3-model"
+
+\end_inset
+
+) and BSIM4 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM4-model"
+
+\end_inset
+
+) represent state of the art for submicron and deep submicron IC design.
 \end_layout
 
 \begin_layout Subsection
