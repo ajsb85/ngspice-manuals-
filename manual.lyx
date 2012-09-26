@@ -60756,6 +60756,35 @@ Usually a value of 1.0e12 is sufficient to correct the matrix problems.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:AC-Solution-Options"
+
+\end_inset
+
+AC Solution Options
+\end_layout
+
+\begin_layout Description
+NOOPAC Do not do an operating point (OP) analysis before the AC analysis.
+ To become valid, this option requires that the circuit is linear, thus
+ consists only of R, L, and C devices, independent V, I sources and linear
+ dependent E, G, H, and F sources (without poly statement, non-behavioral).
+ If a non-linear device is detected, the OP analysis will be executed automatica
+lly.
+ This option is of interest for example in nested LC circuits, where there
+ is no series resistance for the L device given, which during OP analysis
+ may result in an ill formed matrix, yields an error message and aborts
+ the simulation.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Transient-Analysis-Options"
+
+\end_inset
+
 Transient Analysis Options
 \end_layout
 
@@ -72593,6 +72622,15 @@ reference "sub:.PRINT-Lines"
 vdb(2)
 \family default
 .
+ An option to supress OP analysis before AC may be set for linear circuits
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:AC-Solution-Options"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -73835,6 +73873,14 @@ reference "sub:.DC:-DC-Transfer"
 \end_inset
 
  for more details.
+ Several options may be set (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:DC-Solution-Options"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -80589,6 +80635,14 @@ resume
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Resume*:-Continue-a"
+
+\end_inset
+
+).
+ Several options may be set to control the simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Transient-Analysis-Options"
 
 \end_inset
 
@@ -120587,11 +120641,12 @@ BSIM3 manual
 
 \begin_layout Standard
 Further detailed descriptions will not be given here.
- Please refer to the excellent 
+ Unfortunately the details on these parameters are not documented, even
+ not in the otherwise excellent 
 \begin_inset CommandInset href
 LatexCommand href
-name "pdf manual"
-target "http://www-device.eecs.berkeley.edu/~bsim3/ftpv330/Mod_doc/b3v33manu.tar"
+name "pdf manual (tarred)"
+target "http://www-device.eecs.berkeley.edu/~bsim/Files/BSIM3/ftpv330/Mod_doc/b3v33manu.tar"
 
 \end_inset
 
@@ -123758,11 +123813,12 @@ BSIM4 manual
 
 \begin_layout Standard
 Detailed descriptions will not be given here.
- Please refer to the excellent 
+ Unfortunately the details on these parameters are not documented, even
+ not in the otherwise excellent 
 \begin_inset CommandInset href
 LatexCommand href
 name "pdf manual"
-target "http://www-device.eecs.berkeley.edu/~bsim3/BSIM4/BSIM470/BSIM470_Manual.pdf"
+target "http://www-device.eecs.berkeley.edu/~bsim/Files/BSIM4/BSIM470/BSIM470_Manual.pdf"
 
 \end_inset
 
