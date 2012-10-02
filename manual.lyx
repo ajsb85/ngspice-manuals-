@@ -42684,11 +42684,12 @@ The following table summarizes the story of this model:
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="5" columns="3">
+<lyxtabular version="3" rows="5" columns="4">
 <features>
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="50text%">
+<column alignment="center" valignment="top" width="25mm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
@@ -42712,13 +42713,24 @@ Date
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 
 \series bold
 Notes
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\series bold
+Version flag
 \end_layout
 
 \end_inset
@@ -42743,11 +42755,20 @@ BSIM3v3.0
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3.0
 \end_layout
 
 \end_inset
@@ -42772,11 +42793,20 @@ BSIM3v3.1
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3.1
 \end_layout
 
 \end_inset
@@ -42801,11 +42831,20 @@ BSIM3v3.2
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Revisions available: BSIM3v3.2.2, BSIM3v3.2.3, and BSIM3v3.2.4
+\end_layout
+
+\end_inset
+</cell>
 <cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-Two minor revisions available: BSIM3v3.2.1 and BSIM3v3.2.2
+3.2, 3.2.2, 3.2.3, 3.2.4
 \end_layout
 
 \end_inset
@@ -42830,11 +42869,20 @@ BSIM3v3.3
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 Parallel processing with OpenMP is available for this model.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3.3.0
 \end_layout
 
 \end_inset
@@ -42891,7 +42939,9 @@ VERSION = 3.3.0
 \end_layout
 
 \begin_layout Standard
-The older models will not be supported, they are made available for reference
+If no version number is given in the .model card, this (newest) version is
+ selected as the default.
+ The older models will not be supported, they are made available for reference
  only.
 \end_layout
 
@@ -43446,7 +43496,9 @@ VERSION = 4.
 \end_layout
 
 \begin_layout Standard
-The older models will typically not be supported, they are made available
+If no version number is given in the .model card, this (newest) version is
+ selected as the default.
+ The older models will typically not be supported, they are made available
  for reference only.
 \end_layout
 
