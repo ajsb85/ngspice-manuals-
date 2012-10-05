@@ -65107,22 +65107,6 @@ will evaluate the given expression fval + 7 and return the value 12.
 \end_layout
 
 \begin_layout Standard
-
-\family typewriter
-.param vout_diff=50k 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-.meas tran bw_chk param='(vout_diff < 100k) ? 1 : 0'
-\end_layout
-
-\begin_layout Standard
-will evaluate the given ternary function and return the value 1.
-\end_layout
-
-\begin_layout Standard
 'Expression' is evaluated according to the rules given in chapt.
  
 \begin_inset CommandInset ref
@@ -65132,8 +65116,43 @@ reference "sub:Syntax-of-expressions"
 \end_inset
 
  during start up of ngspice.
- Thus it may not contain vectors like v(10), e.g.
- anything resulting from a simulation.
+ It may contain parameters defined with the .param statement.
+ It may also contain parameters resulting from preceeding .meas statements.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.param vout_diff=50u 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+...
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.measure tran tdiff TRIG AT=1m TARG v(2) VAL=-0.8 CROSS=3
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.meas tran bw_chk param='(tdiff < vout_diff) ? 1 : 0'
+\end_layout
+
+\begin_layout Standard
+will evaluate the given ternary function and return the value 1 in bw_chk,
+ if tdiff measured is smaller than parameter vout_diff.
+\end_layout
+
+\begin_layout Standard
+The expression may not contain vectors like v(10), e.g.
+ anything resulting directly from a simulation.
+ This may be hanlded with the following .meas command option.
 \end_layout
 
 \begin_layout Subsection
