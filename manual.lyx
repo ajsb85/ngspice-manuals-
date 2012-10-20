@@ -65651,6 +65651,14 @@ reference "sec:Accessing-internal-device"
 all
 \series default
  to the additional vectors to be saved.
+ If the command 
+\family typewriter
+.save vm(out) 
+\family default
+is given, and you store the data in a rawfile, only the original data v(out)
+ are stored.
+ The request for storing the magnitude is ignored, because this may be added
+ later during rawfile data evaluation with ngnutmeg or ngspice.
  See also the section on the interactive command interpreter (chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -75145,7 +75153,7 @@ status open
 
 \begin_layout Plain Layout
 
-fourier fundamental_frequency [value ...]
+fourier fundamental_frequency [expression ...]
 \end_layout
 
 \end_inset
@@ -75160,8 +75168,18 @@ fourier fundamental_frequency [value ...]
 
 \begin_layout Standard
 Does a Fourier analysis of each of the given values, using the first 10
- multiples of the fundamental frequency (or the first nfreqs, if that variable
- is set - see below).
+ multiples of the fundamental frequency (or the first
+\series bold
+ nfreqs
+\series default
+ multiples, if that variable is set - see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+).
  The output is like that of the 
 \family typewriter
 .four
@@ -75174,13 +75192,129 @@ reference "sub:.FOUR:-Fourier-Analysis"
 \end_inset
 
 ).
- The values may be any valid expression.
- The values are interpolated onto a fixed-space grid with the number of
- points given by the fourgridsize variable, or 200 if it is not set.
- The interpolation is of degree polydegree if that variable is set, or 1.
- If polydegree is 0, then no interpolation is done.
+ The expressions may be any valid expression (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Expressions,-Functions,-and"
+
+\end_inset
+
+), e.g.
+ v(2).
+ The evaluated expression values are interpolated onto a fixed-space grid
+ with the number of points given by the 
+\series bold
+fourgridsize
+\series default
+ variable, or 200 if it is not set.
+ The interpolation is of degree 
+\series bold
+polydegree
+\series default
+ if that variable is set, or 1.
+ If 
+\series bold
+polydegree
+\series default
+ is 0, then no interpolation is done.
  This is likely to give erroneous results if the time scale is not monotonic,
  though.
+\end_layout
+
+\begin_layout Standard
+The fourier command not only issues a printout, but also generates vectors,
+ one per expression.
+ The size of the vector is 3 x nfreqs (per default 3 x 10).
+ The name of the new vector is fouriermn, where m is set by the mth call
+ to the fourier command, n is the nth expression given in the actual fourier
+ command.
+ fouriermn[0] is the vector of the 10 (nfreqs) frequency values, fouriermn[1]
+ contains the 10 (nfreqs) magnitude values, fouriermn[2] the 10 (nfreqs)
+ phase values of the result.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+fourier 3.34e6 v(2) v(3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+fourier 100e6 v(2) v(3) 
+\end_layout
+
+\begin_layout Plain Layout
+
+let newt1 = fourier11[0][1] 
+\end_layout
+
+\begin_layout Plain Layout
+
+let newt2 = fourier11[1][1] 
+\end_layout
+
+\begin_layout Plain Layout
+
+let newt3 = fourier11[2][1]
+\end_layout
+
+\begin_layout Plain Layout
+
+let newt4 = fourier12[0][4]
+\end_layout
+
+\begin_layout Plain Layout
+
+let newt5 = fourier12[1][4]
+\end_layout
+
+\begin_layout Plain Layout
+
+let newt6 = fourier12[2][4]
+\end_layout
+
+\begin_layout Plain Layout
+
+plot fourier11[1] vs fourier11[0]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The plot command from the example plots the vector of the magnitude values,
+ obtained by the first call to fourier and evaluating the first expression
+ in this call, against the vector of the frequency values.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -77421,6 +77555,78 @@ This command changes the dimensions of a vector or a set of vectors.
  are copied to the other vectors.
  An error message of the form 'dimensions of x were inconsistent' can be
  ignored.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* generate vector with all (here 30) elements
+\end_layout
+
+\begin_layout Plain Layout
+
+let newvec=vector(30)
+\end_layout
+
+\begin_layout Plain Layout
+
+* reshape vector to format 3 x 10
+\end_layout
+
+\begin_layout Plain Layout
+
+reshape newvec [3][10]
+\end_layout
+
+\begin_layout Plain Layout
+
+* access elements of the reshaped vector
+\end_layout
+
+\begin_layout Plain Layout
+
+print newvec[0][9]
+\end_layout
+
+\begin_layout Plain Layout
+
+print newvec[1][5]
+\end_layout
+
+\begin_layout Plain Layout
+
+let newt = newvec[2][4]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
