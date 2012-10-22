@@ -90230,18 +90230,18 @@ ngspice 7 -> plot coll
 This plot shows the AC gain from input to the collector.
  (Note that our input source in the circuit description "vin" contained
  parameters of the form "AC 1.0" designating that a unit-amplitude AC signal
- was applied at this point.)
+ was applied at this point.) For plotting data from an AC analysis, ngspice
+ chooses automatically a logarithmic scaling for the frequency (x) axis.
 \end_layout
 
 \begin_layout Standard
-To produce a more traditional "Bode" gain phase plot with logarithmic scaling
- on the frequency axis, we use the expression capability of the "plot" command
- and the built-in Nutmeg functions db( ), log( ), and ph( ) together with
- the vs keyword:
+To produce a more traditional "Bode" gain phase plot (again with automatic
+ logarithmic scaling on the frequency axis), we use the expression capability
+ of the "plot" command and the built-in Nutmeg functions db( ) and ph( ):
 \end_layout
 
 \begin_layout LyX-Code
-ngspice 8 -> plot db(coll) ph(coll) vs log(frequency) 
+ngspice 8 -> plot db(coll) ph(coll)
 \end_layout
 
 \begin_layout Standard
