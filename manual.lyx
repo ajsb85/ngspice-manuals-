@@ -43705,10 +43705,17 @@ A
 \end_inset
 
 , and always make use of a .MODEL card to describe the code model desired.
- Section of this document goes into greater detail as to how a code model
- similar to the predefined models may be developed, but once any model is
- created and linked into the simulator it may be placed using one instance
- card and one .MODEL card (note here we conform to the SPICE custom of referring
+ Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Code-Models-and"
+
+\end_inset
+
+ of this document goes into greater detail as to how a code model similar
+ to the predefined models may be developed, but once any model is created
+ and linked into the simulator it may be placed using one instance card
+ and one .MODEL card (note here we conform to the SPICE custom of referring
  to a single logical line of information as a 
 \begin_inset Quotes eld
 \end_inset
