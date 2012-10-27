@@ -410,7 +410,7 @@ Preface to the actual edition (as of January 2011)
 Due to the wealth of new material and options in ngspice the actual order
  of chapters has been revised.
  Several new chapters have been added.
- Thy lyx text processors has allowed adding internal cross references.
+ The lyx text processors has allowed adding internal cross references.
  The pdf format has become the standard format for distribution of the manual.
  Within each new ngspice distribution (starting with ngspice-21) a manual
  edition is provided reflecting the ngspice status at the time of distribution.
@@ -1509,7 +1509,7 @@ Need review
 
 \begin_layout Standard
 Temperature, in ngspice, is a property associated to the entire circuit,
- rather an analysis option.
+ rather than an analysis option.
  Circuit temperature has a default (nominal) value of 27°C (300.15 K) that
  can be changed using the 
 \family typewriter
@@ -75859,7 +75859,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-How compute the fft from a transient simulation output:
+How to compute the fft from a transient simulation output:
 \end_layout
 
 \begin_layout Plain Layout
@@ -75907,11 +75907,13 @@ ngspice 11 -> plot mag(V(2))tstep
 \family typewriter
 Linearize
 \family default
- will create new vectors 
+ will redo the vectors 
 \series bold
 vec
 \series default
- or renew all vectors of the current plot if no arguments are given.
+ or renew all vectors of the current plot (e.g.
+ tran3) if no arguments are given and store them into a new plot (e.g.
+ tran4).
  The new vectors are interpolated onto a linear time scale, which is determined
  by the values of 
 \family typewriter
