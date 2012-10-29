@@ -60766,7 +60766,7 @@ In most SPICE-based simulators, problems can arise with certain circuit
  are cascaded.
  The result is an ill-conditioned or nearly singular matrix that prevents
  the simulation from completing.
- XSPICE introduces a new 
+ The XSPICE option introduces the 
 \begin_inset Quotes eld
 \end_inset
 
@@ -60816,6 +60816,39 @@ matrix is nearly singular
 Usually a value of 1.0e12 is sufficient to correct the matrix problems.
  However, if you still have problems, you may wish to try lowering this
  value to 1.0e10 or 1.0e9.
+\end_layout
+
+\begin_layout Standard
+Another matrix conditioning problem might occur if you try to place an inductor
+ in parallel to a voltage source.
+ An ac simulation will fail, because it is preceeded by an op analysis.
+ Option noopac (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:AC-Solution-Options"
+
+\end_inset
+
+) will help if the circuit is linear.
+ If the circuit is non-linear, you will need the op analysis.
+ Then adding a small resistor (e.g.
+ 1e-4 Ohms) in series to the inductor will help to obtain convergence.
+\end_layout
+
+\begin_layout LyX-Code
+.option rseries = 1.0e-4
+\end_layout
+
+\begin_layout Standard
+will add a series resistor to each inductor in the circuit.
+ Be careful if you use behavioral inductors (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Inductors,-dependent-on"
+
+\end_inset
+
+), because the result may become unpredictable.
 \end_layout
 
 \begin_layout Subsection
@@ -77414,7 +77447,7 @@ reference "sub:Source:-Read-a"
 \end_inset
 
 ).
- The new actual circuit will the circuit on top of the list of the remaining
+ The new actual circuit will be the circuit on top of the list of the remaining
  circuits.
 \end_layout
 
