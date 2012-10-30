@@ -1518,14 +1518,32 @@ Temperature, in ngspice, is a property associated to the entire circuit,
  can be changed using the 
 \family typewriter
 \series bold
-TNOM
+TEMP
 \family default
 \series default
  option in an 
 \family typewriter
 .option
 \family default
- control line.
+ control line (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:General-Options"
+
+\end_inset
+
+) or by the .TEMP line (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.temp"
+
+\end_inset
+
+), which has precedence over the 
+\family typewriter
+.option TEMP
+\family default
+ line.
  All analyses are, thus, performed at circuit temperature, and if you want
  to simulate circuit behavior at different temperatures you should prepare
  a netlist for each temperature.
@@ -4474,7 +4492,41 @@ status open
 \begin_layout Standard
 This line assigns numerical values to identifiers.
  More than one assignment per line is possible using a space as separator.
- The 
+ Parameter identifier names must begin with an alphabetic character.
+ The other characters must be either alphabetic, a number, or ! # $ % [
+ ] _ as special characters.
+ The variables
+\series bold
+ time
+\series default
+, 
+\series bold
+temper
+\series default
+, and 
+\series bold
+hertz
+\series default
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-and-usage"
+
+\end_inset
+
+) are no valid identifier names.
+ Other restrictions on naming conventions apply as well, see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Reserved-words"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The 
 \family typewriter
 .param
 \family default
@@ -4494,6 +4546,7 @@ AGAUSS(pippo, 1, 1.67)
 '
 \family default
 .
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -6483,6 +6536,12 @@ Note: there are intentional redundancies in expression syntax, e.g.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Reserved-words"
+
+\end_inset
+
 Reserved words 
 \end_layout
 
@@ -6491,7 +6550,7 @@ In addition to the above function names and to the verbose operators ( not
  and or div mod ), other words are reserved and cannot be used as parameter
  names: and, or, not, div, mod, if, else, end, while, macro, funct, defined,
  include, for, to, downto, is, var, sqr, sqrt, sin, cos, exp, ln, arctan,
- abs, pwr.
+ abs, pwr, time, temper, hertz.
  
 \end_layout
 
@@ -6883,6 +6942,87 @@ echo $&newt $&mytemp
 
 \begin_layout LyX-Code
 .end 
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:.temp"
+
+\end_inset
+
+.temp
+\end_layout
+
+\begin_layout Standard
+Sets the circuit temperature in degrees Celsius.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.temp value
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.temp 27
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This card overrides the circuit temperature given in an .option line (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:General-Options"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Section
@@ -17146,6 +17286,12 @@ Bxxxx: Nonlinear dependent source (ASRC)
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Syntax-and-usage"
+
+\end_inset
+
 Syntax and usage
 \end_layout
 
@@ -17374,7 +17520,14 @@ I
 \series bold
 'temper'
 \series default
- returns the circuit temperature, given in degree C.
+ returns the circuit temperature, given in degree C (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.temp"
+
+\end_inset
+
+).
  The variable
 \series bold
  'hertz'
@@ -60613,6 +60766,12 @@ x
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:General-Options"
+
+\end_inset
+
 General Options
 \end_layout
 
@@ -60656,8 +60815,16 @@ TEMP=x Resets the operating temperature of the circuit.
 \end_inset
 
  (300K).
- TEMP can be overridden by a temperature specification on any temperature
- dependent instance
+ TEMP can be overridden per device by a temperature specification on any
+ temperature dependent instance.
+ May also be generally overridden by a .TEMP card (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.temp"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Description
