@@ -9262,6 +9262,13 @@ reference "sub:.param-line"
 
 \end_inset
 
+) and the special variables time, temper, and hertz (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Special-B-Source-Variables"
+
+\end_inset
+
 ).
  An example file is given below.
 \end_layout
@@ -10676,6 +10683,13 @@ reference "sub:.param-line"
 
 \end_inset
 
+) and the special variables time, temper, and hertz (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Special-B-Source-Variables"
+
+\end_inset
+
 ).
  
 \end_layout
@@ -11871,6 +11885,13 @@ reference "sec:B-source-(ASRC)"
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.param-line"
+
+\end_inset
+
+) and the special variables time, temper, and hertz (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Special-B-Source-Variables"
 
 \end_inset
 
@@ -17506,48 +17527,7 @@ I
 \series default
  may be any function of voltages and currents through voltage sources in
  the system.
- In addition, the variables 
-\series bold
-'time'
-\series default
- and 
-\series bold
-'temper'
-\series default
- are available in a transient analysis, reflecting the actual simulation
- time and circuit temperature.
  
-\series bold
-'temper'
-\series default
- returns the circuit temperature, given in degree C (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:.temp"
-
-\end_inset
-
-).
- The variable
-\series bold
- 'hertz'
-\series default
- is available in an AC analysis.
- 
-\series bold
-'time'
-\series default
- is zero in the AC analysis,
-\series bold
- 'hertz'
-\series default
- is zero during transient analysis.
- Using the variable 
-\series bold
-'hertz'
-\series default
- may cost some CPU time if you have a large circuit, because for each frequency
- the operating point has to be determined before calculating the AC response.
 \end_layout
 
 \begin_layout Standard
@@ -18118,6 +18098,61 @@ plot vres#branch
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Special-B-Source-Variables"
+
+\end_inset
+
+Special B-Source Variables time, temper, hertz
+\end_layout
+
+\begin_layout Standard
+The special variables 
+\series bold
+'time'
+\series default
+ and 
+\series bold
+'temper'
+\series default
+ are available in a transient analysis, reflecting the actual simulation
+ time and circuit temperature.
+ 
+\series bold
+'temper'
+\series default
+ returns the circuit temperature, given in degree C (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.temp"
+
+\end_inset
+
+).
+ The variable
+\series bold
+ 'hertz'
+\series default
+ is available in an AC analysis.
+ 
+\series bold
+'time'
+\series default
+ is zero in the AC analysis,
+\series bold
+ 'hertz'
+\series default
+ is zero during transient analysis.
+ Using the variable 
+\series bold
+'hertz'
+\series default
+ may cost some CPU time if you have a large circuit, because for each frequency
+ the operating point has to be determined before calculating the AC response.
+\end_layout
+
+\begin_layout Subsection
 par('expression')
 \end_layout
 
@@ -18603,6 +18638,13 @@ reference "sec:B-source-(ASRC)"
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.param-line"
+
+\end_inset
+
+) and the special variables time, temper, hertz (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Special-B-Source-Variables"
 
 \end_inset
 
@@ -19248,6 +19290,13 @@ reference "sec:B-source-(ASRC)"
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.param-line"
+
+\end_inset
+
+) and special variables (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Special-B-Source-Variables"
 
 \end_inset
 
@@ -61049,6 +61098,18 @@ name "sub:Transient-Analysis-Options"
 \end_inset
 
 Transient Analysis Options
+\end_layout
+
+\begin_layout Description
+AUTOSTOP stops a transient analysis after succesfully calculating all measure
+ functions (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.MEAS"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Description
