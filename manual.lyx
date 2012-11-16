@@ -410,7 +410,7 @@ Preface to the actual edition (as of January 2011)
 Due to the wealth of new material and options in ngspice the actual order
  of chapters has been revised.
  Several new chapters have been added.
- The lyx text processors has allowed adding internal cross references.
+ The LyX text processors has allowed adding internal cross references.
  The pdf format has become the standard format for distribution of the manual.
  Within each new ngspice distribution (starting with ngspice-21) a manual
  edition is provided reflecting the ngspice status at the time of distribution.
@@ -883,8 +883,8 @@ board
 \end_layout
 
 \begin_layout Standard
-New devices can be added to ngspice by two means: the xspice old code-model
- interface and the new ADMS interface based on Verilog-A and XML.
+New devices can be added to ngspice by two means: the XSPICE code-model
+ interface and the ADMS interface based on Verilog-A and XML.
 \end_layout
 
 \begin_layout Standard
@@ -9530,8 +9530,11 @@ Both capacitors have a capacitance of 3nF.
 
 \begin_layout Standard
 If you want to simulate temperature dependence of a capacitor, you need
- to specify its temperature coefficients, using a @command{.model} line,
- like in the example below:
+ to specify its temperature coefficients, using a 
+\family typewriter
+.model
+\family default
+ line, like in the example below:
 \end_layout
 
 \begin_layout Standard
@@ -105181,8 +105184,12 @@ The User-Defined Node Definition File (udnfunc.c) defines the C functions
 
 \begin_layout Standard
 When you create a directory for a new User-Defined Node, e.g.
- /ngspice/src/xspice/icm/xtraevt/new_type/, add a new User-Defined Node
- Definition File udnfunc.c (see the example in chapt.
+ 
+\family typewriter
+/ngspice/src/xspice/icm/xtraevt/new_type/
+\family default
+, add a new User-Defined Node Definition File udnfunc.c (see the example
+ in chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106625,7 +106632,11 @@ integer
 \begin_inset Quotes erd
 \end_inset
 
- node type), to be found in file /ngspice/src/xspice/icm/xtraevt/int/udnfunc.c.
+ node type), to be found in file 
+\family typewriter
+/ngspice/src/xspice/icm/xtraevt/int/udnfunc.c
+\family default
+.
 \end_layout
 
 \begin_layout LyX-Code
@@ -107943,13 +107954,8 @@ cntl_error:
 \end_layout
 
 \begin_layout Standard
-This message occurs as a result of the cntl_off and cntl_on values
-\family typewriter
-\series bold
---with-editline=yes
-\family default
-\series default
- being less than 1.0e-12 volts/amperes apart.
+This message occurs as a result of the cntl_off and cntl_on values being
+ less than 1.0e-12 volts/amperes apart.
 \end_layout
 
 \begin_layout Subsection
@@ -113920,7 +113926,7 @@ For surface carriers, the normal-field mobility degradation model has three
  parameters.
  Different sets of parameters are maintained for each of the four bulk carrier
  types: majority-electron, minority-electron, majority-hole and minority-hole.
- Velocity saturation modelling can be applied to both surface and bulk carriers.
+ Velocity saturation modeling can be applied to both surface and bulk carriers.
  However, only two sets of parameters are maintained: one for electrons
  and one for holes.
  These must be changed on a majority carrier card (i.e.
