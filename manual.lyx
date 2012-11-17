@@ -4539,11 +4539,7 @@ The
 \family default
 , alternatively into single quotes 
 \family typewriter
-'
-\family default
-AGAUSS(pippo, 1, 1.67)
-\family typewriter
-'
+'AGAUSS(pippo, 1, 1.67)'
 \family default
 .
  
@@ -68013,6 +68009,28 @@ rusage all
 \end_layout
 
 \begin_layout Standard
+The commands within the .control section are executed in the order they are
+ listed and only 
+\series bold
+after
+\series default
+ the circuit has been read in and parsed.
+ If you want to have a command being executed 
+\series bold
+before
+\series default
+ circuit parsing, you may use the prefix pre_ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Pre_<command>-execute-commands"
+
+\end_inset
+
+) to the command.
+ 
+\end_layout
+
+\begin_layout Standard
 A warning is due however: If your circuit file contains such a control section
  (.control ...
  .endc), you should 
@@ -72574,6 +72592,10 @@ name "sec:Command-Interpretation"
 Command Interpretation
 \end_layout
 
+\begin_layout Subsection
+On the console
+\end_layout
+
 \begin_layout Standard
 On the ngspice console window (or into the Windows GUI) you may directly
  type in any command from 
@@ -72603,17 +72625,28 @@ external
 \begin_inset Quotes erd
 \end_inset
 
- I/O-redirection offered by the usual shells (LINUX, MSYS etc.), see.
+ I/O-redirection offered by the usual shells (LINUX, MSYS etc.), see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Shell:-Call-the"
+
+\end_inset
+
+.
+ You may type multiple commands on one line, separated by semicolons.
+\end_layout
+
+\begin_layout Subsection
+Scripts
 \end_layout
 
 \begin_layout Standard
-You may type multiple commands on one line, separated by semicolons.
- If a word is typed as a command, and there is no built-in command with
- that name, the directories in the 
+If a word is typed as a command, and there is no built-in command with that
+ name, the directories in the 
 \family typewriter
 sourcepath
 \family default
- list are searched in order for the file.
+ list are searched in order for a file with the name given by the word.
  If it is found, it is read in as a command file (as if it were sourced).
  Before it is read, however, the variables 
 \family typewriter
@@ -72644,8 +72677,9 @@ argc
 \series default
  since they are altered.
  Also, command files may not be re-entrant since there are no local variables.
- (Of course, the procedures may explicitly manipulate a stack...) This way
- one can write scripts analogous to shell scripts for ngnutmeg and ngspice.
+ Of course, the procedures may explicitly manipulate a stack....
+ This way one can write scripts analogous to shell scripts for ngnutmeg
+ and ngspice.
 \end_layout
 
 \begin_layout Standard
@@ -72687,6 +72721,122 @@ sourcepath
 \family default
  includes this directory, so you can use these command files (almost) like
  built-in commands.
+\end_layout
+
+\begin_layout Subsection
+Add-on to circuit file
+\end_layout
+
+\begin_layout Standard
+The problably most common way to invoke the commands described in the following
+ chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+ is to add a .control ...
+ .endc section to the circuit input file (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interactive-mode-with"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+pre_set strict_errorhandling
+\end_layout
+
+\begin_layout Plain Layout
+
+unset ngdebug
+\end_layout
+
+\begin_layout Plain Layout
+
+*save outputs and specials
+\end_layout
+
+\begin_layout Plain Layout
+
+save x1.x1.x1.7 V(9) V(10) V(11) V(12) V(13)
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+display
+\end_layout
+
+\begin_layout Plain Layout
+
+* plot the inputs, use offset to plot on top of each other
+\end_layout
+
+\begin_layout Plain Layout
+
+plot  v(1) v(2)+4 v(3)+8 v(4)+12 v(5)+16 v(6)+20 v(7)+24 v(8)+28 
+\end_layout
+
+\begin_layout Plain Layout
+
+* plot the outputs, use offset to plot on top of each other
+\end_layout
+
+\begin_layout Plain Layout
+
+plot  v(9) v(10)+4 v(11)+8 v(12)+12 v(13)+16
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
@@ -77386,6 +77536,170 @@ reference "sub:Ac*:-Perform-an"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
+name "sub:Pre_<command>-execute-commands"
+
+\end_inset
+
+Pre_<command>: execute commands prior to parsing the circuit
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+pre_<command>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+All commands in a .control ...
+ .endc section are executed 
+\series bold
+after
+\series default
+ the circuit has been parsed.
+ If you need command execution 
+\series bold
+before
+\series default
+ circuit parsing, you may add these commands to the general spinit or local
+ .spiceinit files.
+ Another possibility is adding a leading pre_ to a command within the .control
+ section of an ordinary input file, which forces the command to be executed
+ 
+\series bold
+before
+\series default
+ circuit parsing.
+ Basically 
+\family typewriter
+<command>
+\family default
+ may be any command listed in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+, however only a few commands are indeed useful here.
+ Some examples are given below:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+pre_unset ngdebug
+\end_layout
+
+\begin_layout Plain Layout
+
+pre_set strict_errorhandling
+\end_layout
+
+\begin_layout Plain Layout
+
+pre_codemodel mymod.cm
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+pre_<command>
+\family default
+ is available only in the 
+\series bold
+.control mode
+\series default
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interactive-mode-with"
+
+\end_inset
+
+), 
+\series bold
+not
+\series default
+ in 
+\series bold
+interactive mode
+\series default
+, where the user may determine herself when a circuit is to be parsed, using
+ the source command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Source:-Read-a"
+
+\end_inset
+
+) .
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
 name "sub:Print:-Print-values"
 
 \end_inset
@@ -79714,6 +80028,12 @@ dB
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Shell:-Call-the"
+
+\end_inset
+
 Shell: Call the command interpreter
 \end_layout
 
@@ -85917,8 +86237,12 @@ status open
 
 \begin_layout Plain Layout
 
-** MOSFET Gain Stage (AC): Benchmarking Implementation of BSIM4.0.0 by Weidong
- Liu 5/16/2000.
+** MOSFET Gain Stage (AC): Benchmarking Implementation of BSIM4.0.0 
+\end_layout
+
+\begin_layout Plain Layout
+
+** by Weidong Liu 5/16/2000.
 \end_layout
 
 \begin_layout Plain Layout
@@ -87652,6 +87976,41 @@ target "http://www.cppsim.com/about_ngspice.html"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Subsection
+NGSPICE Online
+\end_layout
+
+\begin_layout Standard
+A web browser based interface is offered 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://www.ngspice.com/"
+
+\end_inset
+
+.
+ Simulation is performed on a remote server.
+ The project is not directly linked to our ngspice development project.
+\end_layout
+
+\begin_layout Subsection
+Spicy Schematics
+\end_layout
+
+\begin_layout Standard
+An IPAD and web interface (including schematics entry) to ngspice is offered
+ 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://www.ischematics.com/"
+
+\end_inset
+
+.Simulation is performed on a remote server.
 \end_layout
 
 \begin_layout Chapter
@@ -91762,22 +92121,22 @@ status open
 
 \begin_layout Plain Layout
 
-M1 out in2 Vdd Vdd p1 W=3u L=1u 
+M1 out in2 Vdd Vdd p1 W=7.5u L=0.35u pd=13.5u ad=22.5p ps=13.5u as=22.5p
 \end_layout
 
 \begin_layout Plain Layout
 
-M2 net.1 in2 0 0 n1 W=3u L=2u 
+M2 net.1 in2 0 0 n1   W=3u   L=0.35u pd=9u    ad=9p    ps=9u    as=9p
 \end_layout
 
 \begin_layout Plain Layout
 
-M3 out in1 Vdd Vdd p1 W=3u L=1u 
+M3 out in1 Vdd Vdd p1 W=7.5u L=0.35u pd=13.5u ad=22.5p ps=13.5u as=22.5p
 \end_layout
 
 \begin_layout Plain Layout
 
-M4 out in1 net.1 0 n1 W=3u L=2u 
+M4 out in1 net.1 0 n1 W=3u   L=0.35u pd=9u    ad=9p    ps=9u    as=9p
 \end_layout
 
 \begin_layout Plain Layout
@@ -91934,7 +92293,7 @@ status open
 
 \begin_layout Plain Layout
 
-*** DEFINE NOMINAL CIRCUIT 
+*** POWER
 \end_layout
 
 \begin_layout Plain Layout
@@ -91944,47 +92303,61 @@ VCC   99  0   DC 3.3V
 
 \begin_layout Plain Layout
 
-VIN1A  1  0   PULSE(0 3 0 10NS 10NS   10NS   50NS) 
+*** INPUTS
 \end_layout
 
 \begin_layout Plain Layout
 
-VIN1B  2  0   PULSE(0 3 0 10NS 10NS   20NS  100NS) 
+VIN1A  1  0   DC 0 PULSE(0 3 0 5NS 5NS   20NS   50NS)
 \end_layout
 
 \begin_layout Plain Layout
 
-VIN2A  3  0   PULSE(0 3 0 10NS 10NS   40NS  200NS) 
+VIN1B  2  0   DC 0 PULSE(0 3 0 5NS 5NS   30NS  100NS)
 \end_layout
 
 \begin_layout Plain Layout
 
-VIN2B  4  0   PULSE(0 3 0 10NS 10NS   80NS  400NS) 
+VIN2A  3  0   DC 0 PULSE(0 3 0 5NS 5NS   50NS  200NS)
 \end_layout
 
 \begin_layout Plain Layout
 
-VIN3A  5  0   PULSE(0 3 0 10NS 10NS  160NS  800NS) 
+VIN2B  4  0   DC 0 PULSE(0 3 0 5NS 5NS   90NS  400NS)
 \end_layout
 
 \begin_layout Plain Layout
 
-VIN3B  6  0   PULSE(0 3 0 10NS 10NS  320NS 1600NS) 
+VIN3A  5  0   DC 0 PULSE(0 3 0 5NS 5NS  170NS  800NS)
 \end_layout
 
 \begin_layout Plain Layout
 
-VIN4A  7  0   PULSE(0 3 0 10NS 10NS  640NS 3200NS) 
+VIN3B  6  0   DC 0 PULSE(0 3 0 5NS 5NS  330NS 1600NS)
 \end_layout
 
 \begin_layout Plain Layout
 
-VIN4B  8  0   PULSE(0 3 0 10NS 10NS 1280NS 6400NS) 
+VIN4A  7  0   DC 0 PULSE(0 3 0 5NS 5NS  650NS 3200NS)
 \end_layout
 
 \begin_layout Plain Layout
 
-X1     1  2  3  4  5  6  7  8  9 10 11 12  0 13 99 FOURBIT 
+VIN4B  8  0   DC 0 PULSE(0 3 0 5NS 5NS 1290NS 6400NS)
+\end_layout
+
+\begin_layout Plain Layout
+
+*** DEFINE NOMINAL CIRCUIT 
+\end_layout
+
+\begin_layout Plain Layout
+
+X1     1  2  3  4  5  6  7  8  9 10 11 12  0 13 99 FOURBIT
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -91994,17 +92367,12 @@ X1     1  2  3  4  5  6  7  8  9 10 11 12  0 13 99 FOURBIT
 
 \begin_layout Plain Layout
 
-.TRAN 1NS 1000NS 
+.save V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) ; INPUTS
 \end_layout
 
 \begin_layout Plain Layout
 
-*.save VIN1A VIN1B VIN2A VIN2B VIN3A VIN3B VIN4A VIN4B  
-\end_layout
-
-\begin_layout Plain Layout
-
-*.save V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) 
+.save V(9) V(10) V(11) V(12) V(13) ; OUTPUTS
 \end_layout
 
 \begin_layout Plain Layout
@@ -92013,12 +92381,26 @@ X1     1  2  3  4  5  6  7  8  9 10 11 12  0 13 99 FOURBIT
 
 \begin_layout Plain Layout
 
-.include ./Modelcards/modelcard.nmos 
+.TRAN 1NS 6400NS 
 \end_layout
 
 \begin_layout Plain Layout
 
-.include ./Modelcards/modelcard.pmos
+\end_layout
+
+\begin_layout Plain Layout
+
+* use BSIM3 model with default parameters
+\end_layout
+
+\begin_layout Plain Layout
+
+.model n1 nmos level=49 version=3.3.0
+\end_layout
+
+\begin_layout Plain Layout
+
+.model p1 pmos level=49 version=3.3.0
 \end_layout
 
 \begin_layout Plain Layout
