@@ -8600,7 +8600,7 @@ reference "sub:BSIM4-model"
 \end_layout
 
 \begin_layout Subsection
-Transistors and Diodes
+Multiplier m, initial conditions
 \end_layout
 
 \begin_layout Standard
@@ -45313,7 +45313,7 @@ AXXXXXXX <%v,%i,%vd,%id,%g,%gd,%h,%hd, or %d>
 
 \begin_layout Plain Layout
 
-+ <%v,%i,%vd,%id,%g,%gd,%h,%hd,%d or %vname> 
++ <%v,%i,%vd,%id,%g,%gd,%h,%hd,%d or %vnam> 
 \end_layout
 
 \begin_layout Plain Layout
@@ -46207,42 +46207,42 @@ PORT_TABLE:
 
 \begin_layout Plain Layout
 
-Port Name:          in           out 
+Port Name:          in                out 
 \end_layout
 
 \begin_layout Plain Layout
 
-Description:        "input"      "output" 
+Description:        "input"           "output" 
 \end_layout
 
 \begin_layout Plain Layout
 
-Direction:          in           out 
+Direction:          in                out 
 \end_layout
 
 \begin_layout Plain Layout
 
-Default_Type:       v            v 
+Default_Type:       v                 v 
 \end_layout
 
 \begin_layout Plain Layout
 
-Allowed_Types:      [v,vd,i,id]  [v,vd,i,id] 
+Allowed_Types:      [v,vd,i,id,vnam]  [v,vd,i,id] 
 \end_layout
 
 \begin_layout Plain Layout
 
-Vector:             no           no 
+Vector:             no                no 
 \end_layout
 
 \begin_layout Plain Layout
 
-Vector.Bounds:      -            - 
+Vector.Bounds:      -                 - 
 \end_layout
 
 \begin_layout Plain Layout
 
-Null.Allowed:       no           no
+Null.Allowed:       no                no
 \end_layout
 
 \begin_layout Plain Layout
@@ -46401,42 +46401,42 @@ PORT_TABLE:
 
 \begin_layout Plain Layout
 
-Port Name:          in              out 
+Port Name:          in                out
 \end_layout
 
 \begin_layout Plain Layout
 
-Description:        "input vector"  "output" 
+Description:        "input vector"    "output"
 \end_layout
 
 \begin_layout Plain Layout
 
-Direction:          in              out 
+Direction:          in                out
 \end_layout
 
 \begin_layout Plain Layout
 
-Default_Type:       v               v 
+Default_Type:       v                 v
 \end_layout
 
 \begin_layout Plain Layout
 
-Allowed_Types:      [v,vd,i,id]     [v,vd,i,id] 
+Allowed_Types:      [v,vd,i,id,vnam]  [v,vd,i,id]
 \end_layout
 
 \begin_layout Plain Layout
 
-Vector:             yes             no 
+Vector:             yes               no 
 \end_layout
 
 \begin_layout Plain Layout
 
-Vector_Bounds:      -               - 
+Vector_Bounds:      -                 - 
 \end_layout
 
 \begin_layout Plain Layout
 
-Null_Allowed:       no              no
+Null_Allowed:       no                no
 \end_layout
 
 \begin_layout Plain Layout
@@ -46650,7 +46650,7 @@ Default_Type:       v                       v
 \end_layout
 
 \begin_layout LyX-Code
-Allowed_Types:      [v,vd,i,id]             [v,vd,i,id] 
+Allowed_Types:      [v,vd,i,id,vnam]        [v,vd,i,id]
 \end_layout
 
 \begin_layout LyX-Code
