@@ -39412,7 +39412,7 @@ Southampton
 \begin_inset Text
 
 \begin_layout Plain Layout
-61
+61, 68
 \end_layout
 
 \end_inset
@@ -39439,7 +39439,7 @@ HiSIM2
 \begin_inset Text
 
 \begin_layout Plain Layout
-2.5.1
+2.7.0
 \end_layout
 
 \end_inset
@@ -39477,7 +39477,7 @@ Hiroshima
 \begin_inset Text
 
 \begin_layout Plain Layout
-62
+62, 73
 \end_layout
 
 \end_inset
@@ -44982,7 +44982,7 @@ target "http://www.hisim.hiroshima-u.ac.jp/"
 
 \begin_layout Enumerate
 HiSIM2 model: Surface-Potential-Based MOSFET Model for Circuit Simulation
- version 2.5.1 - level 61 (see 
+ version 2.7.0 - level 61 & 68 (see 
 \begin_inset CommandInset href
 LatexCommand href
 name "link to HiSIM2"
@@ -44995,7 +44995,7 @@ target "http://home.hiroshima-u.ac.jp/usdl/HiSIM2/HiSIM_2.5.1_Release_20110407.z
 
 \begin_layout Enumerate
 HiSIM_HV model: Surface-Potential-Based HV/LD-MOSFET Model for Circuit Simulatio
-n version 1.2.2 - level 62 (see 
+n version 1.2.2 - level 62 & 73 (see 
 \begin_inset CommandInset href
 LatexCommand href
 name "link to HiSIM_HV"
@@ -77001,6 +77001,23 @@ file.eps
  again with 4.5 (as of August 2011).
 \end_layout
 
+\begin_layout Standard
+By setting the variable 
+\family typewriter
+gnuplot_terminal
+\family default
+ inside the control section to 
+\family typewriter
+png
+\family default
+ gnuplot will generate a file 
+\family typewriter
+file.png
+\family default
+ containing a compressed bitmap ready to include in textprocessing program
+ like Word etc.
+\end_layout
+
 \begin_layout Subsection
 Hardcopy: Save a plot to a file for printing
 \end_layout
@@ -88981,7 +88998,7 @@ Gnuplot
 \end_layout
 
 \begin_layout Standard
-Install GnuPlot (on LINUX available from the distribution, on Windows available
+Install Gnuplot (on LINUX available from the distribution, on Windows available
  
 \begin_inset CommandInset href
 LatexCommand href
