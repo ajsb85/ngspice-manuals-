@@ -1,5 +1,5 @@
-#LyX 1.6.10 created this file. For more info see http://www.lyx.org/
-\lyxformat 345
+#LyX 2.0 created this file. For more info see http://www.lyx.org/
+\lyxformat 413
 \begin_document
 \begin_header
 \textclass book
@@ -14,18 +14,26 @@
 \renewcommand{\underbar}[1]{{\let\cite\b@xcite\uline{#1}}}
 \end_preamble
 \use_default_options true
+\maintain_unincluded_children false
 \language english
+\language_package default
 \inputencoding auto
+\fontencoding global
 \font_roman times
 \font_sans helvet
 \font_typewriter lmtt
 \font_default_family default
+\use_non_tex_fonts false
 \font_sc false
 \font_osf false
 \font_sf_scale 100
 \font_tt_scale 100
 
 \graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
 \paperfontsize 12
 \spacing single
 \use_hyperref true
@@ -47,9 +55,18 @@
 \use_geometry true
 \use_amsmath 1
 \use_esint 1
+\use_mhchem 1
+\use_mathdots 1
 \cite_engine basic
 \use_bibtopic true
+\use_indices false
 \paperorientation portrait
+\suppress_date false
+\use_refstyle 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
 \leftmargin 2.5cm
 \topmargin 2cm
 \rightmargin 2.5cm
@@ -67,8 +84,9 @@
 \paperpagestyle default
 \tracking_changes false
 \output_changes false
-\author "" 
-\author "" 
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
 \end_header
 
 \begin_body
@@ -410,8 +428,8 @@ Preface to the actual edition (as of January 2011)
 Due to the wealth of new material and options in ngspice the actual order
  of chapters has been revised.
  Several new chapters have been added.
- The LyX text processors has allowed adding internal cross references.
- The pdf format has become the standard format for distribution of the manual.
+ The LyX text processor has allowed adding internal cross references.
+ The PDF format has become the standard format for distribution of the manual.
  Within each new ngspice distribution (starting with ngspice-21) a manual
  edition is provided reflecting the ngspice status at the time of distribution.
  At the same time, located at 
@@ -1671,8 +1689,10 @@ key "key-7"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-I_{S}\left(T_{1}\right)=I_{S}\left(T_{0}\right)\left(\frac{T_{1}}{T_{0}}\right)^{XTI}\exp\left(\frac{E_{g}q\left(T_{1}T_{0}\right)}{k\left(T_{1}-T_{0}\right)}\right)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+I_{S}\left(T_{1}\right)=I_{S}\left(T_{0}\right)\left(\frac{T_{1}}{T_{0}}\right)^{XTI}\exp\left(\frac{E_{g}q\left(T_{1}T_{0}\right)}{k\left(T_{1}-T_{0}\right)}\right)
+\end{equation}
 
 \end_inset
 
@@ -1706,8 +1726,10 @@ The temperature dependence of forward and reverse beta is according to the
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-B\left(T_{1}\right)=B\left(T_{0}\right)\left(\frac{T_{1}}{T_{0}}\right)^{XTB}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+B\left(T_{1}\right)=B\left(T_{0}\right)\left(\frac{T_{1}}{T_{0}}\right)^{XTB}
+\end{equation}
 
 \end_inset
 
@@ -1754,8 +1776,10 @@ Temperature dependence of the saturation current in the junction diode model
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-I_{S}\left(T_{1}\right)=I_{S}\left(T_{0}\right)\left(\frac{T_{1}}{T_{0}}\right)^{\frac{XTI}{N}}\exp\left(\frac{E_{g}q\left(T_{1}T_{0}\right)}{Nk\left(T_{1}-T_{0}\right)}\right)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+I_{S}\left(T_{1}\right)=I_{S}\left(T_{0}\right)\left(\frac{T_{1}}{T_{0}}\right)^{\frac{XTI}{N}}\exp\left(\frac{E_{g}q\left(T_{1}T_{0}\right)}{Nk\left(T_{1}-T_{0}\right)}\right)
+\end{equation}
 
 \end_inset
 
@@ -1784,8 +1808,10 @@ The temperature dependence is determined by:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-U\left(T\right)=\frac{kT}{q}\ln\left(\frac{N_{a}N_{d}}{N_{i}\left(T\right)^{2}}\right)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+U\left(T\right)=\frac{kT}{q}\ln\left(\frac{N_{a}N_{d}}{N_{i}\left(T\right)^{2}}\right)
+\end{equation}
 
 \end_inset
 
@@ -1834,8 +1860,10 @@ The temperature dependence is determined by:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-M_{0}\left(T\right)=\frac{M_{0}\left(T_{0}\right)}{\left(\frac{T}{T_{0}}\right)^{1.5}}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+M_{0}\left(T\right)=\frac{M_{0}\left(T_{0}\right)}{\left(\frac{T}{T_{0}}\right)^{1.5}}
+\end{equation}
 
 \end_inset
 
@@ -1848,8 +1876,10 @@ The effects of temperature on resistors, capacitor and inductors is modeled
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-R\left(T\right)=R\left(T_{0}\right)\left[1+TC_{1}\left(T-T_{0}\right)+TC_{2}\left(T-T_{0}\right)^{2}\right]\end{equation}
+\begin_inset Formula 
+\begin{equation}
+R\left(T\right)=R\left(T_{0}\right)\left[1+TC_{1}\left(T-T_{0}\right)+TC_{2}\left(T-T_{0}\right)^{2}\right]
+\end{equation}
 
 \end_inset
 
@@ -1915,8 +1945,10 @@ The algorithm has reached convergence if the difference between the last
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-\left|v_{n}^{(k+1)}-v_{n}^{(k)}\right|\leq\mathtt{RELTOL}*v_{n_{max}}+\mathtt{VNTOL}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+\left|v_{n}^{(k+1)}-v_{n}^{(k)}\right|\leq\mathtt{RELTOL}*v_{n_{max}}+\mathtt{VNTOL}
+\end{equation}
 
 \end_inset
 
@@ -1928,8 +1960,10 @@ where
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-v_{n_{max}}=\max\left(\left|v_{n}^{(k+1)}\right|,\left|v_{n}^{(k)}\right|\right)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+v_{n_{max}}=\max\left(\left|v_{n}^{(k+1)}\right|,\left|v_{n}^{(k)}\right|\right)
+\end{equation}
 
 \end_inset
 
@@ -1986,8 +2020,10 @@ Ngspice computes the difference between the value of the nonlinear function
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-\left|\widehat{i_{branch}^{(k+1)}}-i_{branch}^{(k)}\right|\leq\mathtt{RELTOL}*i_{br_{max}}+\mathtt{ABSTOL}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+\left|\widehat{i_{branch}^{(k+1)}}-i_{branch}^{(k)}\right|\leq\mathtt{RELTOL}*i_{br_{max}}+\mathtt{ABSTOL}
+\end{equation}
 
 \end_inset
 
@@ -1999,8 +2035,10 @@ where
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-i_{br_{max}}=\max\left(\widehat{i_{branch}^{(k+1)}},i_{branch}^{(k)}\right)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+i_{br_{max}}=\max\left(\widehat{i_{branch}^{(k+1)}},i_{branch}^{(k)}\right)
+\end{equation}
 
 \end_inset
 
@@ -2182,7 +2220,7 @@ status open
 \align center
 \begin_inset Tabular
 <lyxtabular version="3" rows="27" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="4cm">
@@ -3280,7 +3318,7 @@ status open
 \align center
 \begin_inset Tabular
 <lyxtabular version="3" rows="11" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -3760,6 +3798,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -3842,6 +3881,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -3908,6 +3948,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -3974,6 +4015,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4020,6 +4062,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4153,6 +4196,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4264,7 +4308,7 @@ status open
 \align center
 \begin_inset Tabular
 <lyxtabular version="3" rows="17" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <row>
@@ -4708,6 +4752,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -4949,6 +4994,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -5053,6 +5099,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -5130,6 +5177,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -5204,6 +5252,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -5276,6 +5325,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -5362,6 +5412,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -5512,6 +5563,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -5648,6 +5700,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -5725,6 +5778,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -5859,6 +5913,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -5969,6 +6024,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -6179,6 +6235,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -6241,7 +6298,7 @@ As expected, atoms, built-in function calls and stuff within parentheses
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="18" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -6946,7 +7003,7 @@ The result of logical operators is 1 or 0 , for True or False.
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="23" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="10cm">
 <row>
@@ -7427,7 +7484,7 @@ The scaling suffixes (any decorative alphanumeric string may follow):
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="9" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <row>
@@ -7779,6 +7836,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -7900,6 +7958,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -8053,6 +8112,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -8450,6 +8510,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -8752,6 +8813,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -8867,6 +8929,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "80col%"
 special "none"
 height "1in"
@@ -8925,6 +8988,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -9002,6 +9066,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -9037,10 +9102,12 @@ Ngspice calculates the nominal resistance as described below:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
+\begin_inset Formula 
+\begin{equation}
 \begin{alignedat}{1}\begin{array}{cc}
 R_{nom}= & \frac{{{\rm VALUE}*{\rm scale}}}{m}\\
-R_{acnom}= & \frac{{{\rm ac}*{\rm scale}}}{m}\end{array}\end{alignedat}
+R_{acnom}= & \frac{{{\rm ac}*{\rm scale}}}{m}
+\end{array}\end{alignedat}
 \end{equation}
 
 \end_inset
@@ -9064,6 +9131,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -9086,7 +9154,7 @@ RXXXXXXX n+ n- <value> <mname> <l=length> <w=width> <temp=val>
 
 \begin_layout Plain Layout
 
-+ <dtemp=val> m=<val> <ac=val> <scale=val> <noisy = 0|1>
++ <dtemp=val> <m=val> <ac=val> <scale=val> <noisy = 0|1>
 \end_layout
 
 \end_inset
@@ -9233,7 +9301,7 @@ The resistor model consists of process-related device data that allow the
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="5">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -9754,8 +9822,10 @@ w
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-R_{nom}={\rm rsh}\frac{l-{\rm SHORT}}{w-{\rm NARROW}}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+R_{nom}={\rm rsh}\frac{l-{\rm SHORT}}{w-{\rm NARROW}}
+\end{equation}
 
 \end_inset
 
@@ -9807,8 +9877,10 @@ TNOM
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-R(T)=R({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+R(T)=R({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
+\end{equation}
 
 \end_inset
 
@@ -9875,8 +9947,10 @@ noisy
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-\bar{i_{R}^{2}}=\frac{{4kT}}{R}\Delta f\end{equation}
+\begin_inset Formula 
+\begin{equation}
+\bar{i_{R}^{2}}=\frac{{4kT}}{R}\Delta f
+\end{equation}
 
 \end_inset
 
@@ -9900,8 +9974,10 @@ Flicker noise model is:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-\bar{i_{Rfn}^{2}}=\frac{{\rm KF}I_{R}^{{\rm AF}}}{f}\Delta f\end{equation}
+\begin_inset Formula 
+\begin{equation}
+\bar{i_{Rfn}^{2}}=\frac{{\rm KF}I_{R}^{{\rm AF}}}{f}\Delta f
+\end{equation}
 
 \end_inset
 
@@ -9932,7 +10008,7 @@ N.
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -10269,6 +10345,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10368,6 +10445,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10470,6 +10548,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10533,7 +10612,7 @@ COSC 17 23 10U IC=3V
 Ngspice provides a detailed model for capacitors.
  Capacitors in the netlist can be specified giving their capacitance or
  their geometrical and physical characteristics.
- Following the original spice3 "convention", capacitors specified by their
+ Following the original SPICE3 "convention", capacitors specified by their
  geometrical or physical characteristics are called "semiconductor capacitors"
  and are described in the next section.
 \end_layout
@@ -10576,6 +10655,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10632,6 +10712,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10684,8 +10765,10 @@ Ngspice calculates the nominal capacitance as described below:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-C_{nom}={{{\rm value}*{\rm scale}}*m}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+C_{nom}={{{\rm value}*{\rm scale}}*m}
+\end{equation}
 
 \end_inset
 
@@ -10703,6 +10786,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -10843,7 +10927,7 @@ The capacitor model contains process information that may be used to compute
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="13" columns="5">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -11518,8 +11602,10 @@ value
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-C_{nom}={{{\rm value}*{\rm scale}}*m}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+C_{nom}={{{\rm value}*{\rm scale}}*m}
+\end{equation}
 
 \end_inset
 
@@ -11531,8 +11617,10 @@ If model capacitance is specified then
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-C_{nom}={{{\rm CAP}*{\rm scale}}*m}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+C_{nom}={{{\rm CAP}*{\rm scale}}*m}
+\end{equation}
 
 \end_inset
 
@@ -11556,8 +11644,10 @@ CAP
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-{\rm C_{0}}={\rm CJ}(l-{\rm SHORT})(w-{\rm NARROW})+2{\rm CJSW}(l-{\rm SHORT}+w-{\rm NARROW})\end{equation}
+\begin_inset Formula 
+\begin{equation}
+{\rm C_{0}}={\rm CJ}(l-{\rm SHORT})(w-{\rm NARROW})+2{\rm CJSW}(l-{\rm SHORT}+w-{\rm NARROW})
+\end{equation}
 
 \end_inset
 
@@ -11596,10 +11686,13 @@ THICK
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
+\begin_inset Formula 
+\begin{equation}
 \begin{array}{cc}
 {\rm CJ}=\frac{{{\rm DI}*\epsilon_{0}}}{{\rm THICK}} & \mathrm{if\: DI\: is\: specified,}\\
-{\rm CJ}=\frac{{\epsilon_{SiO_{2}}}}{{\rm THICK}} & \mathrm{otherwise.}\end{array}\end{equation}
+{\rm CJ}=\frac{{\epsilon_{SiO_{2}}}}{{\rm THICK}} & \mathrm{otherwise.}
+\end{array}
+\end{equation}
 
 \end_inset
 
@@ -11622,8 +11715,10 @@ If the relative dielectric constant is not specified the one for SiO2 is
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-C_{nom}={C_{0}*{\rm scale}*m}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+C_{nom}={C_{0}*{\rm scale}*m}
+\end{equation}
 
 \end_inset
 
@@ -11636,8 +11731,10 @@ After the nominal capacitance is calculated, it is adjusted for temperature
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-C(T)=C({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+C(T)=C({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
+\end{equation}
 
 \end_inset
 
@@ -11698,6 +11795,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -11792,6 +11890,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -11959,6 +12058,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -12055,6 +12155,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -12118,6 +12219,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -12182,8 +12284,10 @@ Ngspice calculates the nominal inductance as described below:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-L_{nom}=\frac{{{\rm value}*{\rm scale}}}{m}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+L_{nom}=\frac{{{\rm value}*{\rm scale}}}{m}
+\end{equation}
 
 \end_inset
 
@@ -12204,7 +12308,7 @@ The inductor model contains physical and geometrical information that may
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="9" columns="5">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -12676,8 +12780,10 @@ value
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-L_{nom}=\frac{{{\rm value}*{\rm scale}}}{m}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+L_{nom}=\frac{{{\rm value}*{\rm scale}}}{m}
+\end{equation}
 
 \end_inset
 
@@ -12689,8 +12795,10 @@ If model inductance is specified then
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-L_{nom}=\frac{{{\rm IND}*{\rm scale}}}{m}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+L_{nom}=\frac{{{\rm IND}*{\rm scale}}}{m}
+\end{equation}
 
 \end_inset
 
@@ -12736,10 +12844,13 @@ LENGTH
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
+\begin_inset Formula 
+\begin{equation}
 \begin{cases}
 L_{nom}=\frac{{{\rm MU}*\mu_{0}*{\rm NT}^{2}*{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{if\:}{\rm MU\mathrm{\: is\: specified,}}\\
-L_{nom}=\frac{{\mu_{0}*{\rm NT}^{2}*{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{otherwise.}\end{cases}\end{equation}
+L_{nom}=\frac{{\mu_{0}*{\rm NT}^{2}*{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{otherwise.}
+\end{cases}
+\end{equation}
 
 \end_inset
 
@@ -12757,8 +12868,10 @@ with:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-L(T)=L({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+L(T)=L({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
+\end{equation}
 
 \end_inset
 
@@ -12816,6 +12929,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -12915,6 +13029,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -13009,6 +13124,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -13340,6 +13456,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -13454,7 +13571,7 @@ The switch model allows an almost ideal switch to be described in ngspice.
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="5">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -13885,6 +14002,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -14130,6 +14248,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -14445,6 +14564,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -14497,7 +14617,7 @@ VIN 3 0 PULSE(-1 1 2NS 2NS 2NS 50NS 100NS)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -14834,7 +14954,7 @@ A single pulse so specified is described by the following table:
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <row>
@@ -14999,6 +15119,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -15051,7 +15172,7 @@ VIN 3 0 SIN(0 1 100MEG 1NS 1E10)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -15319,10 +15440,13 @@ The shape of the waveform is described by the following formula:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
+\begin_inset Formula 
+\begin{equation}
 V\left(t\right)=\begin{cases}
 V0 & \mathrm{if\;0\leq t}<TD\\
-V0+VA\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi FREQ\left(t-TD\right)\right) & \mathrm{if}\; TD\leq t<TSTOP\end{cases}\end{equation}
+V0+VA\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi FREQ\left(t-TD\right)\right) & \mathrm{if}\; TD\leq t<TSTOP
+\end{cases}
+\end{equation}
 
 \end_inset
 
@@ -15340,6 +15464,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -15392,7 +15517,7 @@ VIN 3 0 EXP(-4 -1 2NS 30NS 60NS 40NS)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -15697,11 +15822,14 @@ Let
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
+\begin_inset Formula 
+\begin{equation}
 V\left(t\right)=\begin{cases}
 V1 & \mathrm{if}\;0\leq t<TD1,\\
 V1+V21\left(1-e^{-\frac{(t-TD1)}{TAU1}}\right) & \mathrm{if}\; TD1\leq t<TD2,\\
-V1+V21\left(1-e^{-\frac{(t-TD1)}{TAU1}}\right)+V12\left(1-e^{-\frac{(t-TD2)}{TAU2}}\right) & \mathrm{if}\; TD2\leq t<TSTOP.\end{cases}\end{equation}
+V1+V21\left(1-e^{-\frac{(t-TD1)}{TAU1}}\right)+V12\left(1-e^{-\frac{(t-TD2)}{TAU2}}\right) & \mathrm{if}\; TD2\leq t<TSTOP.
+\end{cases}
+\end{equation}
 
 \end_inset
 
@@ -15719,6 +15847,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -15836,6 +15965,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -15888,7 +16018,7 @@ V1 12 0 SFFM(0 1M 20K 5 1K)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -16159,8 +16289,10 @@ The shape of the waveform is described by the following equation:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-V(t)=V_{O}+V_{A}\sin\left(2\pi FCt+MDI\sin\left(2\pi FSt\right)\right)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+V(t)=V_{O}+V_{A}\sin\left(2\pi FCt+MDI\sin\left(2\pi FSt\right)\right)
+\end{equation}
 
 \end_inset
 
@@ -16178,6 +16310,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -16230,7 +16363,7 @@ V1 12 0 AM(0.5 1 20K 5MEG 1m)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -16501,8 +16634,10 @@ The shape of the waveform is described by the following equation:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-V(t)=V_{A}*\left(VO+\sin\left(2\pi MFt\right)\right)*\sin\left(2\pi FCt\right)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+V(t)=V_{A}*\left(VO+\sin\left(2\pi MFt\right)\right)*\sin\left(2\pi FCt\right)
+\end{equation}
 
 \end_inset
 
@@ -16526,6 +16661,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -16613,7 +16749,7 @@ reference "sub:Transient-noise-analysis"
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -17137,7 +17273,7 @@ TYPE determines the random variates generated: 1 is uniformly distributed,
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="8">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -17591,7 +17727,7 @@ Ngspice allows circuits to contain linear dependent sources characterized
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="1" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -17700,6 +17836,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -17807,6 +17944,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -17913,6 +18051,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -18019,6 +18158,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -18144,7 +18284,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <row>
@@ -18462,6 +18602,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -18585,8 +18726,10 @@ A simple model is implemented for temperature behavior by the formula:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-I(T)=I({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+I(T)=I({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
+\end{equation}
 
 \end_inset
 
@@ -18598,8 +18741,10 @@ or
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-V(T)=V({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+V(T)=V({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
+\end{equation}
 
 \end_inset
 
@@ -18771,6 +18916,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -18895,6 +19041,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -18977,6 +19124,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -19019,6 +19167,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -19116,6 +19265,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -19340,6 +19490,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -19388,6 +19539,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -19440,6 +19592,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -19709,6 +19862,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -19802,6 +19956,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -19917,6 +20072,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -19994,6 +20150,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -20182,6 +20339,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -20271,6 +20429,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -20361,6 +20520,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -20454,6 +20614,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -20527,6 +20688,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -20628,6 +20790,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -20836,6 +20999,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -20961,6 +21125,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -21042,12 +21207,12 @@ Transmission Lines
 \end_layout
 
 \begin_layout Standard
-Ngspice implements both the original spice3f5 transmission lines models
- and the one introduced with kspice.
+Ngspice implements both the original SPICE3f5 transmission lines models
+ and the one introduced with KSPICE.
  The latter provide an improved transient analysis of lossy transmission
  lines.
- Unlike spice models, which uses the state-based approach to simulate lossy
- transmission lines, kspice simulates lossy transmission lines and coupled
+ Unlike SPICE models, which uses the state-based approach to simulate lossy
+ transmission lines, KSPICE simulates lossy transmission lines and coupled
  multiconductor line systems using the recursive convolution method.
  The impulse response of an arbitrary transfer function can be determined
  by deriving a recursive convolution from the Pade approximations of the
@@ -21055,7 +21220,7 @@ Ngspice implements both the original spice3f5 transmission lines models
  We use this approach for simulating each transmission line's characteristics
  and each multiconductor line's modal functions.
  This method of lossy transmission line simulation has been proved to give
- a speedup of one to two orders of magnitude over spice3f5.
+ a speedup of one to two orders of magnitude over SPICE3f5.
 \end_layout
 
 \begin_layout Section
@@ -21075,6 +21240,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -21243,8 +21409,7 @@ UIC
 
 \begin_layout Standard
 Note that a lossy transmission line (see below) with zero loss may be more
- accurate than than the lossless transmission line due to implementation
- details.
+ accurate than the lossless transmission line due to implementation details.
 \end_layout
 
 \begin_layout Section
@@ -21264,6 +21429,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -21347,7 +21513,7 @@ n4
 \series default
  are the nodes at port 2.
  Note that a lossy transmission line with zero loss may be more accurate
- than than the lossless transmission line due to implementation details.
+ than the lossless transmission line due to implementation details.
 \end_layout
 
 \begin_layout Subsection
@@ -21375,7 +21541,7 @@ The uniform RLC/RC/LC/RG transmission line model (referred to as the LTRA
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="16" columns="5">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="5cm">
 <column alignment="center" valignment="top" width="0">
@@ -22374,6 +22540,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -22478,7 +22645,7 @@ Uniform Distributed RC Model (URC)
 
 \begin_layout Standard
 The URC model is derived from a model proposed by L.
- Gertzberrg in 1974.
+ Gertzberg in 1974.
  The model is accomplished by a subcircuit type expansion of the URC line
  into a network of lumped RC segments with internally generated nodes.
  The RC segments are in a geometric progression, increasing toward the middle
@@ -22492,8 +22659,10 @@ The URC model is derived from a model proposed by L.
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-N=\frac{\log\left|F_{{\rm max}}\frac{R}{L}\frac{C}{L}2\pi L^{2}\left|\frac{(K-1)}{K}\right|^{2}\right|}{\log K}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+N=\frac{\log\left|F_{{\rm max}}\frac{R}{L}\frac{C}{L}2\pi L^{2}\left|\frac{(K-1)}{K}\right|^{2}\right|}{\log K}
+\end{equation}
 
 \end_inset
 
@@ -22525,7 +22694,7 @@ RSPERL
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="6">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -23014,6 +23183,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -23097,7 +23267,7 @@ The TXL model takes a number of parameters:
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="5">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="5cm">
 <column alignment="center" valignment="top" width="0">
@@ -23419,9 +23589,9 @@ Coupled Multiconductor Line (CPL)
 \end_layout
 
 \begin_layout Standard
-The CPL multiconductor line model, which in theory should be similar to
- the RLGC model, but without frequency dependent loss (neither skin effect
- and nor frequency dependent dielectric loss).
+The CPL multiconductor line model is in theory similar to the RLGC model,
+ but without frequency dependent loss (neither skin effect nor frequency-depende
+nt dielectric loss).
  Up to 8 coupled lines are supported in NGSPICE.
 \end_layout
 
@@ -23432,6 +23602,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -23565,7 +23736,7 @@ The CPL model takes a number of parameters:
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="5">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="5cm">
 <column alignment="center" valignment="top" width="0">
@@ -23873,10 +24044,10 @@ no default
 \end_layout
 
 \begin_layout Standard
-All RLGC parameter are given in Maxwell matrix form.
- For R and G matrix the diagonal elements must be specified, for L and C
- matrix the lower or upper-triangular elements must specified.
- Model parameter LENGTH is a scalar and is mandatory.
+All RLGC parameters are given in Maxwell matrix form.
+ For the R and G matrices the diagonal elements must be specified, for L
+ and C matrices the lower or upper triangular elements must specified.
+ The parameter LENGTH is a scalar and is mandatory.
 \end_layout
 
 \begin_layout Chapter
@@ -23906,6 +24077,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -23967,7 +24139,7 @@ DCLMP 3 7 DMOD AREA=3.0 IC=0.2
 
 \begin_layout Standard
 The pn junction (diode) implemented in ngspice expands the one found in
- spice3f5.
+ SPICE3f5.
  Perimeter effects and high injection level have been introduced into the
  original model and temperature dependence of some parameters has been added.
  
@@ -24162,7 +24334,7 @@ Junction DC parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="9" columns="6">
-<features>
+<features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -24732,7 +24904,7 @@ Junction capacitance parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="6">
-<features>
+<features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="6cm">
 <column alignment="center" valignment="top" width="0">
@@ -25343,7 +25515,7 @@ Temperature effects
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="17" columns="6">
-<features>
+<features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -25471,7 +25643,8 @@ Activation energy
 \begin_inset Formula $\begin{array}{cc}
 1.11 & \mathrm{Si}\\
 0.69 & \mathrm{Sbd}\\
-0.67 & \mathrm{Ge}\end{array}$
+0.67 & \mathrm{Ge}
+\end{array}$
 \end_inset
 
 
@@ -26063,7 +26236,8 @@ Saturation current temperature exponent
 \begin_layout Plain Layout
 \begin_inset Formula $\begin{array}{cc}
 3.0 & \mathrm{pn}\\
-2.0 & \mathrm{Sbd}\end{array}$
+2.0 & \mathrm{Sbd}
+\end{array}$
 \end_inset
 
 
@@ -26389,7 +26563,7 @@ Noise modeling
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="6">
-<features>
+<features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -26601,6 +26775,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -26798,11 +26973,14 @@ Diode DC, Transient and AC model equations
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
+\begin_inset Formula 
+\begin{equation}
 I_{D}=\begin{cases}
 IS_{eff}(e^{\frac{qV_{D}}{NkT}}-1)+V_{D}*GMIN, & \mathrm{if}\; V_{D}\geq-3\frac{NkT}{q}\\
 -IS_{eff}[1+(\frac{3NkT}{qV_{D}e})^{3}]+V_{D}*GMIN, & \mathrm{if}\;-BV_{eff}<V_{D}<-3\frac{NkT}{q}\\
--IS_{eff}(e^{\frac{-q(BV_{eff}+V_{D})}{NkT}})+V_{D}*GMIN, & \mathrm{if}\; V_{D}\leq-BV_{eff}\end{cases}\end{equation}
+-IS_{eff}(e^{\frac{-q(BV_{eff}+V_{D})}{NkT}})+V_{D}*GMIN, & \mathrm{if}\; V_{D}\leq-BV_{eff}
+\end{cases}
+\end{equation}
 
 \end_inset
 
@@ -26848,8 +27026,10 @@ diotemp.c
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-I_{bdwn}=-IS_{eff}(e^{\frac{-q{\rm BV}}{NkT}}-1)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+I_{bdwn}=-IS_{eff}(e^{\frac{-q{\rm BV}}{NkT}}-1)
+\end{equation}
 
 \end_inset
 
@@ -26880,7 +27060,8 @@ if
 \begin_layout Plain Layout
 \begin_inset Formula $\begin{array}{cc}
 IBV_{eff}=I_{bdwn}\\
-BV_{eff}={\rm BV}\end{array}$
+BV_{eff}={\rm BV}
+\end{array}$
 \end_inset
 
  
@@ -26936,10 +27117,13 @@ ikr
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
+\begin_inset Formula 
+\begin{equation}
 I_{Deff}=\begin{cases}
 \frac{I_{D}}{1+\sqrt{\frac{I_{D}}{IK_{eff}}}}, & \mathrm{if}\; V_{D}\geq-3\frac{NkT}{q}\\
-\frac{I_{D}}{1+\sqrt{\frac{I_{D}}{IKR_{eff}}}}, & \mathrm{otherwise.}\end{cases}\end{equation}
+\frac{I_{D}}{1+\sqrt{\frac{I_{D}}{IKR_{eff}}}}, & \mathrm{otherwise.}
+\end{cases}
+\end{equation}
 
 \end_inset
 
@@ -26966,8 +27150,10 @@ Depletion capacitance is composed by two different contributes, one associated
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \[
-C_{Diode}=C_{diffusion}+C_{depletion}\]
+\begin_inset Formula 
+\[
+C_{Diode}=C_{diffusion}+C_{depletion}
+\]
 
 \end_inset
 
@@ -26979,8 +27165,10 @@ Where the depletion capacitance i defined as:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \[
-C_{depletion}=C_{depl_{bw}}+C_{depl_{sw}}\]
+\begin_inset Formula 
+\[
+C_{depletion}=C_{depl_{bw}}+C_{depl_{sw}}
+\]
 
 \end_inset
 
@@ -26999,8 +27187,10 @@ The diffusion capacitance, due to the injected minority carriers is modeled
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \[
-C_{diffusion}={\rm TT}\frac{\partial I_{Deff}}{\partial V_{D}}\]
+\begin_inset Formula 
+\[
+C_{diffusion}={\rm TT}\frac{\partial I_{Deff}}{\partial V_{D}}
+\]
 
 \end_inset
 
@@ -27017,10 +27207,13 @@ The depletion capacitance is more complex to model, since the function used
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{eqnarray}
+\begin_inset Formula 
+\begin{eqnarray}
 C_{depl_{bw}} & = & \begin{cases}
 CJ_{eff}\cdot(1-\frac{V_{D}}{{\rm VJ}})^{-{\rm MJ}}, & \mathrm{if}\; V_{D}<{\rm FC}\cdot{\rm VJ}\\
-CJ_{eff}\cdot\frac{1-{\rm FC}\cdot(1+{\rm MJ}I)+{\rm MJ}\cdot\frac{V_{D}}{{\rm VJ}}}{(1-{\rm FC})^{(1+{\rm MJ})}}, & otherwise.\end{cases}\end{eqnarray}
+CJ_{eff}\cdot\frac{1-{\rm FC}\cdot(1+{\rm MJ}I)+{\rm MJ}\cdot\frac{V_{D}}{{\rm VJ}}}{(1-{\rm FC})^{(1+{\rm MJ})}}, & otherwise.
+\end{cases}
+\end{eqnarray}
 
 \end_inset
 
@@ -27028,10 +27221,13 @@ CJ_{eff}\cdot\frac{1-{\rm FC}\cdot(1+{\rm MJ}I)+{\rm MJ}\cdot\frac{V_{D}}{{\rm V
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
+\begin_inset Formula 
+\begin{equation}
 C_{depl_{sw}}=\begin{cases}
 CJP_{eff}\cdot(1-\frac{V_{D}}{{\rm PHP}})^{-{\rm MJSW}}, & \mathrm{if\; V_{D}<{\rm FCS}\cdot{\rm PHP}}\\
-CJP_{eff}\cdot\frac{1-{\rm FCS}\cdot(1+{\rm MJSW})+{\rm MJSW}\cdot\frac{V_{D}}{{\rm PHP}}}{(1-{\rm FCS})^{(1+{\rm MJSW})}}, & otherwise.\end{cases}\end{equation}
+CJP_{eff}\cdot\frac{1-{\rm FCS}\cdot(1+{\rm MJSW})+{\rm MJSW}\cdot\frac{V_{D}}{{\rm PHP}}}{(1-{\rm FCS})^{(1+{\rm MJSW})}}, & otherwise.
+\end{cases}
+\end{equation}
 
 \end_inset
 
@@ -27050,8 +27246,10 @@ The temperature affects many of the parameters in the equations above, the
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-EG_{nom}=1.16-7.02e^{-4}\cdot\frac{{\rm TNOM}^{2}}{{{\rm TNOM}+1108.0}}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+EG_{nom}=1.16-7.02e^{-4}\cdot\frac{{\rm TNOM}^{2}}{{{\rm TNOM}+1108.0}}
+\end{equation}
 
 \end_inset
 
@@ -27059,8 +27257,10 @@ EG_{nom}=1.16-7.02e^{-4}\cdot\frac{{\rm TNOM}^{2}}{{{\rm TNOM}+1108.0}}\end{equa
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-EG(T)=1.16-7.02e^{-4}\cdot\frac{T^{2}}{{{\rm TNOM}+1108.0}}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+EG(T)=1.16-7.02e^{-4}\cdot\frac{T^{2}}{{{\rm TNOM}+1108.0}}
+\end{equation}
 
 \end_inset
 
@@ -27072,8 +27272,10 @@ The leakage currents temperature dependence is:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-IS(T)={\rm IS}\cdot e^{\frac{logfactor}{{\rm N}}}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+IS(T)={\rm IS}\cdot e^{\frac{logfactor}{{\rm N}}}
+\end{equation}
 
 \end_inset
 
@@ -27081,8 +27283,10 @@ IS(T)={\rm IS}\cdot e^{\frac{logfactor}{{\rm N}}}\end{equation}
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-JSW(T)={\rm JSW}\cdot e^{\frac{logfactor}{{\rm N}}}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+JSW(T)={\rm JSW}\cdot e^{\frac{logfactor}{{\rm N}}}
+\end{equation}
 
 \end_inset
 
@@ -27094,8 +27298,10 @@ where "logfactor" is defined:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-logfactor=\frac{{\rm EG}}{V_{t}({\rm TNOM})}-\frac{{\rm EG}}{V_{t}(T)}+{\rm XTI}\cdot\ln(\frac{T}{{\rm TNOM}})\end{equation}
+\begin_inset Formula 
+\begin{equation}
+logfactor=\frac{{\rm EG}}{V_{t}({\rm TNOM})}-\frac{{\rm EG}}{V_{t}(T)}+{\rm XTI}\cdot\ln(\frac{T}{{\rm TNOM}})
+\end{equation}
 
 \end_inset
 
@@ -27108,8 +27314,10 @@ The contact potentials (bottom-wall an sidewall) temperature dependence
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-VJ(T)={\rm VJ}\cdot(\frac{T}{{\rm TNOM}})-V_{t}(T)\cdot\left[3\cdot\ln(\frac{T}{{\rm TNOM}})+\frac{{\rm EG_{nom}}}{V_{t}({\rm TNOM})}-\frac{{\rm EG(T)}}{V_{t}(T)}\right]\end{equation}
+\begin_inset Formula 
+\begin{equation}
+VJ(T)={\rm VJ}\cdot(\frac{T}{{\rm TNOM}})-V_{t}(T)\cdot\left[3\cdot\ln(\frac{T}{{\rm TNOM}})+\frac{{\rm EG_{nom}}}{V_{t}({\rm TNOM})}-\frac{{\rm EG(T)}}{V_{t}(T)}\right]
+\end{equation}
 
 \end_inset
 
@@ -27117,8 +27325,10 @@ VJ(T)={\rm VJ}\cdot(\frac{T}{{\rm TNOM}})-V_{t}(T)\cdot\left[3\cdot\ln(\frac{T}{
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-PHP(T)={\rm PHP}\cdot(\frac{T}{{\rm TNOM}})-V_{t}(T)\cdot\left[3\cdot\ln(\frac{T}{{\rm TNOM}})+\frac{{\rm EG_{nom}}}{V_{t}({\rm TNOM})}-\frac{{\rm EG(T)}}{V_{t}(T)}\right]\end{equation}
+\begin_inset Formula 
+\begin{equation}
+PHP(T)={\rm PHP}\cdot(\frac{T}{{\rm TNOM}})-V_{t}(T)\cdot\left[3\cdot\ln(\frac{T}{{\rm TNOM}})+\frac{{\rm EG_{nom}}}{V_{t}({\rm TNOM})}-\frac{{\rm EG(T)}}{V_{t}(T)}\right]
+\end{equation}
 
 \end_inset
 
@@ -27130,8 +27340,10 @@ The depletion capacitances temperature dependence is:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-CJ(T)={\rm CJ}\cdot\left[1+{\rm MJ}\cdot(4.0e^{-4}\cdot(T-{\rm TNOM})-\frac{VJ(T)}{{\rm VJ}}+1)\right]\end{equation}
+\begin_inset Formula 
+\begin{equation}
+CJ(T)={\rm CJ}\cdot\left[1+{\rm MJ}\cdot(4.0e^{-4}\cdot(T-{\rm TNOM})-\frac{VJ(T)}{{\rm VJ}}+1)\right]
+\end{equation}
 
 \end_inset
 
@@ -27139,8 +27351,10 @@ CJ(T)={\rm CJ}\cdot\left[1+{\rm MJ}\cdot(4.0e^{-4}\cdot(T-{\rm TNOM})-\frac{VJ(T
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-CJSW(T)={\rm CJSW}\cdot\left[1+{\rm MJSW}\cdot(4.0e^{-4}\cdot(T-{\rm TNOM})-\frac{PHP(T)}{{\rm PHP}}+1)\right]\end{equation}
+\begin_inset Formula 
+\begin{equation}
+CJSW(T)={\rm CJSW}\cdot\left[1+{\rm MJSW}\cdot(4.0e^{-4}\cdot(T-{\rm TNOM})-\frac{PHP(T)}{{\rm PHP}}+1)\right]
+\end{equation}
 
 \end_inset
 
@@ -27152,8 +27366,10 @@ The transit time temperature dependence is:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-TT(T)={\rm TT}\cdot(1+{\rm TTT1}\cdot(T-{\rm TNOM})+{\rm TTT2}\cdot(T-{\rm TNOM})^{2})\end{equation}
+\begin_inset Formula 
+\begin{equation}
+TT(T)={\rm TT}\cdot(1+{\rm TTT1}\cdot(T-{\rm TNOM})+{\rm TTT2}\cdot(T-{\rm TNOM})^{2})
+\end{equation}
 
 \end_inset
 
@@ -27165,8 +27381,10 @@ The junction grading coefficient temperature dependence is:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-MJ(T)={\rm MJ}\cdot(1+{\rm TM1}\cdot(T-{\rm TNOM})+{\rm TM2}\cdot(T-{\rm TNOM})^{2})\end{equation}
+\begin_inset Formula 
+\begin{equation}
+MJ(T)={\rm MJ}\cdot(1+{\rm TM1}\cdot(T-{\rm TNOM})+{\rm TM2}\cdot(T-{\rm TNOM})^{2})
+\end{equation}
 
 \end_inset
 
@@ -27178,8 +27396,10 @@ The series resistance temperature dependence is:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-RS(T)={\rm RS}\cdot(1+{\rm TRS}\cdot(T-{\rm TNOM})+{\rm TRS2}\cdot(T-{\rm TNOM})^{2})\end{equation}
+\begin_inset Formula 
+\begin{equation}
+RS(T)={\rm RS}\cdot(1+{\rm TRS}\cdot(T-{\rm TNOM})+{\rm TRS2}\cdot(T-{\rm TNOM})^{2})
+\end{equation}
 
 \end_inset
 
@@ -27206,8 +27426,10 @@ The thermal noise due to the parasitic resistance is:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-\overline{i_{RS}^{2}}=\frac{4kT\Delta f}{RS}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+\overline{i_{RS}^{2}}=\frac{4kT\Delta f}{RS}
+\end{equation}
 
 \end_inset
 
@@ -27219,8 +27441,10 @@ The shot and flicker noise contributions are:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-\overline{i_{d}^{2}}=2qI_{D}\Delta f+\frac{KF*I_{D}^{AF}}{f}\Delta f\end{equation}
+\begin_inset Formula 
+\begin{equation}
+\overline{i_{d}^{2}}=2qI_{D}\Delta f+\frac{KF*I_{D}^{AF}}{f}\Delta f
+\end{equation}
 
 \end_inset
 
@@ -27248,6 +27472,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -27444,7 +27669,7 @@ This is the minimal version, further optional parameters listed in the table
 \end_layout
 
 \begin_layout Itemize
-level=1 : This is the original spice BJT model, and it is the default model
+level=1 : This is the original SPICE BJT model, and it is the default model
  if the 
 \family typewriter
 \series bold
@@ -27459,7 +27684,7 @@ level
 \end_layout
 
 \begin_layout Itemize
-level=2 : This is a modified version of the original spice BJT that models
+level=2 : This is a modified version of the original SPICE BJT that models
  both vertical and lateral devices and includes temperature corrections
  of collector, emitter and base resistors.
 \end_layout
@@ -27772,7 +27997,7 @@ Level 4 model (VBIC) has the following improvements beyond the GP models:
 
 \begin_layout Standard
 The BJT parameters used in the modified Gummel-Poon model are listed below.
- The parameter names used in earlier versions of spice2 are still accepted.
+ The parameter names used in earlier versions of SPICE2 are still accepted.
 \end_layout
 
 \begin_layout Subsubsection*
@@ -27783,7 +28008,7 @@ Gummel-Poon BJT Parameters (incl.
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="92" columns="6">
-<features islongtable="true">
+<features islongtable="true" longtabularalignment="center">
 <column alignment="center" valignment="top" width="0">
 <column alignment="left" valignment="top" width="6cm">
 <column alignment="center" valignment="top" width="0">
@@ -33209,6 +33434,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -33441,7 +33667,7 @@ key "key-9"
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="17" columns="6">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="6cm">
 <column alignment="center" valignment="top" width="0">
@@ -34546,7 +34772,7 @@ key "key-19"
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="43" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -36219,6 +36445,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -36298,10 +36525,13 @@ key "key-11"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
+\begin_inset Formula 
+\begin{equation}
 I_{d}=\begin{cases}
 \frac{B(V_{gs}-V_{T})^{2}}{1+b(V_{gs}-V_{T})}\left|1-\left|1-A\frac{V_{ds}}{3}\right|^{3}\right|(1+LV_{ds}) & \mathrm{for\;}0<V_{ds}<\frac{3}{A}\\
-\frac{B(V_{gs}-V_{T})^{2}}{1+b(V_{gs}-V_{T})}(1+LV_{ds}) & \mathrm{for\;}V>\frac{3}{A}\end{cases}\end{equation}
+\frac{B(V_{gs}-V_{T})^{2}}{1+b(V_{gs}-V_{T})}(1+LV_{ds}) & \mathrm{for\;}V>\frac{3}{A}
+\end{cases}
+\end{equation}
 
 \end_inset
 
@@ -36347,7 +36577,7 @@ pb
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="14" columns="6">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="7cm">
 <column alignment="center" valignment="top" width="0">
@@ -37182,6 +37412,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -37316,7 +37547,7 @@ MOSFETs
 \end_layout
 
 \begin_layout Standard
-Ngspice supports all the original mosfet models present in spice3f5 and
+Ngspice supports all the original mosfet models present in SPICE3f5 and
  almost all the newer ones that have been published and made open-source.
  Both bulk and SOI (Silicon on Insulator) models are available.
  When compiled with the cider option, ngspice implements the four terminals
@@ -37342,6 +37573,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -37713,7 +37945,7 @@ mulu0
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="5">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -38005,7 +38237,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="25" columns="7">
-<features rotate="true">
+<features rotate="true" tabularvalignment="middle">
 <column alignment="right" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
@@ -39796,7 +40028,7 @@ key "key-2"
 \end_inset
 
  channel-length, GaAs FET, and resistance inserted MOSFETs.
- The model evaluation time is about 1/3 of the evaluation time of the spice3
+ The model evaluation time is about 1/3 of the evaluation time of the SPICE3
  mos level 3 model.
  The model also enables analytical treatments of circuits in short-channel
  region and makes up for a missing link between a complicated MOSFET current
@@ -40087,7 +40319,7 @@ NGSPICE level 1, 2, 3 and 6 parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="43" columns="5">
-<features islongtable="true">
+<features islongtable="true" longtabularalignment="center">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="30text%">
 <column alignment="center" valignment="top" width="0">
@@ -41142,7 +41374,8 @@ Bulk junction sidewall grading coeff.
 \begin_layout Plain Layout
 \begin_inset Formula $\begin{array}{cc}
 0.50 & \mathrm{(level}1)\\
-0.33 & \mathrm{(level}2,3)\end{array}$
+0.33 & \mathrm{(level}2,3)
+\end{array}$
 \end_inset
 
 
@@ -42321,8 +42554,10 @@ The formula
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-P=P_{0}+\frac{P_{L}}{L_{{\rm effective}}}+\frac{P_{W}}{W_{{\rm effective}}}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+P=P_{0}+\frac{P_{L}}{L_{{\rm effective}}}+\frac{P_{W}}{W_{{\rm effective}}}
+\end{equation}
 
 \end_inset
 
@@ -42334,8 +42569,10 @@ is used to evaluate the parameter for the actual device specified with
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-L_{{\rm effective}}=L_{{\rm input}}-DL\end{equation}
+\begin_inset Formula 
+\begin{equation}
+L_{{\rm effective}}=L_{{\rm input}}-DL
+\end{equation}
 
 \end_inset
 
@@ -42343,8 +42580,10 @@ L_{{\rm effective}}=L_{{\rm input}}-DL\end{equation}
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-W_{{\rm effective}}=W_{{\rm input}}-DW\end{equation}
+\begin_inset Formula 
+\begin{equation}
+W_{{\rm effective}}=W_{{\rm input}}-DW
+\end{equation}
 
 \end_inset
 
@@ -42398,7 +42637,7 @@ Ngspice BSIM (level 4) parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="40" columns="4">
-<features islongtable="true">
+<features islongtable="true" longtabularalignment="center">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="50text%">
 <column alignment="center" valignment="top" width="0">
@@ -44187,7 +44426,7 @@ The following table summarizes the story of this model:
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="50text%">
@@ -44481,7 +44720,7 @@ target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM4"
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -45248,6 +45487,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -45304,6 +45544,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -45390,6 +45631,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -45533,6 +45775,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -45587,7 +45830,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="block" valignment="top" width="13cm">
 <row>
@@ -46430,6 +46673,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -46676,6 +46920,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -46881,6 +47126,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -53646,7 +53892,7 @@ Description: The memristor is a two-terminal resistor with memory, whose
  The voltage has to be above a threshold vt to become effective in changing
  the resistance.
  alpha and beta are two model parameters.
- The memristor code model is derived from a spice subcircuit published in
+ The memristor code model is derived from a SPICE subcircuit published in
  
 \begin_inset CommandInset citation
 LatexCommand cite
@@ -60844,8 +61090,10 @@ Description: The digital RAM is an M-wide, N-deep random access memory element
  the device.
  The value of N is related to the number of address input lines (P) by the
  following equation: 
-\begin_inset Formula \[
-2^{P}=N\]
+\begin_inset Formula 
+\[
+2^{P}=N
+\]
 
 \end_inset
 
@@ -62031,6 +62279,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62648,6 +62897,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62752,6 +63002,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -62922,6 +63173,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63060,6 +63312,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63165,6 +63418,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63306,6 +63560,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63795,6 +64050,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -63983,6 +64239,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -64049,6 +64306,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -64235,6 +64493,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -64334,6 +64593,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -64432,6 +64692,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -64768,6 +65029,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -64986,6 +65248,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -65225,6 +65488,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -65553,6 +65817,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -65848,6 +66113,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -65985,6 +66251,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66162,6 +66429,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66220,6 +66488,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66279,6 +66548,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66338,6 +66608,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66396,6 +66667,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66457,6 +66729,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66563,6 +66836,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66625,6 +66899,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66774,6 +67049,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66834,6 +67110,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -66936,6 +67213,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -67134,6 +67412,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -67260,6 +67539,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -67343,7 +67623,7 @@ prtype
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="left" valignment="top" width="10cm">
 <row>
@@ -67364,7 +67644,7 @@ V(N1<,N2>)
 specifies the voltage difference between nodes N1 and N2.
  If N2 (and the preceding comma) is omitted, ground (0) is assumed.
  See the print command in the previous section for more details.
- For compatibility with spice2, the following five additional values can
+ For compatibility with SPICE2, the following five additional values can
  be accessed for the ac analysis by replacing the "V" in V(N1,N2) with:
 \end_layout
 
@@ -67387,7 +67667,7 @@ specifies the voltage difference between nodes N1 and N2.
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="5" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <row>
@@ -67582,6 +67862,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -67742,6 +68023,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -67851,6 +68133,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -67934,6 +68217,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -68311,6 +68595,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -68356,7 +68641,7 @@ Options are:
 \noindent
 \begin_inset Tabular
 <lyxtabular version="3" rows="13" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="left" valignment="top" width="10cm">
@@ -69057,6 +69342,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69149,6 +69435,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69246,6 +69533,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -69407,6 +69695,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70106,7 +70395,7 @@ OpenMP performance
 
 \begin_inset Tabular
 <lyxtabular version="3" rows="9" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -70636,6 +70925,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70686,6 +70976,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -70937,6 +71228,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71165,6 +71457,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -71485,6 +71778,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -72003,7 +72297,7 @@ x + j(y)
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <row>
@@ -72246,7 +72540,7 @@ The following functions are available:
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="29" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
 <row>
@@ -72854,7 +73148,7 @@ The length of vector.
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
 <row>
@@ -72999,7 +73293,7 @@ Several functions offering statistical procedures are listed in the following
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0cm">
 <column alignment="left" valignment="top" width="10cm">
 <row>
@@ -73212,6 +73506,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -73309,7 +73604,7 @@ const
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="13" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -74057,6 +74352,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74173,6 +74469,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74306,6 +74603,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74451,6 +74749,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74508,6 +74807,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74561,6 +74861,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74619,6 +74920,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74698,6 +75000,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74753,6 +75056,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74805,6 +75109,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -74986,6 +75291,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75102,6 +75408,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75160,6 +75467,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75208,6 +75516,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75261,6 +75570,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75313,6 +75623,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75362,6 +75673,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75494,6 +75806,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75564,6 +75877,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75640,6 +75954,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75707,6 +76022,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75758,6 +76074,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75809,6 +76126,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75855,6 +76173,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75912,6 +76231,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -75960,6 +76280,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76006,6 +76327,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76132,6 +76454,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76183,6 +76506,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76250,6 +76574,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76338,6 +76663,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76388,6 +76714,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76506,6 +76833,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76573,6 +76901,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76676,6 +77005,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76864,6 +77194,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -76968,6 +77299,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77062,6 +77394,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77144,6 +77477,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77230,6 +77564,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77280,6 +77615,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77326,6 +77662,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77388,6 +77725,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77442,6 +77780,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77538,6 +77877,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77582,6 +77922,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77710,6 +78051,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77788,6 +78130,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77841,6 +78184,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -77971,6 +78315,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78027,6 +78372,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78081,6 +78427,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78130,6 +78477,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78257,6 +78605,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78358,6 +78707,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78417,6 +78767,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78482,6 +78833,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78663,6 +79015,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78870,6 +79223,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -78942,6 +79296,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79034,6 +79389,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79088,6 +79444,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79143,6 +79500,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79208,6 +79566,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79255,6 +79614,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79333,6 +79693,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79398,6 +79759,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79467,6 +79829,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79549,6 +79912,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79594,6 +79958,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79760,6 +80125,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79812,6 +80178,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -79970,6 +80337,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80137,6 +80505,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80184,6 +80553,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80246,6 +80616,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80284,6 +80655,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80364,6 +80736,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80468,6 +80841,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80561,6 +80935,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80631,6 +81006,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80728,6 +81104,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80775,6 +81152,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -80817,7 +81195,7 @@ Change the type of the named vectors to
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="11" columns="5">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -81364,6 +81742,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -81410,6 +81789,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -81475,6 +81855,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -81580,6 +81961,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -81640,6 +82022,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -81706,6 +82089,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -81835,6 +82219,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -81906,6 +82291,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82083,6 +82469,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82196,6 +82583,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82245,6 +82633,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82312,6 +82701,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82357,6 +82747,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82408,6 +82799,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82467,7 +82859,7 @@ when value cond value
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -82759,6 +83151,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82818,6 +83211,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82886,6 +83280,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -82959,6 +83354,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83022,6 +83418,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83149,6 +83546,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83208,6 +83606,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83289,6 +83688,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83350,6 +83750,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83411,6 +83812,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83456,6 +83858,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83507,6 +83910,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83565,6 +83969,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83610,6 +84015,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83718,6 +84124,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83860,6 +84267,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83919,6 +84327,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -83977,6 +84386,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84084,6 +84494,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84177,6 +84588,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84262,6 +84674,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84341,6 +84754,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84436,6 +84850,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84497,6 +84912,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84557,6 +84973,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84618,6 +85035,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84698,6 +85116,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84775,6 +85194,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84821,6 +85241,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84866,6 +85287,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84933,6 +85355,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -84981,6 +85404,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -86087,6 +86511,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -86307,6 +86732,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -86571,6 +86997,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -86773,6 +87200,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -86990,6 +87418,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -87051,6 +87480,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -87346,6 +87776,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -87536,6 +87967,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -87805,8 +88237,10 @@ You may start with the effective power, being negative or positive
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-P=u\cdot i\end{equation}
+\begin_inset Formula 
+\begin{equation}
+P=u\cdot i
+\end{equation}
 
 \end_inset
 
@@ -87826,8 +88260,10 @@ The value of
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-ui=P=a^{2}-b^{2}=(a+b)(a-b)=(a+b)(KK^{-1})(a-b)=\left\{ K(a+b)\right\} \left\{ K^{-1}(a-b)\right\} \end{equation}
+\begin_inset Formula 
+\begin{equation}
+ui=P=a^{2}-b^{2}=(a+b)(a-b)=(a+b)(KK^{-1})(a-b)=\left\{ K(a+b)\right\} \left\{ K^{-1}(a-b)\right\} 
+\end{equation}
 
 \end_inset
 
@@ -87839,8 +88275,10 @@ Thus you get
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-K^{-1}u=a+b\end{equation}
+\begin_inset Formula 
+\begin{equation}
+K^{-1}u=a+b
+\end{equation}
 
 \end_inset
 
@@ -87848,8 +88286,10 @@ K^{-1}u=a+b\end{equation}
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-Ki=a-b\end{equation}
+\begin_inset Formula 
+\begin{equation}
+Ki=a-b
+\end{equation}
 
 \end_inset
 
@@ -87861,8 +88301,10 @@ and finally
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-a=\frac{u+K^{2}i}{2K}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+a=\frac{u+K^{2}i}{2K}
+\end{equation}
 
 \end_inset
 
@@ -87870,8 +88312,10 @@ a=\frac{u+K^{2}i}{2K}\end{equation}
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-b=\frac{u-K^{2}i}{2K}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+b=\frac{u-K^{2}i}{2K}
+\end{equation}
 
 \end_inset
 
@@ -87887,8 +88331,10 @@ By introducing the reference resistance
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-a=\frac{u+Z_{0}i}{2\sqrt{Z_{0}}},\quad b=\frac{u-Z_{0}i}{2\sqrt{Z_{0}}}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+a=\frac{u+Z_{0}i}{2\sqrt{Z_{0}}},\quad b=\frac{u-Z_{0}i}{2\sqrt{Z_{0}}}
+\end{equation}
 
 \end_inset
 
@@ -87900,8 +88346,10 @@ In case of our two-port we subject our variables to a Heaviside transformation
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-a_{1}=\frac{U_{1}+Z_{0}I_{1}}{2\sqrt{Z_{0}}}\quad b_{1}=\frac{U_{1}-Z_{0}I_{1}}{2\sqrt{Z_{0}}}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+a_{1}=\frac{U_{1}+Z_{0}I_{1}}{2\sqrt{Z_{0}}}\quad b_{1}=\frac{U_{1}-Z_{0}I_{1}}{2\sqrt{Z_{0}}}
+\end{equation}
 
 \end_inset
 
@@ -87909,8 +88357,10 @@ a_{1}=\frac{U_{1}+Z_{0}I_{1}}{2\sqrt{Z_{0}}}\quad b_{1}=\frac{U_{1}-Z_{0}I_{1}}{
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-a_{2}=\frac{U_{2}+Z_{0}I_{2}}{2\sqrt{Z_{0}}}\quad b_{2}=\frac{U_{2}-Z_{0}I_{2}}{2\sqrt{Z_{0}}}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+a_{2}=\frac{U_{2}+Z_{0}I_{2}}{2\sqrt{Z_{0}}}\quad b_{2}=\frac{U_{2}-Z_{0}I_{2}}{2\sqrt{Z_{0}}}
+\end{equation}
 
 \end_inset
 
@@ -87922,14 +88372,19 @@ The s-matrix for a two-port then is
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
+\begin_inset Formula 
+\begin{equation}
 \left(\begin{array}{c}
 b_{1}\\
-b_{2}\end{array}\right)=\left(\begin{array}{cc}
+b_{2}
+\end{array}\right)=\left(\begin{array}{cc}
 s_{11} & s_{12}\\
-s_{21} & s_{22}\end{array}\right)\left(\begin{array}{c}
+s_{21} & s_{22}
+\end{array}\right)\left(\begin{array}{c}
 a_{1}\\
-a_{2}\end{array}\right)\end{equation}
+a_{2}
+\end{array}\right)
+\end{equation}
 
 \end_inset
 
@@ -87959,8 +88414,10 @@ Two obtain
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-s_{11}=\left(\frac{b_{1}}{a_{1}}\right)_{a_{2}=0}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+s_{11}=\left(\frac{b_{1}}{a_{1}}\right)_{a_{2}=0}
+\end{equation}
 
 \end_inset
 
@@ -87968,8 +88425,10 @@ s_{11}=\left(\frac{b_{1}}{a_{1}}\right)_{a_{2}=0}\end{equation}
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-s_{11}=\frac{U_{1}-Z_{0}I_{1}}{U_{1}+Z_{0}I_{1}}\label{eq:}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+s_{11}=\frac{U_{1}-Z_{0}I_{1}}{U_{1}+Z_{0}I_{1}}\label{eq:}
+\end{equation}
 
 \end_inset
 
@@ -87989,8 +88448,10 @@ Loading the input port from an ac source
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-U_{0}=Z_{0}I_{1}+U_{1}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+U_{0}=Z_{0}I_{1}+U_{1}
+\end{equation}
 
 \end_inset
 
@@ -88009,8 +88470,10 @@ reference "eq:"
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-s_{11}=\frac{2U_{1}-U_{0}}{U_{0}}\label{eq:-2}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+s_{11}=\frac{2U_{1}-U_{0}}{U_{0}}\label{eq:-2}
+\end{equation}
 
 \end_inset
 
@@ -88026,8 +88489,10 @@ For
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-s_{21}=\left(\frac{b_{2}}{a_{1}}\right)_{a_{2}=0}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+s_{21}=\left(\frac{b_{2}}{a_{1}}\right)_{a_{2}=0}
+\end{equation}
 
 \end_inset
 
@@ -88035,8 +88500,10 @@ s_{21}=\left(\frac{b_{2}}{a_{1}}\right)_{a_{2}=0}\end{equation}
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-s_{21}=\frac{U_{2}-Z_{0}I_{2}}{U_{1}+Z_{0}I_{1}}=\frac{2U_{2}}{U_{0}}\label{eq:-1}\end{equation}
+\begin_inset Formula 
+\begin{equation}
+s_{21}=\frac{U_{2}-Z_{0}I_{2}}{U_{1}+Z_{0}I_{1}}=\frac{2U_{2}}{U_{0}}\label{eq:-1}
+\end{equation}
 
 \end_inset
 
@@ -88315,6 +88782,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -88534,6 +89002,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -89454,6 +89923,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -89514,6 +89984,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -89557,6 +90028,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -89601,6 +90073,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -89691,6 +90164,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -89728,6 +90202,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -89770,6 +90245,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -89807,6 +90283,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -89860,6 +90337,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -89913,6 +90391,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90005,6 +90484,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90042,6 +90522,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90079,6 +90560,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90116,6 +90598,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90184,6 +90667,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90226,6 +90710,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90263,6 +90748,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90315,6 +90801,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90353,6 +90840,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90442,6 +90930,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90528,6 +91017,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90592,6 +91082,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90630,6 +91121,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90667,6 +91159,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90745,6 +91238,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90825,6 +91319,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90888,6 +91383,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -90987,6 +91483,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91073,6 +91570,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91112,6 +91610,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91209,6 +91708,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91258,6 +91758,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91345,6 +91846,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91404,6 +91906,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91454,6 +91957,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -91994,6 +92498,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -92692,6 +93197,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -92814,6 +93320,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -92908,6 +93415,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -92999,6 +93507,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -93116,6 +93625,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -93404,6 +93914,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -93596,6 +94107,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -93768,6 +94280,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -93943,7 +94456,7 @@ reference "sub:Syntax-of-expressions"
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="10cm">
 <row>
@@ -94194,6 +94707,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -94491,6 +95005,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -94687,7 +95202,7 @@ The statistical functions provided for scripting are listed in the following
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="2">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="10cm">
 <row>
@@ -94926,6 +95441,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -95387,6 +95903,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -96099,8 +96616,10 @@ key "key-22"
 \end_inset
 
  the AGAUSS parameters are calculated as
-\begin_inset Formula \begin{equation}
-W=AGAUSS\left(W,\frac{ABeta}{\sqrt{2\cdot W\cdot L\cdot m}}\cdot\frac{W}{100}\cdot10^{-6},1\right)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+W=AGAUSS\left(W,\frac{ABeta}{\sqrt{2\cdot W\cdot L\cdot m}}\cdot\frac{W}{100}\cdot10^{-6},1\right)
+\end{equation}
 
 \end_inset
 
@@ -96108,8 +96627,10 @@ W=AGAUSS\left(W,\frac{ABeta}{\sqrt{2\cdot W\cdot L\cdot m}}\cdot\frac{W}{100}\cd
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula \begin{equation}
-delvto=AGAUSS\left(0,\frac{AVT}{\sqrt{2\cdot W\cdot L\cdot m}}\cdot10^{-9},1\right)\end{equation}
+\begin_inset Formula 
+\begin{equation}
+delvto=AGAUSS\left(0,\frac{AVT}{\sqrt{2\cdot W\cdot L\cdot m}}\cdot10^{-9},1\right)
+\end{equation}
 
 \end_inset
 
@@ -98396,6 +98917,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -98713,6 +99235,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -99091,6 +99614,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -99379,6 +99903,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -99551,6 +100076,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -99838,6 +100364,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -100397,6 +100924,7 @@ So long.
 \begin_layout Standard
 \begin_inset CommandInset index_print
 LatexCommand printindex
+type "idx"
 
 \end_inset
 
@@ -101744,7 +102272,7 @@ status open
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="12" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -104210,7 +104738,7 @@ OUTPUT(out[PORT_SIZE(out)-1])
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="31" columns="4">
-<features islongtable="true">
+<features islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
@@ -106925,7 +107453,7 @@ status collapsed
 \begin_layout Plain Layout
 \begin_inset Tabular
 <lyxtabular version="3" rows="13" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="6.5cm">
@@ -110484,6 +111012,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -110575,6 +111104,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -110656,7 +111186,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="15" columns="4">
-<features>
+<features tabularvalignment="middle">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
@@ -111357,6 +111887,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111430,6 +111961,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111481,6 +112013,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111530,7 +112063,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="3" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -111645,6 +112178,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111694,6 +112228,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -111762,7 +112297,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="11" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -112123,6 +112658,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112165,6 +112701,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112219,6 +112756,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -112436,7 +112974,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="31" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -113393,6 +113931,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113431,6 +113970,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113473,6 +114013,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113531,6 +114072,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113585,6 +114127,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -113668,7 +114211,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -114001,6 +114544,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -114074,6 +114618,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -114153,6 +114698,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -114209,6 +114755,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -114279,7 +114826,7 @@ PARAMETERS
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="25" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -115087,6 +115634,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -115125,6 +115673,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -115174,6 +115723,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -115255,7 +115805,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -115485,6 +116035,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -115527,6 +116078,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -115568,6 +116120,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -115663,7 +116216,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="16" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -116154,6 +116707,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -116231,6 +116785,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -116270,6 +116825,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -116340,6 +116896,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -116388,7 +116945,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="11" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -116734,6 +117291,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -116775,6 +117333,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -116835,6 +117394,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -116914,7 +117474,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="17" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -117439,6 +117999,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -117477,6 +118038,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -117517,6 +118079,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -117566,6 +118129,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -117659,7 +118223,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="29" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -118527,6 +119091,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -118567,6 +119132,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -118608,6 +119174,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -118657,6 +119224,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -118713,6 +119281,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -118763,6 +119332,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -118931,7 +119501,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="8" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -119190,6 +119760,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -119234,6 +119805,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -119279,6 +119851,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -119343,6 +119916,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -119385,6 +119959,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -119423,6 +119998,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -119575,7 +120151,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -119913,6 +120489,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -119967,6 +120544,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120022,6 +120600,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120071,6 +120650,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120139,6 +120719,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120181,6 +120762,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120223,6 +120805,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120336,7 +120919,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="10" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -120673,6 +121256,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120711,6 +121295,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120749,6 +121334,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120802,6 +121388,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120885,6 +121472,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120927,6 +121515,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -120969,6 +121558,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -121091,7 +121681,7 @@ Parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="11" columns="3">
-<features>
+<features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -121461,6 +122051,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -121516,6 +122107,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -121565,6 +122157,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -121771,6 +122364,7 @@ hor_pos "c"
 has_inner_box 1
 inner_pos "t"
 use_parbox 0
+use_makebox 0
 width "100col%"
 special "none"
 height "1in"
@@ -122447,7 +123041,7 @@ BSIM3 accessible instance parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="31" columns="5">
-<features islongtable="true">
+<features islongtable="true" longtabularalignment="center">
 <column alignment="right" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -124986,7 +125580,7 @@ BSIM4 accessible instance parameters
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="47" columns="5">
-<features islongtable="true">
+<features islongtable="true" longtabularalignment="center">
 <column alignment="right" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
