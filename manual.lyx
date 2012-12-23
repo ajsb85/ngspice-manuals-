@@ -96,11 +96,11 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 24plus
+Version 25
 \begin_inset Newline newline
 \end_inset
 
-(Describes ngspice made from actual sources in Git)
+(Describes ngspice-25 release)
 \end_layout
 
 \begin_layout Author
@@ -89802,6 +89802,47 @@ target "http://www.ischematics.com/"
 .Simulation is performed on a remote server.
 \end_layout
 
+\begin_layout Subsection
+MSEspice
+\end_layout
+
+\begin_layout Standard
+A 
+\begin_inset CommandInset href
+LatexCommand href
+name "graphical front end"
+target "http://sourceforge.net/projects/mseuniverse/"
+
+\end_inset
+
+ to ngspice, using the Free Pascal cross platform RAD environment 
+\begin_inset CommandInset href
+LatexCommand href
+name "MSEide+MSEgui"
+target "http://gitorious.org/mseuniverse"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+PartSim
+\end_layout
+
+\begin_layout Standard
+A 
+\begin_inset CommandInset href
+LatexCommand href
+name "web based gui"
+target "http://www.partsim.com/"
+
+\end_inset
+
+in your browser, including schematics entry.
+ Simulation is performed on a remote server.
+\end_layout
+
 \begin_layout Chapter
 \begin_inset CommandInset label
 LatexCommand label
@@ -129104,11 +129145,11 @@ name "sub:Install-from-a"
 \end_inset
 
 Install from a tarball, e.g.
- ngspice-rework-24.tgz
+ ngspice-rework-25.tgz
 \end_layout
 
 \begin_layout Standard
-This covers installation from a tarball (for example ngspice-rework-24.tgz,
+This covers installation from a tarball (for example ngspice-rework-25.tgz,
  to be found at http://sourceforge.net/projects/ngspice/files/).
  After downloading the tar ball to a local directory unpack it using:
 \end_layout
@@ -129116,7 +129157,7 @@ This covers installation from a tarball (for example ngspice-rework-24.tgz,
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-rework-24.tgz 
+$ tar -zxvf ngspice-rework-25.tgz 
 \end_layout
 
 \begin_layout Standard
@@ -130065,7 +130106,7 @@ Put the install path you desire inside "", e.g.
 \begin_layout Standard
 The procedure of compiling a distribution (for example, a the most recent
  stable distribution from the ngspice website, e.g.
- ngspice-24.tar.gz), is as follows:
+ ngspice-25.tar.gz), is as follows:
 \end_layout
 
 \begin_layout Standard
