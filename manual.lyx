@@ -191,7 +191,7 @@ Review of chapt.
 \end_layout
 
 \begin_layout Enumerate
-hfet1,2, jfet2 model descriptions
+hfet1,2 model descriptions
 \end_layout
 
 \begin_layout Subsection*
@@ -33564,7 +33564,7 @@ JFET Models (NJF/PJF)
 \end_layout
 
 \begin_layout Subsection
-Model by Parker and Skellern
+JFET level 1 model with Parker Skellern modification
 \end_layout
 
 \begin_layout Standard
@@ -33573,87 +33573,65 @@ The
 level 1
 \series default
  JFET model is derived from the FET model of Shichman and Hodges.
- The dc characteristics are defined by the parameters 
-\family typewriter
-\series bold
-vto
-\family default
-\series default
- and 
-\family typewriter
-\series bold
-beta
-\family default
-\series default
-, which determine the variation of drain current with gate voltage, 
-\family typewriter
-\series bold
-lambda
-\family default
-\series default
-, which determines the output conductance, and 
-\family typewriter
-\series bold
-is
-\family default
-\series default
-, the saturation current of the two gate junctions.
- Two ohmic resistances, 
-\family typewriter
-\series bold
-rd
-\family default
-\series default
- and 
-\family typewriter
-\series bold
-rs
-\family default
-\series default
-, are included.
- Charge storage is modeled by nonlinear depletion layer capacitances for
- both gate junctions which vary as the 
-\begin_inset Formula $-\nicefrac{1}{2}$
-\end_inset
-
- power of junction voltage and are defined by the parameters 
-\family typewriter
-\series bold
-cgs
-\family default
-\series default
-, 
-\family typewriter
-\series bold
-cgd
-\family default
-\series default
-, and 
-\family typewriter
-\series bold
-pb
-\family default
-\series default
-.
+ The dc characteristics are defined by the parameters VTO and BETA, which
+ determine the variation of drain current with gate voltage, LAMBDA, which
+ determines the output conductance, and IS, the saturation current of the
+ two gate junctions.
+ Two ohmic resistances, RD and RS, are included.
  
 \end_layout
 
 \begin_layout Standard
-Note that in Spice3f and later, a fitting parameter 
-\begin_inset Quotes eld
+\begin_inset Formula 
+\begin{equation}
+vgst=vgs-VTO
+\end{equation}
+
 \end_inset
 
 
-\family typewriter
-\series bold
-b
-\family default
-\series default
+\end_layout
 
-\begin_inset Quotes erd
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\beta_{p}=BETA*(1+LAMBDA*vds)
+\end{equation}
+
 \end_inset
 
- has been added.
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+bfac=\frac{1-B}{PB-VTO}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+I_{Drain}=\begin{cases}
+vds*GMIN, & \mathrm{if}\; vgst\leq0\\
+\beta_{p}*vds*(vds*(bfac*vds-B)*vgst*(2*B+3*bfac*(vgst-vds)))+vds*GMIN, & \mathrm{if}\; vgst\geq vds\\
+\beta_{p}*vgst^{2}*(B+vgst*bfac)+vds*GMIN, & \mathrm{if}\; vgst<vds
+\end{cases}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Note that in Spice3f and later, the fitting parameter B has been added by
+ Parker and Skellern.
  For details, see 
 \begin_inset CommandInset citation
 LatexCommand cite
@@ -33662,6 +33640,32 @@ key "key-9"
 \end_inset
 
 .
+ If parameter B is set to 1 equation above simplifies to
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+I_{Drain}=\begin{cases}
+vds*GMIN, & \mathrm{if}\; vgst\leq0\\
+\beta_{p}*vds*(2*vgst-vds)+vds*GMIN, & \mathrm{if}\; vgst\geq vds\\
+\beta_{p}*vgst^{2}+vds*GMIN, & \mathrm{if}\; vgst<vds
+\end{cases}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Charge storage is modeled by nonlinear depletion layer capacitances for
+ both gate junctions which vary as the 
+\begin_inset Formula $-\nicefrac{1}{2}$
+\end_inset
+
+ power of junction voltage and are defined by the parameters CGS, CGD, and
+ PB.
 \end_layout
 
 \begin_layout Standard
@@ -34691,7 +34695,7 @@ Mobility temperature exponent
 \end_layout
 
 \begin_layout Subsection
-Modified Parker Skellern model
+JFET level 2 Parker Skellern model
 \end_layout
 
 \begin_layout Standard
