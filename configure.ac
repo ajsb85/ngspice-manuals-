@@ -4,7 +4,7 @@
 # To regenerate run:
 #    autoreconf  -Wno-portability
 
-AC_INIT(ngspice-doc,24,[http://ngspice.sourceforge.net/bugrep.html])
+AC_INIT(ngspice-doc,25,[http://ngspice.sourceforge.net/bugrep.html])
 AC_PREREQ(2.61)
 
 AC_CONFIG_AUX_DIR(config)
