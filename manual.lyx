@@ -96,11 +96,11 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 25
+Version 25plus
 \begin_inset Newline newline
 \end_inset
 
-(Describes ngspice-25 release)
+(Describes actual ngspice source code at git)
 \end_layout
 
 \begin_layout Author
@@ -421,7 +421,7 @@ Kevin Aylward , Warden of the Kings Ale
 \end_layout
 
 \begin_layout Section*
-Preface to the actual edition (as of January 2011)
+Preface to the actual edition (as of January 2013)
 \end_layout
 
 \begin_layout Standard
@@ -450,7 +450,7 @@ Holger Vogt
 \end_layout
 
 \begin_layout Standard
-Mülheim, 2011
+Mülheim, 2013
 \end_layout
 
 \begin_layout Chapter*
@@ -2090,9 +2090,9 @@ Input file structure
 \end_layout
 
 \begin_layout Standard
-The circuit to be analyzed is described to ngspice by a set of element lines,
- which define the circuit topology and element values, and a set of control
- lines, which define the model parameters and the run controls.
+The circuit to be analyzed is described to ngspice by a set of element instance
+ lines, which define the circuit topology and element instance values, and
+ a set of control lines, which define the model parameters and the run controls.
  All lines are assembled in an input file to be read by ngspice.
  Two lines are essential:
 \end_layout
@@ -2121,15 +2121,19 @@ ion lines must immediately follow the line being continued).
 \end_layout
 
 \begin_layout Subsection
-Circuit elements
+Circuit elements (device instances)
 \end_layout
 
 \begin_layout Standard
-Each element in the circuit is specified by an element line that contains:
+Each element in the circuit is a device instance specified by an
+\series bold
+ instance line
+\series default
+ that contains:
 \end_layout
 
 \begin_layout Itemize
-the element name, 
+the element instance name, 
 \end_layout
 
 \begin_layout Itemize
@@ -2143,8 +2147,9 @@ and the values of the parameters that determine the electrical characteristics
 \end_layout
 
 \begin_layout Standard
-The first letter of the element name specifies the element type.
- The format for the ngspice element types is given in what follows.
+The first letter of the element instance name specifies the element type.
+ The format for the ngspice element types is given in the following manual
+ chapters.
  In the rest of the manual, the strings 
 \family typewriter
 XXXXXXX
@@ -2161,7 +2166,7 @@ ZZZZZZZ
 \end_layout
 
 \begin_layout Standard
-For example, a resistor name must begin with the letter 
+For example, a resistor instance name must begin with the letter 
 \family typewriter
 R
 \family default
@@ -2221,9 +2226,9 @@ status open
 \begin_inset Tabular
 <lyxtabular version="3" rows="27" columns="3">
 <features tabularvalignment="middle">
-<column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="0">
-<column alignment="center" valignment="top" width="4cm">
+<column alignment="center" valignment="middle" width="0">
+<column alignment="center" valignment="middle" width="0">
+<column alignment="center" valignment="middle" width="4cm">
 <row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
@@ -2238,7 +2243,7 @@ First letter
 \begin_inset Text
 
 \begin_layout Plain Layout
-Name
+Element description 
 \end_layout
 
 \end_inset
@@ -3706,6 +3711,41 @@ Letters immediately following a number that are not scale factors are ignored,
  MA, MSec, and MMhos all represent the same scale factor.
  Note that 1000, 1000.0, 1000Hz, 1e3, 1.0e3, 1kHz, and 1k all represent the
  same number.
+ Note that 
+\series bold
+M
+\series default
+ or 
+\series bold
+m
+\series default
+ denote 'milli', i.e.
+ 
+\begin_inset Formula $10^{-3}$
+\end_inset
+
+.
+ Suffix 
+\series bold
+meg
+\series default
+ has to be used for 
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\strikeout off
+\uuline off
+\uwave off
+\noun off
+\color none
+
+\begin_inset Formula $10^{6}$
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -44650,7 +44690,7 @@ BSIM3v2 and 3v3 models has proved for accurate use in 0.18
 \begin_inset CommandInset href
 LatexCommand href
 name "source code"
-target "http://www-device.eecs.berkeley.edu/~bsim/Files/BSIM3/ftpv330/src/BSIM3v330.tar.Z"
+target "http://www-device.eecs.berkeley.edu/bsim/Files/BSIM3/ftpv330/src/BSIM3v330.tar.Z"
 
 \end_inset
 
@@ -44662,7 +44702,7 @@ A detailed description is given in the user's manual available from
 \begin_inset CommandInset href
 LatexCommand href
 name "here"
-target "http://www-device.eecs.berkeley.edu/~bsim/Files/BSIM3/ftpv330/Mod_doc/b3v33manu.tar"
+target "http://www-device.eecs.berkeley.edu/bsim/Files/BSIM3/ftpv330/Mod_doc/b3v33manu.tar"
 
 \end_inset
 
@@ -45219,7 +45259,7 @@ Details of any revision are to be found in the Berkeley user's manuals,
 \begin_inset CommandInset href
 LatexCommand href
 name "here"
-target "http://www-device.eecs.berkeley.edu/~bsim/Files/BSIM4/BSIM470/BSIM470_Manual.pdf"
+target "http://www-device.eecs.berkeley.edu/bsim/Files/BSIM4/BSIM470/BSIM470_Manual.pdf"
 
 \end_inset
 
