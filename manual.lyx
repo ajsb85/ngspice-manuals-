@@ -834,7 +834,7 @@ The semiconductor diode model can be used for either junction diodes or
 \begin_inset CommandInset href
 LatexCommand href
 name "Berkeley BSIM3 web page"
-target "http://www-device.eecs.berkeley.edu/~bsim3/intro.html"
+target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM3"
 
 \end_inset
 
@@ -842,7 +842,7 @@ target "http://www-device.eecs.berkeley.edu/~bsim3/intro.html"
 \begin_inset CommandInset href
 LatexCommand href
 name "Berkeley BSIM4 web page"
-target "http://www-device.eecs.berkeley.edu/~bsim3/bsim4_intro.html"
+target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM4"
 
 \end_inset
 
@@ -852,7 +852,7 @@ target "http://www-device.eecs.berkeley.edu/~bsim3/bsim4_intro.html"
 \begin_inset CommandInset href
 LatexCommand href
 name "Berkeley BSIMSOI web page"
-target "http://www-device.eecs.berkeley.edu/~bsimsoi/"
+target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIMSOI"
 
 \end_inset
 
@@ -77030,7 +77030,15 @@ linearize
  The Fast Fourier Transform will be computed using a window function as
  given with the specwindow variable.
  Its code is based on the FFT function provided at http://local.wasp.uwa.edu.au/~pbo
-urke/other/dft/, downloaded April 5th, 2008.
+urke/other/dft/, downloaded April 5th, 2008, now to be found 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://paulbourke.net/miscellaneous/dft/"
+
+\end_inset
+
+.
  A new plot named spec
 \family typewriter
 \series bold
@@ -110132,7 +110140,7 @@ ERROR - Tilde not allowed on analog nodes
 \end_layout
 
 \begin_layout Standard
-The tilde character ~was found on an analog connection.
+The tilde character ~ was found on an analog connection.
  This symbol, which performs state inversion, is only allowed on digital
  nodes and on User-Defined Nodes only if the node type definition allows
  it.
@@ -132074,7 +132082,7 @@ XSPICE
 According to 
 \begin_inset CommandInset href
 LatexCommand href
-target "http://users.ece.gatech.edu/~mrichard/Xspice/"
+target "http://users.ece.gatech.edu/mrichard/Xspice/"
 
 \end_inset
 
