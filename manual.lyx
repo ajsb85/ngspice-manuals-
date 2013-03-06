@@ -75982,6 +75982,132 @@ cdump
 \end_layout
 
 \begin_layout Subsection
+Circbyline*: Enter a circuit line by line
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+circbyline line
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Enter a circuit line by line.
+ 
+\series bold
+line
+\series default
+ is any circuit line, as found in the *.cir ngspice input files.
+ The first line is a title line.
+ The entry will be finished by entering 
+\family typewriter
+.end
+\family default
+.
+ Circuit parsing is then started automatically.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+circbyline test circuit
+\end_layout
+
+\begin_layout Plain Layout
+
+circbyline v1 1 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+circbyline r1 1 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+circbyline .dc v1 0.5 1.5 0.1
+\end_layout
+
+\begin_layout Plain Layout
+
+circbyline .end
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+plot i(v1)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Codemodel:-Load-an"
@@ -76456,7 +76582,7 @@ delete [ debug-number ...
 \end_layout
 
 \begin_layout Standard
-Delete the specified breakpoints and traces.
+Delete the specified saved nodes and parameters, breakpoints and traces.
  The debug numbers are those shown by the status command (unless you do
  status > file, in which case the debug numbers are not printed).
 \end_layout
@@ -80922,7 +81048,34 @@ reference "cha:Model-and-Device"
 \end_inset
 
  for an explanation of the syntax for internal parameters.
- 
+\end_layout
+
+\begin_layout Standard
+Entering several save lines in a single .control section will accumulate
+ the nodes and parameters to be saved.
+ If you want to exclude a node, you have to get its number by calling 
+\family typewriter
+status
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Status*:-Display-breakpoint"
+
+\end_inset
+
+) and then calling 
+\family typewriter
+delete number
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Delete*:-Remove-a"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -82891,6 +83044,12 @@ reference "sub:fft:-fast-Fourier"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Status*:-Display-breakpoint"
+
+\end_inset
+
 Status*: Display breakpoint information
 \end_layout
 
@@ -82933,7 +83092,8 @@ status
 \end_layout
 
 \begin_layout Standard
-Display all of the traces and breakpoints currently in effect.
+Display all of the saved nodes and parameters, traces and breakpoints currently
+ in effect.
 \end_layout
 
 \begin_layout Subsection
