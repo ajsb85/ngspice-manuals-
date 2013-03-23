@@ -89124,8 +89124,8 @@ MS Windows Graphical User Interface
 
 \begin_layout Standard
 If compiled properly (e.g.
- using the --with-windows flag for ./configure under MINGW), ngspice for
- Windows offers a simple graphical user interface.
+ using the --with-wingui flag for ./configure under MINGW), ngspice for Windows
+ offers a simple graphical user interface.
  In fact this interface does not offer much more for data input than a console
  would offer, e.g.
  command line inputs, command history and program text output.
@@ -89474,7 +89474,7 @@ MS Windows Console
 \end_layout
 
 \begin_layout Standard
-If the --with-windows flag for ./configure under MINGW is omitted (see 
+If the --with-wingui flag for ./configure under MINGW is omitted (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:ngspice-mingw-or"
@@ -130484,7 +130484,7 @@ $ cd release
 \begin_layout Standard
 
 \family typewriter
-$ ../configure --with-windows 
+$ ../configure --with-wingui 
 \family default
 ...and other options
 \family typewriter
@@ -130637,7 +130637,7 @@ $ cd release
 \begin_layout Standard
 
 \family typewriter
-$ ../configure --with-windows
+$ ../configure --with-wingui
 \family default
  ...and other options
 \family typewriter
@@ -131780,7 +131780,7 @@ If you omit the configure flag
 \begin_inset Quotes eld
 \end_inset
 
---with-windows
+--with-wingui
 \begin_inset Quotes erd
 \end_inset
 
@@ -131849,7 +131849,7 @@ $ rm config.cache
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --with-windows --prefix="/cygdrive/g/gcc_mingw/bin" 
+$ ./configure --with-wingui --prefix="/cygdrive/g/gcc_mingw/bin" 
 \end_layout
 
 \begin_layout Standard
@@ -131915,7 +131915,7 @@ $ export CPPFLAGS="-I/usr/include/mingw"
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --with-windows 
+$ ./configure --with-wingui 
 \end_layout
 
 \begin_layout Standard
