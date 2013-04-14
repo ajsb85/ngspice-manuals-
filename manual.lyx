@@ -21857,6 +21857,9 @@ length of line
 \begin_inset Text
 
 \begin_layout Plain Layout
+\begin_inset Formula $unit$
+\end_inset
+
 
 \end_layout
 
@@ -23015,7 +23018,7 @@ Capacitance per unit length
 \begin_inset Text
 
 \begin_layout Plain Layout
-1 pF
+1 p
 \end_layout
 
 \end_inset
@@ -23291,13 +23294,37 @@ n1
 n2
 \family default
 \series default
- are the nodes of the two ports; Optional instance parameter 
+ are the nodes of the two ports.
+ The optional instance parameter 
 \family typewriter
 \series bold
 len
 \family default
 \series default
- is the length of the line may be expressed in [m].
+ is the length of the line and may be expressed in multiples of [
+\begin_inset Formula $unit$
+\end_inset
+
+].
+ Typically 
+\begin_inset Formula $unit$
+\end_inset
+
+ is given in meters.
+ 
+\family typewriter
+\series bold
+len
+\family default
+\series default
+ will override the model parameter 
+\family typewriter
+\series bold
+length 
+\family default
+\series default
+for the specific instance only.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -23583,6 +23610,9 @@ length of line
 \begin_inset Text
 
 \begin_layout Plain Layout
+\begin_inset Formula $unit$
+\end_inset
+
 
 \end_layout
 
@@ -23615,7 +23645,22 @@ no default
 \end_layout
 
 \begin_layout Standard
-Model parameter length must be specified.
+Model parameter 
+\family typewriter
+\series bold
+length
+\family default
+\series default
+ must be specified as a multiple of 
+\begin_inset Formula $unit$
+\end_inset
+
+.
+ Typically 
+\begin_inset Formula $unit$
+\end_inset
+
+ is given in [m].
 \end_layout
 
 \begin_layout Subsection
@@ -23760,13 +23805,35 @@ n
 \family default
 \series default
 ox are the nodes at port 2 with gnd2.
- Optional instance parameter 
+ The optional instance parameter 
 \family typewriter
 \series bold
 len
 \family default
 \series default
- is the length of the lines may be expressed in [m].
+ is the length of the line and may be expressed in multiples of [
+\begin_inset Formula $unit$
+\end_inset
+
+].
+ Typically 
+\begin_inset Formula $unit$
+\end_inset
+
+ is given in meters.
+ 
+\family typewriter
+\series bold
+len
+\family default
+\series default
+ will override the model parameter 
+\family typewriter
+\series bold
+length 
+\family default
+\series default
+for the specific instance only.
 \end_layout
 
 \begin_layout Standard
@@ -24052,6 +24119,9 @@ length of line
 \begin_inset Text
 
 \begin_layout Plain Layout
+\begin_inset Formula $unit$
+\end_inset
+
 
 \end_layout
 
@@ -92752,7 +92822,7 @@ You may download the compiled binaries, including tcl, tk, blt and tclspice,
  plus the examples, slightly modified, from 
 \begin_inset CommandInset href
 LatexCommand href
-target "http://ngspice.sourceforge.net/experimental/tclspice-24.7z"
+target "http://ngspice.sourceforge.net/experimental/tclspice-25.7z"
 
 \end_inset
 
