@@ -76052,6 +76052,12 @@ cdump
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Circbyline*:-Enter-a"
+
+\end_inset
+
 Circbyline*: Enter a circuit line by line
 \end_layout
 
@@ -129303,6 +129309,12 @@ editline, tcl/tk, blt.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Install-from-Git"
+
+\end_inset
+
 Install from Git
 \end_layout
 
@@ -129900,6 +129912,17 @@ reference "sub:Gnuplot:-Graphics-output"
 \series default
  When configured with this option the tcl module "tclspice" is compiled
  and installed instead of plain ngspice.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-ngshared
+\family default
+\series default
+ This option will create a shared library (*.so in LINUX) or dynamic link
+ library (*.dll) instead of plain ngspice.
 \end_layout
 
 \begin_layout Standard
@@ -130975,12 +130998,19 @@ A word of caution:
 \end_layout
 
 \begin_layout Subsection
-make ngspice with MS Visual Studio 2008
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:make-ngspice-with"
+
+\end_inset
+
+make ngspice with MS Visual Studio 2008 or 2010
 \end_layout
 
 \begin_layout Standard
 ngspice may be compiled with MS Visual Studio 2008.
- Support for MS Visual Studio 2010 is not yet available.
+ Support for MS Visual Studio 2010 is easily achieved by using the autmatic
+ project migration offered by Microsoft.
  
 \end_layout
 
@@ -132529,6 +132559,519 @@ GPL-Compatible Free Software Licenses
  Therefore the linking restrictions to readline, which have existed with
  the old BSD license, are no longer in effect.
  
+\end_layout
+
+\begin_layout Chapter
+ngspice as shared library or dynamic link library
+\end_layout
+
+\begin_layout Standard
+ngspice may be compiled as a shared library.
+ This allows adding ngspice to an application which then gains control over
+ the simulator.
+ The shared module offers an interface which exports functions controlling
+ the simulator and callback functions for feedback.
+\end_layout
+
+\begin_layout Standard
+So you may send an input "file" with a netlist to ngspice, start the simulation
+ in a separate thread, read back simulation data at each time point, stop
+ the simulator depending on some condition, alter device or model parameters
+ and then resume the simulation.
+\end_layout
+
+\begin_layout Standard
+Shared ngspice does not have any user interface.
+ The calling process is responsible for this.
+ It may offer a graphical user interface, add plotting capability or any
+ other interactive element.
+ You may develop and optimize these user interface elements without a need
+ to alter the ngspice source code itself, using a console application or
+ GUIs like gtk, Delphi, Qt or others.
+\end_layout
+
+\begin_layout Section
+Compile options
+\end_layout
+
+\begin_layout Subsection
+How to get the sources
+\end_layout
+
+\begin_layout Standard
+Currently (as of ngspice-25 being the acrual release), you will have to
+ use the direct loading of the sources from the git repository (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Install-from-Git"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Subsection
+LINUX, MINGW, CYGWIN
+\end_layout
+
+\begin_layout Standard
+Compilation is done as described in chapts.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-Installation-under"
+
+\end_inset
+
+ or
+\family typewriter
+\series bold
+ 
+\family default
+\series default
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:How-to-make"
+
+\end_inset
+
+
+\family typewriter
+\series bold
+.
+
+\family default
+\series default
+ Use the configure option
+\family typewriter
+\series bold
+ --with-ngshared
+\family default
+\series default
+ instead of 
+\family typewriter
+\series bold
+--with-x
+\family default
+\series default
+ or 
+\family typewriter
+\series bold
+--with-wingui
+\family default
+\series default
+.
+\end_layout
+
+\begin_layout Standard
+Other operation systems (Mac OS, BSD, ...) have not been tested so far.
+ Your input is welcome!
+\end_layout
+
+\begin_layout Subsection
+MS Visual Studio
+\end_layout
+
+\begin_layout Standard
+Compilation is similar to what has been described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:make-ngspice-with"
+
+\end_inset
+
+.
+ There is however a dedicated project file coming with the source code to
+ generate ngspice.dll.
+ Go to the directory 
+\family typewriter
+\series bold
+visualc-shared
+\family default
+\series default
+ and start the project with double clicking on 
+\family typewriter
+\series bold
+sharedspice.sln
+\family default
+\series default
+.
+\end_layout
+
+\begin_layout Section
+Shared ngspice API
+\end_layout
+
+\begin_layout Standard
+The sources for the ngspice shared library API are contained in a single
+ c file (sharedspice.c) and a corresponding header file sharedspice.h.
+ The type and function declarations are contained in sharedspice.h, which
+ may be directly added to the calling application, if written in C or C++.
+\end_layout
+
+\begin_layout Subsection
+structs and types defined for transporting data
+\end_layout
+
+\begin_layout Subsection
+Exported functions
+\end_layout
+
+\begin_layout Subsection
+Callback functions
+\end_layout
+
+\begin_layout Section
+General remarks on using the API
+\end_layout
+
+\begin_layout Subsection
+Loading a netlist
+\end_layout
+
+\begin_layout Standard
+Basically the input to shared ngspice is the same as if you would start
+ a ngspice batch job, e.g.
+ you enter a netlist and the simulation command (any .dot command like .tran),
+ as well as suitable options.
+ As an alternative, only the netlist has to be entered, then you may use
+ any interactive command as listed in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+ (except for the plot command).
+ The 
+\begin_inset Quotes eld
+\end_inset
+
+typical usage
+\begin_inset Quotes erd
+\end_inset
+
+ examples given below are excerpted from a caller written in C.
+\end_layout
+
+\begin_layout Subsubsection
+Loading from file
+\end_layout
+
+\begin_layout Standard
+As with interactive ngspice, you may use the ngspice internal command 
+\family sans
+source
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Source:-Read-a"
+
+\end_inset
+
+) to load a complete netlist from a file.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Typical usage:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngSpice_Command("source ../examples/adder_mos.cir");
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Loading line by line
+\end_layout
+
+\begin_layout Standard
+As with interactive ngspice, you may use the ngspice internal command 
+\family sans
+circbyline
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Circbyline*:-Enter-a"
+
+\end_inset
+
+) to send a netlist line by line to the ngspice circuit parser.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Typical usage:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngSpice_Command("circbyline fail test");
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("circbyline V1 1 0 1");
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("circbyline R1 1 0 1");
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("circbyline .dc V1 0 1 0.1");
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("circbyline .end");
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The first line is a title line, which will be ignored during circuit parsing.
+ As soon as the line 
+\begin_inset Quotes eld
+\end_inset
+
+.end
+\begin_inset Quotes erd
+\end_inset
+
+ has been sent to ngspice, circuit parsing commences.
+\end_layout
+
+\begin_layout Subsubsection
+Loading as a string array
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Typical usage:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+circarray = (char**)malloc(sizeof(char*) * 7);
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[0] = strdup("test array");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[1] = strdup("V1 1 0 1");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[2] = strdup("R1 1 2 1");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[3] = strdup("C1 2 0 1 ic=0");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[4] = strdup(".tran 10u 3 uic");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[5] = strdup(".end");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[6] = NULL;
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Circ(circarray);
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+An array of char pointers is malloced, each netlist line is then copied
+ to the array.
+ 
+\family sans
+strdup
+\family default
+ will care for the memory allocation.
+ The first entry to the array is a title line, the last entry has to contain
+ NULL.
+ 
+\family sans
+ngSpice_Circ(circarray);
+\family default
+ sends the array to ngspice, where circuit parsing is started immediately.
+ Don't forget to free the array after sending it, to avoid a memory leak.
+\end_layout
+
+\begin_layout Subsection
+Running the simulation
+\end_layout
+
+\begin_layout Subsection
+Accessing data
+\end_layout
+
+\begin_layout Subsection
+Altering model or device parameters
+\end_layout
+
+\begin_layout Subsection
+Output
+\end_layout
+
+\begin_layout Subsection
+Error handling
+\end_layout
+
+\begin_layout Section
+Example applications
+\end_layout
+
+\begin_layout Standard
+Three executables (coming with source code) serve as examples for controlling
+ ngspice.
+ These are not meant to be "productive" programs, but just give some commented
+ example usages of the interface.
+\end_layout
+
+\begin_layout Standard
+ng_start.exe is a MS Windows application loading ngspice.dll dynamically.
+ All functions and callbacks of the interface are assessed.
+ The source code, generated with Turbo Delphi 2006, may be found 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target " http://ngspice.sourceforge.net/ngspice-shared-lib/ng_dll_src_delphi.7z"
+
+\end_inset
+
+, the binaries compiled for 32 Bit are 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice-sh_bin_win32.7z"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Two console applications, compilable with LINUX, CYGWIN, MINGW or MS Visual
+ Studio, are available 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice_cb.7z"
+
+\end_inset
+
+, demonstrating either linking upon startup or loading shared ngspice dynamicall
+y at runtime.
+ A simple feedback loop is shown in tests 3 and 4, where a device parameter
+ is changed upon having an output vector value crossing a limit.
 \end_layout
 
 \end_body
