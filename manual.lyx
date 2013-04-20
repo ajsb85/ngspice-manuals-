@@ -133009,6 +133009,88 @@ ngSpice_Circ(circarray);
 Running the simulation
 \end_layout
 
+\begin_layout Standard
+The following commands are used to start the simulator in its own thread,
+ halt the simulation and resume it again.
+ The extra (background) thread enables the caller to continue with other
+ tasks in the main thread, e.g.
+ watching its own event loop.
+ Of course you have to take care that the caller will not exit before ngspice
+ is finished, otherwise you immediately will loose all data.
+ After having halted the simulator by suspending the background thread,
+ you may assess data, change ngspice parameters, or read output data using
+ the caller's main thread, before you resume simulation using a background
+ thread again.
+ While the background thread is running, you may not send any other command
+ to ngspice.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Typical usage:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngSpice_Command("bg_run");
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("bg_halt");
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("bg_resume");
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Basically you may send the commands 'run' or 'resume', starting ngspice
+ within the main thread.
+ The caller then has to wait until ngspice returns from simulation.
+ A command 'halt' is not available then.
+\end_layout
+
 \begin_layout Subsection
 Accessing data
 \end_layout
@@ -133043,7 +133125,7 @@ ng_start.exe is a MS Windows application loading ngspice.dll dynamically.
 \begin_inset CommandInset href
 LatexCommand href
 name "here"
-target " http://ngspice.sourceforge.net/ngspice-shared-lib/ng_dll_src_delphi.7z"
+target "http://ngspice.sourceforge.net/ngspice-shared-lib/ng_dll_src_delphi.7z"
 
 \end_inset
 
