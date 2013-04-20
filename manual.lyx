@@ -132720,8 +132720,319 @@ structs and types defined for transporting data
 Exported functions
 \end_layout
 
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+int ngSpice_Init(SendChar*, SendStat*, ControlledExit*, SendData*, SendInitData*
+, BGThreadRunning*, void) 
+\end_layout
+
+\begin_layout Standard
+After caller has loaded ngspice.dll, the simulator has to be initialized
+ by calling ngSpice_Init(...).
+ Address pointers of several callback functions (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Callback-functions"
+
+\end_inset
+
+), which are to be defined in the caller, are sent to ngspice.dll.
+ The int return value is not used.
+\end_layout
+
+\begin_layout Paragraph
+Pointers to callback functions (details see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Callback-functions"
+
+\end_inset
+
+):
+\end_layout
+
+\begin_layout Description
+SendChar* callback function for reading printf, fprintf, fputs (NULL allowed)
+\end_layout
+
+\begin_layout Description
+SendStat* callback function for reading status string and precent value
+ (NULL allowed) 
+\end_layout
+
+\begin_layout Description
+ControlledExit* callback function for tranferring a flag to caller, generated
+ by ngspice upon a call to function controlled_exit.
+ May be used by caller to detach ngspice.dll, if dynamically loaded or to
+ try any other recovery method, or to exit.
+ (required)
+\end_layout
+
+\begin_layout Description
+SendData* callback function for sending an array of structs containing data
+ values of all vectors in the current plot (simulation output) (NULL allowed)
+\end_layout
+
+\begin_layout Description
+SendInitData* callback function for sending an array of structs containing
+ info on all vectors in the current plot (immediately before simulation
+ starts) (NULL allowed)
+\end_layout
+
+\begin_layout Description
+BGThreadRunning* callback function for sending a boolean signal (true if
+ thread is running) (NULL allowed)
+\end_layout
+
+\begin_layout Standard
+The void pointer may contain the object address of the calling function
+ ('self' or 'this' pointer), so that the answer may be directed to a calling
+ object.
+ Callback functions are to be defined in the global section of the caller.
+\end_layout
+
+\begin_layout Subsubsection
+int ngSpice_Command(char*) 
+\end_layout
+
+\begin_layout Standard
+Send a valid command (see the control or interactive commands) from caller
+ to ngspice.dll.
+ Will be executed immediately (as if in interactive mode).
+ Some commands are rejected (e.g.
+ 'plot', because there is no graphics interface).
+ Command 'quit' will remove internal data, and then send a notice to caller
+ via ngexit().
+ The function returns a '1' upon error, otherwise '0'.
+\end_layout
+
+\begin_layout Subsubsection
+bool ngSpice_running (void)
+\end_layout
+
+\begin_layout Standard
+Checks if ngspice is running in its background thread (returning 'true').
+\end_layout
+
+\begin_layout Subsubsection
+pvector_info ngGet_Vec_Info(char*) 
+\end_layout
+
+\begin_layout Standard
+receives the name of a vector (may be in the form 'vectorname' or <plotname>.vect
+orname) and returns a pointer to a vector_info struct.
+ The caller may then directly assess the vector data (but better should
+ not modify them).
+\end_layout
+
+\begin_layout Subsubsection
+int ngSpice_Circ(char**) 
+\end_layout
+
+\begin_layout Standard
+sends an array of null-terminated char* to ngspice.dll.
+ Each char* contains a single line of a circuit (Each line is like mit is
+ found in an input file *.sp.).
+ The last entry to char** has to be NULL.
+ Upon receiving the array, ngspice.dll will immediately parse the input and
+ set up the circuit structure (as if received the circuit was received from
+ a file by the 'source' command).
+ The function returns a '1' upon error, otherwise '0'.
+\end_layout
+
+\begin_layout Subsubsection
+char* ngSpice_CurPlot(void)
+\end_layout
+
+\begin_layout Standard
+returns to the caller a pointer to the name of the current plot.
+ For a definition of the term 'plot' see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Plots"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsubsection
+char** ngSpice_AllPlots(void) 
+\end_layout
+
+\begin_layout Standard
+returns to the caller a pointer to an array of all plots (listed by their
+ typename).
+\end_layout
+
+\begin_layout Subsubsection
+char** ngSpice_AllVecs(char*)
+\end_layout
+
+\begin_layout Standard
+returns to the caller a pointer to an array of all vector names in the plot
+ named by the string in the argument.
+\end_layout
+
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Callback-functions"
+
+\end_inset
+
 Callback functions
+\end_layout
+
+\begin_layout Standard
+Callback functions are a means to return data fron ngspice to the caller.
+ These functions are defined as global functions in the caller, so to be
+ reachable by the C-coded ngspice.
+ They are declared according to the typedefs given below.
+ ngspice receives their addresses from the caller upon initialization with
+ the ngSpice_Init(...) function (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+).
+ If the caller will not make use of a callback, it may send NULL instead
+ of the address (exept for ControlledExit, which is always required).
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (SendChar)(char*, void*)
+\end_layout
+
+\begin_layout Description
+char* string to be sent to caller output 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller, e.g.
+ pointer to object having sent the request
+\end_layout
+
+\begin_layout Standard
+Sending output from stdout, stderr to caller.
+ ngspice printf, fprintf, fputs, fputc functions are redirected to this
+ function.
+ The char* string is generated by assembling the print outputs of the above
+ mentioned functions according to the following rules: The string commences
+ with "stdout ", if directed to stdout by ngspice (with "stderr " respectively);
+ all tokens are assembled in sequence, taking the printf format specifiers
+ into account, until '
+\backslash
+n' is hit.
+ If 'set addescape' is given in .spiceinit, the escape character 
+\backslash
+ is added to any character from $[]
+\backslash
+" found in the string.
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (SendStat)(char*, void*)
+\end_layout
+
+\begin_layout Description
+char* simulation status and value (in percent) to be sent to caller 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+sending simulation status to caller, e.g.
+ the string 'tran 34.5%'.
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (ControlledExit)(int, bool, bool, void*)
+\end_layout
+
+\begin_layout Description
+int exit status 
+\end_layout
+
+\begin_layout Description
+bool if true: immediate unloading dll, if false: just set flag, unload is
+ done when function has returned 
+\end_layout
+
+\begin_layout Description
+bool if true: exit upon 'quit', if false: exit due to ngspice.dll error 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+asking for a reaction after controlled exit
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (SendData)(pvecvaluesall, int, void*
+\end_layout
+
+\begin_layout Description
+vecvaluesall* pointer to array of structs containing actual values from
+ all vectors 
+\end_layout
+
+\begin_layout Description
+int number of structs (one per vector) 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+send back actual vector data
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (SendInitData)(pvecinfoall, void*)
+\end_layout
+
+\begin_layout Description
+vecinfoall* pointer to array of structs containing data from all vectors
+ right after initialization 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+send back initailization vector data
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (BGThreadRunning)(bool, void*)
+\end_layout
+
+\begin_layout Description
+bool true if background thread is running 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+indicate if background thread is running
 \end_layout
 
 \begin_layout Section
