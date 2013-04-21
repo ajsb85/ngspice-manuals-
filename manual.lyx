@@ -1207,7 +1207,7 @@ DC Analysis (Operating Point and DC Sweep)
 \end_layout
 
 \begin_layout Enumerate
-AC Small- Signal Analysis
+AC Small-Signal Analysis
 \end_layout
 
 \begin_layout Enumerate
@@ -1447,8 +1447,8 @@ ns used for distortion calculations.
 \end_layout
 
 \begin_layout Standard
-If a device model does not support direct small signal distortion anlysis,
- please use the fourier statement and evaluate the output per scripting.
+If a device model does not support direct small signal distortion analysis,
+ please use the Fourier statement and evaluate the output per scripting.
 \end_layout
 
 \begin_layout Subsection
@@ -6795,7 +6795,7 @@ equality
 \begin_inset Text
 
 \begin_layout Plain Layout
-un-equal
+non-equal
 \end_layout
 
 \end_inset
@@ -21134,7 +21134,7 @@ Error: -2 out of range for log
 \begin_layout Standard
 In this trivial example, the reason and location for the bug is obvious.
  However, if you have several equations using behavioral sources, and several
- occurrencies of the log function, then debugging is nearly impossible.
+ occurrences of the log function, then debugging is nearly impossible.
 \end_layout
 
 \begin_layout Standard
@@ -22030,7 +22030,7 @@ set
 \begin_inset Text
 
 \begin_layout Plain Layout
-NOCONTROL
+NO CONTROL
 \end_layout
 
 \end_inset
@@ -22402,7 +22402,7 @@ NOSTEPLIMIT
  
 \family typewriter
 \series bold
-NOCONTROL
+NO CONTROL
 \family default
 \series default
  is a flag that prevents the default limiting of the time-step based on
@@ -22548,7 +22548,7 @@ TRYTOCOMPACT
 
 \family typewriter
 \series bold
-NOCONTROL
+NO CONTROL
 \family default
 \series default
 , 
@@ -45636,7 +45636,7 @@ Mixed-Mode and Behavioral Modeling with XSPICE
 Ngspice implements XSPICE extensions for behavioral and mixed-mode (analog
  and digital) modeling.
  In the XSPICE framework this is referred to as code level modeling.
- Behavioral modelling may benefit dramatically because XSPICE offers a means
+ Behavioral modeling may benefit dramatically because XSPICE offers a means
  to add analog functionality programmed in C.
  Many examples (amplifiers, oscillators, filters ...) are presented in the
  following.
@@ -50216,8 +50216,8 @@ The user-specified smoothing parameters relate to model operation as follows:
 urce & i_pos_pwr; r_out_domain specifies the incremental value above and
  below (veq-vout)=0.0 at which r_out will be set to r_out_source and r_out_sink,
  respectively.
- For values of (veq- vout) less than r_out_domain and greater than -r_out_domain
-, r_out is interpolated smoothly between r_out_source & r_out_sink.
+ For values of (veq-vout) less than r_out_domain and greater than -r_out_domain,
+ r_out is interpolated smoothly between r_out_source & r_out_sink.
 \end_layout
 
 \begin_layout LyX-Code
@@ -52734,8 +52734,8 @@ Null_Allowed:       yes                     yes
 \end_layout
 
 \begin_layout Description
-Description: This function is a controlled sine wave oscillator with parameteriz
-able values of low and high peak output.
+Description: This function is a controlled sine wave oscillator with parametriza
+ble values of low and high peak output.
  It takes an input voltage or current value.
  This value is used as the independent variable in the piecewise linear
  curve described by the coordinate points of the cntl array and freq array
@@ -55805,7 +55805,7 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The inverter is a single-input, single-output digital inverter
- which produces as output an inverted, time- delayed copy of its input.
+ which produces as output an inverted, time-delayed copy of its input.
  The delays associated with an output rise and those associated with an
  output fall may be specified independently.
  The model also posts an input load value (in farads) based on the parameter
@@ -60466,7 +60466,7 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The digital state machine provides for straightforward descriptions
- of clocked combinational logic blocks with a variable number of inputs
+ of clocked combinatorial logic blocks with a variable number of inputs
  and outputs and with an unlimited number of possible states.
  The model can be configured to behave as virtually any type of counter
  or clocked combinatorial logic block and can be used to replace very large
@@ -60590,7 +60590,7 @@ A continuation line, which is a partial description of a state, consisting
 \end_layout
 
 \begin_layout Enumerate
-A line containing nothing but whitespace (space, form-feed, newline, carriage
+A line containing nothing but white-spaces (space, form-feed, newline, carriage
  return, tab, vertical tab).
 \end_layout
 
@@ -61750,7 +61750,7 @@ digital
 
  node type is directly built into the simulator.
  12 digital node values are available.
- They are decribed by a two character string (the state/strength token).
+ They are described by a two character string (the state/strength token).
  The first character (0, 1, or U) gives the state of the node (logic zero,
  logic one, or unknown logic state).
  The second character (s, r, z, u) gives the "strength" of the logic state
@@ -62850,7 +62850,7 @@ Usually a value of 1.0e12 is sufficient to correct the matrix problems.
 \begin_layout Standard
 Another matrix conditioning problem might occur if you try to place an inductor
  in parallel to a voltage source.
- An ac simulation will fail, because it is preceeded by an op analysis.
+ An ac simulation will fail, because it is preceded by an op analysis.
  Option noopac (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -62914,7 +62914,7 @@ Transient Analysis Options
 \end_layout
 
 \begin_layout Description
-AUTOSTOP stops a transient analysis after succesfully calculating all measure
+AUTOSTOP stops a transient analysis after successfully calculating all measure
  functions (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -66195,7 +66195,7 @@ The measure type
 \series bold
 SP
 \series default
- to analyse a spectrum from the 
+ to analyze a spectrum from the 
 \family typewriter
 spec
 \family default
@@ -67228,7 +67228,7 @@ reference "sub:Syntax-of-expressions"
 
  during start up of ngspice.
  It may contain parameters defined with the .param statement.
- It may also contain parameters resulting from preceeding .meas statements.
+ It may also contain parameters resulting from preceding .meas statements.
 \end_layout
 
 \begin_layout Standard
@@ -67263,7 +67263,7 @@ will evaluate the given ternary function and return the value 1 in bw_chk,
 \begin_layout Standard
 The expression may not contain vectors like v(10), e.g.
  anything resulting directly from a simulation.
- This may be hanlded with the following .meas command option.
+ This may be handled with the following .meas command option.
 \end_layout
 
 \begin_layout Subsection
@@ -74989,7 +74989,7 @@ reference "sub:.PRINT-Lines"
 vdb(2)
 \family default
 .
- An option to supress OP analysis before AC may be set for linear circuits
+ An option to suppress OP analysis before AC may be set for linear circuits
  (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -77683,8 +77683,12 @@ polydegree
 \end_layout
 
 \begin_layout Standard
-The fourier command not only issues a printout, but also generates vectors,
- one per expression.
+The 
+\series bold
+fourier
+\series default
+ command not only issues a printout, but also generates vectors, one per
+ expression.
  The size of the vector is 3 x nfreqs (per default 3 x 10).
  The name of the new vector is fouriermn, where m is set by the mth call
  to the fourier command, n is the nth expression given in the actual fourier
@@ -77858,13 +77862,13 @@ gnuplot_terminal
 \family default
  inside the control section to 
 \family typewriter
-png
+png,
 \family default
  gnuplot will generate a file 
 \family typewriter
 file.png
 \family default
- containing a compressed bitmap ready to include in textprocessing program
+ containing a compressed bitmap ready to include in text-processing programs
  like Word etc.
 \end_layout
 
@@ -80866,7 +80870,7 @@ reference "sub:Plot:-Plot-values"
 
 \end_inset
 
-) a node, you have to save it explicitely, except for 
+) a node, you have to save it explicitly, except for 
 \begin_inset Quotes eld
 \end_inset
 
@@ -82878,7 +82882,7 @@ adder_mos_circ.cir is a circuit input file, including the netlist, .model
 
 \begin_layout Standard
 Unfortunately snsave/snload will not work if you have XSPICE devices (or
- V/I sources with polynomal statement) in your input deck.
+ V/I sources with polynomial statement) in your input deck.
 \end_layout
 
 \begin_layout Subsection
@@ -88648,7 +88652,7 @@ S-parameter measurement basics
 \end_layout
 
 \begin_layout Standard
-S-parameters allow a two-port description not just by permutating 
+S-parameters allow a two-port description not just by permuting 
 \begin_inset Formula $I_{1}$
 \end_inset
 
@@ -89145,7 +89149,7 @@ History substitutions, similar to C-shell history substitutions, are also
  only if you unset noglob first.
  This makes them rather useless for typing algebraic expressions, so you
  should set noglob again after you are done with wildcard expansion.
- Note that the pattern [^abc] matchs all characters except a, b, and c.
+ Note that the pattern [^abc] matches all characters except a, b, and c.
 \end_layout
 
 \begin_layout Standard
@@ -89711,7 +89715,7 @@ traditional
 \begin_inset Quotes erd
 \end_inset
 
- behaviour and thus are not very systematic and consistent.
+ behavior and thus are not very systematic and consistent.
 \end_layout
 
 \begin_layout Standard
@@ -89756,8 +89760,8 @@ reference "sec:User-defined-configuration"
 ) to immediately stop ngspice, after an error is detected during parsing
  the circuit.
  An error message is sent, the ngspice exit code is 1.
- This behaviour deviates from traditional spice error handling and thus
- is introduced as an option only.
+ This behavior deviates from traditional spice error handling and thus is
+ introduced as an option only.
 \end_layout
 
 \begin_layout Standard
@@ -91948,9 +91952,8 @@ spice::destroy all return [ tref_tmp range 0 0 ] }
 
 \begin_layout Standard
 This is the cost function optimization algorithm will try to minimize.
- It is a square norm of the error across the temperature range [-25:75]°C
- (square norm: norme 2 in french I'm not sure of the English translation)
- 
+ It is a 2-norm (Euclidean norm) of the error across the temperature range
+ [-25:75]°C.
 \end_layout
 
 \begin_layout Standard
@@ -121370,7 +121373,11 @@ The operating temperature of a device can be set independently from the
 
 \begin_layout Standard
 In addition to the element input parameters, there are output-only parameters
- that can be shown using the SPICE showcommand or captured using the 
+ that can be shown using the SPICE 
+\family typewriter
+show
+\family default
+ command or captured using the 
 \family typewriter
 save/.SAVE
 \family default
@@ -131009,7 +131016,7 @@ make ngspice with MS Visual Studio 2008 or 2010
 
 \begin_layout Standard
 ngspice may be compiled with MS Visual Studio 2008.
- Support for MS Visual Studio 2010 is easily achieved by using the autmatic
+ Support for MS Visual Studio 2010 is easily achieved by using the automatic
  project migration offered by Microsoft.
  
 \end_layout
@@ -132599,7 +132606,7 @@ How to get the sources
 \end_layout
 
 \begin_layout Standard
-Currently (as of ngspice-25 being the acrual release), you will have to
+Currently (as of ngspice-25 being the actual release), you will have to
  use the direct loading of the sources from the git repository (see chapt.
  
 \begin_inset CommandInset ref
@@ -132702,6 +132709,42 @@ sharedspice.sln
 \end_layout
 
 \begin_layout Section
+Linking shared ngspice to a calling application
+\end_layout
+
+\begin_layout Standard
+Basically there are two methods (as with all *.so, *.dll libraries).
+ The caller may link to a (small) library file during compiling/linking,
+ and then immediately search for the shared library upon being started.
+ It is also possible to dynamically link to the ngspice shared library at
+ runtime using the dlopen/LoadLibrary mechanisms.
+\end_layout
+
+\begin_layout Subsection
+Linking during creating the caller
+\end_layout
+
+\begin_layout Standard
+While creating the ngspice shared lib, not only the *.so (*.dll) file is created,
+ but also a small library file, which just includes references to the exported
+ symbols.
+ Depending on the OS, these may be called libngspice.dll.a, ngspice.lib.
+ Linux and MINGW also allow linking to the shared object itself.
+ The shared objects are not included into the executable component but are
+ tied to the execution.
+ 
+\end_layout
+
+\begin_layout Subsection
+Linking at runtime
+\end_layout
+
+\begin_layout Standard
+.
+ 
+\end_layout
+
+\begin_layout Section
 Shared ngspice API
 \end_layout
 
@@ -132718,6 +132761,11 @@ structs and types defined for transporting data
 
 \begin_layout Subsection
 Exported functions
+\end_layout
+
+\begin_layout Standard
+The functions listed in this chapter are the (only) symbols exported by
+ the shared library.
 \end_layout
 
 \begin_layout Subsubsection
@@ -132761,12 +132809,12 @@ SendChar* callback function for reading printf, fprintf, fputs (NULL allowed)
 \end_layout
 
 \begin_layout Description
-SendStat* callback function for reading status string and precent value
+SendStat* callback function for reading status string and percent value
  (NULL allowed) 
 \end_layout
 
 \begin_layout Description
-ControlledExit* callback function for tranferring a flag to caller, generated
+ControlledExit* callback function for transferring a flag to caller, generated
  by ngspice upon a call to function controlled_exit.
  May be used by caller to detach ngspice.dll, if dynamically loaded or to
  try any other recovery method, or to exit.
@@ -132836,7 +132884,7 @@ int ngSpice_Circ(char**)
 
 \begin_layout Standard
 sends an array of null-terminated char* to ngspice.dll.
- Each char* contains a single line of a circuit (Each line is like mit is
+ Each char* contains a single line of a circuit (Each line is like it is
  found in an input file *.sp.).
  The last entry to char** has to be NULL.
  Upon receiving the array, ngspice.dll will immediately parse the input and
@@ -132891,7 +132939,7 @@ Callback functions
 \end_layout
 
 \begin_layout Standard
-Callback functions are a means to return data fron ngspice to the caller.
+Callback functions are a means to return data from ngspice to the caller.
  These functions are defined as global functions in the caller, so to be
  reachable by the C-coded ngspice.
  They are declared according to the typedefs given below.
@@ -132905,7 +132953,22 @@ reference "sub:int-ngSpice_Init(SendChar*,-Send"
 
 ).
  If the caller will not make use of a callback, it may send NULL instead
- of the address (exept for ControlledExit, which is always required).
+ of the address (except for ControlledExit, which is always required).
+\end_layout
+
+\begin_layout Standard
+If ngspice is run in the background thread (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Running-the-simulation"
+
+\end_inset
+
+), the callback functions (defined in the caller) also are called from within
+ that thread.
+ One has to be carefully judging how this behavior might influence the caller,
+ where now you have the primary and the background thread running in parallel.
+ 
 \end_layout
 
 \begin_layout Subsubsection
@@ -133016,7 +133079,7 @@ void* return pointer received from caller
 \end_layout
 
 \begin_layout Standard
-send back initailization vector data
+send back initialization vector data
 \end_layout
 
 \begin_layout Subsubsection
@@ -133299,7 +133362,7 @@ ngSpice_Circ(circarray);
 \end_layout
 
 \begin_layout Standard
-An array of char pointers is malloced, each netlist line is then copied
+An array of char pointers is malloc'd, each netlist line is then copied
  to the array.
  
 \family sans
@@ -133317,6 +133380,12 @@ ngSpice_Circ(circarray);
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Running-the-simulation"
+
+\end_inset
+
 Running the simulation
 \end_layout
 
@@ -133461,8 +133530,8 @@ target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice_cb.7z"
 
 \end_inset
 
-, demonstrating either linking upon startup or loading shared ngspice dynamicall
-y at runtime.
+, demonstrating either linking upon start-up or loading shared ngspice dynamical
+ly at runtime.
  A simple feedback loop is shown in tests 3 and 4, where a device parameter
  is changed upon having an output vector value crossing a limit.
 \end_layout
