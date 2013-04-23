@@ -132748,7 +132748,7 @@ name "sub:Linking-at-runtime"
 
 \end_inset
 
-Linking at runtime
+Loading at runtime
 \end_layout
 
 \begin_layout Standard
@@ -133091,6 +133091,12 @@ asking for a reaction after controlled exit.
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:typedef-int-(SendData)(pvecvalue"
+
+\end_inset
+
 typedef int (SendData)(pvecvaluesall, int, void*
 \end_layout
 
@@ -133112,6 +133118,12 @@ send back actual vector data.
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:typedef-int-(SendInitData)(pveci"
+
+\end_inset
+
 typedef int (SendInitData)(pvecinfoall, void*)
 \end_layout
 
@@ -133525,34 +133537,98 @@ Accessing data
 Synchronous access
 \end_layout
 
+\begin_layout Standard
+The callback functions 
+\series bold
+SendInitData
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(SendInitData)(pveci"
+
+\end_inset
+
+) and 
+\series bold
+SendData
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(SendData)(pvecvalue"
+
+\end_inset
+
+) allow access to simulator output data synchronized with the simulation
+ progress.
+\end_layout
+
+\begin_layout Standard
+Each time a new plot is generated during simulation, e.g.
+ when a sequence of op, ac and tran is used or commands like linearize or
+ fft are invked, the callback 
+\series bold
+SendInitData
+\series default
+ is called by ngspice.
+ Immediately after setting up the vector structure of the new plot, the
+ function is called once.
+\end_layout
+
+\begin_layout Standard
+Each time a new data point (e.g.
+ time value and simulation output value(s)) is added to the vector structure
+ of the current plot, the function 
+\series bold
+SendData
+\series default
+ is called by ngspice.
+\end_layout
+
 \begin_layout Subsubsection
 Asynchronous access
 \end_layout
 
 \begin_layout Standard
 During simulation, while the backgrund thread is running, or after it is
- finished, you may use the functions ngSpice_CurPlot (
+ finished, you may use the functions 
+\series bold
+ngSpice_CurPlot
+\series default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:char*-ngSpice_CurPlot(void)"
 
 \end_inset
 
-), ngSpice_AllPlots (
+), 
+\series bold
+ngSpice_AllPlots
+\series default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:char**-ngSpice_AllPlots(void)"
 
 \end_inset
 
-), ngSpice_AllVecs(
+), 
+\series bold
+ngSpice_AllVecs
+\series default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:char**-ngSpice_AllVecs(char*)"
 
 \end_inset
 
-) to retrieve information about vectors available, and function ngGet_Vec_Info
+) to retrieve information about vectors available, and function 
+\series bold
+ngGet_Vec_Info
+\series default
  (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -133561,7 +133637,7 @@ reference "sub:pvector_info-ngGet_Vec_Info(char"
 \end_inset
 
 ) to obtain data from a vector and its corresponding scale vector.
- The timing of the caller and the simulation progress and independent from
+ The timing of the caller and the simulation progress are independent from
  each other and not synchronized.
 \end_layout
 
