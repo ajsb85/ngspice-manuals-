@@ -132721,6 +132721,12 @@ Basically there are two methods (as with all *.so, *.dll libraries).
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Linking-during-creating"
+
+\end_inset
+
 Linking during creating the caller
 \end_layout
 
@@ -132730,18 +132736,28 @@ While creating the ngspice shared lib, not only the *.so (*.dll) file is created
  symbols.
  Depending on the OS, these may be called libngspice.dll.a, ngspice.lib.
  Linux and MINGW also allow linking to the shared object itself.
- The shared objects are not included into the executable component but are
+ The shared object is not included into the executable component but is
  tied to the execution.
  
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Linking-at-runtime"
+
+\end_inset
+
 Linking at runtime
 \end_layout
 
 \begin_layout Standard
-.
- 
+dlopen (LINUX) or LoadLibrary (MS Windows) will load libngspice.so or ngspice.dll
+ into the address space of the caller at runtime.
+ The functions return a handle which may be used to acquire the pointers
+ to the functions exported by libngspice.so.
+ Detaching ngspice at runtime is equally possible (using dlclose/FreeLibrary),
+ after the background thread has been stopped and all callbacks have returned.
 \end_layout
 
 \begin_layout Section
@@ -132868,12 +132884,18 @@ Checks if ngspice is running in its background thread (returning 'true').
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:pvector_info-ngGet_Vec_Info(char"
+
+\end_inset
+
 pvector_info ngGet_Vec_Info(char*) 
 \end_layout
 
 \begin_layout Standard
-receives the name of a vector (may be in the form 'vectorname' or <plotname>.vect
-orname) and returns a pointer to a vector_info struct.
+uses the name of a vector (may be in the form 'vectorname' or <plotname>.vectorna
+me) as parameter and returns a pointer to a vector_info struct.
  The caller may then directly assess the vector data (but better should
  not modify them).
 \end_layout
@@ -132894,6 +132916,12 @@ sends an array of null-terminated char* to ngspice.dll.
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:char*-ngSpice_CurPlot(void)"
+
+\end_inset
+
 char* ngSpice_CurPlot(void)
 \end_layout
 
@@ -132911,6 +132939,12 @@ reference "sec:Plots"
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:char**-ngSpice_AllPlots(void)"
+
+\end_inset
+
 char** ngSpice_AllPlots(void) 
 \end_layout
 
@@ -132920,6 +132954,12 @@ returns to the caller a pointer to an array of all plots (listed by their
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:char**-ngSpice_AllVecs(char*)"
+
+\end_inset
+
 char** ngSpice_AllVecs(char*)
 \end_layout
 
@@ -133020,6 +133060,12 @@ sending simulation status to caller, e.g.
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:typedef-int-(ControlledExit)(int"
+
+\end_inset
+
 typedef int (ControlledExit)(int, bool, bool, void*)
 \end_layout
 
@@ -133041,7 +133087,7 @@ void* return pointer received from caller
 \end_layout
 
 \begin_layout Standard
-asking for a reaction after controlled exit
+asking for a reaction after controlled exit.
 \end_layout
 
 \begin_layout Subsubsection
@@ -133062,7 +133108,7 @@ void* return pointer received from caller
 \end_layout
 
 \begin_layout Standard
-send back actual vector data
+send back actual vector data.
 \end_layout
 
 \begin_layout Subsubsection
@@ -133079,7 +133125,7 @@ void* return pointer received from caller
 \end_layout
 
 \begin_layout Standard
-send back initialization vector data
+send back initialization vector data.
 \end_layout
 
 \begin_layout Subsubsection
@@ -133401,8 +133447,8 @@ The following commands are used to start the simulator in its own thread,
  you may assess data, change ngspice parameters, or read output data using
  the caller's main thread, before you resume simulation using a background
  thread again.
- While the background thread is running, you may not send any other command
- to ngspice.
+ While the background thread is running, ngspice will reject any other command
+ sent by ngSpice_Command.
  
 \end_layout
 
@@ -133475,6 +133521,50 @@ Basically you may send the commands 'run' or 'resume', starting ngspice
 Accessing data
 \end_layout
 
+\begin_layout Subsubsection
+Synchronous access
+\end_layout
+
+\begin_layout Subsubsection
+Asynchronous access
+\end_layout
+
+\begin_layout Standard
+During simulation, while the backgrund thread is running, or after it is
+ finished, you may use the functions ngSpice_CurPlot (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:char*-ngSpice_CurPlot(void)"
+
+\end_inset
+
+), ngSpice_AllPlots (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:char**-ngSpice_AllPlots(void)"
+
+\end_inset
+
+), ngSpice_AllVecs(
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:char**-ngSpice_AllVecs(char*)"
+
+\end_inset
+
+) to retrieve information about vectors available, and function ngGet_Vec_Info
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:pvector_info-ngGet_Vec_Info(char"
+
+\end_inset
+
+) to obtain data from a vector and its corresponding scale vector.
+ The timing of the caller and the simulation progress and independent from
+ each other and not synchronized.
+\end_layout
+
 \begin_layout Subsection
 Altering model or device parameters
 \end_layout
@@ -133485,6 +133575,57 @@ Output
 
 \begin_layout Subsection
 Error handling
+\end_layout
+
+\begin_layout Standard
+There are several occaisons where standard ngspice suffers from an error,
+ cannot recover internally and then exits.
+ If this is happening to the shared module this would mean that the parent
+ application, the caller, is also forced to exit.
+ Therefore (if not suffering form a seg fault) ngspice.dll will call the
+ function 'controlled_exit' as usual, this now calls the callback function
+ 'ControlledExit' (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(ControlledExit)(int"
+
+\end_inset
+
+), which hands over the wish for exiting to the caller.
+ The caller now has the task to handle the exit code for ngspice.
+\end_layout
+
+\begin_layout Standard
+If ngspice has been linked at runtime by dlopen/LoadLibrary (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Linking-at-runtime"
+
+\end_inset
+
+), the callback may close all threads, and then detach ngspice.dll by invoking
+ dlclose/FreeLibrary.
+ The caller may then restart ngspice by another loading and initialization
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+If ngspice is included during linking the caller (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Linking-during-creating"
+
+\end_inset
+
+), there is not yet a good and general solution to error handling, if the
+ error is non-recoverable from inside ngspice.
 \end_layout
 
 \begin_layout Section
