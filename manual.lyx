@@ -132775,6 +132775,478 @@ The sources for the ngspice shared library API are contained in a single
 structs and types defined for transporting data
 \end_layout
 
+\begin_layout Standard
+pvector_info is returned by the exported function ngGet_Vec_Info (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:pvector_info-ngGet_Vec_Info(char"
+
+\end_inset
+
+).
+ Adressess of the vector name, type, real or complex data are transferred
+ and may be read asynchronously during or after the simulation.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+vector_info
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+typedef struct vector_info {
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *v_name;           /* Same as so_vname.
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+    int v_type;             /* Same as so_vtype.
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+    short v_flags;          /* Flags (a combination of VF_*).
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+    double *v_realdata;     /* Real data.
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+    ngcomplex_t *v_compdata;/* Complex data.
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+    int v_length;           /* Length of the vector.
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+} vector_info, *pvector_info;
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The next two structures are used by the callback function SendInitData (see
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(SendInitData)(pveci"
+
+\end_inset
+
+).
+ Each time a new plot is generated during simulation, e.g.
+ when a sequence of op, ac and tran is used or commands like linearize or
+ fft are invked, the function is called once by ngspice.
+ Among its parameters you find a pointer to a struct vecinfoall, which includes
+ an array of vecinfo, one for each vector.
+ Pointers to the struct dvec, containing the vector, are included.
+ This struct is declared in header file src/include/ngspice/dvec.h.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+vecinfo
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+typedef struct vecinfo
+\end_layout
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\begin_layout Plain Layout
+
+    int number;       /* number of vector, as postion in the 
+\end_layout
+
+\begin_layout Plain Layout
+
+                         linked list of vectors, starts with 0 */
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *vecname;    /* name of the actual vector */
+\end_layout
+
+\begin_layout Plain Layout
+
+    bool is_real;     /* TRUE if the actual vector has real data */
+\end_layout
+
+\begin_layout Plain Layout
+
+    void *pdvec;      /* a void pointer to struct dvec *d, the 
+\end_layout
+
+\begin_layout Plain Layout
+
+                         actual vector */
+\end_layout
+
+\begin_layout Plain Layout
+
+    void *pdvecscale; /* a void pointer to struct dvec *ds, 
+\end_layout
+
+\begin_layout Plain Layout
+
+                         the scale vector */
+\end_layout
+
+\begin_layout Plain Layout
+
+} vecinfo, *pvecinfo;
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+vecinfoall
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+typedef struct vecinfoall
+\end_layout
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\begin_layout Plain Layout
+
+    /* the plot */
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *name;
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *title;
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *date;
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *type;
+\end_layout
+
+\begin_layout Plain Layout
+
+    int veccount;
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    /* the data as an array of vecinfo with 
+\end_layout
+
+\begin_layout Plain Layout
+
+       length equal to the number of vectors 
+\end_layout
+
+\begin_layout Plain Layout
+
+       in the plot */
+\end_layout
+
+\begin_layout Plain Layout
+
+    pvecinfo *vecs; 
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+} vecinfoall, *pvecinfoall;
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The next two structures are used by the callback function SendData (see
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(SendData)(pvecvalue"
+
+\end_inset
+
+).
+ Each time a new data point (e.g.
+ time value and simulation output value(s)) is added to the vector structure
+ of the current plot, the function 
+\series bold
+SendData
+\series default
+ is called by ngspice, among its parameters the actual pointer pvecvaluesall,
+ which contains an array of pointers to pvecvalues, one for each vector.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+vecvalues
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+typedef struct vecvalues {
+\end_layout
+
+\begin_layout Plain Layout
+
+    char* name;      /* name of a specific vector */
+\end_layout
+
+\begin_layout Plain Layout
+
+    double creal;    /* actual data value */
+\end_layout
+
+\begin_layout Plain Layout
+
+    double cimag;    /* actual data value */
+\end_layout
+
+\begin_layout Plain Layout
+
+    bool is_scale;   /* if 'name' is the scale vector */
+\end_layout
+
+\begin_layout Plain Layout
+
+    bool is_complex; /* if the data are complex numbers */
+\end_layout
+
+\begin_layout Plain Layout
+
+} vecvalues, *pvecvalues;
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Pointer vecvaluesall to be found as parameter to callback function 
+\series bold
+SendData.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+vecvaluesall
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+typedef struct vecvaluesall {
+\end_layout
+
+\begin_layout Plain Layout
+
+    int veccount;      /* number of vectors in plot */
+\end_layout
+
+\begin_layout Plain Layout
+
+    int vecindex;      /* index of actual set of vectors, i.e.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+                          the number of accepted data points */
+\end_layout
+
+\begin_layout Plain Layout
+
+    pvecvalues *vecsa; /* values of actual set of vectors, 
+\end_layout
+
+\begin_layout Plain Layout
+
+                          indexed from 0 to veccount - 1 */
+\end_layout
+
+\begin_layout Plain Layout
+
+} vecvaluesall, *pvecvaluesall;
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsection
 Exported functions
 \end_layout
