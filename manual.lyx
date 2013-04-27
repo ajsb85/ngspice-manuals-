@@ -84757,6 +84757,12 @@ iplot
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Wrdata:-Write-data"
+
+\end_inset
+
 Wrdata: Write data to a file (simple table)
 \end_layout
 
@@ -90281,6 +90287,1883 @@ target "http://www.partsim.com/"
 
 in your browser, including schematics entry.
  Simulation is performed on a remote server.
+\end_layout
+
+\begin_layout Chapter
+ngspice as shared library or dynamic link library
+\end_layout
+
+\begin_layout Standard
+ngspice may be compiled as a shared library.
+ This allows adding ngspice to an application which then gains control over
+ the simulator.
+ The shared module offers an interface which exports functions controlling
+ the simulator and callback functions for feedback.
+\end_layout
+
+\begin_layout Standard
+So you may send an input "file" with a netlist to ngspice, start the simulation
+ in a separate thread, read back simulation data at each time point, stop
+ the simulator depending on some condition, alter device or model parameters
+ and then resume the simulation.
+\end_layout
+
+\begin_layout Standard
+Shared ngspice does not have any user interface.
+ The calling process is responsible for this.
+ It may offer a graphical user interface, add plotting capability or any
+ other interactive element.
+ You may develop and optimize these user interface elements without a need
+ to alter the ngspice source code itself, using a console application or
+ GUIs like gtk, Delphi, Qt or others.
+\end_layout
+
+\begin_layout Section
+Compile options
+\end_layout
+
+\begin_layout Subsection
+How to get the sources
+\end_layout
+
+\begin_layout Standard
+Currently (as of ngspice-25 being the actual release), you will have to
+ use the direct loading of the sources from the git repository (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Install-from-Git"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Subsection
+LINUX, MINGW, CYGWIN
+\end_layout
+
+\begin_layout Standard
+Compilation is done as described in chapts.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-Installation-under"
+
+\end_inset
+
+ or
+\family typewriter
+\series bold
+ 
+\family default
+\series default
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:How-to-make"
+
+\end_inset
+
+
+\family typewriter
+\series bold
+.
+
+\family default
+\series default
+ Use the configure option
+\family typewriter
+\series bold
+ --with-ngshared
+\family default
+\series default
+ instead of 
+\family typewriter
+\series bold
+--with-x
+\family default
+\series default
+ or 
+\family typewriter
+\series bold
+--with-wingui
+\family default
+\series default
+.
+\end_layout
+
+\begin_layout Standard
+Other operation systems (Mac OS, BSD, ...) have not been tested so far.
+ Your input is welcome!
+\end_layout
+
+\begin_layout Subsection
+MS Visual Studio
+\end_layout
+
+\begin_layout Standard
+Compilation is similar to what has been described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:make-ngspice-with"
+
+\end_inset
+
+.
+ There is however a dedicated project file coming with the source code to
+ generate ngspice.dll.
+ Go to the directory 
+\family typewriter
+\series bold
+visualc-shared
+\family default
+\series default
+ and start the project with double clicking on 
+\family typewriter
+\series bold
+sharedspice.sln
+\family default
+\series default
+.
+\end_layout
+
+\begin_layout Section
+Linking shared ngspice to a calling application
+\end_layout
+
+\begin_layout Standard
+Basically there are two methods (as with all *.so, *.dll libraries).
+ The caller may link to a (small) library file during compiling/linking,
+ and then immediately search for the shared library upon being started.
+ It is also possible to dynamically load the ngspice shared library at runtime
+ using the dlopen/LoadLibrary mechanisms.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Linking-during-creating"
+
+\end_inset
+
+Linking during creating the caller
+\end_layout
+
+\begin_layout Standard
+While creating the ngspice shared lib, not only the *.so (*.dll) file is created,
+ but also a small library file, which just includes references to the exported
+ symbols.
+ Depending on the OS, these may be called libngspice.dll.a, ngspice.lib.
+ Linux and MINGW also allow linking to the shared object itself.
+ The shared object is not included into the executable component but is
+ tied to the execution.
+ 
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Linking-at-runtime"
+
+\end_inset
+
+Loading at runtime
+\end_layout
+
+\begin_layout Standard
+dlopen (LINUX) or LoadLibrary (MS Windows) will load libngspice.so or ngspice.dll
+ into the address space of the caller at runtime.
+ The functions return a handle which may be used to acquire the pointers
+ to the functions exported by libngspice.so.
+ Detaching ngspice at runtime is equally possible (using dlclose/FreeLibrary),
+ after the background thread has been stopped and all callbacks have returned.
+\end_layout
+
+\begin_layout Section
+Shared ngspice API
+\end_layout
+
+\begin_layout Standard
+The sources for the ngspice shared library API are contained in a single
+ c file (sharedspice.c) and a corresponding header file sharedspice.h.
+ The type and function declarations are contained in sharedspice.h, which
+ may be directly added to the calling application, if written in C or C++.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:structs-and-types"
+
+\end_inset
+
+structs and types defined for transporting data
+\end_layout
+
+\begin_layout Standard
+pvector_info is returned by the exported function ngGet_Vec_Info (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:pvector_info-ngGet_Vec_Info(char"
+
+\end_inset
+
+).
+ Adressess of the vector name, type, real or complex data are transferred
+ and may be read asynchronously during or after the simulation.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+vector_info
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+typedef struct vector_info {
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *v_name;           /* Same as so_vname.
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+    int v_type;             /* Same as so_vtype.
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+    short v_flags;          /* Flags (a combination of VF_*).
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+    double *v_realdata;     /* Real data.
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+    ngcomplex_t *v_compdata;/* Complex data.
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+    int v_length;           /* Length of the vector.
+ */
+\end_layout
+
+\begin_layout Plain Layout
+
+} vector_info, *pvector_info;
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The next two structures are used by the callback function SendInitData (see
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(SendInitData)(pveci"
+
+\end_inset
+
+).
+ Each time a new plot is generated during simulation, e.g.
+ when a sequence of op, ac and tran is used or commands like linearize or
+ fft are invked, the function is called once by ngspice.
+ Among its parameters you find a pointer to a struct vecinfoall, which includes
+ an array of vecinfo, one for each vector.
+ Pointers to the struct dvec, containing the vector, are included.
+ This struct is declared in header file src/include/ngspice/dvec.h.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+vecinfo
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+typedef struct vecinfo
+\end_layout
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\begin_layout Plain Layout
+
+    int number;       /* number of vector, as postion in the 
+\end_layout
+
+\begin_layout Plain Layout
+
+                         linked list of vectors, starts with 0 */
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *vecname;    /* name of the actual vector */
+\end_layout
+
+\begin_layout Plain Layout
+
+    bool is_real;     /* TRUE if the actual vector has real data */
+\end_layout
+
+\begin_layout Plain Layout
+
+    void *pdvec;      /* a void pointer to struct dvec *d, the 
+\end_layout
+
+\begin_layout Plain Layout
+
+                         actual vector */
+\end_layout
+
+\begin_layout Plain Layout
+
+    void *pdvecscale; /* a void pointer to struct dvec *ds, 
+\end_layout
+
+\begin_layout Plain Layout
+
+                         the scale vector */
+\end_layout
+
+\begin_layout Plain Layout
+
+} vecinfo, *pvecinfo;
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+vecinfoall
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+typedef struct vecinfoall
+\end_layout
+
+\begin_layout Plain Layout
+
+{
+\end_layout
+
+\begin_layout Plain Layout
+
+    /* the plot */
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *name;
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *title;
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *date;
+\end_layout
+
+\begin_layout Plain Layout
+
+    char *type;
+\end_layout
+
+\begin_layout Plain Layout
+
+    int veccount;
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    /* the data as an array of vecinfo with 
+\end_layout
+
+\begin_layout Plain Layout
+
+       length equal to the number of vectors 
+\end_layout
+
+\begin_layout Plain Layout
+
+       in the plot */
+\end_layout
+
+\begin_layout Plain Layout
+
+    pvecinfo *vecs; 
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+} vecinfoall, *pvecinfoall;
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The next two structures are used by the callback function SendData (see
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(SendData)(pvecvalue"
+
+\end_inset
+
+).
+ Each time a new data point (e.g.
+ time value and simulation output value(s)) is added to the vector structure
+ of the current plot, the function 
+\series bold
+SendData
+\series default
+ is called by ngspice, among its parameters the actual pointer pvecvaluesall,
+ which contains an array of pointers to pvecvalues, one for each vector.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+vecvalues
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+typedef struct vecvalues {
+\end_layout
+
+\begin_layout Plain Layout
+
+    char* name;      /* name of a specific vector */
+\end_layout
+
+\begin_layout Plain Layout
+
+    double creal;    /* actual data value */
+\end_layout
+
+\begin_layout Plain Layout
+
+    double cimag;    /* actual data value */
+\end_layout
+
+\begin_layout Plain Layout
+
+    bool is_scale;   /* if 'name' is the scale vector */
+\end_layout
+
+\begin_layout Plain Layout
+
+    bool is_complex; /* if the data are complex numbers */
+\end_layout
+
+\begin_layout Plain Layout
+
+} vecvalues, *pvecvalues;
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Pointer vecvaluesall to be found as parameter to callback function 
+\series bold
+SendData.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+vecvaluesall
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+typedef struct vecvaluesall {
+\end_layout
+
+\begin_layout Plain Layout
+
+    int veccount;      /* number of vectors in plot */
+\end_layout
+
+\begin_layout Plain Layout
+
+    int vecindex;      /* index of actual set of vectors, i.e.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+                          the number of accepted data points */
+\end_layout
+
+\begin_layout Plain Layout
+
+    pvecvalues *vecsa; /* values of actual set of vectors, 
+\end_layout
+
+\begin_layout Plain Layout
+
+                          indexed from 0 to veccount - 1 */
+\end_layout
+
+\begin_layout Plain Layout
+
+} vecvaluesall, *pvecvaluesall;
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Exported functions
+\end_layout
+
+\begin_layout Standard
+The functions listed in this chapter are the (only) symbols exported by
+ the shared library.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+int ngSpice_Init(SendChar*, SendStat*, ControlledExit*, SendData*, SendInitData*
+, BGThreadRunning*, void) 
+\end_layout
+
+\begin_layout Standard
+After caller has loaded ngspice.dll, the simulator has to be initialized
+ by calling ngSpice_Init(...).
+ Address pointers of several callback functions (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Callback-functions"
+
+\end_inset
+
+), which are to be defined in the caller, are sent to ngspice.dll.
+ The int return value is not used.
+\end_layout
+
+\begin_layout Paragraph
+Pointers to callback functions (details see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Callback-functions"
+
+\end_inset
+
+):
+\end_layout
+
+\begin_layout Description
+SendChar* callback function for reading printf, fprintf, fputs (NULL allowed)
+\end_layout
+
+\begin_layout Description
+SendStat* callback function for reading status string and percent value
+ (NULL allowed) 
+\end_layout
+
+\begin_layout Description
+ControlledExit* callback function for transferring a flag to caller, generated
+ by ngspice upon a call to function controlled_exit.
+ May be used by caller to detach ngspice.dll, if dynamically loaded or to
+ try any other recovery method, or to exit.
+ (required)
+\end_layout
+
+\begin_layout Description
+SendData* callback function for sending an array of structs containing data
+ values of all vectors in the current plot (simulation output) (NULL allowed)
+\end_layout
+
+\begin_layout Description
+SendInitData* callback function for sending an array of structs containing
+ info on all vectors in the current plot (immediately before simulation
+ starts) (NULL allowed)
+\end_layout
+
+\begin_layout Description
+BGThreadRunning* callback function for sending a boolean signal (true if
+ thread is running) (NULL allowed)
+\end_layout
+
+\begin_layout Standard
+The void pointer may contain the object address of the calling function
+ ('self' or 'this' pointer), so that the answer may be directed to a calling
+ object.
+ Callback functions are to be defined in the global section of the caller.
+\end_layout
+
+\begin_layout Subsubsection
+int ngSpice_Command(char*) 
+\end_layout
+
+\begin_layout Standard
+Send a valid command (see the control or interactive commands) from caller
+ to ngspice.dll.
+ Will be executed immediately (as if in interactive mode).
+ Some commands are rejected (e.g.
+ 'plot', because there is no graphics interface).
+ Command 'quit' will remove internal data, and then send a notice to caller
+ via ngexit().
+ The function returns a '1' upon error, otherwise '0'.
+\end_layout
+
+\begin_layout Subsubsection
+bool ngSpice_running (void)
+\end_layout
+
+\begin_layout Standard
+Checks if ngspice is running in its background thread (returning 'true').
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:pvector_info-ngGet_Vec_Info(char"
+
+\end_inset
+
+pvector_info ngGet_Vec_Info(char*) 
+\end_layout
+
+\begin_layout Standard
+uses the name of a vector (may be in the form 'vectorname' or <plotname>.vectorna
+me) as parameter and returns a pointer to a vector_info struct.
+ The caller may then directly assess the vector data (but better should
+ not modify them).
+\end_layout
+
+\begin_layout Subsubsection
+int ngSpice_Circ(char**) 
+\end_layout
+
+\begin_layout Standard
+sends an array of null-terminated char* to ngspice.dll.
+ Each char* contains a single line of a circuit (Each line is like it is
+ found in an input file *.sp.).
+ The last entry to char** has to be NULL.
+ Upon receiving the array, ngspice.dll will immediately parse the input and
+ set up the circuit structure (as if received the circuit was received from
+ a file by the 'source' command).
+ The function returns a '1' upon error, otherwise '0'.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:char*-ngSpice_CurPlot(void)"
+
+\end_inset
+
+char* ngSpice_CurPlot(void)
+\end_layout
+
+\begin_layout Standard
+returns to the caller a pointer to the name of the current plot.
+ For a definition of the term 'plot' see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Plots"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:char**-ngSpice_AllPlots(void)"
+
+\end_inset
+
+char** ngSpice_AllPlots(void) 
+\end_layout
+
+\begin_layout Standard
+returns to the caller a pointer to an array of all plots (listed by their
+ typename).
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:char**-ngSpice_AllVecs(char*)"
+
+\end_inset
+
+char** ngSpice_AllVecs(char*)
+\end_layout
+
+\begin_layout Standard
+returns to the caller a pointer to an array of all vector names in the plot
+ named by the string in the argument.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Callback-functions"
+
+\end_inset
+
+Callback functions
+\end_layout
+
+\begin_layout Standard
+Callback functions are a means to return data from ngspice to the caller.
+ These functions are defined as global functions in the caller, so to be
+ reachable by the C-coded ngspice.
+ They are declared according to the typedefs given below.
+ ngspice receives their addresses from the caller upon initialization with
+ the ngSpice_Init(...) function (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+).
+ If the caller will not make use of a callback, it may send NULL instead
+ of the address (except for ControlledExit, which is always required).
+\end_layout
+
+\begin_layout Standard
+If ngspice is run in the background thread (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Running-the-simulation"
+
+\end_inset
+
+), the callback functions (defined in the caller) also are called from within
+ that thread.
+ One has to be carefully judging how this behavior might influence the caller,
+ where now you have the primary and the background thread running in parallel.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:typedef-int-(SendChar)(char*,"
+
+\end_inset
+
+typedef int (SendChar)(char*, void*)
+\end_layout
+
+\begin_layout Description
+char* string to be sent to caller output 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller, e.g.
+ pointer to object having sent the request
+\end_layout
+
+\begin_layout Standard
+Sending output from stdout, stderr to caller.
+ ngspice printf, fprintf, fputs, fputc functions are redirected to this
+ function.
+ The char* string is generated by assembling the print outputs of the above
+ mentioned functions according to the following rules: The string commences
+ with "stdout ", if directed to stdout by ngspice (with "stderr " respectively);
+ all tokens are assembled in sequence, taking the printf format specifiers
+ into account, until '
+\backslash
+n' is hit.
+ If 'set addescape' is given in .spiceinit, the escape character 
+\backslash
+ is added to any character from $[]
+\backslash
+" found in the string.
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (SendStat)(char*, void*)
+\end_layout
+
+\begin_layout Description
+char* simulation status and value (in percent) to be sent to caller 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+sending simulation status to caller, e.g.
+ the string 'tran 34.5%'.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:typedef-int-(ControlledExit)(int"
+
+\end_inset
+
+typedef int (ControlledExit)(int, bool, bool, void*)
+\end_layout
+
+\begin_layout Description
+int exit status 
+\end_layout
+
+\begin_layout Description
+bool if true: immediate unloading dll, if false: just set flag, unload is
+ done when function has returned 
+\end_layout
+
+\begin_layout Description
+bool if true: exit upon 'quit', if false: exit due to ngspice.dll error 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+asking for a reaction after controlled exit.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:typedef-int-(SendData)(pvecvalue"
+
+\end_inset
+
+typedef int (SendData)(pvecvaluesall, int, void*
+\end_layout
+
+\begin_layout Description
+vecvaluesall* pointer to array of structs containing actual values from
+ all vectors 
+\end_layout
+
+\begin_layout Description
+int number of structs (one per vector) 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+send back actual vector data.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:typedef-int-(SendInitData)(pveci"
+
+\end_inset
+
+typedef int (SendInitData)(pvecinfoall, void*)
+\end_layout
+
+\begin_layout Description
+vecinfoall* pointer to array of structs containing data from all vectors
+ right after initialization 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+send back initialization vector data.
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (BGThreadRunning)(bool, void*)
+\end_layout
+
+\begin_layout Description
+bool true if background thread is running 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+indicate if background thread is running
+\end_layout
+
+\begin_layout Section
+General remarks on using the API
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Loading-a-netlist"
+
+\end_inset
+
+Loading a netlist
+\end_layout
+
+\begin_layout Standard
+Basically the input to shared ngspice is the same as if you would start
+ a ngspice batch job, e.g.
+ you enter a netlist and the simulation command (any .dot command like .tran),
+ as well as suitable options.
+ As an alternative, only the netlist has to be entered, then you may use
+ any interactive command as listed in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+ (except for the plot command).
+ The 
+\begin_inset Quotes eld
+\end_inset
+
+typical usage
+\begin_inset Quotes erd
+\end_inset
+
+ examples given below are excerpted from a caller written in C.
+\end_layout
+
+\begin_layout Subsubsection
+Loading from file
+\end_layout
+
+\begin_layout Standard
+As with interactive ngspice, you may use the ngspice internal command 
+\family sans
+source
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Source:-Read-a"
+
+\end_inset
+
+) to load a complete netlist from a file.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Typical usage:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngSpice_Command("source ../examples/adder_mos.cir");
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+Loading line by line
+\end_layout
+
+\begin_layout Standard
+As with interactive ngspice, you may use the ngspice internal command 
+\family sans
+circbyline
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Circbyline*:-Enter-a"
+
+\end_inset
+
+) to send a netlist line by line to the ngspice circuit parser.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Typical usage:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngSpice_Command("circbyline fail test");
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("circbyline V1 1 0 1");
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("circbyline R1 1 0 1");
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("circbyline .dc V1 0 1 0.1");
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("circbyline .end");
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The first line is a title line, which will be ignored during circuit parsing.
+ As soon as the line 
+\begin_inset Quotes eld
+\end_inset
+
+.end
+\begin_inset Quotes erd
+\end_inset
+
+ has been sent to ngspice, circuit parsing commences.
+\end_layout
+
+\begin_layout Subsubsection
+Loading as a string array
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Typical usage:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+circarray = (char**)malloc(sizeof(char*) * 7);
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[0] = strdup("test array");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[1] = strdup("V1 1 0 1");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[2] = strdup("R1 1 2 1");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[3] = strdup("C1 2 0 1 ic=0");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[4] = strdup(".tran 10u 3 uic");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[5] = strdup(".end");
+\end_layout
+
+\begin_layout Plain Layout
+
+circarray[6] = NULL;
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Circ(circarray);
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+An array of char pointers is malloc'd, each netlist line is then copied
+ to the array.
+ 
+\family sans
+strdup
+\family default
+ will care for the memory allocation.
+ The first entry to the array is a title line, the last entry has to contain
+ NULL.
+ 
+\family sans
+ngSpice_Circ(circarray);
+\family default
+ sends the array to ngspice, where circuit parsing is started immediately.
+ Don't forget to free the array after sending it, to avoid a memory leak.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Running-the-simulation"
+
+\end_inset
+
+Running the simulation
+\end_layout
+
+\begin_layout Standard
+The following commands are used to start the simulator in its own thread,
+ halt the simulation and resume it again.
+ The extra (background) thread enables the caller to continue with other
+ tasks in the main thread, e.g.
+ watching its own event loop.
+ Of course you have to take care that the caller will not exit before ngspice
+ is finished, otherwise you immediately will loose all data.
+ After having halted the simulator by suspending the background thread,
+ you may assess data, change ngspice parameters, or read output data using
+ the caller's main thread, before you resume simulation using a background
+ thread again.
+ While the background thread is running, ngspice will reject any other command
+ sent by ngSpice_Command.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Typical usage:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngSpice_Command("bg_run");
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("bg_halt");
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("bg_resume");
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Basically you may send the commands 'run' or 'resume', starting ngspice
+ within the main thread.
+ The caller then has to wait until ngspice returns from simulation.
+ A command 'halt' is not available then.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Accessing-data"
+
+\end_inset
+
+Accessing data
+\end_layout
+
+\begin_layout Subsubsection
+Synchronous access
+\end_layout
+
+\begin_layout Standard
+The callback functions 
+\series bold
+SendInitData
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(SendInitData)(pveci"
+
+\end_inset
+
+) and 
+\series bold
+SendData
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(SendData)(pvecvalue"
+
+\end_inset
+
+) allow access to simulator output data synchronized with the simulation
+ progress.
+\end_layout
+
+\begin_layout Standard
+Each time a new plot is generated during simulation, e.g.
+ when a sequence of op, ac and tran is used or commands like linearize or
+ fft are invked, the callback 
+\series bold
+SendInitData
+\series default
+ is called by ngspice.
+ Immediately after setting up the vector structure of the new plot, the
+ function is called once.
+ Its parameter is a pointer to the struture vecinfoall (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:structs-and-types"
+
+\end_inset
+
+), which contains an array of structures vecinfo, one for each vector in
+ the actual plot.
+ You may simply use vecname to get the name of any vector.
+ This time the vectors are still empty, but pointers to the vector structure
+ are available.
+ 
+\end_layout
+
+\begin_layout Standard
+Each time a new data point (e.g.
+ time value and simulation output value(s)) is added to the vector structure
+ of the current plot, the function 
+\series bold
+SendData
+\series default
+ is called by ngspice.
+ This allows you to immediately access the simulation output synchronized
+ with the simulation time, e.g.
+ to interface it to a runtime plot or to use it for some controlled simulation
+ by stopping the simulation based on a condition, altering parameters and
+ resume the simulation.
+ 
+\series bold
+SendData
+\series default
+ returns a structure vecvaluesall as parameter, which contains an array
+ of structures vecvalues, one for each vector.
+\end_layout
+
+\begin_layout Standard
+Some code to demonstrate the callback function usage is referenced below
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Example-applications"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Subsubsection
+Asynchronous access
+\end_layout
+
+\begin_layout Standard
+During simulation, while the backgrund thread is running, or after it is
+ finished, you may use the functions 
+\series bold
+ngSpice_CurPlot
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:char*-ngSpice_CurPlot(void)"
+
+\end_inset
+
+), 
+\series bold
+ngSpice_AllPlots
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:char**-ngSpice_AllPlots(void)"
+
+\end_inset
+
+), 
+\series bold
+ngSpice_AllVecs
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:char**-ngSpice_AllVecs(char*)"
+
+\end_inset
+
+) to retrieve information about vectors available, and function 
+\series bold
+ngGet_Vec_Info
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:pvector_info-ngGet_Vec_Info(char"
+
+\end_inset
+
+) to obtain data from a vector and its corresponding scale vector.
+ The timing of the caller and the simulation progress are independent from
+ each other and not synchronized.
+\end_layout
+
+\begin_layout Standard
+Again some code to demonstrate the callback function usage is referenced
+ below (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Example-applications"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Subsection
+Altering model or device parameters
+\end_layout
+
+\begin_layout Standard
+After halting ngspice by stopping the background thread (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Running-the-simulation"
+
+\end_inset
+
+), nearly all ngspice commands are available.
+ Especially 
+\series bold
+alter
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Alter*:-Change-a"
+
+\end_inset
+
+) and 
+\series bold
+altermod
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Altermod*:-Change-a"
+
+\end_inset
+
+) may be used to change device or model parameters.
+ After the modification, the simulation may be resumed immediately.
+ Changes to a circuit netlist, however, are not possible.
+ You would need to load a complete new netlist (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Loading-a-netlist"
+
+\end_inset
+
+) and restart the simulation from the beginning.
+\end_layout
+
+\begin_layout Subsection
+Output
+\end_layout
+
+\begin_layout Standard
+After the simulation is finished, use the ngspice commands 
+\series bold
+write
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Write:-Write-data"
+
+\end_inset
+
+) or 
+\series bold
+wrdata
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Wrdata:-Write-data"
+
+\end_inset
+
+) to output data to a file as usual, use the 
+\series bold
+print
+\series default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Print:-Print-values"
+
+\end_inset
+
+) to retrieve data via callback 
+\series bold
+SendChar
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(SendChar)(char*,"
+
+\end_inset
+
+), or refer to acessing the data as described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Accessing-data"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Typical usage:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngSpice_Command("write testout.raw V(2)");
+\end_layout
+
+\begin_layout Plain Layout
+
+ngSpice_Command("print V(2)");
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Error handling
+\end_layout
+
+\begin_layout Standard
+There are several occaisons where standard ngspice suffers from an error,
+ cannot recover internally and then exits.
+ If this is happening to the shared module this would mean that the parent
+ application, the caller, is also forced to exit.
+ Therefore (if not suffering form a seg fault) ngspice.dll will call the
+ function 'controlled_exit' as usual, this now calls the callback function
+ 'ControlledExit' (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(ControlledExit)(int"
+
+\end_inset
+
+), which hands over the wish for exiting to the caller.
+ The caller now has the task to handle the exit code for ngspice.
+\end_layout
+
+\begin_layout Standard
+If ngspice has been linked at runtime by dlopen/LoadLibrary (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Linking-at-runtime"
+
+\end_inset
+
+), the callback may close all threads, and then detach ngspice.dll by invoking
+ dlclose/FreeLibrary.
+ The caller may then restart ngspice by another loading and initialization
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+If ngspice is included during linking the caller (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Linking-during-creating"
+
+\end_inset
+
+), there is not yet a good and general solution to error handling, if the
+ error is non-recoverable from inside ngspice.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Example-applications"
+
+\end_inset
+
+Example applications
+\end_layout
+
+\begin_layout Standard
+Three executables (coming with source code) serve as examples for controlling
+ ngspice.
+ These are not meant to be "productive" programs, but just give some commented
+ example usages of the interface.
+\end_layout
+
+\begin_layout Standard
+ng_start.exe is a MS Windows application loading ngspice.dll dynamically.
+ All functions and callbacks of the interface are assessed.
+ The source code, generated with Turbo Delphi 2006, may be found 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://ngspice.sourceforge.net/ngspice-shared-lib/ng_dll_src_delphi.7z"
+
+\end_inset
+
+, the binaries compiled for 32 Bit are 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice-sh_bin_win32.7z"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Two console applications, compilable with LINUX, CYGWIN, MINGW or MS Visual
+ Studio, are available 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice_cb.7z"
+
+\end_inset
+
+, demonstrating either linking upon start-up or loading shared ngspice dynamical
+ly at runtime.
+ A simple feedback loop is shown in tests 3 and 4, where a device parameter
+ is changed upon having an output vector value crossing a limit.
 \end_layout
 
 \begin_layout Chapter
@@ -132566,1663 +134449,6 @@ GPL-Compatible Free Software Licenses
  Therefore the linking restrictions to readline, which have existed with
  the old BSD license, are no longer in effect.
  
-\end_layout
-
-\begin_layout Chapter
-ngspice as shared library or dynamic link library
-\end_layout
-
-\begin_layout Standard
-ngspice may be compiled as a shared library.
- This allows adding ngspice to an application which then gains control over
- the simulator.
- The shared module offers an interface which exports functions controlling
- the simulator and callback functions for feedback.
-\end_layout
-
-\begin_layout Standard
-So you may send an input "file" with a netlist to ngspice, start the simulation
- in a separate thread, read back simulation data at each time point, stop
- the simulator depending on some condition, alter device or model parameters
- and then resume the simulation.
-\end_layout
-
-\begin_layout Standard
-Shared ngspice does not have any user interface.
- The calling process is responsible for this.
- It may offer a graphical user interface, add plotting capability or any
- other interactive element.
- You may develop and optimize these user interface elements without a need
- to alter the ngspice source code itself, using a console application or
- GUIs like gtk, Delphi, Qt or others.
-\end_layout
-
-\begin_layout Section
-Compile options
-\end_layout
-
-\begin_layout Subsection
-How to get the sources
-\end_layout
-
-\begin_layout Standard
-Currently (as of ngspice-25 being the actual release), you will have to
- use the direct loading of the sources from the git repository (see chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Install-from-Git"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Subsection
-LINUX, MINGW, CYGWIN
-\end_layout
-
-\begin_layout Standard
-Compilation is done as described in chapts.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Ngspice-Installation-under"
-
-\end_inset
-
- or
-\family typewriter
-\series bold
- 
-\family default
-\series default
-
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:How-to-make"
-
-\end_inset
-
-
-\family typewriter
-\series bold
-.
-
-\family default
-\series default
- Use the configure option
-\family typewriter
-\series bold
- --with-ngshared
-\family default
-\series default
- instead of 
-\family typewriter
-\series bold
---with-x
-\family default
-\series default
- or 
-\family typewriter
-\series bold
---with-wingui
-\family default
-\series default
-.
-\end_layout
-
-\begin_layout Standard
-Other operation systems (Mac OS, BSD, ...) have not been tested so far.
- Your input is welcome!
-\end_layout
-
-\begin_layout Subsection
-MS Visual Studio
-\end_layout
-
-\begin_layout Standard
-Compilation is similar to what has been described in chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:make-ngspice-with"
-
-\end_inset
-
-.
- There is however a dedicated project file coming with the source code to
- generate ngspice.dll.
- Go to the directory 
-\family typewriter
-\series bold
-visualc-shared
-\family default
-\series default
- and start the project with double clicking on 
-\family typewriter
-\series bold
-sharedspice.sln
-\family default
-\series default
-.
-\end_layout
-
-\begin_layout Section
-Linking shared ngspice to a calling application
-\end_layout
-
-\begin_layout Standard
-Basically there are two methods (as with all *.so, *.dll libraries).
- The caller may link to a (small) library file during compiling/linking,
- and then immediately search for the shared library upon being started.
- It is also possible to dynamically link to the ngspice shared library at
- runtime using the dlopen/LoadLibrary mechanisms.
-\end_layout
-
-\begin_layout Subsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:Linking-during-creating"
-
-\end_inset
-
-Linking during creating the caller
-\end_layout
-
-\begin_layout Standard
-While creating the ngspice shared lib, not only the *.so (*.dll) file is created,
- but also a small library file, which just includes references to the exported
- symbols.
- Depending on the OS, these may be called libngspice.dll.a, ngspice.lib.
- Linux and MINGW also allow linking to the shared object itself.
- The shared object is not included into the executable component but is
- tied to the execution.
- 
-\end_layout
-
-\begin_layout Subsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:Linking-at-runtime"
-
-\end_inset
-
-Loading at runtime
-\end_layout
-
-\begin_layout Standard
-dlopen (LINUX) or LoadLibrary (MS Windows) will load libngspice.so or ngspice.dll
- into the address space of the caller at runtime.
- The functions return a handle which may be used to acquire the pointers
- to the functions exported by libngspice.so.
- Detaching ngspice at runtime is equally possible (using dlclose/FreeLibrary),
- after the background thread has been stopped and all callbacks have returned.
-\end_layout
-
-\begin_layout Section
-Shared ngspice API
-\end_layout
-
-\begin_layout Standard
-The sources for the ngspice shared library API are contained in a single
- c file (sharedspice.c) and a corresponding header file sharedspice.h.
- The type and function declarations are contained in sharedspice.h, which
- may be directly added to the calling application, if written in C or C++.
-\end_layout
-
-\begin_layout Subsection
-structs and types defined for transporting data
-\end_layout
-
-\begin_layout Standard
-pvector_info is returned by the exported function ngGet_Vec_Info (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:pvector_info-ngGet_Vec_Info(char"
-
-\end_inset
-
-).
- Adressess of the vector name, type, real or complex data are transferred
- and may be read asynchronously during or after the simulation.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-vector_info
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-typedef struct vector_info {
-\end_layout
-
-\begin_layout Plain Layout
-
-    char *v_name;           /* Same as so_vname.
- */
-\end_layout
-
-\begin_layout Plain Layout
-
-    int v_type;             /* Same as so_vtype.
- */
-\end_layout
-
-\begin_layout Plain Layout
-
-    short v_flags;          /* Flags (a combination of VF_*).
- */
-\end_layout
-
-\begin_layout Plain Layout
-
-    double *v_realdata;     /* Real data.
- */
-\end_layout
-
-\begin_layout Plain Layout
-
-    ngcomplex_t *v_compdata;/* Complex data.
- */
-\end_layout
-
-\begin_layout Plain Layout
-
-    int v_length;           /* Length of the vector.
- */
-\end_layout
-
-\begin_layout Plain Layout
-
-} vector_info, *pvector_info;
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The next two structures are used by the callback function SendInitData (see
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:typedef-int-(SendInitData)(pveci"
-
-\end_inset
-
-).
- Each time a new plot is generated during simulation, e.g.
- when a sequence of op, ac and tran is used or commands like linearize or
- fft are invked, the function is called once by ngspice.
- Among its parameters you find a pointer to a struct vecinfoall, which includes
- an array of vecinfo, one for each vector.
- Pointers to the struct dvec, containing the vector, are included.
- This struct is declared in header file src/include/ngspice/dvec.h.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-vecinfo
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-typedef struct vecinfo
-\end_layout
-
-\begin_layout Plain Layout
-
-{
-\end_layout
-
-\begin_layout Plain Layout
-
-    int number;       /* number of vector, as postion in the 
-\end_layout
-
-\begin_layout Plain Layout
-
-                         linked list of vectors, starts with 0 */
-\end_layout
-
-\begin_layout Plain Layout
-
-    char *vecname;    /* name of the actual vector */
-\end_layout
-
-\begin_layout Plain Layout
-
-    bool is_real;     /* TRUE if the actual vector has real data */
-\end_layout
-
-\begin_layout Plain Layout
-
-    void *pdvec;      /* a void pointer to struct dvec *d, the 
-\end_layout
-
-\begin_layout Plain Layout
-
-                         actual vector */
-\end_layout
-
-\begin_layout Plain Layout
-
-    void *pdvecscale; /* a void pointer to struct dvec *ds, 
-\end_layout
-
-\begin_layout Plain Layout
-
-                         the scale vector */
-\end_layout
-
-\begin_layout Plain Layout
-
-} vecinfo, *pvecinfo;
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-vecinfoall
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-typedef struct vecinfoall
-\end_layout
-
-\begin_layout Plain Layout
-
-{
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* the plot */
-\end_layout
-
-\begin_layout Plain Layout
-
-    char *name;
-\end_layout
-
-\begin_layout Plain Layout
-
-    char *title;
-\end_layout
-
-\begin_layout Plain Layout
-
-    char *date;
-\end_layout
-
-\begin_layout Plain Layout
-
-    char *type;
-\end_layout
-
-\begin_layout Plain Layout
-
-    int veccount;
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-    /* the data as an array of vecinfo with 
-\end_layout
-
-\begin_layout Plain Layout
-
-       length equal to the number of vectors 
-\end_layout
-
-\begin_layout Plain Layout
-
-       in the plot */
-\end_layout
-
-\begin_layout Plain Layout
-
-    pvecinfo *vecs; 
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-} vecinfoall, *pvecinfoall;
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The next two structures are used by the callback function SendData (see
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:typedef-int-(SendData)(pvecvalue"
-
-\end_inset
-
-).
- Each time a new data point (e.g.
- time value and simulation output value(s)) is added to the vector structure
- of the current plot, the function 
-\series bold
-SendData
-\series default
- is called by ngspice, among its parameters the actual pointer pvecvaluesall,
- which contains an array of pointers to pvecvalues, one for each vector.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-vecvalues
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-typedef struct vecvalues {
-\end_layout
-
-\begin_layout Plain Layout
-
-    char* name;      /* name of a specific vector */
-\end_layout
-
-\begin_layout Plain Layout
-
-    double creal;    /* actual data value */
-\end_layout
-
-\begin_layout Plain Layout
-
-    double cimag;    /* actual data value */
-\end_layout
-
-\begin_layout Plain Layout
-
-    bool is_scale;   /* if 'name' is the scale vector */
-\end_layout
-
-\begin_layout Plain Layout
-
-    bool is_complex; /* if the data are complex numbers */
-\end_layout
-
-\begin_layout Plain Layout
-
-} vecvalues, *pvecvalues;
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Pointer vecvaluesall to be found as parameter to callback function 
-\series bold
-SendData.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-vecvaluesall
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-typedef struct vecvaluesall {
-\end_layout
-
-\begin_layout Plain Layout
-
-    int veccount;      /* number of vectors in plot */
-\end_layout
-
-\begin_layout Plain Layout
-
-    int vecindex;      /* index of actual set of vectors, i.e.
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-                          the number of accepted data points */
-\end_layout
-
-\begin_layout Plain Layout
-
-    pvecvalues *vecsa; /* values of actual set of vectors, 
-\end_layout
-
-\begin_layout Plain Layout
-
-                          indexed from 0 to veccount - 1 */
-\end_layout
-
-\begin_layout Plain Layout
-
-} vecvaluesall, *pvecvaluesall;
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsection
-Exported functions
-\end_layout
-
-\begin_layout Standard
-The functions listed in this chapter are the (only) symbols exported by
- the shared library.
-\end_layout
-
-\begin_layout Subsubsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:int-ngSpice_Init(SendChar*,-Send"
-
-\end_inset
-
-int ngSpice_Init(SendChar*, SendStat*, ControlledExit*, SendData*, SendInitData*
-, BGThreadRunning*, void) 
-\end_layout
-
-\begin_layout Standard
-After caller has loaded ngspice.dll, the simulator has to be initialized
- by calling ngSpice_Init(...).
- Address pointers of several callback functions (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Callback-functions"
-
-\end_inset
-
-), which are to be defined in the caller, are sent to ngspice.dll.
- The int return value is not used.
-\end_layout
-
-\begin_layout Paragraph
-Pointers to callback functions (details see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Callback-functions"
-
-\end_inset
-
-):
-\end_layout
-
-\begin_layout Description
-SendChar* callback function for reading printf, fprintf, fputs (NULL allowed)
-\end_layout
-
-\begin_layout Description
-SendStat* callback function for reading status string and percent value
- (NULL allowed) 
-\end_layout
-
-\begin_layout Description
-ControlledExit* callback function for transferring a flag to caller, generated
- by ngspice upon a call to function controlled_exit.
- May be used by caller to detach ngspice.dll, if dynamically loaded or to
- try any other recovery method, or to exit.
- (required)
-\end_layout
-
-\begin_layout Description
-SendData* callback function for sending an array of structs containing data
- values of all vectors in the current plot (simulation output) (NULL allowed)
-\end_layout
-
-\begin_layout Description
-SendInitData* callback function for sending an array of structs containing
- info on all vectors in the current plot (immediately before simulation
- starts) (NULL allowed)
-\end_layout
-
-\begin_layout Description
-BGThreadRunning* callback function for sending a boolean signal (true if
- thread is running) (NULL allowed)
-\end_layout
-
-\begin_layout Standard
-The void pointer may contain the object address of the calling function
- ('self' or 'this' pointer), so that the answer may be directed to a calling
- object.
- Callback functions are to be defined in the global section of the caller.
-\end_layout
-
-\begin_layout Subsubsection
-int ngSpice_Command(char*) 
-\end_layout
-
-\begin_layout Standard
-Send a valid command (see the control or interactive commands) from caller
- to ngspice.dll.
- Will be executed immediately (as if in interactive mode).
- Some commands are rejected (e.g.
- 'plot', because there is no graphics interface).
- Command 'quit' will remove internal data, and then send a notice to caller
- via ngexit().
- The function returns a '1' upon error, otherwise '0'.
-\end_layout
-
-\begin_layout Subsubsection
-bool ngSpice_running (void)
-\end_layout
-
-\begin_layout Standard
-Checks if ngspice is running in its background thread (returning 'true').
-\end_layout
-
-\begin_layout Subsubsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:pvector_info-ngGet_Vec_Info(char"
-
-\end_inset
-
-pvector_info ngGet_Vec_Info(char*) 
-\end_layout
-
-\begin_layout Standard
-uses the name of a vector (may be in the form 'vectorname' or <plotname>.vectorna
-me) as parameter and returns a pointer to a vector_info struct.
- The caller may then directly assess the vector data (but better should
- not modify them).
-\end_layout
-
-\begin_layout Subsubsection
-int ngSpice_Circ(char**) 
-\end_layout
-
-\begin_layout Standard
-sends an array of null-terminated char* to ngspice.dll.
- Each char* contains a single line of a circuit (Each line is like it is
- found in an input file *.sp.).
- The last entry to char** has to be NULL.
- Upon receiving the array, ngspice.dll will immediately parse the input and
- set up the circuit structure (as if received the circuit was received from
- a file by the 'source' command).
- The function returns a '1' upon error, otherwise '0'.
-\end_layout
-
-\begin_layout Subsubsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:char*-ngSpice_CurPlot(void)"
-
-\end_inset
-
-char* ngSpice_CurPlot(void)
-\end_layout
-
-\begin_layout Standard
-returns to the caller a pointer to the name of the current plot.
- For a definition of the term 'plot' see chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Plots"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Subsubsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:char**-ngSpice_AllPlots(void)"
-
-\end_inset
-
-char** ngSpice_AllPlots(void) 
-\end_layout
-
-\begin_layout Standard
-returns to the caller a pointer to an array of all plots (listed by their
- typename).
-\end_layout
-
-\begin_layout Subsubsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:char**-ngSpice_AllVecs(char*)"
-
-\end_inset
-
-char** ngSpice_AllVecs(char*)
-\end_layout
-
-\begin_layout Standard
-returns to the caller a pointer to an array of all vector names in the plot
- named by the string in the argument.
-\end_layout
-
-\begin_layout Subsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:Callback-functions"
-
-\end_inset
-
-Callback functions
-\end_layout
-
-\begin_layout Standard
-Callback functions are a means to return data from ngspice to the caller.
- These functions are defined as global functions in the caller, so to be
- reachable by the C-coded ngspice.
- They are declared according to the typedefs given below.
- ngspice receives their addresses from the caller upon initialization with
- the ngSpice_Init(...) function (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:int-ngSpice_Init(SendChar*,-Send"
-
-\end_inset
-
-).
- If the caller will not make use of a callback, it may send NULL instead
- of the address (except for ControlledExit, which is always required).
-\end_layout
-
-\begin_layout Standard
-If ngspice is run in the background thread (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Running-the-simulation"
-
-\end_inset
-
-), the callback functions (defined in the caller) also are called from within
- that thread.
- One has to be carefully judging how this behavior might influence the caller,
- where now you have the primary and the background thread running in parallel.
- 
-\end_layout
-
-\begin_layout Subsubsection
-typedef int (SendChar)(char*, void*)
-\end_layout
-
-\begin_layout Description
-char* string to be sent to caller output 
-\end_layout
-
-\begin_layout Description
-void* return pointer received from caller, e.g.
- pointer to object having sent the request
-\end_layout
-
-\begin_layout Standard
-Sending output from stdout, stderr to caller.
- ngspice printf, fprintf, fputs, fputc functions are redirected to this
- function.
- The char* string is generated by assembling the print outputs of the above
- mentioned functions according to the following rules: The string commences
- with "stdout ", if directed to stdout by ngspice (with "stderr " respectively);
- all tokens are assembled in sequence, taking the printf format specifiers
- into account, until '
-\backslash
-n' is hit.
- If 'set addescape' is given in .spiceinit, the escape character 
-\backslash
- is added to any character from $[]
-\backslash
-" found in the string.
-\end_layout
-
-\begin_layout Subsubsection
-typedef int (SendStat)(char*, void*)
-\end_layout
-
-\begin_layout Description
-char* simulation status and value (in percent) to be sent to caller 
-\end_layout
-
-\begin_layout Description
-void* return pointer received from caller
-\end_layout
-
-\begin_layout Standard
-sending simulation status to caller, e.g.
- the string 'tran 34.5%'.
-\end_layout
-
-\begin_layout Subsubsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:typedef-int-(ControlledExit)(int"
-
-\end_inset
-
-typedef int (ControlledExit)(int, bool, bool, void*)
-\end_layout
-
-\begin_layout Description
-int exit status 
-\end_layout
-
-\begin_layout Description
-bool if true: immediate unloading dll, if false: just set flag, unload is
- done when function has returned 
-\end_layout
-
-\begin_layout Description
-bool if true: exit upon 'quit', if false: exit due to ngspice.dll error 
-\end_layout
-
-\begin_layout Description
-void* return pointer received from caller
-\end_layout
-
-\begin_layout Standard
-asking for a reaction after controlled exit.
-\end_layout
-
-\begin_layout Subsubsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:typedef-int-(SendData)(pvecvalue"
-
-\end_inset
-
-typedef int (SendData)(pvecvaluesall, int, void*
-\end_layout
-
-\begin_layout Description
-vecvaluesall* pointer to array of structs containing actual values from
- all vectors 
-\end_layout
-
-\begin_layout Description
-int number of structs (one per vector) 
-\end_layout
-
-\begin_layout Description
-void* return pointer received from caller
-\end_layout
-
-\begin_layout Standard
-send back actual vector data.
-\end_layout
-
-\begin_layout Subsubsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:typedef-int-(SendInitData)(pveci"
-
-\end_inset
-
-typedef int (SendInitData)(pvecinfoall, void*)
-\end_layout
-
-\begin_layout Description
-vecinfoall* pointer to array of structs containing data from all vectors
- right after initialization 
-\end_layout
-
-\begin_layout Description
-void* return pointer received from caller
-\end_layout
-
-\begin_layout Standard
-send back initialization vector data.
-\end_layout
-
-\begin_layout Subsubsection
-typedef int (BGThreadRunning)(bool, void*)
-\end_layout
-
-\begin_layout Description
-bool true if background thread is running 
-\end_layout
-
-\begin_layout Description
-void* return pointer received from caller
-\end_layout
-
-\begin_layout Standard
-indicate if background thread is running
-\end_layout
-
-\begin_layout Section
-General remarks on using the API
-\end_layout
-
-\begin_layout Subsection
-Loading a netlist
-\end_layout
-
-\begin_layout Standard
-Basically the input to shared ngspice is the same as if you would start
- a ngspice batch job, e.g.
- you enter a netlist and the simulation command (any .dot command like .tran),
- as well as suitable options.
- As an alternative, only the netlist has to be entered, then you may use
- any interactive command as listed in chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Commands"
-
-\end_inset
-
- (except for the plot command).
- The 
-\begin_inset Quotes eld
-\end_inset
-
-typical usage
-\begin_inset Quotes erd
-\end_inset
-
- examples given below are excerpted from a caller written in C.
-\end_layout
-
-\begin_layout Subsubsection
-Loading from file
-\end_layout
-
-\begin_layout Standard
-As with interactive ngspice, you may use the ngspice internal command 
-\family sans
-source
-\family default
- (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Source:-Read-a"
-
-\end_inset
-
-) to load a complete netlist from a file.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-Typical usage:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-ngSpice_Command("source ../examples/adder_mos.cir");
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Subsubsection
-Loading line by line
-\end_layout
-
-\begin_layout Standard
-As with interactive ngspice, you may use the ngspice internal command 
-\family sans
-circbyline
-\family default
- (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Circbyline*:-Enter-a"
-
-\end_inset
-
-) to send a netlist line by line to the ngspice circuit parser.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-Typical usage:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-ngSpice_Command("circbyline fail test");
-\end_layout
-
-\begin_layout Plain Layout
-
-ngSpice_Command("circbyline V1 1 0 1");
-\end_layout
-
-\begin_layout Plain Layout
-
-ngSpice_Command("circbyline R1 1 0 1");
-\end_layout
-
-\begin_layout Plain Layout
-
-ngSpice_Command("circbyline .dc V1 0 1 0.1");
-\end_layout
-
-\begin_layout Plain Layout
-
-ngSpice_Command("circbyline .end");
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The first line is a title line, which will be ignored during circuit parsing.
- As soon as the line 
-\begin_inset Quotes eld
-\end_inset
-
-.end
-\begin_inset Quotes erd
-\end_inset
-
- has been sent to ngspice, circuit parsing commences.
-\end_layout
-
-\begin_layout Subsubsection
-Loading as a string array
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-Typical usage:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-circarray = (char**)malloc(sizeof(char*) * 7);
-\end_layout
-
-\begin_layout Plain Layout
-
-circarray[0] = strdup("test array");
-\end_layout
-
-\begin_layout Plain Layout
-
-circarray[1] = strdup("V1 1 0 1");
-\end_layout
-
-\begin_layout Plain Layout
-
-circarray[2] = strdup("R1 1 2 1");
-\end_layout
-
-\begin_layout Plain Layout
-
-circarray[3] = strdup("C1 2 0 1 ic=0");
-\end_layout
-
-\begin_layout Plain Layout
-
-circarray[4] = strdup(".tran 10u 3 uic");
-\end_layout
-
-\begin_layout Plain Layout
-
-circarray[5] = strdup(".end");
-\end_layout
-
-\begin_layout Plain Layout
-
-circarray[6] = NULL;
-\end_layout
-
-\begin_layout Plain Layout
-
-ngSpice_Circ(circarray);
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-An array of char pointers is malloc'd, each netlist line is then copied
- to the array.
- 
-\family sans
-strdup
-\family default
- will care for the memory allocation.
- The first entry to the array is a title line, the last entry has to contain
- NULL.
- 
-\family sans
-ngSpice_Circ(circarray);
-\family default
- sends the array to ngspice, where circuit parsing is started immediately.
- Don't forget to free the array after sending it, to avoid a memory leak.
-\end_layout
-
-\begin_layout Subsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:Running-the-simulation"
-
-\end_inset
-
-Running the simulation
-\end_layout
-
-\begin_layout Standard
-The following commands are used to start the simulator in its own thread,
- halt the simulation and resume it again.
- The extra (background) thread enables the caller to continue with other
- tasks in the main thread, e.g.
- watching its own event loop.
- Of course you have to take care that the caller will not exit before ngspice
- is finished, otherwise you immediately will loose all data.
- After having halted the simulator by suspending the background thread,
- you may assess data, change ngspice parameters, or read output data using
- the caller's main thread, before you resume simulation using a background
- thread again.
- While the background thread is running, ngspice will reject any other command
- sent by ngSpice_Command.
- 
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-status open
-
-\begin_layout Plain Layout
-Typical usage:
-\end_layout
-
-\begin_layout Plain Layout
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-ngSpice_Command("bg_run");
-\end_layout
-
-\begin_layout Plain Layout
-
-...
-\end_layout
-
-\begin_layout Plain Layout
-
-ngSpice_Command("bg_halt");
-\end_layout
-
-\begin_layout Plain Layout
-
-...
-\end_layout
-
-\begin_layout Plain Layout
-
-ngSpice_Command("bg_resume");
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-Basically you may send the commands 'run' or 'resume', starting ngspice
- within the main thread.
- The caller then has to wait until ngspice returns from simulation.
- A command 'halt' is not available then.
-\end_layout
-
-\begin_layout Subsection
-Accessing data
-\end_layout
-
-\begin_layout Subsubsection
-Synchronous access
-\end_layout
-
-\begin_layout Standard
-The callback functions 
-\series bold
-SendInitData
-\series default
- (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:typedef-int-(SendInitData)(pveci"
-
-\end_inset
-
-) and 
-\series bold
-SendData
-\series default
- (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:typedef-int-(SendData)(pvecvalue"
-
-\end_inset
-
-) allow access to simulator output data synchronized with the simulation
- progress.
-\end_layout
-
-\begin_layout Standard
-Each time a new plot is generated during simulation, e.g.
- when a sequence of op, ac and tran is used or commands like linearize or
- fft are invked, the callback 
-\series bold
-SendInitData
-\series default
- is called by ngspice.
- Immediately after setting up the vector structure of the new plot, the
- function is called once.
-\end_layout
-
-\begin_layout Standard
-Each time a new data point (e.g.
- time value and simulation output value(s)) is added to the vector structure
- of the current plot, the function 
-\series bold
-SendData
-\series default
- is called by ngspice.
-\end_layout
-
-\begin_layout Subsubsection
-Asynchronous access
-\end_layout
-
-\begin_layout Standard
-During simulation, while the backgrund thread is running, or after it is
- finished, you may use the functions 
-\series bold
-ngSpice_CurPlot
-\series default
- (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:char*-ngSpice_CurPlot(void)"
-
-\end_inset
-
-), 
-\series bold
-ngSpice_AllPlots
-\series default
- (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:char**-ngSpice_AllPlots(void)"
-
-\end_inset
-
-), 
-\series bold
-ngSpice_AllVecs
-\series default
- (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:char**-ngSpice_AllVecs(char*)"
-
-\end_inset
-
-) to retrieve information about vectors available, and function 
-\series bold
-ngGet_Vec_Info
-\series default
- (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:pvector_info-ngGet_Vec_Info(char"
-
-\end_inset
-
-) to obtain data from a vector and its corresponding scale vector.
- The timing of the caller and the simulation progress are independent from
- each other and not synchronized.
-\end_layout
-
-\begin_layout Subsection
-Altering model or device parameters
-\end_layout
-
-\begin_layout Subsection
-Output
-\end_layout
-
-\begin_layout Subsection
-Error handling
-\end_layout
-
-\begin_layout Standard
-There are several occaisons where standard ngspice suffers from an error,
- cannot recover internally and then exits.
- If this is happening to the shared module this would mean that the parent
- application, the caller, is also forced to exit.
- Therefore (if not suffering form a seg fault) ngspice.dll will call the
- function 'controlled_exit' as usual, this now calls the callback function
- 'ControlledExit' (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:typedef-int-(ControlledExit)(int"
-
-\end_inset
-
-), which hands over the wish for exiting to the caller.
- The caller now has the task to handle the exit code for ngspice.
-\end_layout
-
-\begin_layout Standard
-If ngspice has been linked at runtime by dlopen/LoadLibrary (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Linking-at-runtime"
-
-\end_inset
-
-), the callback may close all threads, and then detach ngspice.dll by invoking
- dlclose/FreeLibrary.
- The caller may then restart ngspice by another loading and initialization
- (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:int-ngSpice_Init(SendChar*,-Send"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Standard
-If ngspice is included during linking the caller (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sub:Linking-during-creating"
-
-\end_inset
-
-), there is not yet a good and general solution to error handling, if the
- error is non-recoverable from inside ngspice.
-\end_layout
-
-\begin_layout Section
-Example applications
-\end_layout
-
-\begin_layout Standard
-Three executables (coming with source code) serve as examples for controlling
- ngspice.
- These are not meant to be "productive" programs, but just give some commented
- example usages of the interface.
-\end_layout
-
-\begin_layout Standard
-ng_start.exe is a MS Windows application loading ngspice.dll dynamically.
- All functions and callbacks of the interface are assessed.
- The source code, generated with Turbo Delphi 2006, may be found 
-\begin_inset CommandInset href
-LatexCommand href
-name "here"
-target "http://ngspice.sourceforge.net/ngspice-shared-lib/ng_dll_src_delphi.7z"
-
-\end_inset
-
-, the binaries compiled for 32 Bit are 
-\begin_inset CommandInset href
-LatexCommand href
-name "here"
-target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice-sh_bin_win32.7z"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Standard
-Two console applications, compilable with LINUX, CYGWIN, MINGW or MS Visual
- Studio, are available 
-\begin_inset CommandInset href
-LatexCommand href
-name "here"
-target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice_cb.7z"
-
-\end_inset
-
-, demonstrating either linking upon start-up or loading shared ngspice dynamical
-ly at runtime.
- A simple feedback loop is shown in tests 3 and 4, where a device parameter
- is changed upon having an output vector value crossing a limit.
 \end_layout
 
 \end_body
