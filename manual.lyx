@@ -91161,11 +91161,12 @@ BGThreadRunning* callback function for sending a boolean signal (true if
  thread is running) (NULL allowed)
 \end_layout
 
-\begin_layout Standard
-The void pointer may contain the object address of the calling function
- ('self' or 'this' pointer), so that the answer may be directed to a calling
- object.
- Callback functions are to be defined in the global section of the caller.
+\begin_layout Description
+void* Using the void pointer, you may send the object address of the calling
+ function ('self' or 'this' pointer) to ngspice.dll.
+ This pointer will be returned by any callback, so that the callback answer
+ may be directed to a calling object, because callback functions are to
+ be defined in the global section of the caller.
 \end_layout
 
 \begin_layout Subsubsection
@@ -91334,7 +91335,7 @@ char* string to be sent to caller output
 \end_layout
 
 \begin_layout Description
-void* return pointer received from caller, e.g.
+void* return pointer received from caller during initialization, e.g.
  pointer to object having sent the request
 \end_layout
 
@@ -91354,6 +91355,23 @@ n' is hit.
  is added to any character from $[]
 \backslash
 " found in the string.
+ 
+\end_layout
+
+\begin_layout Standard
+Each callback function has a void pointer as the last parameter.
+ This is useful in object oriented programming.
+ You may have sent the this (or self) pointer of the class object of the
+ caller to ngspice.dll during calling ngSpice_Init (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+).
+ The pointer is returned unmodified by each callback, so the callback function
+ may identify the class object which has initialized ngspice.dll.
 \end_layout
 
 \begin_layout Subsubsection
