@@ -91219,8 +91219,8 @@ sends an array of null-terminated char* to ngspice.dll.
  found in an input file *.sp.).
  The last entry to char** has to be NULL.
  Upon receiving the array, ngspice.dll will immediately parse the input and
- set up the circuit structure (as if received the circuit was received from
- a file by the 'source' command).
+ set up the circuit structure (as if the circuit is loaded from a file by
+ the 'source' command).
  The function returns a '1' upon error, otherwise '0'.
 \end_layout
 
@@ -91361,8 +91361,8 @@ n' is hit.
 \begin_layout Standard
 Each callback function has a void pointer as the last parameter.
  This is useful in object oriented programming.
- You may have sent the this (or self) pointer of the class object of the
- caller to ngspice.dll during calling ngSpice_Init (
+ You may have sent the this (or self) pointer of the caller's class object
+ to ngspice.dll during calling ngSpice_Init (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:int-ngSpice_Init(SendChar*,-Send"
