@@ -7038,6 +7038,127 @@ or
 
 \begin_layout Standard
 The result of logical operators is 1 or 0 , for True or False.
+ An example input file is shown below:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example input file with logical operators:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* Logical operators
+\end_layout
+
+\begin_layout Plain Layout
+
+.param symd = 9
+\end_layout
+
+\begin_layout Plain Layout
+
+v1or   1 0  {1 or 0}
+\end_layout
+
+\begin_layout Plain Layout
+
+v1and  2 0  {1 and 0}
+\end_layout
+
+\begin_layout Plain Layout
+
+v1not  3 0  {not(1)}
+\end_layout
+
+\begin_layout Plain Layout
+
+v1mod  4 0  {5 mod 3}
+\end_layout
+
+\begin_layout Plain Layout
+
+v1div  5 0  {5 div 3}
+\end_layout
+
+\begin_layout Plain Layout
+
+v0not  6 0  {not(0)}  
+\end_layout
+
+\begin_layout Plain Layout
+
+vdefined 7 0 {defined(symb)}
+\end_layout
+
+\begin_layout Plain Layout
+
+vdefined2 8 0 {defined(symd)}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+op
+\end_layout
+
+\begin_layout Plain Layout
+
+print allv
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -7071,7 +7192,7 @@ Notes
 \begin_inset Text
 
 \begin_layout Plain Layout
-defined
+defined(symbol)
 \end_layout
 
 \end_inset
