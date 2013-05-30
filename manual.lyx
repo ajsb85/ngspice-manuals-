@@ -18095,7 +18095,7 @@ status open
 
 \begin_layout Plain Layout
 
-GXXXXXXX N+ N- NC+ NC- VALUE
+GXXXXXXX N+ N- NC+ NC- VALUE <m=val>
 \end_layout
 
 \end_inset
@@ -18114,7 +18114,7 @@ status open
 
 \begin_layout Plain Layout
 
-G1 2 0 5 0 0.1MMHO
+G1 2 0 5 0 0.1
 \end_layout
 
 \end_inset
@@ -18166,6 +18166,11 @@ value
 \family default
 \series default
  is the transconductance (in mhos).
+ 
+\family typewriter
+m
+\family default
+ is an optional multiplier to the output current.
 \end_layout
 
 \begin_layout Subsection
@@ -18268,11 +18273,7 @@ nc-
 value
 \family default
 \series default
- is the
-\end_layout
-
-\begin_layout Standard
-voltage gain.
+ is the voltage gain.
 \end_layout
 
 \begin_layout Subsection
@@ -18310,7 +18311,7 @@ status open
 
 \begin_layout Plain Layout
 
-FXXXXXXX N+ N- VNAM VALUE
+FXXXXXXX N+ N- VNAM VALUE <m=val>
 \end_layout
 
 \end_inset
@@ -18329,7 +18330,7 @@ status open
 
 \begin_layout Plain Layout
 
-F1 13 5 VSENS 5
+F1 13 5 VSENS 5 m=2
 \end_layout
 
 \end_inset
@@ -18380,6 +18381,11 @@ value
 \family default
 \series default
  is the current gain.
+ 
+\family typewriter
+m
+\family default
+ is an optional multiplier to the output current.
 \end_layout
 
 \begin_layout Subsection
@@ -18493,10 +18499,14 @@ Polynomial Source Compatibility
 
 \begin_layout Standard
 Dependent polynomial sources available in SPICE2G6 are fully supported in
- ngspice using the XSPICE extension.
- Dependent polynomial sources are not supported in SPICE3 but were reinstated
- in XSPICE to allow existing third party models to be incorporated readily
- into XSPICE.
+ ngspice using the XSPICE extension (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-with-the"
+
+\end_inset
+
+).
  The form used to specify these sources is shown in Table 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -100192,6 +100202,12 @@ XSPICE Basics
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:ngspice-with-the"
+
+\end_inset
+
 ngspice with the XSPICE option
 \end_layout
 
