@@ -4226,7 +4226,7 @@ name "sec:Device-Models"
 
 \end_inset
 
-Device Models
+.MODEL Device Models
 \end_layout
 
 \begin_layout Standard
@@ -4737,7 +4737,7 @@ reference "cha:Model-and-Device"
 \end_layout
 
 \begin_layout Section
-Subcircuits
+.SUBCKT Subcircuits
 \end_layout
 
 \begin_layout Standard
@@ -7972,7 +7972,7 @@ name "sec:func"
 
 \end_inset
 
-.func
+.FUNC
 \end_layout
 
 \begin_layout Standard
@@ -8082,7 +8082,7 @@ name "sec:.csparam"
 
 \end_inset
 
-.csparam
+.CSPARAM
 \end_layout
 
 \begin_layout Standard
@@ -8258,7 +8258,7 @@ name "sec:.temp"
 
 \end_inset
 
-.temp
+.TEMP
 \end_layout
 
 \begin_layout Standard
@@ -8331,6 +8331,242 @@ reference "sub:General-Options"
 \end_inset
 
 ).
+\end_layout
+
+\begin_layout Section
+.IF Condition-Controlled Netlist
+\end_layout
+
+\begin_layout Standard
+A simple IF-ELSE block allows condition-controlling of the netlist.
+ 
+\family typewriter
+boolean expression
+\family default
+ is any expression according to chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+ which evaluates parameters and returns a boolean 1 or 0.
+ The netlist block in between the .if ...
+ .endif statements may contain device instances or .model cards which are
+ selected according to the logic condition.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.if(boolean expression)
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+.elseif(boolean expression)
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+.endif
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example 1:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* device instance in IF-ELSE block
+\end_layout
+
+\begin_layout Plain Layout
+
+.param ok=0 ok2=1
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+v1 1 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 1 0 2
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.if (ok && ok2)
+\end_layout
+
+\begin_layout Plain Layout
+
+R11 1 0 2
+\end_layout
+
+\begin_layout Plain Layout
+
+.else
+\end_layout
+
+\begin_layout Plain Layout
+
+R11 1 0 0.5   ; <-- selected
+\end_layout
+
+\begin_layout Plain Layout
+
+.endif
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example 2:
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* .model in IF-ELSE block
+\end_layout
+
+\begin_layout Plain Layout
+
+.param m0=0 m1=1
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+M1 1 2 3 4 N1 W=1 L=0.5
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.if(m0==1)
+\end_layout
+
+\begin_layout Plain Layout
+
+.model N1 NMOS level=49 Version=3.1
+\end_layout
+
+\begin_layout Plain Layout
+
+.elseif(m1==1)
+\end_layout
+
+\begin_layout Plain Layout
+
+.model N1 NMOS level=49 Version=3.2.4  ; <-- selected
+\end_layout
+
+\begin_layout Plain Layout
+
+.else
+\end_layout
+
+\begin_layout Plain Layout
+
+.model N1 NMOS level=49 Version=3.3.0
+\end_layout
+
+\begin_layout Plain Layout
+
+.endif
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+For now this is a very restricted version of an IF-ELSE block, so several
+ netlist components are currently 
+\series bold
+not
+\series default
+ supported within the IF-ELSE block: .SUBCKT, .INC, .LIB, .PARAM.
+ Nesting of IF-ELSE blocks is not possible.
+ Only one 
+\family typewriter
+.elseif
+\family default
+ is allowed per block.
 \end_layout
 
 \begin_layout Section
