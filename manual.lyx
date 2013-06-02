@@ -18407,6 +18407,18 @@ value
 m
 \family default
  is an optional multiplier to the output current.
+ 
+\family typewriter
+val
+\family default
+ may be a numerical value or an expression according to 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+ containing references to other parameters.
 \end_layout
 
 \begin_layout Subsection
@@ -21025,7 +21037,7 @@ status open
 
 \begin_layout Plain Layout
 
-GXXXXXXX n+ n- cur='expr'
+GXXXXXXX n+ n- cur='expr' <m=val>
 \end_layout
 
 \end_inset
@@ -21088,6 +21100,23 @@ reference "sub:Special-B-Source-Variables"
 
 ).
  
+\family typewriter
+m
+\family default
+ is an optional multiplier to the output current.
+ 
+\family typewriter
+val
+\family default
+ may be a numerical value or an expression according to 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+ containing only references to other parameters (no node voltages or branch
+ currents!), because it is evaluated before the simulation commences.
 \end_layout
 
 \begin_layout Subsection
@@ -21119,7 +21148,7 @@ status open
 
 \begin_layout Plain Layout
 
-GXXXXXXX n+ n- value='expr'
+GXXXXXXX n+ n- value='expr' <m=val>
 \end_layout
 
 \end_inset
@@ -21193,7 +21222,7 @@ status open
 
 \begin_layout Plain Layout
 
-Gxxx n1 n2 TABLE {expression} = (x0, y0) (x1, y1) (x2, y2)
+Gxxx n1 n2 TABLE {expression} = (x0, y0) (x1, y1) (x2, y2) <m=val>
 \end_layout
 
 \end_inset
@@ -21228,6 +21257,27 @@ R 11 0 1k
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+m
+\family default
+ is an optional multiplier to the output current.
+ 
+\family typewriter
+val
+\family default
+ may be a numerical value or an expression according to 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+ containing only references to other parameters (no node voltages or branch
+ currents!), because it is evaluated before the simulation commences.
 \end_layout
 
 \begin_layout Subsection
