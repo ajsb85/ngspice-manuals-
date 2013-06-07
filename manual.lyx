@@ -63928,6 +63928,12 @@ uic
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Analyses"
+
+\end_inset
+
 Analyses
 \end_layout
 
@@ -91580,9 +91586,18 @@ BGThreadRunning* callback function for sending a boolean signal (true if
 \begin_layout Description
 void* Using the void pointer, you may send the object address of the calling
  function ('self' or 'this' pointer) to ngspice.dll.
- This pointer will be returned by any callback, so that the callback answer
- may be directed to a calling object, because callback functions are to
- be defined in the global section of the caller.
+ This pointer will be returned unmodified by any callback function (see
+ the *void pointers in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Callback-functions"
+
+\end_inset
+
+).
+ Callback functions are to be defined in the global section of the caller.
+ Because they now have got the object address of the calling function, they
+ may direct their actions to the calling object.
 \end_layout
 
 \begin_layout Subsubsection
@@ -91889,6 +91904,12 @@ send back initialization vector data.
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:typedef-int-(BGThreadRunning)(bo"
+
+\end_inset
+
 typedef int (BGThreadRunning)(bool, void*)
 \end_layout
 
@@ -91921,10 +91942,43 @@ Loading a netlist
 \begin_layout Standard
 Basically the input to shared ngspice is the same as if you would start
  a ngspice batch job, e.g.
- you enter a netlist and the simulation command (any .dot command like .tran),
- as well as suitable options.
- As an alternative, only the netlist has to be entered, then you may use
- any interactive command as listed in chapt.
+ you enter a netlist and the simulation command (any .dot analysis command
+ like .tran, .op, or .dc etc.
+ as found in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Analyses"
+
+\end_inset
+
+), as well as suitable options.
+ 
+\end_layout
+
+\begin_layout Standard
+Typically you should 
+\series bold
+not
+\series default
+ include a .control section in your input file.
+ Any script described in a .control section for standard ngspice should better
+ be emulated by the caller and be sent directly to ngspice.dll.
+ Start the simulation according to chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Running-the-simulation"
+
+\end_inset
+
+ in an extra thread.
+ 
+\end_layout
+
+\begin_layout Standard
+As an alternative, only the netlist has to be entered (without analysis
+ command), then you may use any interactive command as listed in chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91933,7 +91987,10 @@ reference "sec:Commands"
 \end_inset
 
  (except for the plot command).
- The 
+\end_layout
+
+\begin_layout Standard
+The 
 \begin_inset Quotes eld
 \end_inset
 
@@ -92277,10 +92334,31 @@ ngSpice_Command("bg_resume");
 \end_layout
 
 \begin_layout Standard
-Basically you may send the commands 'run' or 'resume', starting ngspice
- within the main thread.
+Basically you may send the commands 'run' or 'resume' (no prefix bg_), starting
+ ngspice within the main thread.
  The caller then has to wait until ngspice returns from simulation.
  A command 'halt' is not available then.
+\end_layout
+
+\begin_layout Standard
+After simulation is finished (test with callback 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(BGThreadRunning)(bo"
+
+\end_inset
+
+), you may send other commands from chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+, emulating any .control script.
+ These commands are executed in the main thread, which should be o.k., because
+ execution time is typically short.
 \end_layout
 
 \begin_layout Subsection
@@ -92617,7 +92695,7 @@ reference "sub:typedef-int-(ControlledExit)(int"
 
 \end_inset
 
-), which hands over the wish for exiting to the caller.
+), which hands over the request for exiting to the caller.
  The caller now has the task to handle the exit code for ngspice.
 \end_layout
 
