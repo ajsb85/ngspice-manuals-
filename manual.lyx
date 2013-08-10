@@ -15019,7 +15019,7 @@ Any independent source can be assigned a time-dependent value for transient
  analysis.
  If a source is assigned a time-dependent value, the time-zero value is
  used for dc analysis.
- There are eight independent source functions: 
+ There are nine independent source functions: 
 \end_layout
 
 \begin_layout Itemize
@@ -15051,7 +15051,11 @@ transient noise
 \end_layout
 
 \begin_layout Itemize
-and random voltages or currents.
+random voltages or currents
+\end_layout
+
+\begin_layout Itemize
+and external data (only with ngspice shared library).
  
 \end_layout
 
@@ -18181,6 +18185,66 @@ Offset
 \end_inset
 
 
+\end_layout
+
+\begin_layout Subsection
+External voltage or current input
+\end_layout
+
+\begin_layout Standard
+General Form:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+EXTERNAL
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Examples:
+\end_layout
+
+\begin_layout Standard
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Vex 1  0 dc 0 external
+\end_layout
+
+\begin_layout Plain Layout
+
+Iex i1 i2 dc 0 external <m = xx>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Voltages or currents may be set from the calling process, if ngspice is
+ compiled as a shared library and loaded by the process.
+ See chapt 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Callback-functions-1"
+
+\end_inset
+
+ for an explanation.
 \end_layout
 
 \begin_layout Subsection
@@ -90897,6 +90961,12 @@ Shared ngspice does not have any user interface.
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Compile-options"
+
+\end_inset
+
 Compile options
 \end_layout
 
@@ -91648,6 +91718,23 @@ reference "sub:Callback-functions"
 \end_layout
 
 \begin_layout Subsubsection
+int ngSpice_Init_Sync(GetVSRCData* , GetISRCData* , GetSyncData* , int*,
+ void*)
+\end_layout
+
+\begin_layout Standard
+see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-parallel"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsubsection
 int ngSpice_Command(char*) 
 \end_layout
 
@@ -91755,6 +91842,22 @@ returns to the caller a pointer to an array of all vector names in the plot
  named by the string in the argument.
 \end_layout
 
+\begin_layout Subsubsection
+bool ngSpice_SetBkpt(double)
+\end_layout
+
+\begin_layout Standard
+see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-parallel"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -91795,7 +91898,26 @@ reference "sub:Running-the-simulation"
  that thread.
  One has to be carefully judging how this behavior might influence the caller,
  where now you have the primary and the background thread running in parallel.
+ So make the callback function thread safe.
+ The integer identification number is only used if you run several shared
+ libraries in parallel (see chapt.
  
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-parallel"
+
+\end_inset
+
+).
+ Three additional callback function are described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Callback-functions-1"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsubsection
@@ -91805,11 +91927,24 @@ name "sub:typedef-int-(SendChar)(char*,"
 
 \end_inset
 
-typedef int (SendChar)(char*, void*)
+typedef int (SendChar)(char*, int, void*)
 \end_layout
 
 \begin_layout Description
 char* string to be sent to caller output 
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib (default is 0, see
+ chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-parallel"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Description
@@ -91853,11 +91988,24 @@ reference "sub:int-ngSpice_Init(SendChar*,-Send"
 \end_layout
 
 \begin_layout Subsubsection
-typedef int (SendStat)(char*, void*)
+typedef int (SendStat)(char*, int, void*)
 \end_layout
 
 \begin_layout Description
 char* simulation status and value (in percent) to be sent to caller 
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib (default is 0, see
+ chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-parallel"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Description
@@ -91876,7 +92024,7 @@ name "sub:typedef-int-(ControlledExit)(int"
 
 \end_inset
 
-typedef int (ControlledExit)(int, bool, bool, void*)
+typedef int (ControlledExit)(int, bool, bool, int, void*)
 \end_layout
 
 \begin_layout Description
@@ -91890,6 +92038,19 @@ bool if true: immediate unloading dll, if false: just set flag, unload is
 
 \begin_layout Description
 bool if true: exit upon 'quit', if false: exit due to ngspice.dll error 
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib (default is 0, see
+ chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-parallel"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Description
@@ -91907,7 +92068,7 @@ name "sub:typedef-int-(SendData)(pvecvalue"
 
 \end_inset
 
-typedef int (SendData)(pvecvaluesall, int, void*
+typedef int (SendData)(pvecvaluesall, int, int, void*
 \end_layout
 
 \begin_layout Description
@@ -91917,6 +92078,19 @@ vecvaluesall* pointer to array of structs containing actual values from
 
 \begin_layout Description
 int number of structs (one per vector) 
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib (default is 0, see
+ chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-parallel"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Description
@@ -91934,12 +92108,25 @@ name "sub:typedef-int-(SendInitData)(pveci"
 
 \end_inset
 
-typedef int (SendInitData)(pvecinfoall, void*)
+typedef int (SendInitData)(pvecinfoall, int, void*)
 \end_layout
 
 \begin_layout Description
 vecinfoall* pointer to array of structs containing data from all vectors
  right after initialization 
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib (default is 0, see
+ chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-parallel"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Description
@@ -91957,11 +92144,24 @@ name "sub:typedef-int-(BGThreadRunning)(bo"
 
 \end_inset
 
-typedef int (BGThreadRunning)(bool, void*)
+typedef int (BGThreadRunning)(bool, int, void*)
 \end_layout
 
 \begin_layout Description
 bool true if background thread is running 
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib (default is 0, see
+ chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-parallel"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Description
@@ -92832,6 +93032,469 @@ target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice_cb.7z"
 ly at runtime.
  A simple feedback loop is shown in tests 3 and 4, where a device parameter
  is changed upon having an output vector value crossing a limit.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:ngspice-parallel"
+
+\end_inset
+
+ngspice parallel
+\end_layout
+
+\begin_layout Standard
+The following chapter describes an offer to the advanced user and developer
+ community.
+ If you are interested in evaluating the parallel and synchronized operation
+ of several ngspice instances, this may be one way to go.
+ However, no ready to use implementation is available.
+ You will find a toolbox and some hints how to use it.
+ Parallelization and synchronization is your task by developing a suitable
+ caller! And of course another major input has to come from partitioning
+ the circuit into suitable, loosely coupled peaces, each with its own netlist,
+ one netlist per ngspice instance.
+ And you have to define the coupling between the cuircuit blocks.
+ Both are not provided by ngspice, but are again your responsibility.
+ Both are under active research, and the toolbox described below is an offer
+ to join that research.
+ 
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Go-parallel!"
+
+\end_inset
+
+Go parallel!
+\end_layout
+
+\begin_layout Standard
+A simple way to run several invocations of ngspice in parallel for transient
+ simulation is to define a caller which loads two or more ngspice shared
+ libraries.
+ There is one prerequisite however to do so: the shared libraries have to
+ have different names.
+ So compile ngspice shared lib (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Compile-options"
+
+\end_inset
+
+), then copy and rename the file, e.g.
+ ngspice.dll may become ngspice1.dll, ngspice2.dll etc.
+ Then load ngspice1.dll, retrieve its address, initialize it by calling ngSpice_i
+nit() (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+), then continue initialization by calling ngSpice_init_Sync (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:int-ngSpice_Init_Sync(GetVSRCDat"
+
+\end_inset
+
+).
+ An integer identification number may be sent during this step to later
+ uniquely identify this invocation of the shared library, e.g.
+ by having each callback use this identifier.
+ Repeat the sequence with ngspice2.dll and so on.
+\end_layout
+
+\begin_layout Standard
+Inter-process communication and synchronization is now done by using three
+ callback functions.
+ To undertstand their interdependencies, it might be useful to have a look
+ at the transient simulation sequence as defined in the ngspice source file
+ dctran.c.
+ The following listing includes the shared library option (It differs somewhat
+ from standard procedure.) and disregards XSPICE.
+ 
+\end_layout
+
+\begin_layout Enumerate
+initialization.
+\end_layout
+
+\begin_layout Enumerate
+calculation of operating point.
+\end_layout
+
+\begin_layout Enumerate
+next time step: set new breakpoints (VSRC, ISRC, TRA, LTRA).
+\end_layout
+
+\begin_layout Enumerate
+send simulation data to output, callback function 
+\series bold
+SendData* datfcn.
+\end_layout
+
+\begin_layout Enumerate
+check for autostop and other end conditions.
+\end_layout
+
+\begin_layout Enumerate
+check for interrupting simulation (e.g.
+ by bg_halt).
+\end_layout
+
+\begin_layout Enumerate
+breakpoint handling (e.g.
+ enforce breakpoint, set new small cktdelta if directly after the breakpoint).
+\end_layout
+
+\begin_layout Enumerate
+calling ngspice internal function sharedsync() which calls callback function
+ 
+\series bold
+GetSyncData* getsync
+\series default
+ with location flag loc = 0.
+\end_layout
+
+\begin_layout Enumerate
+save the previous states.
+\end_layout
+
+\begin_layout Enumerate
+start endless loop.
+\end_layout
+
+\begin_layout Enumerate
+save cktdelta to olddelta, set new time point by adding cktdelta to ckttime.
+\end_layout
+
+\begin_layout Enumerate
+new iteration of circuit at new time point, which uses callback functions
+ 
+\series bold
+GetVSRCData* getvdat
+\series default
+ and 
+\series bold
+GetISRCData* getidat
+\series default
+ to retrieve external voltage or current inputs, returns redostep=0, if
+ converged, redostep=1 if not converged.
+\end_layout
+
+\begin_layout Enumerate
+if not converged, divide cktdelta by 8.
+\end_layout
+
+\begin_layout Enumerate
+check for truncation error with all non-linear devices, if necessary create
+ a new (smaller) cktdelta to limit the error, optionally change integration
+ order.
+\end_layout
+
+\begin_layout Enumerate
+calling ngspice internal function sharedsync() which calls callback function
+ 
+\series bold
+GetSyncData* getsync
+\series default
+ with location flag loc = 1: as a result either goto 3 (next time step)
+ or to 10 (loop start), depending on ngspice and user data, see next paragraph.
+\end_layout
+
+\begin_layout Standard
+The cote of the synchronization procedure is handled in the ngspice internal
+ function sharedsync() and its companion user defined callback function
+ 
+\series bold
+GetSyncData* getsync
+\series default
+.
+ The current setup is as follows:
+\end_layout
+
+\begin_layout Standard
+If no synchronization is ask for (GetSyncData* set to NULL), program control
+ jumps to 'next time step' (3) if redostep==0, or subtracts olddelta from
+ ckttime and jumps to 'loop start' (9) if redostep <> 0.
+ This is the standard ngspice behavior.
+\end_layout
+
+\begin_layout Standard
+If GetSyncData* has been set to a valid address by ngSpice_Init_Sync(),
+ the callback
+\series bold
+ 
+\series default
+function 
+\series bold
+getsync
+\series default
+ is involved.
+ If redostep <> 0, olddelta is subtracted from ckttime, 
+\series bold
+getsync
+\series default
+ is called, either the cktdelta time suggested by ngspice is kept or the
+ user provides his own deltatime, and the program execution jumps to (9)
+ for redoing the last step with the new deltatime.
+ The return value of 
+\series bold
+getsync
+\series default
+ is not used.
+ If redostep == 0, 
+\series bold
+getsync
+\series default
+ is called.
+ The user may keep the deltatime suggested by ngspice or define a new value.
+ If the user sets the return value of 
+\series bold
+getsync
+\series default
+ to 0, the program execution then jumps to 'next time step' (3).
+ If the return value of 
+\series bold
+getsync
+\series default
+ is 1, olddelta is subtracted from ckttime, and the program execution jumps
+ to (9) for redoing the last step with the new deltatime.
+ Typically the user provided deltatime should be smaller than the value
+ suggested by ngspice.
+ 
+\end_layout
+
+\begin_layout Subsection
+Additional exported functions
+\end_layout
+
+\begin_layout Standard
+The following functions (exported or callback) are designed to support the
+ parallel action of several ngspice invocations.
+ The may be useful, howevere, also when only a single library is loaded
+ to a caller, if you want to use external voltage or current sources or
+ 'play' with the advancing simulation time..
+ 
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:int-ngSpice_Init_Sync(GetVSRCDat"
+
+\end_inset
+
+int ngSpice_Init_Sync(GetVSRCData* , GetISRCData* , GetSyncData* , int*,
+ void*)
+\end_layout
+
+\begin_layout Paragraph
+Pointers to callback functions (details see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Callback-functions"
+
+\end_inset
+
+):
+\end_layout
+
+\begin_layout Description
+GetVSRCData* callback function for retrieving a voltage source value from
+ caller (NULL allowed)
+\end_layout
+
+\begin_layout Description
+GetISRCData* callback function for retrieving a current source value from
+ caller (NULL allowed)
+\end_layout
+
+\begin_layout Description
+GetSyncData* callback function for synchronization (NULL allowed)
+\end_layout
+
+\begin_layout Paragraph
+More pointers
+\end_layout
+
+\begin_layout Description
+int* pointer to integer unique to this shared library (defaults to 0)
+\end_layout
+
+\begin_layout Description
+void* pointer to user-defined data, will not be modified, but handed over
+ back to caller during Callback, e.g.
+ address of calling object.
+ If NULL is sent here, userdata info from ngSpice_Init() will be kept, otherwise
+ userdata will be overridden by new value from here.
+\end_layout
+
+\begin_layout Subsubsection
+bool ngSpice_SetBkpt(double)
+\end_layout
+
+\begin_layout Standard
+Sets a breakpoint in ngspice, a time point which the simulator is enforced
+ to hit during the transient simulation.
+ After the breakpoint time has been hit, the next delta time starts with
+ a small value and is ramped up again.
+ A breakpoint should be set only when the background thread in ngspice is
+ not running (before the simulation has started, or after the simulation
+ has been paused by bg_halt).
+ The time sent to ngspice should be larger than the current time (which
+ is either 0 before start or given by the callback 
+\series bold
+GetSyncData
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:typedef-int-(GetSyncData)(double"
+
+\end_inset
+
+).
+ Several breakpoints may be set.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Callback-functions-1"
+
+\end_inset
+
+Additional callback functions
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (GetVSRCData)(double*, double, char*, int, void*)
+\end_layout
+
+\begin_layout Description
+double* return voltage value
+\end_layout
+
+\begin_layout Description
+double actual time
+\end_layout
+
+\begin_layout Description
+char* node name
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+Ask for a VSRC EXTERNAL voltage value.
+ The independent voltage source (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Independent-Sources-for"
+
+\end_inset
+
+) with EXTERNAL option allows to set a voltage value to the node defined
+ in the netlist and named here at the time returned by the simulator.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (GetISRCData)(double*, double, char*, int, void*)
+\end_layout
+
+\begin_layout Description
+double* return current value
+\end_layout
+
+\begin_layout Description
+double actual time
+\end_layout
+
+\begin_layout Description
+char* node name
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+Ask for ISRC EXTERNAL value.
+ The independent current source (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Independent-Sources-for"
+
+\end_inset
+
+) with EXTERNAL option allows to set a current value to the node defined
+ by the netlist and named here at the time returned by the simulator.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:typedef-int-(GetSyncData)(double"
+
+\end_inset
+
+typedef int (GetSyncData)(double, double*, double, int, void*)
+\end_layout
+
+\begin_layout Description
+double actual time (ckt->CKTtime)
+\end_layout
+
+\begin_layout Description
+double* delta time (ckt->CKTdelta)
+\end_layout
+
+\begin_layout Description
+double old delta time (olddelta)
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib
+\end_layout
+
+\begin_layout Description
+int location of call for synchronization in dctran.c
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+Ask for new delta time depending on synchronization requirements.
+ See 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Go-parallel!"
+
+\end_inset
+
+ for an explanation.
 \end_layout
 
 \begin_layout Chapter
