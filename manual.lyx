@@ -74039,7 +74039,7 @@ The length of vector.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="6" columns="2">
+<lyxtabular version="3" rows="8" columns="2">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -74151,7 +74151,7 @@ Returns the value of the vector element with minimum value.
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -74160,11 +74160,51 @@ vecmax(vector)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 Returns the value of the vector element with maximum value.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+fft(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+fast fourier transform
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ifft(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+inverse fast fourier transform
 \end_layout
 
 \end_inset
@@ -74186,10 +74226,10 @@ Several functions offering statistical procedures are listed in the following
 \begin_inset Tabular
 <lyxtabular version="3" rows="6" columns="2">
 <features tabularvalignment="middle">
-<column alignment="center" valignment="top" width="0cm">
+<column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -74209,7 +74249,7 @@ Function
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -74230,7 +74270,7 @@ A vector with each component a random integer between 0 and the absolute
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -74255,7 +74295,7 @@ Returns a vector of random numbers drawn from a Gaussian distribution (real
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -74281,7 +74321,7 @@ Returns a vector of random real numbers uniformly distributed in the interval
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -74406,7 +74446,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Expressions example:
+Expressions examples:
 \end_layout
 
 \begin_layout Plain Layout
@@ -74437,6 +74477,11 @@ not ((ac3.FREQ[32] & tran1.TIME[10]) gt 3)
 \begin_layout Plain Layout
 
 (sunif(0) ge 0) ? 1.0 : 2.0
+\end_layout
+
+\begin_layout Plain Layout
+
+mag(fft(v(18)))
 \end_layout
 
 \end_inset
@@ -91159,7 +91204,7 @@ reference "sub:pvector_info-ngGet_Vec_Info(char"
 \end_inset
 
 ).
- Adressess of the vector name, type, real or complex data are transferred
+ Adresses of the vector name, type, real or complex data are transferred
  and may be read asynchronously during or after the simulation.
 \end_layout
 
@@ -91254,7 +91299,7 @@ reference "sub:typedef-int-(SendInitData)(pveci"
 ).
  Each time a new plot is generated during simulation, e.g.
  when a sequence of op, ac and tran is used or commands like linearize or
- fft are invked, the function is called once by ngspice.
+ fft are invoked, the function is called once by ngspice.
  Among its parameters you find a pointer to a struct vecinfoall, which includes
  an array of vecinfo, one for each vector.
  Pointers to the struct dvec, containing the vector, are included.
@@ -92652,14 +92697,14 @@ reference "sub:typedef-int-(SendData)(pvecvalue"
 \begin_layout Standard
 Each time a new plot is generated during simulation, e.g.
  when a sequence of op, ac and tran is used or commands like linearize or
- fft are invked, the callback 
+ fft are invoked, the callback 
 \series bold
 SendInitData
 \series default
  is called by ngspice.
  Immediately after setting up the vector structure of the new plot, the
  function is called once.
- Its parameter is a pointer to the struture vecinfoall (
+ Its parameter is a pointer to the structure vecinfoall (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:structs-and-types"
@@ -92712,7 +92757,7 @@ Asynchronous access
 \end_layout
 
 \begin_layout Standard
-During simulation, while the backgrund thread is running, or after it is
+During simulation, while the background thread is running, or after it is
  finished, you may use the functions 
 \series bold
 ngSpice_CurPlot
@@ -92871,7 +92916,7 @@ reference "sub:typedef-int-(SendChar)(char*,"
 
 \end_inset
 
-), or refer to acessing the data as described in chapter 
+), or refer to accessing the data as described in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Accessing-data"
@@ -92929,7 +92974,7 @@ Error handling
 \end_layout
 
 \begin_layout Standard
-There are several occaisons where standard ngspice suffers from an error,
+There are several occasions where standard ngspice suffers from an error,
  cannot recover internally and then exits.
  If this is happening to the shared module this would mean that the parent
  application, the caller, is also forced to exit.
@@ -93053,9 +93098,9 @@ The following chapter describes an offer to the advanced user and developer
  You will find a toolbox and some hints how to use it.
  Parallelization and synchronization is your task by developing a suitable
  caller! And of course another major input has to come from partitioning
- the circuit into suitable, loosely coupled peaces, each with its own netlist,
+ the circuit into suitable, loosely coupled pieces, each with its own netlist,
  one netlist per ngspice instance.
- And you have to define the coupling between the cuircuit blocks.
+ And you have to define the coupling between the circuit blocks.
  Both are not provided by ngspice, but are again your responsibility.
  Both are under active research, and the toolbox described below is an offer
  to join that research.
@@ -93085,17 +93130,17 @@ reference "sec:Compile-options"
 
 \end_inset
 
-), then copy and rename the file, e.g.
+), then copy and rename the library file, e.g.
  ngspice.dll may become ngspice1.dll, ngspice2.dll etc.
- Then load ngspice1.dll, retrieve its address, initialize it by calling ngSpice_i
-nit() (see 
+ Then dynamically load ngspice1.dll, retrieve its address, initialize it
+ by calling ngSpice_init() (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:int-ngSpice_Init(SendChar*,-Send"
 
 \end_inset
 
-), then continue initialization by calling ngSpice_init_Sync (see 
+), then continue initialization by calling ngSpice_init_Sync() (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:int-ngSpice_Init_Sync(GetVSRCDat"
@@ -93104,15 +93149,15 @@ reference "sub:int-ngSpice_Init_Sync(GetVSRCDat"
 
 ).
  An integer identification number may be sent during this step to later
- uniquely identify this invocation of the shared library, e.g.
- by having each callback use this identifier.
+ uniquely identify each invocation of the shared library, e.g.
+ by having any callback use this identifier.
  Repeat the sequence with ngspice2.dll and so on.
 \end_layout
 
 \begin_layout Standard
 Inter-process communication and synchronization is now done by using three
  callback functions.
- To undertstand their interdependencies, it might be useful to have a look
+ To understand their interdependency, it might be useful to have a look
  at the transient simulation sequence as defined in the ngspice source file
  dctran.c.
  The following listing includes the shared library option (It differs somewhat
@@ -93208,18 +93253,18 @@ GetSyncData* getsync
 \end_layout
 
 \begin_layout Standard
-The cote of the synchronization procedure is handled in the ngspice internal
+The code of the synchronization procedure is handled in the ngspice internal
  function sharedsync() and its companion user defined callback function
  
 \series bold
 GetSyncData* getsync
 \series default
 .
- The current setup is as follows:
+ The actual setup is as follows:
 \end_layout
 
 \begin_layout Standard
-If no synchronization is ask for (GetSyncData* set to NULL), program control
+If no synchronization is asked for (GetSyncData* set to NULL), program control
  jumps to 'next time step' (3) if redostep==0, or subtracts olddelta from
  ckttime and jumps to 'loop start' (9) if redostep <> 0.
  This is the standard ngspice behavior.
@@ -93277,9 +93322,9 @@ Additional exported functions
 \begin_layout Standard
 The following functions (exported or callback) are designed to support the
  parallel action of several ngspice invocations.
- The may be useful, howevere, also when only a single library is loaded
- to a caller, if you want to use external voltage or current sources or
- 'play' with the advancing simulation time..
+ They may be useful, however, also when only a single library is loaded
+ into a caller, if you want to use external voltage or current sources or
+ 'play' with the advancing simulation time.
  
 \end_layout
 
