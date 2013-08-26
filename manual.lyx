@@ -63378,6 +63378,14 @@ RELTOL=x resets the relative error tolerance of the program.
 RSHUNT=x introduces a resistor from each analog node to ground.
  The value of the resistor should be high enough to not interfere with circuit
  operations.
+ The XSPICE option has to be enabled (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Advanced-Install"
+
+\end_inset
+
+) .
 \end_layout
 
 \begin_layout Description
@@ -73521,6 +73529,32 @@ Phase of vector.
 \begin_inset Text
 
 \begin_layout Plain Layout
+unwrap(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Phase of vector.
+ Continuous values, no discontinuity at ±PI.
+ 
+\begin_inset Newline newline
+\end_inset
+
+Real phase vector in degrees as input
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 j(vector)
 \end_layout
 
@@ -73991,7 +74025,7 @@ The result is a vector of length number, with elements 0, 1, ...
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -74000,31 +74034,11 @@ unitvec(number)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The result is a vector of length number, all elements having a value 1.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-length(vector)
-\end_layout
-
-\end_inset
-</cell>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-The length of vector.
+The result is a vector of length number, all elements having a value 1.
 \end_layout
 
 \end_inset
@@ -74039,7 +74053,7 @@ The length of vector.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="8" columns="2">
+<lyxtabular version="3" rows="11" columns="2">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -74058,6 +74072,26 @@ Name
 
 \begin_layout Plain Layout
 Function
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+length(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The length of vector.
 \end_layout
 
 \end_inset
@@ -74145,6 +74179,28 @@ vecmin(vector)
 
 \begin_layout Plain Layout
 Returns the value of the vector element with minimum value.
+ Same as minimum.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+minimum(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns the value of the vector element with minimum value.
+ Same as vecmin.
 \end_layout
 
 \end_inset
@@ -74165,6 +74221,28 @@ vecmax(vector)
 
 \begin_layout Plain Layout
 Returns the value of the vector element with maximum value.
+ Same as maximum.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+maximum(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns the value of the vector element with maximum value.
+ Same as vecmax.
 \end_layout
 
 \end_inset
@@ -78398,12 +78476,22 @@ status open
 
 \begin_layout Plain Layout
 
-fourier 3.34e6 v(2) v(3) 
+* do the fourier analysis
 \end_layout
 
 \begin_layout Plain Layout
 
-fourier 100e6 v(2) v(3) 
+fourier 3.34e6 v(2) v(3) ; first call
+\end_layout
+
+\begin_layout Plain Layout
+
+fourier 100e6 v(2) v(3)  ; second call
+\end_layout
+
+\begin_layout Plain Layout
+
+* get individual values
 \end_layout
 
 \begin_layout Plain Layout
@@ -78438,7 +78526,17 @@ let newt6 = fourier12[2][4]
 
 \begin_layout Plain Layout
 
-plot fourier11[1] vs fourier11[0]
+* plot magnitude of seccond expression (v(3))
+\end_layout
+
+\begin_layout Plain Layout
+
+* from first call versus frequency
+\end_layout
+
+\begin_layout Plain Layout
+
+plot fourier12[1] vs fourier12[0]
 \end_layout
 
 \end_inset
@@ -133045,8 +133143,8 @@ reference "sec:Ngspice-on-multi-core"
 --enable-xspice
 \family default
 \series default
- Enable XSpice enhancements, (experimental) A mixed signal simulator built
- upon spice3 with codemodel dynamic loading support.
+ Enable XSPICE enhancements, yielding a mixed signal simulator integrated
+ into ngspice with codemodel dynamic loading support.
  See chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
