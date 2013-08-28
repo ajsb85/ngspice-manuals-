@@ -73540,11 +73540,7 @@ unwrap(vector)
 \begin_layout Plain Layout
 Phase of vector.
  Continuous values, no discontinuity at ±PI.
- 
-\begin_inset Newline newline
-\end_inset
-
-Real phase vector in degrees as input
+ Real phase vector in degrees as input.
 \end_layout
 
 \end_inset
@@ -74053,7 +74049,7 @@ The result is a vector of length number, all elements having a value 1.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="11" columns="2">
+<lyxtabular version="3" rows="12" columns="2">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -74269,7 +74265,7 @@ fast fourier transform
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -74278,11 +74274,32 @@ ifft(vector)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 inverse fast fourier transform
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+sortorder(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns a vector with the positions of the elements in a real vector after
+ they have been sorted into increasing order using a stable method (qsort).
 \end_layout
 
 \end_inset
