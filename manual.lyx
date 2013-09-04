@@ -78398,8 +78398,21 @@ fourier fundamental_frequency [expression ...]
 \end_layout
 
 \begin_layout Standard
-Does a Fourier analysis of each of the given values, using the first 10
- multiples of the fundamental frequency (or the first
+
+\series bold
+Fourier
+\series default
+ is used to analyse the output vector(s) of a preceeding transient analysis
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Tran*:-Perform-a"
+
+\end_inset
+
+).
+ It does a Fourier analysis of each of the given values, using the first
+ 10 multiples of the fundamental frequency (or the first
 \series bold
  nfreqs
 \series default
@@ -78411,7 +78424,7 @@ reference "sec:Variables"
 \end_inset
 
 ).
- The output is like that of the 
+ The printed output is like that of the 
 \family typewriter
 .four
 \family default
@@ -78490,6 +78503,16 @@ Example:
 \begin_inset listings
 inline false
 status open
+
+\begin_layout Plain Layout
+
+* do the transient analysis
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 1n 1m
+\end_layout
 
 \begin_layout Plain Layout
 
@@ -84838,6 +84861,12 @@ reference "sub:Delete*:-Remove-a"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Tran*:-Perform-a"
+
+\end_inset
+
 Tran*: Perform a transient analysis
 \end_layout
 
