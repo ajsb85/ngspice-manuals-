@@ -132779,7 +132779,15 @@ target "http://sourceforge.net/scm/?type=git&group_id=38962"
 \end_layout
 
 \begin_layout LyX-Code
-git clone git://ngspice.git.sourceforge.net/gitroot/ngspice/ngspice
+git clone git://git.code.sf.net/p/ngspice/ngspice
+\end_layout
+
+\begin_layout Standard
+or via http protocol
+\end_layout
+
+\begin_layout LyX-Code
+git clone http://git.code.sf.net/p/ngspice/ngspice
 \end_layout
 
 \begin_layout Standard
@@ -132792,7 +132800,7 @@ You will find the sources in directory
 \family typewriter
 ngspice
 \family default
- (where the file INSTALL can be found).
+ (where the installation instruction file INSTALL can be found).
 \end_layout
 
 \begin_layout Standard
