@@ -23822,7 +23822,11 @@ n lines, KSPICE simulates lossy transmission lines and coupled multiconductor
  characteristics and each multiconductor line's modal functions.
  This method of lossy transmission line simulation has shown to give a speedup
  of one to two orders of magnitude over SPICE3E.
- 
+ Please note that the following two models will support only 
+\series bold
+transient simulation
+\series default
+, no ac.
 \end_layout
 
 \begin_layout Standard
@@ -24310,6 +24314,7 @@ length
 \end_inset
 
  is given in [m].
+ For transient simulation only.
 \end_layout
 
 \begin_layout Subsection
@@ -24807,6 +24812,7 @@ All RLGC parameters are given in Maxwell matrix form.
  For the R and G matrices the diagonal elements must be specified, for L
  and C matrices the lower or upper triangular elements must specified.
  The parameter LENGTH is a scalar and is mandatory.
+ For transient simulation only.
 \end_layout
 
 \begin_layout Chapter
