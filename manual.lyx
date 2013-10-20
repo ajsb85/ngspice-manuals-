@@ -4181,6 +4181,11 @@ status open
 <any command> ;<any comment>
 \end_layout
 
+\begin_layout Plain Layout
+
+<any command> $ <any comment>
+\end_layout
+
 \end_inset
 
 
@@ -4205,6 +4210,11 @@ RF2=1K ;Gain should be 100
 C1=10p $ Check open-loop gain and phase margin
 \end_layout
 
+\begin_layout Plain Layout
+
+.param n1=1 //new value
+\end_layout
+
 \end_inset
 
 
@@ -4212,11 +4222,10 @@ C1=10p $ Check open-loop gain and phase margin
 
 \begin_layout Standard
 ngspice supports comments that begin with single characters ';' or double
- characters '$ ' or '//' or '-
-\begin_inset space \thinspace{}
-\end_inset
-
--'.
+ characters '$ ' (dollar plus space) or '//'.
+ For readability you should precede each comment character with a space.
+ ngspice will accept the single character '$', but only outside of a .control
+ section.
 \end_layout
 
 \begin_layout Section
