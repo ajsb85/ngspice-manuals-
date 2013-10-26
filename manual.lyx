@@ -135405,7 +135405,7 @@ $ make install 2>&1 | tee make_install.log
 The CYGWIN console executable you have been creating is an X11 application.
  This is a not a Windows native environment.
  So you have to add an X11 graphics interface by installing the XServer
- from the CYGWIN projekt.
+ from the CYGWIN project.
  Before starting ngspice, you have to start the XServer by the following
  commands within the CYGWIN window:
 \end_layout
@@ -135440,7 +135440,7 @@ name "sub:ngspice-mingw-or"
 
 \end_inset
 
-ngspice mingw or cygwin console executable
+ngspice mingw or cygwin console executable w/o graphics
 \end_layout
 
 \begin_layout Standard
@@ -135452,7 +135452,15 @@ If you omit the configure flag
 \begin_inset Quotes erd
 \end_inset
 
-, you will obtain a console application.
+ or 
+\begin_inset Quotes eld
+\end_inset
+
+--with-x
+\begin_inset Quotes erd
+\end_inset
+
+, you will obtain a console application without graphics interface.
 \end_layout
 
 \begin_layout LyX-Code
