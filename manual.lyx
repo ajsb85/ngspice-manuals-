@@ -135345,20 +135345,6 @@ make ngspice with pure CYGWIN
 \end_layout
 
 \begin_layout Standard
-If you don't have libdl.a you may need to link libcygwin.a to libdl.a symbolically.
-\end_layout
-
-\begin_layout Standard
-for example:
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ cd /lib $ ln -s libcygwin.a libdl.a.
-\end_layout
-
-\begin_layout Standard
 The procedure of compiling is the same as with Linux (see chapt.
  
 \begin_inset CommandInset ref
@@ -135368,6 +135354,83 @@ reference "sec:Ngspice-Installation-under"
 \end_inset
 
 ).
+ After you have moved to the ngspice directory, the following command sequence
+ may do the work for you:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./autogen.sh 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ mkdir release-cyg
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cd release-cyg 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ../configure --with-x --disable-debug --with-readline=yes --enable-xspice
+ --enable-pss --enable-cider --enable-openmp
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make clean 2>&1 | tee make_clean.log
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make 2>&1 | tee make.log
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make install 2>&1 | tee make_install.log
+\end_layout
+
+\begin_layout Standard
+The CYGWIN console executable you have been creating is an X11 application.
+ This is a not a Windows native environment.
+ So you have to add an X11 graphics interface by installing the XServer
+ from the CYGWIN projekt.
+ Before starting ngspice, you have to start the XServer by the following
+ commands within the CYGWIN window:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ export DISPLAY=:0.0
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ xwin -multiwindow -clipboard &
+\end_layout
+
+\begin_layout Standard
+If you don't have libdl.a you may need to link libcygwin.a to libdl.a symbolically,
+ for example:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ cd /lib $ ln -s libcygwin.a libdl.a.
 \end_layout
 
 \begin_layout Subsection
