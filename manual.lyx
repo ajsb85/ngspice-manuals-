@@ -63716,7 +63716,7 @@ TRTOL=x resets the transient error tolerance.
 \end_layout
 
 \begin_layout Subsection
-MOSFET Specific options
+ELEMENT Specific options
 \end_layout
 
 \begin_layout Description
@@ -63753,6 +63753,44 @@ DEFW=x resets the value for MOS channel width; the default is 100.0
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Description
+SCALE=x set the element scaling factor for geometric element parameters
+ whose default unit is meters.
+ As an example: scale=1u and a MOSFET instance parameter W=10 will result
+ in a width of 10
+\begin_inset Formula $\mu m$
+\end_inset
+
+ for this device.
+ An area parameter AD=20 will result in 20e-12 m
+\begin_inset script superscript
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+
+.
+ Following instance parameters are scaled:
+\end_layout
+
+\begin_layout Itemize
+Resistors and Capacitors: W, L
+\end_layout
+
+\begin_layout Itemize
+Diodes: W, L, Area
+\end_layout
+
+\begin_layout Itemize
+JFET, MESFET: W, L, Area
+\end_layout
+
+\begin_layout Itemize
+MOSFET: W, L, AS, AD, PS, PD, SA, SB, SC, SD
 \end_layout
 
 \begin_layout Subsection
