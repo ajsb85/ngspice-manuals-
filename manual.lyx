@@ -38,7 +38,7 @@
 \spacing single
 \use_hyperref true
 \pdf_title "ngspice user manual"
-\pdf_author "Poalo Nenzi, Holger Vogt, Dietmar Warning e.a."
+\pdf_author "Paolo Nenzi, Holger Vogt, Dietmar Warning e.a."
 \pdf_subject "ngspice circuit simulator"
 \pdf_keywords "ngspice spice"
 \pdf_bookmarks true
@@ -63364,6 +63364,16 @@ TNOM=x resets the nominal temperature at which device parameters are measured.
  device model.
 \end_layout
 
+\begin_layout Description
+WARN=1|0 enables or turns of SOA (Safe Operating Area) voltage warning messages
+ (default: 0).
+\end_layout
+
+\begin_layout Description
+MAXWARNS=x specifies the maximum number of SOA (Safe Operating Area) warning
+ messages per model (default: 5).
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -66724,7 +66734,7 @@ name "sub:.MEAS"
 
 \end_inset
 
-Measurements after Op, Ac, and Transient Analysis
+Measurements after AC, DC and Transient Analysis
 \end_layout
 
 \begin_layout Subsection
@@ -68377,6 +68387,170 @@ status open
 \end_inset
 
 
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:SOA-Warnings"
+
+\end_inset
+
+Safe Operating Area (SOA) warning messages
+\end_layout
+
+\begin_layout Standard
+By setting the .option warn=1 the Safe Operation Area check algorithm is
+ enabled.
+ In this case for .op, .dc and .tran analysis warning messages are issued if
+ the branch voltages of devices (Resistors, Capacitors, Diodes, BJTs and
+ MOSFETs) exceed limits which are specified by model parameters.
+ All these parameters are positive with default value of infinity.
+\end_layout
+
+\begin_layout Standard
+The check is executed after Newton-Raphson iteration is finished i.e.
+ in transient analysis in each time step.
+ The user can specify an additional .option maxwarns (default: 5) to limit
+ the count of messages.
+\end_layout
+
+\begin_layout Standard
+The output goes on default to stdout or alternative to a file specified
+ by command line option --soa-log=filename.
+\end_layout
+
+\begin_layout Subsection
+Resistor and Capacitor SOA model parameter
+\end_layout
+
+\begin_layout Enumerate
+Bv_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vr| or |Vc| exceed Bv_max SOA warning is issued.
+\end_layout
+
+\begin_layout Subsection
+Diode SOA model parameter
+\end_layout
+
+\begin_layout Enumerate
+Bv_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vj| exceed Bv_max SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+Fv_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vf| exceed Fv_max SOA warning is issued.
+\end_layout
+
+\begin_layout Subsection
+BJT SOA model parameter
+\end_layout
+
+\begin_layout Enumerate
+Vbe_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vbe| exceed Vbe_max SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+Vbc_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vbc| exceed Vbc_max SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+Vce_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vce| exceed Vce_max SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+Vcs_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vcs| exceed Vcs_max SOA warning is issued.
+\end_layout
+
+\begin_layout Subsection
+MOS SOA model parameter
+\end_layout
+
+\begin_layout Enumerate
+Vgs_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vgs| exceed Vgs_max SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+Vgd_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vgd| exceed Vgd_max SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+Vgb_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vgb| exceed Vgb_max SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+Vds_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vds| exceed Vds_max SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+Vbs_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vbs| exceed Vbs_max SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+Vbd_max:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+if |Vbd| exceed Vbd_max SOA warning is issued.
 \end_layout
 
 \begin_layout Section
