@@ -68421,7 +68421,7 @@ The output goes on default to stdout or alternatively to a file specified
 \end_layout
 
 \begin_layout Subsection
-Resistor and Capacitor SOA model parameter
+Resistor and Capacitor SOA model parameters
 \end_layout
 
 \begin_layout Enumerate
@@ -76698,6 +76698,12 @@ altermod
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Asciiplot:-Plot-values"
+
+\end_inset
+
 Asciiplot: Plot values using old-style character plots
 \end_layout
 
@@ -76741,7 +76747,7 @@ asciiplot plotargs
 
 \begin_layout Standard
 Produce a line printer plot of the vectors.
- The plot is sent to the standard output, so you can put it into a file
+ The plot is sent to the standard output, or you can put it into a file
  with 
 \family sans
 asciiplot args ...
@@ -76750,6 +76756,28 @@ asciiplot args ...
 .
  The set options width, height, and nobreak determine the width and height
  of the plot, and whether there are page breaks, respectively.
+ The 'more' mode is the standard mode if printing to the screen, that is
+ after a number of lines given by height, and after a page break printing
+ stops with request for answering the prompt by <return>, 'c' or 'q'.
+ If everything shall be printed without stopping, put the command 
+\family typewriter
+set nomoremode
+\family default
+ into .spiceinit 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+ (or spinit 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+).
  Note that you will have problems if you try to asciiplot something with
  an X-scale that isn't monotonic (i.e, something like sin(TIME) ), because
  asciiplot uses a simple-minded linear interpolation.
@@ -80861,7 +80889,11 @@ not
 interactive mode
 \series default
 , where the user may determine herself when a circuit is to be parsed, using
- the source command (
+ the 
+\family typewriter
+source
+\family default
+ command (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Source:-Read-a"
@@ -80920,19 +80952,99 @@ print [col] [line] expr ...
 \end_layout
 
 \begin_layout Standard
-Prints the vector(s) described by the expression expr.
- If the col argument is present, print the vectors named side by side.
- If line is given, the vectors are printed horizontally.
- col is the default, unless all the vectors named have a length of one,
- in which case line is the default.
- The options width, length, and nobreak are effective for this command (see
- asciiplot).
- If the expression is all, all of the vectors available are printed.
- Thus print col all > file prints everything in the file in SPICE2 format.
+Prints the vector(s) described by the expression 
+\family typewriter
+expr
+\family default
+.
+ If the 
+\family typewriter
+col
+\family default
+ argument is present, print the vectors named side by side.
+ If
+\family typewriter
+ line
+\family default
+ is given, the vectors are printed horizontally.
+ 
+\family typewriter
+col
+\family default
+ is the default, unless all the vectors named have a length of one, in which
+ case 
+\family typewriter
+line
+\family default
+ is the default.
+ The options 
+\family typewriter
+width
+\family default
+ (default 80) and 
+\family typewriter
+height
+\family default
+ (default 24) are effective for this command (see 
+\family typewriter
+asciiplot
+\family default
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Asciiplot:-Plot-values"
+
+\end_inset
+
+).
+ The 'more' mode is the standard mode if printing to the screen, that is
+ after a number of lines given by height, and after a page break printing
+ stops with request for answering the prompt by <return> (print next page),
+ 'c' (print rest) or 'q' (quit printing).
+ If everything shall be printed without stopping, put the command 
+\family typewriter
+set nomoremode
+\family default
+ into .spiceinit 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+ (or spinit 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+).
+ If the expression is 
+\family typewriter
+all
+\family default
+, all of the vectors available are printed.
+ Thus
+\family typewriter
+ print col all > filename
+\family default
+ prints everything into the file 
+\family typewriter
+filename
+\family default
+ in SPICE2 format.
  The scale vector (time, frequency) is always in the first column unless
- the variable noprintscale is true.
- You may use the vectors alli, allv, ally with the print command, but then
- the scale vector will not be printed.
+ the variable 
+\family typewriter
+noprintscale
+\family default
+ is true.
+ You may use the vectors 
+\family typewriter
+alli, allv, ally
+\family default
+ with the print command, but then the scale vector will not be printed.
  
 \end_layout
 
@@ -80961,21 +81073,17 @@ status open
 
 \begin_layout Plain Layout
 
-set width=300
-\end_layout
-
-\begin_layout Plain Layout
-
 print all
 \end_layout
 
 \begin_layout Plain Layout
 
+set width=300
 \end_layout
 
 \begin_layout Plain Layout
 
-set length=500
+print v(1) > outfile.out
 \end_layout
 
 \end_inset
