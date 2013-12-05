@@ -6347,7 +6347,7 @@ As expected, atoms, built-in function calls and stuff within parentheses
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="18" columns="4">
+<lyxtabular version="3" rows="19" columns="4">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -6434,7 +6434,7 @@ unary -
 \begin_inset Text
 
 \begin_layout Plain Layout
-not
+!
 \end_layout
 
 \end_inset
@@ -6443,7 +6443,7 @@ not
 \begin_inset Text
 
 \begin_layout Plain Layout
-!
+
 \end_layout
 
 \end_inset
@@ -6586,7 +6586,7 @@ divide
 \begin_inset Text
 
 \begin_layout Plain Layout
-mod
+%
 \end_layout
 
 \end_inset
@@ -6595,7 +6595,7 @@ mod
 \begin_inset Text
 
 \begin_layout Plain Layout
-%
+
 \end_layout
 
 \end_inset
@@ -6624,7 +6624,9 @@ modulo
 \begin_inset Text
 
 \begin_layout Plain Layout
-div
+
+\backslash
+
 \end_layout
 
 \end_inset
@@ -6633,8 +6635,6 @@ div
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\backslash
 
 \end_layout
 
@@ -6778,7 +6778,7 @@ equality
 \begin_inset Text
 
 \begin_layout Plain Layout
-<>
+!=
 \end_layout
 
 \end_inset
@@ -6787,7 +6787,7 @@ equality
 \begin_inset Text
 
 \begin_layout Plain Layout
-!=
+<>
 \end_layout
 
 \end_inset
@@ -6968,7 +6968,7 @@ greater than
 \begin_inset Text
 
 \begin_layout Plain Layout
-and
+&&
 \end_layout
 
 \end_inset
@@ -6977,7 +6977,7 @@ and
 \begin_inset Text
 
 \begin_layout Plain Layout
-&&
+
 \end_layout
 
 \end_inset
@@ -6995,7 +6995,45 @@ and
 \begin_inset Text
 
 \begin_layout Plain Layout
-and
+boolean and
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+||
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+7
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+boolean or
 \end_layout
 
 \end_inset
@@ -7006,7 +7044,7 @@ and
 \begin_inset Text
 
 \begin_layout Plain Layout
-or
+c?x:y
 \end_layout
 
 \end_inset
@@ -7015,7 +7053,7 @@ or
 \begin_inset Text
 
 \begin_layout Plain Layout
-||
+
 \end_layout
 
 \end_inset
@@ -7024,7 +7062,7 @@ or
 \begin_inset Text
 
 \begin_layout Plain Layout
-7
+8
 \end_layout
 
 \end_inset
@@ -7033,7 +7071,7 @@ or
 \begin_inset Text
 
 \begin_layout Plain Layout
-or
+ternary operator
 \end_layout
 
 \end_inset
@@ -7047,7 +7085,9 @@ or
 \end_layout
 
 \begin_layout Standard
-The result of logical operators is 1 or 0 , for True or False.
+The number zero is used to represent boolean False.
+ Any other number represents boolean True.
+ The result of logical operators is 1 or 0.
  An example input file is shown below:
 \end_layout
 
@@ -7086,42 +7126,34 @@ status open
 
 \begin_layout Plain Layout
 
-v1or   1 0  {1 or 0}
+v1or   1 0  {1 || 0}
 \end_layout
 
 \begin_layout Plain Layout
 
-v1and  2 0  {1 and 0}
+v1and  2 0  {1 && 0}
 \end_layout
 
 \begin_layout Plain Layout
 
-v1not  3 0  {not(1)}
+v1not  3 0  {! 1}
 \end_layout
 
 \begin_layout Plain Layout
 
-v1mod  4 0  {5 mod 3}
+v1mod  4 0  {5 % 3}
 \end_layout
 
 \begin_layout Plain Layout
 
-v1div  5 0  {5 div 3}
+v1div  5 0  {5 
+\backslash
+ 3}
 \end_layout
 
 \begin_layout Plain Layout
 
-v0not  6 0  {not(0)}  
-\end_layout
-
-\begin_layout Plain Layout
-
-vdefined 7 0 {defined(symb)}
-\end_layout
-
-\begin_layout Plain Layout
-
-vdefined2 8 0 {defined(symd)}
+v0not  6 0  {! 0}  
 \end_layout
 
 \begin_layout Plain Layout
@@ -7192,26 +7224,6 @@ Built-in function
 
 \begin_layout Plain Layout
 Notes
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-defined(symbol)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-returns 1 if symbol is defined, else 0
 \end_layout
 
 \end_inset
@@ -7422,7 +7434,7 @@ abs(x)
 \begin_inset Text
 
 \begin_layout Plain Layout
-floor(x), int(x)
+int(x)
 \end_layout
 
 \end_inset
@@ -7431,7 +7443,27 @@ floor(x), int(x)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Largest integer that is less than or equal to x
+Nearest integer rounded towards 0
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+floor(x)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Nearest integer rounded towards -∞
 \end_layout
 
 \end_inset
@@ -7451,7 +7483,7 @@ ceil(x)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Smallest integer that is greater than or equal to x
+Nearest integer rounded towards +∞
 \end_layout
 
 \end_inset
