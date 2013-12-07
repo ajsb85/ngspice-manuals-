@@ -68594,6 +68594,106 @@ name "sec:Batch-Output"
 Batch Output
 \end_layout
 
+\begin_layout Standard
+The following commands 
+\family typewriter
+.print
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.PRINT-Lines"
+
+\end_inset
+
+), 
+\family typewriter
+.plot
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.PLOT-Lines"
+
+\end_inset
+
+) and 
+\family typewriter
+.four
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.FOUR:-Fourier-Analysis"
+
+\end_inset
+
+) are valid only if ngspice is started in batch mode (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Batch-mode"
+
+\end_inset
+
+), whereas 
+\family typewriter
+.save
+\family default
+ and the equivalent 
+\family typewriter
+.probe
+\family default
+ are aknowledged in all operating modes.
+\end_layout
+
+\begin_layout Standard
+If you start ngspice in batch mode using the -b command line option, the
+ outputs of 
+\family typewriter
+.print
+\family default
+,
+\family typewriter
+ .plot
+\family default
+, and 
+\family typewriter
+.four
+\family default
+ are printed to the console output.
+ You may use the output redirection of your shell to direct this printout
+ into a file (not available with MS Windows GUI).
+ As an alternative you may extend the ngspice command by specifying an output
+ file:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice -b -o output.log input.cir
+\end_layout
+
+\begin_layout Standard
+If you however add the command line option -r to create a rawfile, 
+\family typewriter
+.print
+\family default
+ and 
+\family typewriter
+.plot
+\family default
+ are ignored.
+ If you want to involve the graphics plot output of ngspice, use the control
+ mode (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interactive-mode-with"
+
+\end_inset
+
+) instead of the -b batch mode option.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -69051,7 +69151,21 @@ reference "sub:.width"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:.PLOT-Lines"
+
+\end_inset
+
 .PLOT Lines
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.plot
+\family default
+ creates a printer plot output.
 \end_layout
 
 \begin_layout Standard
