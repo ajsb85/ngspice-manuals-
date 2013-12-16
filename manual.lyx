@@ -69953,7 +69953,7 @@ Options are:
 \begin_layout Standard
 \noindent
 \begin_inset Tabular
-<lyxtabular version="3" rows="13" columns="3">
+<lyxtabular version="3" rows="14" columns="3">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="0">
 <column alignment="center" valignment="top" width="0">
@@ -70346,7 +70346,7 @@ Prints a version information.
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -70355,7 +70355,7 @@ Prints a version information.
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -70364,7 +70364,7 @@ Prints a version information.
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -70391,6 +70391,35 @@ run
 
 \begin_layout Plain Layout
 had been added to the input file.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+--soa-log=FILE
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+output from Safe Operating Area (SOA) check 
 \end_layout
 
 \end_inset
@@ -74671,7 +74700,14 @@ fft(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-fast fourier transform
+fast fourier transform (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:fft:-fast-Fourier"
+
+\end_inset
+
+)
 \end_layout
 
 \end_inset
@@ -74691,7 +74727,14 @@ ifft(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-inverse fast fourier transform
+inverse fast fourier transform (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:fft:-fast-Fourier"
+
+\end_inset
+
+)
 \end_layout
 
 \end_inset
@@ -78538,8 +78581,9 @@ fft vector1 [vector2] ...
 \end_layout
 
 \begin_layout Standard
-This analysis provides a fast Fourier transform of the input vector(s).
- fft is much faster than spec (
+This analysis provides a fast Fourier transform of the input vector(s) in
+ forward direction.
+ FFT is much faster than spec (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Spec:-Create-a"
@@ -78590,16 +78634,6 @@ linearize
  command).
  The Fast Fourier Transform will be computed using a window function as
  given with the specwindow variable.
- Its code is based on the FFT function provided at http://local.wasp.uwa.edu.au/~pbo
-urke/other/dft/, downloaded April 5th, 2008, now to be found 
-\begin_inset CommandInset href
-LatexCommand href
-name "here"
-target "http://paulbourke.net/miscellaneous/dft/"
-
-\end_inset
-
-.
  A new plot named spec
 \family typewriter
 \series bold
@@ -78608,6 +78642,60 @@ x
 \series default
  will be generated with a new vector (having the same name as the input
  vector, see command above) containing the transformed data.
+\end_layout
+
+\begin_layout Standard
+Ngspice has two FFT implementations:
+\end_layout
+
+\begin_layout Enumerate
+Standard code is based on the FFT function provided by John Green 
+\begin_inset Quotes eld
+\end_inset
+
+FFTs for RISC 2.0
+\begin_inset Quotes erd
+\end_inset
+
+, downloaded 2012, now to be found 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://hyperarchive.lcs.mit.edu/HyperArchive/Archive/dev/src/ffts-for-risc-2-c.hqx"
+
+\end_inset
+
+.
+ This are a power of two routines for fft and ifft.
+ If the input size doesn't fit this requirement the remaining data will
+ be zero padded upto the next 2
+\begin_inset Formula $N$
+\end_inset
+
+ field size.
+ The user have to take care about the correleated change in the scale vector.
+\end_layout
+
+\begin_layout Enumerate
+If available on the operating system (see Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Compilation-notes"
+
+\end_inset
+
+) ngspice can be linked to the famous FFTW-3 package, found 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "http://www.fftw.org/"
+
+\end_inset
+
+.
+ This high performance package has advantages in speed and accuracy compared
+ to the most free available FFT libraries.
+ It makes arbitrary size transforms for even and odd data.
  
 \end_layout
 
@@ -78718,7 +78806,8 @@ specwindow:
 
 \begin_layout Standard
 This variable is set to one of the following strings, which will determine
- the type of windowing used for the Fourier transform in the spec command.
+ the type of windowing used for the Fourier transform in the spec and fft
+ command.
  If not set, the default is "hanning".
 \end_layout
 
@@ -78791,7 +78880,8 @@ specwindoworder:
 
 \begin_layout Standard
 This can be set to an integer in the range 2-8.
- This sets the order when the Gaussian window is used in the spec command.
+ This sets the order when the Gaussian window is used in the spec and fft
+ commands.
  If not set, order 2 is used.
  
 \end_layout
@@ -133267,7 +133357,18 @@ autoconf, automake, libtool, texinfo
 The following software may be needed when enabling additional features:
  
 \series bold
-editline, tcl/tk, blt.
+readline, editline, tcl/tk, blt.
+\end_layout
+
+\begin_layout Standard
+If you want have high performance and accurate FFT's you should install:
+ 
+\series bold
+fftw-3.
+
+\series default
+ Ngspice configure script will find the library and will induce the build
+ process to link against.
 \end_layout
 
 \begin_layout Subsection
@@ -135008,7 +135109,7 @@ CIDER and XSPICE are included, but the code models for XSPICE (*.cm) are
 \end_layout
 
 \begin_layout Standard
-Install Microsoft Visual Studio 2008 C++ .
+Install Microsoft Visual Studio 2008 C++.
  The MS VS 2008 C++ Express Edition (which is available at no cost from
  
 \begin_inset CommandInset href
@@ -135805,6 +135906,21 @@ To-Do
  be translated to English.
 \end_layout
 
+\begin_layout Standard
+The use of the FFTW-3 library is a bit more complicated then und OS linux.
+ See under 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.fftw.org/install/windows.html"
+
+\end_inset
+
+ where you can find precompiled Windows DLLs as downloads and the procedure
+ to create import libraries in order to link ngspice to them.
+ As a starting point you can find a MS VC++ project file under visualc/vngspice-
+fftw.vcproj where the the place of the library is to adapt.
+\end_layout
+
 \begin_layout Subsection
 make ngspice with pure CYGWIN
 \end_layout
@@ -136561,7 +136677,7 @@ target "http://www.gnu.org/licenses/lgpl-2.1.html"
 
 \begin_layout Subsection
 Linking to GPLd libraries (e.g.
- readline):
+ readline, fftw):
 \end_layout
 
 \begin_layout Standard
