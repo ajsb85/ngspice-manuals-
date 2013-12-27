@@ -2120,6 +2120,39 @@ ion lines must immediately follow the line being continued).
  Leading white spaces in a line are ignored, as well as empty lines.
 \end_layout
 
+\begin_layout Standard
+The lines decribed in sections 2.1 to 2.12 are typically used in the core
+ of the input file, outside of a .control section (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interactive-mode-with"
+
+\end_inset
+
+).
+ An exception is the 
+\family typewriter
+.include includefile
+\family default
+ line (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.INCLUDE"
+
+\end_inset
+
+) which may be placed anywhere in the input file.
+ The contents of
+\family typewriter
+ includefile
+\family default
+ will be inserted exactly in place of the 
+\family typewriter
+.include
+\family default
+ line.
+\end_layout
+
 \begin_layout Subsection
 Circuit elements (device instances)
 \end_layout
@@ -78603,7 +78636,15 @@ fft vector1 [vector2] ...
 \begin_layout Standard
 This analysis provides a fast Fourier transform of the input vector(s) in
  forward direction.
- FFT is much faster than spec (
+ 
+\family typewriter
+fft
+\family default
+ is much faster than 
+\family typewriter
+spec
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Spec:-Create-a"
@@ -78614,8 +78655,12 @@ reference "sub:Spec:-Create-a"
 \end_layout
 
 \begin_layout Standard
-The fft command will create a new plot consisting of the Fourier transforms
- of the vectors given on the command line.
+The
+\family typewriter
+ fft
+\family default
+ command will create a new plot consisting of the Fourier transforms of
+ the vectors given on the command line.
  Each vector given should be a transient analysis result, i.e.
  it should have ‘time’ as a scale.
  You will have got these vectors by the
@@ -78686,14 +78731,14 @@ target "http://hyperarchive.lcs.mit.edu/HyperArchive/Archive/dev/src/ffts-for-ri
 \end_inset
 
 .
- This are a power of two routines for fft and ifft.
+ These are a power-of-two routines for fft and ifft.
  If the input size doesn't fit this requirement the remaining data will
  be zero padded upto the next 2
 \begin_inset Formula $N$
 \end_inset
 
  field size.
- The user have to take care about the correleated change in the scale vector.
+ You have to take care of the correlated change in the scale vector.
 \end_layout
 
 \begin_layout Enumerate
@@ -78714,7 +78759,7 @@ target "http://www.fftw.org/"
 
 .
  This high performance package has advantages in speed and accuracy compared
- to the most free available FFT libraries.
+ to most of the freely available FFT libraries.
  It makes arbitrary size transforms for even and odd data.
  
 \end_layout
@@ -80873,8 +80918,9 @@ d on the command line.
 \end_layout
 
 \begin_layout Standard
-The title argument is used in the place of the plot name at the bottom of
- the graph.
+The title argument is used in the headline of the Windows GUI plot window
+ and ignored in all other OSs.
+ We will change that a.s.a.p.!
 \end_layout
 
 \begin_layout Standard
@@ -133388,7 +133434,7 @@ fftw-3.
 
 \series default
  Ngspice configure script will find the library and will induce the build
- process to link against.
+ process to link against it.
 \end_layout
 
 \begin_layout Subsection
@@ -135927,18 +135973,19 @@ To-Do
 \end_layout
 
 \begin_layout Standard
-The use of the FFTW-3 library is a bit more complicated then und OS linux.
- See under 
+The use of the FFTW-3 library is a bit more complicated than under OS linux.
+ See 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.fftw.org/install/windows.html"
 
 \end_inset
 
- where you can find precompiled Windows DLLs as downloads and the procedure
- to create import libraries in order to link ngspice to them.
- As a starting point you can find a MS VC++ project file under visualc/vngspice-
-fftw.vcproj where the the place of the library is to adapt.
+ where you can find precompiled Windows DLLs for download and the procedure
+ to create import libraries which are to be linked to ngspice.
+ As a starting point you may use the MS VC++ project file under visualc/vngspice
+-fftw.vcproj where you only have to adapt the location of the import libraries
+ and the dll.
 \end_layout
 
 \begin_layout Subsection
