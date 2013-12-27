@@ -3782,7 +3782,31 @@ meg
 \end_layout
 
 \begin_layout Standard
-Nodes names may be arbitrary character strings and are case insensitive.
+Nodes names may be arbitrary character strings and are case insensitive,
+ if ngspice is used in batch mode (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Batch-mode"
+
+\end_inset
+
+).
+ If in interactive (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interactive-mode"
+
+\end_inset
+
+) or control (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Interactive-mode-with"
+
+\end_inset
+
+) mode, node names may either be plain numbers or arbitrary character strings,
+ but starting with an alphabetical character.
  The ground node must be named 
 \begin_inset Quotes eld
 \end_inset
