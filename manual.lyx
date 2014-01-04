@@ -88071,7 +88071,24 @@ sourcepath A list of the directories to search when a source command is
 \family typewriter
 /usr/local/lib/ngspice
 \family default
-, or whatever LIBPATH is #defined to in the ngspice source.
+, or whatever LIBPATH is #defined to in the ngspice source).
+ The command
+\begin_inset Newline newline
+\end_inset
+
+ 
+\family typewriter
+set sourcepath = ( e:/ D:/ .
+ c:/spice/examples )
+\begin_inset Newline newline
+\end_inset
+
+
+\family default
+ will overwrite the default.
+ The search sequence now is: current directory, e:/, d:/, current directory
+ (again due to .), c:/spice/examples.
+ 'Current directory' is depending on the OS.
 \end_layout
 
 \begin_layout Description
