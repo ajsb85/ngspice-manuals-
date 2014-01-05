@@ -84530,8 +84530,11 @@ infile
 \end_layout
 
 \begin_layout Standard
-The following search path is executed: current directory (OS dependent),
- <prefix>/share/ngspice/scripts, env.
+The following search path is executed to find 
+\series bold
+infile
+\series default
+: current directory (OS dependent), <prefix>/share/ngspice/scripts, env.
  variable NGSPICE_INPUT_DIR (if defined), see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -136047,19 +136050,20 @@ To-Do
 \end_layout
 
 \begin_layout Standard
-The use of the FFTW-3 library is a bit more complicated than under OS linux.
- See 
+To use the FFTW-3 library, download the precompiled MS Windows distribution
+ (either 32 bit or 64 bit) from 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.fftw.org/install/windows.html"
 
 \end_inset
 
- where you can find precompiled Windows DLLs for download and the procedure
- to create import libraries which are to be linked to ngspice.
- As a starting point you may use the MS VC++ project file under visualc/vngspice
--fftw.vcproj where you only have to adapt the location of the import libraries
- and the dll.
+.
+ Extract at least the files fftw3.h, libfftw3-3.def, and libfftw3-3.dll to
+ directory fftw-3.3.3-dll32 (from 32 bit fftw3 for ngspice 32 bit), or to
+ directory fftw-3.3.3-dll64 (from 64 bit fftw3 for ngspice 64 bit).
+ Then select the MS VC++ project file visualc/vngspice-fftw.vcproj for starting
+ VC++, select the appropriate configuration and platform, and off you go.
 \end_layout
 
 \begin_layout Subsection
