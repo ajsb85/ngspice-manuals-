@@ -84529,6 +84529,35 @@ infile
  Lines beginning with the character * are considered comments and are ignored.
 \end_layout
 
+\begin_layout Standard
+The following search path is executed: current directory (OS dependent),
+ <prefix>/share/ngspice/scripts, env.
+ variable NGSPICE_INPUT_DIR (if defined), see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Environmental-variables"
+
+\end_inset
+
+.
+ This sequence may be overriden by setting the internal 
+\series bold
+sourcepath
+\series default
+ variable (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) before calling 
+\family typewriter
+source infile
+\family default
+.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
