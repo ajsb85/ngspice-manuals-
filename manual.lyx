@@ -79285,11 +79285,10 @@ file.eps
  containing a postscript hard-copy of the plot.
  On LINUX gnuplot is called via xterm, which offers a gnuplot console to
  manipulate the data.
- On Windows a gnuplot command console window is opened as well as the plot
- window.
+ On Windows a plot window is opened, the gnuplot command console window
+ is available at a mouse click.
  Of course you have to have gnuplot installed properly on your system.
- This option will work with Gnuplot version 4.2.6, not with version 4.4, but
- again with 4.5 (as of August 2011).
+ This option is tested with Gnuplot 4.6 (as of Jan 2014).
 \end_layout
 
 \begin_layout Standard
@@ -79305,7 +79304,7 @@ png,
 \family typewriter
 file.png
 \family default
- containing a compressed bitmap ready to include in text-processing programs
+ containing a compressed bitmap ready to including in text-processing programs
  like Word etc.
 \end_layout
 
@@ -135239,8 +135238,8 @@ CIDER and XSPICE are included, but the code models for XSPICE (*.cm) are
  The directory (visualc) with its files vngspice.sln (project starter) and
  vngspice.vcproj (project contents) allows to compile and link ngspice with
  MS Visual Studio 2008.
- The project is probably not compatible with Visual Studio 2005 and not
- yet with 2010.
+ The project is probably not compatible with Visual Studio 2005, but may
+ be translated for use with 2010.
 \end_layout
 
 \begin_layout Standard
