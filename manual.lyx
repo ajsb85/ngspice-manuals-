@@ -79365,6 +79365,14 @@ plot5
 \family default
 \series default
 , and can be printed by either the plot(1) program or lpr with the -g flag.
+ See also chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Printing-options"
+
+\end_inset
+
+ for more details (color etc.).
 \end_layout
 
 \begin_layout Subsection
@@ -100387,7 +100395,7 @@ Example 2
 
 \begin_layout Standard
 A more sophisticated input file for Monte Carlo simulation is distributed
- with the file /examples/Monte_Carlo/MCring.sp (
+ with the file /examples/Monte_Carlo/MC_ring.sp (
 \begin_inset CommandInset href
 LatexCommand href
 name "or git repository"
@@ -100505,7 +100513,52 @@ meas
 
 \begin_layout Standard
 For more details, please have a look at the strongly commented input file
- MCring.sp.
+ MC_ring.sp.
+\end_layout
+
+\begin_layout Subsection
+Example 3
+\end_layout
+
+\begin_layout Standard
+The next example is contained in the files MC_2_control.sp and MC_2_circ.sp
+ from folder /examples/Monte_Carlo/.
+ MC_2_control.sp is a ngspice script (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:SCRIPTS"
+
+\end_inset
+
+).
+ It starts a loop by setting the random number generator seed value to the
+ value of the loop counter, sources the circuit file MC_2_circ.sp, runs the
+ simulation, stores a raw file, makes an fft, saves the oscillator frequency
+ thus measured, deletes all outputs, increases the loop counter and restarts
+ the loop.
+ The netlist file MC_2_circ.sp contains the circuit, which is the same ring
+ oscillator as of example 2.
+ However, now the MOS model parameter set, which is included with this netlist
+ file, inherits some AGAUSS functions (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+) to vary threshold voltage, mobility and gate oxide thickness of the NMOS
+ and PMOS transistors.
+ This is an approach similar to what commercial foundries deliver within
+ their device libraries.
+ So this example may be your source for running Monte Carlo with commercial
+ libs.
+ Start example 3 by calling 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice -o MC_2_control.log MC_2_control.sp
 \end_layout
 
 \begin_layout Section
