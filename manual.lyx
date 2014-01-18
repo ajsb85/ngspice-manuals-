@@ -46464,6 +46464,10 @@ reference "sec:Ngspice-Installation-under"
 Code Model Element & .MODEL Cards 
 \end_layout
 
+\begin_layout Subsection
+Syntax
+\end_layout
+
 \begin_layout Standard
 Ngspice includes a library of predefined 
 \begin_inset Quotes eld
@@ -47450,6 +47454,10 @@ reference "cha:Code-Models-and"
 .
 \end_layout
 
+\begin_layout Subsection
+Examples
+\end_layout
+
 \begin_layout Standard
 The following is a list of instance card and associated .MODEL card examples
  showing use of predefined models within an XSPICE deck:
@@ -47541,6 +47549,88 @@ a8 3 %gd(6 7) switch3
 
 \begin_layout LyX-Code
 + r_on=10.0 log=TRUE)
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Search-path-for"
+
+\end_inset
+
+Search path for file input
+\end_layout
+
+\begin_layout Standard
+Several code models (filesource 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Filesource"
+
+\end_inset
+
+, d_source 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Digital-Source"
+
+\end_inset
+
+, d_state 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:State-Machine"
+
+\end_inset
+
+) call additional files for supply of input data.
+ A call to 
+\family typewriter
+file="path/filename"
+\family default
+ (or input_file=, state_file=) in the .model card will start a search sequence
+ for finding the file.
+
+\family typewriter
+ path
+\family default
+ may be an absolute path.
+ If 
+\family typewriter
+path
+\family default
+ is omitted or is a relative path, 
+\family typewriter
+filename
+\family default
+ is looked for according to the following search list:
+\end_layout
+
+\begin_layout Labeling
+\labelwidthstring 00.00.0000
+
+\family typewriter
+Infile_Path/<path/filename>
+\family default
+ (Infile_Path is the path of the input file *.sp containing the netlist)
+\end_layout
+
+\begin_layout Labeling
+\labelwidthstring 00.00.0000
+
+\family typewriter
+NGSPICE_INPUT_DIR/<path/filename> 
+\family default
+(where an additional path is set by the environmental variable)
+\end_layout
+
+\begin_layout Labeling
+\labelwidthstring 00.00.0000
+
+\family typewriter
+<path/filename> 
+\family default
+(where the search is relativ to the current directory (OS dependant))
 \end_layout
 
 \begin_layout Section
@@ -49742,7 +49832,7 @@ Amplitudes can also be scaled and shifted using amplscale and amploffset.
 \end_layout
 
 \begin_layout Description
-Note: The parameter
+Note: The file named by the parameter
 \family typewriter
  filename
 \family default
@@ -49754,15 +49844,14 @@ file=
 \family typewriter
 filename
 \family default
-" has to give an absolute path or name a file placed in an input directory
- specified with the environmental variable NGSPICE_INPUT_DIR (see 
+" is sought after according to a search list described in
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:Environmental-variables"
+reference "sub:Search-path-for"
 
 \end_inset
 
-).
+.
 \begin_inset Newline newline
 \end_inset
 
@@ -61479,6 +61568,29 @@ a4 [2 3 4 5] 1 12 [22 23 24 25 26 27 28 29] state1
 +                     state_file = "newstate.txt" reset_state = 2)
 \end_layout
 
+\begin_layout Description
+Note: The file named by the parameter
+\family typewriter
+ filename
+\family default
+ in 
+\family typewriter
+state_file=
+\family default
+"
+\family typewriter
+filename
+\family default
+" is sought after according to a search list described in
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Search-path-for"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -62477,6 +62589,29 @@ a3 [2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17] input_vector
 
 \begin_layout LyX-Code
 .model input_vector d_source(input_file = "source_simple.text")
+\end_layout
+
+\begin_layout Description
+Note: The file named by the parameter
+\family typewriter
+ filename
+\family default
+ in 
+\family typewriter
+input_file=
+\family default
+"
+\family typewriter
+filename
+\family default
+" is sought after according to a search list described in
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Search-path-for"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -111063,6 +111198,10 @@ Special Purpose Functions:
 \end_layout
 
 \begin_layout LyX-Code
+    char *cm_get_path
+\end_layout
+
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -111932,6 +112071,14 @@ double cm_netlist_get_c()
 double cm_netlist_get_l()
 \end_layout
 
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+char* cm_get_path()
+\end_layout
+
 \begin_layout Standard
 
 \series bold
@@ -111986,6 +112133,17 @@ cm_netlist_get_l()
  and total the capacitance or inductance, respectively, found at that node.
  The functions, as they are currently written, assume they are called by
  a model which has only one single-ended analog input port.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+char* cm_get_path()
+\series default
+ fetches the path of the first netlist input file found on the ngspice command
+ line or in the 'source' command, which ngspice saves to the global variable
+ Infile_Path.
+ 
 \end_layout
 
 \begin_layout Subsubsection
