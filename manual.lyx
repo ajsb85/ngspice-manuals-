@@ -96,11 +96,11 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 26
+Version 26plus
 \begin_inset Newline newline
 \end_inset
 
-(Describes ngspice-26 release version)
+(Describes actual ngspice source code at git)
 \end_layout
 
 \begin_layout Author
@@ -76587,12 +76587,22 @@ status open
 
 \begin_layout Plain Layout
 
-alter  @vg[sin] [ -1 1.5 $&newfreq ]
+let newfreq = 10k
 \end_layout
 
 \begin_layout Plain Layout
 
-alter @Vi[pwl] = [ 0 1.2 $newperiod 0 ] 
+alter  @vg[sin] [ -1 1.5 $&newfreq ]  ; vector
+\end_layout
+
+\begin_layout Plain Layout
+
+set newperiod = 150u
+\end_layout
+
+\begin_layout Plain Layout
+
+alter @Vi[pwl] = [ 0 1.2 $newperiod 0 ] ; variable
 \end_layout
 
 \end_inset
