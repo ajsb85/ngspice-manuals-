@@ -63891,6 +63891,42 @@ GMINSTEPS=x [*] sets number of Gmin steps to be attempted.
 \end_layout
 
 \begin_layout Description
+INTERP interpolates output data onto fixed time steps, detemined by TSTEP
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.TRAN:-Transient-Analysis"
+
+\end_inset
+
+).
+ Uses linear interpolation between previous and next time value.
+ Simulation itself is not influenced by this option.
+ May be used in all simulation modes (batch, control or interactive, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Starting-options"
+
+\end_inset
+
+).
+ This option may drastically reduce memory requirements in control mode
+ or file size in batch mode, but be careful not to choose a too large TSTEP
+ value, otherwise your output data may be corrupted by undersampling.
+ See command 'linearize' (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Linearize*:-Interpolate-to"
+
+\end_inset
+
+) in control or interactive mode to achieve similar outputs by post-processing
+ of data.
+ See ngspice/examples/xspice/delta-sigma/delta-sigma-1.cir how INTERP will
+ reduce memory requirements and speeds up plotting.
+\end_layout
+
+\begin_layout Description
 ITL3=x resets the lower transient analysis iteration limit.
  the default value is 4.
  (Note: not implemented in Spice3).
@@ -70710,6 +70746,12 @@ reference "sub:Write:-Write-data"
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Starting-options"
+
+\end_inset
+
 Starting options
 \end_layout
 
@@ -71676,7 +71718,14 @@ save <nodes>
 \family default
  command will help to reduce memory requirements by saving only the data
  defined by the command.
- 
+ You may alos choose option INTERP (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Transient-Analysis-Options"
+
+\end_inset
+
+) to reduce memory usage.
 \end_layout
 
 \begin_layout Section
@@ -79862,6 +79911,12 @@ reference "sub:Compose:-Compose-a"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Linearize*:-Interpolate-to"
+
+\end_inset
+
 Linearize*: Interpolate to a linear scale
 \end_layout
 
