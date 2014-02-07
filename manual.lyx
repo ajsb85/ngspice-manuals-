@@ -2154,6 +2154,12 @@ reference "sec:.INCLUDE"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Circuit-elements-(device"
+
+\end_inset
+
 Circuit elements (device instances)
 \end_layout
 
@@ -63621,6 +63627,28 @@ MAXWARNS=x specifies the maximum number of SOA (Safe Operating Area) warning
  messages per model (default: 5).
 \end_layout
 
+\begin_layout Description
+SAVECURRENTS save currents through all terminals of the following devices:
+ M, J, Q, D, R, C, L, B, F, G, W, S, I (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Circuit-elements-(device"
+
+\end_inset
+
+).
+ Recommended only for small circuits, because otherwise memory requirements
+ explode and simulation speed suffers.
+ See 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Measuring-current-in"
+
+\end_inset
+
+ for more details.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -69981,6 +70009,220 @@ out
 \series default
  yields the maximum number of characters plotted in a row, if printing in
  columns or an ASCII-plot is selected.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Measuring-current-in"
+
+\end_inset
+
+Measuring current through device terminals
+\end_layout
+
+\begin_layout Subsection
+Adding a voltage source in series
+\end_layout
+
+\begin_layout Standard
+Originally the ngspice matrix solver delivers node voltages and currents
+ through independent voltage sources.
+ So to measure the currents through a resistor you may add a voltage source
+ in series with dc voltage 0.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Current measurement with series voltage source
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+*measure current through R1
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 1 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 1 0 5
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 1 0 10
+\end_layout
+
+\begin_layout Plain Layout
+
+* will become
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 1 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 1 11 5
+\end_layout
+
+\begin_layout Plain Layout
+
+Vmess 11 0 dc 0
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 1 0 10
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Using option 'savecurrents'
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Current measurement with series voltage source
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+*measure current through R1 and R2
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 1 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 1 0 5
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 1 0 10
+\end_layout
+
+\begin_layout Plain Layout
+
+.options savecurrents
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The option 
+\series bold
+savecurrents
+\series default
+ will add .save lines (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:.SAVE-Lines"
+
+\end_inset
+
+) like
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.save @r1[i]
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.save @r2[i]
+\end_layout
+
+\begin_layout Standard
+to your input file information read during circuit parsing.
+ These newly created vectors contain the terminal currents of the devices
+ R1 and R2.
+ 
+\end_layout
+
+\begin_layout Standard
+You will find information of the nomenclature in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Model-and-Device"
+
+\end_inset
+
+, also how to plot these vectors.
+ The following devices are supported: M, J, Q, D, R, C, L, B, F, G, W, S,
+ I (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Circuit-elements-(device"
+
+\end_inset
+
+).
+ For M only MOSFET models MOS1 to MOS9 are included so far.
+ Devices in subcircuits are supported as well.
+ Be careful when choosing this option in larger circuits, because 1 to 4
+ additional output vectors are created per device which may consume lots
+ of memory.
 \end_layout
 
 \begin_layout Chapter
