@@ -21072,9 +21072,9 @@ LAPLACE
 \begin_layout Standard
 Currently ngspice does not offer a direct E-Source element with the LAPLACE
  option.
- There is however, a XSPICE code model equivalent called 
+ There is however a XSPICE code model equivalent called 
 \series bold
-x_fer
+s_xfer
 \series default
  (see chapt.
  
@@ -21085,7 +21085,7 @@ reference "sub:S-Domain-Transfer-Function"
 \end_inset
 
 ), which you may invoke manually.
- The XSPICE option has to enabled (
+ The XSPICE option has to be enabled (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Ngspice-Installation-under"
@@ -21135,7 +21135,12 @@ status open
 
 \begin_layout Plain Layout
 
-ELOPASS 4 0 LAPLACE {V(1)} {10 / (s/6800 + 1)}
+ELOPASS 4 0 LAPLACE {V(1)}
+\end_layout
+
+\begin_layout Plain Layout
+
++                   {5 * (s/100 + 1) / (s^2/42000 + s/60 + 1)}
 \end_layout
 
 \end_inset
@@ -21159,12 +21164,22 @@ AELOPASS 1 int_4 filter1
 
 \begin_layout Plain Layout
 
-.model filter1 x_fer(gain=10 int_ic=[0 0] num_coeff=[1]
+.model filter1 s_xfer(gain=5
 \end_layout
 
 \begin_layout Plain Layout
 
-+                    den_coeff=[1 1.47e-4]
++                    num_coeff=[{1/100} 1]
+\end_layout
+
+\begin_layout Plain Layout
+
++                    den_coeff=[{1/42000} {1/60} 1]
+\end_layout
+
+\begin_layout Plain Layout
+
++                    int_ic=[0 0])
 \end_layout
 
 \begin_layout Plain Layout
@@ -21184,8 +21199,8 @@ ELOPASS 4 0 int_4 0 1
 
 \begin_layout Standard
 where you have the voltage of node 1 as input, an intermediate output node
- int_4 and an E-source as buffer, so to keep the name 'ELOPASS' available
- if further processing is required.
+ int_4 and an E-source as buffer to keep the name 'ELOPASS' available if
+ further processing is required.
 \end_layout
 
 \begin_layout Standard
@@ -21254,12 +21269,22 @@ AELOPASS int_1 int_4 filter1
 
 \begin_layout Plain Layout
 
-.model filter1 x_fer(gain=10 int_ic=[0 0] num_coeff=[1]
+.model filter1 s_xfer(gain=10
 \end_layout
 
 \begin_layout Plain Layout
 
-+                    den_coeff=[1 1.47e-4]
++                    num_coeff=[1]
+\end_layout
+
+\begin_layout Plain Layout
+
++                    den_coeff=[{1/6800} 1]
+\end_layout
+
+\begin_layout Plain Layout
+
++                    int_ic=[0])
 \end_layout
 
 \begin_layout Plain Layout
@@ -52269,15 +52294,19 @@ s
 \end_layout
 
 \begin_layout LyX-Code
-.model filter s_xfer(gain=0.139713 int_ic=[0 0 0]
+.model filter s_xfer(gain=0.139713 
 \end_layout
 
 \begin_layout LyX-Code
-+ num_coeff=[1.0 0.0 0.07464102] 
++  num_coeff=[1.0 0.0 0.7464102] 
 \end_layout
 
 \begin_layout LyX-Code
-+ den_coeff=[1.0 0.998942 0.01170077])
++  den_coeff=[1.0 0.998942 0.001170077]
+\end_layout
+
+\begin_layout LyX-Code
++  int_ic=[0 0])
 \end_layout
 
 \begin_layout LyX-Code
@@ -52358,7 +52387,7 @@ a12 node1 node2 cheby1
 \end_layout
 
 \begin_layout LyX-Code
-+                    int_ic=[0 0 0] denormalized_freq=1500)
++                    int_ic=[0 0] denormalized_freq=1500)
 \end_layout
 
 \begin_layout Standard
@@ -52383,7 +52412,7 @@ The
 \series bold
 int_ic
 \series default
- parameter is an array that must be of the same size as the array of values
+ parameter is an array that must be of size one less as the array of values
  specified for the 
 \series bold
 den_coeff
@@ -52416,7 +52445,7 @@ a14 9 22 cheby_LP_3KHz
 \end_layout
 
 \begin_layout LyX-Code
-.model cheby_LP_3KHz s_xfer(in_offset=0.0 gain=1.0 int_ic=[0 0 0]
+.model cheby_LP_3KHz s_xfer(in_offset=0.0 gain=1.0 int_ic=[0 0]
 \end_layout
 
 \begin_layout LyX-Code
