@@ -152,7 +152,7 @@ Description
 \bar no
 \noun off
 \color none
- resistance
+ resistance (r)
 \end_layout
 
 \end_inset
@@ -1167,7 +1167,7 @@ Scale factor
 \bar no
 \noun off
 \color none
- noisy
+ noisy (noise)
 \end_layout
 
 \end_inset
@@ -2068,7 +2068,7 @@ Resistor model parameters
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="18" columns="5">
+<lyxtabular version="3" rows="20" columns="5">
 <features tabularvalignment="middle">
 <column alignment="right" valignment="top" width="0">
 <column alignment="left" valignment="top" width="0">
@@ -3356,7 +3356,7 @@ Resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+wf
 \end_layout
 
 \end_inset
@@ -3365,7 +3365,7 @@ Resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+InOut
 \end_layout
 
 \end_inset
@@ -3374,7 +3374,7 @@ Resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+real
 \end_layout
 
 \end_inset
@@ -3383,7 +3383,101 @@ Resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
+Flicker noise width exponent
+\end_layout
 
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+lf
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+InOut
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flicker noise length exponent
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ef
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+InOut
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Flicker noise frequency exponent
 \end_layout
 
 \end_inset
