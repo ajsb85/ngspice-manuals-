@@ -1955,7 +1955,7 @@ The algorithm has reached convergence when the difference between the last
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\left|v_{n}^{(k+1)}-v_{n}^{(k)}\right|\leq\mathtt{RELTOL}*v_{n_{max}}+\mathtt{VNTOL}
+\left|v_{n}^{(k+1)}-v_{n}^{(k)}\right|\leq\mathtt{RELTOL}\:v_{n_{max}}+\mathtt{VNTOL}
 \end{equation}
 
 \end_inset
@@ -2030,7 +2030,7 @@ Ngspice computes the difference between the value of the nonlinear function
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\left|\widehat{i_{branch}^{(k+1)}}-i_{branch}^{(k)}\right|\leq\mathtt{RELTOL}*i_{br_{max}}+\mathtt{ABSTOL}
+\left|\widehat{i_{branch}^{(k+1)}}-i_{branch}^{(k)}\right|\leq\mathtt{RELTOL}\:i_{br_{max}}+\mathtt{ABSTOL}
 \end{equation}
 
 \end_inset
@@ -9711,8 +9711,8 @@ Ngspice calculates the nominal resistance as
 \begin_inset Formula 
 \begin{equation}
 \begin{alignedat}{1}\begin{array}{cc}
-R_{nom}= & \frac{{{\rm VALUE}*{\rm scale}}}{m}\\
-R_{acnom}= & \frac{{{\rm ac}*{\rm scale}}}{m}
+R_{nom}= & \frac{{{\rm VALUE}\:{\rm scale}}}{m}\\
+R_{acnom}= & \frac{{{\rm ac}\:{\rm scale}}}{m}
 \end{array}\end{alignedat}
 \end{equation}
 
@@ -10679,7 +10679,7 @@ TNOM
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-R(T)=R({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
+R(T)=R({\rm TNOM})\:\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
 \end{equation}
 
 \end_inset
@@ -11567,7 +11567,7 @@ Ngspice calculates the nominal capacitance as described below:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-C_{nom}={{{\rm value}*{\rm scale}}*m}
+C_{nom}={{{\rm value}\cdot{\rm scale}}\cdot m}
 \end{equation}
 
 \end_inset
@@ -12446,7 +12446,7 @@ value
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-C_{nom}={{{\rm value}*{\rm scale}}*m}
+C_{nom}={{{\rm value}\cdot{\rm scale}}\cdot m}
 \end{equation}
 
 \end_inset
@@ -12461,7 +12461,7 @@ If model capacitance is specified then
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-C_{nom}={{{\rm CAP}*{\rm scale}}*m}
+C_{nom}={{{\rm CAP}\cdot{\rm scale}}\cdot m}
 \end{equation}
 
 \end_inset
@@ -12531,7 +12531,7 @@ THICK
 \begin_inset Formula 
 \begin{equation}
 \begin{array}{cc}
-{\rm CJ}=\frac{{{\rm DI}*\epsilon_{0}}}{{\rm THICK}} & \mathrm{if\: DI\: is\: specified,}\\
+{\rm CJ}=\frac{{{\rm DI}\:\epsilon_{0}}}{{\rm THICK}} & \mathrm{if\:DI\:is\:specified,}\\
 {\rm CJ}=\frac{{\epsilon_{SiO_{2}}}}{{\rm THICK}} & \mathrm{otherwise.}
 \end{array}
 \end{equation}
@@ -12559,7 +12559,7 @@ If the relative dielectric constant is not specified the one for SiO2 is
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-C_{nom}={C_{0}*{\rm scale}*m}
+C_{nom}={C_{0}\:{\rm scale}\:m}
 \end{equation}
 
 \end_inset
@@ -12575,7 +12575,7 @@ After the nominal capacitance is calculated, it is adjusted for temperature
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-C(T)=C({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
+C(T)=C({\rm TNOM})\:\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
 \end{equation}
 
 \end_inset
@@ -13128,7 +13128,7 @@ Ngspice calculates the nominal inductance as described below:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-L_{nom}=\frac{{{\rm value}*{\rm scale}}}{m}
+L_{nom}=\frac{{{\rm value}\:{\rm scale}}}{m}
 \end{equation}
 
 \end_inset
@@ -13624,7 +13624,7 @@ value
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-L_{nom}=\frac{{{\rm value}*{\rm scale}}}{m}
+L_{nom}=\frac{{{\rm value}\:{\rm scale}}}{m}
 \end{equation}
 
 \end_inset
@@ -13639,7 +13639,7 @@ If model inductance is specified then
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-L_{nom}=\frac{{{\rm IND}*{\rm scale}}}{m}
+L_{nom}=\frac{{{\rm IND}\:{\rm scale}}}{m}
 \end{equation}
 
 \end_inset
@@ -13689,8 +13689,8 @@ LENGTH
 \begin_inset Formula 
 \begin{equation}
 \begin{cases}
-L_{nom}=\frac{{{\rm MU}*\mu_{0}*{\rm NT}^{2}*{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{if\:}{\rm MU\mathrm{\: is\: specified,}}\\
-L_{nom}=\frac{{\mu_{0}*{\rm NT}^{2}*{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{otherwise.}
+L_{nom}=\frac{{{\rm MU}\:\mu_{0}\:{\rm NT}^{2}\:{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{if\:}{\rm MU\mathrm{\:is\:specified,}}\\
+L_{nom}=\frac{{\mu_{0}\:{\rm NT}^{2}\:{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{otherwise.}
 \end{cases}
 \end{equation}
 
@@ -13712,7 +13712,7 @@ with
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-L(T)=L({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
+L(T)=L({\rm TNOM})\:\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
 \end{equation}
 
 \end_inset
@@ -16290,7 +16290,7 @@ The shape of the waveform is described by the following formula:
 \begin{equation}
 V\left(t\right)=\begin{cases}
 V0 & \mathrm{if\;0\leq t}<TD\\
-V0+VA\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi FREQ\left(t-TD\right)\right) & \mathrm{if}\; TD\leq t<TSTOP
+V0+VA\:\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi\cdot FREQ\cdot\left(t-TD\right)\right) & \mathrm{if}\;TD\leq t<TSTOP
 \end{cases}
 \end{equation}
 
@@ -17137,7 +17137,7 @@ The shape of the waveform is described by the following equation:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-V(t)=V_{O}+V_{A}\sin\left(2\pi FCt+MDI\sin\left(2\pi FSt\right)\right)
+V(t)=V_{O}+V_{A}\sin\left(2\pi\cdot FC\cdot t+MDI\sin\left(2\pi\cdot FS\cdot t\right)\right)
 \end{equation}
 
 \end_inset
@@ -17482,7 +17482,7 @@ The shape of the waveform is described by the following equation:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-V(t)=V_{A}*\left(VO+\sin\left(2\pi MFt\right)\right)*\sin\left(2\pi FCt\right)
+V(t)=V_{A}\left(VO+\sin\left(2\pi\cdot MF\cdot t\right)\right)\sin\left(2\pi\cdot FC\cdot t\right)
 \end{equation}
 
 \end_inset
@@ -19656,7 +19656,7 @@ A simple model is implemented for temperature behavior by the formula:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-I(T)=I({\rm TNOM})\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
+I(T)=I({\rm TNOM})\:\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
 \end{equation}
 
 \end_inset
@@ -27823,56 +27823,56 @@ m
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $AREA_{eff}={\rm AREA}\cdot{\rm M}$
+\begin_inset Formula $AREA_{eff}={\rm AREA}\:m$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $PJ_{eff}={\rm PJ}\cdot{\rm M}$
+\begin_inset Formula $PJ_{eff}={\rm PJ}\:m$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $IS_{eff}={\rm IS}\cdot AREA_{eff}+{\rm JSW}*PJ_{eff}$
+\begin_inset Formula $IS_{eff}={\rm IS}\:AREA_{eff}+{\rm JSW}\:PJ_{eff}$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $IBV_{eff}={\rm IBV}\cdot AREA_{eff}$
+\begin_inset Formula $IBV_{eff}={\rm IBV}\:AREA_{eff}$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $IK_{eff}={\rm IK}\cdot AREA_{eff}$
+\begin_inset Formula $IK_{eff}={\rm IK}\:AREA_{eff}$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $IKR_{eff}={\rm IKR}\cdot AREA_{eff}$
+\begin_inset Formula $IKR_{eff}={\rm IKR}\:AREA_{eff}$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $CJ_{eff}={\rm CJ0}\cdot AREA_{eff}$
+\begin_inset Formula $CJ_{eff}={\rm CJ0}\:AREA_{eff}$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $CJP_{eff}={\rm CJP}\cdot PJ_{eff}$
+\begin_inset Formula $CJP_{eff}={\rm CJP}\:PJ_{eff}$
 \end_inset
 
 
@@ -27886,9 +27886,9 @@ Diode DC, Transient and AC model equations
 \begin_inset Formula 
 \begin{equation}
 I_{D}=\begin{cases}
-IS_{eff}(e^{\frac{qV_{D}}{NkT}}-1)+V_{D}*GMIN, & \mathrm{if}\; V_{D}\geq-3\frac{NkT}{q}\\
--IS_{eff}[1+(\frac{3NkT}{qV_{D}e})^{3}]+V_{D}*GMIN, & \mathrm{if}\;-BV_{eff}<V_{D}<-3\frac{NkT}{q}\\
--IS_{eff}(e^{\frac{-q(BV_{eff}+V_{D})}{NkT}})+V_{D}*GMIN, & \mathrm{if}\; V_{D}\leq-BV_{eff}
+IS_{eff}(e^{\frac{qV_{D}}{NkT}}-1)+V_{D}\cdot GMIN, & \mathrm{if}\;V_{D}\geq-3\frac{NkT}{q}\\
+-IS_{eff}[1+(\frac{3NkT}{qV_{D}e})^{3}]+V_{D}\cdot GMIN, & \mathrm{if}\;-BV_{eff}<V_{D}<-3\frac{NkT}{q}\\
+-IS_{eff}(e^{\frac{-q(BV_{eff}+V_{D})}{NkT}})+V_{D}\cdot GMIN, & \mathrm{if}\;V_{D}\leq-BV_{eff}
 \end{cases}
 \end{equation}
 
@@ -28120,8 +28120,8 @@ The depletion capacitance is more complex to model, since the function used
 \begin_inset Formula 
 \begin{eqnarray}
 C_{depl_{bw}} & = & \begin{cases}
-CJ_{eff}\cdot(1-\frac{V_{D}}{{\rm VJ}})^{-{\rm MJ}}, & \mathrm{if}\; V_{D}<{\rm FC}\cdot{\rm VJ}\\
-CJ_{eff}\cdot\frac{1-{\rm FC}\cdot(1+{\rm MJ}I)+{\rm MJ}\cdot\frac{V_{D}}{{\rm VJ}}}{(1-{\rm FC})^{(1+{\rm MJ})}}, & otherwise.
+CJ_{eff}(1-\frac{V_{D}}{{\rm VJ}})^{-{\rm MJ}}, & \mathrm{if}\;V_{D}<{\rm FC}\cdot{\rm VJ}\\
+CJ_{eff}\frac{1-{\rm FC}(1+{\rm MJ}I)+{\rm MJ}\frac{V_{D}}{{\rm VJ}}}{(1-{\rm FC})^{(1+{\rm MJ})}}, & \textrm{otherwise}.
 \end{cases}
 \end{eqnarray}
 
@@ -28134,8 +28134,8 @@ CJ_{eff}\cdot\frac{1-{\rm FC}\cdot(1+{\rm MJ}I)+{\rm MJ}\cdot\frac{V_{D}}{{\rm V
 \begin_inset Formula 
 \begin{equation}
 C_{depl_{sw}}=\begin{cases}
-CJP_{eff}\cdot(1-\frac{V_{D}}{{\rm PHP}})^{-{\rm MJSW}}, & \mathrm{if\; V_{D}<{\rm FCS}\cdot{\rm PHP}}\\
-CJP_{eff}\cdot\frac{1-{\rm FCS}\cdot(1+{\rm MJSW})+{\rm MJSW}\cdot\frac{V_{D}}{{\rm PHP}}}{(1-{\rm FCS})^{(1+{\rm MJSW})}}, & otherwise.
+CJP_{eff}(1-\frac{V_{D}}{{\rm PHP}})^{-{\rm MJSW}}, & \mathrm{if\;V_{D}<{\rm FCS}\cdot{\rm PHP}}\\
+CJP_{eff}\frac{1-{\rm FCS}(1+{\rm MJSW})+{\rm MJSW}\cdot\frac{V_{D}}{{\rm PHP}}}{(1-{\rm FCS})^{(1+{\rm MJSW})}}, & \textrm{otherwise}.
 \end{cases}
 \end{equation}
 
@@ -28158,7 +28158,7 @@ The temperature affects many of the parameters in the equations above, and
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-EG_{nom}=1.16-7.02e^{-4}\cdot\frac{{\rm TNOM}^{2}}{{{\rm TNOM}+1108.0}}
+EG_{nom}=1.16-7.02e^{-4}\frac{{\rm TNOM}^{2}}{{{\rm TNOM}+1108.0}}
 \end{equation}
 
 \end_inset
@@ -28169,7 +28169,7 @@ EG_{nom}=1.16-7.02e^{-4}\cdot\frac{{\rm TNOM}^{2}}{{{\rm TNOM}+1108.0}}
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-EG(T)=1.16-7.02e^{-4}\cdot\frac{T^{2}}{{{\rm TNOM}+1108.0}}
+EG(T)=1.16-7.02e^{-4}\frac{T^{2}}{{{\rm TNOM}+1108.0}}
 \end{equation}
 
 \end_inset
@@ -28184,7 +28184,7 @@ The leakage current temperature's dependence is:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-IS(T)={\rm IS}\cdot e^{\frac{logfactor}{{\rm N}}}
+IS(T)={\rm IS}\:e^{\frac{logfactor}{{\rm N}}}
 \end{equation}
 
 \end_inset
@@ -28195,7 +28195,7 @@ IS(T)={\rm IS}\cdot e^{\frac{logfactor}{{\rm N}}}
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-JSW(T)={\rm JSW}\cdot e^{\frac{logfactor}{{\rm N}}}
+JSW(T)={\rm JSW}\:e^{\frac{logfactor}{{\rm N}}}
 \end{equation}
 
 \end_inset
@@ -28210,7 +28210,7 @@ where "logfactor" is defined as
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-logfactor=\frac{{\rm EG}}{V_{t}({\rm TNOM})}-\frac{{\rm EG}}{V_{t}(T)}+{\rm XTI}\cdot\ln(\frac{T}{{\rm TNOM}})
+logfactor=\frac{{\rm EG}}{V_{t}({\rm TNOM})}-\frac{{\rm EG}}{V_{t}(T)}+{\rm XTI}\:\ln(\frac{T}{{\rm TNOM}})
 \end{equation}
 
 \end_inset
@@ -28226,7 +28226,7 @@ The contact potentials (bottom-wall an sidewall) temperature dependence
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-VJ(T)={\rm VJ}\cdot(\frac{T}{{\rm TNOM}})-V_{t}(T)\cdot\left[3\cdot\ln(\frac{T}{{\rm TNOM}})+\frac{{\rm EG_{nom}}}{V_{t}({\rm TNOM})}-\frac{{\rm EG(T)}}{V_{t}(T)}\right]
+VJ(T)={\rm VJ}(\frac{T}{{\rm TNOM}})-V_{t}(T)\left[3\cdot\ln(\frac{T}{{\rm TNOM}})+\frac{{\rm EG_{nom}}}{V_{t}({\rm TNOM})}-\frac{{\rm EG(T)}}{V_{t}(T)}\right]
 \end{equation}
 
 \end_inset
@@ -28237,7 +28237,7 @@ VJ(T)={\rm VJ}\cdot(\frac{T}{{\rm TNOM}})-V_{t}(T)\cdot\left[3\cdot\ln(\frac{T}{
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-PHP(T)={\rm PHP}\cdot(\frac{T}{{\rm TNOM}})-V_{t}(T)\cdot\left[3\cdot\ln(\frac{T}{{\rm TNOM}})+\frac{{\rm EG_{nom}}}{V_{t}({\rm TNOM})}-\frac{{\rm EG(T)}}{V_{t}(T)}\right]
+PHP(T)={\rm PHP}(\frac{T}{{\rm TNOM}})-V_{t}(T)\left[3\cdot\ln(\frac{T}{{\rm TNOM}})+\frac{{\rm EG_{nom}}}{V_{t}({\rm TNOM})}-\frac{{\rm EG(T)}}{V_{t}(T)}\right]
 \end{equation}
 
 \end_inset
@@ -28252,7 +28252,7 @@ The depletion capacitances temperature dependence is:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-CJ(T)={\rm CJ}\cdot\left[1+{\rm MJ}\cdot(4.0e^{-4}\cdot(T-{\rm TNOM})-\frac{VJ(T)}{{\rm VJ}}+1)\right]
+CJ(T)={\rm CJ}\left[1+{\rm MJ}(4.0e^{-4}(T-{\rm TNOM})-\frac{VJ(T)}{{\rm VJ}}+1)\right]
 \end{equation}
 
 \end_inset
@@ -28263,7 +28263,7 @@ CJ(T)={\rm CJ}\cdot\left[1+{\rm MJ}\cdot(4.0e^{-4}\cdot(T-{\rm TNOM})-\frac{VJ(T
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-CJSW(T)={\rm CJSW}\cdot\left[1+{\rm MJSW}\cdot(4.0e^{-4}\cdot(T-{\rm TNOM})-\frac{PHP(T)}{{\rm PHP}}+1)\right]
+CJSW(T)={\rm CJSW}\left[1+{\rm MJSW}(4.0e^{-4}(T-{\rm TNOM})-\frac{PHP(T)}{{\rm PHP}}+1)\right]
 \end{equation}
 
 \end_inset
@@ -28278,7 +28278,7 @@ The transit time temperature dependence is:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-TT(T)={\rm TT}\cdot(1+{\rm TTT1}\cdot(T-{\rm TNOM})+{\rm TTT2}\cdot(T-{\rm TNOM})^{2})
+TT(T)={\rm TT}(1+{\rm TTT1}(T-{\rm TNOM})+{\rm TTT2}(T-{\rm TNOM})^{2})
 \end{equation}
 
 \end_inset
@@ -28293,7 +28293,7 @@ The junction grading coefficient temperature dependence is:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-MJ(T)={\rm MJ}\cdot(1+{\rm TM1}\cdot(T-{\rm TNOM})+{\rm TM2}\cdot(T-{\rm TNOM})^{2})
+MJ(T)={\rm MJ}(1+{\rm TM1}(T-{\rm TNOM})+{\rm TM2}(T-{\rm TNOM})^{2})
 \end{equation}
 
 \end_inset
@@ -28308,7 +28308,7 @@ The series resistance temperature dependence is:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-RS(T)={\rm RS}\cdot(1+{\rm TRS}\cdot(T-{\rm TNOM})+{\rm TRS2}\cdot(T-{\rm TNOM})^{2})
+RS(T)={\rm RS}(1+{\rm TRS}(T-{\rm TNOM})+{\rm TRS2}(T-{\rm TNOM})^{2})
 \end{equation}
 
 \end_inset
@@ -28353,7 +28353,7 @@ The shot and flicker noise contributions are:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\overline{i_{d}^{2}}=2qI_{D}\Delta f+\frac{KF*I_{D}^{AF}}{f}\Delta f
+\overline{i_{d}^{2}}=2qI_{D}\Delta f+\frac{KF\cdot I_{D}^{AF}}{f}\Delta f
 \end{equation}
 
 \end_inset
@@ -30646,7 +30646,11 @@ PTF
 \begin_inset Text
 
 \begin_layout Plain Layout
-Excess phase at freq=1.0/(TF*2PI) Hz.
+Excess phase at freq=
+\begin_inset Formula $\dfrac{1}{2\pi TF}$
+\end_inset
+
+ Hz.
 \end_layout
 
 \end_inset
@@ -34505,7 +34509,7 @@ vgst=vgs-VTO
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\beta_{p}=BETA*(1+LAMBDA*vds)
+\beta_{p}=BETA\:(1+LAMBDA\:vds)
 \end{equation}
 
 \end_inset
@@ -34528,9 +34532,9 @@ bfac=\frac{1-B}{PB-VTO}
 \begin_inset Formula 
 \begin{equation}
 I_{Drain}=\begin{cases}
-vds*GMIN, & \mathrm{if}\; vgst\leq0\\
-\beta_{p}*vds*(vds*(bfac*vds-B)*vgst*(2*B+3*bfac*(vgst-vds)))+vds*GMIN, & \mathrm{if}\; vgst\geq vds\\
-\beta_{p}*vgst^{2}*(B+vgst*bfac)+vds*GMIN, & \mathrm{if}\; vgst<vds
+vds\cdot GMIN, & \mathrm{if}\;vgst\leq0\\
+\beta_{p}\:vds\:(vds\:(bfac\:vds-B)\:vgst\:(2B+3bfac\:(vgst-vds)))+vds\cdot GMIN, & \mathrm{if}\;vgst\geq vds\\
+\beta_{p}\:vgst^{2}\:(B+vgst\:bfac)+vds\cdot GMIN, & \mathrm{if}\;vgst<vds
 \end{cases}
 \end{equation}
 
@@ -34557,9 +34561,9 @@ key "key-9"
 \begin_inset Formula 
 \begin{equation}
 I_{Drain}=\begin{cases}
-vds*GMIN, & \mathrm{if}\; vgst\leq0\\
-\beta_{p}*vds*(2*vgst-vds)+vds*GMIN, & \mathrm{if}\; vgst\geq vds\\
-\beta_{p}*vgst^{2}+vds*GMIN, & \mathrm{if}\; vgst<vds
+vds\cdot GMIN, & \mathrm{if}\;vgst\leq0\\
+\beta_{p}\:vds\:(2vgst-vds)+vds\cdot GMIN, & \mathrm{if}\;vgst\geq vds\\
+\beta_{p}\:vgst^{2}+vds\cdot GMIN, & \mathrm{if}\;vgst<vds
 \end{cases}
 \end{equation}
 
@@ -35726,7 +35730,7 @@ Additional to the standard thermal and flicker noise model an alternative
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-S_{noise}=\frac{2}{3}*4*k*T*BETA*Vgst*\frac{(1+\text{\alpha}+\alpha^{2})}{1+\alpha}*GDSNOI
+S_{noise}=\frac{2}{3}\:4kT\cdot BETA\cdot Vgst\:\frac{(1+\text{\alpha}+\alpha^{2})}{1+\alpha}GDSNOI
 \end{equation}
 
 \end_inset
@@ -52350,7 +52354,7 @@ s
 
 \begin_layout Standard
 \align center
-\begin_inset Formula $N(s)=0.139713\cdot\{\frac{s^{2}+0.7464102}{s^{2}+0.998942s+0.00117077}\}$
+\begin_inset Formula $N(s)=0.139713\cdot\frac{s^{2}+0.7464102}{s^{2}+0.998942s+0.00117077}$
 \end_inset
 
 
@@ -52397,7 +52401,7 @@ shifts
 
 \begin_layout Standard
 \align center
-\begin_inset Formula $N(s)=0.139713\cdot\{\frac{1.0}{s^{2}+1.09773s+1.10251}\}$
+\begin_inset Formula $N(s)=0.139713\cdot\frac{1.0}{s^{2}+1.09773s+1.10251}$
 \end_inset
 
 
