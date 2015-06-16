@@ -1941,7 +1941,7 @@ Voltage convergence criterion
 \end_layout
 
 \begin_layout Standard
-The algorithm has reached convergence if the difference between the last
+The algorithm has reached convergence when the difference between the last
  iteration 
 \begin_inset Formula $k$
 \end_inset
@@ -1950,7 +1950,6 @@ The algorithm has reached convergence if the difference between the last
 \begin_inset Formula $k+1)$
 \end_inset
 
-:
 \end_layout
 
 \begin_layout Standard
@@ -2024,8 +2023,8 @@ Ngspice checks the convergence on the non-linear functions that describe
 
 \begin_layout Standard
 Ngspice computes the difference between the value of the nonlinear function
- computed for last voltage and the linear approximation of the same current
- computed with the actual voltage:
+ computed for the last voltage and the linear approximation of the same
+ current computed with the actual voltage
 \end_layout
 
 \begin_layout Standard
@@ -9705,7 +9704,7 @@ Rmd 134 57 1.5k noisy=0
 \end_layout
 
 \begin_layout Standard
-Ngspice calculates the nominal resistance as described below:
+Ngspice calculates the nominal resistance as
 \end_layout
 
 \begin_layout Standard
@@ -13701,13 +13700,13 @@ L_{nom}=\frac{{\mu_{0}*{\rm NT}^{2}*{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{otherw
 \end_layout
 
 \begin_layout Standard
-with:
+with
 \begin_inset Formula $\mu_{0}=1.25663706143592e-6\frac{H}{m}$
 \end_inset
 
 .
  After the nominal inductance is calculated, it is adjusted for temperature
- by the formula:
+ by the formula
 \end_layout
 
 \begin_layout Standard
@@ -27915,7 +27914,7 @@ ibv
 \family default
 \series default
 .
- For the diode model to be consistent, the current value cannot be arbitrary
+ For the diode model to be consistent, the current value cannot be arbitrarily
  chosen, since the reverse bias and breakdown regions must match.
  When the diode enters breakdown region from reverse bias, the current is
  calculated using the formula
@@ -64516,7 +64515,8 @@ uic
 \family typewriter
 .ic
 \family default
- control line are forced to the desired initial values during the bias solution.
+ control lines are forced to the desired initial values during the bias
+ solution.
  During transient analysis, the constraint on these node voltages is removed.
  This is the preferred method since it allows ngspice to compute a consistent
  dc solution.
@@ -85035,7 +85035,8 @@ For ngutmeg: reads commands from the file
 infile
 \series default
 .
- Lines beginning with the character * are considered comments and are ignored.
+ Lines beginning with the character '*' are considered comments and are
+ ignored.
 \end_layout
 
 \begin_layout Standard
@@ -88789,7 +88790,7 @@ courier
 
 \begin_layout Description
 wfont_size The size of the windows font.
- Default is depending on systems settings, something like 
+ The default depends on system settings.
 \end_layout
 
 \begin_layout Description
