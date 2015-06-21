@@ -25230,7 +25230,7 @@ mname
 \family default
 \series default
  is the model name.
- Instance parameters may follow, dedicated to only the diode described in
+ Instance parameters may follow, dedicated to only the diode described on
  the respective line.
 
 \family typewriter
@@ -25247,14 +25247,14 @@ pj
 \family default
 \series default
  is the perimeter scale factor, scaling the sidewall saturation current
- and it's associated capacitance.
+ and its associated capacitance.
  
 \family typewriter
 \series bold
 m
 \family default
 \series default
- is a multiplier to area and perimeter, and
+ is a multiplier of area and perimeter, and
 \family typewriter
 \series bold
  off
@@ -25293,8 +25293,8 @@ temp
 .option
 \family default
  control line.
- The temperature of each instance can be can be specified as an offset to
- the circuit temperature with the 
+ The temperature of each instance can be specified as an offset to the circuit
+ temperature with the 
 \family typewriter
 \series bold
 dtemp
@@ -25361,7 +25361,7 @@ m
 eg
 \family default
 \series default
-, the energy and 
+, the energy, and 
 \family typewriter
 \series bold
 xti
@@ -27743,8 +27743,8 @@ Diode Equations
 
 \begin_layout Standard
 The junction diode is the basic semiconductor device and the simplest one
- modeled in ngspice, but it's model is quite complex, even if not all the
- physical phenomena affecting a pn junction are modeled.
+ in ngspice, but its model is quite complex, even when not all the physical
+ phenomena affecting a pn junction are handled.
  The diode is modeled in three different regions:
 \end_layout
 
@@ -27755,8 +27755,8 @@ Forward bias
 \emph default
 : the anode is more positive than the cathode, the diode is "on" and can
  conduct large currents.
- To avoid convergence problems and unrealistic high current, it is better
- to specify a series resistance to limit current with 
+ To avoid convergence problems and unrealistic high current, it is prudent
+ to specify a series resistance to limit current with the 
 \family typewriter
 \series bold
 rs
@@ -27779,14 +27779,14 @@ Reverse bias
 \emph on
 Breakdown
 \emph default
-: the breakdown region is model led only if the 
+: the breakdown region is modeled only if the 
 \family typewriter
 \series bold
 bv
 \family default
 \series default
  model parameter is given.
- When a diode enters breakdown the current increase exponentially (remember
+ When a diode enters breakdown the current increases exponentially (remember
  to limit it); 
 \family typewriter
 \series bold
@@ -27900,7 +27900,7 @@ IS_{eff}(e^{\frac{qV_{D}}{NkT}}-1)+V_{D}*GMIN, & \mathrm{if}\; V_{D}\geq-3\frac{
 
 \begin_layout Standard
 The breakdown region must be described with more depth since the breakdown
- is not modeled in physically.
+ is not modeled physically.
  As written before, the breakdown modeling is based on two model parameters:
  the "nominal breakdown voltage" 
 \family typewriter
@@ -28072,7 +28072,7 @@ C_{Diode}=C_{diffusion}+C_{depletion}
 \end_layout
 
 \begin_layout Standard
-Where the depletion capacitance i defined as:
+Where the depletion capacitance is defined as:
 \end_layout
 
 \begin_layout Standard
@@ -28087,7 +28087,7 @@ C_{depletion}=C_{depl_{bw}}+C_{depl_{sw}}
 \end_layout
 
 \begin_layout Standard
-The diffusion capacitance, due to the injected minority carriers is modeled
+The diffusion capacitance, due to the injected minority carriers, is modeled
  with the transit time
 \family typewriter
 \series bold
@@ -28150,9 +28150,9 @@ Temperature dependence
 \end_layout
 
 \begin_layout Standard
-The temperature affects many of the parameters in the equations above, the
- following equations show how.
- One of the most significant parameter that varies with the temperature
+The temperature affects many of the parameters in the equations above, and
+ the following equations show how.
+ One of the most significant parameters that varies with the temperature
  for a semiconductor is the band-gap energy:
 \end_layout
 
@@ -28179,7 +28179,7 @@ EG(T)=1.16-7.02e^{-4}\cdot\frac{T^{2}}{{{\rm TNOM}+1108.0}}
 \end_layout
 
 \begin_layout Standard
-The leakage currents temperature dependence is:
+The leakage current temperature's dependence is:
 \end_layout
 
 \begin_layout Standard
@@ -28205,7 +28205,7 @@ JSW(T)={\rm JSW}\cdot e^{\frac{logfactor}{{\rm N}}}
 \end_layout
 
 \begin_layout Standard
-where "logfactor" is defined:
+where "logfactor" is defined as
 \end_layout
 
 \begin_layout Standard
@@ -28470,7 +28470,7 @@ ns
 \family default
 \series default
  is the (optional) substrate node.
- If unspecified, ground is used.
+ When unspecified, ground is used.
  
 \family typewriter
 \series bold
@@ -28523,7 +28523,7 @@ uic
 \family typewriter
 .tran
 \family default
- control line, when a transient analysis is desired starting from other
+ control line, when a transient analysis is desired to start from other
  than the quiescent operating point.
  See the 
 \family typewriter
@@ -28542,14 +28542,14 @@ temp
 .option
 \family default
  control line.
- Using 
+ Using the 
 \family typewriter
 \series bold
 dtemp
 \family default
 \series default
- option you can specify instance's temperature relative to the circuit temperatu
-re.
+ option one can specify the instance's temperature relative to the circuit
+ temperature.
 \end_layout
 
 \begin_layout Section
@@ -28619,8 +28619,8 @@ The bipolar junction transistor model in ngspice is an adaptation of the
  The model automatically simplifies to the simpler Ebers-Moll model when
  certain parameters are not specified.
  The parameter names used in the modified Gummel-Poon model have been chosen
- to be more easily understood by the program user, and to reflect better
- both physical and circuit design thinking.
+ to be more easily understood by the user, and to reflect better both physical
+ and circuit design thinking.
 \end_layout
 
 \begin_layout Standard
@@ -28712,9 +28712,9 @@ var
 \end_layout
 
 \begin_layout Standard
-Level 1 model has among the standard temperature model a extension which
- is compatible with most foundry provided process design kits (see parameter
- table below 
+The level 1 model has among the standard temperature parameters an extension
+ which is compatible with most foundry provided process design kits (see
+ parameter table below 
 \family typewriter
 \series bold
 tlev
@@ -28724,7 +28724,7 @@ tlev
 \end_layout
 
 \begin_layout Standard
-Level 1 and 2 model includes substrate saturation current 
+The level 1 and 2 models include the substrate saturation current 
 \family typewriter
 \series bold
 iss
@@ -28768,14 +28768,14 @@ tf
 tr
 \family default
 \series default
-, the forward transit time 
+, where the forward transit time 
 \family typewriter
 \series bold
 tf
 \family default
 \series default
- being bias dependent if desired, and nonlinear depletion layer capacitances
- which are determined by 
+ can be bias dependent if desired.
+ Nonlinear depletion layer capacitances are defined with 
 \family typewriter
 \series bold
 cje
@@ -28829,13 +28829,13 @@ vjs
 mjs
 \family default
 \series default
- for the C-S (Collector-Substrate) junction.
+ for the C-S (collector-substrate) junction.
 \end_layout
 
 \begin_layout Standard
-Level 1 and 2 model defines a substrate capacitance that will be connected
- to device's base or collector, to model lateral or vertical devices dependent
- from the parameter 
+The level 1 and 2 model support a substrate capacitance that is connected
+ to the device's base or collector, to model lateral or vertical devices
+ dependent on the parameter 
 \family typewriter
 \series bold
 subs
@@ -28854,7 +28854,7 @@ is
 iss
 \family default
 \series default
- (for level 2 model), is determined by the energy-gap, 
+ (for the level 2 model), is determined by the energy-gap, 
 \family typewriter
 \series bold
 eg
@@ -28871,14 +28871,14 @@ xti
 \end_layout
 
 \begin_layout Standard
-Additionally base current temperature dependence is modeled by the beta
- temperature exponent 
+In the new model, additional base current temperature dependence is modeled
+ by the beta temperature exponent 
 \family typewriter
 \series bold
 xtb
 \family default
 \series default
- in the new model.
+.
  The values specified are assumed to have been measured at the temperature
  
 \family typewriter
@@ -28898,12 +28898,12 @@ tnom
 \end_layout
 
 \begin_layout Standard
-Level 4 model (VBIC) has the following improvements beyond the GP models:
- Improved Early effect modeling, Quasi-saturation modeling, Parasitic substrate
- transistor modeling, Parasitic fixed (oxide) capacitance modeling, Includes
- an avalanche multiplication model, Improved temperature modeling, Base
- current is decoupled from collector current, Electrothermal modeling, Smooth,
- continuous mode.
+The level 4 model (VBIC) has the following improvements beyond the GP models:
+ improved Early effect modeling, quasi-saturation modeling, parasitic substrate
+ transistor modeling, parasitic fixed (oxide) capacitance modeling, includes
+ an avalanche multiplication model, improved temperature modeling, base
+ current is decoupled from collector current, electrothermal modeling, smooth
+ and continuous mode.
 \end_layout
 
 \begin_layout Standard
@@ -41086,8 +41086,7 @@ key "key-2"
 
 .
  The model can express the current characteristics of short-channel MOSFETs
- at least down to 0.
- 25 
+ at least down to 0.25 
 \begin_inset Formula $\mu m$
 \end_inset
 
@@ -63946,7 +63945,7 @@ reference "sub:.MEAS"
 .meas
 \family default
 .
- autostop is not available with 
+ Autostop is not available with 
 \family typewriter
 meas
 \family default
@@ -64517,7 +64516,7 @@ uic
 \family typewriter
 .ic
 \family default
- control line is forced to the desired initial values during the bias solution.
+ control line are forced to the desired initial values during the bias solution.
  During transient analysis, the constraint on these node voltages is removed.
  This is the preferred method since it allows ngspice to compute a consistent
  dc solution.
@@ -64846,7 +64845,7 @@ status open
 
 \begin_layout Plain Layout
 
-.dc VCE 0 10 .25 IB 0 10U 1U
+.dc VCE 0 10 .25 IB 0 10u 1u
 \end_layout
 
 \begin_layout Plain Layout
@@ -67680,8 +67679,7 @@ Measure statement example (for use in the input file given above):
 \begin_layout Standard
 measures the time difference between v(1) reaching 0.5 V for the first time
  on its first rising slope (TRIG) versus reaching 0.5 V again on its second
- rising slope (TARG).
- I.e.
+ rising slope (TARG), i.e.
  it measures the signal period.
  
 \end_layout
@@ -69980,8 +69978,8 @@ expression
 \end_layout
 
 \begin_layout Standard
-Internally expression is replaced by an internally generated voltage node,
- which is the output of a B source, one node and B source per par('...').
+Internally the expression is replaced by a generated voltage node which
+ is the output of a B source, one node and B source per par('...').
  Several par('...') are allowed in each line, up to 99 per input file.
  The internal nodes are named pa_00 to pa_99.
  If your input file already contains such node names, an error will occur,
@@ -79689,7 +79687,7 @@ let newt6 = fourier12[2][4]
 
 \begin_layout Plain Layout
 
-* plot magnitude of seccond expression (v(3))
+* plot magnitude of second expression (v(3))
 \end_layout
 
 \begin_layout Plain Layout
@@ -94387,7 +94385,7 @@ There are several occasions where standard ngspice suffers from an error,
  cannot recover internally and then exits.
  If this is happening to the shared module this would mean that the parent
  application, the caller, is also forced to exit.
- Therefore (if not suffering form a seg fault) ngspice.dll will call the
+ Therefore (if not suffering from a seg fault) ngspice.dll will call the
  function 'controlled_exit' as usual, this now calls the callback function
  'ControlledExit' (
 \begin_inset CommandInset ref
@@ -94446,7 +94444,7 @@ Example applications
 \begin_layout Standard
 Three executables (coming with source code) serve as examples for controlling
  ngspice.
- These are not meant to be "productive" programs, but just give some commented
+ These are not meant to be "production" programs, but just give some commented
  example usages of the interface.
 \end_layout
 
@@ -94570,40 +94568,40 @@ Inter-process communication and synchronization is now done by using three
  at the transient simulation sequence as defined in the ngspice source file
  dctran.c.
  The following listing includes the shared library option (It differs somewhat
- from standard procedure.) and disregards XSPICE.
+ from standard procedure) and disregards XSPICE.
  
 \end_layout
 
 \begin_layout Enumerate
-initialization.
+initialization
 \end_layout
 
 \begin_layout Enumerate
-calculation of operating point.
+calculation of operating point
 \end_layout
 
 \begin_layout Enumerate
-next time step: set new breakpoints (VSRC, ISRC, TRA, LTRA).
+next time step: set new breakpoints (VSRC, ISRC, TRA, LTRA)
 \end_layout
 
 \begin_layout Enumerate
 send simulation data to output, callback function 
 \series bold
-SendData* datfcn.
+SendData* datfcn
 \end_layout
 
 \begin_layout Enumerate
-check for autostop and other end conditions.
+check for autostop and other end conditions
 \end_layout
 
 \begin_layout Enumerate
 check for interrupting simulation (e.g.
- by bg_halt).
+ by bg_halt)
 \end_layout
 
 \begin_layout Enumerate
 breakpoint handling (e.g.
- enforce breakpoint, set new small cktdelta if directly after the breakpoint).
+ enforce breakpoint, set new small cktdelta if directly after the breakpoint)
 \end_layout
 
 \begin_layout Enumerate
@@ -94612,19 +94610,19 @@ calling ngspice internal function sharedsync() which calls callback function
 \series bold
 GetSyncData* getsync
 \series default
- with location flag loc = 0.
+ with location flag loc = 0
 \end_layout
 
 \begin_layout Enumerate
-save the previous states.
+save the previous states
 \end_layout
 
 \begin_layout Enumerate
-start endless loop.
+start endless loop
 \end_layout
 
 \begin_layout Enumerate
-save cktdelta to olddelta, set new time point by adding cktdelta to ckttime.
+save cktdelta to olddelta, set new time point by adding cktdelta to ckttime
 \end_layout
 
 \begin_layout Enumerate
@@ -94638,17 +94636,17 @@ GetVSRCData* getvdat
 GetISRCData* getidat
 \series default
  to retrieve external voltage or current inputs, returns redostep=0, if
- converged, redostep=1 if not converged.
+ converged, redostep=1 if not converged
 \end_layout
 
 \begin_layout Enumerate
-if not converged, divide cktdelta by 8.
+if not converged, divide cktdelta by 8
 \end_layout
 
 \begin_layout Enumerate
 check for truncation error with all non-linear devices, if necessary create
  a new (smaller) cktdelta to limit the error, optionally change integration
- order.
+ order
 \end_layout
 
 \begin_layout Enumerate
@@ -94658,7 +94656,8 @@ calling ngspice internal function sharedsync() which calls callback function
 GetSyncData* getsync
 \series default
  with location flag loc = 1: as a result either goto 3 (next time step)
- or to 10 (loop start), depending on ngspice and user data, see next paragraph.
+ or to 10 (loop start), depending on ngspice and user data, see the next
+ paragraph.
 \end_layout
 
 \begin_layout Standard
@@ -94733,7 +94732,7 @@ The following functions (exported or callback) are designed to support the
  parallel action of several ngspice invocations.
  They may be useful, however, also when only a single library is loaded
  into a caller, if you want to use external voltage or current sources or
- 'play' with the advancing simulation time.
+ 'play' with advancing simulation time.
  
 \end_layout
 
@@ -94988,16 +94987,17 @@ TCLspice
 
 \begin_layout Standard
 Spice historically comes as a simulation engine with a Command Line Interface.
- Spice engine now can be used with friendly Graphical User Interfaces.
- Tclspice represent a third approach to interfacing ngspice simulation functiona
-lity.
+ The Spice engine can also be used with a Graphical User Interface.
+ Tclspice represents a third approach to interfacing ngspice simulation
+ functionality.
  Tclspice is nothing more than a new way of compiling and using spice source
- code Spice is no longer considered as a standalone program but as a library
+ code.
+ Spice is no longer considered as a standalone program but as a library
  invoked by a TCL interpreter.
- It either permits direct simulation in a friendly TCL shell (this is quite
- analogous to the command line interface of ngspice), or it permits the
- elaboration of more complex, more specific, or more user friendly simulation
- programs, by writing TCL scripts.
+ It either permits direct simulation in a TCL shell (this is quite analogous
+ to the command line interface of ngspice), or it permits the elaboration
+ of more complex, more specific, or more user friendly simulation programs,
+ by writing TCL scripts.
 \end_layout
 
 \begin_layout Section
@@ -95043,7 +95043,7 @@ package has to be understood as the TCL package
 \begin_layout Standard
 BLT is a TCL package.
  It is quite well documented.
- It permits to handle mathematical vector data structure for calculus and
+ It permits to handle mathematical vector data structures for calculus and
  display, in a Tk interpreter like wish.
 \end_layout
 
@@ -95081,8 +95081,8 @@ t.
 \end_layout
 
 \begin_layout Standard
-TCLspice gets its identity in the command spice::vectoblt This command copies
- data computed by the simulation engine into a tcl variable.
+TCLspice gets its identity in the command spice::vectoblt .
+ This command copies data computed by the simulation engine into a tcl variable.
  vectoblt is composed of three words: vec, to and blt.
  Vec means spice vector data.
  To is the English preposition, and blt is a useful tcl package providing
@@ -95133,7 +95133,7 @@ spice::vectoblt Vex#branch Iex
 Here an empty blt vector is created.
  It is then filled with the vector representation of the current flowing
  out of source Vex.
- Vex#branch is native spices syntax.
+ Vex#branch is native spice syntax.
  Iex is the name of the BLT vector.
 \end_layout
 
@@ -95300,17 +95300,17 @@ Active capacitor measurement
 \end_layout
 
 \begin_layout Standard
-In this crude implementation of a circuit described by Marc KODRNJA, in
+This is a crude implementation of a circuit described by Marc KODRNJA, in
  his PhD thesis that I found on the Internet.
- This simulation outputs a graph representing the virtual capacitance versus
- the command voltage.
+ The simulation outputs a graph representing virtual capacitance versus
+ a control voltage.
  The function 
 \begin_inset Formula $C=f(V)$
 \end_inset
 
  is calculated point by point.
- For each control voltage value, the virtual capacitance is calculated with
- the voltage and intensity across the output port in a frequency simulation.
+ For each control voltage value, the virtual capacitance is calculated in
+ a frequency simulation.
  A control value that should be as close to zero as possible is calculated
  to assess simulation success.
 \end_layout
@@ -97467,7 +97467,7 @@ blt
 \end_layout
 
 \begin_layout Standard
-blt sorce files have been downloaded from the 
+blt source files have been downloaded from the 
 \begin_inset CommandInset href
 LatexCommand href
 name "blt web page"
