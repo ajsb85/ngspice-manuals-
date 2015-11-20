@@ -72725,7 +72725,7 @@ USE_OMP
 \series default
 .
  Visual Studio Express allone is not sufficient due to lack of OpenMP support.
- But OpneMP is provided after installation of the Microsoft SDK version
+ But OpenMP is provided after installation of the Microsoft SDK version
  7.1.
  Even Visual Studio Professional lacks debugging support for OpenMP.
 \end_layout
@@ -92517,13 +92517,13 @@ reference "sub:make-ngspice-with"
  Go to the directory 
 \family typewriter
 \series bold
-visualc-shared
+visualc
 \family default
 \series default
  and start the project with double clicking on 
 \family typewriter
 \series bold
-sharedspice.sln
+sharedspice.vcxproj
 \family default
 \series default
 .
@@ -97359,7 +97359,7 @@ tcl.dsw
 \end_layout
 
 \begin_layout Standard
-convert to MS visual Studio 2008 project
+convert to MS Visual Studio 2008 project
 \end_layout
 
 \begin_layout Standard
@@ -104368,7 +104368,7 @@ reference "sub:How-to-make"
  for MINGW and MS Windows (MS Visual Studio will not do, because we not
  yet have integrated the code model generator into this compiler! You may
  however use all code models later with any ngspice executable.) .
- Then Cd into directory ngspice/src/xspice/icm/xtradev.
+ Then change into directory ngspice/src/xspice/icm/xtradev.
 \end_layout
 
 \begin_layout Standard
@@ -135797,13 +135797,13 @@ name "sub:make-ngspice-with"
 
 \end_inset
 
-make ngspice with MS Visual Studio 2008 or 2010
+make ngspice with MS Visual Studio
 \end_layout
 
 \begin_layout Standard
-ngspice may be compiled with MS Visual Studio 2008.
- Support for MS Visual Studio 2010 is easily achieved by using the automatic
- project migration offered by Microsoft.
+ngspice may be compiled with MS Visual Studio 2010, 2013 and 2015.
+ A free version is offered by Microsoft with the Visual Studio Community
+ Edition.
  
 \end_layout
 
@@ -135816,14 +135816,12 @@ CIDER and XSPICE are included, but the code models for XSPICE (*.cm) are
  There is currently no installation procedure provided, you may however
  install the executable manually as described in the installation tree below.
  The directory (visualc) with its files vngspice.sln (project starter) and
- vngspice.vcproj (project contents) allows to compile and link ngspice with
- MS Visual Studio 2008.
- The project is probably not compatible with Visual Studio 2005, but may
- be translated for use with 2010.
+ vngspice.vcxproj (project contents) allows to compile and link ngspice with
+ MS Visual Studio.
 \end_layout
 
 \begin_layout Standard
-/visualc/include contains a dedicated config.h file.
+/visualc/include/ngspice contains a dedicated config.h file.
  It contains the preprocessor definitions required to properly compile the
  code.
  strings.h has been necessary during setting up the project.
@@ -135831,12 +135829,12 @@ CIDER and XSPICE are included, but the code models for XSPICE (*.cm) are
 \end_layout
 
 \begin_layout Standard
-Install Microsoft Visual Studio 2008 C++.
- The MS VS 2008 C++ Express Edition (which is available at no cost from
+Install Microsoft Visual Studio.
+ The MS Visual Studio Community Edition (which is available at no cost from
  
 \begin_inset CommandInset href
 LatexCommand href
-target "http://www.microsoft.com/express/product/default.aspx"
+target "https://www.visualstudio.com/downloads/download-visual-studio-vs"
 
 \end_inset
 
@@ -135861,7 +135859,7 @@ Goto /ngspice/visualc.
 \end_layout
 
 \begin_layout Standard
-Start MS Visual Studio 2008 by double click onto vngspice.sln.
+Start MS Visual Studio by double click onto vngspice.vcxproj.
  After MS Visual Studio has opened up, select debug or release version by
  checking 'Erstellen' , 'Konfigurations-Manager' 'Debug' or 'Release'.
  Start making ngspice (called vngspice.exe) by selecting 'Erstellen' and
@@ -136581,8 +136579,8 @@ ngspice standard installation tree under MS Windows
 If you intend to install vngspice into another directory, e.g.
  D:
 \backslash
-MySpice, you have to edit /visualc/include/config.h and alter the following
- entries from: 
+MySpice, you have to edit /visualc/include/ngspice/config.h and alter the
+ following entries from:
 \end_layout
 
 \begin_layout Standard
@@ -136641,7 +136639,7 @@ target "http://www.fftw.org/install/windows.html"
  Extract at least the files fftw3.h, libfftw3-3.def, and libfftw3-3.dll to
  directory ../../fftw-3.3.4-dll32 (from 32 bit fftw3 for ngspice 32 bit), or to
  directory ../../fftw-3.3.4-dll64 (from 64 bit fftw3 for ngspice 64 bit).
- Then select the MS VC++ project file visualc/vngspice-fftw.vcproj for starting
+ Then select the MS VC++ project file visualc/vngspice-fftw.vcxproj for starting
  VC++, select the appropriate configuration and platform, and off you go.
 \end_layout
 
