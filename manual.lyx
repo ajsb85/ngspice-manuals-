@@ -52512,7 +52512,7 @@ Example SPICE Usage:
 \end_layout
 
 \begin_layout LyX-Code
-a14 9 22 cheby_LP_3KHz
+a14 9 22 cheby_LP_3kHz
 \end_layout
 
 \begin_layout LyX-Code
@@ -52526,7 +52526,7 @@ a14 9 22 cheby_LP_3KHz
 \end_layout
 
 \begin_layout LyX-Code
-.model cheby_LP_3KHz s_xfer(in_offset=0.0 gain=1.0 int_ic=[0 0]
+.model cheby_LP_3kHz s_xfer(in_offset=0.0 gain=1.0 int_ic=[0 0]
 \end_layout
 
 \begin_layout LyX-Code
@@ -65033,12 +65033,12 @@ status open
 
 \begin_layout Plain Layout
 
-.disto dec 10 1kHz 100Mhz
+.disto dec 10 1kHz 100MEG
 \end_layout
 
 \begin_layout Plain Layout
 
-.disto dec 10 1kHz 100Mhz 0.9
+.disto dec 10 1kHz 100MEG 0.9
 \end_layout
 
 \end_inset
@@ -65518,7 +65518,7 @@ status open
 
 \begin_layout Plain Layout
 
-.noise v(5) VIN dec 10 1kHZ 100Mhz
+.noise v(5) VIN dec 10 1kHz 100MEG
 \end_layout
 
 \begin_layout Plain Layout
@@ -105711,8 +105711,8 @@ This circuit is a high-level design of a sampled-data filter.
  a short delay.
  The Nand-Gate oscillator generates a square-wave clock signal with a period
  of approximately two times the gate delay, which is specified as 1e-5 seconds.
- This 50 KHz clock is divided by a series of D Flip Flops ("adiv2", "adiv4",
- "adiv8") to produce a square-wave at approximately 6.25 KHz.
+ This 50 kHz clock is divided by a series of D Flip Flops ("adiv2", "adiv4",
+ "adiv8") to produce a square-wave at approximately 6.25 kHz.
  Note particularly the use of the reserved word "NULL" for certain nodes
  on the D Flip Flops.
  This tells the code model that there is no node connected to these ports
