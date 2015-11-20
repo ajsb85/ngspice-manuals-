@@ -92781,7 +92781,7 @@ typedef struct vecinfo
 
 \begin_layout Plain Layout
 
-    int number;       /* number of vector, as postion in the 
+    int number;       /* number of vector, as position in the 
 \end_layout
 
 \begin_layout Plain Layout
@@ -96617,9 +96617,9 @@ status open
 \begin_layout Plain Layout
 
 ### R10 and R12 are not passed to iteration function because it is expected
- to be correct, ie to have been modified soon before proc iteration { t
- } { set tzero 273.15 spice::alter r11 = [ thermistance_calc 10000 3900 $t
- ]
+ to be correct, i.e.
+ to have been modified soon before proc iteration { t } { set tzero 273.15
+ spice::alter r11 = [ thermistance_calc 10000 3900 $t ]
 \end_layout
 
 \begin_layout Plain Layout
