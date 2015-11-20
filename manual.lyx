@@ -9550,6 +9550,7 @@ Ngspice calculates the nominal resistance as
 \begin{equation}
 \begin{alignedat}{1}\begin{array}{cc}
 R_{nom}= & \frac{{{\rm VALUE}\:{\rm scale}}}{m}\\
+\\
 R_{acnom}= & \frac{{{\rm ac}\:{\rm scale}}}{m}
 \end{array}\end{alignedat}
 \end{equation}
@@ -12582,6 +12583,7 @@ THICK
 \begin{equation}
 \begin{array}{cc}
 {\rm CJ}=\frac{{{\rm DI}\:\epsilon_{0}}}{{\rm THICK}} & \mathrm{if\:DI\:is\:specified,}\\
+\\
 {\rm CJ}=\frac{{\epsilon_{SiO_{2}}}}{{\rm THICK}} & \mathrm{otherwise.}
 \end{array}
 \end{equation}
