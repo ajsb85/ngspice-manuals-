@@ -1637,6 +1637,20 @@ sideways false
 status open
 
 \begin_layout Plain Layout
+\begin_inset Box Doublebox
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
 IF TEMP is specified THEN 
 \end_layout
 
@@ -1654,6 +1668,11 @@ instance_temperature = circuit_temperature + DTEMP
 
 \begin_layout Plain Layout
 END IF
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -28078,6 +28097,20 @@ sideways false
 status open
 
 \begin_layout Plain Layout
+\begin_inset Box Doublebox
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
 if 
 \begin_inset Formula $IBV_{eff}<I_{bdwn}$
 \end_inset
@@ -28104,7 +28137,12 @@ else
 BV_{eff}={\rm BV}-{\rm N}V_{t}\ln(\frac{IBV_{eff}}{I_{bdwn}})\end{array}$
 \end_inset
 
- 
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Plain Layout
