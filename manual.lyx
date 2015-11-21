@@ -1887,7 +1887,7 @@ The effects of temperature on resistors, capacitor and inductors is modeled
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-R\left(T\right)=R\left(T_{0}\right)\left[1+TC_{1}\left(T-T_{0}\right)+TC_{2}\left(T-T_{0}\right)^{2}\right]
+R\left(T\right)=R\left(T_{0}\right)\left[1+TC_{1}\left(T-T_{0}\right)+TC_{2}\left(T-T_{0}\right)^{2}\right]\label{eq:R-Temp-quad}
 \end{equation}
 
 \end_inset
@@ -9614,7 +9614,7 @@ tc2
  describe a quadratic temperature dependence (see equation
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "eq:"
+reference "eq:R-Temp-quad"
 
 \end_inset
 
