@@ -1966,12 +1966,13 @@ The algorithm has reached convergence when the difference between the last
 \begin_inset Formula $k+1)$
 \end_inset
 
+
 \end_layout
 
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\left|v_{n}^{(k+1)}-v_{n}^{(k)}\right|\leq\mathtt{RELTOL}\:v_{n_{max}}+\mathtt{VNTOL}
+\left|v_{n}^{(k+1)}-v_{n}^{(k)}\right|\leq\mathtt{RELTOL}\: v_{n_{max}}+\mathtt{VNTOL}
 \end{equation}
 
 \end_inset
@@ -2046,7 +2047,7 @@ Ngspice computes the difference between the value of the nonlinear function
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\left|\widehat{i_{branch}^{(k+1)}}-i_{branch}^{(k)}\right|\leq\mathtt{RELTOL}\:i_{br_{max}}+\mathtt{ABSTOL}
+\left|\widehat{i_{branch}^{(k+1)}}-i_{branch}^{(k)}\right|\leq\mathtt{RELTOL}\: i_{br_{max}}+\mathtt{ABSTOL}
 \end{equation}
 
 \end_inset
@@ -12624,7 +12625,7 @@ THICK
 \begin_inset Formula 
 \begin{equation}
 \begin{array}{cc}
-{\rm CJ}=\frac{{{\rm DI}\:\epsilon_{0}}}{{\rm THICK}} & \mathrm{if\:DI\:is\:specified,}\\
+{\rm CJ}=\frac{{{\rm DI}\:\epsilon_{0}}}{{\rm THICK}} & \mathrm{if\: DI\: is\: specified,}\\
 {\rm CJ}=\frac{{\epsilon_{SiO_{2}}}}{{\rm THICK}} & \mathrm{otherwise.}
 \end{array}
 \end{equation}
@@ -12652,7 +12653,7 @@ If the relative dielectric constant is not specified the one for SiO2 is
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-C_{nom}={C_{0}\:{\rm scale}\:m}
+C_{nom}={C_{0}\:{\rm scale}\: m}
 \end{equation}
 
 \end_inset
@@ -13789,7 +13790,7 @@ LENGTH
 \begin_inset Formula 
 \begin{equation}
 \begin{cases}
-L_{nom}=\frac{{{\rm MU}\:\mu_{0}\:{\rm NT}^{2}\:{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{if\:}{\rm MU\mathrm{\:is\:specified,}}\\
+L_{nom}=\frac{{{\rm MU}\:\mu_{0}\:{\rm NT}^{2}\:{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{if\:}{\rm MU\mathrm{\: is\: specified,}}\\
 L_{nom}=\frac{{\mu_{0}\:{\rm NT}^{2}\:{\rm CSECT}}}{{\rm LENGTH}} & \mathrm{otherwise.}
 \end{cases}
 \end{equation}
@@ -16435,7 +16436,7 @@ The shape of the waveform is described by the following formula:
 \begin{equation}
 V\left(t\right)=\begin{cases}
 V0 & \mathrm{if\;0\leq t}<TD\\
-V0+VA\:\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi\cdot FREQ\cdot\left(t-TD\right)\right) & \mathrm{if}\;TD\leq t<TSTOP
+V0+VA\:\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi\cdot FREQ\cdot\left(t-TD\right)\right) & \mathrm{if}\; TD\leq t<TSTOP
 \end{cases}
 \end{equation}
 
@@ -28075,56 +28076,56 @@ m
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $AREA_{eff}={\rm AREA}\:m$
+\begin_inset Formula $AREA_{eff}={\rm AREA}\: m$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $PJ_{eff}={\rm PJ}\:m$
+\begin_inset Formula $PJ_{eff}={\rm PJ}\: m$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $IS_{eff}={\rm IS}\:AREA_{eff}+{\rm JSW}\:PJ_{eff}$
+\begin_inset Formula $IS_{eff}={\rm IS}\: AREA_{eff}+{\rm JSW}\: PJ_{eff}$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $IBV_{eff}={\rm IBV}\:AREA_{eff}$
+\begin_inset Formula $IBV_{eff}={\rm IBV}\: AREA_{eff}$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $IK_{eff}={\rm IK}\:AREA_{eff}$
+\begin_inset Formula $IK_{eff}={\rm IK}\: AREA_{eff}$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $IKR_{eff}={\rm IKR}\:AREA_{eff}$
+\begin_inset Formula $IKR_{eff}={\rm IKR}\: AREA_{eff}$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $CJ_{eff}={\rm CJ0}\:AREA_{eff}$
+\begin_inset Formula $CJ_{eff}={\rm CJ0}\: AREA_{eff}$
 \end_inset
 
 
 \end_layout
 
 \begin_layout Standard
-\begin_inset Formula $CJP_{eff}={\rm CJP}\:PJ_{eff}$
+\begin_inset Formula $CJP_{eff}={\rm CJP}\: PJ_{eff}$
 \end_inset
 
 
@@ -28138,9 +28139,9 @@ Diode DC, Transient and AC model equations
 \begin_inset Formula 
 \begin{equation}
 I_{D}=\begin{cases}
-IS_{eff}(e^{\frac{qV_{D}}{NkT}}-1)+V_{D}\cdot GMIN, & \mathrm{if}\;V_{D}\geq-3\frac{NkT}{q}\\
+IS_{eff}(e^{\frac{qV_{D}}{NkT}}-1)+V_{D}\cdot GMIN, & \mathrm{if}\; V_{D}\geq-3\frac{NkT}{q}\\
 -IS_{eff}[1+(\frac{3NkT}{qV_{D}e})^{3}]+V_{D}\cdot GMIN, & \mathrm{if}\;-BV_{eff}<V_{D}<-3\frac{NkT}{q}\\
--IS_{eff}(e^{\frac{-q(BV_{eff}+V_{D})}{NkT}})+V_{D}\cdot GMIN, & \mathrm{if}\;V_{D}\leq-BV_{eff}
+-IS_{eff}(e^{\frac{-q(BV_{eff}+V_{D})}{NkT}})+V_{D}\cdot GMIN, & \mathrm{if}\; V_{D}\leq-BV_{eff}
 \end{cases}
 \end{equation}
 
@@ -28372,7 +28373,7 @@ The depletion capacitance is more complex to model, since the function used
 \begin_inset Formula 
 \begin{eqnarray}
 C_{depl_{bw}} & = & \begin{cases}
-CJ_{eff}(1-\frac{V_{D}}{{\rm VJ}})^{-{\rm MJ}}, & \mathrm{if}\;V_{D}<{\rm FC}\cdot{\rm VJ}\\
+CJ_{eff}(1-\frac{V_{D}}{{\rm VJ}})^{-{\rm MJ}}, & \mathrm{if}\; V_{D}<{\rm FC}\cdot{\rm VJ}\\
 CJ_{eff}\frac{1-{\rm FC}(1+{\rm MJ}I)+{\rm MJ}\frac{V_{D}}{{\rm VJ}}}{(1-{\rm FC})^{(1+{\rm MJ})}}, & \textrm{otherwise}.
 \end{cases}
 \end{eqnarray}
@@ -28386,7 +28387,7 @@ CJ_{eff}\frac{1-{\rm FC}(1+{\rm MJ}I)+{\rm MJ}\frac{V_{D}}{{\rm VJ}}}{(1-{\rm FC
 \begin_inset Formula 
 \begin{equation}
 C_{depl_{sw}}=\begin{cases}
-CJP_{eff}(1-\frac{V_{D}}{{\rm PHP}})^{-{\rm MJSW}}, & \mathrm{if\;V_{D}<{\rm FCS}\cdot{\rm PHP}}\\
+CJP_{eff}(1-\frac{V_{D}}{{\rm PHP}})^{-{\rm MJSW}}, & \mathrm{if\; V_{D}<{\rm FCS}\cdot{\rm PHP}}\\
 CJP_{eff}\frac{1-{\rm FCS}(1+{\rm MJSW})+{\rm MJSW}\cdot\frac{V_{D}}{{\rm PHP}}}{(1-{\rm FCS})^{(1+{\rm MJSW})}}, & \textrm{otherwise}.
 \end{cases}
 \end{equation}
@@ -28436,7 +28437,7 @@ The leakage current temperature's dependence is:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-IS(T)={\rm IS}\:e^{\frac{logfactor}{{\rm N}}}
+IS(T)={\rm IS}\: e^{\frac{logfactor}{{\rm N}}}
 \end{equation}
 
 \end_inset
@@ -28447,7 +28448,7 @@ IS(T)={\rm IS}\:e^{\frac{logfactor}{{\rm N}}}
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-JSW(T)={\rm JSW}\:e^{\frac{logfactor}{{\rm N}}}
+JSW(T)={\rm JSW}\: e^{\frac{logfactor}{{\rm N}}}
 \end{equation}
 
 \end_inset
@@ -34765,7 +34766,7 @@ vgst=vgs-VTO
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\beta_{p}=BETA\:(1+LAMBDA\:vds)
+\beta_{p}=BETA\:(1+LAMBDA\: vds)
 \end{equation}
 
 \end_inset
@@ -34788,9 +34789,9 @@ bfac=\frac{1-B}{PB-VTO}
 \begin_inset Formula 
 \begin{equation}
 I_{Drain}=\begin{cases}
-vds\cdot GMIN, & \mathrm{if}\;vgst\leq0\\
-\beta_{p}\:vds\:(vds\:(bfac\:vds-B)\:vgst\:(2B+3bfac\:(vgst-vds)))+vds\cdot GMIN, & \mathrm{if}\;vgst\geq vds\\
-\beta_{p}\:vgst^{2}\:(B+vgst\:bfac)+vds\cdot GMIN, & \mathrm{if}\;vgst<vds
+vds\cdot GMIN, & \mathrm{if}\; vgst\leq0\\
+\beta_{p}\: vds\:(vds\:(bfac\: vds-B)\: vgst\:(2B+3bfac\:(vgst-vds)))+vds\cdot GMIN, & \mathrm{if}\; vgst\geq vds\\
+\beta_{p}\: vgst^{2}\:(B+vgst\: bfac)+vds\cdot GMIN, & \mathrm{if}\; vgst<vds
 \end{cases}
 \end{equation}
 
@@ -34817,9 +34818,9 @@ key "key-9"
 \begin_inset Formula 
 \begin{equation}
 I_{Drain}=\begin{cases}
-vds\cdot GMIN, & \mathrm{if}\;vgst\leq0\\
-\beta_{p}\:vds\:(2vgst-vds)+vds\cdot GMIN, & \mathrm{if}\;vgst\geq vds\\
-\beta_{p}\:vgst^{2}+vds\cdot GMIN, & \mathrm{if}\;vgst<vds
+vds\cdot GMIN, & \mathrm{if}\; vgst\leq0\\
+\beta_{p}\: vds\:(2vgst-vds)+vds\cdot GMIN, & \mathrm{if}\; vgst\geq vds\\
+\beta_{p}\: vgst^{2}+vds\cdot GMIN, & \mathrm{if}\; vgst<vds
 \end{cases}
 \end{equation}
 
@@ -107806,86 +107807,72 @@ status open
 
 \begin_layout Plain Layout
 
-\size small
 Small Signal Amplifier 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 * 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *This circuit simulates a simple small signal amplifier.
  
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 * 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 Vin          Input 0                    0 SIN(0 .1 500Hz)
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 R_source     Input Amp_In               100 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 C1           Amp_In 0                   1uF 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 R_Amp_Input  Amp_In 0                   1MEG 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 E1           (Amp:Out 0) (Amp_In 0)    -10 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 R_Load       Amp_Out 0                  1000
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 * 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .Tran 1.0u 0.01 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 * 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .end
 \end_layout
 
@@ -108103,163 +108090,136 @@ status open
 
 \begin_layout Plain Layout
 
-\size small
 Small Signal Amplifier with Limit Diodes
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *This circuit simulates a small signal amplifier
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *with a diode limiter.
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .dc Vin -1 1 .05
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 Vin       Input 0 DC            0
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 R_source  Input Amp_In        100
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 D_Neg     0 Amp_In            1n4148
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 D_Pos     Amp_In 0            1n4148
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 C1        Amp_In 0            1uF
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 X1        Amp_In 0 Amp.Out    Amplifier
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 R_Load    Amp_Out 0           1000
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 + tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 + ibv=1.000E-04)
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .subckt Amplifier Input Common Output
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 E1        (Output Common) (Input Common) -10
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 R_Input   Input           Common 1meg
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .ends Amplifier
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .end
 \end_layout
 
@@ -108375,19 +108335,16 @@ status open
 
 \begin_layout Plain Layout
 
-\size small
 .model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 +                tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 +                bv=1.000E+02 ibv=1.000E-04)
 \end_layout
 
@@ -108528,152 +108485,127 @@ status open
 
 \begin_layout Plain Layout
 
-\size small
 Small Signal Amplifier 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 * 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *This circuit simulates a small signal amplifier 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *with a diode limiter.
  
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 * 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .dc Vin -1 1 .05 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 * 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 Vin       Input 0             DC 0 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 R_source  Input Amp_In        100 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 * 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 D_Neg 0   Amp_In              1n4148 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 D_Pos     Amp_In 0            1n4148 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 C1        Amp_In 0            1uF 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 A1        Amp_In 0 Amp_Out    Amplifier 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 R_Load    Amp_Out 0           1000 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 * 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 + tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 + ibv=1.000E-04)
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 *
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .model Amplifier Amp (gain = -10 in_offset = 1e-3 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 +                     rin = 1meg rout = 0.4) 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 * 
 \end_layout
 
 \begin_layout Plain Layout
 
-\size small
 .end
 \end_layout
 
@@ -111333,13 +111265,11 @@ status open
 
 \begin_layout Plain Layout
 
-\family typewriter
 cd ngspice/src/xspice/icm/digital
 \end_layout
 
 \begin_layout Plain Layout
 
-\family typewriter
 mkdir d_counter
 \end_layout
 
@@ -111555,16 +111485,12 @@ status open
 
 \begin_layout Plain Layout
 
-\family typewriter
 cd ngspice/src/xspice/icm/xtraevt
 \end_layout
 
 \begin_layout Plain Layout
 
-\family typewriter
-mkdir 
-\family default
-<directory name>
+mkdir <directory name>
 \end_layout
 
 \end_inset
@@ -111636,16 +111562,12 @@ status open
 
 \begin_layout Plain Layout
 
-\family typewriter
 cd ngspice/src/xspice/icm/
 \end_layout
 
 \begin_layout Plain Layout
 
-\family typewriter
-mkdir 
-\family default
-<directory name>
+mkdir <directory name>
 \end_layout
 
 \end_inset
@@ -114105,7 +114027,6 @@ status open
 
 \begin_layout Plain Layout
 
-\series bold
 Circuit Data:
 \end_layout
 
@@ -114160,7 +114081,6 @@ Circuit Data:
 
 \begin_layout Plain Layout
 
-\series bold
 Parameter Data:
 \end_layout
 
@@ -114185,7 +114105,6 @@ Parameter Data:
 
 \begin_layout Plain Layout
 
-\series bold
 Port Data:
 \end_layout
 
@@ -114215,7 +114134,6 @@ Port Data:
 
 \begin_layout Plain Layout
 
-\series bold
 Input Data:
 \end_layout
 
@@ -114240,7 +114158,6 @@ Input Data:
 
 \begin_layout Plain Layout
 
-\series bold
 Output Data:
 \end_layout
 
@@ -114275,7 +114192,6 @@ Output Data:
 
 \begin_layout Plain Layout
 
-\series bold
 Partial Derivatives:
 \end_layout
 
@@ -114290,7 +114206,6 @@ Partial Derivatives:
 
 \begin_layout Plain Layout
 
-\series bold
 AC Gains:
 \end_layout
 
@@ -114305,7 +114220,6 @@ AC Gains:
 
 \begin_layout Plain Layout
 
-\series bold
 Static Variable:
 \end_layout
 
@@ -116556,7 +116470,6 @@ status open
 
 \begin_layout Plain Layout
 
-\series bold
 Smoothing Functions:
 \end_layout
 
@@ -116581,7 +116494,6 @@ Smoothing Functions:
 
 \begin_layout Plain Layout
 
-\series bold
 Model State Storage Functions:
 \end_layout
 
@@ -116611,7 +116523,6 @@ Model State Storage Functions:
 
 \begin_layout Plain Layout
 
-\series bold
 Integration and Convergence Functions:
 \end_layout
 
@@ -116646,7 +116557,6 @@ Integration and Convergence Functions:
 
 \begin_layout Plain Layout
 
-\series bold
 Message Handling Functions:
 \end_layout
 
@@ -116666,7 +116576,6 @@ Message Handling Functions:
 
 \begin_layout Plain Layout
 
-\series bold
 Breakpoint Handling Functions:
 \end_layout
 
@@ -116691,7 +116600,6 @@ Breakpoint Handling Functions:
 
 \begin_layout Plain Layout
 
-\series bold
 Special Purpose Functions:
 \end_layout
 
@@ -116721,7 +116629,6 @@ Special Purpose Functions:
 
 \begin_layout Plain Layout
 
-\series bold
 Complex Math Functions:
 \end_layout
 
@@ -119193,10 +119100,7 @@ status open
 
 \begin_layout Plain Layout
 
-\series bold
-create
-\series default
-      Allocate data structure used as inputs and outputs to 
+create      Allocate data structure used as inputs and outputs to 
 \end_layout
 
 \begin_layout Plain Layout
@@ -119211,10 +119115,7 @@ create
 
 \begin_layout Plain Layout
 
-\series bold
-initialize
-\series default
-  Set structure to appropriate initial value for first use as
+initialize  Set structure to appropriate initial value for first use as
 \end_layout
 
 \begin_layout Plain Layout
@@ -119229,10 +119130,7 @@ initialize
 
 \begin_layout Plain Layout
 
-\series bold
-copy
-\series default
-        Make a copy of the contents into created but possibly
+copy        Make a copy of the contents into created but possibly
 \end_layout
 
 \begin_layout Plain Layout
@@ -119247,10 +119145,7 @@ copy
 
 \begin_layout Plain Layout
 
-\series bold
-compare
-\series default
-     Determine if two structures are equal in value.
+compare     Determine if two structures are equal in value.
 \end_layout
 
 \end_inset
@@ -119270,10 +119165,7 @@ status open
 
 \begin_layout Plain Layout
 
-\series bold
-dismantle
-\series default
-   Free allocations inside structure (but not structure itself).
+dismantle   Free allocations inside structure (but not structure itself).
  
 \end_layout
 
@@ -119284,10 +119176,7 @@ dismantle
 
 \begin_layout Plain Layout
 
-\series bold
-invert
-\series default
-      Invert logical value of structure.
+invert      Invert logical value of structure.
  
 \end_layout
 
@@ -119298,10 +119187,7 @@ invert
 
 \begin_layout Plain Layout
 
-\series bold
-resolve
-\series default
-     Determine the resultant when multiple outputs are connected
+resolve     Determine the resultant when multiple outputs are connected
 \end_layout
 
 \begin_layout Plain Layout
@@ -119316,10 +119202,7 @@ resolve
 
 \begin_layout Plain Layout
 
-\series bold
-plot_val
-\series default
-    Output a real value for specified structure component for
+plot_val    Output a real value for specified structure component for
 \end_layout
 
 \begin_layout Plain Layout
@@ -119334,10 +119217,7 @@ plot_val
 
 \begin_layout Plain Layout
 
-\series bold
-print_val
-\series default
-   Output a string value for specified structure component for
+print_val   Output a string value for specified structure component for
 \end_layout
 
 \begin_layout Plain Layout
@@ -119352,10 +119232,7 @@ print_val
 
 \begin_layout Plain Layout
 
-\series bold
-ipc_val
-\series default
-     Output a binary representation of the structure suitable
+ipc_val     Output a binary representation of the structure suitable
 \end_layout
 
 \begin_layout Plain Layout
