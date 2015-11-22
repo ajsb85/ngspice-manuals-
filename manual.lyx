@@ -47709,9 +47709,9 @@ a1 1 2 amp
 
 \begin_layout LyX-Code
 .model amp gain(in_offset=0.1 gain=5.0 out_offset=-0.01)
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -47725,9 +47725,9 @@ a2 %i[1 2] 3 sum1
 
 \begin_layout LyX-Code
 + out_gain=5.0 out_offset=-0.01)
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -47737,9 +47737,9 @@ a21 %i[1 %vd(2 5) 7 10] 3 sum2
 
 \begin_layout LyX-Code
 .model sum2 summer(out_gain=10.0)
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -47753,9 +47753,9 @@ a5 1 2 limit5 .model limit5 limit(in_offset=0.1 gain=2.5
 
 \begin_layout LyX-Code
 + fraction=FALSE)
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -47773,9 +47773,9 @@ a7 2 %id(4 7) xfer.cntl1
 
 \begin_layout LyX-Code
 + input_domain=0.05 fraction=TRUE)
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -73201,21 +73201,21 @@ you may type in the above circuit line by line (not to forget the first
 
 \begin_layout LyX-Code
 Circuit: test -s
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 Title: test -s
 \end_layout
 
@@ -102219,9 +102219,9 @@ MonteCarlo:yes    $do we want to do MonteCarlo analysis?
 
 \begin_layout LyX-Code
 AlterMC cost:3.00 $point at which we want to start ALTER and/or
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
                    MONTECARLO
 \end_layout
 
@@ -106336,9 +106336,9 @@ To examine data such as the closely spaced events inside the subcircuit
 
 \begin_layout LyX-Code
 ngspice 4 -> eprint xfilter.x1a
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -106481,9 +106481,9 @@ A similar output is obtained when printing the values of digital nodes.
 
 \begin_layout LyX-Code
 ngspice 5 -> eprint div8_out
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -107375,9 +107375,9 @@ Spice_Model_Name:   xfer
 
 \begin_layout LyX-Code
 Description:        "arbitrary transfer function"
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -137274,9 +137274,9 @@ If you omit the configure flag
 
 \begin_layout LyX-Code
 ./configure --enable-xspice --enable-cider --enable-openmp
-\begin_inset Newline newline
-\end_inset
+\end_layout
 
+\begin_layout LyX-Code
  --disable-debug CFLAGS=-m32 LDFLAGS=-m32 prefix=C:/Spice
 \end_layout
 
