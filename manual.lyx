@@ -12,6 +12,15 @@
 \newcommand{\b@xcite}[2][\%]{\def\def@pt{\%}\def\pas@pt{#1}
   \mbox{\ifx\def@pt\pas@pt\cite@rig{#2}\else\cite@rig[#1]{#2}\fi}}
 \renewcommand{\underbar}[1]{{\let\cite\b@xcite\uline{#1}}}
+% Added by rlar
+\usepackage{listings}
+\lstdefinestyle{ng-lst-yellow}{
+  backgroundcolor=\color{yellow},
+  basicstyle=\small\ttfamily,
+  xleftmargin=10em,
+  breaklines=true,
+  showstringspaces=false
+}
 \end_preamble
 \use_default_options true
 \maintain_unincluded_children false
