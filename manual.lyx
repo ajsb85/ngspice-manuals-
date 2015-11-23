@@ -3950,8 +3950,9 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
+lstparams "basicstyle={\ttfamily}"
 inline false
 status open
 
@@ -4033,8 +4034,9 @@ status open
 .TITLE line example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
+lstparams "basicstyle={\ttfamily}"
 inline false
 status open
 
@@ -4100,8 +4102,9 @@ status open
 Internal input deck:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
+lstparams "basicstyle={\ttfamily}"
 inline false
 status open
 
@@ -4167,8 +4170,9 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
+lstparams "basicstyle={\ttfamily}"
 inline false
 status open
 
@@ -4214,8 +4218,9 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
+lstparams "basicstyle={\ttfamily}"
 inline false
 status open
 
@@ -4233,8 +4238,9 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
+lstparams "basicstyle={\ttfamily}"
 inline false
 status open
 
@@ -4272,8 +4278,9 @@ End-of-line comments
 General Form:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
+lstparams "basicstyle={\ttfamily}"
 inline false
 status open
 
@@ -4296,8 +4303,9 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
+lstparams "basicstyle={\ttfamily}"
 inline false
 status open
 
@@ -4357,7 +4365,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -4377,7 +4385,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -4896,7 +4904,7 @@ X
  A complete example of all three of these cards follows:
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Standard
 \begin_inset Box Frameless
 position "t"
 hor_pos "c"
@@ -4914,56 +4922,56 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 * The following is the instance card: 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 *
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 xdiv1 10 7 0 vdivide
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 * The following are the subcircuit definition cards: 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 *
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .subckt vdivide 1 2 3 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 r1 1 2 10K 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 r2 2 3 5K 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .ends
 \end_layout
@@ -5153,12 +5161,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .SUBCKT subnam N1 <N2 N3 ...>
 \end_layout
@@ -5172,12 +5180,12 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .SUBCKT OPAMP 1 2 3 4
 \end_layout
@@ -5258,12 +5266,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .ENDS <SUBNAM>
 \end_layout
@@ -5277,12 +5285,12 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .ENDS OPAMP
 \end_layout
@@ -5336,12 +5344,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 XYYYYYYY N1 <N2 N3 ...> SUBNAM
 \end_layout
@@ -5355,12 +5363,12 @@ XYYYYYYY N1 <N2 N3 ...> SUBNAM
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 X1 2 4 17 3 1 MULTI
 \end_layout
@@ -5411,12 +5419,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .GLOBAL nodename
 \end_layout
@@ -5430,12 +5438,12 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .GLOBAL gnd vcc
 \end_layout
@@ -5484,12 +5492,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .INCLUDE filename
 \end_layout
@@ -5503,12 +5511,12 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .INCLUDE /users/spice/common/bsim3-param.mod
 \end_layout
@@ -5571,12 +5579,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .LIB filename libname
 \end_layout
@@ -5590,12 +5598,12 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .LIB /users/spice/common/mosfets.lib mos1
 \end_layout
@@ -5722,12 +5730,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param <ident> = <expr>  <ident> = <expr> ...
 \end_layout
@@ -5741,32 +5749,32 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param pippo=5
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param po=6 pp=7.8 pap={AGAUSS(pippo, 1, 1.67)}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param pippp={pippo + pp}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param p={pp}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param pop='pp+p'
 \end_layout
@@ -5859,12 +5867,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 { <expr> }
 \end_layout
@@ -5937,12 +5945,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .subckt <identn> node node ...
   <ident>=<value> <ident>=<value> ...
@@ -5957,12 +5965,12 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .subckt myfilter in out rval=100k cval=100nF
 \end_layout
@@ -6072,12 +6080,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 X<name> node node ...
  <identn> <ident>=<value> <ident>=<value> ...
@@ -6092,12 +6100,12 @@ X<name> node node ...
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 X1 input output myfilter rval=1k cval=1n
 \end_layout
@@ -6183,82 +6191,82 @@ status open
 Subcircuit example with parameters:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 * Param-example 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param amplitude= 1V
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 *
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .subckt myfilter in out rval=100k  cval=100nF 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Ra in p1   {2*rval} 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Rb p1 out  {2*rval} 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 C1 p1 0    {2*cval} 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Ca in p2   {cval} 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Cb p2 out  {cval} 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 R1 p2 0    {rval} 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .ends myfilter
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 *
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 X1 input output myfilter rval=1k cval=1n 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 V1 input 0 AC {amplitude}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .end
 \end_layout
@@ -6359,7 +6367,7 @@ name "sub:Syntax-of-expressions"
 Syntax of expressions
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 <expr> ( optional parts within [...] )
 \end_layout
 
@@ -6381,32 +6389,32 @@ status open
 An expression may be one of:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 <atom> where <atom> is either a spice number or an identifier 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 <unary-operator> <atom> 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 <function-name> ( <expr> [ , <expr> ...] ) 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 <atom> <binary-operator> <expr> 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 ( <expr> )
 \end_layout
@@ -7194,81 +7202,81 @@ status open
 Example input file with logical operators:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 * Logical operators
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 v1or   1 0  {1 || 0}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 v1and  2 0  {1 && 0}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 v1not  3 0  {! 1}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 v1mod  4 0  {5 % 3}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 v1div  5 0  {5 
 \backslash
  3}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 v0not  6 0  {! 0}  
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .control
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 op
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 print allv
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .endc
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .end
 \end_layout
@@ -8200,12 +8208,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .func <ident> { <expr> }
 \end_layout
@@ -8219,17 +8227,17 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .func icos(x) {cos(x) - 1}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .func f(x,y) {x*y}
 \end_layout
@@ -8322,12 +8330,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .csparam <ident> = <expr>
 \end_layout
@@ -8341,32 +8349,32 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param pippo=5
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param pp=6
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .csparam pippp={pippo + pp}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param p={pp}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .csparam pap='pp+p'
 \end_layout
@@ -8476,12 +8484,12 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .temp value
 \end_layout
@@ -8495,12 +8503,12 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .temp 27
 \end_layout
@@ -8576,32 +8584,32 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .if(boolean expression)
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 ...
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .elseif(boolean expression)
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 ...
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .endif
 \end_layout
@@ -8615,60 +8623,60 @@ status open
 Example 1:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 * device instance in IF-ELSE block
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param ok=0 ok2=1
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 v1 1 0 1
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 R1 1 0 2
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .if (ok && ok2)
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 R11 1 0 2
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .else
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 R11 1 0 0.5   ; <-- selected
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .endif
 \end_layout
@@ -8682,65 +8690,65 @@ R11 1 0 0.5   ; <-- selected
 Example 2:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 * .model in IF-ELSE block
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param m0=0 m1=1
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 M1 1 2 3 4 N1 W=1 L=0.5
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .if(m0==1)
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .model N1 NMOS level=49 Version=3.1
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .elseif(m1==1)
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .model N1 NMOS level=49 Version=3.2.4  ; <-- selected
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .else
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .model N1 NMOS level=49 Version=3.3.0
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .endif
 \end_layout
@@ -9118,67 +9126,67 @@ status open
 Multiple device example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d1 2 0 mydiode m=10
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d01 1 0 mydiode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d02 1 0 mydiode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d03 1 0 mydiode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d04 1 0 mydiode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d05 1 0 mydiode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d06 1 0 mydiode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d07 1 0 mydiode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d08 1 0 mydiode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d09 1 0 mydiode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 d10 1 0 mydiode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 ...
 \end_layout
@@ -9421,22 +9429,22 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 RXXXXXXX n+ n- <resistance|r=>value <ac=val> <m=val>
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 + <scale=val> <temp=val> <dtemp=val> <tc1=val> <tc2=val>
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 + <noisy=0|1>
 \end_layout
@@ -9450,27 +9458,27 @@ RXXXXXXX n+ n- <resistance|r=>value <ac=val> <m=val>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 R1 1 2 100
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 RC1 12 17 1K
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 R2 5 7 1K ac=2K
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 RL 1 4 2K m=2
 \end_layout
@@ -9624,22 +9632,22 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 RE1 1 2 800 newres dtemp=5 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .MODEL newres R tc1=0.001
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -9793,12 +9801,12 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Rmd 134 57 1.5k noisy=0 
 \end_layout
@@ -9840,22 +9848,22 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 RXXXXXXX n+ n- <value> <mname> <l=length> <w=width>
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 + <temp=val> <dtemp=val> <m=val> <ac=val> <scale=val>
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 + <noisy = 0|1>
 \end_layout
@@ -9869,17 +9877,17 @@ RXXXXXXX n+ n- <value> <mname> <l=length> <w=width>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 RLOAD 2 10 10K
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 RMOD 3 7 RMODEL L=10u W=1u
 \end_layout
@@ -11249,17 +11257,17 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 RXXXXXXX n+ n- R = 'expression' <tc1=value> <tc2=value>
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 RXXXXXXX n+ n- 'expression' <tc1=value> <tc2=value>
 \end_layout
@@ -11273,17 +11281,17 @@ RXXXXXXX n+ n- 'expression' <tc1=value> <tc2=value>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 R1 rr 0 r = 'V(rr) < {Vt} ? {R0} : {2*R0}' tc1=2e-03 tc2=3.3e-06
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 R2 r2 rr r = {5k + 50*TEMPER}
 \end_layout
@@ -11350,67 +11358,67 @@ status open
 Example input file for non-linear resistor:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Non-linear resistor   
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param R0=1k Vi=1 Vt=0.5
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 * resistor depending on control voltage V(rr) 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 R1 rr 0 r = 'V(rr) < {Vt} ? {R0} : {2*R0}'
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 * control voltage 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 V1 rr 0 PWL(0 0 100u {Vi})
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .control 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 set noaskquit 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 tran 100n 100u uic 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 plot i(V1) 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .endc   
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .end
 \end_layout
@@ -11453,17 +11461,17 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 CXXXXXXX n+ n- <value> <mname> <m=val> <scale=val> <temp=val> 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 + <dtemp=val> <tc1=val> <tc2=val> <ic=init_condition>
 \end_layout
@@ -11477,17 +11485,17 @@ CXXXXXXX n+ n- <value> <mname> <m=val> <scale=val> <temp=val>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 CBYP 13 0 1UF
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 COSC 17 23 10U IC=3V
 \end_layout
@@ -11556,22 +11564,22 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 C1 15 5 cstd
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 C2 2 7 cstd
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .model cstd C cap=3n
 \end_layout
@@ -11613,17 +11621,17 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 CEB 1 2 1u cap1 dtemp=5 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .MODEL cap1 C tc1=0.001
 \end_layout
@@ -11727,17 +11735,17 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 CXXXXXXX n+ n- <value> <mname> <l=length> <w=width> <m=val> 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 + <scale=val> <temp=val> <dtemp=val> <ic=init_condition>
 \end_layout
@@ -11751,17 +11759,17 @@ CXXXXXXX n+ n- <value> <mname> <l=length> <w=width> <m=val>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 CLOAD 2 10 10P
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 CMOD 3 7 CMODEL L=10u W=1u
 \end_layout
@@ -12743,17 +12751,17 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 CXXXXXXX n+ n- C = 'expression' <tc1=value> <tc2=value>
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 CXXXXXXX n+ n- 'expression' <tc1=value> <tc2=value>
 \end_layout
@@ -12767,12 +12775,12 @@ CXXXXXXX n+ n- 'expression' <tc1=value> <tc2=value>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 C1 cc 0 c = 'V(cc) < {Vt} ? {C1} : {Ch}' tc1=-1e-03 tc2=1.3e-05
 \end_layout
@@ -12839,132 +12847,132 @@ status open
 Example input file:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Behavioral Capacitor   
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .param Cl=5n Ch=1n Vt=1m Il=100n 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .ic v(cc) = 0    v(cc2) = 0 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 * capacitor depending on control voltage V(cc)
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 C1 cc 0 c = 'V(cc) < {Vt} ? {Cl} : {Ch}' 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 *C1 cc 0 c ={Ch} 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 I1 0 1 {Il}
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Exxx  n1-copy n2  n2 cc2  1 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Cxxx  n1-copy n2  1 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Bxxx  cc2 n2  I = '(V(cc2) < {Vt} ? {Cl} : {Ch})' * i(Exxx) 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 I2 n2 22 {Il} 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 vn2 n2 0 DC 0
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 * measure charge by integrating current 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 aint1 %id(1 cc) 2 time_count 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 aint2 %id(22 cc2) 3 time_count
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .model time_count int(in_offset=0.0 gain=1.0 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 + out_lower_limit=-1e12 out_upper_limit=1e12 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 + limit_range=1e-9 out_ic=0.0)   
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .control 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 set noaskquit 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 tran 100n 100u 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 plot v(2) 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 plot v(cc) v(cc2) 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .endc   
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .end
 \end_layout
@@ -13007,22 +13015,22 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 LYYYYYYY n+ n- <value> <mname> <nt=val> <m=val>
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 + <scale=val> <temp=val> <dtemp=val> <tc1=val>
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 + <tc2=val> <ic=init_condition>
 \end_layout
@@ -13036,17 +13044,17 @@ LYYYYYYY n+ n- <value> <mname> <nt=val> <m=val>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 LLINK 42 69 1UH
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 LSHUNT 23 51 10U IC=15.7MA
 \end_layout
@@ -13105,7 +13113,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -13173,7 +13181,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -13887,7 +13895,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -13906,7 +13914,7 @@ KXXXXXXX LYYYYYYY LZZZZZZZ value
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -13987,7 +13995,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -14011,7 +14019,7 @@ LXXXXXXX n+ n- 'expression' <tc1=value> <tc2=value>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -14083,7 +14091,7 @@ status open
 Example input file:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -14414,7 +14422,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -14438,7 +14446,7 @@ WYYYYYYY N+ N- VNAM MODEL <ON><OFF>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -14960,7 +14968,7 @@ status open
 Example input file:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -15206,7 +15214,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -15240,7 +15248,7 @@ IYYYYYYY N+ N- <<DC> DC/TRAN VALUE> <AC <ACMAG <ACPHASE>>>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -15526,7 +15534,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -15545,7 +15553,7 @@ PULSE(V1 V2 TD TR TF PW PER)
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -16081,7 +16089,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -16100,7 +16108,7 @@ SIN(VO VA FREQ TD THETA)
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -16426,7 +16434,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -16445,7 +16453,7 @@ EXP(V1 V2 TD1 TAU1 TD2 TAU2)
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -16809,7 +16817,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -16828,7 +16836,7 @@ PWL(T1 V1 <T2 V2 T3 V3 T4 V4 ...>) <r=value> <td=value>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -16932,7 +16940,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -16951,7 +16959,7 @@ SFFM(VO VA FC MDI FS)
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -17277,7 +17285,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -17296,7 +17304,7 @@ AM(VA VO MF FC TD)
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -17628,7 +17636,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -17647,7 +17655,7 @@ TRNOISE(NA NT NALPHA NAMP RTSAM RTSCAPT RTSEMT)
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -18189,7 +18197,7 @@ reference "sub:Resistors,-dependent-on"
 General Form:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -18208,7 +18216,7 @@ TRRANDOM(TYPE TS <TD <PARAM1 <PARAM2>>>)
 Examples:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -18629,7 +18637,7 @@ External voltage or current input
 General Form:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -18648,7 +18656,7 @@ EXTERNAL
 Examples:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -18871,7 +18879,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -18890,7 +18898,7 @@ GXXXXXXX N+ N- NC+ NC- VALUE <m=val>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -18996,7 +19004,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -19015,7 +19023,7 @@ EXXXXXXX N+ N- NC+ NC- VALUE
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -19099,7 +19107,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -19118,7 +19126,7 @@ FXXXXXXX N+ N- VNAM VALUE <m=val>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -19211,7 +19219,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -19230,7 +19238,7 @@ HXXXXXXX n+ n- vnam value
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -19660,7 +19668,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -19684,7 +19692,7 @@ BXXXXXXX n+ n- <i=expr> <v=expr> <tc1=value> <tc2=value>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -19979,7 +19987,7 @@ status open
 Example: Ternary function
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -20104,7 +20112,7 @@ status open
 Example: Non linear capacitor
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -20187,7 +20195,7 @@ status open
 Example for f(v(pos,neg)):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -20230,7 +20238,7 @@ status open
 Example: Non linear resistor
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -20328,7 +20336,7 @@ status open
 Example: Non linear resistor (continued)
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -20553,7 +20561,7 @@ status open
 Example: pwl_current
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -20602,7 +20610,7 @@ status open
 Example: pwl_voltage
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -20655,7 +20663,7 @@ status open
 Example: pwl function in B source
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -20930,7 +20938,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -20949,7 +20957,7 @@ EXXXXXXX n+ n- vol='expr'
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21025,7 +21033,7 @@ status open
 Optional syntax:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21044,7 +21052,7 @@ EXXXXXXX n+ n- value={expr}
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21142,7 +21150,7 @@ status open
 Syntax for data entry from table:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21161,7 +21169,7 @@ Exxx n1 n2 TABLE {expression} = (x0, y0) (x1, y1) (x2, y2)
 Example (simple comparator):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21220,7 +21228,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21239,7 +21247,7 @@ EXXXX N+ N- POLY(ND) NC1+ NC1- (NC2+ NC2-...) P0 (P1...)
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21409,7 +21417,7 @@ status open
 The following E-Source:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21433,7 +21441,7 @@ ELOPASS 4 0 LAPLACE {V(1)}
 may be replaced by:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21514,7 +21522,7 @@ status open
 E-Source with complex controlling expression:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21533,7 +21541,7 @@ ELOPASS 4 0 LAPLACE {V(1)*v(2)} {10 / (s/6800 + 1)}
 may be replaced by:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21615,7 +21623,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21634,7 +21642,7 @@ GXXXXXXX n+ n- cur='expr' <m=val>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21727,7 +21735,7 @@ status open
 Optional syntax:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21746,7 +21754,7 @@ GXXXXXXX n+ n- value='expr' <m=val>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21801,7 +21809,7 @@ status open
 Syntax for data entry from table:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21825,7 +21833,7 @@ Gxxx n1 n2 TABLE  {expression} =
 Example (simple comparator with current output and voltage control):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -21929,7 +21937,7 @@ status open
 Example input file:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -22138,7 +22146,7 @@ status open
 Example input file with bug (log(-2)):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -22264,7 +22272,7 @@ status open
 Detailed error message for input file with bug (log(-2)):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -22379,7 +22387,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -22403,7 +22411,7 @@ TXXXXXXX N1 N2 N3 N4 Z0=VALUE <TD=VALUE>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -22568,7 +22576,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -22587,7 +22595,7 @@ OXXXXXXX n1 n2 n3 n4 mname
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -23682,7 +23690,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -23701,7 +23709,7 @@ UXXXXXXX n1 n2 n3 mname l=len <n=lumps>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -24329,7 +24337,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -24348,7 +24356,7 @@ YXXXXXXX N1 0 N2 0 mname <LEN=LENGTH>
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -24791,7 +24799,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -24810,7 +24818,7 @@ PXXXXXXX NI1 NI2...NIX GND1 NO1 NO2...NOX GND2 mname <LEN=LENGTH>
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -25292,7 +25300,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -25316,7 +25324,7 @@ DXXXXXXX n+ n- mname <area=val> <m=val> <pj=val> <off>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -27833,7 +27841,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -27853,7 +27861,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -28549,7 +28557,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -28578,7 +28586,7 @@ QXXXXXXX nc nb ne <ns> mname <area=val> <areac=val>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -34520,7 +34528,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -34539,7 +34547,7 @@ JXXXXXXX nd ng ns mname <area> <off> <ic=vds,vgs> <temp=t>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -37683,7 +37691,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -37702,7 +37710,7 @@ ZXXXXXXX ND NG NS MNAME <AREA> <OFF> <IC=VDS, VGS>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -38650,7 +38658,7 @@ status open
 Device instance:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -38669,7 +38677,7 @@ z1 2 3 0 mesmod area=1.4
 Model:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -38811,9 +38819,8 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
-lstparams "basicstyle={\sffamily}"
 inline false
 status open
 
@@ -38841,9 +38848,8 @@ MXXXXXXX nd ng ns nb mname <m=val> <l=val> <w=val>
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
-lstparams "basicstyle={\rmfamily}"
 inline false
 status open
 
@@ -46765,7 +46771,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -46818,7 +46824,7 @@ status open
 Example: 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -46905,7 +46911,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -47045,7 +47051,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -63690,7 +63696,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -63710,7 +63716,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -64442,7 +64448,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -64466,7 +64472,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -64547,7 +64553,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -64566,7 +64572,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -64725,7 +64731,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -64754,7 +64760,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -64864,7 +64870,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -64971,7 +64977,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -64990,7 +64996,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -65113,7 +65119,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -65142,7 +65148,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -65603,7 +65609,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -65627,7 +65633,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -65792,7 +65798,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -65859,7 +65865,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -65903,7 +65909,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -66046,7 +66052,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -66080,7 +66086,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -66146,7 +66152,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -66165,7 +66171,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -66245,7 +66251,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -66264,7 +66270,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -66582,7 +66588,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -66802,7 +66808,7 @@ status open
 RTS noise example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -67042,7 +67048,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -67061,7 +67067,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -67371,7 +67377,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -67636,7 +67642,7 @@ status open
 Input file:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -67779,7 +67785,7 @@ status open
 General form 1:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -67969,7 +67975,7 @@ status open
 General form 2:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -68033,7 +68039,7 @@ status open
 General form 3:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -68102,7 +68108,7 @@ status open
 General form 4:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -68171,7 +68177,7 @@ status open
 General form 5:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -68240,7 +68246,7 @@ status open
 General form 6:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -68302,7 +68308,7 @@ status open
 General form 7:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -68418,7 +68424,7 @@ status open
 General form 8:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -68481,7 +68487,7 @@ status open
 General form 9:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -68631,7 +68637,7 @@ status open
 General form 10:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -68697,7 +68703,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -68814,7 +68820,7 @@ status open
 Other examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -69311,7 +69317,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -69330,7 +69336,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -69439,7 +69445,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -69459,7 +69465,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -69776,7 +69782,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -69796,7 +69802,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -69937,7 +69943,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -69956,7 +69962,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -70047,7 +70053,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -70066,7 +70072,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -70131,7 +70137,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -70155,7 +70161,7 @@ output=par('expression')  $ not in .measure
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -70365,7 +70371,7 @@ status open
 Current measurement with series voltage source
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -70447,7 +70453,7 @@ status open
 Current measurement with series voltage source
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -70739,7 +70745,7 @@ status open
 Command Synopsis:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -71522,7 +71528,7 @@ status open
 Control section:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -71617,7 +71623,7 @@ status open
 Control section with batch-like behavior:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -71715,47 +71721,47 @@ status open
 Control section overriding the .tran command:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 *  ADDER - 4 BIT ALL-NAND-GATE BINARY ADDER 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .control 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 set noaskquit 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 save vcc#branch  
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 tran 1n 500n 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 plot vcc#branch  
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 rusage all 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 .endc
 \end_layout
@@ -71877,7 +71883,7 @@ status open
 Standard spinit contents:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -73113,7 +73119,7 @@ status open
 Example command line:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -73164,7 +73170,7 @@ status open
 Example input file:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -73416,7 +73422,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -73645,7 +73651,7 @@ status open
 Circuit.cir:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -73966,7 +73972,7 @@ status open
 Input file with parameter sweep 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -74439,7 +74445,7 @@ An expression is an algebraic formula involving vectors and scalars (a scalar
  is a vector of length 1) and the following operations:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -75846,7 +75852,7 @@ status open
 Expressions examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -76697,7 +76703,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -76814,7 +76820,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -76949,7 +76955,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77096,7 +77102,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77154,7 +77160,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77208,7 +77214,7 @@ status open
 Old style (pre 3f4):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77267,7 +77273,7 @@ status open
 Examples (Spice3f4 style):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77347,7 +77353,7 @@ status open
 Examples (vector or variable in parameter list):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77413,7 +77419,7 @@ status open
 Examples (parameter of device in subcircuit):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77466,7 +77472,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77490,7 +77496,7 @@ altermod @mod[param] = <expression>
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77647,7 +77653,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77673,7 +77679,7 @@ altermod mod1 [mod2 ..
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77770,7 +77776,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77851,7 +77857,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77900,7 +77906,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -77954,7 +77960,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78007,7 +78013,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78057,7 +78063,7 @@ status open
 Example (abbreviated):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78195,7 +78201,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78249,7 +78255,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78327,7 +78333,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78398,7 +78404,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78475,7 +78481,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78544,7 +78550,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78599,7 +78605,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78651,7 +78657,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78698,7 +78704,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78756,7 +78762,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78805,7 +78811,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78852,7 +78858,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -78979,7 +78985,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -79031,7 +79037,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -79099,7 +79105,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -79188,7 +79194,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -79239,7 +79245,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -79358,7 +79364,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -79426,7 +79432,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -79595,7 +79601,7 @@ status open
 How to compute the fft from a transient simulation output:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -79786,7 +79792,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -79909,7 +79915,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80034,7 +80040,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80116,7 +80122,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80212,7 +80218,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80263,7 +80269,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80310,7 +80316,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80373,7 +80379,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80428,7 +80434,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80531,7 +80537,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80576,7 +80582,7 @@ status open
 How to compute the fft from a transient simulation output:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80706,7 +80712,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80785,7 +80791,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80839,7 +80845,7 @@ status open
 General Form (example):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -80987,7 +80993,7 @@ status open
 Replacement for par('expression') in meas inside the .control section
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -81044,7 +81050,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -81099,7 +81105,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -81149,7 +81155,7 @@ status open
 Example usage after ngspice has started:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -81277,7 +81283,7 @@ status open
 Command sequence for writing noise data to file(s):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -81379,7 +81385,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -81440,7 +81446,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -81506,7 +81512,7 @@ status open
 Command sequence for testing option trtol:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -81688,7 +81694,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -81897,7 +81903,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -81971,7 +81977,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82068,7 +82074,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82203,7 +82209,7 @@ status open
 Examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82255,7 +82261,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82321,7 +82327,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82369,7 +82375,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82448,7 +82454,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82514,7 +82520,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82584,7 +82590,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82667,7 +82673,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82713,7 +82719,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82880,7 +82886,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -82933,7 +82939,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83092,7 +83098,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83260,7 +83266,7 @@ status open
 Save voltage and current:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83308,7 +83314,7 @@ status open
 Save internal parameters:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83372,7 +83378,7 @@ Save voltage on node 3 (top level), node 8 (from inside subcircuit x2) and
  current through vmeas (from subcircuit x1):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83410,7 +83416,7 @@ status open
 Save internal parameters within subcircuit:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83519,7 +83525,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83624,7 +83630,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83718,7 +83724,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83789,7 +83795,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83887,7 +83893,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -83935,7 +83941,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -84525,7 +84531,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -84572,7 +84578,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -84638,7 +84644,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -84744,7 +84750,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -84805,7 +84811,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -84872,7 +84878,7 @@ status open
 Typical usage:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -85002,7 +85008,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -85074,7 +85080,7 @@ status open
 Typical usage:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -85252,7 +85258,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -85399,7 +85405,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -85445,7 +85451,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -85523,7 +85529,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -85570,7 +85576,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -85622,7 +85628,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -85974,7 +85980,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86034,7 +86040,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86099,43 +86105,43 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 ngspice 1 -> sysinfo
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 OS: CYGWIN_NT-5.1 1.5.25(0.156/4/2) 2008-06-12 19:34 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 CPU: Intel(R) Pentium(R) 4 CPU 3.40GHz 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Logical processors: 2 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 Total DRAM available = 1535.480469 MB.
  
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 DRAM currently available = 984.683594 MB.
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 ngspice 2 -> 
 \end_layout
@@ -86177,7 +86183,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86241,7 +86247,7 @@ status open
 Example input file:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86369,7 +86375,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86435,7 +86441,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86518,7 +86524,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86580,7 +86586,7 @@ status open
 How to produce the transfer characteristic of a MOS transistor:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86642,7 +86648,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86688,7 +86694,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86740,7 +86746,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86799,7 +86805,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86845,7 +86851,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -86954,7 +86960,7 @@ status open
 Use of the version command:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -87097,7 +87103,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -87163,7 +87169,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -87222,7 +87228,7 @@ status open
 output example from two vectors:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "basicstyle={\ttfamily},showstringspaces=false"
 inline false
@@ -87330,7 +87336,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -87424,7 +87430,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -87510,7 +87516,7 @@ status open
 output example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "basicstyle={\ttfamily},showstringspaces=false"
 inline false
@@ -87585,7 +87591,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -87681,7 +87687,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -87743,7 +87749,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -87804,7 +87810,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -87866,7 +87872,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -87947,7 +87953,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -88025,7 +88031,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -88072,7 +88078,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -88118,7 +88124,7 @@ status open
 Example noop block to include forward goto on top level:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -88186,7 +88192,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -88235,7 +88241,7 @@ status open
 General Form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -89360,7 +89366,7 @@ status open
 Control structure examples:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "basicstyle={\ttfamily},showstringspaces=false"
 inline false
@@ -89581,7 +89587,7 @@ status open
 Control structure examples (continued):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "basicstyle={\ttfamily},showstringspaces=false"
 inline false
@@ -89846,7 +89852,7 @@ status open
 Control structure examples (continued):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "basicstyle={\ttfamily},showstringspaces=false"
 inline false
@@ -90049,7 +90055,7 @@ status open
 Control structure examples (continued):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "basicstyle={\ttfamily},showstringspaces=false"
 inline false
@@ -90267,7 +90273,7 @@ status open
 Small script to start ngspice, read the simulation data and start spectrum:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -90329,7 +90335,7 @@ status open
 Generation and test of random numbers with Gaussian distribution
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -90625,7 +90631,7 @@ status open
 Input file with parameter sweep 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -90816,7 +90822,7 @@ status open
 Input file with output redirection > and >>
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -91672,7 +91678,7 @@ status open
 Input file:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -91902,7 +91908,7 @@ status open
 Input file modification for white background:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -92328,79 +92334,79 @@ Then print the postscript file temp.ps to a postscript printer.
 You can add color traces to it if you wish:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 .control
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 set hcopydevtype=postscript
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 * allow color and set background color if set to value > 0
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 set hcopypscolor=1
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 *color0 is background color
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 *color1 is the grid and text color
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 *colors 2-15 are for the vectors
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 set color0=rgb:f/f/f
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 set color1=rgb:0/0/0
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 op
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 run
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 hardcopy temp.ps vcc coll emit
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 .endc
@@ -92415,31 +92421,31 @@ You can also direct your output directly to a designated printer (not available
  in MS Windows):
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 .control
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 set hcopydevtype=postscript
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 *send output to the printer kec3112-clr 
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 set hcopydev=kec3112-clr
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 hardcopy out.tmp vcc coll emit
@@ -92967,7 +92973,7 @@ status open
 vector_info
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -93058,7 +93064,7 @@ status open
 vecinfo
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -93146,7 +93152,7 @@ status open
 vecinfoall
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -93276,7 +93282,7 @@ status open
 vecvalues
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -93350,7 +93356,7 @@ status open
 vecvaluesall
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -94065,7 +94071,7 @@ status open
 Typical usage:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -94122,7 +94128,7 @@ status open
 Typical usage:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -94197,7 +94203,7 @@ status open
 Typical usage:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -94320,7 +94326,7 @@ status open
 Typical usage:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -94680,7 +94686,7 @@ status open
 Typical usage:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95433,7 +95439,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95494,7 +95500,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95538,7 +95544,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95583,7 +95589,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95674,7 +95680,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95712,7 +95718,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95755,7 +95761,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95793,7 +95799,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95847,7 +95853,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95901,7 +95907,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -95994,7 +96000,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96032,7 +96038,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96070,7 +96076,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96108,7 +96114,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96177,7 +96183,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96220,7 +96226,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96258,7 +96264,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96311,7 +96317,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96350,7 +96356,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96440,7 +96446,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96535,7 +96541,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96600,7 +96606,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96639,7 +96645,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96677,7 +96683,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96756,7 +96762,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -96846,7 +96852,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -96910,7 +96916,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -97040,7 +97046,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -97135,7 +97141,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -97179,7 +97185,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -97290,7 +97296,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -97344,7 +97350,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "breaklines=true"
 inline false
@@ -97436,7 +97442,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -97496,7 +97502,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -97547,7 +97553,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -98096,7 +98102,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -98796,7 +98802,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -98919,7 +98925,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -99019,7 +99025,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -99111,7 +99117,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -99229,7 +99235,7 @@ status open
 Continue 4 Bit adder:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -99518,7 +99524,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -99731,7 +99737,7 @@ status open
 Continue 4 Bit adder MOS:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -99904,7 +99910,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -100343,7 +100349,7 @@ status open
 Random number example using parameters:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "basicstyle={\ttfamily},showstringspaces=false"
 inline false
@@ -100641,7 +100647,7 @@ status open
 Examples for control of a behavioral resistor:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -101080,7 +101086,7 @@ status open
 Monte-Carlo example 1
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -101587,7 +101593,7 @@ status open
 Gnuplot script for data evaluation:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 lstparams "basicstyle={\ttfamily},showstringspaces=false"
 inline false
@@ -104464,7 +104470,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 Example:
 \begin_inset listings
 inline false
@@ -104784,7 +104790,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -105172,7 +105178,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -105457,7 +105463,7 @@ status open
 Example:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -105630,7 +105636,7 @@ status open
 Example (continued):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -105918,7 +105924,7 @@ status open
 Example (continued):
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -116596,7 +116602,7 @@ status open
 Example: Numerical diode
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -116647,7 +116653,7 @@ The element line for an instance of this model might look something like
  Double quotes are used to protect the file name from decapitalization:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -116688,7 +116694,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -117374,7 +117380,7 @@ The following shows how the surface recombination velocities at an Si-SiO2
  interface might be set: 
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -117410,7 +117416,7 @@ In a MOSFET with a 2.0
 ) of the interface:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -117430,7 +117436,7 @@ The inversion layer width in the previous example can be automatically determine
 d by setting the estimate to 0.0: 
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -117471,7 +117477,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -117541,7 +117547,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -117597,7 +117603,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -117758,7 +117764,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -117812,7 +117818,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -118238,7 +118244,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -118281,7 +118287,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -118340,7 +118346,7 @@ status open
 SYNOPSIS
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -119526,7 +119532,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -119565,7 +119571,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -119608,7 +119614,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -119667,7 +119673,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -119726,7 +119732,7 @@ status open
 SYNOPSIS
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -120139,7 +120145,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -120213,7 +120219,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -120297,7 +120303,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -120354,7 +120360,7 @@ status open
 SYNOPSIS
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -121229,7 +121235,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -121268,7 +121274,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -121322,7 +121328,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -121630,7 +121636,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -121673,7 +121679,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -121719,7 +121725,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -122302,7 +122308,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -122380,7 +122386,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -122420,7 +122426,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -122495,7 +122501,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -122886,7 +122892,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -122928,7 +122934,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -122993,7 +122999,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -123594,7 +123600,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -123633,7 +123639,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -123674,7 +123680,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -123728,7 +123734,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -124686,7 +124692,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -124727,7 +124733,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -124769,7 +124775,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -124823,7 +124829,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -124876,7 +124882,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -124931,7 +124937,7 @@ status open
 SYNOPSIS 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -125356,7 +125362,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -125401,7 +125407,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -125411,7 +125417,7 @@ status open
 x.mesh w=0.75 h.e=0.001 h.m=0.l ratio=1.5
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 
 x.mesh w=2.25 h.s=0.001 h.m=0.l ratio=1.5 
 \end_layout
@@ -125447,7 +125453,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -125516,7 +125522,7 @@ status open
 SYNOPSIS Model:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -125559,7 +125565,7 @@ status open
 SYNOPSIS Element:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -125598,7 +125604,7 @@ status open
 SYNOPSIS Output:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126085,7 +126091,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126140,7 +126146,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126196,7 +126202,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126246,7 +126252,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126319,7 +126325,7 @@ status open
 SYNOPSIS Model:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126362,7 +126368,7 @@ status open
 SYNOPSIS Element:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126405,7 +126411,7 @@ status open
 SYNOPSIS Output:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126856,7 +126862,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126895,7 +126901,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126934,7 +126940,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -126988,7 +126994,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -127076,7 +127082,7 @@ status open
 SYNOPSIS Model:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -127119,7 +127125,7 @@ status open
 SYNOPSIS Element:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -127162,7 +127168,7 @@ status open
 SYNOPSIS Output:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -127651,7 +127657,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -127707,7 +127713,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -127757,7 +127763,7 @@ height "1in"
 height_special "totalheight"
 status open
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -127887,7 +127893,7 @@ Output parameters are those additional parameters that are available for
  Thus, to monitor the gate-to-source capacitance of a MOSFET, a command
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -127907,7 +127913,7 @@ given before a transient simulation causes the specified capacitance value
  to be saved at each time-point, and a subsequent command such as
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -127968,7 +127974,7 @@ status open
 General form:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
@@ -127992,7 +127998,7 @@ status open
 Example input file:
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
