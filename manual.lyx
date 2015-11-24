@@ -1950,6 +1950,7 @@ The algorithm has reached convergence when the difference between the last
 \begin_inset Formula $k+1)$
 \end_inset
 
+
 \end_layout
 
 \begin_layout Standard
@@ -16661,7 +16662,7 @@ The shape of the waveform is described by the following formula:
 
 \begin_layout Standard
 Let 
-\begin_inset Formula $V21=V2-V1\; V12=V1-V2$
+\begin_inset Formula $V21=V2-V1\;V12=V1-V2$
 \end_inset
 
 :
@@ -16672,8 +16673,8 @@ Let
 \begin{equation}
 V\left(t\right)=\begin{cases}
 V1 & \mathrm{if}\;0\leq t<TD1,\\
-V1+V21\left(1-e^{-\frac{(t-TD1)}{TAU1}}\right) & \mathrm{if}\; TD1\leq t<TD2,\\
-V1+V21\left(1-e^{-\frac{(t-TD1)}{TAU1}}\right)+V12\left(1-e^{-\frac{(t-TD2)}{TAU2}}\right) & \mathrm{if}\; TD2\leq t<TSTOP.
+V1+V21\left(1-e^{-\frac{(t-TD1)}{TAU1}}\right) & \mathrm{if}\;TD1\leq t<TD2,\\
+V1+V21\left(1-e^{-\frac{(t-TD1)}{TAU1}}\right)+V12\left(1-e^{-\frac{(t-TD2)}{TAU2}}\right) & \mathrm{if}\;TD2\leq t<TSTOP.
 \end{cases}
 \end{equation}
 
@@ -28030,7 +28031,7 @@ ikr
 \begin_inset Formula 
 \begin{equation}
 I_{Deff}=\begin{cases}
-\frac{I_{D}}{1+\sqrt{\frac{I_{D}}{IK_{eff}}}}, & \mathrm{if}\; V_{D}\geq-3\frac{NkT}{q}\\
+\frac{I_{D}}{1+\sqrt{\frac{I_{D}}{IK_{eff}}}}, & \mathrm{if}\;V_{D}\geq-3\frac{NkT}{q}\\
 \frac{I_{D}}{1+\sqrt{\frac{I_{D}}{IKR_{eff}}}}, & \mathrm{otherwise.}
 \end{cases}
 \end{equation}
@@ -35746,7 +35747,7 @@ with
 \begin_inset Formula 
 \begin{equation}
 \alpha=\begin{cases}
-1-\frac{vds}{vgs-VTO}, & \mathrm{if}\; vgs-VTO\geq vds\\
+1-\frac{vds}{vgs-VTO}, & \mathrm{if}\;vgs-VTO\geq vds\\
 0, & else
 \end{cases}
 \end{equation}
