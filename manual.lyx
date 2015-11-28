@@ -47770,134 +47770,99 @@ Gain
 \end_layout
 
 \begin_layout LyX-Code
-\begin_inset listings
-lstparams "basicstyle={\small}"
-inline false
-status open
-
-\begin_layout Plain Layout
-
 NAME_TABLE: 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 C_Function_Name:    cm_gain 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Spice_Model_Name:   gain 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Description:        "A simple gain block"
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
  
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 PORT_TABLE: 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Port Name:          in                out 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Description:        "input"           "output" 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Direction:          in                out 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Default_Type:       v                 v 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Allowed_Types:      [v,vd,i,id,vnam]  [v,vd,i,id] 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Vector:             no                no 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Vector.Bounds:      -                 - 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Null.Allowed:       no                no
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
  
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 PARAMETER_TABLE: 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Parameter_Name:     in_offset        gain      out_offset 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Description:        "input offset"   "gain"    "output offset" 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Data_Type:          real             real      real 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Default_Value:      0.0              1.0       0.0 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Limits:             -                -         - 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Vector:             no               no        no 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Vector_Bounds:      -                -         - 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Null_Allowed:       yes              yes       yes
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \begin_layout Description
@@ -47966,183 +47931,139 @@ Summer
 \end_layout
 
 \begin_layout LyX-Code
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
 NAME_TABLE: 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 C_Function_Name:    cm_summer 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Spice_Model_Name:   summer 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Description:        "A summer block"
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
  
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 PORT_TABLE: 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Port Name:          in                out
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Description:        "input vector"    "output"
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Direction:          in                out
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Default_Type:       v                 v
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Allowed_Types:      [v,vd,i,id,vnam]  [v,vd,i,id]
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Vector:             yes               no 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Vector_Bounds:      -                 - 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Null_Allowed:       no                no
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
  
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 PARAMETER_TABLE: 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Parameter_Name:     in_offset               in_gain 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Description:        "input offset vector"   "input gain vector" 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Data_Type:          real                    real 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Default_Value:      0.0                     1.0 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Limits:             -                       - 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Vector:             yes                     yes 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Vector_Bounds:      in                      in
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Null_Allowed:       yes                     yes
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
  
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 PARAMETER_TABLE: 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Parameter_Name:     out_gain                out_offset 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Description:        "output gain"           "output offset" 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Data_Type:          real                    real 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Default_Value:      1.0                     0.0 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Limits:             -                       - 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Vector:             no                      no 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Vector_Bounds:      -                       - 
 \end_layout
 
-\begin_layout Plain Layout
-
+\begin_layout LyX-Code
 Null_Allowed:       yes                     yes
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \begin_layout Description
