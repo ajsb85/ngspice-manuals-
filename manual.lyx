@@ -48354,9 +48354,13 @@ Description: This function is a multiplier block with 2-to-N input ports.
  the output offset.
  This model will operate in DC, AC, and Transient analysis modes.
  However, in ac analysis it is important to remember that results are invalid
- unless only ONE INPUT of the multiplier is connected to a node which bears
- an AC signal (this is exemplified by the use of a multiplier to perform
- a potentiometer function: one input is DC, the other carries the AC signal).
+ unless only 
+\emph on
+one input
+\emph default
+ of the multiplier is connected to a node which bears an AC signal (this
+ is exemplified by the use of a multiplier to perform a potentiometer function:
+ one input is DC, the other carries the AC signal).
 \end_layout
 
 \begin_layout LyX-Code
@@ -48977,10 +48981,16 @@ Description: The Limiter is a single input, single output function similar
  However, the output of the Limiter function is restricted to the range
  specified by the output lower and upper limits.
  This model will operate in DC, AC and Transient analysis modes.
- Note that the limit range is the value BELOW THE UPPER LIMIT AND ABOVE
- THE LOWER LIMIT at which smoothing of the output begins.
- For this model, then, the limit range represents the delta WITH RESPECT
- TO THE OUTPUT LEVEL at which smoothing occurs.
+ Note that the limit range is the value 
+\emph on
+below the upper limit and above the lower limit
+\emph default
+ at which smoothing of the output begins.
+ For this model, then, the limit range represents the delta 
+\emph on
+with respect to the output level
+\emph default
+ at which smoothing occurs.
  Thus, for an input gain of 2.0 and output limits of 1.0 and -1.0 volts, the
  output will begin to smooth out at 
 \begin_inset Formula $\pm$
@@ -49241,12 +49251,18 @@ Description: The Controlled Limiter is a single input, single output function
  However, the output of the Limiter function is restricted to the range
  specified by the output lower and upper limits.
  This model will operate in DC, AC, and Transient analysis modes.
- Note that the limit range is the value BELOW THE CNTL_UPPER LIMIT AND ABOVE
- THE CNTL_LOWER LIMIT at which smoothing of the output begins (minimum positive
- value of voltage must exist between the CNTL_UPPER input and the CNTL_LOWER
- input at all times).
- For this model, then, the limit range represents the delta WITH RESPECT
- TO THE OUTPUT LEVEL at which smoothing occurs.
+ Note that the limit range is the value 
+\emph on
+below the cntl_upper limit and above the cntl_lower limit
+\emph default
+ at which smoothing of the output begins (minimum positive value of voltage
+ must exist between the cntl_upper input and the cntl_lower input at all
+ times).
+ For this model, then, the limit range represents the delta 
+\emph on
+with respect to the output level
+\emph default
+ at which smoothing occurs.
  Thus, for an input gain of 2.0 and output limits of 1.0 and -1.0 volts, the
  output will begin to smooth out at 
 \begin_inset Formula $\pm$
