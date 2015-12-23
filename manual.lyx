@@ -8075,8 +8075,12 @@ Comments in the style of C++ line trailers (//) are detected and erased.
 \end_layout
 
 \begin_layout Standard
-Warning: this is NOT possible in embedded .control parts of a source file,
- these lines are outside of this scope.
+Warning: this is 
+\emph on
+not
+\emph default
+ possible in embedded .control parts of a source file, these lines are outside
+ of this scope.
 \end_layout
 
 \begin_layout Standard
@@ -8096,7 +8100,11 @@ reference "sec:func"
  Therefore, after the netlist expansion and before the internal data setup,
  all number attributes in the circuit are known constants.
  However, there are circuit elements in Spice that accept arithmetic expressions
- NOT evaluated at this point, but only later during circuit analysis.
+ 
+\emph on
+not
+\emph default
+ evaluated at this point, but only later during circuit analysis.
  These are the arbitrary current and voltage sources (B-sources, 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -48672,9 +48680,13 @@ Description: This function is a two-quadrant divider.
  or as an absolute value.
  This model will operate in DC, AC and Transient analysis modes.
  However, in ac analysis it is important to remember that results are invalid
- unless only ONE input of the divider is connected to a node that is connected
- to an ac signal (this is exemplified by the use of the divider to perform
- a potentiometer function: one input is dc, the other carries the ac signal).
+ unless only 
+\emph on
+one
+\emph default
+ input of the divider is connected to a node that is connected to an ac
+ signal (this is exemplified by the use of the divider to perform a potentiomete
+r function: one input is dc, the other carries the ac signal).
 \end_layout
 
 \begin_layout LyX-Code
@@ -56624,9 +56636,12 @@ Description: The buffer is a single-input, single-output digital buffer
  output fall may be different.
  The model also posts an input load value (in farads) based on the parameter
  input load.
- The output of this model does NOT, however, respond to the total loading
- it sees on its output; it will always drive the output strongly with the
- specified delays.
+ The output of this model does 
+\emph on
+not
+\emph default
+, however, respond to the total loading it sees on its output; it will always
+ drive the output strongly with the specified delays.
 \end_layout
 
 \begin_layout LyX-Code
@@ -56796,9 +56811,12 @@ Description: The inverter is a single-input, single-output digital inverter
  output fall may be specified independently.
  The model also posts an input load value (in farads) based on the parameter
  input load.
- The output of this model does NOT, however, respond to the total loading
- it sees on its output; it will always drive the output strongly with the
- specified delays.
+ The output of this model does 
+\emph on
+not
+\emph default
+, however, respond to the total loading it sees on its output; it will always
+ drive the output strongly with the specified delays.
 \end_layout
 
 \begin_layout LyX-Code
@@ -57206,9 +57224,12 @@ Description: The digital `nand' gate is an n-input, single-output `nand'
  output fall may be specified independently.
  The model also posts an input load value (in farads) based on the parameter
  input load.
- The output of this model does NOT, however, respond to the total loading
- it sees on its output; it will always drive the output strongly with the
- specified delays.
+ The output of this model does 
+\emph on
+not
+\emph default
+, however, respond to the total loading it sees on its output; it will always
+ drive the output strongly with the specified delays.
 \end_layout
 
 \begin_layout LyX-Code
@@ -58234,9 +58255,13 @@ Description: The digital tristate is a simple tristate gate that can be
  or fall conditions; other gate models may be used to provide such delays
  if needed.
  The model posts input and enable load values (in farads) based on the parameter
-s input load and enable.The output of this model does NOT, however, respond
- to the total loading it sees on its output; it will always drive the output
- with the specified delay.
+s input load and enable.
+ The output of this model does 
+\emph on
+not
+\emph default
+, however, respond to the total loading it sees on its output; it will always
+ drive the output with the specified delay.
  Note also that to maintain the technology-independence of the model, any
  UNKNOWN input, or any floating input causes the output to also go UNKNOWN.
  Likewise, any UNKNOWN input on the enable line causes the output to go
@@ -96227,13 +96252,21 @@ For those who are really interested in optimizing circuits: Some parameters
  are very important for quick and correct convergence.
  The optimizer walks step by step to a local minimum of the cost function
  you define.
- Starting from an initial vector YOU provide, it converges step by step.
+ Starting from an initial vector 
+\emph on
+you
+\emph default
+ provide, it converges step by step.
  Consider trying another start vector if the result is not the one you expected.
 \end_layout
 
 \begin_layout Plain Layout
 The optimizer will carry on walking until it reaches a vector whose resulting
- cost is smaller than the target cost YOU provided.
+ cost is smaller than the target cost 
+\emph on
+you
+\emph default
+ provided.
  You must also provide a maximum iteration count in case the target can
  not be achieved.
  Balance time, specifications, and every other parameter.
