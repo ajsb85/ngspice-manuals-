@@ -1136,8 +1136,8 @@ Mixed-Level Simulation
 Ngspice can simulate numerical device models for diodes and transistors
  in two different ways, either through the integrated DSIM simulator or
  interfacing to GSS TCAD system.
- DSIM is an internal C-based device simulator which is part of the CIDER
- simulator, the mixed-level simulator based on spice3f5.
+ DSIM is an internal C-based device simulator that is part of the CIDER
+ simulator, the mixed-level simulator based on SPICE3f5.
  CIDER within ngspice provides circuit analyses, compact models for semiconducto
 r devices, and one- or two-dimensional numerical device models.
  
@@ -1182,12 +1182,12 @@ GSS TCAD
 \end_layout
 
 \begin_layout Standard
-GSS is a TCAD software which enables two-dimensional numerical simulation
+GSS is a TCAD software that enables two-dimensional numerical simulation
  of semiconductor device with well-known drift-diffusion and hydrodynamic
  method.
  GSS has Basic DDM (drift-diffusion method) solver, Lattice Temperature
  Corrected DDM solver, EBM (energy balance method) solver and Quantum corrected
- DDM solver which based on density-gradient theory.
+ DDM solver based on density-gradient theory.
  The GSS program is directed via input statements by a user specified disk
  file.
  Supports triangle mesh generation and adaptive mesh refinement.
@@ -1280,8 +1280,8 @@ The dc analysis portion of ngspice determines the dc operating point of
 \begin_layout Standard
 There is assumed to be no time dependence on any of the sources within the
  system description.
- The simulator algorithm subdivides the circuit into those portions which
- require the analog simulator algorithm and those which require the event-driven
+ The simulator algorithm subdivides the circuit into those portions that
+ require the analog simulator algorithm and such that require the event-driven
  algorithm.
  Each subsystem block is then iterated to solution, with the interfaces
  between analog nodes and event-driven nodes iterated for consistency across
@@ -1372,7 +1372,7 @@ Transient analysis is an extension of DC analysis to the time domain.
 \end_layout
 
 \begin_layout Standard
-All sources which are not time dependent (for example, power supplies) are
+All sources that are not time dependent (for example, power supplies) are
  set to their dc value.
  The transient time interval is specified on a 
 \family typewriter
@@ -1507,7 +1507,7 @@ Periodic Steady State Analysis
 
 \begin_layout Standard
 PSS is a radio frequency periodical large-signal dedicated analysis.
- The implementation is based on a time domain shooting like method which
+ The implementation is based on a time domain shooting like method that
  make use of Transient analysis.
  As it is in early development stage, PSS performs analysis only on autonomous
  circuits, meaning that it is only able to predict fundamental frequency
@@ -1575,7 +1575,7 @@ reference "sec:.temp"
 \begin_layout Standard
 All input data for ngspice is assumed to have been measured at the circuit
  nominal temperature.
- This value can further be overridden for any device which models temperature
+ This value can further be overridden for any device that models temperature
  effects by specifying the 
 \family typewriter
 \series bold
@@ -1665,7 +1665,7 @@ Instance temperature computation
 \begin_layout Standard
 Temperature dependent support is provided for all devices except voltage
  and current sources (either independent and controlled) and BSIM models.
- BSIM MOSFETs have an alternate temperature dependency scheme which adjusts
+ BSIM MOSFETs have an alternate temperature dependency scheme that adjusts
  all of the model parameters before input to ngspice.
  
 \end_layout
@@ -1717,7 +1717,7 @@ where
 \begin_inset Formula $E_{g}$
 \end_inset
 
- is the energy gap which is a model parameter, and 
+ is the energy gap model parameter, and 
 \begin_inset Formula $XTI$
 \end_inset
 
@@ -1796,8 +1796,8 @@ where
 \begin_inset Formula $N$
 \end_inset
 
- is the emission coefficient, which is a model parameter, and the other
- symbols have the same meaning as above.
+ is the emission coefficient model parameter, and the other symbols have
+ the same meaning as above.
  Note that for Schottky barrier diodes, the value of the saturation current
  temperature exponent, 
 \begin_inset Formula $XTI$
@@ -1994,7 +1994,7 @@ VNTOL
 \begin_inset Formula $1\mu V$
 \end_inset
 
- as default becomes important when node voltages have near zero values.
+ as default value, becomes important when node voltages have near zero values.
  The relative parameter alone, in such case, would need too strict tolerances,
  perhaps lower than computer round-off error, and thus convergence would
  never be achieved.
@@ -2146,7 +2146,7 @@ reference "sec:.INCLUDE"
 
 \end_inset
 
-) which may be placed anywhere in the input file.
+) that may be placed anywhere in the input file.
  The contents of
 \family typewriter
  includefile
@@ -2254,8 +2254,7 @@ reference "tab:ngspice-element-types"
 
 \end_inset
 
- lists the element types which are available in ngspice, sorted by the first
- letter.
+ lists the element types available in ngspice, sorted by their first letter.
 \end_layout
 
 \begin_layout Standard
@@ -4385,8 +4384,8 @@ Most simple circuit elements typically require only a few parameter values.
 
 \begin_layout Standard
 For these more complex device types, each device element line contains the
- device name, the nodes to which the device is connected, and the device
- model name.
+ device name, the nodes the device is connected to, and the device model
+ name.
  In addition, other optional parameters may be specified for some devices:
  geometric factors and an initial condition (see the following section on
  Transistors (
@@ -4850,7 +4849,7 @@ reference "sec:Variables"
 )); the program then automatically inserts the defined group of elements
  wherever the subcircuit is referenced.
  Instances of subcircuits within a larger circuit are defined through the
- use of an instance card which begins with the letter 
+ use of an instance card that begins with the letter 
 \begin_inset Quotes eld
 \end_inset
 
@@ -5169,7 +5168,7 @@ A circuit definition is begun with a
  line.
  SUBNAM is the subcircuit name, and N1, N2, ...
  are the external nodes, which cannot be zero.
- The group of element lines which immediately follow the 
+ The group of element lines that immediately follow the 
 \family typewriter
 .SUBCKT
 \family default
@@ -5189,7 +5188,7 @@ t definitions may contain anything else, including other subcircuit definitions,
 \family typewriter
 .SUBCKT
 \family default
- line are strictly local, with the exception of 0 (ground) which is always
+ line are strictly local, with the exception of 0 (ground) that is always
  global.
  If you use parameters, the 
 \family typewriter
@@ -5659,8 +5658,8 @@ reference "sec:.INCLUDE"
 
 \begin_layout Standard
 Ngspice allows for the definition of parametric attributes in the netlists.
- This is an enhancement of the ngspice front-end which adds arithmetic functiona
-lity to the circuit description language.
+ This is an enhancement of the ngspice front-end that adds arithmetic functional
+ity to the circuit description language.
 \end_layout
 
 \begin_layout Subsection
@@ -5752,7 +5751,7 @@ status open
 
 \begin_layout Standard
 This line assigns numerical values to identifiers.
- More than one assignment per line is possible using a space as separator.
+ More than one assignment per line is possible using a separating space.
  Parameter identifier names must begin with an alphabetic character.
  The other characters must be either alphabetic, a number, or ! # $ % [
  ] _ as special characters.
@@ -5775,7 +5774,7 @@ reference "sub:Syntax-and-usage"
 
 \end_inset
 
-) are no valid identifier names.
+) are not valid identifier names.
  Other restrictions on naming conventions apply as well, see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -5794,11 +5793,11 @@ The
  lines inside subcircuits are copied per call, like any other line.
  All assignments are executed sequentially through the expanded circuit.
  Before its first use, a parameter name must have been assigned a value.
- Expression defining a parameter have to be put into braces 
+ Expressions defining a parameter should be put within braces 
 \family typewriter
 {p+p2}
 \family default
-, alternatively into single quotes 
+, or alternatively within single quotes 
 \family typewriter
 'AGAUSS(pippo, 1, 1.67)'
 \family default
@@ -6310,9 +6309,9 @@ params:
 \family default
 , a local copy is created instead.
  Scope nesting works up to a level of 10.
- For example, if the main circuit calls A which has a formal parameter xx,
- A calls B which has a param.
- xx, and B calls C which also has a formal param.
+ For example, if the main circuit calls A that has a formal parameter xx,
+ A calls B that has a param.
+ xx, and B calls C that also has a formal param.
  xx, there will be three versions of 'xx' in the symbol table but only the
  most local one - belonging to C - is visible.
  
@@ -6328,7 +6327,7 @@ A word of caution:
  a .subckt ...
  .ends section, when there are additional, nested .subckt ...
  .ends in the same section.
- This is a bug, which will be removed asap.
+ This is a bug that will be removed ASAP.
 \end_layout
 
 \begin_layout Subsection
@@ -8079,9 +8078,10 @@ Warning: this is NOT possible in embedded .control parts of a source file,
 \end_layout
 
 \begin_layout Standard
-Now, there is some possible confusion in ngspice because of multiple numerical
- expression features.
- The .param lines and the braces expressions (see next chapter 
+Confusion may arise in ngspice because of its multiple numerical expression
+ features.
+ The .param lines and the brace expressions (see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:func"
@@ -8090,12 +8090,11 @@ reference "sec:func"
 
 ) are evaluated in the front-end, that is, just after the subcircuit expansion.
  (Technically, the X lines are kept as comments in the expanded circuit
- so that the actual parameters can correctly be substituted).
- So, after the netlist expansion and before the internal data setup, all
- number attributes in the circuit are known constants.
- However, there are some circuit elements in Spice which accept arithmetic
- expressions that are NOT evaluated at this point, but only later during
- circuit analysis.
+ so that the actual parameters can be correctly substituted).
+ Therefore, after the netlist expansion and before the internal data setup,
+ all number attributes in the circuit are known constants.
+ However, there are circuit elements in Spice that accept arithmetic expressions
+ NOT evaluated at this point, but only later during circuit analysis.
  These are the arbitrary current and voltage sources (B-sources, 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8107,7 +8106,7 @@ reference "sec:Non-linear-Dependent-Sources"
  The syntactic difference is that "compile-time" expressions are within
  braces, but "run-time" expressions have no braces.
  To make things more complicated, the back-end ngspice scripting language
- also accepts arithmetic/logic expressions that operate on its own scalar
+ accepts arithmetic/logic expressions that operate only on its own scalar
  or vector data sets (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8116,7 +8115,7 @@ reference "sec:Expressions,-Functions,-and"
 \end_inset
 
 ).
- Please see also chapt.
+ Please see chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8130,7 +8129,7 @@ reference "sec:Parameters,-functions,-expressions,"
 \begin_layout Standard
 It would be desirable to have the same expression syntax, operator and function
  set, and precedence rules, for the three contexts mentioned above.
- In the current Numparam implementation, that goal is not yet achieved...
+ In the current Numparam implementation, that goal is not achieved.
 \end_layout
 
 \begin_layout Section
@@ -8144,9 +8143,8 @@ name "sec:func"
 \end_layout
 
 \begin_layout Standard
-With this line a function may be defined.
- The syntax of its expression is equivalent to the expression syntax from
- the .param line (
+This keyword defines a function.
+ The syntax of the expression is the same as for a .param (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Syntax-of-expressions"
@@ -8357,8 +8355,8 @@ status open
 \end_layout
 
 \begin_layout Standard
-In the example shown, vectors pippp, and pap are added to the constants,
- which already reside in plot 
+In the example shown, vectors pippp, and pap are added to the constants
+ that already reside in plot 
 \begin_inset Quotes eld
 \end_inset
 
@@ -8366,7 +8364,7 @@ const
 \begin_inset Quotes erd
 \end_inset
 
-, with length one and real values.
+, having length one and real values.
  These vectors are generated during circuit parsing and thus cannot be changed
  later (same as with ordinary parameters).
  They may be used in ngspice scripts and .control sections (see chapt.
@@ -8506,7 +8504,7 @@ reference "sub:General-Options"
 \end_layout
 
 \begin_layout Standard
-A simple IF-ELSE block allows condition-controlling of the netlist.
+A simple .IF-.ELSE block allows condition-controlling of the netlist.
  
 \family typewriter
 boolean expression
@@ -8519,10 +8517,18 @@ reference "sub:Syntax-of-expressions"
 
 \end_inset
 
- which evaluates parameters and returns a boolean 1 or 0.
- The netlist block in between the .if ...
- .endif statements may contain device instances or .model cards which are
- selected according to the logic condition.
+ that evaluates parameters and returns a boolean 1 or 0.
+ The netlist block in between the 
+\series bold
+.if 
+\series default
+...
+ 
+\series bold
+.endif
+\series default
+ statements may contain device instances or .model cards that are selected
+ according to the logic condition.
 \end_layout
 
 \begin_layout Standard
@@ -8723,13 +8729,13 @@ M1 1 2 3 4 N1 W=1 L=0.5
 \end_layout
 
 \begin_layout Standard
-For now this is a very restricted version of an IF-ELSE block, so several
+For now this is a very restricted version of an .IF-.ELSE block, so several
  netlist components are currently 
 \series bold
 not
 \series default
- supported within the IF-ELSE block: .SUBCKT, .INC, .LIB, .PARAM.
- Nesting of IF-ELSE blocks is not possible.
+ supported within the .IF-.ELSE block: .SUBCKT, .INC, .LIB, .PARAM.
+ Nesting of .IF-.ELSE blocks is not possible.
  Only one 
 \family typewriter
 .elseif
@@ -8829,7 +8835,7 @@ reference "sec:Non-linear-Dependent-Sources"
  may contain expressions.
  These expressions may contain parameters from above (evaluated immediately
  upon ngspice start up), numerical data, predefined functions, but also
- node voltages and branch currents which are resulting from the simulation.
+ node voltages and branch currents resulting from the simulation.
  The source or device values are continuously updated 
 \series bold
 during
@@ -9054,8 +9060,8 @@ m
 
 \family default
 \series default
- (often called parallel multiplier) option which is available for all instances
- except transmission lines and sources (both independent and controlled).
+ (often called parallel multiplier) option available for all instances except
+ transmission lines and sources (both independent and controlled).
  The parallel multiplier is implemented by multiplying the value of 
 \family typewriter
 \series bold
@@ -13794,8 +13800,8 @@ where
 \begin_inset Quotes erd
 \end_inset
 
- represents the instance temperature, which can be explicitly using the
- 
+ represents the instance temperature, which can be explicitly set using
+ the 
 \family typewriter
 \series bold
 temp
@@ -14224,12 +14230,11 @@ The simulator supports the specification of voltage and current initial
  
 \series bold
 These models are not the standard ones supplied with SPICE3, but are in
- fact code models which can be substituted for the SPICE models when realistic
+ fact code models that can be substituted for the SPICE models when realistic
  initial conditions are required
 \series default
 .
- For details please refer to chapt.
- 
+ For details please refer to Chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Behavioral-Modeling"
@@ -19553,7 +19558,7 @@ reference "sec:G-source-(non-linear"
 
 \end_inset
 
-) described in this chapter allow to generate voltages or currents which
+) described in this chapter allow to generate voltages or currents that
  result from evaluating a mathematical expression.
  Internally E and G sources are converted to the more general B source.
  All three sources may be used to introduce behavioral modeling and analysis.
@@ -20560,8 +20565,8 @@ Monotony of the independent variable in the pwl definition is checked -
  v(1) may be replaced by a controlling current source.
  v(1) may also be replaced by an expression, e.g.
  -2*i(Vin).
- The value pairs may also be parameters, which have to be defined before
- by a 
+ The value pairs may also be parameters, and have to be predefined by a
+ 
 \family typewriter
 .param
 \family default
@@ -21038,7 +21043,7 @@ reference "sub:.param-line"
 \series bold
 Expression
 \series default
- delivers the x-value, which is used to generate a corresponding y-value,
+ delivers the x-value, which is used to generate a corresponding y-value
  according to the tabulated value pairs, using linear interpolation.
  If the x-value is below x0 , y0 is returned, above x2 y2 is returned (limiting
  function).
@@ -22161,8 +22166,8 @@ reference "sec:Variables"
 \series bold
 .spiceinit
 \series default
-), a more distinctive error message is issued, which (after some closer
- investigation) will reveal the location and value of the buggy parameter.
+), a more distinctive error message is issued that (after some closer investigat
+ion) will reveal the location and value of the buggy parameter.
 \end_layout
 
 \begin_layout Standard
@@ -22258,7 +22263,7 @@ Ngspice implements both the original SPICE3f5 transmission lines models
  and the one introduced with KSPICE.
  The latter provide an improved transient analysis of lossy transmission
  lines.
- Unlike SPICE models, which uses the state-based approach to simulate lossy
+ Unlike SPICE models that use the state-based approach to simulate lossy
  transmission lines, KSPICE simulates lossy transmission lines and coupled
  multiconductor line systems using the recursive convolution method.
  The impulse response of an arbitrary transfer function can be determined
@@ -23664,7 +23669,7 @@ n2
 n3
 \family default
 \series default
- is the node to which the capacitances are connected.
+ is the node the capacitances are connected to.
  
 \family typewriter
 \series bold
@@ -25389,7 +25394,7 @@ rs
 tt
 \family default
 \series default
-, and a nonlinear depletion layer capacitance which is determined by the
+, and a nonlinear depletion layer capacitance that is determined by the
  parameters 
 \family typewriter
 \series bold
@@ -25423,7 +25428,7 @@ xti
 \family default
 \series default
 , the saturation current temperature exponent.
- The nominal temperature at which these parameters were measured is 
+ The nominal temperature where these parameters were measured is 
 \family typewriter
 \series bold
 tnom
@@ -28591,7 +28596,7 @@ uic
 temp
 \family default
 \series default
- value is the temperature at which this device is to operate, and overrides
+ value is the temperature where this device is to operate, and overrides
  the temperature specification on the 
 \family typewriter
 .option
@@ -28712,7 +28717,7 @@ ikf
 , and 
 \family typewriter
 \series bold
-ne
+ne,
 \family default
 \series default
  which determine the forward current gain characteristics, 
@@ -28751,7 +28756,7 @@ ikr
 nc
 \family default
 \series default
- which determine the reverse current gain characteristics, and 
+, which determine the reverse current gain characteristics, and 
 \family typewriter
 \series bold
 vaf
@@ -28763,13 +28768,13 @@ vaf
 var
 \family default
 \series default
- which determine the output conductance for forward and reverse regions.
+, which determine the output conductance for forward and reverse regions.
 \end_layout
 
 \begin_layout Standard
 The level 1 model has among the standard temperature parameters an extension
- which is compatible with most foundry provided process design kits (see
- parameter table below 
+ compatible with most foundry provided process design kits (see parameter
+ table below 
 \family typewriter
 \series bold
 tlev
@@ -34521,7 +34526,7 @@ uic
 \family typewriter
 temp
 \family default
- value is the temperature at which this device is to operate, and overrides
+ value is the temperature where this device is to operate, and overrides
  the temperature specification on the 
 \family typewriter
 .option
@@ -34630,7 +34635,7 @@ vds\cdot GMIN, & \mathrm{if}\;vgst\leq0\\
 
 \begin_layout Standard
 Charge storage is modeled by nonlinear depletion layer capacitances for
- both gate junctions which vary as the 
+ both gate junctions, which vary as the 
 \begin_inset Formula $-\nicefrac{1}{2}$
 \end_inset
 
@@ -41233,8 +41238,8 @@ cgdo
 cgbo
 \family default
 \series default
- which represent overlap capacitances, by the nonlinear thin-oxide capacitance
- which is distributed among the gate, source, drain, and bulk regions, and
+, which represent overlap capacitances, by the nonlinear thin-oxide capacitance
+ that is distributed among the gate, source, drain, and bulk regions, and
  by the nonlinear depletion-layer capacitances for both substrate junctions
  divided into bottom and periphery, which vary as the 
 \family typewriter
@@ -44658,7 +44663,7 @@ TEMP
 \begin_inset Text
 
 \begin_layout Plain Layout
-Temperature at which parameters were measured
+Temperature where parameters were measured
 \end_layout
 
 \end_inset
@@ -46626,7 +46631,7 @@ card
 \end_inset
 
 ).
- As an example, the following uses the predefined 
+ As an example, the following uses a predefined 
 \begin_inset Quotes eld
 \end_inset
 
@@ -46634,8 +46639,8 @@ gain
 \begin_inset Quotes erd
 \end_inset
 
- code model which takes as an input some value on node 1, multiplies it
- by a gain of 5.0, and outputs the new value to node 2.
+ code model taking as an input some value on node 1, multiplies it by a
+ gain of 5.0, and outputs the new value to node 2.
  Note that, by convention, input ports are specified first on code models.
  Output ports follow the inputs.
 \end_layout
@@ -46745,22 +46750,22 @@ The specification "%v" preceding the input and output node numbers of the
 
 \begin_layout Standard
 Some of the other features of the instance and .MODEL cards are worth noting.
- Of particular interest is the portion of the .MODEL card which specifies
+ Of particular interest is the portion of the .MODEL card that specifies
  
 \family typewriter
 gain=5.0
 \family default
 .
  This portion of the card assigns a value to a parameter of the "gain" model.
- There are other parameters which can be assigned values for this model,
+ There are other parameters that can be assigned values for this model,
  and in general code models will have several.
  In addition to numeric values, code model parameters can take non-numeric
  values (such as TRUE and FALSE), and even vector values.
  All of these topics will be discussed at length in the following pages.
- In general, however, the instance and .MODEL cards which define a code model
+ In general, however, the instance and .MODEL cards that define a code model
  will follow the abstract form described below.
  This form illustrates that the number of inputs and outputs and the number
- of parameters which can be specified is relatively open-ended and can be
+ of parameters that can be specified is relatively open-ended and can be
  interpreted in a variety of ways (note that angle-brackets 
 \begin_inset Quotes eld
 \end_inset
@@ -48279,11 +48284,11 @@ Description: This function is a multiplier block with 2-to-N input ports.
  However, in ac analysis it is important to remember that results are invalid
  unless only 
 \emph on
-one input
+one 
 \emph default
- of the multiplier is connected to a node which bears an AC signal (this
- is exemplified by the use of a multiplier to perform a potentiometer function:
- one input is DC, the other carries the AC signal).
+input of the multiplier is connected to a node that i connected to an AC
+ signal (this is exemplified by the use of a multiplier to perform a potentiomet
+er function: one input is DC, the other carries the AC signal).
 \end_layout
 
 \begin_layout LyX-Code
@@ -48649,9 +48654,9 @@ Description: This function is a two-quadrant divider.
  or as an absolute value.
  This model will operate in DC, AC and Transient analysis modes.
  However, in ac analysis it is important to remember that results are invalid
- unless only ONE INPUT of the divider is connected to a node which bears
- an AC signal (this is exemplified by the use of the divider to perform
- a potentiometer function: one input is DC, the other carries the AC signal).
+ unless only ONE input of the divider is connected to a node that is connected
+ to an ac signal (this is exemplified by the use of the divider to perform
+ a potentiometer function: one input is dc, the other carries the ac signal).
 \end_layout
 
 \begin_layout LyX-Code
@@ -49393,11 +49398,11 @@ Static_Var_Name:    last_x_value
 \end_layout
 
 \begin_layout LyX-Code
-Data_Type:          pointer Description:  "iteration holding
+Data_Type:          pointer 
 \end_layout
 
 \begin_layout LyX-Code
-                       variable for limiting"
+Description:        "iteration holding variable for limiting"
 \end_layout
 
 \begin_layout Description
@@ -51931,7 +51936,7 @@ e errors resulting from excessively large output values.
  Note that these limits specify integrator behavior similar to that found
  in an operational amplifier-based integration stage, in that once a limit
  is reached, additional storage does not occur.
- Thus, the input of a negative value to an integrator which is currently
+ Thus, the input of a negative value to an integrator that is currently
  driving at the out upper limit level will immediately cause a drop in the
  output, regardless of how long the integrator was previously summing positive
  inputs.
@@ -52801,7 +52806,7 @@ Null_Allowed:       yes
 \end_layout
 
 \begin_layout Description
-Description: This function is a conceptual model which is used as a building
+Description: This function is a conceptual model that is used as a building
  block to create a wide variety of inductive and magnetic circuit models.
  This function is normally used in conjunction with the 
 \begin_inset Quotes eld
@@ -52812,7 +52817,7 @@ core
 \end_inset
 
  model, but can also be used with resistors, hysteresis blocks, etc.
- to build up systems which mock the behavior of linear and nonlinear components.
+ to build up systems that mock the behavior of linear and nonlinear components.
 \begin_inset Newline newline
 \end_inset
 
@@ -52826,7 +52831,7 @@ l
 
  port) a current.
  This current value is multiplied by the num_turns value, N, to produce
- an output value (a voltage value which appears on the mmf_out port).
+ an output value (a voltage value that appears on the mmf_out port).
  The mmf_out acts similar to a magnetomotive force in a magnetic circuit;
  when the lcouple is connected to the 
 \begin_inset Quotes eld
@@ -53278,7 +53283,7 @@ Null_Allowed:       yes
 \end_layout
 
 \begin_layout Description
-Description: This function is a conceptual model which is used as a building
+Description: This function is a conceptual model that is used as a building
  block to create a wide variety of inductive and magnetic circuit models.
  This function is almost always expected to be used in conjunction with
  the 
@@ -53289,7 +53294,7 @@ lcouple
 \begin_inset Quotes erd
 \end_inset
 
- model to build up systems which mock the behavior of linear and nonlinear
+ model to build up systems that mock the behavior of linear and nonlinear
  magnetic components.
  There are two fundamental modes of operation for the core model.
  These are the pwl mode (which is the default, and which is the most likely
@@ -53303,7 +53308,7 @@ PWL Mode (mode = 1)
 \end_layout
 
 \begin_layout Standard
-The core model in PWL mode takes as input a voltage which it treats as a
+The core model in PWL mode takes as input a voltage that it treats as a
  magnetomotive force (mmf) value.
  This value is divided by the total effective length of the core to produce
  a value for the Magnetic Field Intensity, H.
@@ -53437,14 +53442,14 @@ HYSTERESIS Mode (mode = 2)
 \end_layout
 
 \begin_layout Standard
-The core model in HYSTERESIS mode takes as input a voltage which it treats
+The core model in HYSTERESIS mode takes as input a voltage that it treats
  as a magnetomotive force (mmf) value.
  This value is used as input to the equivalent of a hysteresis code model
  block.
  The parameters defining the input low and high values, the output low and
  high values, and the amount of hysteresis are as in that model.
- The output from this mode, as in PWL mode, is a current value which is
- seen across the mc port.
+ The output from this mode, as in PWL mode, is a current value that is seen
+ across the mc port.
  An example of the core model used in this fashion is shown below:
 \end_layout
 
@@ -54735,10 +54740,10 @@ Null_Allowed:       yes
 \end_layout
 
 \begin_layout Description
-Description: The capacitance meter is a sensing device which is attached
+Description: The capacitance meter is a sensing device that is attached
  to a circuit node and produces as an output a scaled value equal to the
  total capacitance seen on its input multiplied by the gain parameter.
- This model is primarily intended as a building block for other models which
+ This model is primarily intended as a building block for other models that
  must sense a capacitance value and alter their behavior based upon it.
 \end_layout
 
@@ -54859,10 +54864,10 @@ Null_Allowed:       yes
 \end_layout
 
 \begin_layout Description
-Description: The inductance meter is a sensing device which is attached
- to a circuit node and produces as an output a scaled value equal to the
- total inductance seen on its input multiplied by the gain parameter.
- This model is primarily intended as a building block for other models which
+Description: The inductance meter is a sensing device that is attached to
+ a circuit node and produces as an output a scaled value equal to the total
+ inductance seen on its input multiplied by the gain parameter.
+ This model is primarily intended as a building block for other models that
  must sense an inductance value and alter their behavior based upon it.
 \end_layout
 
@@ -55913,18 +55918,18 @@ Null_Allowed:       yes                     yes
 \end_layout
 
 \begin_layout Description
-Description: The digital oscillator is a hybrid model which accepts as input
+Description: The digital oscillator is a hybrid model that accepts as input
  a voltage or current.
  This input is compared to the voltage-to-frequency transfer characteristic
  specified by the cntl_array/freq_array coordinate pairs, and a frequency
- is obtained which represents a linear interpolation or extrapolation based
+ is obtained that represents a linear interpolation or extrapolation based
  on those pairs.
  A digital time-varying signal is then produced with this fundamental frequency.
 \begin_inset Newline newline
 \end_inset
 
 The output waveform, which is the equivalent of a digital clock signal,
- has rise and fall delays which can be specified independently.
+ has rise and fall delays that can be specified independently.
  In addition, the duty cycle and the phase of the waveform are also variable
  and can be set by you.
 \end_layout
@@ -56399,8 +56404,8 @@ tion File and a description of the model's operation.
 \begin_layout Standard
 Some information common to all digital models and/or digital nodes is included
  here.
- The following are general rules which should make working with digital
- nodes and models more straightforward:
+ The following are general rules that should make working with digital nodes
+ and models more straightforward:
 \end_layout
 
 \begin_layout Enumerate
@@ -56553,7 +56558,7 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The buffer is a single-input, single-output digital buffer
- which produces as output a time-delayed copy of its input.
+ that produces as output a time-delayed copy of its input.
  The delays associated with an output rise and those associated with an
  output fall may be different.
  The model also posts an input load value (in farads) based on the parameter
@@ -56725,7 +56730,7 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The inverter is a single-input, single-output digital inverter
- which produces as output an inverted, time-delayed copy of its input.
+ that produces as output an inverted, time-delayed copy of its input.
  The delays associated with an output rise and those associated with an
  output fall may be specified independently.
  The model also posts an input load value (in farads) based on the parameter
@@ -56897,7 +56902,7 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The digital `and' gate is an n-input, single-output `and' gate
- which produces an active 
+ that produces an active 
 \begin_inset Quotes eld
 \end_inset
 
@@ -57102,7 +57107,7 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The digital `nand' gate is an n-input, single-output `nand'
- gate which produces an active 
+ gate that produces an active 
 \begin_inset Quotes eld
 \end_inset
 
@@ -57307,7 +57312,7 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The digital `or' gate is an n-input, single-output `or' gate
- which produces an active 
+ that produces an active 
 \begin_inset Quotes eld
 \end_inset
 
@@ -57512,7 +57517,7 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The digital `nor' gate is an n-input, single-output `nor' gate
- which produces an active 
+ that produces an active 
 \begin_inset Quotes eld
 \end_inset
 
@@ -57717,7 +57722,7 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The digital `xor' gate is an n-input, single-output `xor' gate
- which produces an active 
+ that produces an active 
 \begin_inset Quotes eld
 \end_inset
 
@@ -57910,7 +57915,7 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The digital `xnor' gate is an n-input, single-output `xnor'
- gate which produces an active 
+ gate that produces an active 
 \begin_inset Quotes eld
 \end_inset
 
@@ -58156,7 +58161,7 @@ Null_Allowed:       yes
 \end_layout
 
 \begin_layout Description
-Description: The digital tristate is a simple tristate gate which can be
+Description: The digital tristate is a simple tristate gate that can be
  configured to allow for open-collector behavior, as well as standard tristate
  behavior.
  The state seen on the input line is reflected in the output.
@@ -58298,8 +58303,8 @@ Null_Allowed:       yes
 \end_layout
 
 \begin_layout Description
-Description: The digital pullup resistor is a device which emulates the
- behavior of an analog resistance value tied to a high voltage level.
+Description: The digital pullup resistor is a device that emulates the behavior
+ of an analog resistance value tied to a high voltage level.
  The pullup may be used in conjunction with tristate buffers to provide
  open-collector wired 
 \begin_inset Quotes eld
@@ -58309,7 +58314,7 @@ or
 \begin_inset Quotes erd
 \end_inset
 
- constructs, or any other logical constructs which rely on a resistive pullup
+ constructs, or any other logical constructs that rely on a resistive pullup
  common to many tristated output devices.
  The model posts an input load value (in farads) based on the parameters
  
@@ -58440,7 +58445,7 @@ Null_Allowed:       yes
 \end_layout
 
 \begin_layout Description
-Description: The digital pulldown resistor is a device which emulates the
+Description: The digital pulldown resistor is a device that emulates the
  behavior of an analog resistance value tied to a low voltage level.
  The pulldown may be used in conjunction with tristate buffers to provide
  open-collector wired 
@@ -58451,7 +58456,7 @@ or
 \begin_inset Quotes erd
 \end_inset
 
- constructs, or any other logical constructs which rely on a resistive pulldown
+ constructs, or any other logical constructs that rely on a resistive pulldown
  common to many tristated output devices.
  The model posts an input load value (in farads) based on the parameters
  
@@ -58825,7 +58830,7 @@ Null_Allowed:      yes                     yes
 
 \begin_layout Description
 Description: The digital d-type flip flop is a one-bit, edge-triggered storage
- element which will store data whenever the clk input line transitions from
+ element that will store data whenever the clk input line transitions from
  low to high (ZERO to ONE).
  In addition, asynchronous set and reset signals exist, and each of the
  three methods of changing the stored output of the d_dff have separate
@@ -59247,7 +59252,7 @@ Null_Allowed:       yes                    yes
 
 \begin_layout Description
 Description: The digital jk-type flip flop is a one-bit, edge-triggered
- storage element which will store data whenever the clk input line transitions
+ storage element that will store data whenever the clk input line transitions
  from low to high (ZERO to ONE).
  In addition, asynchronous set and reset signals exist, and each of the
  three methods of changing the stored output of the d_jkff have separate
@@ -59629,7 +59634,7 @@ Null_Allowed:       yes                     yes
 
 \begin_layout Description
 Description: The digital toggle-type flip flop is a one-bit, edge-triggered
- storage element which will toggle its current state whenever the clk input
+ storage element that will toggle its current state whenever the clk input
  line transitions from low to high (ZERO to ONE).
  In addition, asynchronous set and reset signals exist, and each of the
  three methods of changing the stored output of the d_tff have separate
@@ -60051,7 +60056,7 @@ Null_Allowed:       yes                    yes
 
 \begin_layout Description
 Description: The digital sr-type flip flop is a one-bit, edge-triggered
- storage element which will store data whenever the clk input line transitions
+ storage element that will store data whenever the clk input line transitions
  from low to high (ZERO to ONE).
  The value stored (i.e., the 
 \begin_inset Quotes eld
@@ -60504,7 +60509,7 @@ Null_Allowed:       yes                    yes
 
 \begin_layout Description
 Description: The digital d-type latch is a one-bit, level-sensitive storage
- element which will output the value on the data line whenever the enable
+ element that will output the value on the data line whenever the enable
  input line is high (ONE).
  The value on the data line is stored (i.e., held on the out line) whenever
  the enable line is low (ZERO).
@@ -60975,8 +60980,8 @@ Null_Allowed:       yes                    yes
 
 \begin_layout Description
 Description: The digital sr-type latch is a one-bit, level-sensitive storage
- element which will output the value dictated by the state of the s and
- r pins whenever the enable input line is high (ONE).
+ element that will output the value dictated by the state of the s and r
+ pins whenever the enable input line is high (ONE).
  This value is stored (i.e., held on the out line) whenever the enable line
  is low (ZERO).
  The particular value chosen is as shown below:
@@ -61396,9 +61401,9 @@ tion.
 \end_inset
 
 The d state model is configured through the use of a state definition file
- (state.in) which resides in a directory of your choosing.
+ (state.in) that resides in a directory of your choosing.
  The file defines all states to be understood by the model, plus input bit
- combinations which trigger changes in state.
+ combinations that trigger changes in state.
  An example state.in file is shown below:
 \end_layout
 
@@ -61515,7 +61520,7 @@ A line containing nothing but white-spaces (space, form-feed, newline, carriage
 \end_layout
 
 \begin_layout Standard
-A line which is not one of the above will cause a file-loading error.
+A line that is not one of the above will cause a file-loading error.
  Note that in the example shown, whitespace (any combination of blanks,
  tabs, commas) is used to separate values, and that the character "->" is
  used to underline the state transition implied by the input preceding it.
@@ -61589,7 +61594,7 @@ zeroth
 
 \begin_layout Standard
 The state numbers need not be in any particular order, but a state definition
- (which consists of the sum total of all lines which define the state, its
+ (which consists of the sum total of all lines that define the state, its
  outputs, and all methods by which a state can be exited) must be made on
  contiguous line numbers; a state definition cannot be broken into sub-blocks
  and distributed randomly throughout the file.
@@ -61874,8 +61879,8 @@ Null_Allowed:      yes
 
 \begin_layout Description
 Description: The digital frequency divider is a programmable step-down divider
- which accepts an arbitrary divisor (div_factor), a duty-cycle term (high_cycles
-), and an initial count value (i_count).
+ that accepts an arbitrary divisor (div_factor), a duty-cycle term (high_cycles)
+, and an initial count value (i_count).
  The generated output is synchronized to the rising edges of the input signal.
  Rise delay and fall delay on the outputs may also be specified independently.
 \end_layout
@@ -62615,15 +62620,15 @@ time
 .
  The second through the N'th columns map to the out[0] through out[N-2]
  output nodes.
- A non-commented line which does not contain enough tokens to completely
+ A non-commented line that does not contain enough tokens to completely
  define all outputs for the digital source will cause an error.
  Also, time values must increase monotonically or an error will result in
  reading the source file.
 \end_layout
 
 \begin_layout Standard
-Errors will also occur if a line exists in source.txt which is neither a
- comment nor vector line.
+Errors will also occur if a line exists in source.txt that is neither a comment
+ nor vector line.
  The only exception to this is in the case of a line that is completely
  blank; this is treated as a comment (note that such lines often occur at
  the end of text within a file; ignoring these in particular prevents nuisance
@@ -63052,7 +63057,7 @@ make install
 
 \begin_layout Standard
 Under OS MINGW, a direct compilation would require the additional installation
- of perl module XML-LibXML which is not as straightforward as it should
+ of perl module XML-LibXML, which is not as straightforward as it should
  be.
  However you may start with a CYGWIN compile as described above.
  If you then go to your MSYS window, cd to the adms top directory and start
@@ -63196,7 +63201,7 @@ Berkeley tradition calls for the naming of new versions of programs by affixing
 \begin_layout Standard
 Details of the basic semiconductor equations and the physical models used
  by CIDER are not provided in this manual.
- Unfortunately, no other single source exists which describes all of the
+ Unfortunately, no other single source exists that describes all of the
  relevant background material.
  Comprehensive reviews of device simulation can be found in [PINT90] and
  the book [SELB84].
@@ -66206,7 +66211,7 @@ tstart
 tmax
 \family default
 \series default
- is useful when one wishes to guarantee a computing interval which is smaller
+ is useful when one wishes to guarantee a computing interval that is smaller
  than the printer increment, 
 \family typewriter
 \series bold
@@ -66230,7 +66235,7 @@ An initial transient operating point at time zero is calculated according
 uic
 \family default
 \series default
- (use initial conditions) is an optional keyword which indicates that the
+ (use initial conditions) is an optional keyword that indicates that the
  user does not want ngspice to solve for the quiescent operating point before
  beginning the transient analysis.
  If this keyword is specified, ngspice uses the values specified using IC=...
@@ -67034,7 +67039,7 @@ steady_coeff
 \family default
 \series default
  is the weighting coefficient for calculating the Global Convergence Error
- (GCE) which is the reference value in order to infer is convergence is
+ (GCE), which is the reference value in order to infer is convergence is
  reached.
  The lower 
 \family typewriter
@@ -67060,7 +67065,7 @@ sciter
 uic
 \family default
 \series default
- (use initial conditions) is an optional keyword which indicates that the
+ (use initial conditions) is an optional keyword that indicates that the
  user does not want ngspice to solve for the quiescent operating point before
  beginning the transient analysis.
  If this keyword is specified, ngspice uses the values specified using IC=...
@@ -67292,7 +67297,7 @@ The measure type
 \series bold
 {DC|AC|TRAN|SP
 \series default
-} depends on the data which are to be evaluated, either originating from
+} depends on the data that are to be evaluated, either originating from
  a dc analysis, an ac analysis, a transient simulation.
  
 \series bold
@@ -67577,7 +67582,7 @@ plot v(1) v(2)
 \end_layout
 
 \begin_layout Standard
-After displaying the general syntax of the .measurement statement, some examples
+After displaying the general syntax of the .measure statement, some examples
  are posted, referring to the input file given above.
 \end_layout
 
@@ -68736,11 +68741,10 @@ Safe Operating Area (SOA) warning messages
 \end_layout
 
 \begin_layout Standard
-By setting the .option warn=1 the Safe Operation Area check algorithm is
- enabled.
+By setting .option warn=1 the Safe Operation Area check algorithm is enabled.
  In this case for .op, .dc and .tran analysis warning messages are issued if
  the branch voltages of devices (Resistors, Capacitors, Diodes, BJTs and
- MOSFETs) exceed limits which are specified by model parameters.
+ MOSFETs) exceed limits that are specified by model parameters.
  All these parameters are positive with default value of infinity.
 \end_layout
 
@@ -69943,8 +69947,12 @@ expression
 \end_layout
 
 \begin_layout Standard
-Internally the expression is replaced by a generated voltage node which
- is the output of a B source, one node and B source per par('...').
+Internally the expression is replaced by a generated voltage node that is
+ the output of a B source, one node and B source per 
+\series bold
+par('...')
+\series default
+.
  Several par('...') are allowed in each line, up to 99 per input file.
  The internal nodes are named pa_00 to pa_99.
  If your input file already contains such node names, an error will occur,
@@ -70252,7 +70260,7 @@ reference "sub:Circuit-elements-(device"
  For M only MOSFET models MOS1 to MOS9 are included so far.
  Devices in subcircuits are supported as well.
  Be careful when choosing this option in larger circuits, because 1 to 4
- additional output vectors are created per device which may consume lots
+ additional output vectors are created per device that may consume lots
  of memory.
 \end_layout
 
@@ -70343,7 +70351,7 @@ reference "cha:Compilation-notes"
 \end_layout
 
 \begin_layout Standard
-If you want to check out the source code which is actually under development,
+If you want to check out the source code that is actually under development,
  you may have a look at the ngspice source code repository, which is stored
  using the Git Source Code Management (SCM) tool.
  The Git repository may be browsed on the 
@@ -70419,7 +70427,7 @@ target "http://git-scm.com/documentation"
 
 \end_inset
 
- which has pointers to documentation and tutorials.
+, which has pointers to documentation and tutorials.
 \end_layout
 
 \begin_layout Section
@@ -71012,7 +71020,7 @@ reference "sub:Write:-Write-data"
 
 \end_inset
 
-) command) which are loaded into ngnutmeg.
+) command) that are loaded into ngnutmeg.
  If the file is in binary format, it may be only partially completed (useful
  for examining output before the simulation is finished).
  One file may contain any number of data sets from different analyses.
@@ -71715,7 +71723,7 @@ unset __flag
 \end_layout
 
 \begin_layout Standard
-spinit contains a script which is run upon start up of ngspice.
+spinit contains a script that is run upon start up of ngspice.
  You may find details of scripting in the next chapter.
  Aliases (name equivalences) are set.
  
@@ -71882,7 +71890,7 @@ SPICE_NEWS default: $SPICE_LIB_DIR/news
 \begin_inset Newline newline
 \end_inset
 
-A file which is copied verbatim to stdout when ngspice starts in interactive
+A file that is copied verbatim to stdout when ngspice starts in interactive
  mode.
 \end_layout
 
@@ -72038,7 +72046,7 @@ Under MS Visual Studio, you will have to select the
 \series bold
 release
 \series default
- version which includes optimization for speed.
+ version, which includes optimization for speed.
 \end_layout
 
 \begin_layout Standard
@@ -73418,9 +73426,9 @@ target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
  Some have kept the original spice syntax for their netlist description,
  others have quickly changed some if not many of the commands, functions
  and procedures.
- Thus it is difficult, if not impossible, to offer a simulator which acknowledge
-s all of these netlist dialects.
- ngspice includes some features which enhance compatibility which are included
+ Thus it is difficult, if not impossible, to offer a simulator that acknowledges
+ all of these netlist dialects.
+ ngspice includes some features that enhance compatibility that are included
  automatically.
  This selection may be controlled to some extend by setting the compatibility
  mode.
@@ -73491,7 +73499,7 @@ spinit
 \family typewriter
 .lib <lib_filename>
 \family default
- statement which is not compatible to the more comfortable library handling
+ statement that is not compatible to the more comfortable library handling
  described in chapt.
  
 \begin_inset CommandInset ref
@@ -75585,13 +75593,12 @@ mag(fft(v(18)))
 \end_layout
 
 \begin_layout Standard
-Vector names in ngspice may have look like 
+Vector names in ngspice may look like 
 \family sans
 @dname[param]
 \family default
 , where dname is either the name of a device instance or of a device model.
- This vector contains the value of the param parameter of the device or
- model.
+ The vector contains the value of the parameter of the device or model.
  See Appendix, chapt.
  
 \begin_inset CommandInset ref
@@ -75601,7 +75608,7 @@ reference "cha:Model-and-Device"
 \end_inset
 
  for details of which parameters are available.
- The value is a vector of length 1.
+ The returned value is a vector of length 1.
  This function is also available with the show command, and is available
  with variables for convenience for command scripts.
  
@@ -76925,7 +76932,7 @@ alter device parameter value [ parameter value ]
 \end_layout
 
 \begin_layout Standard
-Using the old style, its first form is used by simple devices which have
+Using the old style, its first form is used by simple devices that have
  one principal value (resistors, capacitors, etc.) where the second form
  is for more complex devices (bjt's, etc.).
  Model parameters can be changed with the second form if the name contains
@@ -77288,8 +77295,7 @@ If you want to run corner simulations within a single simulation flow, the
  modn
 \family default
  may be overrun by the altermod command specifying a model file.
- All parameter values fitting to the existing model which is defined as
- 
+ All parameter values fitting to the existing model 
 \family typewriter
 modn
 \family default
@@ -78122,12 +78128,12 @@ The second form has the following possible parameters:
 \end_layout
 
 \begin_layout Description
-start The value at which the vector should start.
+start The value with which the vector should start.
  
 \end_layout
 
 \begin_layout Description
-stop The value at which the vector should end.
+stop The value with which the vector should end.
  
 \end_layout
 
@@ -78251,14 +78257,13 @@ define function(arg1, arg2, ...) expression
 \end_layout
 
 \begin_layout Standard
-Define the user-definable function with the name function and arguments
- arg1, arg2, ...
+Define the function with the name function and arguments arg1, arg2, ...
  to be expression, which may involve the arguments.
  When the function is later used, the arguments it is given are substituted
- for the formal arguments when it is parsed.
- If expression is not present, any definition for function is printed, and
- if there are no arguments to define then all currently active definitions
- are printed.
+ for the formal arguments when it was parsed.
+ If expression is not present, any existing definition for function is printed,
+ and if there are no arguments then all expressions for all currently active
+ definitions are printed.
  Note that you may have different functions defined with the same name but
  different arities.
  Some useful definitions are:
@@ -81509,8 +81514,8 @@ plot allv
 \end_layout
 
 \begin_layout Standard
-If the vector name to be plotted contains -, or / or other tokens which
- may be taken for operators of an expression, and plotting fails, try enclosing
+If the vector name to be plotted contains -, or / or other tokens that may
+ be taken for operators of an expression, and plotting fails, try enclosing
  the name in double quotes, e.g.
  
 \family typewriter
@@ -81967,8 +81972,8 @@ The optional parameter
 \series bold
 exitcode
 \series default
- is an integer which set the exit code for ngspice, useful to return a success/f
-ail value to the operating system.
+ is an integer that sets the exit code for ngspice.
+ This is useful to return a success/fail value to the operating system.
 \end_layout
 
 \begin_layout Subsection
@@ -83001,13 +83006,13 @@ save all @mn1[gm]
 \end_layout
 
 \begin_layout Standard
-which saves all standard analysis output data plus 
+saves all standard analysis output data plus 
 \family typewriter
 \series bold
 gm
 \family default
 \series default
- of transistor mn1 to the internal memory (see also 
+ of transistor mn1 to internal memory (see also 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Accessing-internal-device"
@@ -88033,7 +88038,7 @@ The following list is in alphabetical order.
  All of them are acknowledged by ngspice.
  Frontend variables (e.g.
  on circuits and simulation) are not defined in ngnutmeg.
- The predefined variables which may be set or altered by the 
+ The predefined variables that may be set or altered by the 
 \begin_inset Quotes eld
 \end_inset
 
@@ -88378,7 +88383,7 @@ nobjthack BJTs can have either 3 or 4 nodes, which makes it difficult for
  the subcircuit expansion routines to decide what to rename.
  If the fourth parameter has been declared as a model name, then it is assumed
  that there are 3 nodes, otherwise it is considered a node.
- To disable this, you can set the variable "nobjthack" which forces BJTs
+ To disable this, you can set the variable "nobjthack" that forces BJTs
  to have 4 nodes (for the purposes of subcircuit expansion, at least).
 \end_layout
 
@@ -88907,7 +88912,7 @@ $$
 \family typewriter
 $<
 \family default
- refer to the process ID of the program and a line of input which is read
+ refer to the process ID of the program and a line of input that is read
  from the terminal when the variable is evaluated, respectively.
  If a variable has a name of the form 
 \family typewriter
@@ -91053,7 +91058,7 @@ reference "eq:-1"
 \begin_inset Formula $U_{0}$
 \end_inset
 
- which for simplicity is set to 1, and divide by 
+, which for simplicity is set to 1, and divide by 
 \begin_inset Formula $U_{0}$
 \end_inset
 
@@ -92361,9 +92366,9 @@ ngspice as shared library or dynamic link library
 
 \begin_layout Standard
 ngspice may be compiled as a shared library.
- This allows adding ngspice to an application which then gains control over
+ This allows adding ngspice to an application that then gains control over
  the simulator.
- The shared module offers an interface which exports functions controlling
+ The shared module offers an interface that exports functions controlling
  the simulator and callback functions for feedback.
 \end_layout
 
@@ -92399,7 +92404,7 @@ How to get the sources
 \end_layout
 
 \begin_layout Standard
-Currently (as of ngspice-25 being the actual release), you will have to
+Currently (as of ngspice-26 being the actual release), you will have to
  use the direct loading of the sources from the git repository (see chapt.
  
 \begin_inset CommandInset ref
@@ -92484,8 +92489,8 @@ reference "sub:make-ngspice-with"
 \end_inset
 
 .
- There is however a dedicated project file coming with the source code to
- generate ngspice.dll.
+ However, there is a dedicated project file coming with the source code
+ to generate ngspice.dll.
  Go to the directory 
 \family typewriter
 \series bold
@@ -92547,7 +92552,7 @@ Loading at runtime
 \begin_layout Standard
 dlopen (LINUX) or LoadLibrary (MS Windows) will load libngspice.so or ngspice.dll
  into the address space of the caller at runtime.
- The functions return a handle which may be used to acquire the pointers
+ The functions return a handle that may be used to acquire the pointers
  to the functions exported by libngspice.so.
  Detaching ngspice at runtime is equally possible (using dlclose/FreeLibrary),
  after the background thread has been stopped and all callbacks have returned.
@@ -92559,7 +92564,7 @@ Shared ngspice API
 
 \begin_layout Standard
 The sources for the ngspice shared library API are contained in a single
- c file (sharedspice.c) and a corresponding header file sharedspice.h.
+ C file (sharedspice.c) and a corresponding header file sharedspice.h.
  The type and function declarations are contained in sharedspice.h, which
  may be directly added to the calling application, if written in C or C++.
 \end_layout
@@ -92671,12 +92676,11 @@ reference "sub:typedef-int-(SendInitData)(pveci"
 
 ).
  Each time a new plot is generated during simulation, e.g.
- when a sequence of op, ac and tran is used or commands like linearize or
+ when a sequence of op, ac or tran is used, or commands like linearize or
  fft are invoked, the function is called once by ngspice.
  Among its parameters you find a pointer to a struct vecinfoall, which includes
  an array of vecinfo, one for each vector.
  Pointers to the struct dvec, containing the vector, are included.
- This struct is declared in header file src/include/ngspice/dvec.h.
 \end_layout
 
 \begin_layout Standard
@@ -93402,7 +93406,7 @@ reference "sub:int-ngSpice_Init(SendChar*,-Send"
 
 ).
  The pointer is returned unmodified by each callback, so the callback function
- may identify the class object which has initialized ngspice.dll.
+ may identify the class object that has initialized ngspice.dll.
 \end_layout
 
 \begin_layout Subsubsection
@@ -94022,7 +94026,7 @@ reference "sec:Commands"
 \end_inset
 
 , emulating any .control script.
- These commands are executed in the main thread, which should be o.k., because
+ These commands are executed in the main thread, which should be okay because
  execution time is typically short.
 \end_layout
 
@@ -94492,7 +94496,7 @@ Go parallel!
 
 \begin_layout Standard
 A simple way to run several invocations of ngspice in parallel for transient
- simulation is to define a caller which loads two or more ngspice shared
+ simulation is to define a caller that loads two or more ngspice shared
  libraries.
  There is one prerequisite however to do so: the shared libraries have to
  have different names.
@@ -94571,7 +94575,7 @@ breakpoint handling (e.g.
 \end_layout
 
 \begin_layout Enumerate
-calling ngspice internal function sharedsync() which calls callback function
+calling ngspice internal function sharedsync() that invokes callback function
  
 \series bold
 GetSyncData* getsync
@@ -94616,7 +94620,7 @@ check for truncation error with all non-linear devices, if necessary create
 \end_layout
 
 \begin_layout Enumerate
-calling ngspice internal function sharedsync() which calls callback function
+calling ngspice internal function sharedsync() that invokes callback function
  
 \series bold
 GetSyncData* getsync
@@ -94759,7 +94763,7 @@ bool ngSpice_SetBkpt(double)
 \end_layout
 
 \begin_layout Standard
-Sets a breakpoint in ngspice, a time point which the simulator is enforced
+Sets a breakpoint in ngspice, a time point that the simulator is enforced
  to hit during the transient simulation.
  After the breakpoint time has been hit, the next delta time starts with
  a small value and is ramped up again.
@@ -95266,8 +95270,8 @@ Active capacitor measurement
 \end_layout
 
 \begin_layout Standard
-This is a crude implementation of a circuit described by Marc KODRNJA, in
- his PhD thesis which was found on the Internet.
+This is a crude implementation of a circuit described by Marc Kodrnja, in
+ his PhD thesis that was found on the Internet.
  The simulation outputs a graph representing virtual capacitance versus
  a control voltage.
  The function 
@@ -96050,7 +96054,7 @@ The temperature response of a CTN is exponential.
  Its resistivity is assessed by the TCL script.
  It is set with a spice::alter command before running the simulation.
  This script uses an iterative optimization approach to try to converge
- to a set of two resistor values which minimizes the error between the expected
+ to a set of two resistor values that minimizes the error between the expected
  floating voltage and the TL431 output.
 \end_layout
 
@@ -96112,11 +96116,11 @@ For those who are really interested in optimizing circuits: Some parameters
 \end_layout
 
 \begin_layout Plain Layout
-The optimizer will carry on walking until it reaches a vector which resulting
- cost is smaller than the target cost YOU provide it.
- You will also provide a maximum iteration count in case the target can
+The optimizer will carry on walking until it reaches a vector whose resulting
+ cost is smaller than the target cost YOU provided.
+ You must also provide a maximum iteration count in case the target can
  not be achieved.
- Balance your time, specifications, and every other parameters.
+ Balance time, specifications, and every other parameter.
  For a balance between quick and accurate convergence adjust the "factor"
  variable, at the beginning of minimumSteepestDescent in the file differentiate.t
 cl.
@@ -96250,8 +96254,8 @@ package require spice
 \end_layout
 
 \begin_layout Standard
-Here the important line is source differentiate.tcl which contains optimization
- library
+Here the important line is source differentiate.tcl that contains the optimizatio
+n library
 \end_layout
 
 \begin_layout Standard
@@ -97455,7 +97459,7 @@ tclspice
 \end_layout
 
 \begin_layout Standard
-ngspice is compiled and linked into a dll called spice.dll which may be loaded
+ngspice is compiled and linked into a dll called spice.dll that may be loaded
  by wish86t.exe.
  MS Visual Studio 2008 is the compiler applied.
  A project file may be downloaded as a 
@@ -100247,7 +100251,7 @@ reference "sec:Commands"
 
 \end_inset
 
- are available, as well as the built-in functions decried in chapter 
+ are available, as well as the built-in functions described in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Expressions,-Functions,-and"
@@ -101612,7 +101616,7 @@ from the console window.
  If you look at <computer-name>.sp: this is the input file for ngspice_c,
  generated by ASCO.
  You will find the additional .measure commands and .control sections.
- The 'quit' command will be added automatically just before the .end command
+ The 'quit' command will be added automatically just before the .endc command
  in its own .control section.
  asco-test will display error messages on the console, if the simulation
  or communication with ASCO is not o.k..
@@ -101630,7 +101634,7 @@ rgin3, zphase_margin4, and zamp3_slew_rate5.
 \begin_layout Standard
 A failing test may result in an error message from ASCO.
  Sometimes, however, ASCO freezes after some output statements.
- This may happen if ngspice issues an error message which cannot be handled
+ This may happen if ngspice issues an error message that cannot be handled
  by ASCO.
  Here it may help calling ngspice directly with the input file generated
  by ASCO:
@@ -102007,7 +102011,7 @@ Tutorial #3
  from the ASCO manual.
  In this example the ASCO post processing is applied in file extract/P_OUT
  (see chapter 7.4 of the ASCO manual.).
- In this example .measurement statements are used.
+ In this example .measure statements are used.
  They allow using parameters from .param statements, because they will be
  located outside of .control sections, but do not allow to do data post processin
 g inside of ngspice.
@@ -102050,7 +102054,7 @@ code model A model of a device, function, component, etc.
 \end_layout
 
 \begin_layout Description
-deck A collection of SPICE cards which together specify all input information
+deck A collection of SPICE cards that together specify all input information
  required in order to perform an analysis.
  A 
 \begin_inset Quotes eld
@@ -102076,10 +102080,10 @@ element
 \series bold
 card
 \series default
- A single, logical line in an ngspice circuit description deck which describes
- a circuit element.
+ A single, logical line in an ngspice circuit deck that describes a circuit
+ element.
  Circuit elements are connected to each other to form circuits (e.g., a logical
- card which describes a resistor, such as R1 2 0 10K, is an element card).
+ card that describes a resistor, such as R1 2 0 10K, is an element card).
 \end_layout
 
 \begin_layout Description
@@ -102106,8 +102110,8 @@ on.
 
 \begin_layout Description
 macro A macro, in the context of this document, refers to a C language macro
- which supports the construction of user-defined models by simplifying input/out
-put and parameter-passing operations within the Model Definition File.
+ that supports the construction of user-defined models by simplifying input/outp
+ut and parameter-passing operations within the Model Definition File.
 \end_layout
 
 \begin_layout Description
@@ -102124,7 +102128,7 @@ put and parameter-passing operations within the Model Definition File.
 
 \begin_layout Description
 Nutmeg The ngspice default post-processor.
- This provides a simple stand-alone simulator interface which can be used
+ This provides a simple stand-alone simulator interface that can be used
  with the ngspice simulator to display and plot simulator raw files.
 \end_layout
 
@@ -102137,9 +102141,9 @@ device
 \begin_inset Quotes erd
 \end_inset
 
- within an ngspice deck which is defined in terms of a group of element
- cards and which can be referenced in other parts of the ngspice deck through
- element cards.
+ within an ngspice deck that is defined in terms of a group of element cards
+ and that can be referenced in other parts of the ngspice deck through element
+ cards.
 \end_layout
 
 \begin_layout Section
@@ -102886,8 +102890,8 @@ reference "cha:Behavioral-Modeling"
 \end_inset
 
  for a description of the library entries.
- Second, it adds a code model generator to ngspice which provides a set
- of programming utilities to make it easy for you to create your own models
+ Second, it adds a code model generator to ngspice that provides a set of
+ programming utilities to make it easy for you to create your own models
  by writing them in the C programming language.
 \end_layout
 
@@ -103182,7 +103186,7 @@ The first line of the file is always interpreted as the title of the circuit.
 \end_layout
 
 \begin_layout Itemize
-Lines which provide user comments, but no circuit information, are begun
+Lines that provide user comments, but no circuit information, are begun
  by an asterisk.
 \end_layout
 
@@ -103305,7 +103309,7 @@ A fourth analysis type supported by ngspice is swept DC analysis.
 \end_layout
 
 \begin_layout Standard
-This statement specifies a DC sweep which varies the source Vin from -100
+This statement specifies a DC sweep that varies the source Vin from -100
  millivolts to +200 millivolts in steps of 50 millivolts.
 \end_layout
 
@@ -103317,9 +103321,9 @@ Models and Subcircuits
 The file discussed in the previous section illustrated the most basic syntax
  rules of a circuit description file.
  However, ngspice (and other SPICE-based simulators) include many other
- features which allow for accurate modeling of semiconductor devices such
+ features that allow for accurate modeling of semiconductor devices such
  as diodes and transistors and for grouping elements of a circuit into a
- macro or `subcircuit' description which can be reused throughout a circuit
+ macro or `subcircuit' description that can be reused throughout a circuit
  description.
  For instance, the file shown below is a representation of the schematic
  shown in Figure 
@@ -103577,7 +103581,7 @@ instance
 \end_inset
 
  alerts the simulator that a separate model statement is included in the
- file which provides the necessary electrical specifications for the device
+ file that provides the necessary electrical specifications for the device
  (
 \begin_inset Quotes eld
 \end_inset
@@ -103719,7 +103723,7 @@ e subcircuit files, long simulation run times, and difficulties in synthesizing
 \end_layout
 
 \begin_layout Standard
-To address these problems, XSPICE allows you to create Code Models which
+To address these problems, XSPICE allows you to create Code Models that
  simulate complex, non-ideal effects without the need to develop a subcircuit
  design.
  For example, the following file provides simulation of the circuit in Figure
@@ -103959,10 +103963,6 @@ If you find that you cannot easily design a subcircuit to accomplish your
  can develop a set of equations or algorithms.
 \end_layout
 
-\begin_layout Standard
-
-\end_layout
-
 \begin_layout Section
 Circuit Description Syntax 
 \end_layout
@@ -104086,7 +104086,7 @@ CFLAGS="-DXSPICE_EXP"
  to the ./configure command line.
  The supply ramping function linearly ramps the values of all independent
  sources and the capacitor and inductor code models (code model extension)
- with initial conditions toward their final value at a rate which you define.
+ with initial conditions toward their final value at a rate that you define.
  A complete ngspice deck example of usage of the 
 \family typewriter
 \series bold
@@ -104133,7 +104133,7 @@ Supply ramping option
 
 \begin_layout Plain Layout
 
-* "ramptime" which ramps independent sources and the 
+* "ramptime" that ramps independent sources and the 
 \end_layout
 
 \begin_layout Plain Layout
@@ -104992,11 +104992,6 @@ ngspice 3 -> quit
 \end_layout
 
 \begin_layout Standard
-So long.
- 
-\end_layout
-
-\begin_layout Standard
 Using the "rusage" command, you can verify that this abstract model of the
  transistor amplifier runs somewhat faster than the full circuit of Example
  1.
@@ -105657,13 +105652,13 @@ The divide-by-8 and enable waveforms are converted by the instance "abridge2"
  to the format required by the User-Defined Node type "real", which expected
  real-valued data.
  The output of this instance on node "filt_in" is a real valued square wave
- which oscillates between values of -1 and 1.
+ that oscillates between values of -1 and 1.
  Note that the associated code model "d_to_real" is not part of the original
  XSPICE code model library but has been added later to ngspice.
 \end_layout
 
 \begin_layout Standard
-This signal is then passed through subcircuit "xfilter" which contains a
+This signal is then passed through subcircuit "xfilter" that contains a
  digital low-pass filter clocked by node "clk".
  The result of passing this square-wave through the digital low-pass filter
  is the production of a sampled sine wave (the filter passes only the fundamenta
@@ -106232,9 +106227,9 @@ These new code models are handled by ngspice in a manner analogous to its
  The basic steps required to create sources for new code models or User-Defined
  Nodes, compile them and load them into ngspice are similar.
  They consist of 1) creating the code model or UserDefined Node (UDN) directory
- and its associated model or data files, 2) inform ngspice about which code
- model or UDN directories have to be compiled and linked into ngspice, 3)
- compile them into a shared lib, and 4) load them into the ngspice simulator
+ and its associated model or data files, 2) inform ngspice about the code
+ model or UDN directories that have to be compiled and linked into ngspice,
+ 3) compile them into a shared lib, and 4) load them into the ngspice simulator
  upon runtime.
  All code models finally reside in dynamically linkable shared libraries
  (*.cm), which in fact are .so files under LINUX or dlls under MS Windows.
@@ -106286,10 +106281,10 @@ Code Model Data Type Definitions
 \end_layout
 
 \begin_layout Standard
-There are three data types which you can incorporate into a model and which
- have already been used extensively in the code model library included with
- the simulator.
- These are detailed below:
+There are several data types that you can incorporate into a model.
+ These have already been used extensively in the code model library included
+ with the simulator.
+ They are detailed below:
 \end_layout
 
 \begin_layout Paragraph
@@ -106297,7 +106292,7 @@ Boolean_t
 \end_layout
 
 \begin_layout Standard
-The Boolean type is an enumerated type which can take on values of FALSE
+The Boolean type is an enumerated type that can take on values of FALSE
  (integer value 0) or TRUE (integer value 1).
  Alternative names for these enumerations are MIF FALSE and MIF TRUE, respective
 ly.
@@ -106346,7 +106341,7 @@ Digital_State_t
 \end_layout
 
 \begin_layout Standard
-The Digital State type is an enumerated value which can be either ZERO (integer
+The Digital State type is an enumerated value that can be either ZERO (integer
  value 0), ONE (integer value 1), or UNKNOWN (integer value 2).
 \end_layout
 
@@ -106355,7 +106350,7 @@ Digital_Strength_t
 \end_layout
 
 \begin_layout Standard
-The Digital Strength type is an enumerated value which can be either STRONG
+The Digital Strength type is an enumerated value that can be either STRONG
  (integer value 0), RESISTIVE (integer value 1), HI IMPEDANCE (integer value
  2) or UNDETERMINED (integer value 3).
 \end_layout
@@ -106460,8 +106455,8 @@ Model Definition File (cfunc.mod)
 \end_layout
 
 \begin_layout Standard
-You may choose any of the existing files which are similar to the new code
- model you intend to integrate.
+You may choose existing files that are similar to the new code model you
+ intend to integrate.
  The template Interface Specification File (ifspec.ifs) is edited to define
  the model's inputs, outputs, parameters, etc (see chapt.
  
@@ -106487,7 +106482,7 @@ reference "sec:Model-Definition-File"
 \series bold
 modpath.lst
 \series default
- which resides in the library directory ngspice/src/xspice/icm/digital.
+ that resides in the library directory ngspice/src/xspice/icm/digital.
  Just add the entry 
 \series bold
 d_counter
@@ -106571,9 +106566,9 @@ Creating User-Defined Nodes
 
 \begin_layout Standard
 In addition to providing the capability of adding new models to the simulator,
- a facility exists which allows node types other than those found in standard
+ a facility exists that allows node types other than those found in standard
  SPICE to be created.
- Models may be constructed which pass information back and forth via these
+ Models may be constructed that pass information back and forth via these
  nodes.
  Such models are constructed in the manner described in the previous sections,
  with appropriate changes to the Interface Specification and Model Definition
@@ -107154,7 +107149,7 @@ C Function Name
 \end_layout
 
 \begin_layout Standard
-The C function name is a valid C identifier which is the name of the function
+The C function name is a valid C identifier that is the name of the function
  for the code model.
  It is introduced by the 
 \begin_inset Quotes eld
@@ -107405,7 +107400,7 @@ Vector
 \end_layout
 
 \begin_layout Standard
-A port which is a vector can be thought of as a bus.
+A port that is a vector can be thought of as a bus.
  The Vector field is introduced with the 
 \begin_inset Quotes eld
 \end_inset
@@ -108055,7 +108050,7 @@ Parameter Name
 \end_layout
 
 \begin_layout Standard
-The parameter name is a valid SPICE identifier which will be used on SPICE
+A parameter name is a valid SPICE identifier that will be used on SPICE
  .MODEL cards to refer to this parameter.
  It is introduced by the 
 \begin_inset Quotes eld
@@ -108561,7 +108556,7 @@ Model Definition File
 
 \begin_layout Standard
 The Model Definition File is a C source code file that defines a code model's
- behavior given input values which are passed to it by the simulator.
+ behavior given input values that are passed to it by the simulator.
  The file itself is always given the name 
 \begin_inset Quotes eld
 \end_inset
@@ -109319,7 +109314,7 @@ TEMPERATURE
 \end_layout
 
 \begin_layout Description
-ARGS is a macro which is passed in the argument list of every code model.
+ARGS is a macro that is passed in the argument list of every code model.
  It is there to provide a way of referencing each model to all of the remaining
  macro values.
  It must be present in the argument list of every code model; it must also
@@ -109327,7 +109322,7 @@ ARGS is a macro which is passed in the argument list of every code model.
 \end_layout
 
 \begin_layout Description
-CALL_TYPE is a macro which returns one of two possible symbolic constants.
+CALL_TYPE is a macro that returns one of two possible symbolic constants.
  These are EVENT and ANALOG.
  Testing may be performed by a model using CALL TYPE to determine whether
  it is being called by the analog simulator or the event-driven simulator.
@@ -109400,7 +109395,7 @@ gain
 \begin_inset Quotes erd
 \end_inset
 
- which was defined in the Interface Specification File tables.
+ that was defined in the Interface Specification File tables.
  The type of 
 \begin_inset Quotes eld
 \end_inset
@@ -109494,11 +109489,11 @@ PORT_NULL(a) resolves to an integer (int) with value 0 or 1 depending on
 LOAD(a) is used in a digital model to post a capacitive load value to a
  particular input or output port during the INIT pass of the simulator.
  All values posted for a particular event-driven node using the LOAD() macro
- are summed, producing a total load value which
+ are summed, producing a total load value.
 \end_layout
 
 \begin_layout Description
-TOTAL_LOAD(a) returns a double value which represents the total capacitive
+TOTAL_LOAD(a) returns a double value that represents the total capacitive
  load seen on a specified node to which a digital code model is connected.
  This information may be used after the INIT pass by the code model to modify
  the delays it posts with its output states and strengths.
@@ -109577,7 +109572,7 @@ INPUT_STATE(a) resolves to the state value defined for digital node types.
 \begin_layout Description
 INPUT_STRENGTH(a) resolves to the strength with which a digital input node
  is being driven.
- This is determined by a resolution algorithm which looks at all outputs
+ This is determined by a resolution algorithm that looks at all outputs
  to a node and determines its final driven strength.
  This value in turn is passed to a code model when requested by this macro.
  Possible strength values are:
@@ -109852,7 +109847,7 @@ STATIC_VAR(x)
 \end_layout
 
 \begin_layout Description
-STATIC_VAR(x) resolves to an lvalue or a pointer which is assigned the value
+STATIC_VAR(x) resolves to an lvalue or a pointer that is assigned the value
  of some scalar code model result or state defined in the Interface Spec
  File tables, or a pointer to a value or a vector of values.
  The type of 
@@ -111831,7 +111826,7 @@ cm_event_alloc()
  allow you to allocate storage space for analog and event-driven model state
  information.
  The storage space is not static, but rather represents a storage vector
- of two values which rotate with each accepted simulator time-point evaluation.
+ of two values that rotate with each accepted simulator time-point evaluation.
  This is explained more fully below.
  The 
 \begin_inset Quotes eld
@@ -111902,8 +111897,8 @@ tag
 \begin_inset Quotes erd
 \end_inset
 
- used to allocate the space, and an integer from 0 to 1 which specifies
- the time-point with which the desired state variable is associated (e.g.
+ used to allocate the space, and an integer from 0 to 1 that specifies the
+ time-point with which the desired state variable is associated (e.g.
  timepoint = 0 will retrieve the address of storage for the current time-point;
  timepoint = 1 will retrieve the address of storage for the last accepted
  time-point).
@@ -112048,7 +112043,7 @@ cm_analog_not_converged()
  and continue solving the circuit matrix.
  A new time-point will not be attempted until the code model returns without
  calling the cm_analog_not_converged() function.
- For circuits which have trouble reaching a converged state (often due to
+ For circuits that have trouble reaching a converged state (often due to
  multiple inputs changing too quickly for the model to react in a reasonable
  fashion), the use of this function is virtually mandatory.
 \end_layout
@@ -112080,16 +112075,16 @@ cm_analog_auto_partial()
 \series bold
 cm_analog_ramp_factor()
 \series default
- will then return a value from 0.0 to 1.0, which indicates whether or not
- a ramp time value requested in the SPICE analysis deck (with the use of
- .option ramptime=<duration>) has elapsed.
+ will then return a value from 0.0 to 1.0 that indicates whether or not a
+ ramp time value requested in the SPICE analysis deck (with the use of .option
+ ramptime=<duration>) has elapsed.
  If the RAMPTIME option is used, then cm_analog_ramp_factor returns a 0.0
- value during the DC operating point solution and a value which is between
+ value during the DC operating point solution and a value that is between
  0.0 and 1.0 during the ramp.
  A 1.0 value is returned after the ramp is over or if the RAMPTIME option
  is not used.
  This value is intended as a multiplication factor to be used with all model
- outputs which would ordinarily experience a 
+ outputs that would ordinarily experience a 
 \begin_inset Quotes eld
 \end_inset
 
@@ -112134,7 +112129,7 @@ char *msg; /* The message to output.
 \series default
  is a function designed to be used with other library functions to provide
  a way for models to handle error situations.
- More specifically, whenever a library function which returns type 
+ More specifically, whenever a library function that returns type 
 \begin_inset Quotes eld
 \end_inset
 
@@ -112144,8 +112139,8 @@ int
 
  is executed from a model, it will return an integer value, n.
  If this value is not equal to zero (0), then an error condition has occurred
- (likewise, functions which return pointers will return a NULL value if
- an error has occurred).
+ (likewise, functions that return pointers will return a NULL value if an
+ error has occurred).
  At that point, the model can invoke *cm_message_get_errmsg to obtain a
  pointer to an error message.
  This can then in turn be displayed to the user or passed to the simulator
@@ -112454,7 +112449,7 @@ cm_netlist_get_l()
  functions search the analog circuitry to which their input is connected,
  and total the capacitance or inductance, respectively, found at that node.
  The functions, as they are currently written, assume they are called by
- a model which has only one single-ended analog input port.
+ a model that has only one single-ended analog input port.
 \end_layout
 
 \begin_layout Standard
@@ -112611,9 +112606,9 @@ User-Defined Node Definition File
 
 \begin_layout Standard
 The User-Defined Node Definition File (udnfunc.c) defines the C functions
- which implement basic operations on user-defined nodes such as data structure
+ that implement basic operations on user-defined nodes such as data structure
  creation, initialization, copying, and comparison.
- Unlike the Model Definition File which uses the Code Model Preprocessor
+ Unlike the Model Definition File that uses the Code Model Preprocessor
  to translate Accessor Macros, the User-Defined Node Definition file is
  a pure C language file.
  This file uses macros to isolate you from data structure definitions, but
@@ -114052,7 +114047,7 @@ Example UDN Definition File
 \end_layout
 
 \begin_layout Standard
-The following is an example UDN Definition File which is included with the
+The following is an example UDN Definition File that is included with the
  XSPICE system.
  It illustrates the definition of the functions described above for a User-Defin
 ed Node type 
@@ -115229,7 +115224,11 @@ ERROR - Scalar port expected, [ found
 
 \begin_layout Standard
 A scalar connection was expected for a particular port on the code model,
- but the symbol [ which is used to begin a vector connection list was found.
+ but the symbol 
+\series bold
+[
+\series default
+ , which is used to begin a vector connection list, was found.
 \end_layout
 
 \begin_layout LyX-Code
@@ -115519,7 +115518,7 @@ d_osc_negative_freq_error:
 \end_layout
 
 \begin_layout Standard
-Occurs whenever a control voltage is input to a model which would ordinarily
+Occurs whenever a control voltage is input to a model that would ordinarily
  (given the specified control/freq coordinate points) cause that model to
  attempt to generate an output oscillating at zero frequency.
  In this case, the output will be clamped to some DC value until the control
@@ -115600,14 +115599,14 @@ The counted number of tokens in one of the file's input lines does not equal
 \end_layout
 
 \begin_layout Itemize
-An output state value was defined using a symbol which was invalid (i.e.,
- it was not one of the following: 0s, 1s, Us, 0r, 1r, Ur, 0z, 1z, Uz, 0u,
- 1u, Uu).
+An output state value was defined using a symbol that was invalid (i.e., it
+ was not one of the following: 0s, 1s, Us, 0r, 1r, Ur, 0z, 1z, Uz, 0u, 1u,
+ Uu).
 \end_layout
 
 \begin_layout Itemize
-An input value was defined using a symbol which was invalid (i.e., it was
- not one of the following: 0, 1, X, or x).
+An input value was defined using a symbol that was invalid (i.e., it was not
+ one of the following: 0, 1, X, or x).
 \end_layout
 
 \begin_layout LyX-Code
@@ -116158,7 +116157,7 @@ Several conventions are used in the card descriptions.
  classes.
  Each class is represented by a section in the card parameter table, in
  the same order as it appears in the synopsis line.
- Classes which contain optional parameters are surrounded by brackets: [...].
+ Classes that contain optional parameters are surrounded by brackets: [...].
  Sometimes it only makes sense for a single parameter to take effect.
  (For example, a material can not simultaneously be both Si and SiO2.) In
  such cases, the various choices are listed sequentially, separated by colons.
@@ -119372,8 +119371,8 @@ DESCRIPTION
 \end_layout
 
 \begin_layout Standard
-Each device has several electrodes which are used to connect the device
- to the rest of the circuit.
+Each device has several electrodes that are used to connect the device to
+ the rest of the circuit.
  The number of electrodes depends on the type of device.
  For example, a MOSFET needs 4 electrodes.
  A particular electrode can be identified by its position in the list of
@@ -127491,7 +127490,7 @@ Accessing internal device parameters
 \end_layout
 
 \begin_layout Standard
-Output parameters are those additional parameters which are available for
+Output parameters are those additional parameters that are available for
  many types of instances for the output of operating point and debugging
  information.
  These parameters are specified as 
@@ -134331,7 +134330,7 @@ target "http://git-scm.com/documentation"
 
 \end_inset
 
- which has pointers to documentation and tutorials.
+, which has pointers to documentation and tutorials.
 \end_layout
 
 \begin_layout Subsection
@@ -135275,7 +135274,7 @@ Creating ngspice with MINGW is now a straight forward procedure, if you
  Unfortunately the installation is rather tedious because you will need
  several enhancements to the standard install, especially if you want to
  include XSpice.
- Some links are given below which describe the procedures.
+ Some links are given below that describe the procedures.
  The default installation location of ngspice is the Windows path C:
 \backslash
 spice.
@@ -135559,7 +135558,7 @@ target "http://git-scm.com/documentation"
 
 \end_inset
 
- which has pointers to documentation and tutorials.
+, which has pointers to documentation and tutorials.
 \end_layout
 
 \begin_layout Standard
@@ -136882,7 +136881,7 @@ $ make 2> make.err
 \family typewriter
 ./configure
 \family default
- does not work correctly: It finds headers and libs which are not really
+ does not work correctly: It finds headers and libs that are not really
  available in the -mno-cygwin port of MINGW32.
  Therefore config.h is not o.k.
 \end_layout
@@ -137144,11 +137143,7 @@ Modified
 
  BSD license
 \series default
-, 
-\begin_inset Newline newline
-\end_inset
-
-(see 
+, (see 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
@@ -137170,8 +137165,8 @@ Modified
 \begin_inset Quotes erd
 \end_inset
 
- BSD license as well for all of its source code (except of tclspice, and
- numparam which are under LGPLv2, and XSPICE, which is public domain (see
+ BSD license as well for all of its source code (except for tclspice and
+ numparam that are under LGPLv2, and XSPICE, which is public domain (see
  
 \series default
 
@@ -137183,7 +137178,7 @@ reference "sub:XSPICE"
 
 
 \series bold
-))!
+)).
 \end_layout
 
 \begin_layout Standard
