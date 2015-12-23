@@ -49181,11 +49181,34 @@ Description: The Controlled Limiter is a single input, single output function
  This model will operate in DC, AC, and Transient analysis modes.
  Note that the limit range is the value 
 \emph on
-below the cntl_upper limit and above the cntl_lower limit
+below the 
+\begin_inset Formula $cntl\_upper$
+\end_inset
+
+ limit and above the 
+\begin_inset Formula $cntl\_lower$
+\end_inset
+
+ limit
 \emph default
  at which smoothing of the output begins (minimum positive value of voltage
- must exist between the cntl_upper input and the cntl_lower input at all
- times).
+ must exist between the 
+\emph on
+
+\begin_inset Formula $cntl\_upper$
+\end_inset
+
+
+\emph default
+ input and the 
+\emph on
+
+\begin_inset Formula $cntl\_lower$
+\end_inset
+
+
+\emph default
+ input at all times).
  For this model, then, the limit range represents the delta 
 \emph on
 with respect to the output level
@@ -49201,25 +49224,42 @@ with respect to the output level
 \end_inset
 
 0.4.
- Note also that the Controlled Limiter code tests the input values of cntl_lower
- and cntl_upper to make sure that they are spaced far enough apart to guarantee
- the existence of a linear range between them.
- The range is calculated as the difference between (cntl_upper - upper_delta
- - limit_range) and (cntl_lower + lower_delta + limit_range) and must be
- greater than or equal to zero.
+ Note also that the Controlled Limiter code tests the input values of 
+\begin_inset Formula $cntl\_upper$
+\end_inset
+
+ and 
+\begin_inset Formula $cntl\_lower$
+\end_inset
+
+ to make sure that they are spaced far enough apart to guarantee the existence
+ of a linear range between them.
+ The range is calculated as the difference between (
+\begin_inset Formula $cntl\_upper-upper\_delta-limit\_range$
+\end_inset
+
+) and (
+\begin_inset Formula $cntl\_lower+lower\_delta+limit\_range$
+\end_inset
+
+) and must be greater than or equal to zero.
  Note that when the limit range is specified as a fractional value, the
  limit range used in the above is taken as the calculated fraction of the
- difference between cntl upper and cntl lower.
+ difference between 
+\begin_inset Formula $cntl\_upper$
+\end_inset
+
+ and 
+\begin_inset Formula $cntl\_lower$
+\end_inset
+
+.
  Still, the potential exists for too great a limit range value to be specified
  for proper operation, in which case the model will return an error message.
 \end_layout
 
 \begin_layout LyX-Code
 Example SPICE Usage: 
-\end_layout
-
-\begin_layout LyX-Code
-
 \end_layout
 
 \begin_layout LyX-Code
@@ -51129,14 +51169,17 @@ During all operation, the output current is reflected either in the pos_pwr
 
 The user-specified smoothing parameters relate to model operation as follows:
  v_pwr_range controls the voltage below vpos_pwr and above vneg_pwr inputs
- beyond which veq [= gain * (vin + voffset)] is smoothed; i_source_range
- specifies the current below i_limit_source at which smoothing begins, as
- well as specifying the current increment above i_out=0.0 at which i_pos_pwr
- begins to transition to zero; i_sink_range serves the same purpose with
- respect to i_limit_sink and i_neg_pwr that i_source_range serves for i_limit_so
-urce & i_pos_pwr; r_out_domain specifies the incremental value above and
- below (veq-vout)=0.0 at which r_out will be set to r_out_source and r_out_sink,
- respectively.
+ beyond which 
+\begin_inset Formula $veq=gain\:(vin+v_{offset})$
+\end_inset
+
+ is smoothed; i_source_range specifies the current below i_limit_source
+ at which smoothing begins, as well as specifying the current increment
+ above i_out=0.0 at which i_pos_pwr begins to transition to zero; i_sink_range
+ serves the same purpose with respect to i_limit_sink and i_neg_pwr that
+ i_source_range serves for i_limit_source & i_pos_pwr; r_out_domain specifies
+ the incremental value above and below (veq-vout)=0.0 at which r_out will
+ be set to r_out_source and r_out_sink, respectively.
  For values of (veq-vout) less than r_out_domain and greater than -r_out_domain,
  r_out is interpolated smoothly between r_out_source & r_out_sink.
 \end_layout
