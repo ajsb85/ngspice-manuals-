@@ -92617,38 +92617,32 @@ typedef struct vector_info {
 
 \begin_layout Plain Layout
 
-    char *v_name;           /* Same as so_vname.
- */
+    char *v_name;           /* Same as so_vname */
 \end_layout
 
 \begin_layout Plain Layout
 
-    int v_type;             /* Same as so_vtype.
- */
+    int v_type;             /* Same as so_vtype */
 \end_layout
 
 \begin_layout Plain Layout
 
-    short v_flags;          /* Flags (a combination of VF_*).
- */
+    short v_flags;          /* Flags (a combination of VF_*) */
 \end_layout
 
 \begin_layout Plain Layout
 
-    double *v_realdata;     /* Real data.
- */
+    double *v_realdata;     /* Real data */
 \end_layout
 
 \begin_layout Plain Layout
 
-    ngcomplex_t *v_compdata;/* Complex data.
- */
+    ngcomplex_t *v_compdata;/* Complex data */
 \end_layout
 
 \begin_layout Plain Layout
 
-    int v_length;           /* Length of the vector.
- */
+    int v_length;           /* Length of the vector */
 \end_layout
 
 \begin_layout Plain Layout
