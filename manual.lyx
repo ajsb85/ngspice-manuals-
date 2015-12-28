@@ -8741,9 +8741,9 @@ M1 1 2 3 4 N1 W=1 L=0.5
 \begin_layout Standard
 For now this is a very restricted version of an .IF-.ELSE block, so several
  netlist components are currently 
-\series bold
+\emph on
 not
-\series default
+\emph default
  supported within the .IF-.ELSE block: .SUBCKT, .INC, .LIB, .PARAM.
  Nesting of .IF-.ELSE blocks is not possible.
  Only one 
@@ -14241,11 +14241,11 @@ Capacitor or inductor with initial conditions
 The simulator supports the specification of voltage and current initial
  conditions on capacitor and inductor models, respectively.
  
-\series bold
+\emph on
 These models are not the standard ones supplied with SPICE3, but are in
  fact code models that can be substituted for the SPICE models when realistic
  initial conditions are required
-\series default
+\emph default
 .
  For details please refer to Chapter 
 \begin_inset CommandInset ref
@@ -71607,9 +71607,9 @@ reference "sub:Pre_<command>-execute-commands"
 A warning is due however: If your circuit file contains such a control section
  (.control ...
  .endc), you should 
-\series bold
+\emph on
 not
-\series default
+\emph default
  start ngspice in batch mode (with -b as parameter).
  The outcome may be unpredictable!
 \end_layout
@@ -78372,7 +78372,11 @@ define function(arg1, arg2, ...) expression
 
 \begin_layout Standard
 Define the function with the name function and arguments arg1, arg2, ...
- to be expression, which may involve the arguments.
+ to be 
+\emph on
+expression
+\emph default
+, which may involve the arguments.
  When the function is later used, the arguments it is given are substituted
  for the formal arguments when it was parsed.
  If expression is not present, any existing definition for function is printed,
@@ -81804,9 +81808,9 @@ pre_codemodel mymod.cm
 pre_<command>
 \family default
  is available only in the 
-\series bold
+\emph on
 .control mode
-\series default
+\emph default
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -81815,13 +81819,13 @@ reference "sub:Interactive-mode-with"
 \end_inset
 
 ), 
-\series bold
+\emph on
 not
-\series default
+\emph default
  in 
-\series bold
+\emph on
 interactive mode
-\series default
+\emph default
 , where the user may determine herself when a circuit is to be parsed, using
  the 
 \family typewriter
