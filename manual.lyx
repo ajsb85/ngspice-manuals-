@@ -2156,7 +2156,11 @@ ion lines must immediately follow the line being continued).
 
 \begin_layout Standard
 The lines decribed in sections 2.1 to 2.12 are typically used in the core
- of the input file, outside of a .control section (see 
+ of the input file, outside of a 
+\family typewriter
+.control
+\family default
+ section (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Interactive-mode-with"
@@ -4332,7 +4336,10 @@ C1=10p $ Check open-loop gain and phase margin
 ngspice supports comments that begin with single characters ';' or double
  characters '$ ' (dollar plus space) or '//'.
  For readability you should precede each comment character with a space.
- ngspice will accept the single character '$', but only outside of a .control
+ ngspice will accept the single character '$', but only outside of a 
+\family typewriter
+.control
+\family default
  section.
 \end_layout
 
@@ -6029,7 +6036,11 @@ status open
 .ends
 \family default
  context, each formal parameter may be used like any identifier that was
- defined on a .param control line.
+ defined on a 
+\family typewriter
+.param
+\family default
+ control line.
  The 
 \family typewriter
 \series bold
@@ -8063,14 +8074,21 @@ Warning: this is
 \emph on
 not
 \emph default
- possible in embedded .control parts of a source file, these lines are outside
- of this scope.
+ possible in embedded 
+\family typewriter
+.control
+\family default
+ parts of a source file, these lines are outside of this scope.
 \end_layout
 
 \begin_layout Standard
 Confusion may arise in ngspice because of its multiple numerical expression
  features.
- The .param lines and the brace expressions (see Chapt.
+ The 
+\family typewriter
+.param
+\family default
+ lines and the brace expressions (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8138,7 +8156,11 @@ name "sec:func"
 
 \begin_layout Standard
 This keyword defines a function.
- The syntax of the expression is the same as for a .param (
+ The syntax of the expression is the same as for a 
+\family typewriter
+.param
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Syntax-of-expressions"
@@ -8212,7 +8234,11 @@ status open
 \end_layout
 
 \begin_layout Standard
-.func will initiate a replacement operation.
+
+\family typewriter
+.func
+\family default
+ will initiate a replacement operation.
  After reading the input files, and before parameters are evaluated, all
  occurrences of the 
 \family typewriter
@@ -8361,7 +8387,11 @@ const
 , having length one and real values.
  These vectors are generated during circuit parsing and thus cannot be changed
  later (same as with ordinary parameters).
- They may be used in ngspice scripts and .control sections (see Chapt.
+ They may be used in ngspice scripts and 
+\family typewriter
+.control
+\family default
+ sections (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8374,7 +8404,11 @@ reference "chap:Interactive-Interpreter"
 \end_layout
 
 \begin_layout Standard
-The use of .csparam is still experimental and has to be tested.
+The use of 
+\family typewriter
+.csparam
+\family default
+ is still experimental and has to be tested.
  A simple usage is shown below.
  
 \end_layout
@@ -8483,7 +8517,11 @@ status open
 \end_layout
 
 \begin_layout Standard
-This card overrides the circuit temperature given in an .option line (
+This card overrides the circuit temperature given in an 
+\family typewriter
+.option
+\family default
+ line (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:General-Options"
@@ -8498,7 +8536,11 @@ reference "sub:General-Options"
 \end_layout
 
 \begin_layout Standard
-A simple .IF-.ELSE block allows condition-controlling of the netlist.
+A simple 
+\family typewriter
+.IF-.ELSE
+\family default
+ block allows condition-controlling of the netlist.
  
 \family typewriter
 boolean expression
@@ -8521,8 +8563,11 @@ reference "sub:Syntax-of-expressions"
 \series bold
 .endif
 \series default
- statements may contain device instances or .model cards that are selected
- according to the logic condition.
+ statements may contain device instances or 
+\family typewriter
+.model
+\family default
+ cards that are selected according to the logic condition.
 \end_layout
 
 \begin_layout Standard
@@ -8723,13 +8768,40 @@ M1 1 2 3 4 N1 W=1 L=0.5
 \end_layout
 
 \begin_layout Standard
-For now this is a very restricted version of an .IF-.ELSE block, so several
- netlist components are currently 
+For now this is a very restricted version of an 
+\family typewriter
+.IF-.ELSE
+\family default
+ block, so several netlist components are currently 
 \emph on
 not
 \emph default
- supported within the .IF-.ELSE block: .SUBCKT, .INC, .LIB, .PARAM.
- Nesting of .IF-.ELSE blocks is not possible.
+ supported within the 
+\family typewriter
+.IF-.ELSE
+\family default
+ block: 
+\family typewriter
+.SUBCKT
+\family default
+, 
+\family typewriter
+.INC
+\family default
+, 
+\family typewriter
+.LIB
+\family default
+, and
+\family typewriter
+ .PARAM
+\family default
+.
+ Nesting of 
+\family typewriter
+.IF-.ELSE
+\family default
+ blocks is not possible.
  Only one 
 \family typewriter
 .elseif
@@ -9660,7 +9732,11 @@ tc1
 \family typewriter
 tc2
 \family default
- of the .model line (
+ of the 
+\family typewriter
+.model
+\family default
+ line (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Semiconductor-Resistor-Model"
@@ -11662,7 +11738,11 @@ tc1
 \family typewriter
 tc2
 \family default
- of the .model line (
+ of the 
+\family typewriter
+.model
+\family default
+ line (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Semiconductor-Capacitor-Model"
@@ -28684,7 +28764,10 @@ BJT Models (NPN/PNP)
 \end_layout
 
 \begin_layout Standard
-Ngspice provides three BJT device models, which are selected by the .model
+Ngspice provides three BJT device models, which are selected by the 
+\family typewriter
+.model
+\family default
  card.
 \end_layout
 
@@ -39312,7 +39395,11 @@ target "http://www-device.eecs.berkeley.edu/bsim/"
 \end_layout
 
 \begin_layout Standard
-Each model is invoked with a .model card.
+Each model is invoked with a 
+\family typewriter
+.model
+\family default
+ card.
  A minimal version is:
 \end_layout
 
@@ -45852,8 +45939,11 @@ VERSION = 3.3.0
 \end_layout
 
 \begin_layout Standard
-If no version number is given in the .model card, this (newest) version is
- selected as the default.
+If no version number is given in the 
+\family typewriter
+.model
+\family default
+ card, this (newest) version is selected as the default.
  The older models will not be supported, they are made available for reference
  only.
 \end_layout
@@ -46447,8 +46537,11 @@ VERSION = 4.
 \end_layout
 
 \begin_layout Standard
-If no version number is given in the .model card, this (newest) version is
- selected as the default.
+If no version number is given in the 
+\family typewriter
+.model
+\family default
+ card, this (newest) version is selected as the default.
  The older models will typically not be supported, they are made available
  for reference only.
 \end_layout
@@ -46661,7 +46754,11 @@ A
 \begin_inset Quotes erd
 \end_inset
 
-, and always make use of a .MODEL card to describe the code model desired.
+, and always make use of a 
+\family typewriter
+.MODEL
+\family default
+ card to describe the code model desired.
  Section 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -46672,8 +46769,12 @@ reference "cha:Code-Models-and"
  of this document goes into greater detail as to how a code model similar
  to the predefined models may be developed, but once any model is created
  and linked into the simulator it may be placed using one instance card
- and one .MODEL card (note here we conform to the SPICE custom of referring
- to a single logical line of information as a 
+ and one 
+\family typewriter
+.MODEL
+\family default
+ card (note here we conform to the SPICE custom of referring to a single
+ logical line of information as a 
 \begin_inset Quotes eld
 \end_inset
 
@@ -46800,9 +46901,16 @@ The specification "%v" preceding the input and output node numbers of the
 \end_layout
 
 \begin_layout Standard
-Some of the other features of the instance and .MODEL cards are worth noting.
- Of particular interest is the portion of the .MODEL card that specifies
- 
+Some of the other features of the instance and 
+\family typewriter
+.MODEL
+\family default
+ cards are worth noting.
+ Of particular interest is the portion of the 
+\family typewriter
+.MODEL
+\family default
+ card that specifies 
 \family typewriter
 gain=5.0
 \family default
@@ -46813,8 +46921,12 @@ gain=5.0
  In addition to numeric values, code model parameters can take non-numeric
  values (such as TRUE and FALSE), and even vector values.
  All of these topics will be discussed at length in the following pages.
- In general, however, the instance and .MODEL cards that define a code model
- will follow the abstract form described below.
+ In general, however, the instance and 
+\family typewriter
+.MODEL
+\family default
+ cards that define a code model will follow the abstract form described
+ below.
  This form illustrates that the number of inputs and outputs and the number
  of parameters that can be specified is relatively open-ended and can be
  interpreted in a variety of ways (note that angle-brackets 
@@ -47588,8 +47700,11 @@ Example 4: - Specifies that the node numbers are to be treated in the
 \end_layout
 
 \begin_layout Standard
-The parameter names listed on the .MODEL card must be identical to those
- named in the code model itself.
+The parameter names listed on the 
+\family typewriter
+.MODEL
+\family default
+ card must be identical to those named in the code model itself.
  The parameters for each predefined code model are described in detail in
  Sections 
 \begin_inset CommandInset ref
@@ -47629,8 +47744,11 @@ Examples
 \end_layout
 
 \begin_layout Standard
-The following is a list of instance card and associated .MODEL card examples
- showing use of predefined models within an XSPICE deck:
+The following is a list of instance card and associated 
+\family typewriter
+.MODEL
+\family default
+ card examples showing use of predefined models within an XSPICE deck:
 \end_layout
 
 \begin_layout LyX-Code
@@ -47762,8 +47880,11 @@ reference "sub:State-Machine"
 \family typewriter
 file="path/filename"
 \family default
- (or input_file=, state_file=) in the .model card will start a search sequence
- for finding the file.
+ (or input_file=, state_file=) in the 
+\family typewriter
+.model
+\family default
+ card will start a search sequence for finding the file.
 
 \family typewriter
  path
@@ -47822,7 +47943,11 @@ The following analog models are supplied with XSPICE.
  The descriptions included consist of the model Interface Specification
  File and a description of the model's operation.
  This is followed by an example of a simulator-deck placement of the model,
- including the .MODEL card and the specification of all available parameters.
+ including the 
+\family typewriter
+.MODEL
+\family default
+ card and the specification of all available parameters.
 \end_layout
 
 \begin_layout Subsection
@@ -50761,7 +50886,11 @@ Note that the limit switch parameter engages an internal limiting function
 c solution if the voltage across or current into the device is excessive.
  If use of this feature fails to yield acceptable results, the convlimit
  option should be tried (add the following statement to the SPICE input
- deck: .options convlimit)
+ deck: 
+\family typewriter
+.options
+\family default
+ convlimit)
 \end_layout
 
 \begin_layout LyX-Code
@@ -55227,7 +55356,11 @@ The following hybrid models are supplied with XSPICE.
  The descriptions included below consist of the model Interface Specification
  File and a description of the model's operation.
  This is followed by an example of a simulator-deck placement of the model,
- including the .MODEL card and the specification of all available parameters.
+ including the 
+\family typewriter
+.MODEL
+\family default
+ card and the specification of all available parameters.
 \end_layout
 
 \begin_layout Standard
@@ -56499,7 +56632,11 @@ The following digital models are supplied with XSPICE.
  The descriptions included below consist of an example model Interface Specifica
 tion File and a description of the model's operation.
  This is followed by an example of a simulator-deck placement of the model,
- including the .MODEL card and the specification of all available parameters.
+ including the 
+\family typewriter
+.MODEL
+\family default
+ card and the specification of all available parameters.
  Note that these models have not been finalized at this time.
 \end_layout
 
@@ -63545,8 +63682,16 @@ ngspice circuitfile.cir
 \end_layout
 
 \begin_layout Standard
-and no control section (.control ...
- .endc, see 
+and no control section (
+\family typewriter
+.control
+\family default
+ ...
+ 
+\family typewriter
+.endc
+\family default
+, see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Interactive-mode-with"
@@ -63952,7 +64097,10 @@ matrix is nearly singular
 \begin_inset Quotes erd
 \end_inset
 
- error message with your circuit, you should try adding the following .option
+ error message with your circuit, you should try adding the following 
+\family typewriter
+.option
+\family default
  card to your circuit description deck.
 \end_layout
 
@@ -64342,9 +64490,17 @@ reference "sub:Option*:"
 \family default
  line in your input file, their values will supersede the default and init
  file data.
- Finally if you set options inside a .control ...
- .endc section, these values will supersede any values of the respective
- simulator variables given so far.
+ Finally if you set options inside a 
+\family typewriter
+.control
+\family default
+ ...
+ 
+\family typewriter
+.endc
+\family default
+ section, these values will supersede any values of the respective simulator
+ variables given so far.
 \end_layout
 
 \begin_layout Section
@@ -66055,7 +66211,11 @@ The sensitivity of OUTVAR to all non-zero device parameters is calculated
  OUTVAR.
  The second form calculates sensitivity of the AC values of OUTVAR.
  The parameters listed for AC sensitivity are the same as in an AC analysis
- (see ".AC" above).
+ (see "
+\family typewriter
+.AC
+\family default
+" above).
  The output values are in dimensions of change in output per unit change
  of input (as opposed to percent change in output or per percent change
  of input).
@@ -66423,9 +66583,9 @@ reference "sub:Transient-noise-source"
 \end_inset
 
 ) and used in combination with the 
-\series bold
+\family typewriter
 .tran
-\series default
+\family default
  transient analysis (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -66679,7 +66839,11 @@ The selection of the delta time step (NT) is worth discussing.
  limit of your circuit.
  A thorough analysis is still needed to clarify the appropriate factor!
  The transient method is probably most suited for circuits including switches,
- which are not amenable to the small signal .NOISE analysis (Chapt.
+ which are not amenable to the small signal 
+\family typewriter
+.NOISE
+\family default
+ analysis (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -67248,7 +67412,11 @@ batch versus interactive mode
 \end_layout
 
 \begin_layout Standard
-.meas analysis may not be used in batch mode (
+
+\family typewriter
+.meas
+\family default
+ analysis may not be used in batch mode (
 \family typewriter
 \series bold
 -b
@@ -67269,7 +67437,11 @@ batch versus interactive mode
  analysis.
  This is made to allow a very large output stream with only a relatively
  small memory usage.
- For .meas to be active you need to run the batch mode with a 
+ For 
+\family typewriter
+.meas
+\family default
+ to be active you need to run the batch mode with a 
 \family typewriter
 .plot
 \family default
@@ -67392,7 +67564,11 @@ ngspice inputfile
 \end_layout
 
 \begin_layout Standard
-.meas<ure> then prints its user-defined data analysis to the standard output.
+
+\family typewriter
+.meas<ure>
+\family default
+ then prints its user-defined data analysis to the standard output.
  The analysis includes propagation, delay, rise time, fall time, peak-to-peak
  voltage, minimum or maximum voltage, the integral or derivative over a
  specified period and several other user defined values.
@@ -67539,7 +67715,11 @@ Frequency and time values may start at 0 and extend to positive real numbers.
 \end_layout
 
 \begin_layout Standard
-Please note that not all of the .measure commands have been implemented.
+Please note that not all of the 
+\family typewriter
+.measure
+\family default
+ commands have been implemented.
 \end_layout
 
 \begin_layout Subsection
@@ -67547,7 +67727,11 @@ Input
 \end_layout
 
 \begin_layout Standard
-In the following lines you will get some explanation on the .measure commands.
+In the following lines you will get some explanation on the 
+\family typewriter
+.measure
+\family default
+ commands.
  A simple simulation file with two sines of different frequencies may serve
  as an example.
  The transient simulation delivers time as the independent variable and
@@ -67666,8 +67850,12 @@ plot v(1) v(2)
 \end_layout
 
 \begin_layout Standard
-After displaying the general syntax of the .measure statement, some examples
- are posted, referring to the input file given above.
+After displaying the general syntax of the 
+\family typewriter
+.measure
+\family default
+ statement, some examples are posted, referring to the input file given
+ above.
 \end_layout
 
 \begin_layout Subsection
@@ -67675,8 +67863,12 @@ Trig Targ
 \end_layout
 
 \begin_layout Standard
-.measure according to general form 1 measures the difference in dc voltage,
- frequency or time between two points selected from one or two output vectors.
+
+\family typewriter
+.measure
+\family default
+ according to general form 1 measures the difference in dc voltage, frequency
+ or time between two points selected from one or two output vectors.
  The current examples all are using transient simulation.
  Measurements for 
 \series bold
@@ -68473,8 +68665,16 @@ reference "sub:Syntax-of-expressions"
 \end_inset
 
  during start up of ngspice.
- It may contain parameters defined with the .param statement.
- It may also contain parameters resulting from preceding .meas statements.
+ It may contain parameters defined with the 
+\family typewriter
+.param
+\family default
+ statement.
+ It may also contain parameters resulting from preceding 
+\family typewriter
+.meas
+\family default
+ statements.
 \end_layout
 
 \begin_layout Standard
@@ -68509,7 +68709,11 @@ will evaluate the given ternary function and return the value 1 in bw_chk,
 \begin_layout Standard
 The expression may not contain vectors like v(10), e.g.
  anything resulting directly from a simulation.
- This may be handled with the following .meas command option.
+ This may be handled with the following 
+\family typewriter
+.meas
+\family default
+ command option.
 \end_layout
 
 \begin_layout Subsection
@@ -68958,18 +69162,41 @@ Safe Operating Area (SOA) warning messages
 \end_layout
 
 \begin_layout Standard
-By setting .option warn=1 the Safe Operation Area check algorithm is enabled.
- In this case for .op, .dc and .tran analysis warning messages are issued if
- the branch voltages of devices (Resistors, Capacitors, Diodes, BJTs and
- MOSFETs) exceed limits that are specified by model parameters.
+By setting 
+\family typewriter
+.option warn=1
+\family default
+ the Safe Operation Area check algorithm is enabled.
+ In this case for 
+\family typewriter
+.op
+\family default
+, 
+\family typewriter
+.dc
+\family default
+ and 
+\family typewriter
+.tran
+\family default
+ analysis warning messages are issued if the branch voltages of devices
+ (Resistors, Capacitors, Diodes, BJTs and MOSFETs) exceed limits that are
+ specified by model parameters.
  All these parameters are positive with default value of infinity.
 \end_layout
 
 \begin_layout Standard
 The check is executed after Newton-Raphson iteration is finished i.e.
  in transient analysis in each time step.
- The user can specify an additional .option maxwarns (default: 5) to limit
- the count of messages.
+ The user can specify an additional 
+\family typewriter
+.option
+\family default
+ 
+\family typewriter
+maxwarns
+\family default
+ (default: 5) to limit the count of messages.
 \end_layout
 
 \begin_layout Standard
@@ -69298,9 +69525,13 @@ status open
 \end_layout
 
 \begin_layout Standard
-The vectors listed on the .SAVE line are recorded in the rawfile for use
- later with ngspice or ngnutmeg (ngnutmeg is just the data-analysis half
- of ngspice, without the ability to simulate).
+The vectors listed on the 
+\family typewriter
+.SAVE
+\family default
+ line are recorded in the rawfile for use later with ngspice or ngnutmeg
+ (ngnutmeg is just the data-analysis half of ngspice, without the ability
+ to simulate).
  The standard vector names are accepted.
  Node voltages may be saved by giving the nodename or v(nodename).
  Currents through an independent voltage source are given by i(sourcename)
@@ -69310,9 +69541,17 @@ The vectors listed on the .SAVE line are recorded in the rawfile for use
 \end_layout
 
 \begin_layout Standard
-If no .SAVE line is given, then the default set of vectors is saved (node
- voltages and voltage source branch currents).
- If .SAVE lines are given, only those vectors specified are saved.
+If no 
+\family typewriter
+.SAVE
+\family default
+ line is given, then the default set of vectors is saved (node voltages
+ and voltage source branch currents).
+ If 
+\family typewriter
+.SAVE
+\family default
+ lines are given, only those vectors specified are saved.
  For more discussion on internal device data, e.g.
  @m1[id], see Appendix, Chapt.
  
@@ -70029,7 +70268,11 @@ status open
 \end_layout
 
 \begin_layout Standard
-Same as .SAVE (see Chapt.
+Same as 
+\family typewriter
+.SAVE
+\family default
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -70161,8 +70404,11 @@ expression
 \family default
 \series default
  may contain predefined functions, numerical values, constants, simulator
- output like v(n1) or i(vdb), parameters predefined by a .param statement,
- and the variables hertz, temper, and time.
+ output like v(n1) or i(vdb), parameters predefined by a 
+\family typewriter
+.param
+\family default
+ statement, and the variables hertz, temper, and time.
 \end_layout
 
 \begin_layout Standard
@@ -70429,7 +70675,11 @@ The option
 \series bold
 savecurrents
 \series default
- will add .save lines (
+ will add 
+\family typewriter
+.save
+\family default
+ lines (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.SAVE-Lines"
@@ -71294,8 +71544,11 @@ ngspice -b -r adder.raw -o adder.log adder-mos.cir
 \end_layout
 
 \begin_layout Standard
-ngspice will start, simulate according to the .tran command and store the
- output data in a rawfile adder.raw.
+ngspice will start, simulate according to the 
+\family typewriter
+.tran
+\family default
+ command and store the output data in a rawfile adder.raw.
  Comments, warnings and infos go to log file adder.log.
  Commands for batch mode operation are described in Chapt.
  
@@ -71649,7 +71902,11 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Control section overriding the .tran command:
+Control section overriding the 
+\family typewriter
+.tran
+\family default
+ command:
 \end_layout
 
 \begin_layout LyX-Code
@@ -71708,8 +71965,11 @@ rusage all
 \end_layout
 
 \begin_layout Standard
-The commands within the .control section are executed in the order they are
- listed and only 
+The commands within the 
+\family typewriter
+.control
+\family default
+ section are executed in the order they are listed and only 
 \series bold
 after
 \series default
@@ -71731,8 +71991,16 @@ reference "sub:Pre_<command>-execute-commands"
 
 \begin_layout Standard
 A warning is due however: If your circuit file contains such a control section
- (.control ...
- .endc), you should 
+ (
+\family typewriter
+.control
+\family default
+ ...
+ 
+\family typewriter
+.endc
+\family default
+), you should 
 \emph on
 not
 \emph default
@@ -72330,8 +72598,11 @@ variable
 \series bold
 .spiceinit
 \series default
- initialization file or in the .control section in front of the tran command
- (via 
+ initialization file or in the 
+\family typewriter
+.control
+\family default
+ section in front of the tran command (via 
 \family typewriter
 set xtrtol=2
 \family default
@@ -73872,7 +74143,10 @@ reference "sub:Compatibility-mode"
 \end_layout
 
 \begin_layout Standard
-Repeated analysis in ngspice if offered by a short script inside of a .control
+Repeated analysis in ngspice if offered by a short script inside of a 
+\family typewriter
+.control
+\family default
  section (see Chapt.
  
 \begin_inset CommandInset ref
@@ -76293,8 +76567,11 @@ These constants are all given in MKS units.
 \end_layout
 
 \begin_layout Standard
-Additional constants may be generated during circuit setup (see .csparam,
- 
+Additional constants may be generated during circuit setup (see 
+\family typewriter
+.csparam
+\family default
+, 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:.csparam"
@@ -76605,8 +76882,16 @@ reference "sec:Commands"
 
 \end_inset
 
- is to add a .control ...
- .endc section to the circuit input file (see 
+ is to add a 
+\family typewriter
+.control
+\family default
+ ...
+ 
+\family typewriter
+.endc
+\family default
+ section to the circuit input file (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Interactive-mode-with"
@@ -77554,8 +77839,11 @@ reference "sec:Device-Models"
 
 \end_inset
 
-) has to use the standard specifications for an input file, the .model section
- is the relevant part.
+) has to use the standard specifications for an input file, the 
+\family typewriter
+.model
+\family default
+ section is the relevant part.
  However the first line in the model file will be ignored by the input parser,
  so it should contain only some title information.
  The 
@@ -77563,7 +77851,11 @@ reference "sec:Device-Models"
 .model
 \family default
  statement should appear then in the second or any later line.
- More than one .model section may reside in the file.
+ More than one 
+\family typewriter
+.model
+\family default
+ section may reside in the file.
 \end_layout
 
 \begin_layout Standard
@@ -77965,9 +78257,16 @@ cdump
 \end_layout
 
 \begin_layout Standard
-Dumps the control sequence to the screen (all statements inside the .control
+Dumps the control sequence to the screen (all statements inside the 
+\family typewriter
+.control
+\family default
  ...
- .endc structure before the line with cdump).
+ 
+\family typewriter
+.endc
+\family default
+ structure before the line with cdump).
  Indentations show the structure of the sequence.
  The example below is printed if you add 
 \series bold
@@ -80833,8 +81132,20 @@ meas
 .meas(ure)
 \family default
 .
- Using meas inside the .control ...
- .endc section offers additional features compared to the .meas use.
+ Using meas inside the 
+\family typewriter
+.control
+\family default
+ ...
+ 
+\family typewriter
+.endc
+\family default
+ section offers additional features compared to the 
+\family typewriter
+.meas
+\family default
+ use.
  meas will print the results as usual, but in addition will store its measuremen
 t result (typically the token 
 \family typewriter
@@ -80894,7 +81205,11 @@ reference "sub:par('expression'):-Algebraic-expressions"
 \end_inset
 
 ) will not work here, i.e.
- inside the .control section.
+ inside the 
+\family typewriter
+.control
+\family default
+ section.
  You may use an expression by the 
 \series bold
 let
@@ -80921,7 +81236,11 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Replacement for par('expression') in meas inside the .control section
+Replacement for par('expression') in meas inside the 
+\family typewriter
+.control
+\family default
+ section
 \end_layout
 
 \begin_layout LyX-Code
@@ -81173,7 +81492,11 @@ Noise*: Noise analysis
 \end_layout
 
 \begin_layout Standard
-See the .NOISE analysis (
+See the 
+\family typewriter
+.NOISE
+\family default
+ analysis (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.NOISE:-Noise-Analysis"
@@ -81855,8 +82178,16 @@ pre_<command>
 \end_layout
 
 \begin_layout Standard
-All commands in a .control ...
- .endc section are executed 
+All commands in a 
+\family typewriter
+.control
+\family default
+ ...
+ 
+\family typewriter
+.endc
+\family default
+ section are executed 
 \series bold
 after
 \series default
@@ -81867,7 +82198,10 @@ before
 \series default
  circuit parsing, you may add these commands to the general spinit or local
  .spiceinit files.
- Another possibility is adding a leading pre_ to a command within the .control
+ Another possibility is adding a leading pre_ to a command within the 
+\family typewriter
+.control
+\family default
  section of an ordinary input file, which forces the command to be executed
  
 \series bold
@@ -82839,7 +83173,23 @@ run [rawfile]
 
 \begin_layout Standard
 Run the simulation as specified in the input file.
- If there were any of the control lines .ac, .op, .tran, or .dc, they are executed.
+ If there were any of the control lines 
+\family typewriter
+.ac
+\family default
+, 
+\family typewriter
+.op
+\family default
+, 
+\family typewriter
+.tran
+\family default
+, or 
+\family typewriter
+.dc
+\family default
+, they are executed.
  The output is put in 
 \series bold
 rawfile
@@ -83079,7 +83429,11 @@ reference "sec:Accessing-internal-device"
 \end_inset
 
 ) are accepted as @dev[param].
- The syntax is identical to the .save command (
+ The syntax is identical to the 
+\family typewriter
+.save
+\family default
+ command (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.SAVE-Lines"
@@ -83407,8 +83761,11 @@ reference "cha:Model-and-Device"
 \end_layout
 
 \begin_layout Standard
-Entering several save lines in a single .control section will accumulate
- the nodes and parameters to be saved.
+Entering several save lines in a single 
+\family typewriter
+.control
+\family default
+ section will accumulate the nodes and parameters to be saved.
  If you want to exclude a node, you have to get its number by calling 
 \family typewriter
 status
@@ -85152,8 +85509,15 @@ quit
 \end_layout
 
 \begin_layout Standard
-adder_mos_circ.cir is a circuit input file, including the netlist, .model
- and .tran statements.
+adder_mos_circ.cir is a circuit input file, including the netlist, 
+\family typewriter
+.model
+\family default
+ and 
+\family typewriter
+.tran
+\family default
+ statements.
 \end_layout
 
 \begin_layout Standard
@@ -85231,16 +85595,32 @@ infile
 ac ...
 
 \family default
- works the same as the corresponding .ac card.
+ works the same as the corresponding 
+\family typewriter
+.ac
+\family default
+ card.
  The first line in any input file is considered a title line and not parsed
  but kept as the name of the circuit.
  Thus, a ngspice command script in 
 \series bold
 infile
 \series default
- must begin with a blank line and then with a .control line.
+ must begin with a blank line and then with a 
+\family typewriter
+.control
+\family default
+ line.
  Also, any line starting with the string *# is considered as a control line
- (.control and .endc is placed around this line automatically.).
+ (
+\family typewriter
+.control
+\family default
+ and 
+\family typewriter
+.endc
+\family default
+ is placed around this line automatically.).
  The exception to these rules are the files 
 \series bold
 spinit
@@ -88270,9 +88650,16 @@ reference "sec:Simulator-Variables"
 \end_inset
 
 ).
- You also may define new variables or alter existing variables inside .control
+ You also may define new variables or alter existing variables inside 
+\family typewriter
+.control
+\family default
  ...
- .endc for later use in a user-defined script (see Chapt.
+ 
+\family typewriter
+.endc
+\family default
+ for later use in a user-defined script (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -89069,8 +89456,16 @@ Scripts
 
 \begin_layout Standard
 Expressions, functions, constants, commands, variables, vectors, and control
- structures may be assembled into scripts within a .control ...
- .endc section of the input file.
+ structures may be assembled into scripts within a 
+\family typewriter
+.control
+\family default
+ ...
+ 
+\family typewriter
+.endc
+\family default
+ section of the input file.
  The script allows to automate a more complex ngspice behavior: simulations
  are performed, output data are the analyzed, simulations repeated with
  modified parameters, output vectors for plotting are assembled.
@@ -89080,8 +89475,16 @@ Expressions, functions, constants, commands, variables, vectors, and control
 
 \begin_layout Standard
 The ngspice input file for scripting contains the usual circuit netlist,
- modelcards, and a script, enclosed in the .control ..
- .endc section.
+ modelcards, and a script, enclosed in the 
+\family typewriter
+.control
+\family default
+ ..
+
+\family typewriter
+ .endc
+\family default
+ section.
  ngspice is started in interactive mode with the input file in the command
  line (or sourced later with the 
 \family typewriter
@@ -89234,8 +89637,12 @@ reference "sub:Let:-Assign-a"
 \end_inset
 
  inside a script.
- If a variable has a name of the form $&word, then 'word' is considered
- a vector, and its value is taken to be the value of the variable.
+ If a variable has a name of the form 
+\family typewriter
+$&
+\family default
+word, then 'word' is considered a vector, and its value is taken to be the
+ value of the variable.
 \end_layout
 
 \begin_layout Subsection
@@ -91460,8 +91867,16 @@ ac lin 100 2.5MEG 250MEG $ use for Tschebyschef
 \end_layout
 
 \begin_layout Standard
-Be careful to keep both ac lines in the .control ...
- .endc section the same and only change both in equal measure!
+Be careful to keep both ac lines in the 
+\family typewriter
+.control
+\family default
+ ...
+ 
+\family typewriter
+.endc
+\family default
+ section the same and only change both in equal measure!
 \end_layout
 
 \begin_layout Standard
@@ -91533,7 +91948,11 @@ When defining aliases like alias pdb plot db( '!:1' - '!:2' ) you must be
 \begin_layout Standard
 In a user-defined function, the arguments cannot be part of a name that
  uses the plot.vec syntax.
- For example: define check(v(1)) cos(tran1.v(1)) does not work.
+ For example: 
+\family typewriter
+define check(v(1)) cos(tran1.v(1))
+\family default
+ does not work.
 \end_layout
 
 \begin_layout Chapter
@@ -92194,7 +92613,11 @@ reference "sec:AC-coupled-transistor"
 \end_inset
 
 .
- Just add the .control section to this file and run in interactive mode by
+ Just add the 
+\family typewriter
+.control
+\family default
+ section to this file and run in interactive mode by
 \end_layout
 
 \begin_layout Standard
@@ -93899,7 +94322,19 @@ Loading a netlist
 Basically the input to shared ngspice is the same as if you would start
  a ngspice batch job, e.g.
  you enter a netlist and the simulation command (any .dot analysis command
- like .tran, .op, or .dc etc.
+ like 
+\family typewriter
+.tran
+\family default
+, 
+\family typewriter
+.op
+\family default
+, or 
+\family typewriter
+.dc
+\family default
+ etc.
  as found in Chapt.
  
 \begin_inset CommandInset ref
@@ -93917,9 +94352,17 @@ Typically you should
 \series bold
 not
 \series default
- include a .control section in your input file.
- Any script described in a .control section for standard ngspice should better
- be emulated by the caller and be sent directly to ngspice.dll.
+ include a 
+\family typewriter
+.control
+\family default
+ section in your input file.
+ Any script described in a 
+\family typewriter
+.control
+\family default
+ section for standard ngspice should better be emulated by the caller and
+ be sent directly to ngspice.dll.
  Start the simulation according to Chapt.
  
 \begin_inset CommandInset ref
@@ -94093,7 +94536,11 @@ ngSpice_Command("circbyline .end");
 
 \begin_layout Standard
 The first line is a title line, which will be ignored during circuit parsing.
- As soon as the line .end has been sent to ngspice, circuit parsing commences.
+ As soon as the line 
+\family typewriter
+.end
+\family default
+ has been sent to ngspice, circuit parsing commences.
 \end_layout
 
 \begin_layout Subsubsection
@@ -94304,7 +94751,11 @@ reference "sec:Commands"
 
 \end_inset
 
-, emulating any .control script.
+, emulating any 
+\family typewriter
+.control
+\family default
+ script.
  These commands are executed in the main thread, which should be okay because
  execution time is typically short.
 \end_layout
@@ -98566,16 +99017,39 @@ VCC, Collector and Emitter Voltages
 
 \begin_layout Standard
 Now let's run a simple DC simulation of this circuit and examine the bias
- voltages with the "print" command.
- One way to do this is to quit the simulator using the "quit" command, edit
- the input file to change the ".tran" line to ".op" (for 'operating point
- analysis'), re-invoke the simulator, and then issue the "run" command.
+ voltages with the "
+\family typewriter
+print
+\family default
+" command.
+ One way to do this is to quit the simulator using the "
+\family typewriter
+quit
+\family default
+" command, edit the input file to change the "
+\family typewriter
+.tran
+\family default
+" line to "
+\family typewriter
+.op
+\family default
+" (for 'operating point analysis'), re-invoke the simulator, and then issue
+ the "
+\family typewriter
+run
+\family default
+" command.
  However, ngspice allows analysis mode changes directly from the ngspice
  prompt.
  All that is required is to enter the control line, e.g.
  op (without the leading ".").
  ngspice will interpret the information on the line and start the new analysis
- run immediately, without the need to enter a new "run" command.
+ run immediately, without the need to enter a new "
+\family typewriter
+run
+\family default
+" command.
 \end_layout
 
 \begin_layout Standard
@@ -99967,8 +100441,11 @@ Using random param(eters)
 \end_layout
 
 \begin_layout Standard
-The ngspice frontend (with its 'numparam' parser) contains the .param (see
- Chapt.
+The ngspice frontend (with its 'numparam' parser) contains the 
+\family typewriter
+.param
+\family default
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -99976,7 +100453,11 @@ reference "sub:.param-line"
 
 \end_inset
 
-) and .func (see Chapt.
+) and 
+\family typewriter
+.func
+\family default
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -100918,7 +101399,11 @@ reference "sec:Expressions,-Functions,-and"
 
 ) will return Gaussian or uniform distributed random numbers (real numbers),
  stored in a vector.
- You may define (see 
+ You may 
+\family typewriter
+define
+\family default
+ (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Define:-Define-a"
@@ -101962,7 +102447,11 @@ Each of these entries is linked to a file in the /extract subdirectory,
  used.
  The # Commands # section may contain a measurement command (including ASCO
  parameter #SYMBOL#, see file /extract/unity_gain_frequency).
- It also may contain a .control section (see file /extract/phase_margin_min).
+ It also may contain a 
+\family typewriter
+.control
+\family default
+ section (see file /extract/phase_margin_min).
  During set-up #SYMBOL# is replaced by the file name, a leading 'z', and
  a trailing number according to the above sequence, starting with 0.
 \end_layout
@@ -101977,15 +102466,27 @@ This is the basic circuit description.
  of file amp3.cfg.
  ASCO will replace these parameter placeholders with real values for simulation,
  determined by the optimization algorithm.
- The .control ...
- .endc section is specific to ngspice.
+ The 
+\family typewriter
+.control
+\family default
+ ...
+ 
+\family typewriter
+.endc
+\family default
+ section is specific to ngspice.
  Entries to this section may deliver workarounds of some commands not available
  in ngspice, but used in other simulators.
  You may also define additional measurements, get access to variables and
  vectors, or define some data manipulation.
- In this example the .control section contains an op measurement, required
- later for slew rate calculation, as well as the ac simulation, which has
- to occur before any further data evaluation.
+ In this example the 
+\family typewriter
+.control
+\family default
+ section contains an op measurement, required later for slew rate calculation,
+ as well as the ac simulation, which has to occur before any further data
+ evaluation.
  Data from the op simulation are stored in a plot op1.
  Its name is saved in variable dt.
  The ac measurements sets another plot ac1.
@@ -102022,9 +102523,24 @@ from the console window.
  Several files will be created during checking.
  If you look at <computer-name>.sp: this is the input file for ngspice_c,
  generated by ASCO.
- You will find the additional .measure commands and .control sections.
- The 'quit' command will be added automatically just before the .endc command
- in its own .control section.
+ You will find the additional 
+\family typewriter
+.measure
+\family default
+ commands and 
+\family typewriter
+.control
+\family default
+ sections.
+ The 'quit' command will be added automatically just before the 
+\family typewriter
+.endc
+\family default
+ command in its own 
+\family typewriter
+.control
+\family default
+ section.
  asco-test will display error messages on the console, if the simulation
  or communication with ASCO is not ok.
  The output file <computer-name>.out, generated by ngspice during each simulation
@@ -102034,7 +102550,11 @@ rgin3, zphase_margin4, and zamp3_slew_rate5.
  ASCO is searching for something like 'zdc_gain1 =', and then takes the
  next token as the input value.
  Calling phase_margin twice in amp3.cfg has lead to two measurements in two
- .control sections with different symbols (zphase_margin3, zphase_margin4).
+ 
+\family typewriter
+.control
+\family default
+ sections with different symbols (zphase_margin3, zphase_margin4).
  
 \end_layout
 
@@ -102230,7 +102750,11 @@ delvto=AGAUSS\left(0,\frac{AVT}{\sqrt{2\cdot W\cdot L\cdot m}}\cdot10^{-9},1\rig
 \end_layout
 
 \begin_layout Standard
-The .ALTER command is not available in ngspice.
+The 
+\family typewriter
+.ALTER
+\family default
+ command is not available in ngspice.
  However, a new option in ngspice to the altermod command (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -102240,7 +102764,11 @@ reference "sub:Altermod*:-Change-a"
 
 ) enables the simulation of design corners.
  The #Alter# section in inv.cfg gives details.
- Specific to ngspice, again several .control section are used.
+ Specific to ngspice, again several 
+\family typewriter
+.control
+\family default
+ section are used.
 \end_layout
 
 \begin_layout LyX-Code
@@ -102370,8 +102898,15 @@ are realized as 'measure' commands inside of control sections (see files
  calculation (inversion of sign), using the 'print' command.
  'quit' has been added to this entry because it will become the final control
  section in <computer-name>.sp.
- A disadvantage of 'measure' inside of a .control section is that parameters
- from .param statements may not be used (as is done in example 
+ A disadvantage of 'measure' inside of a 
+\family typewriter
+.control
+\family default
+ section is that parameters from 
+\family typewriter
+.param
+\family default
+ statements may not be used (as is done in example 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Class-E-power-amplifier"
@@ -102422,10 +102957,20 @@ Tutorial #3
  In this example the ASCO post processing is applied in file extract/P_OUT
  (see Chapt.
  7.4 of the ASCO manual.).
- In this example .measure statements are used.
- They allow using parameters from .param statements, because they will be
- located outside of .control sections, but do not allow to do data post processin
-g inside of ngspice.
+ In this example 
+\family typewriter
+.measure
+\family default
+ statements are used.
+ They allow using parameters from 
+\family typewriter
+.param
+\family default
+ statements, because they will be located outside of 
+\family typewriter
+.control
+\family default
+ sections, but do not allow to do data post processing inside of ngspice.
  You may use ASCO post processing instead.
 \end_layout
 
@@ -103938,8 +104483,12 @@ The model statement that provides this information is:
 \end_layout
 
 \begin_layout Standard
-The model statement always begins with the string .model followed by an identifie
-r and the model type (D for diode, NPN for NPN transistors, etc).
+The model statement always begins with the string 
+\family typewriter
+.model
+\family default
+ followed by an identifier and the model type (D for diode, NPN for NPN
+ transistors, etc).
 \end_layout
 
 \begin_layout Standard
@@ -105176,7 +105725,11 @@ Notice the component "aamp".
  The actual code model used is referenced through a user-defined identifier
  at the end of the line - in this case"gain_block".
  The type of code model used and its parameters appear on the associated
- .model card.
+ 
+\family typewriter
+.model
+\family default
+ card.
  In this example, the gain has been specified as -3.9 to approximate the
  gain of the transistor amplifier, and the output offset (out_offset) has
  been set to 7.003 according to the DC bias point information obtained from
@@ -107404,8 +107957,11 @@ Name_Table:
 \end_inset
 
  keyword.
- It defines the code model's C function name, the name used on a .MODEL card,
- and an optional textual description.
+ It defines the code model's C function name, the name used on a 
+\family typewriter
+.MODEL
+\family default
+ card, and an optional textual description.
  The following sections define the valid fields that may be specified in
  the Name Table.
 \end_layout
@@ -107471,7 +108027,11 @@ SPICE Model Name
 
 \begin_layout Standard
 The SPICE model name is a valid SPICE identifier that will be used on SPICE
- .MODEL cards to refer to this code model.
+ 
+\family typewriter
+.MODEL
+\family default
+ cards to refer to this code model.
  It may or may not be the same as the C function name.
  It is introduced by the 
 \begin_inset Quotes eld
@@ -108317,7 +108877,11 @@ Parameter Name
 
 \begin_layout Standard
 A parameter name is a valid SPICE identifier that will be used on SPICE
- .MODEL cards to refer to this parameter.
+ 
+\family typewriter
+.MODEL
+\family default
+ cards to refer to this parameter.
  It is introduced by the 
 \begin_inset Quotes eld
 \end_inset
@@ -108395,8 +108959,11 @@ YES
 \begin_inset Quotes erd
 \end_inset
 
- specify that it is valid for the corresponding SPICE .MODEL card to omit
- a value for this parameter.
+ specify that it is valid for the corresponding SPICE 
+\family typewriter
+.MODEL
+\family default
+ card to omit a value for this parameter.
  If the parameter is omitted, the default value is used.
  If there is no default value, an undefined value is passed to the code
  model, and the PARAM_NULL( ) macro will return a value of 
@@ -108424,8 +108991,11 @@ NO
 \begin_inset Quotes erd
 \end_inset
 
-, then the simulator will flag an error if the SPICE .MODEL card omits a
- value for this parameter.
+, then the simulator will flag an error if the SPICE 
+\family typewriter
+.MODEL
+\family default
+ card omits a value for this parameter.
 \end_layout
 
 \begin_layout Subsubsection
@@ -108442,7 +109012,10 @@ TRUE
 \end_inset
 
  for this parameter, then a default value may be specified.
- This value is supplied for the parameter in the event that the SPICE .MODEL
+ This value is supplied for the parameter in the event that the SPICE 
+\family typewriter
+.MODEL
+\family default
  card does not supply a value for the parameter.
  The default value must be of the correct type.
  The Default Value field is introduced by the 
@@ -111081,14 +111654,18 @@ name[i]
 \bar no
 \noun off
 \color none
-Was the parameter not included on the SPICE .model
-\family default
+Was the parameter not included on the SPICE 
+\family typewriter
 \series default
 \shape default
 \size default
 \emph default
 \bar default
 \noun default
+\color inherit
+.model
+\family default
+\color none
  
 \color inherit
 card ?
@@ -112342,8 +112919,15 @@ cm_analog_auto_partial()
 cm_analog_ramp_factor()
 \series default
  will then return a value from 0.0 to 1.0 that indicates whether or not a
- ramp time value requested in the SPICE analysis deck (with the use of .option
- ramptime=<duration>) has elapsed.
+ ramp time value requested in the SPICE analysis deck (with the use of 
+\family typewriter
+.option
+\family default
+ 
+\family typewriter
+ramptime=
+\family default
+<duration>) has elapsed.
  If the RAMPTIME option is used, then cm_analog_ramp_factor returns a 0.0
  value during the DC operating point solution and a value that is between
  0.0 and 1.0 during the ramp.
@@ -115563,7 +116147,11 @@ ERROR - unable to find definition of model <name>
 \end_layout
 
 \begin_layout Standard
-A .model line for the referenced model was not found.
+A 
+\family typewriter
+.model
+\family default
+ line for the referenced model was not found.
  
 \end_layout
 
@@ -115572,8 +116160,11 @@ ERROR - model: %s - Array parameter expected - No array delimiter found
 \end_layout
 
 \begin_layout Standard
-An array (vector) parameter was expected on the .model card, but enclosing
- [ ] characters were not found to delimit its values.
+An array (vector) parameter was expected on the 
+\family typewriter
+.model
+\family default
+ card, but enclosing [ ] characters were not found to delimit its values.
 \end_layout
 
 \begin_layout LyX-Code
@@ -115581,8 +116172,11 @@ ERROR - model: %s - Unexpected end of model card
 \end_layout
 
 \begin_layout Standard
-The end of the indicated .model line was reached before all required information
- was supplied.
+The end of the indicated 
+\family typewriter
+.model
+\family default
+ line was reached before all required information was supplied.
 \end_layout
 
 \begin_layout LyX-Code
@@ -116281,8 +116875,11 @@ To simulate devices numerically, two types of input must be added to the
 \begin_layout Standard
 The format of a numerical device model description differs from the standard
  approach used for SPICE3 compact models.
- It begins the same way with one line containing the .MODEL keyword followed
- by the name of the model, device type and modeling level.
+ It begins the same way with one line containing the 
+\family typewriter
+.MODEL
+\family default
+ keyword followed by the name of the model, device type and modeling level.
  However, instead of providing a single long list of parameters and their
  values, numerical model parameters are grouped onto 
 \series bold
@@ -116475,8 +117072,11 @@ The model description for a two-dimensional numerical diode might look something
  like what follows.
  This example demonstrates many of the features of the input format described
  above.
- Notice how the .MODEL line and the leading pluses form a border around the
- model description:
+ Notice how the 
+\family typewriter
+.MODEL
+\family default
+ line and the leading pluses form a border around the model description:
 \end_layout
 
 \begin_layout Standard
@@ -137100,7 +137700,11 @@ $ cp config.h config_ming.h
 \begin_layout Standard
 ngspice.exe is o.k.,but make tests does not work (cannot direct console output
  into file).
- Needs to add .save "what" "where.test" to every input (*.cir) file.
+ Needs to add 
+\family typewriter
+.save
+\family default
+ "what" "where.test" to every input (*.cir) file.
  Also all given output files have to be adapted to WINDOWS (CR/LF instead
  of only LF at each line ending) for allowing proper comparison.
 \end_layout
