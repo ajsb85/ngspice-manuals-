@@ -5849,7 +5849,73 @@ The
 'AGAUSS(pippo, 1, 1.67)'
 \family default
 .
+ An assignment cannot be self-referential, something like 
+\family typewriter
+.param pip = 'pip+3'
+\family default
+ will not work.
+\end_layout
+
+\begin_layout Standard
+The current ngspice version does not always need quotes or braces in expressions
+, especially when spaces are used sparingly.
+ However, it is recommended to do so, as the following examples demonstrate.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout LyX-Code
+
+.param a = 123 * 3    b = sqrt(9) ; doesn't work, a <= 123 
+\end_layout
+
+\begin_layout LyX-Code
+
+.param a = '123 * 3'  b = sqrt(9) ; ok.
+\end_layout
+
+\begin_layout LyX-Code
+
+.param c = a + 123   ; won't work
+\end_layout
+
+\begin_layout LyX-Code
+
+.param c = 'a + 123' ; ok.
  
+\end_layout
+
+\begin_layout LyX-Code
+
+.param c = a+123     ; ok.
+ 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -76124,8 +76190,13 @@ reference "cha:Model-and-Device"
 
  for details of which parameters are available.
  The returned value is a vector of length 1.
- This function is also available with the show command, and is available
- with variables for convenience for command scripts.
+ Please note that finding the value of device and device model parameters
+ can also be done with the show command (e.g.
+ 
+\family typewriter
+show v1 : dc
+\family default
+).
  
 \end_layout
 
