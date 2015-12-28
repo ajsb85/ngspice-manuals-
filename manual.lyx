@@ -258,7 +258,7 @@ target "http://ngspice.sourceforge.net/download.html"
 \end_inset
 
 .
- If you are running a specific LINUX distribution, you may check if it provides
+ If you are running a specific Linux distribution, you may check if it provides
  ngspice as part of the package.
  Some are listed 
 \begin_inset CommandInset href
@@ -46576,7 +46576,7 @@ reference "cha:Code-Models-and"
 
 \begin_layout Standard
 To make use of the XSPICE extensions, you need to compile them in.
- LINUX, CYGWIN, MINGW and other users may add the flag 
+ Linux, CYGWIN, MINGW and other users may add the flag 
 \family typewriter
 --enable-xspice
 \family default
@@ -63079,7 +63079,7 @@ target "http://ngspice.sourceforge.net/adms2/adms-svn-ngspice-src.zip"
 \end_layout
 
 \begin_layout Standard
-Under OS LINUX (tested with SUSE 11.2, 64 bit) you may expand the zip file
+Under OS Linux (tested with SUSE 11.2, 64 bit) you may expand the zip file
  and run
 \begin_inset Newline newline
 \end_inset
@@ -63284,7 +63284,7 @@ GSS, Genius
 \end_layout
 
 \begin_layout Standard
-For LINUX users the cooperation of the TCAD software GSS with ngspice might
+For Linux users the cooperation of the TCAD software GSS with ngspice might
  be of interest, see 
 \begin_inset CommandInset href
 LatexCommand href
@@ -70351,7 +70351,7 @@ Ngspice consists of the simulator and a front-end for data analysis and
 \end_layout
 
 \begin_layout Standard
-Ngspice on LINUX (and OSs like Cygwin, BCD, Solaris ...) uses the X Window
+Ngspice on Linux (and OSs like Cygwin, BCD, Solaris ...) uses the X Window
  System for plotting (see Chapt.
  
 \begin_inset CommandInset ref
@@ -70405,7 +70405,7 @@ target "http://sourceforge.net/projects/ngspice/files/"
 \end_inset
 
 .
- The installation for LINUX or MS Windows is described in the file 
+ The installation for Linux or MS Windows is described in the file 
 \series bold
 INSTALL
 \series default
@@ -70435,7 +70435,7 @@ target "http://sourceforge.net/scm/?type=git&group_id=38962"
 
 , also useful for downloading individual files.
  You may however download (or clone) the complete repository including all
- source code trees from the console window (LINUX, CYGWIN or MSYS/MINGW)
+ source code trees from the console window (Linux, CYGWIN or MSYS/MINGW)
  by issuing the command (in a single line)
 \end_layout
 
@@ -71625,7 +71625,7 @@ share
 \backslash
 ngspice
 \backslash
-scripts (Windows) or /usr/local/share/ngspice/scripts (LINUX).
+scripts (Windows) or /usr/local/share/ngspice/scripts (Linux).
  The path may be overridden by setting the environmental variable SPICE_SCRIPTS
  to a path where spinit is located.
  ngspice for Windows will also search for 
@@ -71831,7 +71831,7 @@ If the standard path for the libraries (see standard spinit above or
 \family typewriter
 /usr/local/lib/spice
 \family default
- under CYGWIN and LINUX) is not adequate, you may add for example the ./configure
+ under CYGWIN and Linux) is not adequate, you may add for example the ./configure
  options 
 \family typewriter
 --prefix=/usr --libdir=/usr/lib64 
@@ -71912,7 +71912,7 @@ Ngspice specific variables
 \end_layout
 
 \begin_layout Description
-SPICE_LIB_DIR default: /usr/local/share/ngspice (LINUX, CYGWIN), C:
+SPICE_LIB_DIR default: /usr/local/share/ngspice (Linux, CYGWIN), C:
 \backslash
 Spice
 \backslash
@@ -71922,7 +71922,7 @@ ngspice (Windows)
 \end_layout
 
 \begin_layout Description
-SPICE_EXEC_DIR default: /usr/local/bin (LINUX, CYGWIN), C:
+SPICE_EXEC_DIR default: /usr/local/bin (Linux, CYGWIN), C:
 \backslash
 Spice
 \backslash
@@ -71938,7 +71938,7 @@ Where to send bug reports on ngspice.
 \end_layout
 
 \begin_layout Description
-SPICE_EDITOR default: vi (LINUX, CYGWIN), notepad.exe (MINGW, Visual Studio)
+SPICE_EDITOR default: vi (Linux, CYGWIN), notepad.exe (MINGW, Visual Studio)
  
 \begin_inset Newline newline
 \end_inset
@@ -72099,7 +72099,7 @@ Simulation time
 Simulating large circuits may take an considerable amount of CPU time.
  If this is of importance, you should compile ngspice with the flags for
  optimum speed, set during configuring ngspice compilation.
- Under LINUX, MINGW, and CYGWIN you should select the following option to
+ Under Linux, MINGW, and CYGWIN you should select the following option to
  disable the debug mode, which slows down ngspice:
 \end_layout
 
@@ -72304,7 +72304,7 @@ The time-measuring function
 \family typewriter
 getrusage()
 \family default
- used with LINUX or Cygwin to determine the CPU time usage (with the 
+ used with Linux or Cygwin to determine the CPU time usage (with the 
 \family typewriter
 rusage
 \family default
@@ -72324,7 +72324,7 @@ Some results
 \begin_layout Standard
 Some results on an inverter chain with 627 CMOS inverters, running for 200ns,
  compiled with Visual Studio professional 2008 on Windows 7 (full optimization)
- or gcc 4.4, SUSE LINUX 11.2, -O2, on a i7 860 machine with four real cores
+ or gcc 4.4, SUSE Linux 11.2, -O2, on a i7 860 machine with four real cores
  (and 4 virtuals using hyperthreading) are shown in table 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -72426,7 +72426,7 @@ Windows
 \begin_layout Plain Layout
 
 \family typewriter
-LINUX
+Linux
 \end_layout
 
 \end_inset
@@ -72724,7 +72724,7 @@ BSIM4 versions 4.6.5
 \begin_layout Standard
 Under 
 \series bold
-LINUX
+Linux
 \series default
  you may run
 \end_layout
@@ -73152,7 +73152,7 @@ The number
 \family typewriter
 ctrl Z
 \family default
- is not usable here in LINUX, a patch to install 
+ is not usable here in Linux, a patch to install 
 \family typewriter
 ctrl D
 \family default
@@ -73168,7 +73168,7 @@ Ngspice control via input, output fifos
 \end_layout
 
 \begin_layout Standard
-The following bash script (under LINUX)
+The following bash script (under Linux)
 \end_layout
 
 \begin_layout Standard
@@ -76342,7 +76342,7 @@ external
 \begin_inset Quotes erd
 \end_inset
 
- I/O-redirection offered by the usual shells (LINUX, MSYS etc.), see 
+ I/O-redirection offered by the usual shells (Linux, MSYS etc.), see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Shell:-Call-the"
@@ -79846,7 +79846,7 @@ file.data
 file.eps
 \family default
  containing a postscript hard-copy of the plot.
- On LINUX gnuplot is called via xterm, which offers a gnuplot console to
+ On Linux gnuplot is called via xterm, which offers a gnuplot console to
  manipulate the data.
  On Windows a plot window is opened, the gnuplot command console window
  is available at a mouse click.
@@ -85923,7 +85923,7 @@ ngspice 2 ->
 \end_layout
 
 \begin_layout Standard
-This command has been tested under Windows OS and LINUX.
+This command has been tested under Windows OS and Linux.
  It may not be available in your operating system environment.
 \end_layout
 
@@ -88889,7 +88889,7 @@ xbrushwidth Linewidth for grid, border and graph.
 \end_layout
 
 \begin_layout Description
-xfont Set the font for the graphics plot in X11 (LINUX, Cygwin, etc.).
+xfont Set the font for the graphics plot in X11 (Linux, Cygwin, etc.).
  Input format has still to be checked.
 \end_layout
 
@@ -91808,7 +91808,7 @@ name "sec:LINUX"
 
 \end_inset
 
-LINUX
+Linux
 \end_layout
 
 \begin_layout Standard
@@ -91843,7 +91843,7 @@ CygWin
 \end_layout
 
 \begin_layout Standard
-The CygWin interface is similar to the LINUX interface (
+The CygWin interface is similar to the Linux interface (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:LINUX"
@@ -92200,7 +92200,7 @@ Gnuplot
 \end_layout
 
 \begin_layout Standard
-Install Gnuplot (on LINUX available from the distribution, on Windows available
+Install Gnuplot (on Linux available from the distribution, on Windows available
  
 \begin_inset CommandInset href
 LatexCommand href
@@ -92262,7 +92262,7 @@ KJWaves was written to be a cross-platform SPICE tool in pure Java.
  It aids in viewing, modifying, and simulating SPICE CIRCUIT files.
  Output from SPICE3 (ngspice) can be read and displayed.
  Resulting graphs may be printed and saved.
- The Java executable will run under LINUX and Windows (and maybe other OSs).
+ The Java executable will run under Linux and Windows (and maybe other OSs).
  The development site is available at 
 \begin_inset CommandInset href
 LatexCommand href
@@ -92301,7 +92301,7 @@ XCircuit
 \end_layout
 
 \begin_layout Standard
-CYGWIN and especially LINUX users may find 
+CYGWIN and especially Linux users may find 
 \begin_inset CommandInset href
 LatexCommand href
 name "XCircuit"
@@ -92334,7 +92334,7 @@ target "http://www.gpleda.org/"
 \end_inset
 
  is developing a full GPL‘d suite and toolkit of Electronic Design Automation
- tools for use with a LINUX.
+ tools for use with a Linux.
  Ngspice may be integrated into the development flow.
  Two web sites offer tutorials using gschem and gnetlist with ngspice: 
 \end_layout
@@ -92518,7 +92518,7 @@ reference "sub:Install-from-Git"
 \end_layout
 
 \begin_layout Subsection
-LINUX, MINGW, CYGWIN
+Linux, MINGW, CYGWIN
 \end_layout
 
 \begin_layout Standard
@@ -92651,7 +92651,7 @@ Loading at runtime
 \end_layout
 
 \begin_layout Standard
-dlopen (LINUX) or LoadLibrary (MS Windows) will load libngspice.so or ngspice.dll
+dlopen (Linux) or LoadLibrary (MS Windows) will load libngspice.so or ngspice.dll
  into the address space of the caller at runtime.
  The functions return a handle that may be used to acquire the pointers
  to the functions exported by libngspice.so.
@@ -94544,7 +94544,7 @@ target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice-sh_bin_win32.7
 \end_layout
 
 \begin_layout Standard
-Two console applications, compilable with LINUX, CYGWIN, MINGW or MS Visual
+Two console applications, compilable with Linux, CYGWIN, MINGW or MS Visual
  Studio, are available 
 \begin_inset CommandInset href
 LatexCommand href
@@ -97346,7 +97346,7 @@ Compiling
 \end_layout
 
 \begin_layout Subsection
-LINUX
+Linux
 \end_layout
 
 \begin_layout Standard
@@ -101546,7 +101546,7 @@ target "http://ngspice.sourceforge.net/optimizers/asco-dist.7z"
 
  (7z archive format).
  Included are executable files (asco, asco-mpi, ngspice-c for MS Windows).
- The source code should also compile and function under LINUX (not yet tested).
+ The source code should also compile and function under Linux (not yet tested).
  
 \end_layout
 
@@ -104436,7 +104436,7 @@ reference "sub:Compilation-using-an"
 
 \end_inset
 
- (for LINUX users), or Chapt.
+ (for Linux users), or Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -104861,8 +104861,8 @@ Throughout these examples, we assume that ngspice with XSPICE option has
 \end_layout
 
 \begin_layout Standard
-The examples also assume that you are running under LINUX and will use standard
- LINUX commands such as 
+The examples also assume that you are running under Linux and will use standard
+ Linux commands such as 
 \begin_inset Quotes eld
 \end_inset
 
@@ -106305,7 +106305,7 @@ So we make use of the existing XSPICE infrastructure provided with ngspice
  to create new code models.
  With an 'intelligent' copy and paste, and the many available code models
  serving as a guide you will be quickly able to create your own models.
- You have to have a compiler (gcc) available under LINUX, MS Windows (Cygwin,
+ You have to have a compiler (gcc) available under Linux, MS Windows (Cygwin,
  MINGW), maybe also for other OSs, including supporting software (Flex,
  Bison, and the autotools if you start from Git sources).
  The compilation procedures for ngspice are described in detail in Chapt.
@@ -106351,7 +106351,7 @@ These new code models are handled by ngspice in a manner analogous to its
  3) compile them into a shared lib, and 4) load them into the ngspice simulator
  upon runtime.
  All code models finally reside in dynamically linkable shared libraries
- (*.cm), which in fact are .so files under LINUX or dlls under MS Windows.
+ (*.cm), which in fact are .so files under Linux or dlls under MS Windows.
  Currently we have 5 of them (analog.cm, digital.cm, spice2poly.cm, xtradev.cm,
  xtraevt.cm).
  Upon start up of ngspice they are dynamically loaded into the simulator
@@ -106910,7 +106910,7 @@ reference "sub:Compilation-using-an"
  This procedure will install the code model libraries into a directory <prefix>/
 lib/spice/, e.g.
  C:/Spice/lib/spice/ for standard Windows install or /usr/local/lib/spice/
- for LINUX.
+ for Linux.
 \end_layout
 
 \begin_layout Standard
@@ -106968,7 +106968,7 @@ codemodel C:/Spice/lib/spice/new_lib.cm
 \end_layout
 
 \begin_layout Standard
-(OS MS Windows) or the appropriate LINUX equivalent.
+(OS MS Windows) or the appropriate Linux equivalent.
  Upon starting ngspice, the new library will be loaded and you have access
  to the new code model(s).
  The 
@@ -117271,7 +117271,7 @@ DESCRIPTION
 Annotations can be added to a device definition using the comment card.
  All text on a comment card is ignored.
  Several popular commenting characters are also supported as aliases: '*'
- from SPICE, '$' from PISCES, and '#' from LINUX shell scripts.
+ from SPICE, '$' from PISCES, and '#' from Linux shell scripts.
  
 \end_layout
 
@@ -117315,7 +117315,7 @@ $ CIDER and PISCES would ignore this , but SPICE wouldn't
 
 \begin_layout Plain Layout
 
-# CIDER and LINUX Shell scripts would ignore this input line
+# CIDER and Linux Shell scripts would ignore this input line
 \end_layout
 
 \end_inset
@@ -134114,7 +134114,7 @@ name "sec:Ngspice-Installation-under"
 
 \end_inset
 
-Ngspice Installation under LINUX (and other 'UNIXes')
+Ngspice Installation under Linux (and other 'UNIXes')
 \end_layout
 
 \begin_layout Subsection
@@ -134148,7 +134148,7 @@ X11
 
 \begin_layout Standard
 The X11 headers and libraries are typically available in an X11 development
- package from your LINUX distribution.
+ package from your Linux distribution.
 \end_layout
 
 \begin_layout Standard
@@ -134802,7 +134802,7 @@ reference "sub:Gnuplot:-Graphics-output"
 --with-ngshared
 \family default
 \series default
- This option will create a shared library (*.so in LINUX) or dynamic link
+ This option will create a shared library (*.so in Linux) or dynamic link
  library (*.dll) instead of plain ngspice.
 \end_layout
 
