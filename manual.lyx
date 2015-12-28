@@ -6319,19 +6319,6 @@ params:
  
 \end_layout
 
-\begin_layout Standard
-
-\series bold
-A word of caution:
-\series default
- Ngspice allows to define circuits with nested subcircuits.
- Currently it is not possible however to issue .param statements inside of
- a .subckt ...
- .ends section, when there are additional, nested .subckt ...
- .ends in the same section.
- This is a bug that will be removed ASAP.
-\end_layout
-
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
