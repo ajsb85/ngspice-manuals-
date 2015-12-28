@@ -74670,6 +74670,97 @@ reference "sec:Variables"
  options for outputting the data (graphically or into output files).
 \end_layout
 
+\begin_layout Standard
+Historical note: The final releases of Berkeley Spice introduced a command
+ shell and scripting possibilities.
+ The former releases were not interactive.
+ The choice for the scripting language was an early version of "csh", the
+ C-shell, which was 
+\emph on
+en vogue
+\emph default
+ back then as an improvement over the ubiquitous Bourne Shell.
+ Berkeley Spice incorporated a modified csh source code that, instead of
+ invoking the unix "exec" system call, executed internal spice C subroutines.
+ Apart from bug fixes, this is still how ngspice works.
+\end_layout
+
+\begin_layout Standard
+The csh-like scripting language is active in 
+\family typewriter
+.control
+\family default
+ sections.
+ It works on "strings", and does string substitution of "environment" variables.
+ You see the csh at work in ngspice with 
+\family typewriter
+set foo = "bar"; set baz = "bar$foo"
+\family default
+, and in 
+\family typewriter
+if
+\family default
+, 
+\family typewriter
+repeat
+\family default
+, 
+\family typewriter
+for
+\family default
+, ...
+ constructs.
+ However, ngspice processes mainly numerical data, and support for this
+ was not available in the c-sh implementation.
+ Therefore, Berkeley implemented an additional type of variables, with different
+ syntax, to access double and complex double vectors (possibly of length
+ 1).
+ This new variable type is modified with 
+\family typewriter
+let
+\family default
+, and can be used without special syntax in places where a numerical expression
+ is expected: 
+\family typewriter
+let bar = 4 * 5; let zoo = bar * 4
+\family default
+ works.
+ Unfortunately, occasionally one has to cross the boundary between the numeric
+ and the string domain.
+ For this purpose the 
+\family typewriter
+$&
+\family default
+ construct is available -- it queries a variable in the numerical 
+\family typewriter
+let
+\family default
+ domain, and expands it to a c-sh string denoting the value.
+ This lets you do do something like 
+\family typewriter
+set another = "this is $&bar"
+\family default
+.
+ It is important to remember that 
+\family typewriter
+set
+\family default
+ can only operate on (c-sh) strings, and that 
+\family typewriter
+let
+\family default
+ operates only on numeric data.
+ Convert from numeric to string with 
+\family typewriter
+$&
+\family default
+, and from string to numeric with 
+\family typewriter
+$
+\family default
+.
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
