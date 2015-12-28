@@ -6020,30 +6020,14 @@ status open
 \series default
  is either a spice number or a brace expression.
  Inside the 
-\begin_inset Quotes eld
-\end_inset
-
-
 \family typewriter
 .subckt
 \family default
-
-\begin_inset Quotes erd
-\end_inset
-
  ...
  
-\begin_inset Quotes eld
-\end_inset
-
-
 \family typewriter
 .ends
 \family default
-
-\begin_inset Quotes erd
-\end_inset
-
  context, each formal parameter may be used like any identifier that was
  defined on a .param control line.
  The 
@@ -6295,43 +6279,19 @@ All subcircuit and model names are considered global and must be unique.
 .param
 \family default
  symbols that are defined outside of any 
-\begin_inset Quotes eld
-\end_inset
-
-
 \family typewriter
 .subckt
 \family default
-
-\begin_inset Quotes erd
-\end_inset
-
  ...
  
-\begin_inset Quotes eld
-\end_inset
-
-
 \family typewriter
 .ends
 \family default
-
-\begin_inset Quotes erd
-\end_inset
-
  section are global.
  Inside such a section, the pertaining 
-\begin_inset Quotes eld
-\end_inset
-
-
 \family typewriter
 params:
 \family default
-
-\begin_inset Quotes erd
-\end_inset
-
  symbols and any 
 \family typewriter
 .param
@@ -41203,17 +41163,9 @@ badmos3
 
  may be set to use the old implementation (see the section on simulation
  variables and the 
-\begin_inset Quotes eld
-\end_inset
-
-
 \family typewriter
 .options
 \family default
-
-\begin_inset Quotes erd
-\end_inset
-
  line).
  Ngspice level 3 implementation takes into account length and width mask
  adjustments (
@@ -43730,17 +43682,9 @@ process
 ngproc2mod
 \family default
  provided with ngspice converts this file into a sequence of BSIM1 
-\begin_inset Quotes erd
-\end_inset
-
-
 \family typewriter
 .model
 \family default
-
-\begin_inset Quotes erd
-\end_inset
-
  lines suitable for inclusion in an ngspice input file.
  
 \end_layout
@@ -63659,17 +63603,9 @@ reference "sub:Option*:"
 \end_inset
 
 ) or via the 
-\begin_inset Quotes eld
-\end_inset
-
-
 \family typewriter
 .options
 \family default
-
-\begin_inset Quotes erd
-\end_inset
-
  line:
 \end_layout
 
@@ -88323,17 +88259,9 @@ set
 
  command in ngspice also affects the behavior of the simulator via the options
  previously described under the section on 
-\begin_inset Quotes eld
-\end_inset
-
-
 \family typewriter
 .OPTIONS
 \family default
-
-\begin_inset Quotes erd
-\end_inset
-
  (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -94165,15 +94093,7 @@ ngSpice_Command("circbyline .end");
 
 \begin_layout Standard
 The first line is a title line, which will be ignored during circuit parsing.
- As soon as the line 
-\begin_inset Quotes eld
-\end_inset
-
-.end
-\begin_inset Quotes erd
-\end_inset
-
- has been sent to ngspice, circuit parsing commences.
+ As soon as the line .end has been sent to ngspice, circuit parsing commences.
 \end_layout
 
 \begin_layout Subsubsection
@@ -104018,16 +103938,8 @@ The model statement that provides this information is:
 \end_layout
 
 \begin_layout Standard
-The model statement always begins with the string 
-\begin_inset Quotes eld
-\end_inset
-
-.model
-\begin_inset Quotes erd
-\end_inset
-
- followed by an identifier and the model type (D for diode, NPN for NPN
- transistors, etc).
+The model statement always begins with the string .model followed by an identifie
+r and the model type (D for diode, NPN for NPN transistors, etc).
 \end_layout
 
 \begin_layout Standard
