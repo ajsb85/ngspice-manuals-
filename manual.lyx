@@ -195,7 +195,7 @@ To Do
 \end_layout
 
 \begin_layout Enumerate
-Review of chapt.
+Review of Chapt.
  1.3
 \end_layout
 
@@ -361,7 +361,7 @@ In writing this text I followed the cut of spice3f5 manual, both in the
 Ngspice is an open source software, users can download the source code,
  compile, and run it.
  This manual has an entire chapter describing program compilation and available
- options to help users in building ngspice (see chapt.
+ options to help users in building ngspice (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -787,7 +787,7 @@ Ngspice is a general-purpose circuit simulation program for nonlinear and
 \end_layout
 
 \begin_layout Standard
-Some introductory remarks on how to use ngspice may be found in chapter
+Some introductory remarks on how to use ngspice may be found in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -4806,7 +4806,8 @@ Parameter values are defined by appending the parameter name followed by
  given below for each model type.
  Models are listed in the section on each device along with the description
  of device element lines.
- Model parameters and their default values are given in chapter 
+ Model parameters and their default values are given in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Model-and-Device"
@@ -5089,7 +5090,8 @@ The instance card, when placed in an ngspice deck, will cause subcircuit
 \begin_layout Standard
 There is no limit on the size or complexity of subcircuits, and subcircuits
  may contain other subcircuits.
- An example of subcircuit usage is given in chapter 
+ An example of subcircuit usage is given in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:MOS-Four-Bit"
@@ -5641,7 +5643,7 @@ reference "sec:User-defined-configuration"
 \family typewriter
 filename
 \family default
- is simply included as described in chapt.
+ is simply included as described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -5858,7 +5860,7 @@ These are allowed in
 \family default
  lines and in device lines.
  A spice number is a floating point number with an optional scaling suffix,
- immediately glued to the numeric tokens (see chapt.
+ immediately glued to the numeric tokens (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8115,7 +8117,7 @@ reference "sec:Expressions,-Functions,-and"
 \end_inset
 
 ).
- Please see chapt.
+ Please see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8367,7 +8369,7 @@ const
 , having length one and real values.
  These vectors are generated during circuit parsing and thus cannot be changed
  later (same as with ordinary parameters).
- They may be used in ngspice scripts and .control sections (see chapt.
+ They may be used in ngspice scripts and .control sections (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8509,7 +8511,7 @@ A simple .IF-.ELSE block allows condition-controlling of the netlist.
 \family typewriter
 boolean expression
 \family default
- is any expression according to chapt.
+ is any expression according to Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8771,7 +8773,7 @@ Parameters
 \end_layout
 
 \begin_layout Standard
-Parameters (chapt.
+Parameters (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8787,7 +8789,7 @@ reference "sub:.param-line"
 \family typewriter
  .func
 \family default
- statement (chapt.
+ statement (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8803,7 +8805,7 @@ before
  circuit.
  Therefore these statements may not contain any simulation output (voltage
  or current vectors), because it is simply not yet available.
- The syntax is described in chapt.
+ The syntax is described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8823,7 +8825,7 @@ Nonlinear sources
 \end_layout
 
 \begin_layout Standard
-During the simulation, the B source (chapt.
+During the simulation, the B source (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8843,7 +8845,7 @@ during
  the simulation.
  Therefore the sources are powerful tools to define non-linear behavior,
  you may even create new 'devices' by yourself.
- Unfortunately the expression syntax (see chapt.
+ Unfortunately the expression syntax (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8867,7 +8869,7 @@ Control commands, Command scripts
 \end_layout
 
 \begin_layout Standard
-Commands, as described in detail in chapt.
+Commands, as described in detail in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8881,7 +8883,7 @@ reference "sec:Commands"
  .endc
 \family default
  lines.
- The scripts may contain expressions (see chapt.
+ The scripts may contain expressions (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8921,7 +8923,7 @@ reference "sec:.csparam"
 \end_inset
 
 ).
- Again the expression syntax (see chapt.
+ Again the expression syntax (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -8988,7 +8990,7 @@ alter
 \family typewriter
 altermod
 \family default
- statements (see chapt.
+ statements (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -9001,7 +9003,7 @@ reference "sub:Alter*:-Change-a"
 
 \begin_layout Standard
 Expressions and scripting are powerful tools within ngspice, and we will
- enhance the examples given in chapt.
+ enhance the examples given in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -9304,7 +9306,7 @@ The
 \family typewriter
 .NODESET
 \family default
- control line (see chapt.
+ control line (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -9339,7 +9341,7 @@ initial conditions
 \family typewriter
 .IC
 \family default
- control line (chapt.
+ control line (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -9351,7 +9353,7 @@ reference "sub:.IC:-Set-Initial"
 \family typewriter
 .TRAN
 \family default
- control line (chapt.
+ control line (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -11269,7 +11271,8 @@ Expression
 \series default
  may be an equation or an expression containing node voltages or branch
  currents (in the form of i(vm)) and any other terms as given for the B
- source and described in chapter 
+ source and described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:B-source-(ASRC)"
@@ -12757,7 +12760,8 @@ Expression
 \series default
  may be an equation or an expression containing node voltages or branch
  currents (in the form of i(vm)) and any other terms as given for the B
- source and described in chapter 
+ source and described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:B-source-(ASRC)"
@@ -13995,7 +13999,8 @@ Expression
 \series default
  may be an equation or an expression containing node voltages or branch
  currents (in the form of i(vm)) and any other terms as given for the B
- source and described in chapter 
+ source and described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:B-source-(ASRC)"
@@ -17636,7 +17641,8 @@ IALL 10 0 DC 0 trnoise(1m 1u 1.0 0.1m 15m 22u 50u) $ white, 1/f, RTS
 \begin_layout Standard
 Transient noise is an experimental feature allowing (low frequency) transient
  noise injection and analysis.
- See chapter 
+ See Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Transient-noise-analysis"
@@ -18025,7 +18031,7 @@ alter @vrts[trnoise] = [ 0 0 0 0 0 0 0] $ no noise
 \end_layout
 
 \begin_layout Standard
-See chapt.
+See Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -18616,7 +18622,8 @@ Iex i1 i2 dc 0 external <m = xx>
 \begin_layout Standard
 Voltages or currents may be set from the calling process, if ngspice is
  compiled as a shared library and loaded by the process.
- See chapt 
+ See Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Callback-functions-1"
@@ -18776,7 +18783,8 @@ where
  are constants representing transconductance, voltage gain, current gain,
  and transresistance, respectively.
  Non-linear dependent sources for voltages or currents (B, E, G) are described
- in chapter 
+ in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Non-linear-Dependent-Sources"
@@ -19253,7 +19261,8 @@ reference "cap:Dependent-Polynomial-Sources"
 \end_inset
 
 .
- For details on its usage please see chapter 
+ For details on its usage please see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:POLY"
@@ -19536,7 +19545,7 @@ Non-linear Dependent Sources (Behavioral Sources)
 \end_layout
 
 \begin_layout Standard
-The non-linear dependent sources B ( see chapt.
+The non-linear dependent sources B ( see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -20439,7 +20448,7 @@ The B source syntax may also be used in output lines like
 \family typewriter
 .plot
 \family default
- as algebraic expressions for output (see chapt.
+ as algebraic expressions for output (see Chapt.
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:par('expression'):-Algebraic-expressions"
@@ -20908,7 +20917,8 @@ Expression
 \series default
  may be an equation or an expression containing node voltages or branch
  currents (in the form of i(vm)) and any other terms as given for the B
- source and described in chapter 
+ source and described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:B-source-(ASRC)"
@@ -21022,7 +21032,8 @@ Expression
 \series default
  may be an equation or an expression containing node voltages or branch
  currents (in the form of i(vm)) and any other terms as given for the B
- source and described in chapter 
+ source and described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:B-source-(ASRC)"
@@ -21287,7 +21298,7 @@ Currently ngspice does not offer a direct E-Source element with the LAPLACE
 \series bold
 s_xfer
 \series default
- (see chapt.
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -21591,7 +21602,8 @@ Expression
 \series default
  may be an equation or an expression containing node voltages or branch
  currents (in the form of i(vm)) and any other terms as given for the B
- source and described in chapter 
+ source and described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:B-source-(ASRC)"
@@ -21701,7 +21713,7 @@ TABLE
 
 \begin_layout Standard
 A data entry by a tabulated listing is available with syntax similar to
- the E-Source (see chapt.
+ the E-Source (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -21800,7 +21812,7 @@ POLY
 \end_layout
 
 \begin_layout Standard
-see E-Source at chapt.
+see E-Source at Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -21816,7 +21828,7 @@ LAPLACE
 \end_layout
 
 \begin_layout Standard
-See E-Source, chapt.
+See E-Source, Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -22427,7 +22439,7 @@ Note that this element models only one propagating mode.
  If all four nodes are distinct in the actual circuit, then two modes may
  be excited.
  To simulate such a situation, two transmission-line elements are required.
- (see the example in chapt.
+ (see the example in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -46551,7 +46563,8 @@ Ngspice implements XSPICE extensions for behavioral and mixed-mode (analog
 \begin_layout Standard
 This chapter describes the predefined models available in ngspice, stemming
  from the original XSPICE simulator.
- The instructions for writing new code models are given in chapter 
+ The instructions for writing new code models are given in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Code-Models-and"
@@ -46573,7 +46586,8 @@ To make use of the XSPICE extensions, you need to compile them in.
 \family default
  command and then recompile.
  The prebuilt ngspice for Windows distribution has XSPICE already enabled.
- For detailed compiling instructions see chapter 
+ For detailed compiling instructions see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Ngspice-Installation-under"
@@ -63170,7 +63184,7 @@ Cider
 
 \begin_layout Standard
 Ngspice implements mixed-level simulation through the merging of its code
- with CIDER (details see chapt.
+ with CIDER (details see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -63331,7 +63345,7 @@ ngspice -b -r rawfile.raw circuitfile.cir
 \end_layout
 
 \begin_layout Standard
-or when the default input source is redirected from a file (see also chapt.
+or when the default input source is redirected from a file (see also Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -63418,7 +63432,8 @@ reference "sec:Batch-Output"
 \end_inset
 
 ) may be used to record the value of internal device variables (see Appendix,
- chapter 
+ Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Model-and-Device"
@@ -63450,7 +63465,8 @@ line-printer
 \family typewriter
 .four
 \family default
- control lines, described in chapter 
+ control lines, described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Batch-Output"
@@ -63462,7 +63478,7 @@ reference "sec:Batch-Output"
 \end_layout
 
 \begin_layout Standard
-If ngspice is started in interactive mode (see chapt.
+If ngspice is started in interactive mode (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -63529,7 +63545,7 @@ option
 \begin_inset Quotes erd
 \end_inset
 
- command (described in chapt.
+ command (described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -63627,7 +63643,7 @@ option
 \begin_inset Quotes erd
 \end_inset
 
- command (see chapt.
+ command (see Chapt.
  ) are also passed on as if specified on a 
 \family typewriter
 .options
@@ -64265,7 +64281,7 @@ spinit
 option
 \family default
 \series default
- command (see chapt.
+ command (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -64804,7 +64820,8 @@ In this ac (or 'small signal') analysis all non-linear devices are linearized
  given by the ac value (Vin equals to 1 in the example above).
  The resulting node voltages (and branch currents) are complex vectors.
  Therefore you have to be careful using the plot command.
- Especially you may use the variants of vxx(node) described in chapter 
+ Especially you may use the variants of vxx(node) described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.PRINT-Lines"
@@ -66617,7 +66634,8 @@ The selection of the delta time step (NT) is worth discussing.
  limit of your circuit.
  A thorough analysis is still needed to clarify the appropriate factor!
  The transient method is probably most suited for circuits including switches,
- which are not amenable to the small signal .NOISE analysis (chapter 
+ which are not amenable to the small signal .NOISE analysis (Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.NOISE:-Noise-Analysis"
@@ -67167,7 +67185,7 @@ The
 \series bold
 meas
 \series default
- command, see chapt.
+ command, see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -68348,7 +68366,7 @@ will evaluate the given expression fval + 7 and return the value 12.
 \end_layout
 
 \begin_layout Standard
-'Expression' is evaluated according to the rules given in chapt.
+'Expression' is evaluated according to the rules given in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -68422,7 +68440,7 @@ reference "sub:par('expression'):-Algebraic-expressions"
  Every out_variable may be replaced by par('expression') within the general
  forms 1-9 described above.
  Internally par('expression') will be substituted by a vector according
- to the rules of the B source (chapt.
+ to the rules of the B source (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -69144,7 +69162,7 @@ If no .SAVE line is given, then the default set of vectors is saved (node
  voltages and voltage source branch currents).
  If .SAVE lines are given, only those vectors specified are saved.
  For more discussion on internal device data, e.g.
- @m1[id], see Appendix, chapt.
+ @m1[id], see Appendix, Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -69167,7 +69185,8 @@ is given, and you store the data in a rawfile, only the original data v(out)
  are stored.
  The request for storing the magnitude is ignored, because this may be added
  later during rawfile data evaluation with ngnutmeg or ngspice.
- See also the section on the interactive command interpreter (chapter 
+ See also the section on the interactive command interpreter (Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Commands"
@@ -69858,7 +69877,7 @@ status open
 \end_layout
 
 \begin_layout Standard
-Same as .SAVE (see chapt.
+Same as .SAVE (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -69974,7 +69993,8 @@ par('expression')
 \family default
 \series default
 , where expression is any expression as has already been defined for the
- B source (see chapter 
+ B source (see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:B-source-(ASRC)"
@@ -70287,7 +70307,8 @@ to your input file information read during circuit parsing.
 \end_layout
 
 \begin_layout Standard
-You will find information of the nomenclature in chapter 
+You will find information of the nomenclature in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Model-and-Device"
@@ -70331,7 +70352,8 @@ Ngspice consists of the simulator and a front-end for data analysis and
 
 \begin_layout Standard
 Ngspice on LINUX (and OSs like Cygwin, BCD, Solaris ...) uses the X Window
- System for plotting (see chapter 
+ System for plotting (see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:LINUX"
@@ -70349,7 +70371,8 @@ reference "sec:LINUX"
 
 \begin_layout Standard
 The MS Windows versions of ngspice and ngnutmeg will have a native graphics
- interface (see chapter 
+ interface (see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:MS-Windows"
@@ -70387,7 +70410,8 @@ target "http://sourceforge.net/projects/ngspice/files/"
 INSTALL
 \series default
  to be found in the top level directory.
- You may also have a look at chapter 
+ You may also have a look at Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Compilation-notes"
@@ -70428,7 +70452,8 @@ You need to have Git installed, which is available for all three OSs.
 \series bold
 INSTALL
 \series default
- (or chapter 
+ (or Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Compilation-notes"
@@ -71095,7 +71120,8 @@ Batch mode
 
 \begin_layout Standard
 Let's take as an example the Four-Bit binary adder MOS circuit shown in
- chapter 
+ Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:MOS-Four-Bit"
@@ -71120,7 +71146,7 @@ ngspice -b -r adder.raw -o adder.log adder-mos.cir
 ngspice will start, simulate according to the .tran command and store the
  output data in a rawfile adder.raw.
  Comments, warnings and infos go to log file adder.log.
- Commands for batch mode operation are described in chapt.
+ Commands for batch mode operation are described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -71211,7 +71237,7 @@ ngspice adder-mos.cir
 
 \begin_layout Standard
 ngspice will start, load the circuit file, parse the circuit (same circuit
- file as above, containing only dot commands (see chapt.
+ file as above, containing only dot commands (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -71227,7 +71253,8 @@ reference "chap:Analyses-and-Output"
 \family default
  command.
  Following completion of the simulation you may analyze the data by any
- of the commands given in chapter 
+ of the commands given in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Commands"
@@ -71337,7 +71364,8 @@ rusage all
 \end_layout
 
 \begin_layout Standard
-Any suitable command listed in chapter 
+Any suitable command listed in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Commands"
@@ -71345,7 +71373,8 @@ reference "sec:Commands"
 \end_inset
 
  may be added to the control section, as well as control structures described
- in chapter 
+ in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Control-Structures"
@@ -72097,7 +72126,8 @@ release
 \end_layout
 
 \begin_layout Standard
-If you have selected XSPICE (see chapters 
+If you have selected XSPICE (see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Behavioral-Modeling"
@@ -72891,7 +72921,7 @@ cat input.cir|ngspice -s|less
 
 \begin_layout Standard
 Under MS Windows you will need to compile ngspice as a console application
- (see chapt.
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -73547,7 +73577,7 @@ spinit
 .lib <lib_filename>
 \family default
  statement that is not compatible to the more comfortable library handling
- described in chapt.
+ described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -73592,7 +73622,7 @@ E Source with LAPLACE
 \end_layout
 
 \begin_layout Standard
-see chapt.
+see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -73692,7 +73722,7 @@ reference "sub:Compatibility-mode"
 
 \begin_layout Standard
 Repeated analysis in ngspice if offered by a short script inside of a .control
- section (see chapt.
+ section (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -74044,7 +74074,7 @@ Introduction
 
 \begin_layout Standard
 The simulation flow in ngspice (input, simulation, output) may be controlled
- by dot commands (see chapt.
+ by dot commands (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -75654,7 +75684,7 @@ Vector names in ngspice may look like
 \family default
 , where dname is either the name of a device instance or of a device model.
  The vector contains the value of the parameter of the device or model.
- See Appendix, chapt.
+ See Appendix, Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -76293,7 +76323,7 @@ reference "sec:Commands"
 \end_inset
 
 .
- Within a command sequence Input/output redirection is available (see chapt.
+ Within a command sequence Input/output redirection is available (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -76416,7 +76446,8 @@ Add-on to circuit file
 
 \begin_layout Standard
 The problably most common way to invoke the commands described in the following
- chapter 
+ Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Commands"
@@ -76590,7 +76621,8 @@ ac ( DEC | OCT | LIN ) N Fstart Fstop
 \end_layout
 
 \begin_layout Standard
-Do an small signal ac analysis (see also chapter 
+Do an small signal ac analysis (see also Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.AC:-Small-Signal-AC"
@@ -76804,7 +76836,8 @@ plot 180/PI*phase(v(2)) $ phase in deg
 
 \begin_layout Standard
 In addition to the plot examples given above you may use the variants of
- vxx(node) described in chapter 
+ vxx(node) described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.PRINT-Lines"
@@ -77137,7 +77170,7 @@ alter @Vi[pwl] = [ 0 1.2 $newperiod 0 ] ; variable
 
 \begin_layout Standard
 You may change a parameter of a device residing in a subcircuit, e.g.
- of MOS transistor msub1 in subcircuit xm1 (see also chapt.
+ of MOS transistor msub1 in subcircuit xm1 (see also Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -78100,7 +78133,7 @@ Load a XSPICE code model shared library file (e.g.
  analog.cm ...).
  Only available if ngspice is compiled with the XSPICE option (--enable-xspice)
  or with the Windows executable distributed since ngspice21.
- This command has to be called from spinit (see chapt.
+ This command has to be called from spinit (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -78245,7 +78278,8 @@ dc Source-Name Vstart Vstop Vincr [ Source2 Vstart2 Vstop2 Vincr2 ]
 
 \begin_layout Standard
 Do a dc transfer curve analysis.
- See the previous chapter 
+ See the previous Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.DC:-DC-Transfer"
@@ -79129,7 +79163,7 @@ eprint node [node] > nodeout.txt ; output redirected
 \begin_layout Standard
 Print an event driven node generated or used by an XSPICE 'A' device.
  These nodes are vectors not organized in plots.
- See chapt.
+ See Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -79580,7 +79614,8 @@ reference "sec:Variables"
 \family typewriter
 .four
 \family default
- ngspice line (chapter 
+ ngspice line (Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.FOUR:-Fourier-Analysis"
@@ -79893,7 +79928,8 @@ plot5
 \family default
 \series default
 , and can be printed by either the plot(1) program or lpr with the -g flag.
- See also chapter 
+ See also Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Printing-options"
@@ -80403,7 +80439,8 @@ reference "sub:fft:-fast-Fourier"
 \family typewriter
 tstep
 \family default
- of your transient analysis (see chapter 
+ of your transient analysis (see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.TRAN:-Transient-Analysis"
@@ -80643,7 +80680,7 @@ result
  given in the command line) in a vector.
  This vector may be used in following command lines of the script as an
  input value of another command.
- For details of the command see chapt.
+ For details of the command see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -80955,7 +80992,7 @@ step 10000
 \end_layout
 
 \begin_layout Standard
-You may create a loop using the control structures (chapt.
+You may create a loop using the control structures (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -81136,7 +81173,8 @@ op
 
 \begin_layout Standard
 Do an operating point analysis.
- See chapter 
+ See Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.OP:-Operating-Point"
@@ -81195,7 +81233,7 @@ option [option=val] [option=val] ...
 \end_layout
 
 \begin_layout Standard
-Set any of the simulator variables as listed in chapt.
+Set any of the simulator variables as listed in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -81592,7 +81630,8 @@ plot
 \begin_layout Standard
 Plotting of complex vectors, as may occur after an ac simulation, require
  some special considerations.
- Please see chapter 
+ Please see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Ac*:-Perform-an"
@@ -81674,7 +81713,8 @@ before
 \family typewriter
 <command>
 \family default
- may be any command listed in chapter 
+ may be any command listed in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Commands"
@@ -83190,7 +83230,8 @@ reference "sub:Display:-List-known"
 \end_inset
 
 , after simulation) to obtain a list of all nodes and currents available.
- Please see chapter 
+ Please see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Model-and-Device"
@@ -86188,7 +86229,8 @@ tran Tstep Tstop [ Tstart [ Tmax ] ] [ UIC ]
 
 \begin_layout Standard
 Perform a transient analysis.
- See chapter 
+ See Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:.TRAN:-Transient-Analysis"
@@ -87193,7 +87235,7 @@ frequency, S11 S12 S21 S22
 Rbase
 \series default
 .
- For details how to generate these data see chapt.
+ For details how to generate these data see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -88078,7 +88120,8 @@ reference "sec:Simulator-Variables"
 ).
  You also may define new variables or alter existing variables inside .control
  ...
- .endc for later use in your user-defined script (see chapter 
+ .endc for later use in a user-defined script (see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:SCRIPTS"
@@ -88416,7 +88459,7 @@ not
 'spice3'
 \family default
  are available.
- See chapt.
+ See Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -88497,7 +88540,7 @@ nosubckt Don't expand subcircuits.
 \end_layout
 
 \begin_layout Description
-notrnoise Switch off the transient noise sources (chapt.
+notrnoise Switch off the transient noise sources (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -88519,7 +88562,7 @@ numdgt The number of digits to print when printing tables of data (a, print
 \end_layout
 
 \begin_layout Description
-num_threads The number of of threads to be used if OpenMP (see chapt.
+num_threads The number of of threads to be used if OpenMP (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -88939,7 +88982,7 @@ output
 \family default
  and set it to a (real) number 10.
  Predefined variables, which are used inside ngspice for specific purposes,
- are listed in chapt.
+ are listed in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -89050,7 +89093,8 @@ Commands
 \end_layout
 
 \begin_layout Standard
-Commands have been described in chapter 
+Commands have been described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Commands"
@@ -89065,7 +89109,8 @@ control structures
 \end_layout
 
 \begin_layout Standard
-Control structures have been described in chapter 
+Control structures have been described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Control-Structures"
@@ -90748,7 +90793,7 @@ Intro
 
 \begin_layout Standard
 A command line script, available from the ngspice distribution at examples/contr
-ol_structs/s-param.cir, together with the command wrs2p (see chapt.
+ol_structs/s-param.cir, together with the command wrs2p (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91782,7 +91827,7 @@ reference "sub:Plot:-Plot-values"
 ) command.
  If ngspice is compiled with the --without-x flag for ./configure, a console
  application without graphical interface results.
- For more sophisticated input user interfaces please have a look at chapt.
+ For more sophisticated input user interfaces please have a look at Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91897,7 +91942,8 @@ reference "sec:User-defined-configuration"
 \end_layout
 
 \begin_layout Standard
-XSPICE error messages are explained in chapter 
+XSPICE error messages are explained in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "chap:Error-Messages"
@@ -91928,7 +91974,7 @@ target "http://web.engr.oregonstate.edu/~traylor/ece391/ngspice_printing"
 \end_inset
 
 .
- All the commands and variables you can set are described in chapt.
+ All the commands and variables you can set are described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91938,7 +91984,7 @@ reference "sec:Commands"
 
 .
  The corresponding input file for the examples given below is listed in
- chapt.
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -92460,7 +92506,7 @@ How to get the sources
 
 \begin_layout Standard
 Currently (as of ngspice-26 being the actual release), you will have to
- use the direct loading of the sources from the git repository (see chapt.
+ use the direct loading of the sources from the git repository (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -92535,7 +92581,7 @@ MS Visual Studio
 \end_layout
 
 \begin_layout Standard
-Compilation is similar to what has been described in chapt.
+Compilation is similar to what has been described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93181,7 +93227,8 @@ BGThreadRunning* callback function for sending a boolean signal (true if
 void* Using the void pointer, you may send the object address of the calling
  function ('self' or 'this' pointer) to ngspice.dll.
  This pointer will be returned unmodified by any callback function (see
- the *void pointers in chapter 
+ the *void pointers in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Callback-functions"
@@ -93200,7 +93247,7 @@ int ngSpice_Init_Sync(GetVSRCData* , GetISRCData* , GetSyncData* , int*,
 \end_layout
 
 \begin_layout Standard
-see chapt.
+see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93278,7 +93325,7 @@ char* ngSpice_CurPlot(void)
 
 \begin_layout Standard
 returns to the caller a pointer to the name of the current plot.
- For a definition of the term 'plot' see chapt.
+ For a definition of the term 'plot' see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93324,7 +93371,7 @@ bool ngSpice_SetBkpt(double)
 \end_layout
 
 \begin_layout Standard
-see chapt.
+see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93377,7 +93424,7 @@ reference "sub:Running-the-simulation"
  where now you have the primary and the background thread running in parallel.
  So make the callback function thread safe.
  The integer identification number is only used if you run several shared
- libraries in parallel (see chapt.
+ libraries in parallel (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93386,7 +93433,7 @@ reference "sec:ngspice-parallel"
 \end_inset
 
 ).
- Three additional callback function are described in chapt.
+ Three additional callback function are described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93413,7 +93460,7 @@ char* string to be sent to caller output
 
 \begin_layout Description
 int identification number of calling ngspice shared lib (default is 0, see
- chapt.
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93474,7 +93521,7 @@ char* simulation status and value (in percent) to be sent to caller
 
 \begin_layout Description
 int identification number of calling ngspice shared lib (default is 0, see
- chapt.
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93519,7 +93566,7 @@ bool if true: exit upon 'quit', if false: exit due to ngspice.dll error
 
 \begin_layout Description
 int identification number of calling ngspice shared lib (default is 0, see
- chapt.
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93559,7 +93606,7 @@ int number of structs (one per vector)
 
 \begin_layout Description
 int identification number of calling ngspice shared lib (default is 0, see
- chapt.
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93595,7 +93642,7 @@ vecinfoall* pointer to array of structs containing data from all vectors
 
 \begin_layout Description
 int identification number of calling ngspice shared lib (default is 0, see
- chapt.
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93630,7 +93677,7 @@ bool true if background thread is running
 
 \begin_layout Description
 int identification number of calling ngspice shared lib (default is 0, see
- chapt.
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93668,7 +93715,7 @@ Basically the input to shared ngspice is the same as if you would start
  a ngspice batch job, e.g.
  you enter a netlist and the simulation command (any .dot analysis command
  like .tran, .op, or .dc etc.
- as found in chapt.
+ as found in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93688,7 +93735,7 @@ not
  include a .control section in your input file.
  Any script described in a .control section for standard ngspice should better
  be emulated by the caller and be sent directly to ngspice.dll.
- Start the simulation according to chapt.
+ Start the simulation according to Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93702,7 +93749,7 @@ reference "sub:Running-the-simulation"
 
 \begin_layout Standard
 As an alternative, only the netlist has to be entered (without analysis
- command), then you may use any interactive command as listed in chapt.
+ command), then you may use any interactive command as listed in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -94072,7 +94119,7 @@ reference "sub:typedef-int-(BGThreadRunning)(bo"
 
 \end_inset
 
-), you may send other commands from chapt.
+), you may send other commands from Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -94348,7 +94395,8 @@ reference "sub:typedef-int-(SendChar)(char*,"
 
 \end_inset
 
-), or refer to accessing the data as described in chapter 
+), or refer to accessing the data as described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Accessing-data"
@@ -94877,7 +94925,7 @@ void* return pointer received from caller
 
 \begin_layout Standard
 Ask for a VSRC EXTERNAL voltage value.
- The independent voltage source (see chapt.
+ The independent voltage source (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -94916,7 +94964,7 @@ void* return pointer received from caller
 
 \begin_layout Standard
 Ask for ISRC EXTERNAL value.
- The independent current source (see chapt.
+ The independent current source (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -97565,7 +97613,7 @@ Example Circuits
 \begin_layout Standard
 This section starts with an ngspice example to walk you through the basic
  features of ngspice using its command line user interface.
- The operation of ngspice will be illustrated through several examples (chapters
+ The operation of ngspice will be illustrated through several examples (Chapt.
  20.1 to 20.7).
 \end_layout
 
@@ -97641,7 +97689,8 @@ Exiting the simulator
 \end_layout
 
 \begin_layout Standard
-The remainder of the section (from chapter 
+The remainder of the section (from Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Differential-Pair"
@@ -99620,7 +99669,7 @@ Using random param(eters)
 
 \begin_layout Standard
 The ngspice frontend (with its 'numparam' parser) contains the .param (see
- chapt.
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -99628,7 +99677,7 @@ reference "sub:.param-line"
 
 \end_inset
 
-) and .func (see chapt.
+) and .func (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -100157,7 +100206,7 @@ reference "sec:Non-linear-Dependent-Sources"
 during
 \series default
  simulation by a random independent voltage source V with TRRANDOM option
- (chapt.
+ (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -100291,7 +100340,8 @@ ngspice scripting language
 \end_layout
 
 \begin_layout Standard
-The ngspice scripting language is described in detail in chapter 
+The ngspice scripting language is described in detail in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:SCRIPTS"
@@ -100299,28 +100349,31 @@ reference "sec:SCRIPTS"
 \end_inset
 
 .
- All commands listed in chapter 
+ All commands listed in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Commands"
 
 \end_inset
 
- are available, as well as the built-in functions described in chapter 
+ are available, as well as the built-in functions described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Expressions,-Functions,-and"
 
 \end_inset
 
-, the control structures listed in chapter 
+, the control structures listed in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Control-Structures"
 
 \end_inset
 
-, and the predefined variables from chapt.
+, and the predefined variables from Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -101097,7 +101150,7 @@ Data evaluation with Gnuplot
 \end_layout
 
 \begin_layout Standard
-Run the example file /examples/Monte_Carlo/OpWien.sp, described in chapt.
+Run the example file /examples/Monte_Carlo/OpWien.sp, described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -101372,7 +101425,7 @@ target "http://members.aon.at/fschmid7/page_2_1.html"
 ) has intensively used circuit optimization during his development of Nonlinear
  loadflow computation with Spice based simulators.
  He has provided an optimizer using the internal ngspice scripting language
- (see chapt.
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -101414,7 +101467,7 @@ ngspice optimizer using tclspice
 
 \begin_layout Standard
 ngspice offers another scripting capability, namely the tcl/tk based tclspice
- option (see chapt.
+ option (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -101424,7 +101477,8 @@ reference "chap:TCLspice"
 
 ).
  An optimization procedure may be written using a tcl script.
- An example is provided in chapter 
+ An example is provided in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Optimization-of-a"
@@ -101548,7 +101602,8 @@ Three stage operational amplifier
 \end_layout
 
 \begin_layout Standard
-This example is taken from chapter 6.2.2 
+This example is taken from Chapt.
+ 6.2.2 
 \begin_inset Quotes eld
 \end_inset
 
@@ -101788,7 +101843,8 @@ Digital inverter
 \end_layout
 
 \begin_layout Standard
-This example is taken from chapter 6.2.1 
+This example is taken from Chapt.
+ 6.2.1 
 \begin_inset Quotes eld
 \end_inset
 
@@ -101836,7 +101892,7 @@ SomethingElse:    $
 
 \begin_layout Standard
 Monte Carlo is switched on.
- It uses the AGAUSS function (see chapt.
+ It uses the AGAUSS function (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -101959,7 +102015,8 @@ Bandpass
 \end_layout
 
 \begin_layout Standard
-This example is taken from chapter 6.2.4 
+This example is taken from Chapt.
+ 6.2.4 
 \begin_inset Quotes eld
 \end_inset
 
@@ -101971,7 +102028,7 @@ Tutorial #4
  S11 in the passband is to be maximised.
  S21 is used to extract side lobe parameters.
  The .net command is not available in ngspice, so S11 and S21 are derived
- with a script in file bandpass.sp as described in chapt.
+ with a script in file bandpass.sp as described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -102029,7 +102086,7 @@ reference "sub:Class-E-power-amplifier"
 
 \begin_layout Standard
 The bandpass example includes the calculation of RF parasitic elements defined
- in rfmodule.cfg (see chapt.
+ in rfmodule.cfg (see Chapt.
  7.5 of the ASCO manual).
  This calculation is invoked by setting
 \end_layout
@@ -102055,7 +102112,8 @@ Class-E power amplifier
 \end_layout
 
 \begin_layout Standard
-This example is taken from chapter 6.2.3 
+This example is taken from Chapt.
+ 6.2.3 
 \begin_inset Quotes eld
 \end_inset
 
@@ -102065,7 +102123,8 @@ Tutorial #3
 
  from the ASCO manual.
  In this example the ASCO post processing is applied in file extract/P_OUT
- (see chapter 7.4 of the ASCO manual.).
+ (see Chapt.
+ 7.4 of the ASCO manual.).
  In this example .measure statements are used.
  They allow using parameters from .param statements, because they will be
  located outside of .control sections, but do not allow to do data post processin
@@ -102937,7 +102996,8 @@ model primitives
  First, it provides a library of over 40 additional primitives, including
  summers, integrators, digital gates, controlled oscillators, s-domain transfer
  functions, and digital state machines.
- See chapter 
+ See Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Behavioral-Modeling"
@@ -104346,7 +104406,8 @@ The following instruction to create an additional code model uses the ngspice
  infrastructure and some 'intelligent' copy and paste.
  As an example an extra code model d_xxor is created in the xtradev shared
  library, reusing the existing d_xor model from the digital library.
- More detailed information will be made available in chapter 
+ More detailed information will be made available in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Code-Models-and"
@@ -104359,14 +104420,15 @@ reference "cha:Code-Models-and"
 \begin_layout Standard
 You should have downloaded ngspice, either the most recent distribution
  or from the Git repository, and compiled and installed it properly according
- to your operating system and the instructions given in chapter 
+ to your operating system and the instructions given in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Compilation-notes"
 
 \end_inset
 
- of the Appendix, especially chapt.
+ of the Appendix, especially Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -104374,7 +104436,7 @@ reference "sub:Compilation-using-an"
 
 \end_inset
 
- (for LINUX users), or chapt.
+ (for LINUX users), or Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -104712,14 +104774,16 @@ An analog input, delivered by the pwl voltage sources, is transformed into
 If you want to change the functionality of the new model, you have to edit
  ifspec.ifs for the code model interface and cfunc.mod for the detailed functional
 ity of the new model.
- Please see chapter 
+ Please see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Code-Models-and"
 
 \end_inset
 
-, especially chapters 
+, especially Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Interface-Specification-File"
@@ -106244,7 +106308,7 @@ So we make use of the existing XSPICE infrastructure provided with ngspice
  You have to have a compiler (gcc) available under LINUX, MS Windows (Cygwin,
  MINGW), maybe also for other OSs, including supporting software (Flex,
  Bison, and the autotools if you start from Git sources).
- The compilation procedures for ngspice are described in detail in chapter
+ The compilation procedures for ngspice are described in detail in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106261,7 +106325,7 @@ reference "cha:Compilation-notes"
 codemodel
 \series default
 ...
- (see chapt.
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106295,7 +106359,7 @@ These new code models are handled by ngspice in a manner analogous to its
 \series bold
 codemodel
 \series default
- command (which is located in file .spinit (see chapt.
+ command (which is located in file .spinit (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106312,7 +106376,7 @@ reference "sec:Standard-configuration-file"
 \end_layout
 
 \begin_layout Standard
-A quick entry to get a new code model has already been presented in chapter
+A quick entry to get a new code model has already been presented in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106321,7 +106385,8 @@ reference "sub:How-to-create"
 \end_inset
 
 .
- You may find the details of the XSPICE language in chapters 
+ You may find the details of the XSPICE language in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Interface-Specification-File"
@@ -106462,7 +106527,8 @@ Creating Code Models
 \begin_layout Standard
 The following description deals with extending one of the five existing
  code model libraries.
- Adding a new library is described in chapter 
+ Adding a new library is described in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Adding-a-new"
@@ -106513,7 +106579,7 @@ Model Definition File (cfunc.mod)
 You may choose existing files that are similar to the new code model you
  intend to integrate.
  The template Interface Specification File (ifspec.ifs) is edited to define
- the model's inputs, outputs, parameters, etc (see chapt.
+ the model's inputs, outputs, parameters, etc (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106523,7 +106589,7 @@ reference "sub:Interface-Specification-File"
 
 ).
  You then edit the template Model Definition File (cfunc.mod) to include
- the C-language source code that defines the model behavior (see chapt.
+ the C-language source code that defines the model behavior (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106587,7 +106653,7 @@ reference "sec:Model-Definition-File"
 \end_layout
 
 \begin_layout Standard
-To allow compiling and linking (see chapt.
+To allow compiling and linking (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106723,7 +106789,7 @@ Notify ngspice about this new UDN directory by editing
 
 ngspice/src/xspice/icm/xtraevt/udnpath.lst.
  Add a new line containing <directory name>.
- For compiling and linking see chapt.
+ For compiling and linking see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106794,7 +106860,7 @@ Edit file ngspice/src/xspice/icm/GNUmakefile.in, add <directory name> to
 \begin_layout Standard
 That's all you have to do about a new library! Of course it is empty right
  now, so you have to define at least one code model according to the procedure
- described in chapt.
+ described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106832,7 +106898,8 @@ sudo make install
 \end_layout
 
 \begin_layout Standard
-if you have installed ngspice according to chapter 
+if you have installed ngspice according to Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Compilation-using-an"
@@ -106852,7 +106919,7 @@ Thus the code model libraries are not linked into ngspice at compile time,
 \series bold
 codemodel
 \series default
- command (see chapt.
+ command (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106864,7 +106931,7 @@ reference "sub:Codemodel:-Load-an"
  This is done automatically for the predefined code model libraries upon
  starting ngspice.
  The appropriate commands are provided in the start up file spinit (see
- chapt.
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -112678,7 +112745,7 @@ When you create a directory for a new User-Defined Node, e.g.
 /ngspice/src/xspice/icm/xtraevt/new_type/
 \family default
 , add a new User-Defined Node Definition File udnfunc.c (see the example
- in chapt.
+ in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -125338,7 +125405,7 @@ options
  Alternatively, the device can be placed in an OFF state (thermal equilibrium)
  at the beginning of the analysis.
  For more information on the use of initial conditions, see the NGSPICE
- User’s Manual, chapt.
+ User’s Manual, Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -128290,7 +128357,7 @@ BSIM3
 \end_layout
 
 \begin_layout Standard
-The accessible device parameters (see chapt.
+The accessible device parameters (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -130781,7 +130848,8 @@ Diode capacitance
 The parameters are available in the BSIM3 models (level=8 or level=49) version=3.
 2.4 and version=3.3.0 only.
  Negative capacitance values may occur, depending on the internal calculation.
- Please see the note in chapter 
+ Please see the note in Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:BSIM4-accessible-instance"
@@ -130823,7 +130891,7 @@ BSIM4
 \end_layout
 
 \begin_layout Standard
-The accessible device parameters (see chapt.
+The accessible device parameters (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -133997,7 +134065,8 @@ target "http://ngspice.sourceforge.net/books.html"
 
 \end_inset
 
-, chapter 5.2.
+, Chapt.
+ 5.2.
 \end_layout
 
 \begin_layout Subsubsection
@@ -134253,7 +134322,8 @@ standard
 --enable-xspice
 \family default
 \series default
- Include the XSPICE extensions (see chapters 
+ Include the XSPICE extensions (see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Behavioral-Modeling"
@@ -134279,7 +134349,8 @@ reference "cha:Code-Models-and"
 --enable-cider
 \family default
 \series default
- Include CIDER numerical device simulator (see chapter 
+ Include CIDER numerical device simulator (see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:CIDER-User’s-Manual"
@@ -134319,7 +134390,7 @@ reference "cha:CIDER-User’s-Manual"
 \family default
 \series default
  Compile ngspice for multi-core processors.
- Paralleling is done by OpenMP (see chapt.
+ Paralleling is done by OpenMP (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -134563,7 +134634,7 @@ Options Specific to Using Ngspice
 \family default
 \series default
  Compile ngspice for multi-core processors.
- Paralleling is done by OpenMP (see chapt.
+ Paralleling is done by OpenMP (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -134584,7 +134655,8 @@ reference "sec:Ngspice-on-multi-core"
 \series default
  Enable XSPICE enhancements, yielding a mixed signal simulator integrated
  into ngspice with codemodel dynamic loading support.
- See chapter 
+ See Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Behavioral-Modeling"
@@ -135561,7 +135633,7 @@ $ make install
 \begin_layout Standard
 The user defined build tree saves the object files, instead of putting them
  into the source tree, in a release (and a debug) tree.
- Please see chapt.
+ Please see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -136664,7 +136736,7 @@ make ngspice with pure CYGWIN
 \end_layout
 
 \begin_layout Standard
-The procedure of compiling is the same as with Linux (see chapt.
+The procedure of compiling is the same as with Linux (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -137067,7 +137139,7 @@ Refer to U.C.
 \end_layout
 
 \begin_layout Standard
-This license is now superseded by chapt.
+This license is now superseded by Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -137170,7 +137242,7 @@ modified
 \begin_inset Quotes erd
 \end_inset
 
- BSD license by UCB in 1999 (see chapt.
+ BSD license by UCB in 1999 (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
