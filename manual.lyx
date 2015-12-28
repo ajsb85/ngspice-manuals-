@@ -97619,7 +97619,8 @@ This section starts with an ngspice example to walk you through the basic
 
 \begin_layout Standard
 The first example uses the simple one-transistor amplifier circuit illustrated
- in Figure 
+ in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Transistor-Amplifier-Simulation"
@@ -97721,7 +97722,8 @@ AC coupled transistor amplifier
 \end_layout
 
 \begin_layout Standard
-The circuit shown in Figure 
+The circuit shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Transistor-Amplifier-Simulation"
@@ -98012,7 +98014,8 @@ A Berkeley SPICE3 compatible circuit
 \family default
  requesting a total simulated time of 2ms with a maximum time-step of 10us.
  The remainder of the lines in the circuit description describe the circuit
- of Figure 
+ of Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Transistor-Amplifier-Simulation"
@@ -98084,7 +98087,8 @@ ngspice 2 -> plot v(1) base
 
 \begin_layout Standard
 The simulator responds by displaying an X Window System plot similar to
- that shown in Figure 
+ that shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:node-1-and"
@@ -98240,7 +98244,8 @@ ngspice 3 -> plot vcc coll emit
 \end_layout
 
 \begin_layout Standard
-The plot shown in Figure 
+The plot shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:VCC,-Collector-and"
@@ -103025,7 +103030,8 @@ XSPICE Top-Level Diagram
 
 \begin_layout Standard
 A top-level diagram of the XSPICE system integrated into ngspice is shown
- in Figure 
+ in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:ngspice/XSPICE-Top-Level-Diagram"
@@ -103155,7 +103161,7 @@ Although different SPICE-based simulators may include various enhancements
  circuit node, the assignment of component identifiers to each circuit device,
  and the definition of the significant parameters for each device.
  For example, the circuit description below shows the equivalent input file
- for the circuit shown in Figure
+ for the circuit shown in Fig.
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Example-Circuit-1"
@@ -103441,7 +103447,8 @@ The file discussed in the previous section illustrated the most basic syntax
  macro or `subcircuit' description that can be reused throughout a circuit
  description.
  For instance, the file shown below is a representation of the schematic
- shown in Figure 
+ shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Example-Circuit-2"
@@ -103764,7 +103771,8 @@ Subcircuits
 
 \begin_layout Standard
 In some applications, describing a device by embedding the required elements
- in the main circuit file, as is done for the amplifier in Figure 
+ in the main circuit file, as is done for the amplifier in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Example-Circuit-1"
@@ -103841,7 +103849,7 @@ e subcircuit files, long simulation run times, and difficulties in synthesizing
 To address these problems, XSPICE allows you to create Code Models that
  simulate complex, non-ideal effects without the need to develop a subcircuit
  design.
- For example, the following file provides simulation of the circuit in Figure
+ For example, the following file provides simulation of the circuit in Fig.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -104804,7 +104812,8 @@ Example circuits
 
 \begin_layout Standard
 The following chapter is designed to demonstrate XSPICE features.
- The first example circuit models the circuit of Figure 
+ The first example circuit models the circuit of Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Example-Circuit-2"
@@ -104819,7 +104828,8 @@ reference "cap:Example-Circuit-2"
 \end_layout
 
 \begin_layout Standard
-The next example, shown in Figure 
+The next example, shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Example-Circuit-C3"
@@ -104901,7 +104911,8 @@ gain
 \end_layout
 
 \begin_layout Standard
-The circuit, as has been shown in Figure 
+The circuit, as has been shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Example-Circuit-2"
@@ -105181,7 +105192,8 @@ Example Circuit C3
 \end_layout
 
 \begin_layout Standard
-The circuit shown in Figure 
+The circuit shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Example-Circuit-C3"
@@ -105842,7 +105854,8 @@ ngspice 2 -> plot filt_in lpf_out
 \end_layout
 
 \begin_layout Standard
-The plot shown in Figure 
+The plot shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Nutmeg-Plot-of-1"
@@ -105908,7 +105921,8 @@ ngspice 3 -> plot xfilter.x1a
 \end_layout
 
 \begin_layout Standard
-The output from this command is shown in Figure 
+The output from this command is shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Nutmeg-Plot-of"
@@ -124711,7 +124725,8 @@ The domains of a device are discretized onto a rectangular finite-difference
 \end_layout
 
 \begin_layout Standard
-A typical mesh for a 2D device is shown in Figure 
+A typical mesh for a 2D device is shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Typical-mesh-for"
