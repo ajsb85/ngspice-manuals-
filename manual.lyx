@@ -104179,61 +104179,102 @@ reference "cap:Example-Circuit-1"
 .
 \end_layout
 
-\begin_layout LyX-Code
-Small Signal Amplifier 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Examples for control of a behavioral resistor:
 \end_layout
 
 \begin_layout LyX-Code
-* 
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Small Signal Amplifier  
 \end_layout
 
-\begin_layout LyX-Code
-*This circuit simulates a simple small signal amplifier.
- 
+\begin_layout Plain Layout
+
+*  
 \end_layout
 
-\begin_layout LyX-Code
-* 
+\begin_layout Plain Layout
+
+* This circuit simulates a simple small signal amplifier.
+  
 \end_layout
 
-\begin_layout LyX-Code
-Vin          Input 0                    0 SIN(0 .1 500Hz)
+\begin_layout Plain Layout
+
+*
 \end_layout
 
-\begin_layout LyX-Code
-R_source     Input Amp_In               100 
+\begin_layout Plain Layout
+
+Vin          Input 0                    0 SIN(0 .1 500Hz) 
 \end_layout
 
-\begin_layout LyX-Code
-C1           Amp_In 0                   1uF 
+\begin_layout Plain Layout
+
+R_source     Input Amp_In               100  
 \end_layout
 
-\begin_layout LyX-Code
-R_Amp_Input  Amp_In 0                   1MEG 
+\begin_layout Plain Layout
+
+C1           Amp_In 0                   1uF  
 \end_layout
 
-\begin_layout LyX-Code
-E1           (Amp:Out 0) (Amp_In 0)    -10 
+\begin_layout Plain Layout
+
+R_Amp_Input  Amp_In 0                   1MEG  
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
+
+E1           (Amp:Out 0) (Amp_In 0)    -10  
+\end_layout
+
+\begin_layout Plain Layout
+
 R_Load       Amp_Out 0                  1000
 \end_layout
 
-\begin_layout LyX-Code
-* 
+\begin_layout Plain Layout
+
 \end_layout
 
-\begin_layout LyX-Code
-.Tran 1.0u 0.01 
+\begin_layout Plain Layout
+
+.Tran 1.0u 0.01
 \end_layout
 
-\begin_layout LyX-Code
-* 
+\begin_layout Plain Layout
+
+.end   
 \end_layout
 
-\begin_layout LyX-Code
-.end
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -104438,112 +104479,159 @@ reference "cap:Example-Circuit-2"
 .
 \end_layout
 
-\begin_layout LyX-Code
-Small Signal Amplifier with Limit Diodes
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Examples for control of a behavioral resistor:
 \end_layout
 
 \begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Small Signal Amplifier with Limit Diodes 
+\end_layout
+
+\begin_layout Plain Layout
+
+* 
+\end_layout
+
+\begin_layout Plain Layout
+
+* This circuit simulates a small signal amplifier
+\end_layout
+
+\begin_layout Plain Layout
+
+* with a diode limiter.
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
 *
 \end_layout
 
-\begin_layout LyX-Code
-*This circuit simulates a small signal amplifier
-\end_layout
+\begin_layout Plain Layout
 
-\begin_layout LyX-Code
-*with a diode limiter.
-\end_layout
-
-\begin_layout LyX-Code
-*
-\end_layout
-
-\begin_layout LyX-Code
 .dc Vin -1 1 .05
 \end_layout
 
-\begin_layout LyX-Code
-*
+\begin_layout Plain Layout
+
 \end_layout
 
-\begin_layout LyX-Code
-Vin       Input 0 DC            0
+\begin_layout Plain Layout
+
+Vin       Input 0 DC            0 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
+
 R_source  Input Amp_In        100
 \end_layout
 
-\begin_layout LyX-Code
-*
+\begin_layout Plain Layout
+
+D_Neg     0 Amp_In            1n4148 
 \end_layout
 
-\begin_layout LyX-Code
-D_Neg     0 Amp_In            1n4148
-\end_layout
+\begin_layout Plain Layout
 
-\begin_layout LyX-Code
 D_Pos     Amp_In 0            1n4148
 \end_layout
 
-\begin_layout LyX-Code
-*
+\begin_layout Plain Layout
+
+C1        Amp_In 0            1uF 
 \end_layout
 
-\begin_layout LyX-Code
-C1        Amp_In 0            1uF
+\begin_layout Plain Layout
+
+X1        Amp_In 0 Amp.Out    Amplifier 
 \end_layout
 
-\begin_layout LyX-Code
-X1        Amp_In 0 Amp.Out    Amplifier
-\end_layout
+\begin_layout Plain Layout
 
-\begin_layout LyX-Code
 R_Load    Amp_Out 0           1000
 \end_layout
 
-\begin_layout LyX-Code
-*
+\begin_layout Plain Layout
+
 \end_layout
 
-\begin_layout LyX-Code
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
+\begin_layout Plain Layout
+
+.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00 
 \end_layout
 
-\begin_layout LyX-Code
-+ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02
+\begin_layout Plain Layout
+
++ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
+
 + ibv=1.000E-04)
 \end_layout
 
-\begin_layout LyX-Code
-*
+\begin_layout Plain Layout
+
 \end_layout
 
-\begin_layout LyX-Code
-.subckt Amplifier Input Common Output
+\begin_layout Plain Layout
+
+.subckt Amplifier Input Common Output 
 \end_layout
 
-\begin_layout LyX-Code
-E1        (Output Common) (Input Common) -10
+\begin_layout Plain Layout
+
+E1        (Output Common) (Input Common) -10 
 \end_layout
 
-\begin_layout LyX-Code
-R_Input   Input           Common 1meg
+\begin_layout Plain Layout
+
+R_Input   Input           Common 1meg 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
+
 .ends Amplifier
 \end_layout
 
-\begin_layout LyX-Code
-*
+\begin_layout Plain Layout
+
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
+
 .end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -104645,16 +104733,48 @@ instance
 The model statement that provides this information is:
 \end_layout
 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
 \begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
 .model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00 
 \end_layout
 
-\begin_layout LyX-Code
-+                tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 
+\begin_layout Plain Layout
+
++ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 
 \end_layout
 
-\begin_layout LyX-Code
-+                bv=1.000E+02 ibv=1.000E-04)
+\begin_layout Plain Layout
+
++ bv=1.000E+02 ibv=1.000E-04)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -104700,8 +104820,38 @@ reference "cap:Example-Circuit-1"
  An example of a subcircuit statement is shown in the second circuit file:
 \end_layout
 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
 \begin_layout LyX-Code
-X1 Amp_In 0 Amp_Out 
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+X1 Amp_In 0 Amp_Out
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -104722,8 +104872,38 @@ X
  form:
 \end_layout
 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
 \begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
 .subckt <Name> <Node1> <Node2> <Node3> ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -104735,8 +104915,38 @@ This statement specifies that the lines that follow are part of the Amplifier
  The subcircuit definition is concluded with a statement of the form:
 \end_layout
 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
 \begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
 .ends <Name>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsubsection
@@ -104772,105 +104982,141 @@ reference "cap:Example-Circuit-2"
  and input offset voltage.
 \end_layout
 
-\begin_layout LyX-Code
-Small Signal Amplifier 
-\end_layout
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
 
 \begin_layout LyX-Code
-* 
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Small Signal Amplifier  
 \end_layout
 
-\begin_layout LyX-Code
-*This circuit simulates a small signal amplifier 
+\begin_layout Plain Layout
+
+*  
 \end_layout
 
-\begin_layout LyX-Code
-*with a diode limiter.
- 
+\begin_layout Plain Layout
+
+* This circuit simulates a small signal amplifier  
 \end_layout
 
-\begin_layout LyX-Code
-* 
+\begin_layout Plain Layout
+
+* with a diode limiter.
+  
 \end_layout
 
-\begin_layout LyX-Code
-.dc Vin -1 1 .05 
+\begin_layout Plain Layout
+
+*  
 \end_layout
 
-\begin_layout LyX-Code
-* 
+\begin_layout Plain Layout
+
+.dc Vin -1 1 .05    
 \end_layout
 
-\begin_layout LyX-Code
-Vin       Input 0             DC 0 
+\begin_layout Plain Layout
+
 \end_layout
 
-\begin_layout LyX-Code
-R_source  Input Amp_In        100 
+\begin_layout Plain Layout
+
+Vin       Input 0             DC 0  
 \end_layout
 
-\begin_layout LyX-Code
-* 
+\begin_layout Plain Layout
+
+R_source  Input Amp_In        100  
 \end_layout
 
-\begin_layout LyX-Code
-D_Neg 0   Amp_In              1n4148 
+\begin_layout Plain Layout
+
+D_Neg 0   Amp_In              1n4148  
 \end_layout
 
-\begin_layout LyX-Code
-D_Pos     Amp_In 0            1n4148 
+\begin_layout Plain Layout
+
+D_Pos     Amp_In 0            1n4148  
 \end_layout
 
-\begin_layout LyX-Code
-*
+\begin_layout Plain Layout
+
+C1        Amp_In 0            1uF  
 \end_layout
 
-\begin_layout LyX-Code
-C1        Amp_In 0            1uF 
+\begin_layout Plain Layout
+
+A1        Amp_In 0 Amp_Out    Amplifier  
 \end_layout
 
-\begin_layout LyX-Code
-A1        Amp_In 0 Amp_Out    Amplifier 
+\begin_layout Plain Layout
+
+R_Load    Amp_Out 0           1000    
 \end_layout
 
-\begin_layout LyX-Code
-R_Load    Amp_Out 0           1000 
+\begin_layout Plain Layout
+
 \end_layout
 
-\begin_layout LyX-Code
-* 
+\begin_layout Plain Layout
+
+.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00 
 \end_layout
 
-\begin_layout LyX-Code
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
+\begin_layout Plain Layout
+
++ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02  
 \end_layout
 
-\begin_layout LyX-Code
-+ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02 
-\end_layout
+\begin_layout Plain Layout
 
-\begin_layout LyX-Code
 + ibv=1.000E-04)
 \end_layout
 
-\begin_layout LyX-Code
-*
+\begin_layout Plain Layout
+
 \end_layout
 
-\begin_layout LyX-Code
-.model Amplifier Amp (gain = -10 in_offset = 1e-3 
+\begin_layout Plain Layout
+
+.model Amplifier Amp (gain = -10 in_offset = 1e-3  
 \end_layout
 
-\begin_layout LyX-Code
-+                     rin = 1meg rout = 0.4) 
+\begin_layout Plain Layout
+
++                     rin = 1meg rout = 0.4)    
 \end_layout
 
-\begin_layout LyX-Code
-* 
+\begin_layout Plain Layout
+
+.end 
 \end_layout
 
-\begin_layout LyX-Code
-.end
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
