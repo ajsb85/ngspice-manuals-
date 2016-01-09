@@ -81937,7 +81937,7 @@ name "sub:Plot:-Plot-values"
 
 \end_inset
 
-Plot: Plot values on the display
+Plot: Plot vectors on the display
 \end_layout
 
 \begin_layout Standard
@@ -81975,7 +81975,12 @@ plot exprs [ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
 
 \begin_layout Plain Layout
 
-[xlog] [ylog] [loglog] [vs xname]
+[xlog] [ylog] [loglog] [nogrid] [vs xname_expr]
+\end_layout
+
+\begin_layout Plain Layout
+
+[linplot] [combplot] [pointplot] [nointerp]
 \end_layout
 
 \begin_layout Plain Layout
@@ -81996,29 +82001,105 @@ plot exprs [ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
 \begin_layout Standard
 Plot the given vectors or exprs on the screen (if you are on a graphics
  terminal).
- The xlimit and ylimit arguments determine the high and low x- and y-limits
- of the axes, respectively.
- The xindices arguments determine what range of points are to be plotted
- - everything between the xilo'th point and the xihi'th point is plotted.
- The xcompress argument specifies that only one out of every comp points
- should be plotted.
- If an xdelta or a ydelta parameter is present, it specifies the spacing
- between grid lines on the X- and Y-axis.
- These parameter names may be abbreviated to xl, yl, xind, xcomp, xdel,
- and ydel respectively.
+ The 
+\family typewriter
+xlimit
+\family default
+ and 
+\family typewriter
+ylimit
+\family default
+ arguments determine the high and low x- and y-limits of the axes, respectively.
+ The 
+\family typewriter
+xindices
+\family default
+ arguments determine what range of points are to be plotted - everything
+ between the 
+\family typewriter
+xilo
+\family default
+'th point and the 
+\family typewriter
+xihi
+\family default
+'th point is plotted.
+ The 
+\family typewriter
+xcompress
+\family default
+ argument specifies that only one out of every comp points should be plotted.
+ If an 
+\family typewriter
+xdelta
+\family default
+ or a 
+\family typewriter
+ydelta
+\family default
+ parameter is present, it specifies the spacing between grid lines on the
+ X- and Y-axis.
+ These parameter names may be abbreviated to 
+\family typewriter
+xl
+\family default
+, 
+\family typewriter
+yl
+\family default
+, 
+\family typewriter
+xind
+\family default
+, 
+\family typewriter
+xcomp
+\family default
+, 
+\family typewriter
+xdel
+\family default
+, and 
+\family typewriter
+ydel
+\family default
+ respectively.
 \end_layout
 
 \begin_layout Standard
-The xname argument is an expression to use as the scale on the x-axis.
- If xlog or ylog are present then the X or Y scale, respectively, is logarithmic
- (loglog is the same as specifying both).
- The xlabel and ylabel arguments cause the specified labels to be used for
- the X and Y axes, respectively.
+The xname_expr argument is an expression to use as the scale on the x-axis.
+ If 
+\family typewriter
+xlog
+\family default
+ or 
+\family typewriter
+ylog
+\family default
+ are present then the X or Y scale, respectively, are logarithmic (
+\family typewriter
+loglog
+\family default
+ is the same as specifying both).
+ The 
+\family typewriter
+xlabel
+\family default
+ and 
+\family typewriter
+ylabel
+\family default
+ arguments cause the specified labels to be used for the X and Y axes, respectiv
+ely.
 \end_layout
 
 \begin_layout Standard
-If samep is given, the values of the other parameters (other than xname)
- from the previous 
+If 
+\family typewriter
+samep
+\family default
+ is given, the values of the other parameters (other than xname_expr) from
+ the previous 
 \family typewriter
 plot
 \family default
@@ -82030,53 +82111,79 @@ hardcopy
 \family typewriter
 asciiplot
 \family default
- command is used unless re-defined on the command line.
+ command are used unless re-defined on the command line.
 \end_layout
 
 \begin_layout Standard
-The title argument is used in the headline of the plot window and replaces
- the default text, which is 'actual plot: first line of input file'.
+The 
+\family typewriter
+title
+\family default
+ argument is used in the headline of the plot window and replaces the default
+ text, which is `actual plot: first line of input file'.
 \end_layout
 
 \begin_layout Standard
-The linear keyword is used to override a default logscale plot (as in the
- output for an AC analysis).
+The 
+\family typewriter
+linear
+\family default
+ keyword is used to override a default logscale plot (as in the output for
+ an AC analysis).
+\end_layout
+
+\begin_layout Standard
+The keywords 
+\family typewriter
+linplot
+\family default
+, 
+\family typewriter
+combplot
+\family default
+ and 
+\family typewriter
+pointplot
+\family default
+ select different plot styles.
+ The keyword 
+\family typewriter
+nointerp
+\family default
+ turns of interpolation of the vector data, and 
+\family typewriter
+nogrid
+\family default
+ suppresses the drawing of gridlines.
+ 
 \end_layout
 
 \begin_layout Standard
 Finally, the keyword 
 \family typewriter
-\series bold
 polar
 \family default
-\series default
  generates a polar plot.
  To produce a smith plot, use the keyword 
 \family typewriter
-\series bold
 smith
 \family default
-\series default
 .
  Note that the data is transformed, so for smith plots you will see the
  data transformed by the function (x-1)/(x+1).
  To produce a polar plot with a smith grid but without performing the smith
  transform, use the keyword 
 \family typewriter
-\series bold
 smithgrid
 \family default
-\series default
 .
 \end_layout
 
 \begin_layout Standard
 If you specify 
 \family typewriter
-\series bold
 plot all
 \family default
-\series default
 , all vectors (including the scale vector) are plotted versus the scale
  vector (see commands display (
 \begin_inset CommandInset ref
@@ -82085,7 +82192,11 @@ reference "sub:Display:-List-known"
 
 \end_inset
 
-) or setscale (
+) or 
+\family typewriter
+setscale
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Setscale:-Set-the"
@@ -82095,33 +82206,29 @@ reference "sub:Setscale:-Set-the"
 ) on viewing the vectors of the current plot).
  The command 
 \family typewriter
-\series bold
 plot ally
 \family default
-\series default
  will not plot the scale vector, but all other 'real' y values.
  The command 
 \family typewriter
-\series bold
 plot alli
 \family default
-\series default
- will yield all current vectors, the command 
+ selects all current vectors, the command 
 \family typewriter
-\series bold
 plot allv
 \family default
-\series default
  all voltage vectors.
 \end_layout
 
 \begin_layout Standard
-If the vector name to be plotted contains -, or / or other tokens that may
- be taken for operators of an expression, and plotting fails, try enclosing
- the name in double quotes, e.g.
+If the vector name to be plotted contains 
+\family typewriter
+- , /
+\family default
+ or other tokens that may be taken for operators of an expression, and plotting
+ fails, try enclosing the name in double quotes, e.g.
  
 \family typewriter
-\series bold
 plot 
 \begin_inset Quotes eld
 \end_inset
@@ -82132,13 +82239,12 @@ plot
 
 
 \family default
-\series default
 .
 \end_layout
 
 \begin_layout Standard
-Plotting of complex vectors, as may occur after an ac simulation, require
- some special considerations.
+Plotting of complex vectors, as may occur after an ac simulation, requires
+ special considerations.
  Please see Chapt.
  
 \begin_inset CommandInset ref
@@ -82209,14 +82315,14 @@ All commands in a
 .endc
 \family default
  section are executed 
-\series bold
+\emph on
 after
-\series default
+\emph default
  the circuit has been parsed.
  If you need command execution 
-\series bold
+\emph on
 before
-\series default
+\emph default
  circuit parsing, you may add these commands to the general spinit or local
  .spiceinit files.
  Another possibility is adding a leading pre_ to a command within the 
@@ -82225,9 +82331,9 @@ before
 \family default
  section of an ordinary input file, which forces the command to be executed
  
-\series bold
+\emph on
 before
-\series default
+\emph default
  circuit parsing.
  Basically 
 \family typewriter
@@ -82434,14 +82540,22 @@ reference "sub:Asciiplot:-Plot-values"
 \family typewriter
 set nomoremode
 \family default
- into .spiceinit 
+ into
+\family sans
+ .spiceinit
+\family default
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:User-defined-configuration"
 
 \end_inset
 
- (or spinit 
+ (or 
+\family sans
+spinit
+\family default
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Standard-configuration-file"
@@ -82580,17 +82694,17 @@ quit [exitcode]
 Quit ngnutmeg or ngspice.
  Ngspice will ask for an acknowledgment if parameters have not been saved.
  If 
-\series bold
-'set noaskquit'
-\series default
+\family typewriter
+set noaskquit
+\family default
  is specified, ngspice will terminate immediately.
 \end_layout
 
 \begin_layout Standard
 The optional parameter 
-\series bold
+\family typewriter
 exitcode
-\series default
+\family default
  is an integer that sets the exit code for ngspice.
  This is useful to return a success/fail value to the operating system.
 \end_layout
@@ -82689,9 +82803,9 @@ remcirc
 This command removes the current circuit from the list of circuits sourced
  into ngspice.
  To select a specific circuit, use 
-\series bold
+\family typewriter
 setcirc
-\series default
+\family default
  (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -83156,9 +83270,9 @@ Run the simulation as specified in the input file.
 \family default
 , they are executed.
  The output is put in 
-\series bold
+\family typewriter
 rawfile
-\series default
+\family default
  if it was given, in addition to being available interactively.
  
 \end_layout
@@ -83411,9 +83525,9 @@ Note: In the
 save
 \family default
  
-\series bold
+\emph on
 must
-\series default
+\emph default
  occur before the 
 \family typewriter
 run
@@ -83570,11 +83684,9 @@ save all @mn1[gm]
 
 \begin_layout Standard
 saves all standard analysis output data plus 
-\family typewriter
-\series bold
+\family sans
 gm
 \family default
-\series default
  of transistor mn1 to internal memory (see also 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -83874,7 +83986,7 @@ value
 \family default
 , if it is present.
  You can set any word to be any value, numeric or string.
- If no value is given then the value is the Boolean 'true'.
+ If no value is given then the value is the Boolean `true'.
  If you enter a string, you have to enclose it in double quotes.
 \end_layout
 
