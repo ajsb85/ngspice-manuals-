@@ -100181,8 +100181,11 @@ plot
 #branch
 \family default
  to voltage source names.
- Hence, to plot the current into the voltage source named "vcc", we would
- use a command such as 
+ Hence, to plot the current into the voltage source named 
+\family sans
+vcc
+\family default
+, we would use a command such as 
 \family typewriter
 plot vcc#branch
 \family default
@@ -107889,8 +107892,15 @@ Running example C3
 \end_layout
 
 \begin_layout Standard
-Now copy the file "xspice_c3.cir" from directory "/examples/xspice/" into
- the current directory:
+Now copy the file 
+\family sans
+xspice_c3.cir
+\family default
+ from directory 
+\family sans
+/examples/xspice/
+\family default
+ into the current directory:
 \end_layout
 
 \begin_layout LyX-Code
@@ -129467,7 +129477,11 @@ A numerical MOSFET with a gate width of 5µm and length of 1µm is described
  However, the model can only be used for lµm length devices, so the length
  parameter is redundant.
  The device is initially biased near its threshold by taking an initial
- state from the file "NM1.vth".
+ state from the file 
+\family sans
+NM1.vth
+\family default
+.
 \end_layout
 
 \begin_layout Standard
