@@ -52606,8 +52606,11 @@ In the above, you add the normalized coefficients and scale the filter through
  Similar results could have been achieved by performing the denormalization
  prior to specification of the coefficients, and setting denormalized freq
  to the value 1.0 (or not specifying the frequency, as the default is 1.0
- rad/s) Note in the above that frequencies are ALWAYS SPECIFIED AS RADIANS/SECON
-D.
+ rad/s) Note in the above that frequencies are 
+\emph on
+always specified as radians/second
+\emph default
+.
 \end_layout
 
 \begin_layout Standard
@@ -63238,7 +63241,11 @@ There is no reset line into the device.
 
 Note that UNKNOWN inputs on the address lines are not allowed during a write.
  In the event that an address line does indeed go unknown during a write,
- THE ENTIRE CONTENTS OF THE RAM WILL BE SET TO UNKNOWN.
+ 
+\emph on
+the entire contents of the ram will be set to unknown
+\emph default
+.
  This is in contrast to the data in lines being set to unknown during a
  write; in that case, only the selected word will be corrupted, and this
  is corrected once the data lines settle back to a known value.
