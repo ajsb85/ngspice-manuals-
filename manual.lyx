@@ -1325,7 +1325,7 @@ rolled sources, independent sources, BJTs, MOSFETs, JFETs and diodes.
  The method used in the analysis is a sub-optimal numerical search.
  For large circuits it may take a considerable time or fail to find all
  poles and zeros.
- For some circuits, the method becomes "lost" and finds an excessive number
+ For some circuits, the method becomes `lost' and finds an excessive number
  of poles or zeros.
 \end_layout
 
@@ -8087,8 +8087,8 @@ reference "sec:Non-linear-Dependent-Sources"
 \end_inset
 
 ), as well as E- and G-sources and R-, L-, or C-devices.
- The syntactic difference is that "compile-time" expressions are within
- braces, but "run-time" expressions have no braces.
+ The syntactic difference is that `compile-time' expressions are within
+ braces, but `run-time' expressions have no braces.
  To make things more complicated, the back-end ngspice scripting language
  accepts arithmetic/logic expressions that operate only on its own scalar
  or vector data sets (
@@ -10827,15 +10827,15 @@ noisy (or noise)
 \end_layout
 
 \begin_layout Standard
-where "
+where `
 \begin_inset Formula $k$
 \end_inset
 
-" is the Boltzmann's constant, and "
+' is the Boltzmann's constant, and `
 \begin_inset Formula $T$
 \end_inset
 
-" the instance temperature.
+' the instance temperature.
 \end_layout
 
 \begin_layout Standard
@@ -11490,8 +11490,8 @@ COSC 17 23 10U IC=3V
 Ngspice provides a detailed model for capacitors.
  Capacitors in the netlist can be specified giving their capacitance or
  their geometrical and physical characteristics.
- Following the original SPICE3 "convention", capacitors specified by their
- geometrical or physical characteristics are called "semiconductor capacitors"
+ Following the original SPICE3 `convention', capacitors specified by their
+ geometrical or physical characteristics are called `semiconductor capacitors'
  and are described in the next section.
 \end_layout
 
@@ -14886,7 +14886,7 @@ The use of an ideal element that is highly nonlinear such as a switch can
 \begin_layout Itemize
 First, it is wise to set ideal switch impedances just high or low enough
  to be negligible with respect to other circuit elements.
- Using switch impedances that are close to "ideal" in all cases aggravates
+ Using switch impedances that are close to `ideal' in all cases aggravates
  the problem of discontinuities mentioned above.
  Of course, when modeling real devices such as MOSFETS, the on resistance
  should be adjusted to a realistic level depending on the size of the device
@@ -24326,8 +24326,8 @@ Additional Documentation Available:
 S.
  Lin and E.
  S.
- Kuh, "Pade Approximation Applied to Transient Simulation of Lossy Coupled
- Transmission Lines," Proc.
+ Kuh, `Pade Approximation Applied to Transient Simulation of Lossy Coupled
+ Transmission Lines,' Proc.
  IEEE Multi-Chip Module Conference, 1992, pp.
  52-55.
 \end_layout
@@ -24337,8 +24337,8 @@ S.
  Lin, M.
  Marek-Sadowska, and E.
  S.
- Kuh, "SWEC: A StepWise Equivalent Conductance Timing Simulator for CMOS
- VLSI Circuits," European Design Automation Conf., February 1991, pp.
+ Kuh, `SWEC: A StepWise Equivalent Conductance Timing Simulator for CMOS
+ VLSI Circuits,' European Design Automation Conf., February 1991, pp.
  142-148.
 \end_layout
 
@@ -24346,7 +24346,7 @@ S.
 S.
  Lin and E.
  S.
- Kuh, "Transient Simulation of Lossy Interconnect," Proc.
+ Kuh, `Transient Simulation of Lossy Interconnect,' Proc.
  Design Automation Conference, Anaheim, CA, June 1992, pp.
  81-86.
 \end_layout
@@ -27939,7 +27939,7 @@ The junction diode is the basic semiconductor device and the simplest one
 \emph on
 Forward bias
 \emph default
-: the anode is more positive than the cathode, the diode is "on" and can
+: the anode is more positive than the cathode, the diode is `on' and can
  conduct large currents.
  To avoid convergence problems and unrealistic high current, it is prudent
  to specify a series resistance to limit current with the 
@@ -27956,7 +27956,7 @@ rs
 \emph on
 Reverse bias
 \emph default
-: the cathode is more positive than the anode and the diode is "off".
+: the cathode is more positive than the anode and the diode is `off'.
  A reverse bias diode conducts a small leakage current.
 \end_layout
 
@@ -28088,7 +28088,7 @@ IS_{eff}(e^{\frac{qV_{D}}{NkT}}-1)+V_{D}\cdot GMIN, & \mathrm{if}\;V_{D}\geq-3\f
 The breakdown region must be described with more depth since the breakdown
  is not modeled physically.
  As written before, the breakdown modeling is based on two model parameters:
- the "nominal breakdown voltage" 
+ the `nominal breakdown voltage' 
 \family typewriter
 \series bold
 bv
@@ -28410,7 +28410,7 @@ JSW(T)={\rm JSW}\:e^{\frac{logfactor}{{\rm N}}}
 \end_layout
 
 \begin_layout Standard
-where "logfactor" is defined as
+where `logfactor' is defined as
 \end_layout
 
 \begin_layout Standard
@@ -30039,8 +30039,8 @@ ISC
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-C leakage saturation current (area is "areab" for vertical devices and
- "areac" for lateral).
+B-C leakage saturation current (area is `areab' for vertical devices and
+ `areac' for lateral).
 \end_layout
 
 \end_inset
@@ -30920,8 +30920,8 @@ CJC
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-C zero-bias depletion capacitance (area is "areab" for vertical devices
- and "areac" for lateral).
+B-C zero-bias depletion capacitance (area is `areab' for vertical devices
+ and `areac' for lateral).
 \end_layout
 
 \end_inset
@@ -31207,8 +31207,8 @@ CJS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Zero-bias collector-substrate capacitance (area is "areac" for vertical
- devices and"areab" for lateral).
+Zero-bias collector-substrate capacitance (area is `areac' for vertical
+ devices and `areab' for lateral).
 \end_layout
 
 \end_inset
@@ -46835,7 +46835,7 @@ Some of the other features of the instance and
 gain=5.0
 \family default
 .
- This portion of the card assigns a value to a parameter of the "gain" model.
+ This portion of the card assigns a value to a parameter of the `gain' model.
  There are other parameters that can be assigned values for this model,
  and in general code models will have several.
  In addition to numeric values, code model parameters can take non-numeric
@@ -64873,7 +64873,7 @@ MAXORD=x [*] specifies the maximum order for the numerical integration method
 
 \begin_layout Description
 METHOD=name sets the numerical integration method used by SPICE.
- Possible names are "Gear" or "trapezoidal" (or just "trap").
+ Possible names are `Gear' or `trapezoidal' (or just `trap').
  The default is trapezoidal.
  
 \end_layout
@@ -67396,7 +67396,7 @@ The selection of the delta time step (NT) is worth discussing.
  Gaussian white noise has unlimited bandwidth and thus unlimited energy
  content.
  This is unrealistic.
- The bandwidth of real noise is limited, but it is still called "White"
+ The bandwidth of real noise is limited, but it is still called `White'
  if it is the same level throughout the frequency range of interest, e.g.
  the bandwidth of your system.
  Thus you may select NT to be a factor of 10 smaller than the frequency
@@ -70314,7 +70314,7 @@ print
 \family default
  command in the previous section for more details.
  For compatibility with SPICE2, the following five additional values can
- be accessed for the ac analysis by replacing the "V" in V(N1,N2) with:
+ be accessed for the ac analysis by replacing the `V' in V(N1,N2) with:
 \end_layout
 
 \end_inset
@@ -71490,7 +71490,7 @@ reference "sec:LINUX"
  If you are using X on a workstation, the DISPLAY variable should already
  be set; if you want to display graphics on a system different from the
  one you are running ngspice or ngutmeg on, DISPLAY should be of the form
- "machine:0.0".
+ `machine:0.0'.
  See the appropriate documentation on the X Window System for more details.
 \end_layout
 
@@ -71508,11 +71508,11 @@ reference "sec:MS-Windows"
 \end_layout
 
 \begin_layout Standard
-The front-end may be run as a separate "stand-alone" program under the name
+The front-end may be run as a separate `stand-alone' program under the name
  ngnutmeg.
  ngnutmeg is a subset of ngspice dedicated to data evaluation, still made
  available for historical reasons.
- Ngnutmeg will read in the "raw" data output file created by ngspice -r
+ Ngnutmeg will read in the `raw' data output file created by ngspice -r
  or by the write command during an interactive ngspice session.
 \end_layout
 
@@ -75336,14 +75336,14 @@ reference "sec:Variables"
 Historical note: The final releases of Berkeley Spice introduced a command
  shell and scripting possibilities.
  The former releases were not interactive.
- The choice for the scripting language was an early version of "csh", the
+ The choice for the scripting language was an early version of `csh', the
  C-shell, which was 
 \emph on
 en vogue
 \emph default
  back then as an improvement over the ubiquitous Bourne Shell.
  Berkeley Spice incorporated a modified csh source code that, instead of
- invoking the unix "exec" system call, executed internal spice C subroutines.
+ invoking the unix `exec' system call, executed internal spice C subroutines.
  Apart from bug fixes, this is still how ngspice works.
 \end_layout
 
@@ -75353,7 +75353,7 @@ The csh-like scripting language is active in
 .control
 \family default
  sections.
- It works on "strings", and does string substitution of "environment" variables.
+ It works on `strings', and does string substitution of `environment' variables.
  You see the csh at work in ngspice with 
 \family typewriter
 set foo = "bar"; set baz = "bar$foo"
@@ -78288,11 +78288,11 @@ Using the old style, its first form is used by simple devices that have
  one principal value (resistors, capacitors, etc.) where the second form
  is for more complex devices (bjt's, etc.).
  Model parameters can be changed with the second form if the name contains
- a "#".
- For specifying a list of parameters as values, start it with "[", followed
- by the values in the list, and end with "]".
+ a `#'.
+ For specifying a list of parameters as values, start it with `[', followed
+ by the values in the list, and end with `]'.
  Be sure to place a space between each of the values and before and after
- the "[" and "]".
+ the `[' and `]'.
 \end_layout
 
 \begin_layout Standard
@@ -79751,7 +79751,7 @@ defines types for vectors and plots.
  abbrev will be used to parse things like abbrev(name) and to label axes
  with M<abbrev>, instead of numbers.
  It may be omitted.
- Also, the command "deftype p plottype pattern ..." will assign plottype as
+ Also, the command `deftype p plottype pattern ...' will assign plottype as
  the name to any plot with one of the patterns in its Name: field.
 \end_layout
 
@@ -80713,7 +80713,7 @@ specwindow:
 This variable is set to one of the following strings, which will determine
  the type of windowing used for the Fourier transform in the spec and fft
  command.
- If not set, the default is "hanning".
+ If not set, the default is `hanning'.
 \end_layout
 
 \begin_layout Description
@@ -84246,7 +84246,7 @@ everything All of the above.
 \end_layout
 
 \begin_layout Standard
-* listed incorrectly as "Transient iterations per point".
+* listed incorrectly as `Transient iterations per point'.
 \end_layout
 
 \begin_layout Subsection
@@ -94315,7 +94315,7 @@ ngspice may be compiled as a shared library.
 \end_layout
 
 \begin_layout Standard
-So you may send an input "file" with a netlist to ngspice, start the simulation
+So you may send an input `file' with a netlist to ngspice, start the simulation
  in a separate thread, read back simulation data at each time point, stop
  the simulator depending on some condition, alter device or model parameters
  and then resume the simulation.
@@ -95323,7 +95323,7 @@ Sending output from stdout, stderr to caller.
  function.
  The char* string is generated by assembling the print outputs of the above
  mentioned functions according to the following rules: The string commences
- with "stdout", if directed to stdout by ngspice (with "stderr" respectively);
+ with `stdout', if directed to stdout by ngspice (with `stderr' respectively);
  all tokens are assembled in sequence, taking the printf format specifiers
  into account, until `
 \family typewriter
@@ -96393,7 +96393,7 @@ Example applications
 \begin_layout Standard
 Three executables (coming with source code) serve as examples for controlling
  ngspice.
- These are not meant to be "production" programs, but just give some commented
+ These are not meant to be `production' programs, but just give some commented
  example usages of the interface.
 \end_layout
 
@@ -98108,7 +98108,7 @@ you
  You must also provide a maximum iteration count in case the target can
  not be achieved.
  Balance time, specifications, and every other parameter.
- For a balance between quick and accurate convergence adjust the "factor"
+ For a balance between quick and accurate convergence adjust the `factor'
  variable, at the beginning of minimumSteepestDescent in the file differentiate.t
 cl.
 \end_layout
@@ -100142,12 +100142,12 @@ reference "fig:VCC,-Collector-and"
 
  should appear.
  Notice in the circuit description that the power supply voltage source
- and the node it is connected to both have the name "vcc".
+ and the node it is connected to both have the name `vcc'.
  The 
 \family typewriter
 plot
 \family default
- command above has plotted the node voltage "vcc".
+ command above has plotted the node voltage `vcc'.
  However, it is also possible to plot branch currents through voltage sources
  in a circuit.
  ngspice always adds the special suffix "#branch" to voltage source names.
@@ -100230,7 +100230,7 @@ run
  However, ngspice allows analysis mode changes directly from the ngspice
  prompt.
  All that is required is to enter the control line, e.g.
- op (without the leading ".").
+ op (without the leading `.').
  ngspice will interpret the information on the line and start the new analysis
  run immediately, without the need to enter a new "
 \family typewriter
@@ -100280,7 +100280,7 @@ ngspice 6 -> ac dec 10 0.01 100
 \begin_layout Standard
 This command runs a small-signal swept AC analysis of the circuit to compute
  the magnitude and phase responses.
- In this example, the sweep is logarithmic with "decade" scaling, 10 points
+ In this example, the sweep is logarithmic with `decade' scaling, 10 points
  per decade, and lower and upper frequencies of 0.01 Hz and 100 Hz.
  Since the command sweeps through a range of frequencies, the results are
  vectors of values and are examined with the 
@@ -100288,7 +100288,7 @@ This command runs a small-signal swept AC analysis of the circuit to compute
 plot
 \family default
  command.
- Issue to the following command to plot the response curve at node "coll":
+ Issue to the following command to plot the response curve at node `coll':
 \end_layout
 
 \begin_layout LyX-Code
@@ -100297,14 +100297,14 @@ ngspice 7 -> plot coll
 
 \begin_layout Standard
 This plot shows the AC gain from input to the collector.
- (Note that our input source in the circuit description "vin" contained
- parameters of the form "AC 1.0" designating that a unit-amplitude AC signal
+ (Note that our input source in the circuit description `vin' contained
+ parameters of the form `AC 1.0' designating that a unit-amplitude AC signal
  was applied at this point.) For plotting data from an AC analysis, ngspice
  chooses automatically a logarithmic scaling for the frequency (x) axis.
 \end_layout
 
 \begin_layout Standard
-To produce a more traditional "Bode" gain phase plot (again with automatic
+To produce a more traditional `Bode' gain phase plot (again with automatic
  logarithmic scaling on the frequency axis), we use the expression capability
  of the 
 \family typewriter
@@ -100327,7 +100327,7 @@ ngspice 9 -> dc vcc 0 15 0.1
 \end_layout
 
 \begin_layout Standard
-This command sweeps the supply voltage "vcc" from 0 to 15 volts in 0.1 volt
+This command sweeps the supply voltage `vcc' from 0 to 15 volts in 0.1 volt
  increments.
  To plot the results, issue the command:
 \end_layout
@@ -106850,7 +106850,7 @@ Creating an XSPICE executable that incorporates these new models
 \end_layout
 
 \begin_layout Itemize
-The use of "node bridge" models to translate data between the data types
+The use of `node bridge' models to translate data between the data types
  in the simulation
 \end_layout
 
@@ -107024,9 +107024,9 @@ rbig coll 0 1e12
 \end_layout
 
 \begin_layout Standard
-Notice the component "aamp".
+Notice the component `aamp'.
  This is an XSPICE code model device.
- All XSPICE code model devices begin with the letter "a" to distinguish
+ All XSPICE code model devices begin with the letter `a' to distinguish
  them from other ngspice devices.
  The actual code model used is referenced through a user-defined identifier
  at the end of the line - in this case"gain_block".
@@ -107044,19 +107044,19 @@ Notice the component "aamp".
 
 \begin_layout Standard
 Notice also that input and output impedances of the one-transistor amplifier
- circuit are modeled with the resistors "rzin" and "rzout", since the "gain"
+ circuit are modeled with the resistors `rzin' and `rzout', since the "gain"
  code model defaults to an ideal voltage-input, voltage-output device with
  infinite input impedance and zero output impedance.
 \end_layout
 
 \begin_layout Standard
-Lastly, note that a special resistor "rbig" with value "1e12" has been included
- at the opposite side of the output impedance resistor "rzout".
+Lastly, note that a special resistor `rbig' with value `1e12' has been included
+ at the opposite side of the output impedance resistor `rzout'.
  This resistor is required by ngspice's matrix solution formula.
- Without it, the resistor "rzout" would have only one connection to the
+ Without it, the resistor `rzout' would have only one connection to the
  circuit, and an ill-formed matrix could result.
  One way to avoid such problems without adding resistors explicitly is to
- use the ngspice "rshunt" option described in this document under ngspice
+ use the ngspice `rshunt' option described in this document under ngspice
  Syntax Extensions/General Enhancements.
 \end_layout
 
@@ -107090,7 +107090,7 @@ Now issue the "run" command and when the prompt returns, issue the
 \family typewriter
 plot
 \family default
- command to examine the voltage at the node "coll".
+ command to examine the voltage at the node `coll'.
 \end_layout
 
 \begin_layout LyX-Code
@@ -107759,22 +107759,22 @@ r2 out 0 1e12
 \begin_layout Standard
 This circuit is a high-level design of a sampled-data filter.
  An analog step waveform (created from a ngspice "pulse" waveform) is introduced
- as "v1" and converted to digital by code model instance "abridge".
- This digital data is used to enable a Nand-Gate oscillator ("aclk") after
+ as `v1' and converted to digital by code model instance `abridge'.
+ This digital data is used to enable a Nand-Gate oscillator (`aclk') after
  a short delay.
  The Nand-Gate oscillator generates a square-wave clock signal with a period
  of approximately two times the gate delay, which is specified as 1e-5 seconds.
- This 50 kHz clock is divided by a series of D Flip Flops ("adiv2", "adiv4",
- "adiv8") to produce a square-wave at approximately 6.25 kHz.
- Note particularly the use of the reserved word "NULL" for certain nodes
+ This 50 kHz clock is divided by a series of D Flip Flops (`adiv2', `adiv4',
+ `adiv8') to produce a square-wave at approximately 6.25 kHz.
+ Note particularly the use of the reserved word `NULL' for certain nodes
  on the D Flip Flops.
  This tells the code model that there is no node connected to these ports
  of the flip flop.
 \end_layout
 
 \begin_layout Standard
-The divide-by-8 and enable waveforms are converted by the instance "abridge2"
- to the format required by the User-Defined Node type "real", which expected
+The divide-by-8 and enable waveforms are converted by the instance `abridge2'
+ to the format required by the User-Defined Node type `real', which expected
  real-valued data.
  The output of this instance on node "filt_in" is a real valued square wave
  that oscillates between values of -1 and 1.
@@ -107783,19 +107783,19 @@ The divide-by-8 and enable waveforms are converted by the instance "abridge2"
 \end_layout
 
 \begin_layout Standard
-This signal is then passed through subcircuit "xfilter" that contains a
- digital low-pass filter clocked by node "clk".
+This signal is then passed through subcircuit `xfilter' that contains a
+ digital low-pass filter clocked by node `clk'.
  The result of passing this square-wave through the digital low-pass filter
  is the production of a sampled sine wave (the filter passes only the fundamenta
 l of the square-wave input) on node "filt_out".
  This signal is then converted back to ngspice analog data on node "a_out"
- by node bridge instance "abridge3".
+ by node bridge instance `abridge3'.
 \end_layout
 
 \begin_layout Standard
 The resulting analog waveform is then passed through an op-amp-based low-pass
- analog filter constructed around subcircuit "xlpf" to produce the final
- output at analog node "lpf_out".
+ analog filter constructed around subcircuit `xlpf' to produce the final
+ output at analog node `lpf_out'.
 \end_layout
 
 \begin_layout Subsection
@@ -107908,7 +107908,7 @@ Nutmeg Plot of Filter Input and Output
 
 \begin_layout Standard
 You can also plot data from nodes inside a subcircuit.
- For example, to plot the data on node "x1a" in subcircuit "xfilter", create
+ For example, to plot the data on node `x1a' in subcircuit `xfilter', create
  a pathname to this node with a dot separator.
 \end_layout
 
@@ -107927,7 +107927,7 @@ reference "fig:Nutmeg-Plot-of"
 
 .
  Note that the waveform contains vertical segments.
- These segments are caused by the non-zero delays in the "real gain" models
+ These segments are caused by the non-zero delays in the `real gain' models
  used within the subcircuit.
  Each vertical segment is actually a step with a width equal to the model
  delay (1e-9 seconds).
@@ -107984,7 +107984,7 @@ Nutmeg Plot of Subcircuit Internal Node
 
 \begin_layout Standard
 To examine data such as the closely spaced events inside the subcircuit
- at node "xfilter.x1a", it is often convenient to use the "
+ at node `xfilter.x1a', it is often convenient to use the "
 \family typewriter
 eprint
 \family default
@@ -108138,7 +108138,7 @@ ven code model functions.
 
 \begin_layout Standard
 A similar output is obtained when printing the values of digital nodes.
- For example, print the values of the node "div8 out" as follows:
+ For example, print the values of the node `div8 out' as follows:
 \end_layout
 
 \begin_layout LyX-Code
@@ -108218,7 +108218,7 @@ From this printout, we see that digital node values are composed of a two
  character string.
  The first character (0, 1, or U) gives the state of the node (logic zero,
  logic one, or unknown logic state).
- The second character (s, r, z, u) gives the "strength" of the logic state
+ The second character (s, r, z, u) gives the `strength' of the logic state
  (strong, resistive, hi-impedance, or undetermined).
 \end_layout
 
@@ -114115,7 +114115,7 @@ power-up
 
  transition.
  Currently, all sources within the simulator are automatically ramped to
- the "final" time-zero value if a RAMPTIME option is specified.
+ the `final' time-zero value if a RAMPTIME option is specified.
 \end_layout
 
 \begin_layout Subsubsection
@@ -123115,7 +123115,7 @@ A damped Newton method is used as the primary solution technique for the
  device-level partial differential equations.
  This algorithm is based on an iterative loop that terminates when the error
  in the solution is small enough or the iteration limit is reached.
- Error tolerances are used when determining if the error is “small enough”.
+ Error tolerances are used when determining if the error is `small enough'.
  The tolerances are expressed in terms of an absolute, solution-independent
  error and a relative, solution-dependent error.
  The absolute-error limit can be set on this card.
@@ -136799,7 +136799,7 @@ reference "sub:Gnuplot:-Graphics-output"
 --with-tcl=tcldir
 \family default
 \series default
- When configured with this option the tcl module "tclspice" is compiled
+ When configured with this option the tcl module `tclspice' is compiled
  and installed instead of plain ngspice.
 \end_layout
 
@@ -139550,7 +139550,7 @@ tests
 \family typewriter
 .save
 \family default
- "what" "where.test" to every input (
+ `what' `where.test' to every input (
 \family sans
 *.cir
 \family default
@@ -139700,7 +139700,7 @@ ion for educational, research and non-profit purposes, without fee, and
  in all copies.
  This software program and documentation are copyrighted by The Regents
  of the University of California.
- The software program and documentation are supplied "as is", without any
+ The software program and documentation are supplied `as is', without any
  accompanying services from The Regents.
  The Regents does not warrant that the operation of the program will be
  uninterrupted or error-free.
@@ -139969,7 +139969,7 @@ To All Licensees, Distributors of Any Version of BSD:
 \end_layout
 
 \begin_layout Standard
-As you know, certain of the Berkeley Software Distribution ("BSD") source
+As you know, certain of the Berkeley Software Distribution (`BSD') source
  code files require that further distributions of products containing all
  or portions of the software, acknowledge within their advertising materials
  that such products contain software developed by UC Berkeley and its contributo
@@ -139981,10 +139981,10 @@ Specifically, the provision reads:
 \end_layout
 
 \begin_layout Standard
-"3.
+`3.
  All advertising materials mentioning features or use of this software must
  display the following acknowledgment: This product includes software developed
- by the University of California, Berkeley and its contributors."
+ by the University of California, Berkeley and its contributors.'
 \end_layout
 
 \begin_layout Standard
