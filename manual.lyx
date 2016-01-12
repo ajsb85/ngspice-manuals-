@@ -63667,8 +63667,11 @@ The `real' node type provides for event-driven simulation with double-precision
  For inversion, the sign of the value is reversed.
  For node resolution, the resultant value at a node is the sum of all values
  output to that node.
- The node is implemented as a user defined node in ngspice/src/xspice/icm/xtraev
-t/real.
+ The node is implemented as a user defined node in 
+\family sans
+ngspice/src/xspice/icm/xtraevt/real
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -63684,8 +63687,11 @@ The `int' node type provides for event-driven simulation with integer data.
  For inversion, the sign of the integer value is reversed.
  For node resolution, the resultant value at a node is the sum of all values
  output to that node.
- The node is implemented as a user defined node in ngspice/src/xspice/icm/xtraev
-t/int.
+ The node is implemented as a user defined node in 
+\family sans
+ngspice/src/xspice/icm/xtraevt/int
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -63981,8 +63987,11 @@ Under OS MINGW, a direct compilation would require the additional installation
 \family typewriter
 ./mingw-compile.sh
 \family default
-, you will obtain admsXml.exe, copied to MSYS /bin, and you are ready to
- go.
+, you will obtain admsXml.exe, copied to MSYS 
+\family sans
+/bin
+\family default
+, and you are ready to go.
  To facilitate installation under MS Windows, a 
 \family typewriter
 \series bold
@@ -63998,7 +64007,11 @@ target "http://ngspice.sourceforge.net/adms2/adms-admsXml-Win32-bin.zip"
 \end_inset
 
  is available.
- Just copy it to MSYS /bin directory and start working on your verilog models.
+ Just copy it to MSYS 
+\family sans
+/bin
+\family default
+ directory and start working on your verilog models.
 \end_layout
 
 \begin_layout Standard
@@ -64843,8 +64856,11 @@ reference "sub:Linearize*:-Interpolate-to"
 
 ) in control or interactive mode to achieve similar outputs by post-processing
  of data.
- See ngspice/examples/xspice/delta-sigma/delta-sigma-1.cir how INTERP will
- reduce memory requirements and speeds up plotting.
+ See 
+\family sans
+ngspice/examples/xspice/delta-sigma/delta-sigma-1.cir
+\family default
+ how INTERP will reduce memory requirements and speeds up plotting.
 \end_layout
 
 \begin_layout Description
@@ -71591,7 +71607,11 @@ git clone git://ngspice.git.sourceforge.net/gitroot/ngspice/ngspice
 
 \begin_layout Standard
 You need to have Git installed, which is available for all three OSs.
- The whole source tree is then available in <current directory>/ngspice.
+ The whole source tree is then available in 
+\family sans
+<current directory>/ngspice
+\family default
+.
  Compilation and local installation is again described in 
 \series bold
 INSTALL
@@ -72786,7 +72806,11 @@ share
 \backslash
 ngspice
 \backslash
-scripts (Windows) or /usr/local/share/ngspice/scripts (Linux).
+scripts (Windows) or 
+\family sans
+/usr/local/share/ngspice/scripts
+\family default
+ (Linux).
  The path may be overridden by setting the environmental variable SPICE_SCRIPTS
  to a path where spinit is located.
  ngspice for Windows will also search for 
@@ -72996,7 +73020,10 @@ If the standard path for the libraries (see standard spinit above or
 \family typewriter
 /usr/local/lib/spice
 \family default
- under CYGWIN and Linux) is not adequate, you may add for example the ./configure
+ under CYGWIN and Linux) is not adequate, you may add for example the 
+\family sans
+./configure
+\family default
  options 
 \family typewriter
 --prefix=/usr --libdir=/usr/lib64 
@@ -73077,25 +73104,45 @@ Ngspice specific variables
 \end_layout
 
 \begin_layout Description
-SPICE_LIB_DIR default: /usr/local/share/ngspice (Linux, CYGWIN), C:
+SPICE_LIB_DIR default: 
+\family sans
+/usr/local/share/ngspice
+\family default
+ (Linux, CYGWIN), 
+\family sans
+C:
 \backslash
 Spice
 \backslash
 share
 \backslash
-ngspice (Windows)
+ngspice
+\family default
+ (Windows)
 \end_layout
 
 \begin_layout Description
-SPICE_EXEC_DIR default: /usr/local/bin (Linux, CYGWIN), C:
+SPICE_EXEC_DIR default: 
+\family sans
+/usr/local/bin
+\family default
+ (Linux, CYGWIN), 
+\family sans
+C:
 \backslash
 Spice
 \backslash
-bin (Windows)
+bin
+\family default
+ (Windows)
 \end_layout
 
 \begin_layout Description
-SPICE_BUGADDR default: http://ngspice.sourceforge.net/bugrep.html
+SPICE_BUGADDR default: 
+\family sans
+http://ngspice.sourceforge.net/bugrep.html
+\family default
+
 \begin_inset Newline newline
 \end_inset
 
@@ -73127,7 +73174,11 @@ Format of the rawfile.
 \end_layout
 
 \begin_layout Description
-SPICE_NEWS default: $SPICE_LIB_DIR/news 
+SPICE_NEWS default: 
+\family sans
+$SPICE_LIB_DIR/news
+\family default
+ 
 \begin_inset Newline newline
 \end_inset
 
@@ -73136,7 +73187,11 @@ A file that is copied verbatim to stdout when ngspice starts in interactive
 \end_layout
 
 \begin_layout Description
-SPICE_HELP_DIR default: $SPICE_LIB_DIR/helpdir
+SPICE_HELP_DIR default:
+\family sans
+ $SPICE_LIB_DIR/helpdir
+\family default
+
 \begin_inset Newline newline
 \end_inset
 
@@ -73156,7 +73211,11 @@ Used in the
 \end_layout
 
 \begin_layout Description
-SPICE_SCRIPTS default: $SPICE_LIB_DIR/scripts 
+SPICE_SCRIPTS default: 
+\family sans
+$SPICE_LIB_DIR/scripts
+\family default
+ 
 \begin_inset Newline newline
 \end_inset
 
@@ -73164,7 +73223,11 @@ In this directory the spinit file will be searched.
 \end_layout
 
 \begin_layout Description
-SPICE_PATH default: $SPICE_EXEC_DIR/ngspice
+SPICE_PATH default: 
+\family sans
+$SPICE_EXEC_DIR/ngspice
+\family default
+
 \begin_inset Newline newline
 \end_inset
 
@@ -73193,7 +73256,11 @@ SPICE_NO_DATASEG_CHECK default: undefined
 \end_inset
 
 If defined, will suppress memory resource info (probably obsolete, not used
- on Windows or where the /proc information system is available.) 
+ on Windows or where the 
+\family sans
+/proc
+\family default
+ information system is available.) 
 \end_layout
 
 \begin_layout Description
@@ -74001,7 +74068,11 @@ reference "sub:BSIMSOI-models"
 \end_layout
 
 \begin_layout Standard
-If you run ./configure without 
+If you run 
+\family sans
+./configure
+\family default
+ without 
 \family typewriter
 --enable-openmp
 \family default
@@ -79130,7 +79201,11 @@ Dumps the control sequence to the screen (all statements inside the
 \series bold
 cdump
 \series default
- to /examples/Monte_Carlo/MonteCarlo.sp.
+ to 
+\family sans
+/examples/Monte_Carlo/MonteCarlo.sp
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -92615,8 +92690,11 @@ Intro
 \end_layout
 
 \begin_layout Standard
-A command line script, available from the ngspice distribution at examples/contr
-ol_structs/s-param.cir, together with the command wrs2p (see Chapt.
+A command line script, available from the ngspice distribution at 
+\family sans
+examples/control_structs/s-param.cir
+\family default
+, together with the command wrs2p (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -93040,8 +93118,11 @@ Usage
 
 \begin_layout Standard
 Copy and then edit s-param.cir.
- You will find this file in directory /examples/control_structs of the ngspice
- distribution.
+ You will find this file in directory 
+\family sans
+/examples/control_structs
+\family default
+ of the ngspice distribution.
 \end_layout
 
 \begin_layout Standard
@@ -93267,8 +93348,11 @@ MS Windows Graphical User Interface
 
 \begin_layout Standard
 If compiled properly (e.g.
- using the --with-wingui flag for ./configure under MINGW), ngspice for Windows
- offers a simple graphical user interface.
+ using the --with-wingui flag for 
+\family sans
+./configure
+\family default
+ under MINGW), ngspice for Windows offers a simple graphical user interface.
  In fact this interface does not offer much more for data input than a console
  would offer, e.g.
  command line inputs, command history and program text output.
@@ -93622,7 +93706,11 @@ MS Windows Console
 \end_layout
 
 \begin_layout Standard
-If the --with-wingui flag for ./configure under MINGW is omitted (see 
+If the --with-wingui flag for 
+\family sans
+./configure
+\family default
+ under MINGW is omitted (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:ngspice-mingw-or"
@@ -93716,8 +93804,11 @@ reference "sub:Plot:-Plot-values"
 \end_inset
 
 ) command.
- If ngspice is compiled with the --without-x flag for ./configure, a console
- application without graphical interface results.
+ If ngspice is compiled with the --without-x flag for 
+\family sans
+./configure
+\family default
+, a console application without graphical interface results.
  For more sophisticated input user interfaces please have a look at Chapt.
  
 \begin_inset CommandInset ref
@@ -94083,7 +94174,11 @@ target "http://www.tatsuromatsuoka.com/gnuplot/Eng/winbin/"
 
 ).
  On Windows expand the zip file to a directory of your choice, add the path
- <any directory>/gnuplot/bin to the PATH variable, and go...
+ 
+\family sans
+<any directory>/gnuplot/bin
+\family default
+ to the PATH variable, and go...
  The command to invoke Gnuplot (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -102699,7 +102794,10 @@ The first examples is a LC band pass filter, where L and C device parameters
  will be changed 100 times.
  Each change is followed by an ac analysis.
  All graphs of output voltage versus frequency are plotted.
- The file is available in the distribution as /examples/Monte_Carlo/MonteCarlo.sp
+ The file is available in the distribution as 
+\family sans
+/examples/Monte_Carlo/MonteCarlo.sp
+\family default
  as well as from the 
 \begin_inset CommandInset href
 LatexCommand href
@@ -103003,7 +103101,11 @@ Example 2
 
 \begin_layout Standard
 A more sophisticated input file for Monte Carlo simulation is distributed
- with the file /examples/Monte_Carlo/MC_ring.sp (
+ with the file 
+\family sans
+/examples/Monte_Carlo/MC_ring.sp
+\family default
+ (
 \begin_inset CommandInset href
 LatexCommand href
 name "or git repository"
@@ -103180,7 +103282,11 @@ Data evaluation with Gnuplot
 \end_layout
 
 \begin_layout Standard
-Run the example file /examples/Monte_Carlo/OpWien.sp, described in Chapt.
+Run the example file 
+\family sans
+/examples/Monte_Carlo/OpWien.sp
+\family default
+, described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -103683,18 +103789,29 @@ amp3_slew_rate:VOUT:GE:0.777E6
 \end_layout
 
 \begin_layout Standard
-Each of these entries is linked to a file in the /extract subdirectory,
- having exactly the same names as given here, e.g.
+Each of these entries is linked to a file in the 
+\family sans
+/extract
+\family default
+ subdirectory, having exactly the same names as given here, e.g.
  ac_power, dc_gain, unity_gain, phase_margin, and amp3_slew_rate.
  Each of these files contains an # Info # section, which is currently not
  used.
  The # Commands # section may contain a measurement command (including ASCO
- parameter #SYMBOL#, see file /extract/unity_gain_frequency).
+ parameter #SYMBOL#, see file
+\family sans
+/extract/unity_gain_frequency
+\family default
+).
  It also may contain a 
 \family typewriter
 .control
 \family default
- section (see file /extract/phase_margin_min).
+ section (see file 
+\family sans
+/extract/phase_margin_min
+\family default
+).
  During set-up #SYMBOL# is replaced by the file name, a leading 'z', and
  a trailing number according to the above sequence, starting with 0.
 \end_layout
@@ -103734,7 +103851,11 @@ This is the basic circuit description.
  Its name is saved in variable dt.
  The ac measurements sets another plot ac1.
  To retrieve op data from the former plot, you have to use the {$dt}.<vector>
- notation (see file /extract/amp3_slew_rate).
+ notation (see file 
+\family sans
+/extract/amp3_slew_rate
+\family default
+).
  
 \end_layout
 
@@ -103743,7 +103864,11 @@ n.typ, p.typ
 \end_layout
 
 \begin_layout Standard
-MOSFET parameter files, to be included by amp3.sp.
+MOSFET parameter files, to be included by 
+\family sans
+amp3.sp
+\family default
+.
 \end_layout
 
 \begin_layout Subsubsection*
@@ -103764,8 +103889,15 @@ $ asco-test -ngspice amp3
 \begin_layout Standard
 from the console window.
  Several files will be created during checking.
- If you look at <computer-name>.sp: this is the input file for ngspice_c,
- generated by ASCO.
+ If you look at 
+\family sans
+<computer-name>.sp:
+\family default
+ this is the input file for 
+\family sans
+ngspice_c
+\family default
+, generated by ASCO.
  You will find the additional 
 \family typewriter
 .measure
@@ -103786,17 +103918,24 @@ from the console window.
  section.
  asco-test will display error messages on the console, if the simulation
  or communication with ASCO is not ok.
- The output file <computer-name>.out, generated by ngspice during each simulation
-, contains symbols like zac_power0, zdc_gain1, zunity_gain_frequency2, zphase_ma
-rgin3, zphase_margin4, and zamp3_slew_rate5.
+ The output file 
+\family sans
+<computer-name>.out
+\family default
+, generated by ngspice during each simulation, contains symbols like zac_power0,
+ zdc_gain1, zunity_gain_frequency2, zphase_margin3, zphase_margin4, and
+ zamp3_slew_rate5.
  These are used to communicate the ngspice output data to ASCO.
  ASCO is searching for something like 
 \family typewriter
 zdc_gain1 =
 \family default
 , and then takes the next token as the input value.
- Calling phase_margin twice in amp3.cfg has lead to two measurements in two
- 
+ Calling phase_margin twice in 
+\family sans
+amp3.cfg
+\family default
+ has lead to two measurements in two 
 \family typewriter
 .control
 \family default
@@ -104064,13 +104203,35 @@ run
 \begin_layout Standard
 NMOS (nm) and PMOS (pm) model parameter sets are loaded from three different
  model files, each containing both NMOS and PMOS sets.
- b3.typ is assembled from the original parameter files n.typ and p.typ, provided
- with original ASCO, with some adaptation to ngspice BSIM3.
+ 
+\family sans
+b3.typ
+\family default
+ is assembled from the original parameter files 
+\family sans
+n.typ
+\family default
+ and 
+\family sans
+p.typ
+\family default
+, provided with original ASCO, with some adaptation to ngspice BSIM3.
  The min and max sets are artificially created in that only the gate oxide
- thickness deviates ±1 nm from what is found in model file b3.typ.
+ thickness deviates ±1 nm from what is found in model file 
+\family sans
+b3.typ
+\family default
+.
  In addition the power supply voltage is varied, so in total you will find
- 3 x 3 simulation combinations in the input file <computer-name>.sp (after
- running asco-test).
+ 3 x 3 simulation combinations in the input file 
+\family sans
+<computer-name>.sp
+\family default
+ (after running 
+\family sans
+asco-test
+\family default
+).
 \end_layout
 
 \begin_layout Subsection
@@ -106250,7 +106411,11 @@ XSPICE_EXP
 \family typewriter
 CFLAGS="-DXSPICE_EXP"
 \family default
- to the ./configure command line.
+ to the 
+\family sans
+./configure
+\family default
+ command line.
  The supply ramping function linearly ramps the values of all independent
  sources and the capacitor and inductor code models (code model extension)
  with initial conditions toward their final value at a rate that you define.
@@ -106499,7 +106664,11 @@ reference "sub:How-to-make"
  for MINGW and MS Windows (MS Visual Studio will not do, because we not
  yet have integrated the code model generator into this compiler! You may
  however use all code models later with any ngspice executable.) .
- Then change into directory ngspice/src/xspice/icm/xtradev.
+ Then change into directory 
+\family sans
+ngspice/src/xspice/icm/xtradev
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -106513,8 +106682,15 @@ mkdir d_xxor
 \end_layout
 
 \begin_layout Standard
-Copy the two files cfunc.mod and ifspec.ifs from ngspice/src/xspice/icm/digital/d_
-xor to ngspice/src/xspice/icm/xtradev/d_xxor.
+Copy the two files cfunc.mod and ifspec.ifs from 
+\family sans
+ngspice/src/xspice/icm/digital/d_xor
+\family default
+ to 
+\family sans
+ngspice/src/xspice/icm/xtradev/d_xxor
+\family default
+.
  These two files may serve as a template for your new model!
 \end_layout
 
@@ -106533,7 +106709,11 @@ Make ngspice aware of the new code model by editing file
 \begin_inset Newline newline
 \end_inset
 
-ngspice/src/xspice/icm/xtradev/modpath.lst:
+
+\family sans
+ngspice/src/xspice/icm/xtradev/modpath.lst
+\family default
+:
 \end_layout
 
 \begin_layout Standard
@@ -106541,7 +106721,11 @@ Add a line with the new model name d_xxor.
 \end_layout
 
 \begin_layout Standard
-Redo ngspice by entering directory ngspice/release, and issuing the commands:
+Redo ngspice by entering directory 
+\family sans
+ngspice/release
+\family default
+, and issuing the commands:
 \end_layout
 
 \begin_layout Standard
@@ -106561,16 +106745,30 @@ sudo make install
 \series bold
 And that's it!
 \series default
- In ngspice/release/src/xspice/icm/xtradev/ you now will find cfunc.c and
- ifspec.c and the corresponding object files.
+ In 
+\family sans
+ngspice/release/src/xspice/icm/xtradev/
+\family default
+ you now will find 
+\family sans
+cfunc.c
+\family default
+ and 
+\family sans
+ifspec.c
+\family default
+ and the corresponding object files.
  The new code model d_xxor resides in the shared library xtradev.cm, and
  is available after ngspice is started.
  As a test example you may edit 
 \begin_inset Newline newline
 \end_inset
 
-ngspice/src/xspice/examples/digital_models1.deck, and change line 60 to the
- new model:
+
+\family sans
+ngspice/src/xspice/examples/digital_models1.deck
+\family default
+, and change line 60 to the new model:
 \end_layout
 
 \begin_layout Standard
@@ -106849,8 +107047,11 @@ reference "sub:Interface-Specification-File"
  ff.
  for any details.
  And of course you may take the existing analog, digital, mixed signal and
- other existing code models (to be found in the subdirectories to ngspice/releas
-e/src/xspice/icm) as stimulating examples for your work.
+ other existing code models (to be found in the subdirectories to 
+\family sans
+ngspice/release/src/xspice/icm
+\family default
+) as stimulating examples for your work.
  
 \end_layout
 
@@ -107121,8 +107322,15 @@ Lastly, note that a special resistor `rbig' with value `1e12' has been included
 \end_layout
 
 \begin_layout Standard
-To simulate this circuit, copy the file xspice_c2.cir from the directory
- /src/xspice/examples into a directory in your account.
+To simulate this circuit, copy the file 
+\family typewriter
+xspice_c2.cir
+\family default
+ from the directory 
+\family sans
+/src/xspice/examples
+\family default
+ into a directory in your account.
 \end_layout
 
 \begin_layout LyX-Code
@@ -108675,7 +108883,11 @@ reference "sec:Model-Definition-File"
 \series bold
 modpath.lst
 \series default
- that resides in the library directory ngspice/src/xspice/icm/digital.
+ that resides in the library directory 
+\family sans
+ngspice/src/xspice/icm/digital
+\family default
+.
  Just add the entry 
 \series bold
 d_counter
@@ -109039,8 +109251,16 @@ If you have generated a new code model library, e.g.
 \end_layout
 
 \begin_layout Standard
-to spinit.in in ngspice/src.
- This will create a new spinit if ngspice is recompiled from scratch.
+to spinit.in in 
+\family sans
+ngspice/src
+\family default
+.
+ This will create a new 
+\family sans
+spinit
+\family default
+ if ngspice is recompiled from scratch.
 \end_layout
 
 \begin_layout Standard
@@ -111669,7 +111889,11 @@ a
 \begin_inset Quotes erd
 \end_inset
 
- is the type given in the ifspec.ifs file.
+ is the type given in the 
+\family sans
+ifspec.ifs
+\family default
+ file.
  The same accessor macro can be used regardless of type.
 \end_layout
 
@@ -136583,7 +136807,11 @@ Install from a tarball, e.g.
 
 \begin_layout Standard
 This covers installation from a tarball (for example ngspice-rework-25.tgz,
- to be found at http://sourceforge.net/projects/ngspice/files/).
+ to be found at 
+\family sans
+http://sourceforge.net/projects/ngspice/files/
+\family default
+).
  After downloading the tar ball to a local directory unpack it using:
 \end_layout
 
@@ -136660,8 +136888,11 @@ n step) into the directories where the sources (*.c) are located.
 ./configure --disable-debug
 \family default
 ).
- So if you intend to create a separate object file tree like ngspice/ngbuild/rel
-ease, you may do the following, starting from the default directory ngspice:
+ So if you intend to create a separate object file tree like 
+\family sans
+ngspice/ngbuild/release
+\family default
+, you may do the following, starting from the default directory ngspice:
  
 \end_layout
 
