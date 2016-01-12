@@ -110232,46 +110232,14 @@ If a port is a vector, limits on its size must be specified in the vector
 Vector_Bounds:
 \family default
  keyword followed by a range of integers (e.g.
- 
-\begin_inset Quotes eld
-\end_inset
-
-[1 7]
-\begin_inset Quotes erd
-\end_inset
-
- or 
-\begin_inset Quotes eld
-\end_inset
-
-[3, 20]
-\begin_inset Quotes erd
-\end_inset
-
-).
+ `[1 7]' or `[3, 20]').
  The lower bound of the vector specifies the minimum number of elements
  in the vector; the upper bound specifies the maximum number of elements.
  If the range is unconstrained, or the associated port is not a vector,
- the vector bounds may be specified by a hyphen (
-\begin_inset Quotes eld
-\end_inset
-
--
-\begin_inset Quotes erd
-\end_inset
-
-).
+ the vector bounds may be specified by a hyphen (`-').
  Using the hyphen convention, partial constraints on the vector bound may
- be defined (e.g., 
-\begin_inset Quotes eld
-\end_inset
-
-[2, -]
-\begin_inset Quotes erd
-\end_inset
-
- indicates that the least number of port elements allowed is two, but there
- is no maximum number).
+ be defined (e.g., `[2, -]' indicates that the least number of port elements
+ allowed is two, but there is no maximum number).
 \end_layout
 
 \begin_layout Subsubsection
@@ -110283,81 +110251,11 @@ In some cases, it is desirable to permit a port to remain unconnected to
  any electrical node in a circuit.
  The Null_Allowed field specifies whether this constitutes an error for
  a particular port.
- The Null_Allowed field is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
-Null_Allowed:
-\begin_inset Quotes erd
-\end_inset
-
- keyword and is followed by a boolean constant: 
-\begin_inset Quotes eld
-\end_inset
-
-YES
-\begin_inset Quotes erd
-\end_inset
-
-, 
-\begin_inset Quotes eld
-\end_inset
-
-TRUE
-\begin_inset Quotes erd
-\end_inset
-
-, 
-\begin_inset Quotes eld
-\end_inset
-
-NO
-\begin_inset Quotes erd
-\end_inset
-
- or 
-\begin_inset Quotes eld
-\end_inset
-
-FALSE
-\begin_inset Quotes erd
-\end_inset
-
-.
- The values 
-\begin_inset Quotes eld
-\end_inset
-
-YES
-\begin_inset Quotes erd
-\end_inset
-
- and 
-\begin_inset Quotes eld
-\end_inset
-
-TRUE
-\begin_inset Quotes erd
-\end_inset
-
- are equivalent and specify that it is legal to leave this port unconnected.
- 
-\begin_inset Quotes eld
-\end_inset
-
-NO
-\begin_inset Quotes erd
-\end_inset
-
- or 
-\begin_inset Quotes eld
-\end_inset
-
-FALSE
-\begin_inset Quotes erd
-\end_inset
-
- specify that the port must be connected.
+ The Null_Allowed field is introduced by the `Null_Allowed:' keyword and
+ is followed by a boolean constant: `YES', `TRUE', `NO' or `FALSE'.
+ The values `YES' and `TRUE' are equivalent and specify that it is legal
+ to leave this port unconnected.
+ `NO' or `FALSE' specify that the port must be connected.
 \end_layout
 
 \begin_layout Subsection
@@ -110408,15 +110306,7 @@ Description
 \begin_layout Standard
 The description string is used to describe the purpose and function of the
  parameter.
- It is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
-Description:
-\begin_inset Quotes erd
-\end_inset
-
- keyword followed by a string literal.
+ It is introduced by the `Description:' keyword followed by a string literal.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110425,15 +110315,8 @@ Data Type
 
 \begin_layout Standard
 The parameter's data type is specified by the Data Type field.
- The Data Type field is introduced by the keyword 
-\begin_inset Quotes eld
-\end_inset
-
-Data_Type:
-\begin_inset Quotes erd
-\end_inset
-
- and is followed by a valid data type.
+ The Data Type field is introduced by the keyword `Data_Type:' and is followed
+ by a valid data type.
  Valid data types include boolean, complex, int, real, and string.
 \end_layout
 
@@ -110442,64 +110325,20 @@ Null Allowed
 \end_layout
 
 \begin_layout Standard
-The Null_Allowed field is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
-Null_Allowed:
-\begin_inset Quotes erd
-\end_inset
-
- keyword and is followed by a boolean literal.
- A value of 
-\begin_inset Quotes eld
-\end_inset
-
-TRUE
-\begin_inset Quotes erd
-\end_inset
-
- or 
-\begin_inset Quotes eld
-\end_inset
-
-YES
-\begin_inset Quotes erd
-\end_inset
-
- specify that it is valid for the corresponding SPICE 
+The Null_Allowed field is introduced by the `Null_Allowed:' keyword and
+ is followed by a boolean literal.
+ A value of `TRUE' or `YES' specify that it is valid for the corresponding
+ SPICE 
 \family typewriter
 .MODEL
 \family default
  card to omit a value for this parameter.
  If the parameter is omitted, the default value is used.
  If there is no default value, an undefined value is passed to the code
- model, and the PARAM_NULL( ) macro will return a value of 
-\begin_inset Quotes eld
-\end_inset
-
-TRUE
-\begin_inset Quotes erd
-\end_inset
-
- so that defaulting can be handled within the model itself.
- If the value of Null_Allowed is 
-\begin_inset Quotes eld
-\end_inset
-
-FALSE
-\begin_inset Quotes erd
-\end_inset
-
- or 
-\begin_inset Quotes eld
-\end_inset
-
-NO
-\begin_inset Quotes erd
-\end_inset
-
-, then the simulator will flag an error if the SPICE 
+ model, and the PARAM_NULL( ) macro will return a value of `TRUE' so that
+ defaulting can be handled within the model itself.
+ If the value of Null_Allowed is `FALSE' or `NO', then the simulator will
+ flag an error if the SPICE 
 \family typewriter
 .MODEL
 \family default
@@ -110511,31 +110350,16 @@ Default Value
 \end_layout
 
 \begin_layout Standard
-If the Null_Allowed field specifies 
-\begin_inset Quotes eld
-\end_inset
-
-TRUE
-\begin_inset Quotes erd
-\end_inset
-
- for this parameter, then a default value may be specified.
+If the Null_Allowed field specifies `TRUE' for this parameter, then a default
+ value may be specified.
  This value is supplied for the parameter in the event that the SPICE 
 \family typewriter
 .MODEL
 \family default
  card does not supply a value for the parameter.
  The default value must be of the correct type.
- The Default Value field is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
-Default_Value:
-\begin_inset Quotes erd
-\end_inset
-
- keyword and is followed by a numeric, boolean, complex, or string literal,
- as appropriate.
+ The Default Value field is introduced by the `Default_Value:' keyword and
+ is followed by a numeric, boolean, complex, or string literal, as appropriate.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110558,43 +110382,13 @@ Integer and real parameters may be constrained to accept a limited range
 
 ).
  The lower and upper bounds are inclusive.
- Either the lower or the upper bound may be replaced by a hyphen (
-\begin_inset Quotes eld
-\end_inset
-
--
-\begin_inset Quotes erd
-\end_inset
-
-) to indicate that the bound is unconstrained (e.g.
- 
-\begin_inset Quotes eld
-\end_inset
-
-[10 -]
-\begin_inset Quotes erd
-\end_inset
-
- is read as 
-\begin_inset Quotes eld
-\end_inset
-
-the range of values greater than or equal to 10
-\begin_inset Quotes erd
-\end_inset
-
-).
+ Either the lower or the upper bound may be replaced by a hyphen (`-') to
+ indicate that the bound is unconstrained (e.g.
+ `[10 -]' is read as `the range of values greater than or equal to 10').
  For a totally unconstrained range, a single hyphen with no surrounding
  brackets may be used.
- The parameter value limit is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
-Limits:
-\begin_inset Quotes erd
-\end_inset
-
- keyword and is followed by a range.
+ The parameter value limit is introduced by the `Limits:' keyword and is
+ followed by a range.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110604,49 +110398,10 @@ Vector
 \begin_layout Standard
 The Vector field is used to specify whether a parameter is a vector or a
  scalar.
- Like the PORT TABLE Vector field, it is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
-Vector:
-\begin_inset Quotes erd
-\end_inset
-
- keyword and followed by a boolean value.
- 
-\begin_inset Quotes eld
-\end_inset
-
-TRUE
-\begin_inset Quotes erd
-\end_inset
-
- or 
-\begin_inset Quotes eld
-\end_inset
-
-YES
-\begin_inset Quotes erd
-\end_inset
-
- specify that the parameter is a vector.
- 
-\begin_inset Quotes eld
-\end_inset
-
-FALSE
-\begin_inset Quotes erd
-\end_inset
-
- or 
-\begin_inset Quotes eld
-\end_inset
-
-NO
-\begin_inset Quotes erd
-\end_inset
-
- specify that it is a scalar.
+ Like the PORT TABLE Vector field, it is introduced by the `Vector:' keyword
+ and followed by a boolean value.
+ `TRUE' or `YES' specify that the parameter is a vector.
+ `FALSE' or `NO' specify that it is a scalar.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110674,15 +110429,7 @@ Static Variable Table
 \end_layout
 
 \begin_layout Standard
-The Static Variable table is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
-Static_Var_Table:
-\begin_inset Quotes erd
-\end_inset
-
- keyword.
+The Static Variable table is introduced by the `Static_Var_Table:' keyword.
  It defines the set of valid static variables available to the code model.
  These are variables whose values are retained between successive invocations
  of the code model by the simulator.
@@ -110697,15 +110444,8 @@ Name
 \begin_layout Standard
 The Static variable name is a valid C identifier that will be used in the
  code model to refer to this static variable.
- It is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
-Static_Var_Name:
-\begin_inset Quotes erd
-\end_inset
-
- keyword followed by a valid C identifier.
+ It is introduced by the `Static_Var_Name:' keyword followed by a valid
+ C identifier.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110715,15 +110455,7 @@ Description
 \begin_layout Standard
 The description string is used to describe the purpose and function of the
  static variable.
- It is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
-Description:
-\begin_inset Quotes erd
-\end_inset
-
- keyword followed by a string literal.
+ It is introduced by the `Description:' keyword followed by a string literal.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110757,48 +110489,17 @@ Note that pointer types are used to specify vector values; in such cases,
 
 \begin_layout Standard
 Following is an example of the method used to allocate memory to be referenced
- by a static pointer variable 
-\begin_inset Quotes eld
-\end_inset
-
-x
-\begin_inset Quotes erd
-\end_inset
-
- and subsequently use the allocated memory.
- The example assumes that the value of 
-\begin_inset Quotes eld
-\end_inset
-
-size
-\begin_inset Quotes erd
-\end_inset
-
- is at least 2, else an error would result.
+ by a static pointer variable `x' and subsequently use the allocated memory.
+ The example assumes that the value of `size' is at least 2, else an error
+ would result.
  The references to 
 \family typewriter
 STATIC_VAR(x)
 \family default
  that appear in the example illustrate how to set the value of, and then
- access, a static variable named 
-\begin_inset Quotes eld
-\end_inset
-
-x
-\begin_inset Quotes erd
-\end_inset
-
-.
- In order to use the variable 
-\begin_inset Quotes eld
-\end_inset
-
-x
-\begin_inset Quotes erd
-\end_inset
-
- in this manner, it must be declared in the Static Variable Table of the
- code model's Interface Specification File.
+ access, a static variable named `x'.
+ In order to use the variable `x' in this manner, it must be declared in
+ the Static Variable Table of the code model's Interface Specification File.
 \end_layout
 
 \begin_layout LyX-Code
@@ -110930,16 +110631,8 @@ Macros
 The use of the accessor macros is illustrated in the following example.
  Note that the argument to most accessor macros is the name of a parameter
  or port as defined in the Interface Specification File.
- Note also that all accessor macros except 
-\begin_inset Quotes eld
-\end_inset
-
-ARGS
-\begin_inset Quotes erd
-\end_inset
-
- resolve to an lvalue (C language terminology for something that can be
- assigned a value).
+ Note also that all accessor macros except `ARGS' resolve to an lvalue (C
+ language terminology for something that can be assigned a value).
  Accessor macros do not implement expressions or assignments.
 \end_layout
 
@@ -111734,57 +111427,18 @@ PARAM_NULL(gain)
 
 \begin_layout Description
 PARAM(gain) resolves to the value of the scalar (i.e., non-vector) parameter
- 
-\begin_inset Quotes eld
-\end_inset
-
-gain
-\begin_inset Quotes erd
-\end_inset
-
- that was defined in the Interface Specification File tables.
- The type of 
-\begin_inset Quotes eld
-\end_inset
-
-gain
-\begin_inset Quotes erd
-\end_inset
-
- is the type given in the ifspec.ifs file.
+ `gain'  that was defined in the Interface Specification File tables.
+ The type of `gain' is the type given in the ifspec.ifs file.
  The same accessor macro can be used regardless of type.
- If 
-\begin_inset Quotes eld
-\end_inset
-
-gain
-\begin_inset Quotes erd
-\end_inset
-
- is a string, then PARAM(gain) would resolve to a pointer.
+ If `gain' is a string, then PARAM(gain) would resolve to a pointer.
  PARAM(gain[n]) resolves to the value of the nth element of a vector parameter
- 
-\begin_inset Quotes eld
-\end_inset
-
-gain
-\begin_inset Quotes erd
-\end_inset
-
-.
+ `gain'.
 \end_layout
 
 \begin_layout Description
 PARAM_SIZE(gain) resolves to an integer (int) representing the size of the
- 
-\begin_inset Quotes eld
-\end_inset
-
-gain
-\begin_inset Quotes erd
-\end_inset
-
- vector (which was dynamically determined when the SPICE deck was read).
+ `gain' vector (which was dynamically determined when the SPICE deck was
+ read).
  PARAM_SIZE(gain) is undefined if gain is a scalar.
 \end_layout
 
@@ -111815,14 +111469,7 @@ TOTAL_LOAD(a)
 
 \begin_layout Description
 PORT_SIZE(a) resolves to an integer (int) representing the size of the 
-\begin_inset Quotes eld
-\end_inset
-
-a
-\begin_inset Quotes erd
-\end_inset
-
- port (which was dynamically determined when the SPICE deck was read).
+ `a' port (which was dynamically determined when the SPICE deck was read).
  PORT_SIZE(a) is undefined if gain is a scalar.
 \end_layout
 
@@ -111974,34 +111621,11 @@ OUTPUT_STRENGTH(a)
 \end_layout
 
 \begin_layout Description
-OUTPUT(y) resolves to the value of the scalar output 
-\begin_inset Quotes eld
-\end_inset
-
-y
-\begin_inset Quotes erd
-\end_inset
-
- that was defined in the Interface Specification File tables.
- The type of 
-\begin_inset Quotes eld
-\end_inset
-
-y
-\begin_inset Quotes erd
-\end_inset
-
- is the type given in the ifspec.ifs file.
+OUTPUT(y) resolves to the value of the scalar output `y' that was defined
+ in the Interface Specification File tables.
+ The type of `y' is the type given in the ifspec.ifs file.
  The same accessor macro can be used regardless of type.
- If 
-\begin_inset Quotes eld
-\end_inset
-
-y
-\begin_inset Quotes erd
-\end_inset
-
- is a vector, then OUTPUT(y) would resolve to a pointer.
+ If `y' is a vector, then OUTPUT(y) would resolve to a pointer.
 \end_layout
 
 \begin_layout Description
@@ -112084,23 +111708,7 @@ PARTIAL(y[n],a[m])
 
 \begin_layout Description
 PARTIAL(y,a) resolves to the value of the partial derivative of scalar output
- 
-\begin_inset Quotes eld
-\end_inset
-
-y
-\begin_inset Quotes erd
-\end_inset
-
- with respect to scalar input 
-\begin_inset Quotes eld
-\end_inset
-
-a
-\begin_inset Quotes erd
-\end_inset
-
-.
+ `y' with respect to scalar input `a'.
  The type is always double since partial derivatives are only defined for
  nodes with real valued quantities (i.e., analog nodes).
 \end_layout
@@ -112201,26 +111809,10 @@ STATIC_VAR(x)
 STATIC_VAR(x) resolves to an lvalue or a pointer that is assigned the value
  of some scalar code model result or state defined in the Interface Spec
  File tables, or a pointer to a value or a vector of values.
- The type of 
-\begin_inset Quotes eld
-\end_inset
-
-x
-\begin_inset Quotes erd
-\end_inset
-
- is the type given in the Interface Specification File.
+ The type of `x' is the type given in the Interface Specification File.
  The same accessor macro can be used regardless of type since it simply
  resolves to an lvalue.
- If 
-\begin_inset Quotes eld
-\end_inset
-
-x
-\begin_inset Quotes erd
-\end_inset
-
- is a vector, then STATIC_VAR(x) would resolve to a pointer.
+ If `x' is a vector, then STATIC_VAR(x) would resolve to a pointer.
  In this case, the code model is responsible for allocating storage for
  the vector and assigning the pointer to the allocated storage to STATIC_VAR(x).
 \end_layout
@@ -114183,26 +113775,11 @@ cm_event_alloc()
  The storage space is not static, but rather represents a storage vector
  of two values that rotate with each accepted simulator time-point evaluation.
  This is explained more fully below.
- The 
-\begin_inset Quotes eld
-\end_inset
-
-tag
-\begin_inset Quotes erd
-\end_inset
-
- parameter allows you to specify an integer tag when allocating space.
+ The `tag' parameter allows you to specify an integer tag when allocating
+ space.
  This allows more than one rotational storage location per model to be allocated.
- The 
-\begin_inset Quotes eld
-\end_inset
-
-size
-\begin_inset Quotes erd
-\end_inset
-
- parameter specifies the size in bytes of the storage (computed by the C
- language 
+ The `size' parameter specifies the size in bytes of the storage (computed
+ by the C language 
 \begin_inset Quotes eld
 \end_inset
 
@@ -114244,16 +113821,9 @@ all
  have been done.
  All pointers returned between calls to memory allocation will become obsolete
  (point to freed memory because of an internal realloc).
- The functions take the integer 
-\begin_inset Quotes eld
-\end_inset
-
-tag
-\begin_inset Quotes erd
-\end_inset
-
- used to allocate the space, and an integer from 0 to 1 that specifies the
- time-point with which the desired state variable is associated (e.g.
+ The functions take the integer `tag' used to allocate the space, and an
+ integer from 0 to 1 that specifies the time-point with which the desired
+ state variable is associated (e.g.
  timepoint = 0 will retrieve the address of storage for the current time-point;
  timepoint = 1 will retrieve the address of storage for the last accepted
  time-point).
@@ -114264,33 +113834,10 @@ Note that once a model is exited, storage to the current time-point state
  be rotated to the previous location (i.e., timepoint = 1).
 
 \series default
- When rotation is done, a copy of the old 
-\begin_inset Quotes eld
-\end_inset
-
-timepoint = 0
-\begin_inset Quotes erd
-\end_inset
-
- storage value is placed in the new 
-\begin_inset Quotes eld
-\end_inset
-
-timepoint = 0
-\begin_inset Quotes erd
-\end_inset
-
- storage location.
+ When rotation is done, a copy of the old `timepoint = 0' storage value
+ is placed in the new `timepoint = 0' storage location.
  Thus, if a value does not change for a particular iteration, specific writing
- to 
-\begin_inset Quotes eld
-\end_inset
-
-timepoint = 0
-\begin_inset Quotes erd
-\end_inset
-
- storage is not required.
+ to `timepoint = 0' storage is not required.
  These features allow a model coder to constantly know which piece of state
  information is being dealt with within the model function at each time-point.
 \end_layout
@@ -114446,15 +113993,7 @@ ramptime=
  A 1.0 value is returned after the ramp is over or if the RAMPTIME option
  is not used.
  This value is intended as a multiplication factor to be used with all model
- outputs that would ordinarily experience a 
-\begin_inset Quotes eld
-\end_inset
-
-power-up
-\begin_inset Quotes erd
-\end_inset
-
- transition.
+ outputs that would ordinarily experience a `power-up' transition.
  Currently, all sources within the simulator are automatically ramped to
  the `final' time-zero value if a RAMPTIME option is specified.
 \end_layout
@@ -114621,15 +114160,8 @@ cm_analog_set_temp_bkpt()
  This function is useful in the event that a time-point needs to be retracted
  after its first posting in order to recalculate a new breakpoint based
  on new input data (for controlled oscillators, controlled one-shots, etc),
- since temporary breakpoints automatically 
-\begin_inset Quotes eld
-\end_inset
-
-go away
-\begin_inset Quotes erd
-\end_inset
-
- if not reposted each time-step.
+ since temporary breakpoints automatically `go away' if not reposted each
+ time-step.
  Note that a breakpoint may also be set for a time prior to the current
  time, but this will result in an error if the posted breakpoint is prior
  to the last accepted time (i.e., T(1)).
@@ -118049,15 +117581,7 @@ index_error:
 This error is caused by the different state definitions in the input file
  being non-contiguous.
  In general, it will refer to the different states not being defined uniquely,
- or being 
-\begin_inset Quotes eld
-\end_inset
-
-broken up
-\begin_inset Quotes erd
-\end_inset
-
- in some fashion within the state.in file.
+ or being `broken up' in some fashion within the state.in file.
 \end_layout
 
 \begin_layout Subsection
@@ -118458,25 +117982,10 @@ cards
 \begin_layout Standard
 Each card begins on a separate line of the input file.
  In order to let CIDER know that card lines are continuations of a numerical
- model description, each must begin with the continuation character 
-\begin_inset Quotes eld
-\end_inset
-
-+
-\begin_inset Quotes erd
-\end_inset
-
-.
+ model description, each must begin with the continuation character `+'.
  If there are too many parameters on a given card to allow it fit on a single
- line, the card can be continued by adding a second 
-\begin_inset Quotes eld
-\end_inset
-
-+
-\begin_inset Quotes erd
-\end_inset
-
- to the beginning of the next line.
+ line, the card can be continued by adding a second `+' to the beginning
+ of the next line.
  However, the name and value of a parameter should always appear on the
  same line.
 \end_layout
@@ -118486,33 +117995,10 @@ Several features are provided to make the numerical model format more convenient
 \end_layout
 
 \begin_layout Standard
-Blank space can follow the initial 
-\begin_inset Quotes eld
-\end_inset
-
-+
-\begin_inset Quotes erd
-\end_inset
-
- to separate it from the name of a card or the card continuation 
-\begin_inset Quotes eld
-\end_inset
-
-+
-\begin_inset Quotes erd
-\end_inset
-
-.
+Blank space can follow the initial `+' to separate it from the name of a
+ card or the card continuation `+' .
  Blank lines are also permitted, as long as they also begin with an initial
- 
-\begin_inset Quotes eld
-\end_inset
-
-+
-\begin_inset Quotes erd
-\end_inset
-
-.
+ `+'.
  Parentheses and commas can be used to visually group or separate parameter
  definitions.
  In addition, while it is common to add an equal sign between a parameter
@@ -118534,15 +118020,7 @@ tau=10ns, nc=3.0e19cm^-3
  In SPICE3, the value of a FLAG model parameter is changed to TRUE simply
  by listing its name on the model line.
  In CIDER, the value of a numerical model FLAG parameter can be turned back
- to FALSE by preceding it by a caret 
-\begin_inset Quotes eld
-\end_inset
-
-^
-\begin_inset Quotes erd
-\end_inset
-
-.
+ to FALSE by preceding it by a caret `^'.
  This minimizes the amount of input change needed when features such as
  debugging are turned on and off.
  In certain cases it is necessary to include file names in the input description
@@ -118599,28 +118077,13 @@ Some of the possibilities are not listed in order to shorten the lengths
  CIDER will produce a warning when this occurs.
  Many of the undocumented parameter names are the PISCES names for the same
  parameters.
- The adventurous soul can discover these names by delving through the 
-\begin_inset Quotes eld
-\end_inset
-
-cards
-\begin_inset Quotes erd
-\end_inset
-
+ The adventurous soul can discover these names by delving through the `cards'
  directory of the source code distribution looking for the C parameter tables.
 \end_layout
 
 \end_inset
 
- These aliases are separated by vertical bars: 
-\begin_inset Quotes eld
-\end_inset
-
-|
-\begin_inset Quotes erd
-\end_inset
-
-.
+ These aliases are separated by vertical bars: `|'.
  Finally, in the card examples, the model continuation pluses have been
  removed from the card lines for clarity's sake.
 \end_layout
@@ -136657,15 +136120,7 @@ reference "sub:Advanced-Install"
 \family default
  to customize the build and installation.
  The following arguments are already used here and may be called sort of
- 
-\begin_inset Quotes eld
-\end_inset
-
-standard
-\begin_inset Quotes erd
-\end_inset
-
-:
+ `standard':
 \end_layout
 
 \begin_layout Standard
@@ -140140,15 +139595,7 @@ reference "sub:New,-modified-BSD"
 
 \end_inset
 
-, the 
-\begin_inset Quotes eld
-\end_inset
-
-modified
-\begin_inset Quotes erd
-\end_inset
-
- BSD license.
+, the `modified' BSD license.
 \end_layout
 
 \begin_layout Standard
