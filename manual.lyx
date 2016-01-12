@@ -4086,7 +4086,11 @@ status open
 \end_layout
 
 \begin_layout Standard
-The ".end" line must always be the last in the input file.
+The 
+\family typewriter
+.end
+\family default
+ line must always be the last in the input file.
  Note that the period is an integral part of the name.
 \end_layout
 
@@ -46814,9 +46818,13 @@ a1 %v(1) %v(2) amp
 \end_layout
 
 \begin_layout Standard
-The specification "%v" preceding the input and output node numbers of the
- instance card indicate to the simulator that the inputs to the model should
- be single-ended voltage values.
+The specification 
+\family typewriter
+%v
+\family default
+ preceding the input and output node numbers of the instance card indicate
+ to the simulator that the inputs to the model should be single-ended voltage
+ values.
  Other possibilities exist, as described later.
 \end_layout
 
@@ -64581,7 +64589,11 @@ ITL2=x resets the dc transfer curve iteration limit.
 KEEPOPINFO Retain the operating point information when either an AC, Distortion,
  or Pole-Zero analysis is run.
  This is particularly useful if the circuit is large and you do not want
- to run a (redundant) ".OP" analysis.
+ to run a (redundant) 
+\family typewriter
+.OP
+\family default
+ analysis.
 \end_layout
 
 \begin_layout Description
@@ -90311,7 +90323,11 @@ remote_shell Overrides the name used for generating
 \family typewriter
 rspice
 \family default
- runs (default is "rsh").
+ runs (default is 
+\family typewriter
+rsh
+\family default
+).
 \end_layout
 
 \begin_layout Description
@@ -100150,7 +100166,11 @@ plot
  command above has plotted the node voltage `vcc'.
  However, it is also possible to plot branch currents through voltage sources
  in a circuit.
- ngspice always adds the special suffix "#branch" to voltage source names.
+ ngspice always adds the special suffix 
+\family typewriter
+#branch
+\family default
+ to voltage source names.
  Hence, to plot the current into the voltage source named "vcc", we would
  use a command such as 
 \family typewriter
@@ -100337,8 +100357,11 @@ ngspice 10 -> plot emit base coll
 \end_layout
 
 \begin_layout Standard
-Finally, to exit the simulator, use the "quit" command, and you will be
- returned to the operating system prompt.
+Finally, to exit the simulator, use the 
+\family typewriter
+quit
+\family default
+ command, and you will be returned to the operating system prompt.
 \end_layout
 
 \begin_layout LyX-Code
@@ -106906,7 +106929,11 @@ reference "cap:Example-Circuit-2"
 
 \end_inset
 
-, is extended here by using the XSPICE code model "gain".
+, is extended here by using the XSPICE code model 
+\family typewriter
+gain
+\family default
+.
  The ngspice circuit description for this circuit is shown below.
 \end_layout
 
@@ -107029,7 +107056,11 @@ Notice the component `aamp'.
  All XSPICE code model devices begin with the letter `a' to distinguish
  them from other ngspice devices.
  The actual code model used is referenced through a user-defined identifier
- at the end of the line - in this case"gain_block".
+ at the end of the line - in this case 
+\family typewriter
+gain_block
+\family default
+.
  The type of code model used and its parameters appear on the associated
  
 \family typewriter
@@ -107044,7 +107075,10 @@ Notice the component `aamp'.
 
 \begin_layout Standard
 Notice also that input and output impedances of the one-transistor amplifier
- circuit are modeled with the resistors `rzin' and `rzout', since the "gain"
+ circuit are modeled with the resistors `rzin' and `rzout', since the 
+\family typewriter
+gain
+\family default
  code model defaults to an ideal voltage-input, voltage-output device with
  infinite input impedance and zero output impedance.
 \end_layout
@@ -107086,7 +107120,11 @@ ngspice 1 ->
 \end_layout
 
 \begin_layout Standard
-Now issue the "run" command and when the prompt returns, issue the 
+Now issue the 
+\family typewriter
+run
+\family default
+ command and when the prompt returns, issue the 
 \family typewriter
 plot
 \family default
@@ -107107,8 +107145,11 @@ The resulting waveform closely matches that from the original transistor
 \end_layout
 
 \begin_layout Standard
-When you are done, enter the "quit" command to leave the simulator and return
- to the command line.
+When you are done, enter the 
+\family typewriter
+quit
+\family default
+ command to leave the simulator and return to the command line.
 \end_layout
 
 \begin_layout LyX-Code
@@ -107116,9 +107157,12 @@ ngspice 3 -> quit
 \end_layout
 
 \begin_layout Standard
-Using the "rusage" command, you can verify that this abstract model of the
- transistor amplifier runs somewhat faster than the full circuit of Example
- 1.
+Using the 
+\family typewriter
+rusage
+\family default
+ command, you can verify that this abstract model of the transistor amplifier
+ runs somewhat faster than the full circuit of Example 1.
  This is because the code model is less complex computationally.
  This demonstrates one important use of XSPICE code models - to reduce run
  time by modeling circuits at a higher level of abstraction.
@@ -107758,8 +107802,12 @@ r2 out 0 1e12
 
 \begin_layout Standard
 This circuit is a high-level design of a sampled-data filter.
- An analog step waveform (created from a ngspice "pulse" waveform) is introduced
- as `v1' and converted to digital by code model instance `abridge'.
+ An analog step waveform (created from a ngspice 
+\family typewriter
+pulse
+\family default
+ waveform) is introduced as `v1' and converted to digital by code model
+ instance `abridge'.
  This digital data is used to enable a Nand-Gate oscillator (`aclk') after
  a short delay.
  The Nand-Gate oscillator generates a square-wave clock signal with a period
@@ -107776,10 +107824,17 @@ This circuit is a high-level design of a sampled-data filter.
 The divide-by-8 and enable waveforms are converted by the instance `abridge2'
  to the format required by the User-Defined Node type `real', which expected
  real-valued data.
- The output of this instance on node "filt_in" is a real valued square wave
- that oscillates between values of -1 and 1.
- Note that the associated code model "d_to_real" is not part of the original
- XSPICE code model library but has been added later to ngspice.
+ The output of this instance on node 
+\family typewriter
+filt_in
+\family default
+ is a real valued square wave that oscillates between values of -1 and 1.
+ Note that the associated code model 
+\family typewriter
+d_to_real
+\family default
+ is not part of the original XSPICE code model library but has been added
+ later to ngspice.
 \end_layout
 
 \begin_layout Standard
@@ -107787,8 +107842,15 @@ This signal is then passed through subcircuit `xfilter' that contains a
  digital low-pass filter clocked by node `clk'.
  The result of passing this square-wave through the digital low-pass filter
  is the production of a sampled sine wave (the filter passes only the fundamenta
-l of the square-wave input) on node "filt_out".
- This signal is then converted back to ngspice analog data on node "a_out"
+l of the square-wave input) on node 
+\family typewriter
+filt_out
+\family default
+.
+ This signal is then converted back to ngspice analog data on node 
+\family typewriter
+a_out
+\family default
  by node bridge instance `abridge3'.
 \end_layout
 
@@ -107826,7 +107888,11 @@ $ ngspice xspice_c3.cir
 \end_layout
 
 \begin_layout Standard
-Execute the simulation with the "run" command.
+Execute the simulation with the 
+\family typewriter
+run
+\family default
+ command.
 \end_layout
 
 \begin_layout LyX-Code
@@ -128658,7 +128724,11 @@ status open
 
 \begin_layout Standard
 The second example is for a two-dimensional JFET with a width of 5pm and
- initial conditions obtained from file "IC.jfet": 
+ initial conditions obtained from file 
+\family typewriter
+IC.jfet
+\family default
+: 
 \end_layout
 
 \begin_layout Standard
