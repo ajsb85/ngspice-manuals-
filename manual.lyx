@@ -5593,8 +5593,15 @@ status open
 This line assigns numerical values to identifiers.
  More than one assignment per line is possible using a separating space.
  Parameter identifier names must begin with an alphabetic character.
- The other characters must be either alphabetic, a number, or ! # $ % [
- ] _ as special characters.
+ The other characters must be either alphabetic, a number, or 
+\family typewriter
+! # $ % [ ]
+\family default
+ 
+\family typewriter
+_
+\family default
+ as special characters.
  The variables
 \series bold
  time
@@ -7329,7 +7336,11 @@ arctan(x)
 \begin_inset Text
 
 \begin_layout Plain Layout
-atan(x), kept for compatibility 
+
+\family typewriter
+atan(x)
+\family default
+, kept for compatibility 
 \end_layout
 
 \end_inset
@@ -7449,7 +7460,9 @@ floor(x)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Nearest integer rounded towards -∞
+Nearest integer rounded towards 
+\family typewriter
+-∞
 \end_layout
 
 \end_inset
@@ -7469,7 +7482,9 @@ ceil(x)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Nearest integer rounded towards +∞
+Nearest integer rounded towards 
+\family typewriter
++∞
 \end_layout
 
 \end_inset
@@ -7698,8 +7713,13 @@ limit(nom, avar)
 \begin_inset Text
 
 \begin_layout Plain Layout
-nominal value +/-avar, depending on random number in [-1, 1) being > 0 or
- < 0
+nominal value +/-avar, depending on random number in [-1, 1) being 
+\family typewriter
+> 0
+\family default
+ or 
+\family typewriter
+< 0
 \end_layout
 
 \end_inset
@@ -7911,7 +7931,19 @@ f
 
 \begin_layout Standard
 Note: there are intentional redundancies in expression syntax, e.g.
- x^y , x**y and pwr(x,y) all have nearly the same result.
+ 
+\family typewriter
+x^y
+\family default
+ , 
+\family typewriter
+x**y
+\family default
+ and 
+\family typewriter
+pwr(x,y)
+\family default
+ all have nearly the same result.
  
 \end_layout
 
@@ -8042,7 +8074,11 @@ Inside a line, the notation
 \end_layout
 
 \begin_layout Standard
-Comments in the style of C++ line trailers (//) are detected and erased.
+Comments in the style of C++ line trailers (
+\family typewriter
+//
+\family default
+) are detected and erased.
  
 \end_layout
 
@@ -14900,8 +14936,12 @@ First, it is wise to set ideal switch impedances just high or low enough
 
 \begin_layout Itemize
 If a wide range of ON to OFF resistance must be used in the switches (ROFF/RON
- >1e+12), then the tolerance on errors allowed during transient analysis
- should be decreased by using the 
+ 
+\family typewriter
+> 1e+12
+\family default
+), then the tolerance on errors allowed during transient analysis should
+ be decreased by using the 
 \family typewriter
 .OPTIONS
 \family default
@@ -47755,21 +47795,33 @@ Search path for file input
 \end_layout
 
 \begin_layout Standard
-Several code models (filesource 
+Several code models (
+\family typewriter
+filesource
+\family default
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Filesource"
 
 \end_inset
 
-, d_source 
+, 
+\family typewriter
+d_source
+\family default
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Digital-Source"
 
 \end_inset
 
-, d_state 
+, 
+\family typewriter
+d_state
+\family default
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:State-Machine"
@@ -50069,31 +50121,51 @@ Null_Allowed:       yes
 Description: The File Source is similar to the Piece-Wise Linear Source,
  except that the waveform data is read from a file instead of being taken
  from parameter vectors.
-\begin_inset Newline newline
-\end_inset
-
  The file format is line oriented ASCII.
- # and ; are comment characters; all characters from a comment character
- until the end of the line are ignored.
-\begin_inset Newline newline
-\end_inset
-
-Each line consists of two or more real values.
+ `
+\family typewriter
+#
+\family default
+' and `
+\family typewriter
+;
+\family default
+' are comment characters; all characters from a comment character until
+ the end of the line are ignored.
+ Each line consists of two or more real values.
  The first value is the time; subsequent values correspond to the outputs.
  Values are separated by spaces.
+ Time values are absolute and must be monotonically increasing, unless 
+\family sans
+timerelative
+\family default
+ is set to TRUE, in which case the values specify the interval between two
+ samples and must be positive.
+ Waveforms may be scaled and shifted in the time dimension by setting 
+\family sans
+timescale
+\family default
+ and 
+\family sans
+timeoffset
+\family default
+.
 \begin_inset Newline newline
 \end_inset
 
-Time values are absolute and must be monotonically increasing, unless timerelati
-ve is set to TRUE, in which case the values specify the interval between
- two samples and must be positive.
- Waveforms may be scaled and shifted in the time dimension by setting timescale
- and timeoffset.
-\begin_inset Newline newline
-\end_inset
-
-Amplitudes can also be scaled and shifted using amplscale and amploffset.
- Amplitudes are normally interpolated between two samples, unless amplstep
+Amplitudes can also be scaled and shifted using 
+\family sans
+amplscale
+\family default
+ and 
+\family sans
+amploffset
+\family default
+.
+ Amplitudes are normally interpolated between two samples, unless 
+\family sans
+amplstep
+\family default
  is set to TRUE.
 \begin_inset Newline newline
 \end_inset
@@ -50122,10 +50194,6 @@ reference "sub:Search-path-for"
 \end_inset
 
 .
-\begin_inset Newline newline
-\end_inset
-
-
 \end_layout
 
 \begin_layout LyX-Code
@@ -51307,51 +51375,187 @@ in
 \family default
  connector.
  It then applies an offset and a gain, and derives from it an equivalent
- internal voltage (veq), which it limits to fall between pos pwr and neg
- pwr.
- If veq is greater than the output voltage seen on the 
+ internal voltage (
+\emph on
+veq
+\emph default
+), which it limits to fall between 
+\family typewriter
+pos_pwr
+\family default
+ and 
+\family typewriter
+neg_pwr
+\family default
+.
+ If 
+\emph on
+veq
+\emph default
+ is greater than the output voltage seen on the 
 \family typewriter
 out
 \family default
  connector, a sourcing current will flow from the output pin.
- Conversely, if the voltage is less than vout, a sinking current will flow
- into the output pin.
+ Conversely, if the voltage is less than 
+\emph on
+vout
+\emph default
+, a sinking current will flow into the output pin.
 \begin_inset Newline newline
 \end_inset
 
 Depending on the polarity of the current flow, either a sourcing or a sinking
- resistance value (r_out_source, r_out_sink) is applied to govern the vout/i_out
+ resistance value (
+\family typewriter
+r_out_source
+\family default
+, 
+\family typewriter
+r_out_sink
+\family default
+) is applied to govern the 
+\family typewriter
+vout/i_out
+\family default
  relationship.
  The chosen resistance will continue to control the output current until
- it reaches a maximum value specified by either i_limit_source or i_limit_sink.
+ it reaches a maximum value specified by either 
+\family typewriter
+i_limit_source
+\family default
+ or 
+\family typewriter
+i_limit_sink
+\family default
+.
  The latter mimics the current limiting behavior of many operational amplifier
  output stages.
 \begin_inset Newline newline
 \end_inset
 
-During all operation, the output current is reflected either in the pos_pwr
- connector current or the neg_pwr current, depending on the polarity of
- i_out.
+During all operation, the output current is reflected either in the 
+\family typewriter
+pos_pwr
+\family default
+ connector current or the 
+\family typewriter
+neg_pwr
+\family default
+ current, depending on the polarity of 
+\family typewriter
+i_out
+\family default
+.
  Thus, realistic power consumption as seen in the supply rails is included
  in the model.
 \begin_inset Newline newline
 \end_inset
 
 The user-specified smoothing parameters relate to model operation as follows:
- v_pwr_range controls the voltage below vpos_pwr and above vneg_pwr inputs
- beyond which 
+ 
+\family typewriter
+v_pwr_range
+\family default
+ controls the voltage below 
+\family typewriter
+vpos_pwr
+\family default
+ and above 
+\family typewriter
+vneg_pwr
+\family default
+ inputs beyond which 
 \begin_inset Formula $veq=gain\:(vin+v_{offset})$
 \end_inset
 
- is smoothed; i_source_range specifies the current below i_limit_source
+ is smoothed; 
+\family typewriter
+i_source_range
+\family default
+ specifies the current below
+\family typewriter
+ i_limit_source
+\family default
  at which smoothing begins, as well as specifying the current increment
- above i_out=0.0 at which i_pos_pwr begins to transition to zero; i_sink_range
- serves the same purpose with respect to i_limit_sink and i_neg_pwr that
- i_source_range serves for i_limit_source & i_pos_pwr; r_out_domain specifies
- the incremental value above and below (veq-vout)=0.0 at which r_out will
- be set to r_out_source and r_out_sink, respectively.
- For values of (veq-vout) less than r_out_domain and greater than -r_out_domain,
- r_out is interpolated smoothly between r_out_source & r_out_sink.
+ above 
+\family typewriter
+i_out
+\family default
+=0.0 at which 
+\family typewriter
+i_pos_pwr
+\family default
+ begins to transition to zero; 
+\family typewriter
+i_sink_range
+\family default
+ serves the same purpose with respect to 
+\family typewriter
+i_limit_sink
+\family default
+ and 
+\family typewriter
+i_neg_pwr
+\family default
+ that 
+\family typewriter
+i_source_range
+\family default
+ serves for 
+\family typewriter
+i_limit_source
+\family default
+ and 
+\family typewriter
+i_pos_pwr
+\family default
+; 
+\family typewriter
+r_out_domain
+\family default
+ specifies the incremental value above and below (
+\family typewriter
+veq-vout
+\family default
+)=0.0 at which 
+\family typewriter
+r_out
+\family default
+ will be set to 
+\family typewriter
+r_out_source
+\family default
+ and 
+\family typewriter
+r_out_sink
+\family default
+, respectively.
+ For values of (
+\family typewriter
+veq-vout
+\family default
+) less than 
+\family typewriter
+r_out_domain
+\family default
+ and greater than 
+\family typewriter
+-r_out_domain
+\family default
+, 
+\family typewriter
+r_out
+\family default
+ is interpolated smoothly between 
+\family typewriter
+r_out_source
+\family default
+ and 
+\family typewriter
+r_out_sink
+\family default
+.
 \end_layout
 
 \begin_layout LyX-Code
@@ -53005,13 +53209,28 @@ core
 \begin_inset Newline newline
 \end_inset
 
-The lcouple takes as an input (on the `
+The 
+\family typewriter
+lcouple
+\family default
+ takes as an input (on the `
 \family typewriter
 l
 \family default
-' port) a current.
- This current value is multiplied by the num_turns value, N, to produce
- an output value (a voltage value that appears on the mmf_out port).
+' port), a current.
+ This current value is multiplied by the 
+\family typewriter
+num_turns
+\family default
+ value, 
+\family typewriter
+N
+\family default
+, to produce an output value (a voltage value that appears on the 
+\family typewriter
+mmf_out
+\family default
+ port).
  The mmf_out acts similar to a magnetomotive force in a magnetic circuit;
  when the lcouple is connected to the 
 \family typewriter
@@ -53019,20 +53238,35 @@ core
 \family default
  model, or to some other resistive device, a current will flow.
  This current value (which is modulated by whatever the lcouple is connected
- to) is then used by the lcouple to calculate a voltage `seen' at the 
+ to) is then used by the 
+\family typewriter
+lcouple
+\family default
+ to calculate a voltage `seen' at the 
 \family typewriter
 l
 \family default
  port.
  The voltage is a function of the derivative with respect to time of the
- current value seen at mmf_out.
+ current value seen at 
+\family typewriter
+mmf_out
+\family default
+.
 \begin_inset Newline newline
 \end_inset
 
-The most common use for lcouples will be as a building block in the construction
- of transformer models.
+The most common use for 
+\family typewriter
+lcouple
+\family default
+s will be as a building block in the construction of transformer models.
  To create a transformer with a single input and a single output, you would
- require two lcouple models plus one 
+ require two 
+\family typewriter
+lcouple
+\family default
+ models plus one 
 \family typewriter
 core
 \family default
@@ -56852,9 +57086,12 @@ Null_Allowed:       yes                     yes
 Description: The digital oscillator is a hybrid model that accepts as input
  a voltage or current.
  This input is compared to the voltage-to-frequency transfer characteristic
- specified by the cntl_array/freq_array coordinate pairs, and a frequency
- is obtained that represents a linear interpolation or extrapolation based
- on those pairs.
+ specified by the 
+\family typewriter
+cntl_array/freq_array
+\family default
+ coordinate pairs, and a frequency is obtained that represents a linear
+ interpolation or extrapolation based on those pairs.
  A digital time-varying signal is then produced with this fundamental frequency.
 \begin_inset Newline newline
 \end_inset
@@ -66811,11 +67048,11 @@ The sensitivity of OUTVAR to all non-zero device parameters is calculated
  OUTVAR.
  The second form calculates sensitivity of the AC values of OUTVAR.
  The parameters listed for AC sensitivity are the same as in an AC analysis
- (see "
+ (see 
 \family typewriter
 .AC
 \family default
-" above).
+ above).
  The output values are in dimensions of change in output per unit change
  of input (as opposed to percent change in output or per percent change
  of input).
@@ -70170,10 +70407,59 @@ The vectors listed on the
  (ngnutmeg is just the data-analysis half of ngspice, without the ability
  to simulate).
  The standard vector names are accepted.
- Node voltages may be saved by giving the nodename or v(nodename).
- Currents through an independent voltage source are given by i(sourcename)
- or sourcename#branch.
- Internal device data are accepted as @dev[param].
+ Node voltages may be saved by giving the 
+\emph on
+nodename
+\emph default
+ or 
+\family typewriter
+v(
+\family default
+\emph on
+nodename
+\family typewriter
+\emph default
+)
+\family default
+.
+ Currents through an independent voltage source are given by
+\family typewriter
+ i(
+\family default
+\emph on
+sourcename
+\family typewriter
+\emph default
+)
+\family default
+ or 
+\emph on
+sourcename
+\family typewriter
+\emph default
+#
+\family default
+\emph on
+branch
+\emph default
+.
+ Internal device data are accepted as 
+\family typewriter
+@
+\family default
+\emph on
+dev
+\family typewriter
+\emph default
+[
+\family default
+\emph on
+param
+\family typewriter
+\emph default
+]
+\family default
+.
  
 \end_layout
 
@@ -70190,7 +70476,11 @@ If no
 \family default
  lines are given, only those vectors specified are saved.
  For more discussion on internal device data, e.g.
- @m1[id], see Appendix, Chapt.
+ 
+\family typewriter
+@m1[id]
+\family default
+, see Appendix, Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -70209,7 +70499,16 @@ all
 \family typewriter
 .save vm(out) 
 \family default
-is given, and you store the data in a rawfile, only the original data v(out)
+is given, and you store the data in a rawfile, only the original data 
+\family typewriter
+v(
+\family default
+\emph on
+out
+\family typewriter
+\emph default
+)
+\family default
  are stored.
  The request for storing the magnitude is ignored, because this may be added
  later during rawfile data evaluation with ngnutmeg or ngspice.
@@ -78383,11 +78682,30 @@ Using the old style, its first form is used by simple devices that have
  one principal value (resistors, capacitors, etc.) where the second form
  is for more complex devices (bjt's, etc.).
  Model parameters can be changed with the second form if the name contains
- a `#'.
- For specifying a list of parameters as values, start it with `[', followed
- by the values in the list, and end with `]'.
+ a `
+\family typewriter
+#
+\family default
+'.
+ For specifying a list of parameters as values, start it with `
+\family typewriter
+[
+\family default
+', followed by the values in the list, and end with `
+\family typewriter
+]
+\family default
+'.
  Be sure to place a space between each of the values and before and after
- the `[' and `]'.
+ the `
+\family typewriter
+[
+\family default
+' and `
+\family typewriter
+]
+\family default
+'.
 \end_layout
 
 \begin_layout Standard
@@ -80058,10 +80376,28 @@ Devhelp command shows the user information about the devices available in
  that device.
  If the user specifies a device name, then all the parameters of that device
  (model and instance parameters) will be printed.
- Parameter description includes the internal ID of the parameter (id#),
- the name used in the model card or on the instance line (Name), the direction
- (Dir) and the description of the parameter (Description).
- All the fields are self-explanatory, except the `direction'.
+ Parameter description includes the internal ID of the parameter (
+\family typewriter
+id#
+\family default
+), the name used in the model card or on the instance line (
+\emph on
+Name
+\emph default
+), the direction (
+\emph on
+Dir
+\emph default
+) and the description of the parameter (
+\emph on
+Description
+\emph default
+).
+ All the fields are self-explanatory, except the `
+\emph on
+direction
+\emph default
+'.
  Direction can be 
 \family typewriter
 in
@@ -80074,9 +80410,25 @@ out
 \family typewriter
 inout
 \family default
- and corresponds to a `write-only', `read-only' or a `read/write' parameter.
+ and corresponds to a `
+\emph on
+write-only
+\emph default
+', `
+\emph on
+read-only
+\emph default
+' or a `
+\emph on
+read/write
+\emph default
+' parameter.
  Read-only parameters can be read but not set, write only can be set but
- not read and read/write can be both set and read by the user.
+ not read and 
+\emph on
+read/write
+\emph default
+ can be both set and read by the user.
  
 \end_layout
 
@@ -84410,7 +84762,15 @@ all
 \begin_layout Standard
 Node voltages may be saved by giving the nodename or v(nodename).
  Currents through an independent voltage source are given by i(sourcename)
- or sourcename#branch.
+ or 
+\emph on
+sourcename
+\family typewriter
+#
+\family default
+branch
+\emph default
+.
  Internal device data (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -86600,11 +86960,11 @@ infile
 .control
 \family default
  line.
- Also, any line starting with the string 
+ Also, any line starting with the string `
 \family typewriter
 *#
 \family default
- is considered as a control line (
+' is considered as a control line (
 \family typewriter
 .control
 \family default
@@ -89785,6 +90145,8 @@ colorN These variables determine the colors used, if X is being run on a
 color0
 \family default
 =
+\family sans
+
 \begin_inset Quotes erd
 \end_inset
 
@@ -89792,11 +90154,15 @@ white
 \begin_inset Quotes erd
 \end_inset
 
+
+\family default
  with black grid and text) or or 
 \family typewriter
 color0
 \family default
 =
+\family sans
+
 \begin_inset Quotes erd
 \end_inset
 
@@ -89804,6 +90170,8 @@ black
 \begin_inset Quotes erd
 \end_inset
 
+
+\family default
  with white grid and text.
 \end_layout
 
@@ -90145,11 +90513,11 @@ nobjthack BJTs can have either 3 or 4 nodes, which makes it difficult for
  the subcircuit expansion routines to decide what to rename.
  If the fourth parameter has been declared as a model name, then it is assumed
  that there are 3 nodes, otherwise it is considered a node.
- To disable this, you can set the variable "
+ To disable this, you can set the variable 
 \family typewriter
 nobjthack
 \family default
-" and force BJTs to have 4 nodes (for the purposes of subcircuit expansion,
+ and force BJTs to have 4 nodes (for the purposes of subcircuit expansion,
  at least).
 \end_layout
 
@@ -90347,7 +90715,7 @@ pointplot
 \begin_layout Description
 pointchars Set a string as a list of characters to be used as points in
  a point plot.
- Standard is ox*+#abcdefhgijklmnpqrstuvwyz.
+ Standard is `ox*+#abcdefhgijklmnpqrstuvwyz'.
  Some characters are forbidden.
 \end_layout
 
@@ -90468,7 +90836,11 @@ sourcepath A list of the directories to search when a source command is
 \family typewriter
 /usr/local/lib/ngspice
 \family default
-, or whatever LIBPATH is #defined to in the ngspice source).
+, or whatever LIBPATH is 
+\family typewriter
+#define
+\family default
+d to in the ngspice source).
  The command
 \begin_inset Newline newline
 \end_inset
@@ -92462,7 +92834,13 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Input file with output redirection > and >>
+Input file with output redirection 
+\family typewriter
+>
+\family default
+ and 
+\family typewriter
+>>
 \end_layout
 
 \begin_layout LyX-Code
@@ -92700,7 +93078,11 @@ A command line script, available from the ngspice distribution at
 \family sans
 examples/control_structs/s-param.cir
 \family default
-, together with the command wrs2p (see Chapt.
+, together with the command 
+\family typewriter
+wrs2p
+\family default
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -95447,9 +95829,16 @@ Sending output from stdout, stderr to caller.
  function.
  The char* string is generated by assembling the print outputs of the above
  mentioned functions according to the following rules: The string commences
- with `stdout', if directed to stdout by ngspice (with `stderr' respectively);
- all tokens are assembled in sequence, taking the printf format specifiers
- into account, until `
+ with `
+\family typewriter
+stdout 
+\family default
+', if directed to stdout by ngspice (with `
+\family typewriter
+stderr 
+\family default
+' respectively); all tokens are assembled in sequence, taking the printf
+ format specifiers into account, until `
 \family typewriter
 n
 \family default
@@ -97205,14 +97594,37 @@ spice::vectoblt Vex#branch Iex
 \begin_layout Standard
 Here an empty blt vector is created.
  It is then filled with the vector representation of the current flowing
- out of source Vex.
- Vex#branch is native spice syntax.
- Iex is the name of the BLT vector.
+ out of source 
+\family typewriter
+Vex
+\family default
+.
+ 
+\family typewriter
+Vex#branch
+\family default
+ is native spice syntax.
+ 
+\family typewriter
+Iex
+\family default
+ is the name of the BLT vector.
 \end_layout
 
 \begin_layout Standard
-The reverse operation is handled by native spice commands, such as alter,
- let and set.
+The reverse operation is handled by native spice commands, such as 
+\family typewriter
+alter
+\family default
+, 
+\family typewriter
+let
+\family default
+ and 
+\family typewriter
+set
+\family default
+.
 \end_layout
 
 \begin_layout Section
@@ -97835,7 +98247,9 @@ pack .freqanal
 \end_layout
 
 \begin_layout Standard
-Plot the function Iex =f(V)
+Plot the function 
+\family typewriter
+Iex =f(V)
 \end_layout
 
 \begin_layout Standard
@@ -99574,7 +99988,7 @@ Microsoft Visual Studio 9.0
 \backslash
 VC
 \backslash
-vcvarsall.bat"
+vcvarsall.bat
 \end_layout
 
 \begin_layout Standard
@@ -100355,39 +100769,39 @@ VCC, Collector and Emitter Voltages
 
 \begin_layout Standard
 Now let's run a simple DC simulation of this circuit and examine the bias
- voltages with the "
+ voltages with the 
 \family typewriter
 print
 \family default
-" command.
- One way to do this is to quit the simulator using the "
+ command.
+ One way to do this is to quit the simulator using the 
 \family typewriter
 quit
 \family default
-" command, edit the input file to change the "
+ command, edit the input file to change the 
 \family typewriter
 .tran
 \family default
-" line to "
+ line to 
 \family typewriter
 .op
 \family default
-" (for 'operating point analysis'), re-invoke the simulator, and then issue
- the "
+ (for 'operating point analysis'), re-invoke the simulator, and then issue
+ the 
 \family typewriter
 run
 \family default
-" command.
+ command.
  However, ngspice allows analysis mode changes directly from the ngspice
  prompt.
  All that is required is to enter the control line, e.g.
  op (without the leading `.').
  ngspice will interpret the information on the line and start the new analysis
- run immediately, without the need to enter a new "
+ run immediately, without the need to enter a new 
 \family typewriter
 run
 \family default
-" command.
+ command.
 \end_layout
 
 \begin_layout Standard
@@ -100401,11 +100815,11 @@ ngspice 4 -> op
 
 \begin_layout Standard
 After a moment the ngspice prompt returns.
- Now issue the "
+ Now issue the 
 \family typewriter
 print
 \family default
-" command to examine the emitter, base, and collector DC bias voltages.
+ command to examine the emitter, base, and collector DC bias voltages.
 \end_layout
 
 \begin_layout LyX-Code
@@ -102041,8 +102455,34 @@ limit(nom, avar)
 \bar no
 \noun off
 \color none
-nominal value +/-avar, depending on random number in [-1, 1) being > 0 or
- < 0
+nominal value +/-avar, depending on random number in [-1, 1) being 
+\family typewriter
+\series default
+\shape default
+\size default
+\emph default
+\bar default
+\noun default
+\color inherit
+> 0
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+ or 
+\family typewriter
+\series default
+\shape default
+\size default
+\emph default
+\bar default
+\noun default
+\color inherit
+< 0
 \end_layout
 
 \end_inset
@@ -103242,8 +103682,12 @@ Example 3
 
 \begin_layout Standard
 The next example is contained in the files MC_2_control.sp and MC_2_circ.sp
- from folder /examples/Monte_Carlo/.
- MC_2_control.sp is a ngspice script (see 
+ from folder 
+\family sans
+/examples/Monte_Carlo/.
+ MC_2_control.sp
+\family default
+ is a ngspice script (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:SCRIPTS"
@@ -103804,11 +104248,41 @@ Each of these entries is linked to a file in the
 /extract
 \family default
  subdirectory, having exactly the same names as given here, e.g.
- ac_power, dc_gain, unity_gain, phase_margin, and amp3_slew_rate.
- Each of these files contains an # Info # section, which is currently not
- used.
- The # Commands # section may contain a measurement command (including ASCO
- parameter #SYMBOL#, see file
+ 
+\family sans
+ac_power
+\family default
+, 
+\family sans
+dc_gain
+\family default
+, 
+\family sans
+unity_gain
+\family default
+, 
+\family sans
+phase_margin
+\family default
+, and 
+\family sans
+amp3_slew_rate
+\family default
+.
+ Each of these files contains an 
+\family sans
+# Info #
+\family default
+ section, which is currently not used.
+ The 
+\family sans
+# Commands #
+\family default
+ section may contain a measurement command (including ASCO parameter 
+\family sans
+#SYMBOL#
+\family default
+, see file 
 \family sans
 /extract/unity_gain_frequency
 \family default
@@ -103822,8 +104296,12 @@ Each of these entries is linked to a file in the
 /extract/phase_margin_min
 \family default
 ).
- During set-up #SYMBOL# is replaced by the file name, a leading `z', and
- a trailing number according to the above sequence, starting with 0.
+ During set-up 
+\family sans
+#SYMBOL#
+\family default
+ is replaced by the file name, a leading `z', and a trailing number according
+ to the above sequence, starting with 0.
 \end_layout
 
 \begin_layout Paragraph*
@@ -103832,8 +104310,15 @@ amp3.sp
 
 \begin_layout Standard
 This is the basic circuit description.
- Entries like #LM2# are ASCO-specific, defined in the # Parameters # section
- of file amp3.cfg.
+ Entries like 
+\family sans
+#LM2#
+\family default
+ are ASCO-specific, defined in the 
+\family sans
+# Parameters #
+\family default
+ section of file amp3.cfg.
  ASCO will replace these parameter placeholders with real values for simulation,
  determined by the optimization algorithm.
  The 
@@ -103857,10 +104342,25 @@ This is the basic circuit description.
  section contains an op measurement, required later for slew rate calculation,
  as well as the ac simulation, which has to occur before any further data
  evaluation.
- Data from the op simulation are stored in a plot op1.
- Its name is saved in variable dt.
- The ac measurements sets another plot ac1.
- To retrieve op data from the former plot, you have to use the {$dt}.<vector>
+ Data from the op simulation are stored in a plot 
+\family sans
+op1
+\family default
+.
+ Its name is saved in variable 
+\family sans
+dt
+\family default
+.
+ The ac measurements sets another plot 
+\family sans
+ac1
+\family default
+.
+ To retrieve op data from the former plot, you have to use the 
+\family typewriter
+{$dt}.<vector>
+\family default
  notation (see file 
 \family sans
 /extract/amp3_slew_rate
@@ -103917,7 +104417,11 @@ ngspice_c
 .control
 \family default
  sections.
- The 'quit' command will be added automatically just before the 
+ The 
+\family typewriter
+quit
+\family default
+ command will be added automatically just before the 
 \family typewriter
 .endc
 \family default
@@ -103932,16 +104436,42 @@ ngspice_c
 \family sans
 <computer-name>.out
 \family default
-, generated by ngspice during each simulation, contains symbols like zac_power0,
- zdc_gain1, zunity_gain_frequency2, zphase_margin3, zphase_margin4, and
- zamp3_slew_rate5.
+, generated by ngspice during each simulation, contains symbols like 
+\family sans
+zac_power0
+\family default
+, 
+\family sans
+zdc_gain1
+\family default
+, 
+\family sans
+zunity_gain_frequency2
+\family default
+, 
+\family sans
+zphase_margin3
+\family default
+, 
+\family sans
+zphase_margin4
+\family default
+, and 
+\family sans
+zamp3_slew_rate5
+\family default
+.
  These are used to communicate the ngspice output data to ASCO.
  ASCO is searching for something like 
 \family typewriter
 zdc_gain1 =
 \family default
 , and then takes the next token as the input value.
- Calling phase_margin twice in 
+ Calling 
+\family sans
+phase_margin
+\family default
+ twice in 
 \family sans
 amp3.cfg
 \family default
@@ -103949,7 +104479,15 @@ amp3.cfg
 \family typewriter
 .control
 \family default
- sections with different symbols (zphase_margin3, zphase_margin4).
+ sections with different symbols (
+\family sans
+zphase_margin3
+\family default
+, 
+\family sans
+zphase_margin4
+\family default
+).
  
 \end_layout
 
@@ -103977,8 +104515,27 @@ Running the simulation
 \end_layout
 
 \begin_layout Standard
-Copy (w)asco.exe, (w)asco-mpi.exe and ngspice_c.exe (console executable of
- ngspice) into the directory, and run
+Copy (
+\family typewriter
+w
+\family default
+)
+\family typewriter
+asco.exe
+\family default
+, (
+\family typewriter
+w
+\family default
+)
+\family typewriter
+asco-mpi.exe
+\family default
+ and 
+\family typewriter
+ngspice_c.exe
+\family default
+ (console executable of ngspice) into the directory, and run
 \end_layout
 
 \begin_layout Standard
@@ -104006,7 +104563,11 @@ reference "fig:Optimization-speed"
 \end_inset
 
  shows the acceleration of the optimization simulation on a multi-core processor
- (i7 with 4 real or 8 virtual cores), 500 generations, if -n is varied.
+ (i7 with 4 real or 8 virtual cores), 500 generations, if 
+\family typewriter
+-n
+\family default
+ is varied.
  Speed is tripled, a mere 15 min suffices to optimize 21 parameters of the
  amplifier.
 \end_layout
@@ -104056,7 +104617,11 @@ Digital inverter
 
 \begin_layout Standard
 This example is taken from Chapt.
- 6.2.1 `Tutorial #1' from the ASCO manual.
+ 6.2.1 
+\family sans
+Tutorial #1
+\family default
+ from the ASCO manual.
  In addition to the features already mentioned above, it adds Monte-Carlo
  and corner simulations.
  The file inv.cfg contains the following section:
@@ -104105,8 +104670,15 @@ reference "sec:Using-random-param(eters)"
 \end_inset
 
 ).
- Its parameters are generated by ASCO from the data supplied by the inv.cfg
- section #Monte Carlo#.
+ Its parameters are generated by ASCO from the data supplied by the 
+\family sans
+inv.cfg
+\family default
+ section 
+\family sans
+#Monte Carlo#
+\family default
+.
  According to the paper by Pelgrom on MOS transistor matching 
 \begin_inset CommandInset citation
 LatexCommand cite
@@ -104142,7 +104714,11 @@ The
 .ALTER
 \family default
  command is not available in ngspice.
- However, a new option in ngspice to the altermod command (
+ However, a new option in ngspice to the 
+\family typewriter
+altermod
+\family default
+ command (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Altermod*:-Change-a"
@@ -104150,7 +104726,15 @@ reference "sub:Altermod*:-Change-a"
 \end_inset
 
 ) enables the simulation of design corners.
- The #Alter# section in inv.cfg gives details.
+ The 
+\family sans
+#Alter#
+\family default
+ section in 
+\family sans
+inv.cfg
+\family default
+ gives details.
  Specific to ngspice, again several 
 \family typewriter
 .control
@@ -104250,7 +104834,11 @@ Bandpass
 
 \begin_layout Standard
 This example is taken from Chapt.
- 6.2.4 `Tutorial #4' from the ASCO manual.
+ 6.2.4 
+\family sans
+Tutorial #4
+\family default
+ from the ASCO manual.
  S11 in the passband is to be maximised.
  S21 is used to extract side lobe parameters.
  The 
@@ -104300,37 +104888,41 @@ are realized as '
 measure
 \family default
 ' commands inside of control sections (see files in directory extract).
- The result of a '
+ The result of a 
 \family typewriter
 measure
 \family default
-' statement is a vector, which may be processed by commands in the following
+ statement is a vector, which may be processed by commands in the following
  lines.
- In file extract/S1_In_Band #Symbol# is made available only after a short
- calculation (inversion of sign), using the '
+ In file 
+\family sans
+extract/S1_In_Band
+\family default
+ 
+\family sans
+#Symbol#
+\family default
+ is made available only after a short calculation (inversion of sign), using
+ the 
 \family typewriter
 print
 \family default
-' command.
- '
+ command.
+ 
 \family typewriter
 quit
 \family default
-' has been added to this entry because it will become the final control
- section in <
-\family typewriter
-computer-name
-\family default
->
-\family typewriter
-.sp
+ has been added to this entry because it will become the final control section
+ in 
+\family sans
+<computer-name>.sp
 \family default
 .
- A disadvantage of '
+ A disadvantage of 
 \family typewriter
 measure
 \family default
-' inside of a 
+ inside of a 
 \family typewriter
 .control
 \family default
@@ -104369,13 +104961,9 @@ in
 bandpass.cfg
 \family default
 .
- The two subcircuits LBOND_sub and CSMD_sub are generated in <
-\family typewriter
-computer-name
-\family default
->
-\family typewriter
-.sp
+ The two subcircuits LBOND_sub and CSMD_sub are generated in 
+\family sans
+<computer-name>.sp
 \family default
  to simulate these effects.
 \end_layout
@@ -104392,8 +104980,15 @@ Class-E power amplifier
 
 \begin_layout Standard
 This example is taken from Chapt.
- 6.2.3 `Tutorial #3' from the ASCO manual.
- In this example the ASCO post processing is applied in file extract/P_OUT
+ 6.2.3 
+\family sans
+Tutorial #3
+\family default
+ from the ASCO manual.
+ In this example the ASCO post processing is applied in file 
+\family sans
+extract/P_OUT
+\family default
  (see Chapt.
  7.4 of the ASCO manual.).
  In this example 
@@ -106735,7 +107330,11 @@ ngspice/src/xspice/icm/xtradev/modpath.lst
 \end_layout
 
 \begin_layout Standard
-Add a line with the new model name d_xxor.
+Add a line with the new model name 
+\family typewriter
+d_xxor
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -107127,11 +107726,11 @@ Plotting analog and event-driven (digital and User-Defined Node) data
 \end_layout
 
 \begin_layout Itemize
-Using the "
+Using the 
 \family typewriter
 eprint
 \family default
-" command to print event-driven data
+ command to print event-driven data
 \end_layout
 
 \begin_layout Standard
@@ -108309,11 +108908,11 @@ Nutmeg Plot of Subcircuit Internal Node
 
 \begin_layout Standard
 To examine data such as the closely spaced events inside the subcircuit
- at node `xfilter.x1a', it is often convenient to use the "
+ at node `xfilter.x1a', it is often convenient to use the 
 \family typewriter
 eprint
 \family default
-" command to produce a tabular listing of events.
+ command to produce a tabular listing of events.
  Try this by entering the following command:
 \end_layout
 
@@ -110236,7 +110835,11 @@ Vector_Bounds:
  The lower bound of the vector specifies the minimum number of elements
  in the vector; the upper bound specifies the maximum number of elements.
  If the range is unconstrained, or the associated port is not a vector,
- the vector bounds may be specified by a hyphen (`-').
+ the vector bounds may be specified by a hyphen (`
+\family typewriter
+-
+\family default
+').
  Using the hyphen convention, partial constraints on the vector bound may
  be defined (e.g., `[2, -]' indicates that the least number of port elements
  allowed is two, but there is no maximum number).
@@ -110249,10 +110852,21 @@ Null Allowed
 \begin_layout Standard
 In some cases, it is desirable to permit a port to remain unconnected to
  any electrical node in a circuit.
- The Null_Allowed field specifies whether this constitutes an error for
- a particular port.
- The Null_Allowed field is introduced by the `Null_Allowed:' keyword and
- is followed by a boolean constant: `YES', `TRUE', `NO' or `FALSE'.
+ The 
+\family typewriter
+Null_Allowed
+\family default
+ field specifies whether this constitutes an error for a particular port.
+ The 
+\family typewriter
+Null_Allowed
+\family default
+ field is introduced by the `
+\family typewriter
+Null_Allowed:
+\family default
+' keyword and is followed by a boolean constant: `YES', `TRUE', `NO' or
+ `FALSE'.
  The values `YES' and `TRUE' are equivalent and specify that it is legal
  to leave this port unconnected.
  `NO' or `FALSE' specify that the port must be connected.
@@ -110264,13 +110878,9 @@ The Parameter Table
 
 \begin_layout Standard
 The parameter table is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 Parameter_Table:
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  keyword.
  It defines the set of valid parameters available to the code model.
  The following sections define the valid fields that may be specified in
@@ -110289,13 +110899,9 @@ A parameter name is a valid SPICE identifier that will be used on SPICE
 \family default
  cards to refer to this parameter.
  It is introduced by the 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 Parameter_Name:
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  keyword followed by a valid SPICE identifier.
 \end_layout
 
@@ -110306,7 +110912,11 @@ Description
 \begin_layout Standard
 The description string is used to describe the purpose and function of the
  parameter.
- It is introduced by the `Description:' keyword followed by a string literal.
+ It is introduced by the `
+\family typewriter
+Description:
+\family default
+' keyword followed by a string literal.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110315,8 +110925,11 @@ Data Type
 
 \begin_layout Standard
 The parameter's data type is specified by the Data Type field.
- The Data Type field is introduced by the keyword `Data_Type:' and is followed
- by a valid data type.
+ The Data Type field is introduced by the keyword `
+\family typewriter
+Data_Type:
+\family default
+' and is followed by a valid data type.
  Valid data types include boolean, complex, int, real, and string.
 \end_layout
 
@@ -110325,8 +110938,11 @@ Null Allowed
 \end_layout
 
 \begin_layout Standard
-The Null_Allowed field is introduced by the `Null_Allowed:' keyword and
- is followed by a boolean literal.
+The Null_Allowed field is introduced by the `
+\family typewriter
+Null_Allowed:
+\family default
+' keyword and is followed by a boolean literal.
  A value of `TRUE' or `YES' specify that it is valid for the corresponding
  SPICE 
 \family typewriter
@@ -110335,10 +110951,18 @@ The Null_Allowed field is introduced by the `Null_Allowed:' keyword and
  card to omit a value for this parameter.
  If the parameter is omitted, the default value is used.
  If there is no default value, an undefined value is passed to the code
- model, and the PARAM_NULL( ) macro will return a value of `TRUE' so that
- defaulting can be handled within the model itself.
- If the value of Null_Allowed is `FALSE' or `NO', then the simulator will
- flag an error if the SPICE 
+ model, and the 
+\family typewriter
+PARAM_NULL
+\family default
+( ) macro will return a value of `TRUE' so that defaulting can be handled
+ within the model itself.
+ If the value of 
+\family typewriter
+Null_Allowed
+\family default
+ is `FALSE' or `NO', then the simulator will flag an error if the SPICE
+ 
 \family typewriter
 .MODEL
 \family default
@@ -110358,8 +110982,12 @@ If the Null_Allowed field specifies `TRUE' for this parameter, then a default
 \family default
  card does not supply a value for the parameter.
  The default value must be of the correct type.
- The Default Value field is introduced by the `Default_Value:' keyword and
- is followed by a numeric, boolean, complex, or string literal, as appropriate.
+ The Default Value field is introduced by the `
+\family typewriter
+Default_Value:
+\family default
+' keyword and is followed by a numeric, boolean, complex, or string literal,
+ as appropriate.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110382,13 +111010,23 @@ Integer and real parameters may be constrained to accept a limited range
 
 ).
  The lower and upper bounds are inclusive.
- Either the lower or the upper bound may be replaced by a hyphen (`-') to
- indicate that the bound is unconstrained (e.g.
- `[10 -]' is read as `the range of values greater than or equal to 10').
+ Either the lower or the upper bound may be replaced by a hyphen (`
+\family typewriter
+-
+\family default
+') to indicate that the bound is unconstrained (e.g.
+ `
+\family typewriter
+[10 -]
+\family default
+' is read as `the range of values greater than or equal to 10').
  For a totally unconstrained range, a single hyphen with no surrounding
  brackets may be used.
- The parameter value limit is introduced by the `Limits:' keyword and is
- followed by a range.
+ The parameter value limit is introduced by the `
+\family typewriter
+Limits:
+\family default
+' keyword and is followed by a range.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110398,8 +111036,11 @@ Vector
 \begin_layout Standard
 The Vector field is used to specify whether a parameter is a vector or a
  scalar.
- Like the PORT TABLE Vector field, it is introduced by the `Vector:' keyword
- and followed by a boolean value.
+ Like the PORT TABLE Vector field, it is introduced by the `
+\family typewriter
+Vector:
+\family default
+' keyword and followed by a boolean value.
  `TRUE' or `YES' specify that the parameter is a vector.
  `FALSE' or `NO' specify that it is a scalar.
 \end_layout
@@ -110429,7 +111070,11 @@ Static Variable Table
 \end_layout
 
 \begin_layout Standard
-The Static Variable table is introduced by the `Static_Var_Table:' keyword.
+The Static Variable table is introduced by the `
+\family typewriter
+Static_Var_Table:
+\family default
+' keyword.
  It defines the set of valid static variables available to the code model.
  These are variables whose values are retained between successive invocations
  of the code model by the simulator.
@@ -110444,8 +111089,11 @@ Name
 \begin_layout Standard
 The Static variable name is a valid C identifier that will be used in the
  code model to refer to this static variable.
- It is introduced by the `Static_Var_Name:' keyword followed by a valid
- C identifier.
+ It is introduced by the `
+\family typewriter
+Static_Var_Name:
+\family default
+' keyword followed by a valid C identifier.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110455,7 +111103,11 @@ Description
 \begin_layout Standard
 The description string is used to describe the purpose and function of the
  static variable.
- It is introduced by the `Description:' keyword followed by a string literal.
+ It is introduced by the `
+\family typewriter
+Description:
+\family default
+' keyword followed by a string literal.
 \end_layout
 
 \begin_layout Subsubsection
@@ -110465,13 +111117,9 @@ Data Type
 \begin_layout Standard
 The static variable's data type is specified by the Data Type field.
  The Data Type field is introduced by the keyword 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 Data_Type:
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  and is followed by a valid data type.
  Valid data types include boolean, complex, int, real, string and pointer.
 \end_layout
@@ -110479,7 +111127,15 @@ Data_Type:
 \begin_layout Standard
 Note that pointer types are used to specify vector values; in such cases,
  the allocation of memory for vectors must be handled by the code model
- through the use of the malloc() or calloc() C function.
+ through the use of the 
+\family typewriter
+malloc
+\family default
+() or 
+\family typewriter
+calloc
+\family default
+() C function.
  Such allocation must only occur during the initialization cycle of the
  model (which is identified in the code model by testing the INIT macro
  for a value of TRUE).
@@ -110606,13 +111262,9 @@ Model Definition File
 The Model Definition File is a C source code file that defines a code model's
  behavior given input values that are passed to it by the simulator.
  The file itself is always given the name 
-\begin_inset Quotes eld
-\end_inset
-
+\family sans
 cfunc.mod
-\begin_inset Quotes erd
-\end_inset
-
+\family default
 .
  In order to allow for maximum flexibility, passing of input, output, and
  simulator-specific information is handled through accessor macros, which
@@ -111427,19 +112079,30 @@ PARAM_NULL(gain)
 
 \begin_layout Description
 PARAM(gain) resolves to the value of the scalar (i.e., non-vector) parameter
- `gain'  that was defined in the Interface Specification File tables.
+ `gain' that was defined in the Interface Specification File tables.
  The type of `gain' is the type given in the ifspec.ifs file.
  The same accessor macro can be used regardless of type.
- If `gain' is a string, then PARAM(gain) would resolve to a pointer.
- PARAM(gain[n]) resolves to the value of the nth element of a vector parameter
- `gain'.
+ If `gain' is a string, then 
+\family typewriter
+PARAM(gain)
+\family default
+ would resolve to a pointer.
+ 
+\family typewriter
+PARAM(gain[n])
+\family default
+ resolves to the value of the nth element of a vector parameter `gain'.
 \end_layout
 
 \begin_layout Description
 PARAM_SIZE(gain) resolves to an integer (int) representing the size of the
  `gain' vector (which was dynamically determined when the SPICE deck was
  read).
- PARAM_SIZE(gain) is undefined if gain is a scalar.
+ 
+\family typewriter
+PARAM_SIZE(gain) 
+\family default
+is undefined if `gain' is a scalar.
 \end_layout
 
 \begin_layout Description
@@ -111468,9 +112131,13 @@ TOTAL_LOAD(a)
 \end_layout
 
 \begin_layout Description
-PORT_SIZE(a) resolves to an integer (int) representing the size of the 
- `a' port (which was dynamically determined when the SPICE deck was read).
- PORT_SIZE(a) is undefined if gain is a scalar.
+PORT_SIZE(a) resolves to an integer (int) representing the size of the `a'
+ port (which was dynamically determined when the SPICE deck was read).
+ 
+\family typewriter
+PORT_SIZE
+\family default
+(a) is undefined if gain is a scalar.
 \end_layout
 
 \begin_layout Description
@@ -111513,47 +112180,27 @@ INPUT_STRENGTH(a)
 
 \begin_layout Description
 INPUT(a) resolves to the value of the scalar input 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 a
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  that was defined in the Interface Specification File tables (
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 a
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  can be either a scalar port or a port value from a vector; in the latter
  case, the notation used would be 
-\begin_inset Quotes eld
-\end_inset
-
-a[i]
-\begin_inset Quotes erd
-\end_inset
-
-, where 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
+a[i],
+\family default
+ where 
+\family typewriter
 i
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  is the index value for the port).
  The type of 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 a
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  is the type given in the 
 \family sans
 ifspec.ifs
@@ -111578,22 +112225,36 @@ INPUT_STRENGTH(a) resolves to the strength with which a digital input node
 \end_inset
 
 1.
- STRONG 
+ 
+\family typewriter
+STRONG
+\family default
+ 
 \begin_inset Newline newline
 \end_inset
 
 2.
- RESISTIVE 
+ 
+\family typewriter
+RESISTIVE
+\family default
+ 
 \begin_inset Newline newline
 \end_inset
 
 3.
- HI_IMPEDANCE 
+ 
+\family typewriter
+HI_IMPEDANCE
+\family default
+ 
 \begin_inset Newline newline
 \end_inset
 
 4.
- UNDETERMINED
+ 
+\family typewriter
+UNDETERMINED
 \end_layout
 
 \begin_layout Subsubsection
@@ -111668,22 +112329,36 @@ OUTPUT_STRENGTH(a) may be assigned a strength value for a digital output
 \end_inset
 
 1.
- STRONG
+ 
+\family typewriter
+STRONG
+\family default
+
 \begin_inset Newline newline
 \end_inset
 
 2.
- RESISTIVE
+ 
+\family typewriter
+RESISTIVE
+\family default
+
 \begin_inset Newline newline
 \end_inset
 
 3.
- HI_IMPEDANCE
+ 
+\family typewriter
+HI_IMPEDANCE
+\family default
+
 \begin_inset Newline newline
 \end_inset
 
 4.
- UNDETERMINED
+ 
+\family typewriter
+UNDETERMINED
 \end_layout
 
 \begin_layout Subsubsection
@@ -111748,31 +112423,11 @@ AC_GAIN(y[n],a[m])
 
 \begin_layout Description
 AC_GAIN(y,a) resolves to the value of the AC analysis gain of scalar output
- 
-\begin_inset Quotes eld
-\end_inset
-
-y
-\begin_inset Quotes erd
-\end_inset
-
- from scalar input 
-\begin_inset Quotes eld
-\end_inset
-
-a
-\begin_inset Quotes erd
-\end_inset
-
-.
+ `y' from scalar input `a'.
  The type is always a structure (
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 Complex_t
-\begin_inset Quotes erd
-\end_inset
-
+\family default
 ) defined in the standard code model header file:
 \end_layout
 
@@ -111833,16 +112488,8 @@ reference "tab:Accessor-macros"
  and their C types.
  The PARAM and STATIC_VAR macros, whose types are labeled CD (context dependent)
 , return the type defined in the Interface Specification File.
- Arguments listed with 
-\begin_inset Quotes eld
-\end_inset
-
-[i]
-\begin_inset Quotes erd
-\end_inset
-
- take an optional square bracket delimited index if the corresponding port
- or parameter is a vector.
+ Arguments listed with `[i]' take an optional square bracket delimited index
+ if the corresponding port or parameter is a vector.
  The index may be any C expression - possibly involving calls to other accessor
  macros (e.g.,
 \begin_inset Quotes erd
@@ -113780,14 +114427,10 @@ cm_event_alloc()
  This allows more than one rotational storage location per model to be allocated.
  The `size' parameter specifies the size in bytes of the storage (computed
  by the C language 
-\begin_inset Quotes eld
-\end_inset
-
-sizeof()
-\begin_inset Quotes erd
-\end_inset
-
- operator).
+\family typewriter
+sizeof
+\family default
+() operator).
  Both cm_analog_alloc() and cm_event_alloc() will 
 \series bold
 not
@@ -114031,13 +114674,9 @@ char *msg; /* The message to output.
  is a function designed to be used with other library functions to provide
  a way for models to handle error situations.
  More specifically, whenever a library function that returns type 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 int
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  is executed from a model, it will return an integer value, n.
  If this value is not equal to zero (0), then an error condition has occurred
  (likewise, functions that return pointers will return a NULL value if an
@@ -114298,14 +114937,22 @@ cm_climit_fcn()
  is a very specific function that mimics the behavior of the climit code
  model (see the Predefined Models section).
  In brief, the cm_climit_fcn() takes as input an 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 in
-\begin_inset Quotes erd
-\end_inset
-
- value, an offset, and controlling upper and lower values.
+\family default
+ value, an 
+\family typewriter
+offset
+\family default
+, and controlling 
+\family typewriter
+upper
+\family default
+ and 
+\family typewriter
+lower
+\family default
+ values.
  Parameter values include delta values for the controlling inputs, a smoothing
  range, gain, and fraction switch values.
  Outputs include the final value, plus the partial derivatives of the output
@@ -114316,13 +114963,9 @@ in
 
 \begin_layout Standard
 The function performs a limit on the 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 in
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  value, holding it to within some delta of the controlling inputs, and handling
  smoothing, etc.
  The cm_climit_fcn() was originally used in the ilimit code model to handle
@@ -115594,21 +116237,13 @@ You must code the functions described in the following section using the
 \begin_layout Standard
 It is an error to use a macro not defined for a function.
  Note that a review of the sample directories for the 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 real
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  and 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 int
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  UDN types will make the function usage clearer.
 \end_layout
 
@@ -115945,21 +116580,13 @@ The following is an example UDN Definition File that is included with the
  XSPICE system.
  It illustrates the definition of the functions described above for a User-Defin
 ed Node type 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 int
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  (for 
-\begin_inset Quotes eld
-\end_inset
-
+\family typewriter
 integer
-\begin_inset Quotes erd
-\end_inset
-
+\family default
  node type), to be found in file 
 \family typewriter
 /ngspice/src/xspice/icm/xtraevt/int/udnfunc.c
@@ -117982,10 +118609,17 @@ cards
 \begin_layout Standard
 Each card begins on a separate line of the input file.
  In order to let CIDER know that card lines are continuations of a numerical
- model description, each must begin with the continuation character `+'.
+ model description, each must begin with the continuation character `
+\family typewriter
++
+\family default
+'.
  If there are too many parameters on a given card to allow it fit on a single
- line, the card can be continued by adding a second `+' to the beginning
- of the next line.
+ line, the card can be continued by adding a second `
+\family typewriter
++
+\family default
+' to the beginning of the next line.
  However, the name and value of a parameter should always appear on the
  same line.
 \end_layout
@@ -117995,10 +118629,21 @@ Several features are provided to make the numerical model format more convenient
 \end_layout
 
 \begin_layout Standard
-Blank space can follow the initial `+' to separate it from the name of a
- card or the card continuation `+' .
+Blank space can follow the initial `
+\family typewriter
++
+\family default
+' to separate it from the name of a card or the card continuation `
+\family typewriter
++
+\family default
+'.
  Blank lines are also permitted, as long as they also begin with an initial
- `+'.
+ `
+\family typewriter
++
+\family default
+'.
  Parentheses and commas can be used to visually group or separate parameter
  definitions.
  In addition, while it is common to add an equal sign between a parameter
@@ -118020,7 +118665,11 @@ tau=10ns, nc=3.0e19cm^-3
  In SPICE3, the value of a FLAG model parameter is changed to TRUE simply
  by listing its name on the model line.
  In CIDER, the value of a numerical model FLAG parameter can be turned back
- to FALSE by preceding it by a caret `^'.
+ to FALSE by preceding it by a caret `
+\family typewriter
+^
+\family default
+'.
  This minimizes the amount of input change needed when features such as
  debugging are turned on and off.
  In certain cases it is necessary to include file names in the input description
@@ -118028,19 +118677,15 @@ tau=10ns, nc=3.0e19cm^-3
  If the file name is part of an element line, the inout parser will convert
  these capitals to lowercase letters.
  To protect capitalization at any time, simply enclose the string in double
- quotes 
-\begin_inset Quotes eld
-\end_inset
-
+ quotes `
+\family typewriter
 
 \begin_inset Quotes erd
 \end_inset
 
 
-\begin_inset Quotes erd
-\end_inset
-
-.
+\family default
+'.
 \end_layout
 
 \begin_layout Standard
@@ -118077,13 +118722,21 @@ Some of the possibilities are not listed in order to shorten the lengths
  CIDER will produce a warning when this occurs.
  Many of the undocumented parameter names are the PISCES names for the same
  parameters.
- The adventurous soul can discover these names by delving through the `cards'
- directory of the source code distribution looking for the C parameter tables.
+ The adventurous soul can discover these names by delving through the `
+\family typewriter
+cards
+\family default
+' directory of the source code distribution looking for the C parameter
+ tables.
 \end_layout
 
 \end_inset
 
- These aliases are separated by vertical bars: `|'.
+ These aliases are separated by vertical bars: `
+\family typewriter
+|
+\family default
+'.
  Finally, in the card examples, the model continuation pluses have been
  removed from the card lines for clarity's sake.
 \end_layout
