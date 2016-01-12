@@ -4247,11 +4247,30 @@ $
 \family typewriter
 $
 \family default
-', but only outside of a 
+'.
+ 
+\end_layout
+
+\begin_layout Standard
+Please note that end-of-line comments 
+\emph on
+cannot be used
+\emph default
+ inside a 
 \family typewriter
 .control
 \family default
  section.
+ In 
+\family typewriter
+.control
+\family default
+ sections the `
+\family typewriter
+;
+\family default
+' character means `continuation' and can be used to put more than one statement
+ on a line.
 \end_layout
 
 \begin_layout Section
