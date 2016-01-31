@@ -105943,18 +105943,7 @@ status open
 
 \begin_layout Plain Layout
 
-Small Signal Amplifier  
-\end_layout
-
-\begin_layout Plain Layout
-
-*  
-\end_layout
-
-\begin_layout Plain Layout
-
-* This circuit simulates a simple small signal amplifier.
-  
+Small Signal Amplifier
 \end_layout
 
 \begin_layout Plain Layout
@@ -105964,27 +105953,37 @@ Small Signal Amplifier
 
 \begin_layout Plain Layout
 
-Vin          Input 0                    0 SIN(0 .1 500Hz) 
+* This circuit simulates a simple small signal amplifier.
 \end_layout
 
 \begin_layout Plain Layout
 
-R_source     Input Amp_In               100  
+*
 \end_layout
 
 \begin_layout Plain Layout
 
-C1           Amp_In 0                   1uF  
+Vin          Input 0                    0 SIN(0 .1 500Hz)
 \end_layout
 
 \begin_layout Plain Layout
 
-R_Amp_Input  Amp_In 0                   1MEG  
+R_source     Input Amp_In               100
 \end_layout
 
 \begin_layout Plain Layout
 
-E1           (Amp:Out 0) (Amp_In 0)    -10  
+C1           Amp_In 0                   1uF
+\end_layout
+
+\begin_layout Plain Layout
+
+R_Amp_Input  Amp_In 0                   1MEG
+\end_layout
+
+\begin_layout Plain Layout
+
+E1           (Amp:Out 0) (Amp_In 0)    -10
 \end_layout
 
 \begin_layout Plain Layout
@@ -106003,7 +106002,7 @@ R_Load       Amp_Out 0                  1000
 
 \begin_layout Plain Layout
 
-.end   
+.end
 \end_layout
 
 \end_inset
@@ -106270,12 +106269,12 @@ status open
 
 \begin_layout Plain Layout
 
-Small Signal Amplifier with Limit Diodes 
+Small Signal Amplifier with Limit Diodes
 \end_layout
 
 \begin_layout Plain Layout
 
-* 
+*
 \end_layout
 
 \begin_layout Plain Layout
@@ -106286,7 +106285,6 @@ Small Signal Amplifier with Limit Diodes
 \begin_layout Plain Layout
 
 * with a diode limiter.
- 
 \end_layout
 
 \begin_layout Plain Layout
@@ -106305,7 +106303,7 @@ Small Signal Amplifier with Limit Diodes
 
 \begin_layout Plain Layout
 
-Vin       Input 0 DC            0 
+Vin       Input 0 DC            0
 \end_layout
 
 \begin_layout Plain Layout
@@ -106315,7 +106313,7 @@ R_source  Input Amp_In        100
 
 \begin_layout Plain Layout
 
-D_Neg     0 Amp_In            1n4148 
+D_Neg     0 Amp_In            1n4148
 \end_layout
 
 \begin_layout Plain Layout
@@ -106325,12 +106323,12 @@ D_Pos     Amp_In 0            1n4148
 
 \begin_layout Plain Layout
 
-C1        Amp_In 0            1uF 
+C1        Amp_In 0            1uF
 \end_layout
 
 \begin_layout Plain Layout
 
-X1        Amp_In 0 Amp.Out    Amplifier 
+X1        Amp_In 0 Amp.Out    Amplifier
 \end_layout
 
 \begin_layout Plain Layout
@@ -106344,12 +106342,12 @@ R_Load    Amp_Out 0           1000
 
 \begin_layout Plain Layout
 
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00 
+.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
 \end_layout
 
 \begin_layout Plain Layout
 
-+ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02 
++ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02
 \end_layout
 
 \begin_layout Plain Layout
@@ -106363,17 +106361,17 @@ R_Load    Amp_Out 0           1000
 
 \begin_layout Plain Layout
 
-.subckt Amplifier Input Common Output 
+.subckt Amplifier Input Common Output
 \end_layout
 
 \begin_layout Plain Layout
 
-E1        (Output Common) (Input Common) -10 
+E1        (Output Common) (Input Common) -10
 \end_layout
 
 \begin_layout Plain Layout
 
-R_Input   Input           Common 1meg 
+R_Input   Input           Common 1meg
 \end_layout
 
 \begin_layout Plain Layout
@@ -106498,12 +106496,12 @@ status open
 
 \begin_layout Plain Layout
 
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00 
+.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
 \end_layout
 
 \begin_layout Plain Layout
 
-+ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 
++ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01
 \end_layout
 
 \begin_layout Plain Layout
@@ -106747,72 +106745,32 @@ status open
 
 \begin_layout Plain Layout
 
-Small Signal Amplifier  
+Small Signal Amplifier
 \end_layout
 
 \begin_layout Plain Layout
 
-*  
+*
 \end_layout
 
 \begin_layout Plain Layout
 
-* This circuit simulates a small signal amplifier  
+* This circuit simulates a small signal amplifier
 \end_layout
 
 \begin_layout Plain Layout
 
 * with a diode limiter.
-  
 \end_layout
 
 \begin_layout Plain Layout
 
-*  
+*
 \end_layout
 
 \begin_layout Plain Layout
 
-.dc Vin -1 1 .05    
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-
-Vin       Input 0             DC 0  
-\end_layout
-
-\begin_layout Plain Layout
-
-R_source  Input Amp_In        100  
-\end_layout
-
-\begin_layout Plain Layout
-
-D_Neg 0   Amp_In              1n4148  
-\end_layout
-
-\begin_layout Plain Layout
-
-D_Pos     Amp_In 0            1n4148  
-\end_layout
-
-\begin_layout Plain Layout
-
-C1        Amp_In 0            1uF  
-\end_layout
-
-\begin_layout Plain Layout
-
-A1        Amp_In 0 Amp_Out    Amplifier  
-\end_layout
-
-\begin_layout Plain Layout
-
-R_Load    Amp_Out 0           1000    
+.dc Vin -1 1 .05
 \end_layout
 
 \begin_layout Plain Layout
@@ -106821,12 +106779,51 @@ R_Load    Amp_Out 0           1000
 
 \begin_layout Plain Layout
 
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00 
+Vin       Input 0             DC 0
 \end_layout
 
 \begin_layout Plain Layout
 
-+ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02  
+R_source  Input Amp_In        100
+\end_layout
+
+\begin_layout Plain Layout
+
+D_Neg 0   Amp_In              1n4148
+\end_layout
+
+\begin_layout Plain Layout
+
+D_Pos     Amp_In 0            1n4148
+\end_layout
+
+\begin_layout Plain Layout
+
+C1        Amp_In 0            1uF
+\end_layout
+
+\begin_layout Plain Layout
+
+A1        Amp_In 0 Amp_Out    Amplifier
+\end_layout
+
+\begin_layout Plain Layout
+
+R_Load    Amp_Out 0           1000
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
+\end_layout
+
+\begin_layout Plain Layout
+
++ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02
 \end_layout
 
 \begin_layout Plain Layout
@@ -106840,17 +106837,17 @@ R_Load    Amp_Out 0           1000
 
 \begin_layout Plain Layout
 
-.model Amplifier Amp (gain = -10 in_offset = 1e-3  
+.model Amplifier Amp (gain = -10 in_offset = 1e-3
 \end_layout
 
 \begin_layout Plain Layout
 
-+                     rin = 1meg rout = 0.4)    
++                     rin = 1meg rout = 0.4)
 \end_layout
 
 \begin_layout Plain Layout
 
-.end 
+.end
 \end_layout
 
 \end_inset
