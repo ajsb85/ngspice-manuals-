@@ -7987,27 +7987,13 @@ Reserved words
 \end_layout
 
 \begin_layout Standard
-In addition to the above function names and to the verbose operators ( not
- and or div mod ), other words are reserved and cannot be used as parameter
- names: 
+In addition to the above function names and to the verbose operators ( 
 \family typewriter
-and
+not and or div mod
 \family default
-, 
+ ), other words are reserved and cannot be used as parameter names: 
 \family typewriter
 or
-\family default
-, 
-\family typewriter
-not
-\family default
-, 
-\family typewriter
-div
-\family default
-, 
-\family typewriter
-mod
 \family default
 , 
 \family typewriter
@@ -20598,7 +20584,7 @@ hertz
 par(
 \series medium
 \shape italic
-expression
+'expression'
 \series default
 \shape default
 )
@@ -20657,7 +20643,9 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Example: pwl_current
+Example: 
+\family typewriter
+pwl_current
 \end_layout
 
 \begin_layout LyX-Code
@@ -20706,7 +20694,9 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Example: pwl_voltage
+Example: 
+\family typewriter
+pwl_voltage
 \end_layout
 
 \begin_layout LyX-Code
@@ -20734,14 +20724,18 @@ Monotony of the independent variable in the pwl definition is checked -
  non-monotonic x entries will stop the program execution.
  v(1) may be replaced by a controlling current source.
  v(1) may also be replaced by an expression, e.g.
- -2*i(Vin).
+ 
+\begin_inset Formula $-2\;i(V_{in})$
+\end_inset
+
+.
  The value pairs may also be parameters, and have to be predefined by a
  
 \family typewriter
 .param
 \family default
  statement.
- An example for the pwl function using all of these options is shown below:
+ An example for the pwl function using all of these options is shown below.
 \end_layout
 
 \begin_layout Standard
@@ -21145,9 +21139,9 @@ reference "sub:Special-B-Source-Variables"
 \family typewriter
 '
 \family default
- or {, 
+ or 
 \family typewriter
-"
+{ }
 \family default
  may be used to delimit the function.
 \end_layout
@@ -21265,7 +21259,7 @@ reference "sub:.param-line"
 \family typewriter
 {
 \family default
-, 
+ 
 \family typewriter
 }
 \family default
@@ -21279,10 +21273,10 @@ Expression
  If the x-value is below x0 , y0 is returned, above x2 y2 is returned (limiting
  function).
  The value pairs have to be real numbers, parameters are 
-\series bold
+\emph on
 not
-\series default
- allowed!
+\emph default
+ allowed.
 \end_layout
 
 \begin_layout Standard
@@ -21329,7 +21323,7 @@ status open
 
 \begin_layout Plain Layout
 
-ECMP 11 0 TABLE {V(10,9)} = (-5MV, 0V) (5MV, 5V) 
+ECMP 11 0 TABLE {V(10,9)} = (-5mV, 0V) (5mV, 5V) 
 \end_layout
 
 \end_inset
@@ -21433,7 +21427,15 @@ POLY(ND) Specifies the number of dimensions of the polynomial.
 \end_layout
 
 \begin_layout Standard
-The <NC1+> and <NC1-> are in pairs and define a set of controlling voltages.
+The
+\family typewriter
+ <NC1+>
+\family default
+ and 
+\family typewriter
+<NC1->
+\family default
+ are in pairs and define a set of controlling voltages.
  A particular node can appear more than once, and the output and controlling
  nodes need not be different.
  
@@ -21497,8 +21499,8 @@ POLY(3) y = p0 + p1*X1    + p2*X2    + p3*X3    +
 \begin_layout Standard
 where X1 is the voltage difference of the first input node pair, X2 of the
  second pair and so on.
- Keeping track of all polynomial coefficient obviously becomes rather tedious
- for larger polynomials.
+ Keeping track of all polynomial coefficient is rather tedious for large
+ polynomials.
 \end_layout
 
 \begin_layout Subsection
@@ -69667,12 +69669,16 @@ reference "sub:par('expression'):-Algebraic-expressions"
 
 \end_inset
 
-) allows to use algebraic expressions in the 
+) allows to use algebraic expressions on the 
 \family typewriter
 .measure
 \family default
  lines.
- Every out_variable may be replaced by 
+ Every 
+\family sans
+out_variable
+\family default
+ may be replaced by 
 \family typewriter
 par
 \family default
@@ -69680,7 +69686,8 @@ par
 \shape italic
 'expression'
 \shape default
-) within the general forms 1-9 described above.
+) using the general forms 1\SpecialChar \ldots{}
+9 described above.
  Internally 
 \family typewriter
 par
@@ -69689,8 +69696,7 @@ par
 \shape italic
 'expression'
 \shape default
-) will be substituted by a vector according to the rules of the B source
- (Chapt.
+) is substituted by a vector according to the rules of the B source (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -69728,7 +69734,7 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result
+.MEASURE {DC|TRAN|AC|SP} result
 \end_layout
 
 \begin_layout Plain Layout
@@ -69751,7 +69757,7 @@ status open
 \end_layout
 
 \begin_layout Standard
-Measure statement:
+The measure statement
 \end_layout
 
 \begin_layout Standard
@@ -69761,7 +69767,16 @@ Measure statement:
 \end_layout
 
 \begin_layout Standard
-will return the product of the two voltages at time point 2.3 ms.
+returns the product of the two voltages at time point 2.3 ms.
+ 
+\end_layout
+
+\begin_layout Standard
+Note that a B-source, and therefore the 
+\family typewriter
+par('...')
+\family default
+ feature, operates on values of type complex in AC analysis mode.
 \end_layout
 
 \begin_layout Subsection
@@ -70709,6 +70724,8 @@ print
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 V(N1<,N2>)
 \end_layout
 
@@ -70846,7 +70863,10 @@ VDB
 \begin_inset Text
 
 \begin_layout Plain Layout
-20log10(magnitude)
+\begin_inset Formula $20\textrm{log}10(magnitude)$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -70867,6 +70887,8 @@ VDB
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 I(VXXXXXXX)
 \end_layout
 
@@ -70903,8 +70925,9 @@ Output variables for the noise and distortion analyses have a different
  lines for each type of analysis.
  The 
 \family typewriter
+par
 \series bold
-par(
+(
 \family default
 \series default
 \shape italic
@@ -71186,31 +71209,26 @@ The
  as a part of the transient analysis.
  
 \family typewriter
-\series bold
 freq
 \family default
-\series default
  is the fundamental frequency, and 
 \family typewriter
-\series bold
 ov1
 \family default
-\series default
  is the desired vector to be analyzed.
- The Fourier analysis is performed over the interval <
+ The Fourier analysis is performed over the interval 
+\family typewriter
+<TSTOP-period, TSTOP>
+\family default
+, where 
 \family typewriter
 TSTOP
 \family default
--period, 
+ is the final time specified for the transient analysis, and 
 \family typewriter
-TSTOP
+period
 \family default
->, where 
-\family typewriter
-TSTOP
-\family default
- is the final time specified for the transient analysis, and period is one
- period of the fundamental frequency.
+ is one period of the fundamental frequency.
  The dc component and the first nine harmonics are determined.
  For maximum accuracy, 
 \family typewriter
@@ -71220,21 +71238,21 @@ TMAX
 \family typewriter
 .tran
 \family default
- line) should be set to period/100.0 (or less for very high-Q circuits).
+ line) should be set to 
+\family typewriter
+period
+\family default
+/100.0 (or less for very high-Q circuits).
  The 
 \family typewriter
-\series bold
 par(
 \family default
-\series default
 \shape italic
 'expression'
 \family typewriter
-\series bold
 \shape default
 )
 \family default
-\series default
  option (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -71377,7 +71395,7 @@ par('expression')
 
 \begin_layout Plain Layout
 
-output=par('expression')  $ not in .measure
+output=par('expression')  $ not in .measure ac
 \end_layout
 
 \end_inset
@@ -71425,20 +71443,21 @@ status open
 \end_layout
 
 \begin_layout Standard
-In the output lines
+With the output lines
 \family typewriter
  .four, .plot, .print, .save
 \family default
- and in the 
+ and in 
 \family typewriter
 .measure
 \family default
- evaluation it is possible to add algebraic expression for output, in addition
+ evaluation it is possible to add algebraic expressions for output, in addition
  to vectors.
  All of these output lines accept 
 \family typewriter
+par
 \series bold
-par(
+(
 \family default
 \series default
 \shape italic
@@ -71449,8 +71468,7 @@ par(
 )
 \family default
 \series default
-, where expression is any expression as has already been defined for the
- B source (see Chapt.
+, where expression is any expression valid for a B source (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -71460,11 +71478,9 @@ reference "sec:B-source-(ASRC)"
 
 ).
  Thus 
-\family typewriter
-\series bold
+\family sans
 expression
 \family default
-\series default
  may contain predefined functions, numerical values, constants, simulator
  output like v(n1) or i(vdb), parameters predefined by a 
 \family typewriter
@@ -71483,34 +71499,43 @@ temper
 time
 \family default
 .
+ Note that a B-source, and therefore the 
+\family typewriter
+par('...')
+\family default
+ feature, operates on values of type complex in AC analysis mode.
 \end_layout
 
 \begin_layout Standard
 Internally the expression is replaced by a generated voltage node that is
- the output of a B source, one node and B source per 
-\series bold
-par(
+ the output of a B source, one node, and the B source implementing 
 \family typewriter
-\series default
-
-\begin_inset Quotes els
-\end_inset
-
-
+par
 \family default
 \series bold
-...')
+(
+\series default
+'...'
+\series bold
+)
 \series default
 .
  Several 
 \family typewriter
 par
 \family default
-(\SpecialChar \ldots{}
-) are allowed in each line, up to 99 per input file.
- The internal nodes are named pa_00 to pa_99.
- If your input file already contains such node names, an error will occur,
- unless you rename these nodes.
+('...') are allowed in each line, up to 99 per input file.
+ The internal nodes are named 
+\family sans
+pa_00
+\family default
+ to 
+\family sans
+pa_99
+\family default
+.
+ An error will occur if the input file contains any of these reserved node
+ names.
 \end_layout
 
 \begin_layout Standard
@@ -71527,11 +71552,14 @@ In
 \end_inset
 
 
+\family sans
+output
 \family typewriter
 \series bold
-output=par(
-\family default
+=
 \series default
+par(
+\family default
 \shape italic
 'expression'
 \family typewriter
@@ -71543,10 +71571,8 @@ output=par(
  is possible.
  
 \family typewriter
-\series bold
 par(
 \family default
-\series default
 \shape italic
 'expression'
 \family typewriter
@@ -71557,28 +71583,27 @@ par(
 \series default
  may be used as described above.
  
-\family typewriter
-\series bold
+\family sans
 output
 \family default
-\series default
  is the name of the new node to replace the expression.
  So 
-\family typewriter
-\series bold
+\family sans
 output
 \family default
-\series default
  has to be unique and a valid node name.
 \end_layout
 
 \begin_layout Standard
 The syntax of 
+\family sans
+output
 \family typewriter
 \series bold
-output=par(
-\family default
+=
 \series default
+par(
+\family default
 \shape italic
 expression
 \family typewriter
@@ -82589,9 +82614,9 @@ reference "sub:Transient-Analysis-Options"
 
 \begin_layout Standard
 Unfortunately 
-\series bold
+\family typewriter
 par(
-\series default
+\family default
 \shape italic
 'expression'
 \series bold
@@ -82648,7 +82673,11 @@ par
 \shape italic
 'expression'
 \shape default
-) in meas inside the 
+) in 
+\family typewriter
+meas
+\family default
+ inside the 
 \family typewriter
 .control
 \family default
