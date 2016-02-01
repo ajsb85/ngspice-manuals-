@@ -14,7 +14,7 @@
 \renewcommand{\underbar}[1]{{\let\cite\b@xcite\uline{#1}}}
 % added manually for proper pdf output
 %   scaled fonts and encoding for pdf searchability
-\usepackage{pslatex}
+%%%   \usepackage{pslatex}
 \end_preamble
 \use_default_options true
 \begin_modules
@@ -225,7 +225,7 @@ The manual is a `work in progress'.
  found at the date of issue in the Git Source Code Management (SCM) tool.
  The manual is intended to provide a complete description of the ngspice
  functionality, its features, commands, or procedures.
- It is not a book about learning spice usage, but the novice user may find
+ It is not a book about learning SPICE usage, but the novice user may find
  some hints how to start using ngspice.
  Chapter 
 \begin_inset CommandInset ref
@@ -347,7 +347,7 @@ info, which was the original encoding for the manual, further helped to
 \begin_layout Standard
 In writing this text I followed the cut of spice3f5 manual, both in the
  chapter sequence and presentation of material, mostly because that was
- already the user manual of spice.
+ already the user manual of SPICE.
  
 \end_layout
 
@@ -1718,7 +1718,7 @@ where
 \begin_inset Formula $I_{SC}$
 \end_inset
 
- (spice model parameters BF, ISE, BR, and ISC, respectively).
+ (SPICE model parameters BF, ISE, BR, and ISC, respectively).
 \end_layout
 
 \begin_layout Standard
@@ -5481,14 +5481,22 @@ reference "sec:Variables"
 
 \end_inset
 
-) in spinit (
+) in 
+\family sans
+spinit
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Standard-configuration-file"
 
 \end_inset
 
-) or .spiceinit (
+) or 
+\family sans
+.spiceinit
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:User-defined-configuration"
@@ -5792,7 +5800,7 @@ These are allowed in
 .model
 \family default
  lines and in device lines.
- A spice number is a floating point number with an optional scaling suffix,
+ A SPICE number is a floating point number with an optional scaling suffix,
  immediately glued to the numeric tokens (see Chapt.
  
 \begin_inset CommandInset ref
@@ -5914,7 +5922,7 @@ status open
 <value>
 \family default
 \series default
- is either a spice number or a brace expression.
+ is either a SPICE number or a brace expression.
  Inside the 
 \family typewriter
 .subckt
@@ -6035,7 +6043,7 @@ node node ...
 <value>
 \family default
 \series default
- is either a spice number or a brace expression 
+ is either a SPICE number or a brace expression 
 \family typewriter
 \series bold
 { <expr> }
@@ -14887,7 +14895,7 @@ off resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e+12 (*)
+1.0e+12 (*) 
 \end_layout
 
 \end_inset
@@ -18141,9 +18149,12 @@ set notrnoise
 \end_layout
 
 \begin_layout Standard
-to your .spiceinit file (for all your simulations) or into your control section
- in front of the next run or tran command (for this specific and all following
- simulations).
+to your 
+\family sans
+.spiceinit
+\family default
+ file (for all your simulations) or into your control section in front of
+ the next run or tran command (for this specific and all following simulations).
  The command
 \end_layout
 
@@ -21002,7 +21013,29 @@ name "sec:E-source-(non-linear"
 
 \end_inset
 
-Exxxx: non-linear voltage source*
+Exxxx: non-linear voltage source
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+To get this functionality, the compatibility mode has to be set in 
+\family sans
+spinit
+\family default
+ or
+\family sans
+ .spiceinit
+\family default
+ by 
+\family typewriter
+set ngbehavior=all
+\family default
+.
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -21719,7 +21752,29 @@ name "sec:G-source-(non-linear"
 
 \end_inset
 
-Gxxxx: non-linear current source*
+Gxxxx: non-linear current source
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+To get this functionality, the compatibility mode has to be set in 
+\family sans
+spinit
+\family default
+ or
+\family sans
+ .spiceinit
+\family default
+ by 
+\family typewriter
+set ngbehavior=all
+\family default
+.
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -22223,22 +22278,6 @@ plot i(vm) i(vm5)
 
 \end_layout
 
-\begin_layout Standard
-*) To get this functionality, the compatibility mode has to be set in 
-\series bold
-spinit
-\series default
- or 
-\series bold
-.spiceinit
-\series default
- by 
-\family typewriter
-set ngbehavior=all
-\family default
-.
-\end_layout
-
 \begin_layout Section
 Debugging a behavioral source
 \end_layout
@@ -22368,9 +22407,9 @@ reference "sec:Variables"
 
 ) is set (e.g.
  in file 
-\series bold
+\family sans
 .spiceinit
-\series default
+\family default
 ), a more distinctive error message is issued that (after some closer investigat
 ion) will reveal the location and value of the buggy parameter.
 \end_layout
@@ -22445,9 +22484,9 @@ values:   var0 = 1
 
 \begin_layout Standard
 If variable 
-\series bold
+\family typewriter
 strict_errorhandling
-\series default
+\family default
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -46547,9 +46586,9 @@ We recommend that you use only the most recent BSIM4 model (version 4.8.0),
 \begin_layout Standard
 
 \family typewriter
-VERSION = 4.
+VERSION = 4.8
 \family default
-8.
+.
 \end_layout
 
 \begin_layout Standard
@@ -47882,7 +47921,11 @@ filename
 \family typewriter
 Infile_Path/<path/filename>
 \family default
- (Infile_Path is the path of the input file *.sp containing the netlist)
+ (Infile_Path is the path of the input file 
+\family sans
+*.sp
+\family default
+ containing the netlist)
 \end_layout
 
 \begin_layout Labeling
@@ -64148,6 +64191,8 @@ How to setup a *.va model for ngspice
 
 \begin_layout Standard
 The root entry for new Verilog-A models is 
+\family sans
+
 \backslash
 src
 \backslash
@@ -64155,13 +64200,17 @@ spicelib
 \backslash
 devices
 \backslash
-adms.
+adms
+\family default
+.
  Below the modelname entry the Verilog-A code should reside in folder admsva
  
 \begin_inset Newline newline
 \end_inset
 
-(e.g.: ngspice
+(e.g.: 
+\family sans
+ngspice
 \backslash
 src
 \backslash
@@ -64175,7 +64224,9 @@ ekv
 \backslash
 admsva
 \backslash
-ekv.va).
+ekv.va
+\family default
+).
  The file extension is fixed to .va.
 \end_layout
 
@@ -65316,19 +65367,17 @@ option
 
 \begin_layout Standard
 You may set options in the init files 
-\series bold
+\family sans
 spinit
-\series default
+\family default
  or 
-\series bold
+\family sans
 .spiceinit
-\series default
+\family default
  via the 
 \family typewriter
-\series bold
 option
 \family default
-\series default
  command (see Chapt.
  
 \begin_inset CommandInset ref
@@ -67510,7 +67559,15 @@ set rndseed=nn
 \end_layout
 
 \begin_layout Standard
-to the spinit or .spiceinit file, nn being a positive integer number.
+to the 
+\family sans
+spinit
+\family default
+ or
+\family sans
+ .spiceinit
+\family default
+ file, nn being a positive integer number.
 \end_layout
 
 \begin_layout Standard
@@ -72135,7 +72192,11 @@ Don't try to load the default data file ("rawspice.raw") if no other files
 \begin_inset Text
 
 \begin_layout Plain Layout
-Don't try to source the file ".spiceinit" upon start-up.
+Don't try to source the file 
+\family sans
+.spiceinit
+\family default
+ upon start-up.
  Normally ngspice and ngnutmeg try to find the file in the current directory,
  and if it is not found then in the user's home directory (obsolete).
 \end_layout
@@ -72670,14 +72731,22 @@ ngspice
 \end_layout
 
 \begin_layout Standard
-ngspice will start, load spinit (
+ngspice will start, load 
+\family sans
+spinit
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Standard-configuration-file"
 
 \end_inset
 
-) and .spiceinit (
+) and 
+\family sans
+.spiceinit 
+\family default
+(
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:User-defined-configuration"
@@ -72951,8 +73020,11 @@ quit
 \end_layout
 
 \begin_layout Standard
-If you put this control section into a file, say adder-start.sp, you may
- just add the line
+If you put this control section into a file, say 
+\family sans
+adder-start.sp
+\family default
+, you may just add the line
 \end_layout
 
 \begin_layout Standard
@@ -73108,23 +73180,21 @@ Standard configuration file spinit
 
 \begin_layout Standard
 Upon start up ngspice reads its configuration file 
-\family typewriter
-\series bold
+\family sans
 spinit
 \family default
-\series default
 .
  
-\family typewriter
-\series bold
+\family sans
 spinit
 \family default
-\series default
  may be found in
 \begin_inset Newline newline
 \end_inset
 
- C:
+ 
+\family sans
+C:
 \backslash
 Spice
 \backslash
@@ -73132,26 +73202,28 @@ share
 \backslash
 ngspice
 \backslash
-scripts (Windows) or 
+scripts
+\family default
+ (Windows) or 
 \family sans
 /usr/local/share/ngspice/scripts
 \family default
  (Linux).
  The path may be overridden by setting the environmental variable SPICE_SCRIPTS
- to a path where spinit is located.
- ngspice for Windows will also search for 
-\family typewriter
-\series bold
+ to a path where 
+\family sans
 spinit
 \family default
-\series default
+ is located.
+ ngspice for Windows will also search for 
+\family sans
+spinit
+\family default
  in the directory where ngspice.exe resides.
  If 
-\family typewriter
-\series bold
+\family sans
 spinit
 \family default
-\series default
  is not found, a warning message is issued, but ngspice will continue (but
  of course without code models etc.).
 \end_layout
@@ -73171,7 +73243,11 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Standard spinit contents:
+Standard 
+\family sans
+spinit
+\family default
+ contents:
 \end_layout
 
 \begin_layout LyX-Code
@@ -73310,7 +73386,11 @@ unset __flag
 \end_layout
 
 \begin_layout Standard
-spinit contains a script that is run upon start up of ngspice.
+
+\family sans
+spinit
+\family default
+ contains a script that is run upon start up of ngspice.
  You may find details of scripting in the next chapter.
  Aliases (name equivalences) are set.
  
@@ -73324,8 +73404,11 @@ set filetype=ascii
 *
 \family default
 ' will comment out this line.
- If used by ngspice, spinit will then load the XSPICE code models from their
- absolute paths.
+ If used by ngspice, 
+\family sans
+spinit
+\family default
+ will then load the XSPICE code models from their absolute paths.
  You may also define relative paths here.
 
 \family typewriter
@@ -73336,13 +73419,21 @@ set filetype=ascii
  e.g.
  plotting preferences, may be included here and started automatically by
  ngspice.
- The compatibility mode of ngspice has to be set in spinit by 
+ The compatibility mode of ngspice has to be set in 
+\family sans
+spinit
+\family default
+ by 
 \family typewriter
 set ngbehavior=all.
 \end_layout
 
 \begin_layout Standard
-If the standard path for the libraries (see standard spinit above or 
+If the standard path for the libraries (see standard 
+\family sans
+spinit
+\family default
+ above or 
 \family typewriter
 /usr/local/lib/spice
 \family default
@@ -73382,31 +73473,23 @@ User defined configuration file .spiceinit
 
 \begin_layout Standard
 In addition to 
-\family typewriter
-\series bold
+\family sans
 spinit
 \family default
-\series default
  you may define a file 
-\family typewriter
-\series bold
+\family sans
 .spiceinit
 \family default
-\series default
  and put it into the current directory or in your home directory.
  This file will be read in and executed after 
-\family typewriter
-\series bold
+\family sans
 spinit
 \family default
-\series default
 , but before any other input file is read.
  It may contain any script and override the commands given in 
-\family typewriter
-\series bold
+\family sans
 spinit
 \family default
-\series default
 .
  If the command line option 
 \family typewriter
@@ -73545,7 +73628,11 @@ $SPICE_LIB_DIR/scripts
 \begin_inset Newline newline
 \end_inset
 
-In this directory the spinit file will be searched.
+In this directory the 
+\family sans
+spinit
+\family default
+ file will be searched.
 \end_layout
 
 \begin_layout Description
@@ -73729,14 +73816,11 @@ reference "des:TRTOL"
 \end_layout
 
 \begin_layout Standard
-You may enforce higher speed during XSPICE usage by setting the 
-\series bold
-variable
-\series default
+You may enforce higher speed during XSPICE usage by setting the variable
  xtrtol in your 
-\series bold
+\family sans
 .spiceinit
-\series default
+\family default
  initialization file or in the 
 \family typewriter
 .control
@@ -73834,7 +73918,11 @@ Typically need it is needed to synchronize the activities, in that storing
  The trick offered by the authors now is that the storage is moved out of
  the BSIM3LoadOMP() function.
  Inside BSIM3LoadOMP() the updated data are stored in extra locations locally
- per instance, defined in bsim3def.h.
+ per instance, defined in 
+\family sans
+bsim3def.h
+\family default
+.
  Only after the complete for-loop is exercised, the update to the matrix
  is done in an extra function BSIM3LoadRhsMat() in the main thread after
  the paralleled loop.
@@ -74333,13 +74421,13 @@ MS Windows
 Visual Studio Professional
 \series default
  you have to place an additional preprocessor flag 
-\series bold
+\family typewriter
 USE_OMP
-\series default
+\family default
 , and then enable 
-\series bold
+\family sans
 /openmp
-\series default
+\family default
 .
  Visual Studio Express allone is not sufficient due to lack of OpenMP support.
  But OpenMP is provided after installation of the Microsoft SDK version
@@ -74358,7 +74446,15 @@ set num_threads=4
 \end_layout
 
 \begin_layout Standard
-into spinit or .spiceinit or in the control section of the spice input file.
+into 
+\family sans
+spinit
+\family default
+ or 
+\family sans
+.spiceinit
+\family default
+ or in the control section of the SPICE input file.
  If OpenMP is enabled, but num_threads not set, a default value 
 \family typewriter
 num_threads=2
@@ -74402,9 +74498,12 @@ If you run
 \family typewriter
 --enable-openmp
 \family default
- (or without USE_OMP preprocessor flag under MS Windows), you will get the
- standard, not paralleled BSIM3 and BSIM4 model, as has been available from
- Berkeley.
+ (or without 
+\family typewriter
+USE_OMP
+\family default
+ preprocessor flag under MS Windows), you will get the standard, not paralleled
+ BSIM3 and BSIM4 model, as has been available from Berkeley.
  If OpenMP is selected and the number of threads set to 1, there will be
  only a very slight CPU time disadvantage (typ.
  3%) compared to the standard, non OpenMP build.
@@ -74429,7 +74528,7 @@ Server mode option -s
 \end_layout
 
 \begin_layout Standard
-A program may write the spice input to the console.
+A program may write the SPICE input to the console.
  This output is redirected to ngspice via `
 \family typewriter
 |
@@ -74979,11 +75078,7 @@ echo "End processing"
 \end_layout
 
 \begin_layout Standard
-The input file for 
-\series bold
-spice
-\series default
- is:
+The input file for SPICE is:
 \end_layout
 
 \begin_layout Standard
@@ -75069,11 +75164,11 @@ target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
 ), several commercial variants have sprung off, either being more dedicated
  to IC design or more concentrating on simulating discrete and board level
  electronics.
- None of the commercial and almost none of the freely downloadable spice
+ None of the commercial and almost none of the freely downloadable SPICE
  providers publishes the source code.
  All of them have proceeded with the development, by adding functionality,
  or by adding a more dedicated user interface.
- Some have kept the original spice syntax for their netlist description,
+ Some have kept the original SPICE syntax for their netlist description,
  others have quickly changed some if not many of the commands, functions
  and procedures.
  Thus it is difficult, if not impossible, to offer a simulator that acknowledges
@@ -75129,17 +75224,13 @@ set ngbehavior=spice3
 
 \begin_layout Standard
 in 
-\family typewriter
-\series bold
+\family sans
 spinit
 \family default
-\series default
  or 
-\family typewriter
-\series bold
+\family sans
 .spiceinit
 \family default
-\series default
  will disable some of the advanced ngspice features.
  
 \family typewriter
@@ -75486,7 +75577,7 @@ Tests
 \begin_layout Standard
 The ngspice distribution is accompanied by a suite of test input and output
  files, located in the directory 
-\family typewriter
+\family sans
 ngspice/tests
 \family default
 .
@@ -75521,9 +75612,9 @@ reference "cha:Behavioral-Modeling"
 
 ).
  Several other input files located in directory 
-\series bold
+\family sans
 ngspice/tests
-\series default
+\family default
  may serve as light-weight examples for invoking devices and simple circuits.
 \end_layout
 
@@ -75759,7 +75850,7 @@ en vogue
 \emph default
  back then as an improvement over the ubiquitous Bourne Shell.
  Berkely Spice incorporated a modified csh source code that, instead of
- invoking the unix `exec' system call, executed internal spice C subroutines.
+ invoking the unix `exec' system call, executed internal SPICE C subroutines.
  Apart from bug fixes, this is still how ngspice works.
 \end_layout
 
@@ -79300,14 +79391,22 @@ asciiplot args ...
 \family typewriter
 set nomoremode
 \family default
- into .spiceinit 
+ into 
+\family sans
+.spiceinit
+\family default
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:User-defined-configuration"
 
 \end_inset
 
- (or spinit 
+ (or 
+\family sans
+spinit
+\family default
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Standard-configuration-file"
@@ -79863,10 +79962,18 @@ codemodel [library file]
 
 \begin_layout Standard
 Load a XSPICE code model shared library file (e.g.
- analog.cm ...).
+ 
+\family sans
+analog.cm
+\family default
+ ...).
  Only available if ngspice is compiled with the XSPICE option (--enable-xspice)
  or with the Windows executable distributed since ngspice21.
- This command has to be called from spinit (see Chapt.
+ This command has to be called from 
+\family sans
+spinit
+\family default
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -79874,7 +79981,11 @@ reference "sec:Standard-configuration-file"
 
 \end_inset
 
-) (or .spiceinit for personal code models, 
+) (or 
+\family sans
+.spiceinit
+\family default
+ for personal code models, 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:User-defined-configuration"
@@ -80774,12 +80885,15 @@ Print the current ngspice input file into a file, call up the editor on
  the current one.
  The editor may be defined in
 \series bold
- .spiceinit
+ 
+\family sans
 \series default
+.spiceinit
+\family default
  or 
-\series bold
+\family sans
 spinit
-\series default
+\family default
  by a command line like
 \family typewriter
  
@@ -80826,13 +80940,13 @@ set editor=notepad++.exe
 
 \begin_layout Standard
 to 
-\series bold
+\family sans
 .spiceinit
-\series default
+\family default
  or 
-\series bold
+\family sans
 spinit
-\series default
+\family default
 .
  
 \end_layout
@@ -83616,8 +83730,15 @@ after
 \emph on
 before
 \emph default
- circuit parsing, you may add these commands to the general spinit or local
- .spiceinit files.
+ circuit parsing, you may add these commands to the general 
+\family sans
+spinit
+\family default
+ or local 
+\family sans
+.spiceinit
+\family default
+ files.
  Another possibility is adding a leading pre_ to a command within the 
 \family typewriter
 .control
@@ -86996,9 +87117,9 @@ infile
 \family default
  is placed around this line automatically.).
  The exception to these rules are the files 
-\series bold
+\family sans
 spinit
-\series default
+\family default
  (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -87007,9 +87128,9 @@ reference "sec:Standard-configuration-file"
 \end_inset
 
 ) and 
-\series bold
+\family sans
 .spiceinit
-\series default
+\family default
  (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -90963,14 +91084,22 @@ reference "sec:Error-handling"
 \end_inset
 
 ).
- May be set in files spinit (
+ May be set in files 
+\family sans
+spinit
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Standard-configuration-file"
 
 \end_inset
 
-) or .spiceinit (
+) or 
+\family sans
+.spiceinit
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:User-defined-configuration"
@@ -94305,14 +94434,22 @@ strict_errorhandling
 \family default
 \series default
 .
- This variable may be set in files spinit (
+ This variable may be set in files 
+\family sans
+spinit
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Standard-configuration-file"
 
 \end_inset
 
-) or .spiceinit (
+) or 
+\family sans
+.spiceinit
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:User-defined-configuration"
@@ -94322,7 +94459,7 @@ reference "sec:User-defined-configuration"
 ) to immediately stop ngspice, after an error is detected during parsing
  the circuit.
  An error message is sent, the ngspice exit code is 1.
- This behavior deviates from traditional spice error handling and thus is
+ This behavior deviates from traditional SPICE error handling and thus is
  introduced as an option only.
 \end_layout
 
@@ -95034,9 +95171,17 @@ Shared ngspice API
 
 \begin_layout Standard
 The sources for the ngspice shared library API are contained in a single
- C file (sharedspice.c) and a corresponding header file sharedspice.h.
- The type and function declarations are contained in sharedspice.h, which
- may be directly added to the calling application, if written in C or C++.
+ C file (sharedspice.c) and a corresponding header file 
+\family sans
+sharedspice.h
+\family default
+.
+ The type and function declarations are contained in 
+\family sans
+sharedspice.h
+\family default
+, which may be directly added to the calling application, if written in
+ C or C++.
 \end_layout
 
 \begin_layout Subsection
@@ -95674,7 +95819,11 @@ int ngSpice_Circ(char**)
 \begin_layout Standard
 sends an array of null-terminated char* to ngspice.dll.
  Each char* contains a single line of a circuit (Each line is like it is
- found in an input file *.sp.).
+ found in an input file 
+\family sans
+*.sp
+\family default
+.).
  The last entry to char** has to be NULL.
  Upon receiving the array, ngspice.dll will immediately parse the input and
  set up the circuit structure (as if the circuit is loaded from a file by
@@ -97474,7 +97623,7 @@ Spice historically comes as a simulation engine with a Command Line Interface.
  The Spice engine can also be used with a Graphical User Interface.
  Tclspice represents a third approach to interfacing ngspice simulation
  functionality.
- Tclspice is nothing more than a new way of compiling and using spice source
+ Tclspice is nothing more than a new way of compiling and using SPICE source
  code.
  Spice is no longer considered as a standalone program but as a library
  invoked by a TCL interpreter.
@@ -97510,8 +97659,8 @@ reference "sec:Compiling"
 
 ) produces two files: libspice.so and pkgIndex.tcl.
  libspice.so is the executable binary that the TCL interpreter calls to handle
- spice commands.
- pkgIndex.tcl take place in the TCL directory tree, providing the spice package
+ SPICE commands.
+ pkgIndex.tcl take place in the TCL directory tree, providing the SPICE package
 \begin_inset Foot
 status open
 
@@ -97568,7 +97717,7 @@ t.
 TCLspice gets its identity in the command spice::vectoblt .
  This command copies data computed by the simulation engine into a tcl variable.
  vectoblt is composed of three words: vec, to and blt.
- Vec means spice vector data.
+ Vec means SPICE vector data.
  To is the English preposition, and blt is a useful tcl package providing
  a vector data structure.
  Example:
@@ -97625,7 +97774,7 @@ Vex
 \family typewriter
 Vex#branch
 \family default
- is native spice syntax.
+ is native SPICE syntax.
  
 \family typewriter
 Iex
@@ -97634,7 +97783,7 @@ Iex
 \end_layout
 
 \begin_layout Standard
-The reverse operation is handled by native spice commands, such as 
+The reverse operation is handled by native SPICE commands, such as 
 \family typewriter
 alter
 \family default
@@ -97698,7 +97847,7 @@ package require spice
 \end_layout
 
 \begin_layout Standard
-Then you can execute any native spice command by preceding it with spice::
+Then you can execute any native SPICE command by preceding it with spice::
  For example if you want to source the testCapa.cir netlist, type the following:
 \end_layout
 
@@ -97742,7 +97891,7 @@ spice::spicetoblt example...
 \end_layout
 
 \begin_layout Standard
-Plotting data is not a matter of spice, but of tcl.
+Plotting data is not a matter of SPICE, but of tcl.
  Once the data is stored in a blt vector, it can be plotted.
  Example:
 \end_layout
@@ -97916,7 +98065,7 @@ status open
 \end_layout
 
 \begin_layout Standard
-A good example of the calling of a spice command: precede it with spice::
+A good example of the calling of a SPICE command: precede it with spice::
 \end_layout
 
 \begin_layout Standard
@@ -98339,7 +98488,7 @@ spice::op spice::ac dec 10 100 100k
 \end_layout
 
 \begin_layout Standard
-Image capacitance is calculated by spice, instead of TCL there is no objective
+Image capacitance is calculated by SPICE, instead of TCL there is no objective
  reason
 \end_layout
 
@@ -98589,7 +98738,7 @@ The temperature response of a CTN is exponential.
  A TL431 voltage reference sees its output voltage controlled by two resistors
  (r10, r12) and a thermistor (r11).
  The simulation is run at a given temperature.
- The thermistor is modeled in spice by a regular resistor.
+ The thermistor is modeled in SPICE by a regular resistor.
  Its resistivity is assessed by the TCL script.
  It is set with a spice::alter command before running the simulation.
  This script uses an iterative optimization approach to try to converge
@@ -100102,8 +100251,11 @@ tclspice
 \end_layout
 
 \begin_layout Standard
-ngspice is compiled and linked into a dll called spice.dll that may be loaded
- by wish86t.exe.
+ngspice is compiled and linked into a dll called 
+\family sans
+spice.dll
+\family default
+ that may be loaded by wish86t.exe.
  MS Visual Studio 2008 is the compiler applied.
  A project file may be downloaded as a 
 \begin_inset CommandInset href
@@ -100121,7 +100273,11 @@ target "http://ngspice.sourceforge.net/experimental/visualc-tcl.7z"
 software
 \backslash
 ...).
- spice.dll may be generated in Debug, Release or ReleaseOMP mode.
+ 
+\family sans
+spice.dll
+\family default
+ may be generated in Debug, Release or ReleaseOMP mode.
 \end_layout
 
 \begin_layout Section
@@ -102211,7 +102367,15 @@ To obtain circuits operating reliably under varying parameters, it might
 set rndseed=<int value>
 \family default
 \series default
- into spinit or .spiceinit.
+ into 
+\family sans
+spinit
+\family default
+ or 
+\family sans
+.spiceinit
+\family default
+.
  The following three chapters offer a short introduction to the statistical
  methods available in ngspice.
  The diversity of approaches stems from historical reasons, and from some
@@ -103695,7 +103859,11 @@ meas
 
 \begin_layout Standard
 For more details, please have a look at the strongly commented input file
- MC_ring.sp.
+ 
+\family sans
+MC_ring.sp
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -103703,7 +103871,14 @@ Example 3
 \end_layout
 
 \begin_layout Standard
-The next example is contained in the files MC_2_control.sp and MC_2_circ.sp
+The next example is contained in the files 
+\family sans
+MC_2_control.
+\family default
+sp and 
+\family sans
+MC_2_circ.sp
+\family default
  from folder 
 \family sans
 /examples/Monte_Carlo/.
@@ -103718,12 +103893,18 @@ reference "sec:SCRIPTS"
 
 ).
  It starts a loop by setting the random number generator seed value to the
- value of the loop counter, sources the circuit file MC_2_circ.sp, runs the
- simulation, stores a raw file, makes an fft, saves the oscillator frequency
- thus measured, deletes all outputs, increases the loop counter and restarts
- the loop.
- The netlist file MC_2_circ.sp contains the circuit, which is the same ring
- oscillator as of example 2.
+ value of the loop counter, sources the circuit file 
+\family sans
+MC_2_circ.sp
+\family default
+, runs the simulation, stores a raw file, makes an fft, saves the oscillator
+ frequency thus measured, deletes all outputs, increases the loop counter
+ and restarts the loop.
+ The netlist file 
+\family sans
+MC_2_circ.sp
+\family default
+ contains the circuit, which is the same ring oscillator as of example 2.
  However, now the MOS model parameter set, which is included with this netlist
  file, inherits some AGAUSS functions (see 
 \begin_inset CommandInset ref
@@ -104868,7 +105049,11 @@ Tutorial #4
 .net
 \family default
  command is not available in ngspice, so S11 and S21 are derived with a
- script in file bandpass.sp as described in Chapt.
+ script in file 
+\family sans
+bandpass.sp
+\family default
+ as described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -107394,8 +107579,11 @@ cfunc.c
 ifspec.c
 \family default
  and the corresponding object files.
- The new code model d_xxor resides in the shared library xtradev.cm, and
- is available after ngspice is started.
+ The new code model d_xxor resides in the shared library 
+\family sans
+xtradev.cm
+\family default
+, and is available after ngspice is started.
  As a test example you may edit 
 \begin_inset Newline newline
 \end_inset
@@ -109313,15 +109501,42 @@ These new code models are handled by ngspice in a manner analogous to its
  3) compile them into a shared lib, and 4) load them into the ngspice simulator
  upon runtime.
  All code models finally reside in dynamically linkable shared libraries
- (*.cm), which in fact are .so files under Linux or dlls under MS Windows.
- Currently we have 5 of them (analog.cm, digital.cm, spice2poly.cm, xtradev.cm,
- xtraevt.cm).
+ (*
+\family sans
+.cm
+\family default
+), which in fact are .so files under Linux or dlls under MS Windows.
+ Currently we have 5 of them (
+\family sans
+analog.cm
+\family default
+, 
+\family sans
+digital.cm
+\family default
+, 
+\family sans
+spice2poly.cm
+\family default
+, 
+\family sans
+xtradev.cm
+\family default
+, 
+\family sans
+xtraevt.cm
+\family default
+).
  Upon start up of ngspice they are dynamically loaded into the simulator
  by the ngspice 
-\series bold
+\family typewriter
 codemodel
-\series default
- command (which is located in file .spinit (see Chapt.
+\family default
+ command (which is located in file .
+\family sans
+spinit
+\family default
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -109332,9 +109547,13 @@ reference "sec:Standard-configuration-file"
 ) for the standard code models).
  Once you have added your new code model into one of these libraries (or
  have created a new library file, e.g.
- my-own.cm), instances of the model can be placed into any simulator deck
- that describes a circuit of interest and simulated along with all of the
- other components in that circuit.
+ 
+\family sans
+my-own.cm
+\family default
+), instances of the model can be placed into any simulator deck that describes
+ a circuit of interest and simulated along with all of the other components
+ in that circuit.
 \end_layout
 
 \begin_layout Standard
@@ -109678,7 +109897,11 @@ mkdir
 <directory name>
 \family default
  should be the name of the new type to be defined.
- Copy file udnfunc.c from 
+ Copy file 
+\family sans
+udnfunc.c
+\family default
+ from 
 \family sans
 /icm/xtraevt/int
 \family default
@@ -109863,8 +110086,11 @@ reference "sub:Codemodel:-Load-an"
 ).
  This is done automatically for the predefined code model libraries upon
  starting ngspice.
- The appropriate commands are provided in the start up file spinit (see
- Chapt.
+ The appropriate commands are provided in the start up file 
+\family sans
+spinit
+\family default
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -109879,7 +110105,11 @@ reference "sec:Standard-configuration-file"
 
 \begin_layout Standard
 If you have generated a new code model library, e.g.
- new_lib.cm, then you have to add the line
+ 
+\family sans
+new_lib.cm
+\family default
+, then you have to add the line
 \end_layout
 
 \begin_layout LyX-Code
@@ -109887,7 +110117,11 @@ If you have generated a new code model library, e.g.
 \end_layout
 
 \begin_layout Standard
-to spinit.in in 
+to 
+\family sans
+spinit.in
+\family default
+ in 
 \family sans
 ngspice/src
 \family default
@@ -109901,7 +110135,11 @@ spinit
 
 \begin_layout Standard
 To avoid the need for recompilation of ngspice, you also may directly edit
- the file spinit by adding the line
+ the file 
+\family sans
+spinit
+\family default
+ by adding the line
 \end_layout
 
 \begin_layout LyX-Code
@@ -114303,9 +114541,9 @@ cm_smooth_pwl(x_input, x, y, size, input_domain, dout_din)
 
 \begin_layout Standard
 
-\series bold
+\family typewriter
 cm_smooth_corner()
-\series default
+\family default
  automates smoothing between two arbitrarily-sloped lines that meet at a
  single center point.
  You specify the center point (x_center, y_center), plus a domain (x-valued
@@ -114429,13 +114667,13 @@ void *cm_event_get_ptr(tag, timepoint)
 
 \begin_layout Standard
 
-\series bold
+\family typewriter
 cm_analog_alloc()
-\series default
+\family default
  and 
-\series bold
+\family typewriter
 cm_event_alloc()
-\series default
+\family default
  allow you to allocate storage space for analog and event-driven model state
  information.
  The storage space is not static, but rather represents a storage vector
@@ -114451,9 +114689,9 @@ sizeof
 \family default
 () operator).
  Both cm_analog_alloc() and cm_event_alloc() will 
-\series bold
+\emph on
 not
-\series default
+\emph default
  return pointers to the allocated space, as has been available (and buggy)
  from the original XSPICE code.
  cm_analog_alloc() should be used by an analog model; cm_event_alloc() should
@@ -114462,13 +114700,13 @@ not
 
 \begin_layout Standard
 
-\series bold
+\family typewriter
 *cm_analog_get_ptr()
-\series default
+\family default
  and 
-\series bold
+\family typewriter
 *cm_event_get_ptr()
-\series default
+\family default
  retrieve the pointer location of the rotational storage space previously
  allocated by cm_analog_alloc() or cm_event_alloc().
  
@@ -114950,9 +115188,9 @@ char* cm_get_path()
 
 \begin_layout Standard
 
-\series bold
+\family typewriter
 cm_climit_fcn()
-\series default
+\family default
  is a very specific function that mimics the behavior of the climit code
  model (see the Predefined Models section).
  In brief, the cm_climit_fcn() takes as input an 
@@ -115121,9 +115359,9 @@ Complex_t cm_complex_div (x, y)
 
 \begin_layout Standard
 
-\series bold
+\family typewriter
 cm_complex_set()
-\series default
+\family default
  takes as input two doubles, and converts these to a Complex_t.
  The first double is taken as the real part, and the second is taken as
  the imaginary part of the resulting complex value.
@@ -115161,15 +115399,21 @@ User-Defined Node Definition File
 \end_layout
 
 \begin_layout Standard
-The User-Defined Node Definition File (udnfunc.c) defines the C functions
- that implement basic operations on user-defined nodes such as data structure
- creation, initialization, copying, and comparison.
+The User-Defined Node Definition File (
+\family sans
+udnfunc.c
+\family default
+) defines the C functions that implement basic operations on user-defined
+ nodes such as data structure creation, initialization, copying, and comparison.
  Unlike the Model Definition File that uses the Code Model Preprocessor
  to translate Accessor Macros, the User-Defined Node Definition file is
  a pure C language file.
  This file uses macros to isolate you from data structure definitions, but
- the macros are defined in a standard header file (EVTudn.h), and translations
- are performed by the standard C Preprocessor.
+ the macros are defined in a standard header file (
+\family sans
+EVTudn.h
+\family default
+), and translations are performed by the standard C Preprocessor.
 \end_layout
 
 \begin_layout Standard
@@ -115178,8 +115422,11 @@ When you create a directory for a new User-Defined Node, e.g.
 \family typewriter
 /ngspice/src/xspice/icm/xtraevt/new_type/
 \family default
-, add a new User-Defined Node Definition File udnfunc.c (see the example
- in Chapt.
+, add a new User-Defined Node Definition File 
+\family sans
+udnfunc.c
+\family default
+ (see the example in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -117461,8 +117708,12 @@ ERROR - Problems opening CMextrn.h for write
 \end_layout
 
 \begin_layout Standard
-The temporary file CMextern.h used in building the XSPICE simulator executable
- could not be created or opened.
+The temporary file 
+\family sans
+CMextern.h
+\family default
+ used in building the XSPICE simulator executable could not be created or
+ opened.
  Check permissions on directory.
 \end_layout
 
@@ -117471,8 +117722,12 @@ ERROR - Problems opening CMinfo.h for write
 \end_layout
 
 \begin_layout Standard
-The temporary file CMinfo.h used in building the XSPICE simulator executable
- could not be created or opened.
+The temporary file 
+\family sans
+CMinfo.h
+\family default
+ used in building the XSPICE simulator executable could not be created or
+ opened.
  Check permissions on directory.
 \end_layout
 
@@ -136620,18 +136875,17 @@ Ngspice is written in C and thus a complete C compilation environment is
 \begin_layout Standard
 The following software must be installed in your system to compile ngspice:
  
+\family typewriter
+bison, flex
+\family default
 \series bold
-bison
-\series default
-, 
-\series bold
-flex,
+,
 \series default
  and 
-\series bold
-X11
-\series default
- headers and libs.
+\family typewriter
+X11 
+\family default
+headers and libs.
 \end_layout
 
 \begin_layout Standard
@@ -136641,9 +136895,9 @@ The X11 headers and libraries are typically available in an X11 development
 
 \begin_layout Standard
 If you want to compile the Git source you need additional software: 
-\series bold
+\family typewriter
 autoconf, automake, libtool, texinfo
-\series default
+\family default
 .
  
 \end_layout
@@ -136651,15 +136905,39 @@ autoconf, automake, libtool, texinfo
 \begin_layout Standard
 The following software may be needed when enabling additional features:
  
+\family typewriter
+readline
+\family default
 \series bold
-readline, editline, tcl/tk, blt.
+, 
+\family typewriter
+\series default
+editline
+\family default
+\series bold
+, 
+\family typewriter
+\series default
+tcl/tk
+\family default
+\series bold
+, 
+\family typewriter
+\series default
+blt
+\family default
+\series bold
+.
 \end_layout
 
 \begin_layout Standard
 If you want have high performance and accurate FFT's you should install:
  
+\family typewriter
+fftw-3
+\family default
 \series bold
-fftw-3.
+.
 
 \series default
  Ngspice configure script will find the library and will induce the build
@@ -137026,7 +137304,11 @@ Compilation using an user defined directory tree for object files
 
 \begin_layout Standard
 The procedures described above will store the *.o files (output of the compilatio
-n step) into the directories where the sources (*.c) are located.
+n step) into the directories where the sources (
+\family sans
+*.c
+\family default
+) are located.
  This may not be the best option if you want for example to maintain a debug
  version and in parallel a release version of ngspice (
 \family typewriter
@@ -138466,8 +138748,12 @@ target "http://www.mingw.org/"
 \end_inset
 
 .
- The making of the code models *.cm for XSpice and one of the ngspice parsers
- require the installation of BISON and FLEX to MSYS.
+ The making of the code models 
+\family sans
+*.cm
+\family default
+ for XSpice and one of the ngspice parsers require the installation of BISON
+ and FLEX to MSYS.
  A typical installation was tested with: 
 \family sans
 bison-2.0-MSYS.tar.gz
