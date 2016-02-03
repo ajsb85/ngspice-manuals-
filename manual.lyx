@@ -68502,15 +68502,15 @@ General remarks
 
 \begin_layout Standard
 The measure type 
-\series bold
-{DC|AC|TRAN|SP
-\series default
-} depends on the data that are to be evaluated, either originating from
- a dc analysis, an ac analysis, a transient simulation.
- 
-\series bold
+\family typewriter
+{DC|AC|TRAN|SP}
+\family default
+ depends on the data that is to be evaluated, either originating from a
+ dc analysis, an ac analysis, or a transient simulation.
+ The type 
+\family typewriter
 SP
-\series default
+\family default
  to analyze a spectrum from the 
 \family typewriter
 spec
@@ -68540,92 +68540,127 @@ result
 \series default
  will be a vector containing the result of the measurement.
  
-\series bold
+\family typewriter
 trig_variable
-\series default
+\family default
 , 
-\series bold
+\family typewriter
 targ_variable
-\series default
+\family default
 , and 
-\series bold
+\family typewriter
 out_variable
-\series default
+\family default
  are vectors stemming from the simulation, e.g.
  a voltage vector v(out).
 \end_layout
 
 \begin_layout Standard
 
+\family typewriter
+VAL
+\family default
 \series bold
-VAL=val
+=
+\family typewriter
 \series default
+val
+\family default
  expects a real number val.
- It may be as well a parameter in '' or {} expanding to a real number.
+ It may be as well a parameter delimited by 
+\family typewriter
+'' or {}
+\family default
+ expanding to a real number.
 \end_layout
 
 \begin_layout Standard
 
+\family typewriter
+TD
+\family default
 \series bold
-TD=td
+=
+\family typewriter
 \series default
+td
+\family default
  and 
+\family typewriter
+AT
+\family default
 \series bold
-AT=time
+=
+\family typewriter
 \series default
+time
+\family default
  expect a time value if measure type is 
-\series bold
+\family typewriter
 tran
-\series default
+\family default
 .
  For 
-\series bold
+\family typewriter
 ac
-\series default
+\family default
  and 
-\series bold
+\family typewriter
 sp
-\series default
+\family default
  
-\series bold
+\family typewriter
 AT
-\series default
- will be a frequency value, TD is ignored.
- For 
-\series bold
-dc
-\series default
- analysis 
-\series bold
-AT
-\series default
- is a voltage (or current), 
-\series bold
+\family default
+ will be a frequency value, 
+\family typewriter
 TD
-\series default
- is ignored as well.
+\family default
+ is ignored.
+ For 
+\family typewriter
+dc
+\family default
+ analysis 
+\family typewriter
+AT
+\family default
+ is a voltage (or current), 
+\family typewriter
+TD 
+\family default
+is ignored as well.
  
 \end_layout
 
 \begin_layout Standard
 
+\family typewriter
+CROSS
+\family default
 \series bold
-CROSS=#
+=#
 \series default
  requires an integer number #.
  
+\family typewriter
+CROSS
+\family default
 \series bold
-CROSS=LAST
+=
+\family typewriter
 \series default
+LAST
+\family default
  is possible as well.
  The same is expected by 
-\series bold
+\family typewriter
 RISE
-\series default
+\family default
  and 
-\series bold
+\family typewriter
 FALL
-\series default
+\family default
 .
 \end_layout
 
@@ -68793,22 +68828,22 @@ Trig Targ
  or time between two points selected from one or two output vectors.
  The current examples all are using transient simulation.
  Measurements for 
-\series bold
+\family typewriter
 tran
-\series default
+\family default
  analysis start after a delay time td.
  If you run other examples with 
-\series bold
+\family typewriter
 ac
-\series default
+\family default
  simulation or 
-\series bold
+\family typewriter
 sp
-\series default
+\family default
 ectrum analysis, time may be replaced by frequency, after a 
-\series bold
+\family typewriter
 dc
-\series default
+\family default
  simulation the independent variable may become a voltage or current.
 \end_layout
 
@@ -68988,18 +69023,29 @@ Find ...
 
 \begin_layout Standard
 The 
-\series bold
+\family typewriter
 FIND
-\series default
+\family default
  and 
-\series bold
+\family typewriter
 WHEN
-\series default
+\family default
  functions allow to measure any dependent or independent time, frequency,
  or dc parameter, when two signals cross each other or a signal crosses
  a given value.
- Measurements start after a delay TD and may be restricted to a range between
- FROM and TO.
+ Measurements start after a delay 
+\family typewriter
+TD
+\family default
+ and may be restricted to a range between 
+\family typewriter
+FROM
+\family default
+ and 
+\family typewriter
+TO
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -69328,10 +69374,17 @@ Measure statement:
 
 \begin_layout Standard
 returns the dependent (y) variable drawn from v(2) at the time point 2 ms
- (given by AT=time).
+ (given by 
+\family typewriter
+AT
+\family default
+=time).
 \end_layout
 
 \begin_layout Subsection
+
+\family typewriter
+\series medium
 AVG|MIN|MAX|PP|RMS|MIN_AT|MAX_AT
 \end_layout
 
@@ -69628,8 +69681,19 @@ reference "sub:Syntax-of-expressions"
 \end_layout
 
 \begin_layout Standard
-will evaluate the given ternary function and return the value 1 in bw_chk,
- if tdiff measured is smaller than parameter vout_diff.
+will evaluate the given ternary function and return the value 1 in 
+\family typewriter
+bw_chk
+\family default
+, if 
+\family typewriter
+tdiff
+\family default
+ measured is smaller than parameter 
+\family typewriter
+vout_diff
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -69655,18 +69719,14 @@ par(
 \begin_layout Standard
 The 
 \family typewriter
-\series bold
 par(
 \family default
-\series default
 \shape italic
 'expression'
 \family typewriter
-\series bold
 \shape default
 )
 \family default
-\series default
  option (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -70169,7 +70229,11 @@ maxwarns
 
 \begin_layout Standard
 The output goes on default to stdout or alternatively to a file specified
- by command line option --soa-log=filename.
+ by command line option 
+\family typewriter
+--soa-log=filename
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -70177,12 +70241,20 @@ Resistor and Capacitor SOA model parameters
 \end_layout
 
 \begin_layout Enumerate
-Bv_max:
+
+\family typewriter
+Bv_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vr| or |Vc| exceed Bv_max, SOA warning is issued.
+if |Vr| or |Vc| exceed 
+\family typewriter
+Bv_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Subsection
@@ -70190,21 +70262,37 @@ Diode SOA model parameter
 \end_layout
 
 \begin_layout Enumerate
-Bv_max:
+
+\family typewriter
+Bv_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vj| exceeds Bv_max, SOA warning is issued.
+if |Vj| exceeds 
+\family typewriter
+Bv_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Enumerate
-Fv_max:
+
+\family typewriter
+Fv_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vf| exceeds Fv_max, SOA warning is issued.
+if |Vf| exceeds 
+\family typewriter
+Fv_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Subsection
@@ -70212,39 +70300,71 @@ BJT SOA model parameter
 \end_layout
 
 \begin_layout Enumerate
-Vbe_max:
+
+\family typewriter
+Vbe_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vbe| exceeds Vbe_max, SOA warning is issued.
+if |Vbe| exceeds 
+\family typewriter
+Vbe_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Enumerate
-Vbc_max:
+
+\family typewriter
+Vbc_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vbc| exceeds Vbc_max, SOA warning is issued.
+if |Vbc| exceeds 
+\family typewriter
+Vbc_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Enumerate
-Vce_max:
+
+\family typewriter
+Vce_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vce| exceeds Vce_max, SOA warning is issued.
+if |Vce| exceeds 
+\family typewriter
+Vce_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Enumerate
-Vcs_max:
+
+\family typewriter
+Vcs_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vcs| exceeds Vcs_max, SOA warning is issued.
+if |Vcs| exceeds 
+\family typewriter
+Vcs_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Subsection
@@ -70252,57 +70372,105 @@ MOS SOA model parameter
 \end_layout
 
 \begin_layout Enumerate
-Vgs_max:
+
+\family typewriter
+Vgs_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vgs| exceeds Vgs_max, SOA warning is issued.
+if |Vgs| exceeds 
+\family typewriter
+Vgs_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Enumerate
-Vgd_max:
+
+\family typewriter
+Vgd_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vgd| exceeds Vgd_max, SOA warning is issued.
+if |Vgd| exceeds 
+\family typewriter
+Vgd_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Enumerate
-Vgb_max:
+
+\family typewriter
+Vgb_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vgb| exceeds Vgb_max, SOA warning is issued.
+if |Vgb| exceeds 
+\family typewriter
+Vgb_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Enumerate
-Vds_max:
+
+\family typewriter
+Vds_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vds| exceeds Vds_max, SOA warning is issued.
+if |Vds| exceeds 
+\family typewriter
+Vds_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Enumerate
-Vbs_max:
+
+\family typewriter
+Vbs_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vbs| exceeds Vbs_max, SOA warning is issued.
+if |Vbs| exceeds 
+\family typewriter
+Vbs_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Enumerate
-Vbd_max:
+
+\family typewriter
+Vbd_max
+\family default
+:
 \begin_inset space \hspace{}
 \length 1cm
 \end_inset
 
-if |Vbd| exceeds Vbd_max, SOA warning is issued.
+if |Vbd| exceeds 
+\family typewriter
+Vbd_max
+\family default
+, SOA warning is issued.
 \end_layout
 
 \begin_layout Section
@@ -70395,7 +70563,11 @@ ngspice -b -o output.log input.cir
 \end_layout
 
 \begin_layout Standard
-If you however add the command line option -r to create a rawfile, 
+If you however add the command line option 
+\family typewriter
+-r
+\family default
+ to create a rawfile, 
 \family typewriter
 .print
 \family default
@@ -70412,7 +70584,11 @@ reference "sub:Interactive-mode-with"
 
 \end_inset
 
-) instead of the -b batch mode option.
+) instead of the 
+\family typewriter
+-b
+\family default
+ batch mode option.
 \end_layout
 
 \begin_layout Subsection
@@ -70703,12 +70879,25 @@ The
  line defines the contents of a tabular listing of one to eight output variables.
  
 \family typewriter
-\series bold
 prtype
 \family default
-\series default
- is the type of the analysis (DC, AC, TRAN, NOISE, or DISTO) for which the
- specified outputs are desired.
+ is the type of the analysis (
+\family typewriter
+DC
+\family default
+, 
+\family typewriter
+AC
+\family default
+, 
+\family typewriter
+TRAN
+\family default
+, NOISE, or 
+\family typewriter
+DISTO
+\family default
+) for which the specified outputs are desired.
  The form for voltage or current output variables is the same as given in
  the previous section for the 
 \family typewriter
@@ -71073,26 +71262,45 @@ The
  line defines the contents of one plot of from one to eight output variables.
  
 \family typewriter
-\series bold
 pltype
 \family default
-\series default
- is the type of analysis (DC, AC, TRAN, NOISE, or DISTO) for which the specified
- outputs are desired.
+ is the type of analysis (
+\family typewriter
+DC
+\family default
+, 
+\family typewriter
+AC
+\family default
+, 
+\family typewriter
+TRAN
+\family default
+, 
+\family typewriter
+NOISE
+\family default
+, or 
+\family typewriter
+DISTO
+\family default
+) for which the specified outputs are desired.
  The syntax for the 
 \family typewriter
-\series bold
 ov
 \shape italic
 i
 \family default
-\series default
 \shape default
  is identical to that for the 
 \family typewriter
 .print
 \family default
- line and for the plot command in the interactive mode.
+ line and for the 
+\family typewriter
+plot
+\family default
+ command in the interactive mode.
 \end_layout
 
 \begin_layout Standard
@@ -71112,18 +71320,14 @@ The overlap of two or more traces on any plot is indicated by the letter
  lines specified for each type of analysis.
  The 
 \family typewriter
-\series bold
 par(
 \family default
-\series default
 \shape italic
 'expression'
 \family typewriter
-\series bold
 \shape default
 )
 \family default
-\series default
  option (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -71896,7 +72100,7 @@ reference "sub:Circuit-elements-(device"
  For M only MOSFET models MOS1 to MOS9 are included so far.
  Devices in subcircuits are supported as well.
  Be careful when choosing this option in larger circuits, because 1 to 4
- additional output vectors are created per device that may consume lots
+ additional output vectors are created per device and this may consume lots
  of memory.
 \end_layout
 
@@ -71928,12 +72132,26 @@ reference "sec:LINUX"
 
 \end_inset
 
-) if the environment variable DISPLAY is available.
+) if the environment variable 
+\family typewriter
+DISPLAY
+\family default
+ is available.
  Otherwise, a console mode (non-graphical) interface is used.
- If you are using X on a workstation, the DISPLAY variable should already
- be set; if you want to display graphics on a system different from the
- one you are running ngspice or ngutmeg on, DISPLAY should be of the form
- `machine:0.0'.
+ If you are using X on a workstation, the 
+\family typewriter
+DISPLAY
+\family default
+ variable should already be set; if you want to display graphics on a system
+ different from the one you are running ngspice or ngutmeg on, 
+\family typewriter
+DISPLAY
+\family default
+ should be of the form 
+\family sans
+machine:0.0
+\family default
+.
  See the appropriate documentation on the X Window System for more details.
 \end_layout
 
@@ -71955,8 +72173,15 @@ The front-end may be run as a separate `stand-alone' program under the name
  ngnutmeg.
  ngnutmeg is a subset of ngspice dedicated to data evaluation, still made
  available for historical reasons.
- Ngnutmeg will read in the `raw' data output file created by ngspice -r
- or by the write command during an interactive ngspice session.
+ Ngnutmeg will read in the `raw' data output file created by ngspice 
+\family typewriter
+-r
+\family default
+ or by the 
+\family typewriter
+write
+\family default
+ command during an interactive ngspice session.
 \end_layout
 
 \begin_layout Section
@@ -72168,6 +72393,8 @@ Meaning
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -
 \end_layout
 
@@ -72199,6 +72426,8 @@ Don't try to load the default data file ("rawspice.raw") if no other files
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -n
 \end_layout
 
@@ -72208,6 +72437,8 @@ Don't try to load the default data file ("rawspice.raw") if no other files
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --no-spiceinit 
 \end_layout
 
@@ -72234,6 +72465,8 @@ Don't try to source the file
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -t TERM
 \end_layout
 
@@ -72243,6 +72476,8 @@ Don't try to source the file
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --terminal=TERM 
 \end_layout
 
@@ -72263,6 +72498,8 @@ The program is being run on a terminal with mfb name term (obsolete).
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -b
 \end_layout
 
@@ -72272,6 +72509,8 @@ The program is being run on a terminal with mfb name term (obsolete).
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --batch 
 \end_layout
 
@@ -72302,6 +72541,8 @@ Run in batch mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -s
 \end_layout
 
@@ -72311,6 +72552,8 @@ Run in batch mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --server 
 \end_layout
 
@@ -72346,6 +72589,8 @@ cat adder.cir|ngspice -s|more
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -i
 \end_layout
 
@@ -72355,6 +72600,8 @@ cat adder.cir|ngspice -s|more
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --interactive 
 \end_layout
 
@@ -72380,6 +72627,8 @@ Run in interactive mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -r FILE
 \end_layout
 
@@ -72389,6 +72638,8 @@ Run in interactive mode.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --rawfile=FILE
 \end_layout
 
@@ -72411,6 +72662,8 @@ Use rawfile as the default file into which the results of the simulation
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -p
 \end_layout
 
@@ -72420,6 +72673,8 @@ Use rawfile as the default file into which the results of the simulation
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --pipe 
 \end_layout
 
@@ -72443,6 +72698,8 @@ Allow a program (e.g., xcircuit) to act as a GUI frontend for ngspice through
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -o FILE
 \end_layout
 
@@ -72452,6 +72709,8 @@ Allow a program (e.g., xcircuit) to act as a GUI frontend for ngspice through
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --output=FILE
 \end_layout
 
@@ -72472,6 +72731,8 @@ All logs generated during a batch run (-b) will be saved in outfile.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -h
 \end_layout
 
@@ -72481,6 +72742,8 @@ All logs generated during a batch run (-b) will be saved in outfile.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --help 
 \end_layout
 
@@ -72501,6 +72764,8 @@ A short help statement of the command line syntax.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -v
 \end_layout
 
@@ -72510,6 +72775,8 @@ A short help statement of the command line syntax.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --version 
 \end_layout
 
@@ -72530,6 +72797,8 @@ Prints a version information.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 -a
 \end_layout
 
@@ -72539,6 +72808,8 @@ Prints a version information.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --autorun
 \end_layout
 
@@ -72590,6 +72861,8 @@ had been added to the input file.
 \begin_inset Text
 
 \begin_layout Plain Layout
+
+\family typewriter
 --soa-log=FILE
 \end_layout
 
@@ -77949,69 +78222,54 @@ The output vectors of any analysis are stored in plots, a traditional SPICE
  A plot is a group of vectors.
  A first 
 \family typewriter
-\series bold
 tran
 \family default
-\series default
  command will generate several vectors within a plot tran1.
  A subsequent 
 \family typewriter
-\series bold
 tran
 \family default
-\series default
  command will store their vectors in tran2.
  Then a 
 \family typewriter
-\series bold
 linearize
 \family default
-\series default
  command will linearize all vectors from tran2 and store them in tran3,
  which then becomes the current plot.
  A 
 \family typewriter
-\series bold
 fft
 \family default
-\series default
  will generate a plot spec1, again now the current plot.
  The 
 \family typewriter
-\series bold
 display
 \family default
-\series default
  command always will show all vectors in the current plot.
  
 \family typewriter
-\series bold
 Echo $plots
 \family default
-\series default
  followed by Return lists all plots generated so far
 \family typewriter
 \series bold
 .
- Setplot
-\family default
+ 
 \series default
+Setplot
+\family default
  followed by Return will show all plots and ask for a (new) plot to become
  current.
  A simple Return will end the command.
  
 \family typewriter
-\series bold
 Setplot name
 \family default
-\series default
  will change the current plot to 'name' (e.g.
  
 \family typewriter
-\series bold
 setplot tran2
 \family default
-\series default
  will make tran2 the current plot).
  A sequence 
 \family typewriter
@@ -78025,13 +78283,10 @@ name.vector
 \begin_layout Standard
 You may generate plots by yourself: 
 \family typewriter
-\series bold
 setplot new
 \family default
-\series default
  will generate a new plot named unknown1, 
 \family typewriter
-\series bold
 set curplottitle=
 \begin_inset Quotes erd
 \end_inset
@@ -78042,16 +78297,12 @@ a new plot
 
 
 \family default
-\series default
  will set a title, set 
 \family typewriter
-\series bold
 curplotname=myplot
 \family default
-\series default
  will set its name as a short description, set 
 \family typewriter
-\series bold
 curplotdate=
 \begin_inset Quotes erd
 \end_inset
@@ -78062,7 +78313,6 @@ Sat Aug 28 10:49:42 2010
 
 
 \family default
-\series default
  will set its date.
  Note that strings with spaces have to be given with double quotes.
 \end_layout
@@ -78071,10 +78321,8 @@ Sat Aug 28 10:49:42 2010
 Of course the notion 'plot' will be used by this manual also in its more
  common meaning, denoting a graphics plot or being a 
 \family typewriter
-\series bold
 plot
 \family default
-\series default
  command.
  Be careful to get the correct meaning.
 \end_layout
@@ -81110,7 +81358,7 @@ reference "sub:Spec:-Create-a"
 
 \end_inset
 
-) (about a factor of 50 to 100 for larger vectors) !
+) (about a factor of 50 to 100 for larger vectors).
 \end_layout
 
 \begin_layout Standard
@@ -81121,14 +81369,15 @@ The
  command will create a new plot consisting of the Fourier transforms of
  the vectors given on the command line.
  Each vector given should be a transient analysis result, i.e.
- it should have ‘time’ as a scale.
+ it should have
+\family typewriter
+ time
+\family default
+ as a scale.
  You will have got these vectors by the
 \family typewriter
- 
-\series bold
-tran Tstep Tstop Tstart
+ tran Tstep Tstop Tstart
 \family default
-\series default
  command.
 \end_layout
 
@@ -81136,34 +81385,33 @@ tran Tstep Tstop Tstart
 The vector should have a linear equidistant time scale.
  Therefore linearization using the 
 \family typewriter
-\series bold
 linearize
 \family default
-\series default
- command is recommended before running fft.
- Be careful selecting a Tstep value small enough for good interpolation,
- e.g.
- much smaller than any signal period to be resolved by 
+ command is recommended before running 
 \family typewriter
-\series bold
 fft
 \family default
-\series default
+.
+ Be careful selecting a 
+\family typewriter
+Tstep
+\family default
+ value small enough for good interpolation, e.g.
+ much smaller than any signal period to be resolved by 
+\family typewriter
+fft
+\family default
  (see 
 \family typewriter
-\series bold
 linearize
 \family default
-\series default
  command).
  The Fast Fourier Transform will be computed using a window function as
  given with the specwindow variable.
  A new plot named spec
 \family typewriter
-\series bold
 x
 \family default
-\series default
  will be generated with a new vector (having the same name as the input
  vector, see command above) containing the transformed data.
 \end_layout
@@ -81231,7 +81479,11 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-How to compute the fft from a transient simulation output:
+How to compute the 
+\family typewriter
+fft
+\family default
+ from a transient simulation output:
 \end_layout
 
 \begin_layout LyX-Code
@@ -81281,10 +81533,8 @@ Linearize
 \family default
  will create a new vector V(2) in a new plot 
 \family typewriter
-\series bold
 tran2
 \family default
-\series default
 .
  The command 
 \family typewriter
@@ -81292,10 +81542,8 @@ fft V(2)
 \family default
  will create a new plot 
 \family typewriter
-\series bold
 spec1
 \family default
-\series default
  with vector V(2) holding the resulting data.
  
 \end_layout
@@ -81303,29 +81551,42 @@ spec1
 \begin_layout Standard
 The variables listed in the following table control operation of the 
 \family typewriter
-\series bold
 fft
 \family default
-\series default
  command.
  Each can be set with the set command before calling
 \family typewriter
 \series bold
- fft
-\family default
+ 
 \series default
+fft
+\family default
 .
 \end_layout
 
 \begin_layout Subparagraph
+
+\family typewriter
+\series medium
 specwindow:
 \end_layout
 
 \begin_layout Standard
 This variable is set to one of the following strings, which will determine
- the type of windowing used for the Fourier transform in the spec and fft
+ the type of windowing used for the Fourier transform in the 
+\family typewriter
+spec
+\family default
+ and 
+\family typewriter
+fft
+\family default
  command.
- If not set, the default is `hanning'.
+ If not set, the default is 
+\family typewriter
+hanning
+\family default
+.
 \end_layout
 
 \begin_layout Description
@@ -81397,7 +81658,14 @@ specwindoworder:
 
 \begin_layout Standard
 This can be set to an integer in the range 2-8.
- This sets the order when the Gaussian window is used in the spec and fft
+ This sets the order when the Gaussian window is used in the 
+\family typewriter
+spec
+\family default
+ and 
+\family typewriter
+fft
+\family default
  commands.
  If not set, order 2 is used.
  
@@ -82230,7 +82498,11 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-How to compute the fft from a transient simulation output:
+How to compute the 
+\family typewriter
+fft
+\family default
+ from a transient simulation output:
 \end_layout
 
 \begin_layout LyX-Code
@@ -82591,17 +82863,17 @@ reference "sub:.MEAS"
 
 .
  The measurement type 
-\series bold
+\family typewriter
 SP
-\series default
+\family default
  is only available here, because a 
 \family typewriter
 fft
 \family default
  command will prepare the data for 
-\series bold
+\family typewriter
 SP
-\series default
+\family default
  measurement.
  Option 
 \family typewriter
@@ -87341,10 +87613,52 @@ ngspice 16 -> plot mag(v(out))
 \end_layout
 
 \begin_layout Standard
-Possible values for specwindow are: none, hanning, cosine, rectangular,
- hamming, triangle, bartlet, blackman, gaussian and flattop.
- In the case of a gaussian window specwindoworder is a number specifying
- its order.
+Possible values for specwindow are: 
+\family typewriter
+none
+\family default
+,
+\family typewriter
+ hanning
+\family default
+,
+\family typewriter
+ cosine
+\family default
+,
+\family typewriter
+ rectangular
+\family default
+,
+\family typewriter
+ hamming
+\family default
+,
+\family typewriter
+ triangle
+\family default
+,
+\family typewriter
+ bartlet
+\family default
+,
+\family typewriter
+ blackman
+\family default
+,
+\family typewriter
+ gaussian
+\family default
+ and 
+\family typewriter
+flattop
+\family default
+.
+ In the case of a gaussian window 
+\family typewriter
+specwindoworder
+\family default
+ is a number specifying its order.
  For a list of window functions see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91046,8 +91360,9 @@ c:/spice/examples
 \begin_layout Description
 specwindow Windowing for commands 
 \family typewriter
+spec
 \series bold
-spec 
+ 
 \family default
 \series default
 (
@@ -91060,9 +91375,10 @@ reference "sub:Spec:-Create-a"
 ) or
 \family typewriter
 \series bold
- fft
-\family default
+ 
 \series default
+fft
+\family default
  (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91079,18 +91395,17 @@ bartlet blackman cosine gaussian hamming hanning none rectangular triangle
 \end_layout
 
 \begin_layout Description
-specwindoworder Integer value 2 - 8 (default 2), used by commands 
+specwindoworder Integer value 2 - 8 (default 2), used by commands
 \family typewriter
-\series bold
-spec
+ spec
 \family default
-\series default
  or
 \family typewriter
 \series bold
- fft
-\family default
+ 
 \series default
+fft
+\family default
 .
 \end_layout
 
@@ -95320,8 +95635,15 @@ reference "sub:typedef-int-(SendInitData)(pveci"
 
 ).
  Each time a new plot is generated during simulation, e.g.
- when a sequence of op, ac or tran is used, or commands like linearize or
- fft are invoked, the function is called once by ngspice.
+ when a sequence of op, ac or tran is used, or commands like 
+\family typewriter
+linearize
+\family default
+ or 
+\family typewriter
+fft
+\family default
+ are invoked, the function is called once by ngspice.
  Among its parameters you find a pointer to a struct vecinfoall, which includes
  an array of vecinfo, one for each vector.
  Pointers to the struct dvec, containing the vector, are included.
@@ -96764,8 +97086,15 @@ reference "sub:typedef-int-(SendData)(pvecvalue"
 
 \begin_layout Standard
 Each time a new plot is generated during simulation, e.g.
- when a sequence of op, ac and tran is used or commands like linearize or
- fft are invoked, the callback 
+ when a sequence of op, ac and tran is used or commands like 
+\family typewriter
+linearize
+\family default
+ or 
+\family typewriter
+fft
+\family default
+ are invoked, the callback 
 \series bold
 SendInitData
 \series default
@@ -103795,7 +104124,11 @@ A 25-stage ring oscillator is the circuit used with a transient simulation.
  It comprises of CMOS inverters, modeled with BSIM3.
  Several model parameters (vth, u0, tox, L, and W) shall be varied statistically
  between each simulation run.
- The frequency of oscillation will be measured by a fft and stored.
+ The frequency of oscillation will be measured by a 
+\family typewriter
+fft
+\family default
+ and stored.
  Finally a histogram of all measured frequencies will be plotted.
  
 \end_layout
@@ -109561,7 +109894,7 @@ xtraevt.cm
 \family typewriter
 codemodel
 \family default
- command (which is located in file .
+ command (which is located in file 
 \family sans
 spinit
 \family default
