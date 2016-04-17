@@ -1394,7 +1394,7 @@ Ngspice will calculate either the DC operating-point sensitivity or the
  voltage or a branch current) by perturbing each parameter of each device
  independently.
  Since the method is a numerical approximation, the results may demonstrate
- second order affects in highly sensitive parameters, or may fail to show
+ second order effects in highly sensitive parameters, or may fail to show
  very low but non-zero sensitivity.
  Further, since each variable is perturb by a small fraction of its value,
  zero-valued parameters are not analyzed (this has the benefit of reducing
@@ -65608,8 +65608,8 @@ uic
 \family typewriter
 .nodeset
 \family default
- line is only to help dc convergence, and does not affect final bias solution
- (except for multi-stable circuits).
+ line is only to help dc convergence, and does not affect the final bias
+ solution (except for multi-stable circuits).
  The two interpretations of this line are as follows:
 \end_layout
 
@@ -82657,9 +82657,15 @@ tstart
 tstop
 \family default
  in the currently active transient analysis.
- The currently loaded input file must include a transient analysis (a tran
- command may be run interactively before the last reset, alternately), and
- the current plot must be from this transient analysis.
+ The currently loaded input file must include a transient analysis (a 
+\family typewriter
+tran
+\family default
+ command may be run interactively before the last 
+\family typewriter
+reset
+\family default
+, alternately), and the current plot must be from this transient analysis.
  The length of the new vector is
 \family typewriter
  (tstop - tstart) / tstep + 1.5
@@ -84680,25 +84686,32 @@ reset
 
 \begin_layout Standard
 Throw out any intermediate data in the circuit (e.g, after a breakpoint or
- after one or more analyses have been done already), and re-parse the input
- file.
+ after one or more analyses have been done), and re-parse the input file.
  The circuit can then be re-run from it's initial state, overriding the
- affect of any set or alter commands.
+ effect of any 
+\family typewriter
+set
+\family default
+ or 
+\family typewriter
+alter
+\family default
+ commands.
 \end_layout
 
 \begin_layout Standard
 
-\series bold
+\family typewriter
 Reset
-\series default
+\family default
  may be required in simulation loops preceding any 
-\series bold
+\family typewriter
 run
-\series default
+\family default
  (or 
-\series bold
+\family typewriter
 tran
-\series default
+\family default
  ...) command.
 \end_layout
 
@@ -100233,8 +100246,9 @@ pack .g -side top -fill both -expand true
 \end_layout
 
 \begin_layout Standard
-Source the circuit and optimize it, result is retrieved in r10r12 variable
- and affected to r10 and r12 with a regular expression.
+Source the circuit and optimize it.
+ The result is retrieved in the variable r10r12e and put into r10 and r12
+ with a regular expression.
  A bit ugly.
 \end_layout
 
@@ -108175,9 +108189,32 @@ For simplicity reasons we do only a very simple editing to these files here,
  in fact the functionality is not changed, just the name translated to a
  new model.
  Edit the new cfunc.mod: In lines 5, 28, 122, 138, 167, 178 replace the old
- name (d_xor) by the new name d_xxor.
- Edit the new ifspec.ifs: In lines 16, 23, 24 replace cm_d_xor by cm_d_xxor
- and d_xor by d_xxor.
+ name (
+\family typewriter
+d_xor
+\family default
+) by the new name 
+\family typewriter
+d_xxor
+\family default
+.
+ Edit the new ifspec.ifs: In lines 16, 23, 24 replace
+\family typewriter
+ cm_d_xor
+\family default
+ by 
+\family typewriter
+cm_d_xxor 
+\family default
+and 
+\family typewriter
+d_xor
+\family default
+ by 
+\family typewriter
+d_xxor
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -115209,13 +115246,43 @@ cm_smooth_corner()
 \family default
  automates smoothing between two arbitrarily-sloped lines that meet at a
  single center point.
- You specify the center point (x_center, y_center), plus a domain (x-valued
- delta) above and below x_center.
+ You specify the center point (
+\family typewriter
+x_center
+\family default
+, 
+\family typewriter
+y_center
+\family default
+), plus a domain (x-valued delta) above and below 
+\family typewriter
+x_center
+\family default
+.
  This defines a smoothing region about the center point.
  Then, the slopes of the meeting lines outside of this smoothing region
- are specified (lower_slope, upper_slope).
- The function then interpolates a smoothly-varying output (*y_output) and
- its derivative (*dy_dx) for the x_input value.
+ are specified (
+\family typewriter
+lower_slope
+\family default
+, 
+\family typewriter
+upper_slope
+\family default
+).
+ The function then interpolates a smoothly-varying output (
+\family typewriter
+*y_output
+\family default
+) and its derivative (
+\family typewriter
+*dy_dx
+\family default
+) for the 
+\family typewriter
+x_input
+\family default
+ value.
  This function helps to automate the smoothing of piecewise-linear functions,
  for example.
  Such smoothing aids the simulator in achieving convergence.
@@ -115223,26 +115290,56 @@ cm_smooth_corner()
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_smooth_discontinuity()
+\family default
 \series default
- allows you to obtain a smoothly-transitioning output (*y_output) that varies
- between two static values (y_lower, y_upper) as an independent variable
- (x_input) transitions between two values (x_lower, x_upper).
+ allows you to obtain a smoothly-transitioning output (
+\family typewriter
+*y_output
+\family default
+) that varies between two static values (
+\family typewriter
+y_lower
+\family default
+, 
+\family typewriter
+y_upper
+\family default
+) as an independent variable (
+\family typewriter
+x_input
+\family default
+) transitions between two values (
+\family typewriter
+x_lower
+\family default
+, 
+\family typewriter
+x_upper
+\family default
+).
  This function is useful in interpolating between resistances or voltage
  levels that change abruptly between two values.
 \end_layout
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_smooth_pwl()
+\family default
 \series default
  duplicates much of the functionality of the predefined pwl code model.
- The cm smooth pwl() takes an input value plus x-coordinate and y-coordinate
- vector values along with the total number of coordinate points used to
- describe the piecewise linear transfer function and returns the interpolated
- or extrapolated value of the output based on that transfer function.
+ The cm smooth 
+\family typewriter
+pwl()
+\family default
+ takes an input value plus x-coordinate and y-coordinate vector values along
+ with the total number of coordinate points used to describe the piecewise
+ linear transfer function and returns the interpolated or extrapolated value
+ of the output based on that transfer function.
  More detail is available by looking at the description of the pwl code
  model.
  Note that the output value is the function's returned value.
@@ -115351,14 +115448,29 @@ cm_event_alloc()
 sizeof
 \family default
 () operator).
- Both cm_analog_alloc() and cm_event_alloc() will 
+ Both 
+\family typewriter
+cm_analog_alloc()
+\family default
+ and 
+\family typewriter
+cm_event_alloc()
+\family default
+ will 
 \emph on
 not
 \emph default
  return pointers to the allocated space, as has been available (and buggy)
  from the original XSPICE code.
- cm_analog_alloc() should be used by an analog model; cm_event_alloc() should
- be used by an event-driven model.
+ 
+\family typewriter
+cm_analog_alloc()
+\family default
+ should be used by an analog model; 
+\family typewriter
+cm_event_alloc()
+\family default
+ should be used by an event-driven model.
 \end_layout
 
 \begin_layout Standard
@@ -115371,7 +115483,15 @@ not
 *cm_event_get_ptr()
 \family default
  retrieve the pointer location of the rotational storage space previously
- allocated by cm_analog_alloc() or cm_event_alloc().
+ allocated by 
+\family typewriter
+cm_analog_alloc()
+\family default
+ or 
+\family typewriter
+cm_event_alloc()
+\family default
+.
  
 \series bold
 Important notice:
@@ -115380,8 +115500,15 @@ Important notice:
 \series bold
 all
 \series default
- memory allocation (all calls to cm_analog_alloc() or cm_event_alloc())
- have been done.
+ memory allocation (all calls to 
+\family typewriter
+cm_analog_alloc()
+\family default
+ or 
+\family typewriter
+cm_event_alloc()
+\family default
+) have been done.
  All pointers returned between calls to memory allocation will become obsolete
  (point to freed memory because of an internal realloc).
  The functions take the integer `tag' used to allocate the space, and an
@@ -115472,34 +115599,55 @@ double cm_ramp_factor()
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_analog_integrate()
+\family default
 \series default
  takes as input the integrand (the input to the integrator) and produces
  as output the integral value and the partial of the integral with respect
  to the integrand.
  The integration itself is with respect to time, and the pointer to the
- integral value must have been previously allocated using cm_analog_alloc()
- and *cm_analog_get_ptr().
+ integral value must have been previously allocated using 
+\family typewriter
+cm_analog_alloc()
+\family default
+ and 
+\family typewriter
+*cm_analog_get_ptr()
+\family default
+.
  This is required because of the need for the integrate routine itself to
  have access to previously-computed values of the integral.
 \end_layout
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_analog_converge()
+\family default
 \series default
  takes as an input the address of a state variable that was previously allocated
- using cm_analog_alloc() and *cm_analog_get_ptr().
+ using 
+\family typewriter
+cm_analog_alloc()
+\family default
+ and 
+\family typewriter
+*cm_analog_get_ptr()
+\family default
+.
  The function itself serves to notify the simulator that for each time-step
  taken, that variable must be iterated upon until it converges.
 \end_layout
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_analog_not_converged()
+\family default
 \series default
  is a function that can and should be called by an analog model whenever
  it performs internal limiting of one or more of its inputs to aid in reaching
@@ -115507,7 +115655,11 @@ cm_analog_not_converged()
  This causes the simulator to call the model again at the current time-point
  and continue solving the circuit matrix.
  A new time-point will not be attempted until the code model returns without
- calling the cm_analog_not_converged() function.
+ calling the 
+\family typewriter
+cm_analog_not_converged()
+\family default
+ function.
  For circuits that have trouble reaching a converged state (often due to
  multiple inputs changing too quickly for the model to react in a reasonable
  fashion), the use of this function is virtually mandatory.
@@ -115515,8 +115667,10 @@ cm_analog_not_converged()
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_analog_auto_partial()
+\family default
 \series default
  may be called at the end of a code model function in lieu of calculating
  the values of partial derivatives explicitly in the function.
@@ -115527,9 +115681,13 @@ cm_analog_auto_partial()
  derivatives can become very complex and error-prone for some models.
  However, the automatic evaluation may also increase simulation run time
  significantly.
- Function cm_analog_auto_partial() causes the model to be called N additional
- times (for a model with N inputs) with each input varied by a small amount
- (1e-6 for voltage inputs and 1e-12 for current inputs).
+ Function 
+\family typewriter
+cm_analog_auto_partial()
+\family default
+ causes the model to be called N additional times (for a model with N inputs)
+ with each input varied by a small amount (1e-6 for voltage inputs and 1e-12
+ for current inputs).
  The values of the partial derivatives of the outputs with respect to the
  inputs are then approximated by the simulator through divided difference
  calculations.
@@ -115537,8 +115695,10 @@ cm_analog_auto_partial()
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_analog_ramp_factor()
+\family default
 \series default
  will then return a value from 0.0 to 1.0 that indicates whether or not a
  ramp time value requested in the SPICE analysis deck (with the use of 
@@ -115550,9 +115710,12 @@ cm_analog_ramp_factor()
 ramptime=
 \family default
 <duration>) has elapsed.
- If the RAMPTIME option is used, then cm_analog_ramp_factor returns a 0.0
- value during the DC operating point solution and a value that is between
- 0.0 and 1.0 during the ramp.
+ If the RAMPTIME option is used, then 
+\family typewriter
+cm_analog_ramp_factor
+\family default
+ returns a 0.0 value during the DC operating point solution and a value that
+ is between 0.0 and 1.0 during the ramp.
  A 1.0 value is returned after the ramp is over or if the RAMPTIME option
  is not used.
  This value is intended as a multiplication factor to be used with all model
@@ -115588,8 +115751,10 @@ char *msg; /* The message to output.
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 *cm_message_get_errmsg()
+\family default
 \series default
  is a function designed to be used with other library functions to provide
  a way for models to handle error situations.
@@ -115601,10 +115766,17 @@ int
  If this value is not equal to zero (0), then an error condition has occurred
  (likewise, functions that return pointers will return a NULL value if an
  error has occurred).
- At that point, the model can invoke *cm_message_get_errmsg to obtain a
- pointer to an error message.
+ At that point, the model can invoke 
+\family typewriter
+*cm_message_get_errmsg
+\family default
+ to obtain a pointer to an error message.
  This can then in turn be displayed to the user or passed to the simulator
- interface through the cm_message_send() function.
+ interface through the 
+\family typewriter
+cm_message_send()
+\family default
+ function.
  The C code required for this is as follows:
 \end_layout
 
@@ -115630,8 +115802,10 @@ else { ...
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_message_send()
+\family default
 \series default
  sends messages to either the standard output screen or to the simulator
  interface, depending on which is in use.
@@ -115687,8 +115861,10 @@ int cm_event_queue(time)
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_analog_set_perm_bkpt()
+\family default
 \series default
  takes as input a time value.
  This value is posted to the analog simulator algorithm and is used to force
@@ -115706,8 +115882,10 @@ cm_analog_set_perm_bkpt()
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_analog_set_temp_bkpt()
+\family default
 \series default
  takes as input a time value.
  This value is posted to the simulator and is used to force the simulator,
@@ -115728,15 +115906,24 @@ cm_analog_set_temp_bkpt()
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_event_queue()
 \series default
- is similar to cm_analog_set_perm_bkpt(), but functions with event-driven
- models.
+ 
+\family default
+is similar to 
+\family typewriter
+cm_analog_set_perm_bkpt()
+\family default
+, but functions with event-driven models.
  When invoked, this function causes the model to be queued for calling at
  the specified time.
- All other details applicable to cm_analog_set_perm_bkpt() apply to this
- function as well.
+ All other details applicable to 
+\family typewriter
+cm_analog_set_perm_bkpt()
+\family default
+ apply to this function as well.
 \end_layout
 
 \begin_layout Subsubsection
@@ -115856,7 +116043,11 @@ cm_climit_fcn()
 \family default
  is a very specific function that mimics the behavior of the climit code
  model (see the Predefined Models section).
- In brief, the cm_climit_fcn() takes as input an 
+ In brief, the 
+\family typewriter
+cm_climit_fcn()
+\family default
+ takes as input an 
 \family typewriter
 in
 \family default
@@ -115888,20 +116079,28 @@ in
 \family default
  value, holding it to within some delta of the controlling inputs, and handling
  smoothing, etc.
- The cm_climit_fcn() was originally used in the ilimit code model to handle
- much of the primary limiting in that model, and can be used by a code model
- developer to take care of limiting in larger models that require it.
+ The 
+\family typewriter
+cm_climit_fcn()
+\family default
+ was originally used in the ilimit code model to handle much of the primary
+ limiting in that model, and can be used by a code model developer to take
+ care of limiting in larger models that require it.
  See the detailed description of the climit model for more in-depth description.
 \end_layout
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_netlist_get_c()
+\family default
 \series default
  and 
+\family typewriter
 \series bold
 cm_netlist_get_l()
+\family default
 \series default
  functions search the analog circuitry to which their input is connected,
  and total the capacitance or inductance, respectively, found at that node.
@@ -115911,8 +116110,10 @@ cm_netlist_get_l()
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 char* cm_get_path()
+\family default
 \series default
  fetches the path of the first netlist input file found on the ngspice command
  line or in the 'source' command, which ngspice saves to the global variable
@@ -116032,20 +116233,28 @@ cm_complex_set()
 
 \begin_layout Standard
 
+\family typewriter
 \series bold
 cm_complex_add()
+\family default
 \series default
 , 
+\family typewriter
 \series bold
 cm_complex_sub()
+\family default
 \series default
 , 
+\family typewriter
 \series bold
 cm_complex_mult()
+\family default
 \series default
 , and 
+\family typewriter
 \series bold
 cm_complex_div()
+\family default
 \series default
  each take two complex values as inputs and return the result of a complex
  addition, subtraction, multiplication, or division, respectively.
