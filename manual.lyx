@@ -15555,7 +15555,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-General form:
+General form (the PHASE parameter is only possible when XSPICE is enabled):
 \end_layout
 
 \begin_layout LyX-Code
@@ -15565,7 +15565,7 @@ status open
 
 \begin_layout Plain Layout
 
-PULSE(V1 V2 TD TR TF PW PER)
+PULSE(V1 V2 TD TR TF PW PER PHASE)
 \end_layout
 
 \end_inset
@@ -15599,7 +15599,7 @@ VIN 3 0 PULSE(-1 1 2NS 2NS 2NS 50NS 100NS)
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="8" columns="4">
+<lyxtabular version="3" rows="9" columns="4">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -15886,7 +15886,7 @@ sec
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -15895,7 +15895,7 @@ PER
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -15904,7 +15904,7 @@ Period
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -15913,11 +15913,49 @@ TSTOP
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 sec
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PHASE
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Phase
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+degrees
 \end_layout
 
 \end_inset
@@ -15931,7 +15969,7 @@ sec
 \end_layout
 
 \begin_layout Standard
-A single pulse so specified is described by the following table:
+A single pulse, without phase offset, is described by the following table:
 \end_layout
 
 \begin_layout Standard
@@ -16110,7 +16148,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-General form:
+General form (the PHASE parameter is only possible when XSPICE is enabled):
 \end_layout
 
 \begin_layout LyX-Code
@@ -16120,7 +16158,7 @@ status open
 
 \begin_layout Plain Layout
 
-SIN(VO VA FREQ TD THETA)
+SIN(VO VA FREQ TD THETA PHASE)
 \end_layout
 
 \end_inset
@@ -16154,7 +16192,7 @@ VIN 3 0 SIN(0 1 100MEG 1NS 1E10)
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="6" columns="4">
+<lyxtabular version="3" rows="7" columns="4">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -16371,7 +16409,7 @@ sec
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -16380,11 +16418,52 @@ THETA
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 Damping factor
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nicefrac{1}{sec}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PHASE
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Phase
 \end_layout
 
 \end_inset
@@ -16402,10 +16481,7 @@ Damping factor
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\nicefrac{1}{sec}$
-\end_inset
-
-
+degrees
 \end_layout
 
 \end_inset
@@ -16427,7 +16503,7 @@ The shape of the waveform is described by the following formula:
 \begin{equation}
 V\left(t\right)=\begin{cases}
 V0 & \mathrm{if\;0\leq t}<TD\\
-V0+VA\:\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi\cdot FREQ\cdot\left(t-TD\right)\right) & \mathrm{if}\;TD\leq t<TSTOP.
+V0+VA\:\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi\cdot FREQ\cdot\left(t-TD\right)+PHASE\right) & \mathrm{if}\;TD\leq t<TSTOP.
 \end{cases}
 \end{equation}
 
@@ -16961,7 +17037,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-General Form:
+General Form (the PHASE parameters are only possible when XSPICE is enabled):
 \end_layout
 
 \begin_layout LyX-Code
@@ -16971,7 +17047,7 @@ status open
 
 \begin_layout Plain Layout
 
-SFFM(VO VA FC MDI FS)
+SFFM(VO VA FC MDI FS PHASEC PHASES)
 \end_layout
 
 \end_inset
@@ -17005,7 +17081,7 @@ V1 12 0 SFFM(0 1M 20K 5 1K)
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="6" columns="4">
+<lyxtabular version="3" rows="8" columns="4">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -17222,7 +17298,7 @@ Modulation index
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -17231,7 +17307,7 @@ FS
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -17240,7 +17316,7 @@ Signal frequency
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -17252,7 +17328,7 @@ Signal frequency
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -17260,6 +17336,82 @@ Signal frequency
 \end_inset
 
 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PHASEC
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+carrier phase
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+degrees
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PHASES
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+signal phase
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+degrees
 \end_layout
 
 \end_inset
@@ -17279,7 +17431,7 @@ The shape of the waveform is described by the following equation:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-V(t)=V_{O}+V_{A}\sin\left(2\pi\cdot FC\cdot t+MDI\sin\left(2\pi\cdot FS\cdot t\right)\right)
+V(t)=V_{O}+V_{A}\sin\left(2\pi\cdot FC\cdot t+MDI\:\sin\left(2\pi\cdot FS\cdot t+PHASES\right)+PHASEC\right)
 \end{equation}
 
 \end_inset
@@ -17306,7 +17458,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-General Form:
+General Form (the PHASE parameter is only possible when XSPICE is enabled):
 \end_layout
 
 \begin_layout LyX-Code
@@ -17316,7 +17468,7 @@ status open
 
 \begin_layout Plain Layout
 
-AM(VA VO MF FC TD)
+AM(VA VO MF FC TD PHASES)
 \end_layout
 
 \end_inset
@@ -17350,7 +17502,7 @@ V1 12 0 AM(0.5 1 20K 5MEG 1m)
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="6" columns="4">
+<lyxtabular version="3" rows="7" columns="4">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -17570,7 +17722,7 @@ Carrier frequency
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -17579,7 +17731,7 @@ TD
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -17588,7 +17740,7 @@ Signal delay
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -17597,7 +17749,7 @@ Signal delay
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -17605,6 +17757,44 @@ Signal delay
 \end_inset
 
 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PHASES
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Phase
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+degrees
 \end_layout
 
 \end_inset
@@ -17624,7 +17814,7 @@ The shape of the waveform is described by the following equation:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-V(t)=V_{A}\left(VO+\sin\left(2\pi\cdot MF\cdot t\right)\right)\sin\left(2\pi\cdot FC\cdot t\right)
+V(t)=V_{A}\left(VO+\sin\left(2\pi\cdot MF\cdot t\right)+PHASES\right)\sin\left(2\pi\cdot FC\cdot t+PHASES\right)
 \end{equation}
 
 \end_inset
