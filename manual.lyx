@@ -50694,23 +50694,41 @@ or
  gating.
  The x's and y's represent the piecewise linear variation of output (y)
  as a function of input (x).
- Only one input determines the state of the outputs, seleczable by the parameter
- 
+ The type of gate is selectable by the parameter 
 \family typewriter
 model
 \family default
 .
- 
+ In case the model is 
 \series bold
 and
 \series default
-: the smallest value of all the inputs is chosen as the controlling input
- and determines the output value, 
+, the smallest input determines the output value (i.e.
+ the 
+\family typewriter
+and
+\family default
+ function).
+ In case the model is 
 \series bold
 or
 \series default
-: the smallest value of all the inputs is chosen as the controlling input
- and determines the output value.
+, the largest input determines the output value (i.e.
+ the 
+\family typewriter
+or
+\family default
+ function).
+ The inverse of these functions (i.e.
+ 
+\family typewriter
+nand
+\family default
+ and 
+\family typewriter
+nor
+\family default
+) is constructed by complementing the y array.
 \end_layout
 
 \begin_layout LyX-Code
@@ -50732,11 +50750,11 @@ a82 [1 0 2 0 3 0] 7 0 pwlm
 \end_layout
 
 \begin_layout LyX-Code
-.model pwlm multi_input_pwl((x_array=[-2.0 -1.0 2.0 4.0 5.0] 
+.model pwlm multi_input_pwl((x=[-2.0 -1.0 2.0 4.0 5.0] 
 \end_layout
 
 \begin_layout LyX-Code
-+                            y_array=[-0.2 -0.2 0.1 2.0 10.0]
++                            y=[-0.2 -0.2 0.1 2.0 10.0]
 \end_layout
 
 \begin_layout LyX-Code
