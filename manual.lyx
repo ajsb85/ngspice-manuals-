@@ -8566,7 +8566,7 @@ reference "sub:General-Options"
 \begin_layout Standard
 A simple 
 \family typewriter
-.IF-.ELSE
+.IF-.ELSE(IF)
 \family default
  block allows condition-controlling of the netlist.
  
@@ -8634,6 +8634,16 @@ status open
 \begin_layout LyX-Code
 
 .elseif(boolean expression)
+\end_layout
+
+\begin_layout LyX-Code
+
+...
+\end_layout
+
+\begin_layout LyX-Code
+
+.else
 \end_layout
 
 \begin_layout LyX-Code
@@ -8798,7 +8808,7 @@ M1 1 2 3 4 N1 W=1 L=0.5
 \begin_layout Standard
 For now this is a very restricted version of an 
 \family typewriter
-.IF-.ELSE
+.IF-.ELSE(IF)
 \family default
  block, so several netlist components are currently 
 \emph on
@@ -8806,7 +8816,7 @@ not
 \emph default
  supported within the 
 \family typewriter
-.IF-.ELSE
+.IF-.ENDIF
 \family default
  block: 
 \family typewriter
@@ -8827,7 +8837,7 @@ not
 .
  Nesting of 
 \family typewriter
-.IF-.ELSE
+.IF-.ELSE(IF)
 \family default
  blocks is not possible.
  Only one 
