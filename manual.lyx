@@ -45931,7 +45931,7 @@ target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM3"
  Both BSIM3v1 and BSIM3v2 had suffered from many mathematical problems and
  were replaced by BSIM3v3.
  The latter is the only surviving release and has itself a long revision
- history
+ history.
 \end_layout
 
 \begin_layout Standard
@@ -79240,7 +79240,11 @@ alias [word] [text ...]
 
 \begin_layout Standard
 Causes word to be aliased to text.
- History substitutions may be used, as in C-shell aliases.
+ 
+\family typewriter
+History
+\family default
+ substitutions may be used, as in C-shell aliases.
 \end_layout
 
 \begin_layout Subsection
@@ -82460,7 +82464,956 @@ Print out the history, or the last
 number
 \family default
  commands typed at the keyboard.
+\end_layout
+
+\begin_layout Standard
+A history substitution enables you to reuse a portion of a previous command
+ as you type the current command.
+ History substitutions save typing.
+ A history substitution normally starts with a 
+\family typewriter
+'!'
+\family default
+.
+ A history substitution has three parts: an event that specifies a previous
+ command, a selector that selects one or more words of the event, and some
+ modifiers that modify the selected words.
+ The selector and modifiers are optional.
+ A history substitution has the form 
+\family typewriter
+![event][:]selector[:modifier] 
+\family sans
+\SpecialChar \ldots{}
+
+\family typewriter
+]
+\family default
+ The event is required unless it is followed by a selector that does not
+ start with a digit.
+ The 
+\family typewriter
+':'
+\family default
+ can be omitted before the selector if this selector does not begin with
+ a digit.
+ History substitutions are interpreted before anything else 
+\family typewriter
+—
+\family default
+ even before quotations and command substitutions.
+ The only way to quote the 
+\family typewriter
+'!'
+\family default
+ of a history substitution is to escape it with a preceding backslash.
+ A 
+\family typewriter
+'!'
+\family default
+ need not be escaped, however, if it is followed by whitespace, 
+\family typewriter
+'='
+\family default
+, or 
+\family typewriter
+'('
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+Ngspice saves each command that you type on a history list provided that
+ the command contains at least one word.
+ The commands on the history list are called events.
+ The events are numbered, with the first command that you issue when you
+ start Ngspice being number one.
+ The 
+\family typewriter
+history
+\family default
+ variable specifies how many events are retained on the history list.
+\end_layout
+
+\begin_layout Standard
+These are the forms of an event in a history substitution: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="left" valignment="top">
+<column alignment="left" valignment="top" width="15cm">
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+!! 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The preceding event.
+ Typing 
+\family typewriter
+'!!'
+\family default
+ is an easy way to reissue the previous command.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+!n
+\family default
  
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ Event number 
+\emph on
+n.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+!-n
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The 
+\emph on
+n
+\emph default
+
+\begin_inset script superscript
+
+\begin_layout Plain Layout
+th
+\end_layout
+
+\end_inset
+
+ previous event.
+ For example, 
+\family typewriter
+!-1
+\family default
+ refers to the immediately preceding event and is equivalent to 
+\family typewriter
+!!.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+!str
+\family default
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The unique previous event whose name starts with 
+\emph on
+str.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+!?str?
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The unique previous event containing the string 
+\emph on
+str
+\emph default
+.
+ The closing 
+\family typewriter
+'?'
+\family default
+ can be omitted if it is followed by a newline.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+You can modify the words of an event by attaching one or more modifiers.
+ Each modifier must be preceded by a colon.
+ The following modifiers assume that the first selected word is a file name:
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="3" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="left" valignment="top">
+<column alignment="left" valignment="top" width="15cm">
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+:r
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Removes the trailing 
+\family typewriter
+.str
+\family default
+ extension from the first selected word.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+:h
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Removes a trailing path name component from the first selected word.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+:t
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Removes all leading path name components from the first selected word.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+For example, if the command 
+\family sans
+ls -l /usr/elsa/toys.txt
+\family default
+ has just been executed, then the command 
+\family sans
+echo !!^:r !!^:h !!^:t !!^:t:r
+\family default
+ produces the output 
+\family sans
+/usr/else/toys /usr/elsa toys.txt toys .
+\end_layout
+
+\begin_layout Standard
+You can select a subset of the words of an event by attaching a selector
+ to the event.
+ A history substitution without a selector includes all of the words of
+ the event.
+ These are the possible selectors for selecting words of the event: 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="10" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="left" valignment="top">
+<column alignment="left" valignment="top" width="15cm">
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+:0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The command name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+[:]^ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The first argument
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+[:]$ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The last argument
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+:n 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The 
+\emph on
+n
+\emph default
+
+\begin_inset script superscript
+
+\begin_layout Plain Layout
+th
+\end_layout
+
+\end_inset
+
+ argument (
+\emph on
+n
+\emph default
+ 
+\begin_inset Formula $\geq$
+\end_inset
+
+ 1)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+:n1-n2 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Words 
+\emph on
+n
+\emph default
+1 through 
+\emph on
+n
+\emph default
+2
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+[:]* 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Words 1 through $ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+:x* 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Words 
+\emph on
+x
+\emph default
+ through $ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+:x- 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Words 
+\emph on
+x
+\emph default
+ through ($ - 1) 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+[:]-x
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ Words 0 through 
+\emph on
+x
+\emph default
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+[:]% 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The word matched by the preceding 
+\family sans
+?str?
+\family default
+ search
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The colon preceding a selector can be omitted if the selector does not start
+ with a digit.
+\end_layout
+
+\begin_layout Standard
+The following additional special conventions provide abbreviations for commonly
+ used forms of history substitution: 
+\end_layout
+
+\begin_layout Itemize
+An event specification can be omitted from a history substitution if it
+ is followed by a selector that does not start with a digit.
+ In this case the event is taken to be the event used in the most recent
+ history reference on the same line if there is one, or the preceding event
+ otherwise.
+ For example, the command 
+\family sans
+echo !?qucs?^ !$
+\family default
+ echoes the first and last arguments of the most recent command containing
+ the string 
+\family sans
+qucs 
+\family default
+.
+\end_layout
+
+\begin_layout Itemize
+If the first non-blank character of an input line is 
+\family sans
+'^'
+\family default
+, the 
+\family sans
+'^'
+\family default
+ is taken as an abbreviation for 
+\family sans
+!:s^
+\family default
+ .
+ This form provides a convenient way to correct a simple spelling error
+ in the previous line.
+ For example, if by mistake you typed the command 
+\family sans
+cat /etc/lasswd
+\family default
+ you could re-execute the command with 
+\family sans
+lasswd
+\family default
+ changed to 
+\family sans
+passwd
+\family default
+ by typing 
+\family sans
+^l^p .
+\end_layout
+
+\begin_layout Itemize
+You can enclose a history substitution in braces to prevent it from absorbing
+ the following characters.
+ In this case the entire substitution except for the starting 
+\family sans
+'!'
+\family default
+ must be within the braces.
+ For example, suppose that you previously issued the command 
+\family sans
+cp accounts ../money .
+
+\family default
+ Then the command 
+\family sans
+!cps
+\family default
+ looks for a previous command starting with 
+\family sans
+cps
+\family default
+ while the command 
+\family sans
+!{cp}s
+\family default
+ turns into a command 
+\family sans
+cp accounts ../moneys .
+\end_layout
+
+\begin_layout Standard
+Some characters are handled specially as follows:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="left" valignment="top" width="15cm">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+~
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Expands to the home directory 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+*
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Matches any string of characters in a filename
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+?
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Matches any single character in a filename 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+[]
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Matches any of the characters enclosed in a filename
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Used within 
+\family sans
+[]
+\family default
+ to specify a range of characters.
+ For example, 
+\family sans
+[b-k]
+\family default
+ matches on any character between and including 
+\family sans
+‘b’
+\family default
+ through to 
+\family sans
+‘k’
+\family default
+.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family sans
+^
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+If the 
+\family sans
+^
+\family default
+ is included within 
+\family sans
+[]
+\family default
+ as the first character, then it negates the following characters matching
+ on anything but those.
+ For example, 
+\family sans
+[^agm]
+\family default
+ would match on anything other than 
+\family sans
+‘a’
+\family default
+, 
+\family sans
+‘g’
+\family default
+ and 
+\family sans
+‘m’
+\family default
+.
+ 
+\family sans
+[^a-zA-Z]
+\family default
+ would match on anything other than an alphabetic character.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The wildcard characters 
+\family sans
+*
+\family default
+, 
+\family sans
+?
+\family default
+, 
+\family sans
+[
+\family default
+, and 
+\family sans
+]
+\family default
+ can be used, but only if you 
+\family sans
+unset noglob
+\family default
+ first.
+ This makes them rather useless for typing algebraic expressions, so you
+ should 
+\family sans
+set noglob
+\family default
+ again after you are done with wildcard expansion.
 \end_layout
 
 \begin_layout Subsection
@@ -94463,17 +95416,28 @@ C-shell type quoting with
 '
 \family default
 , and backquote substitution may be used.
- Within single quotes, no further substitution (like history substitution)
- is done, and within double quotes, the words are kept together but further
- substitution is done.
+ Within single quotes, no further substitution (like 
+\family typewriter
+history
+\family default
+ substitution) is done, and within double quotes, the words are kept together
+ but further substitution is done.
  Any text between backquotes is replaced by the result of executing the
  text as a command to the shell.
  
 \end_layout
 
 \begin_layout Standard
-History substitutions, similar to C-shell history substitutions, are also
- available - see the C-shell manual page for all of the details.
+
+\family typewriter
+History
+\family default
+ substitutions, similar to C-shell 
+\family typewriter
+history
+\family default
+ substitutions, are also available - see the C-shell manual page for all
+ of the details.
  The characters ~, @{, and @} have the same effects as they do in the C-Shell,
  i.e., home directory and alternative expansion.
  It is possible to use the wildcard characters *, ?, [, and ] also, but
