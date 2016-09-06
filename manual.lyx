@@ -82445,7 +82445,7 @@ status open
 
 \begin_layout Plain Layout
 
-history [number]
+history [-r] [number]
 \end_layout
 
 \end_inset
@@ -82459,7 +82459,11 @@ history [number]
 \end_layout
 
 \begin_layout Standard
-Print out the history, or the last 
+Print out the history, or the last (first if 
+\series bold
+-r
+\series default
+ is specified) 
 \family typewriter
 number
 \family default
@@ -82510,7 +82514,7 @@ A history substitution enables you to reuse a portion of a previous command
 \family typewriter
 '!'
 \family default
- need not be escaped, however, if it is followed by whitespace, 
+ need not be escaped if it is followed by whitespace, 
 \family typewriter
 '='
 \family default
@@ -82522,7 +82526,7 @@ A history substitution enables you to reuse a portion of a previous command
 \end_layout
 
 \begin_layout Standard
-Ngspice saves each command that you type on a history list provided that
+Ngspice saves each command that you type on a history list, provided that
  the command contains at least one word.
  The commands on the history list are called events.
  The events are numbered, with the first command that you issue when you
@@ -82674,7 +82678,7 @@ str.
 \begin_layout Plain Layout
 
 \family typewriter
-!?str?
+!?str[?]
 \end_layout
 
 \end_inset
@@ -82714,7 +82718,7 @@ You can modify the words of an event by attaching one or more modifiers.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="3" columns="2">
+<lyxtabular version="3" rows="9" columns="2">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="left" valignment="top">
 <column alignment="left" valignment="top" width="15cm">
@@ -82769,7 +82773,7 @@ Removes a trailing path name component from the first selected word.
 </cell>
 </row>
 <row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -82780,12 +82784,220 @@ Removes a trailing path name component from the first selected word.
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 Removes all leading path name components from the first selected word.
  
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+:e
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Remove all but the trailing suffix.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+:p
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Print the new command but do not execute it.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+s/
+\family default
+\emph on
+old
+\emph default
+/
+\emph on
+new
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Substitute 
+\emph on
+new
+\emph default
+ for the first occurrence of 
+\emph on
+old
+\emph default
+ in the event line.
+ Any delimiter may be used in place of `
+\family typewriter
+/
+\family default
+'.
+ The delimiter may be quoted in 
+\emph on
+old
+\emph default
+ and 
+\emph on
+new
+\emph default
+ with a single backslash.
+ If `
+\family typewriter
+&
+\family default
+' appears in 
+\family typewriter
+new
+\family default
+, it is replaced by 
+\family typewriter
+old
+\family default
+.
+ A single backslash will quote the `
+\family typewriter
+&
+\family default
+'.
+ The final delimiter is optional if it is the last character on the input
+ line.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+&
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Repeat the previous substitution.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+g a
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Cause changes to be applied over the entire event line.
+ Used in conjunction with `
+\family typewriter
+s
+\family default
+', as in 
+\family typewriter
+gs
+\family default
+/
+\emph on
+old
+\emph default
+/
+\emph on
+new
+\emph default
+/, or with `
+\family typewriter
+&
+\family default
+'.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+G
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Apply the following `
+\family typewriter
+s
+\family default
+' modifier once to each word in the event.
 \end_layout
 
 \end_inset
@@ -82810,6 +83022,13 @@ echo !!^:r !!^:h !!^:t !!^:t:r
  produces the output 
 \family sans
 /usr/else/toys /usr/elsa toys.txt toys .
+ 
+\family default
+The '
+\family typewriter
+^
+\family default
+' command is explained in the table below.
 \end_layout
 
 \begin_layout Standard
@@ -83081,11 +83300,11 @@ x
 \begin_inset Text
 
 \begin_layout Plain Layout
-The word matched by the preceding 
+The word matched by the last 
 \family sans
 ?str?
 \family default
- search
+ search used
 \end_layout
 
 \end_inset
@@ -83414,6 +83633,72 @@ unset noglob
 set noglob
 \family default
  again after you are done with wildcard expansion.
+\end_layout
+
+\begin_layout Standard
+When the environment variable 
+\family sans
+HOME
+\family default
+ exists (on Unix, Linux, or CYGWIN), 
+\family typewriter
+history
+\family default
+ permanently stores previous command lines in the file 
+\family typewriter
+$HOME/._ngspice_history
+\family default
+.
+ When this variable does not exist (typically on Windows when the readline
+ library is not officially installed), the history file is called 
+\family typewriter
+.history
+\family default
+ and put in the current working directory.
+\end_layout
+
+\begin_layout Standard
+The 
+\family typewriter
+history
+\family default
+ command is part of the readline or editline package.
+ The readline program provides a command line editor that is configurable
+ through the file 
+\family typewriter
+.inputrc
+\family default
+.
+ The path to this configuration file is either found in the shell variable
+ 
+\family sans
+INPUTRC, 
+\family default
+or it is (on Unix/Linux/CYGWIN) the file 
+\family sans
+~/.inputrc
+\family default
+ in the user's home directory.
+ On Windows systems the configuration file is 
+\family sans
+/Users/<username>/.inputrc
+\family default
+, unless the readline library was officially installed.
+ In that case the filename is taken from the Windows registry and points
+ to a location that the user specified during installation.
+ See 
+\family sans
+
+\begin_inset CommandInset href
+LatexCommand href
+target "https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html"
+
+\end_inset
+
+
+\family default
+ for detailed documentation.
+ 
 \end_layout
 
 \begin_layout Subsection
