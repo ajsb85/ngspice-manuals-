@@ -64452,7 +64452,11 @@ ekv.va
 
 \begin_layout Standard
 Certain files must modified to create the interface to ngspice - see the
- guideline README.adms in the ngspice root.
+ guideline 
+\family sans
+README.adms
+\family default
+ in the ngspice root.
 \end_layout
 
 \begin_layout Subsection
@@ -77473,7 +77477,7 @@ The result is a vector of length number, all elements having a value 1.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="12" columns="2">
+<lyxtabular version="3" rows="14" columns="2">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -77723,7 +77727,7 @@ reference "sub:fft:-fast-Fourier"
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -77732,12 +77736,52 @@ sortorder(vector)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 Returns a vector with the positions of the elements in a real vector after
  they have been sorted into increasing order using a stable method (qsort).
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+timer(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns CPU-time minus the value of the first vector element.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+clock(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Returns wall-time minus the value of the first vector element.
 \end_layout
 
 \end_inset
@@ -79322,7 +79366,7 @@ expression
 \shape default
 > must be real (complex isn't handled right now, integer is fine though,
  but no strings.
- For booleans, use 0/1.
+ For booleans, use 0/1).
 \end_layout
 
 \begin_layout Standard
@@ -83323,7 +83367,7 @@ s
 \begin_layout Standard
 For example, if the command 
 \family sans
-ls -l /usr/elsa/toys.txt
+ls /usr/elsa/toys.txt
 \family default
  has just been executed, then the command 
 \family sans
@@ -83331,7 +83375,7 @@ echo !!^:r !!^:h !!^:t !!^:t:r
 \family default
  produces the output 
 \family sans
-/usr/else/toys /usr/elsa toys.txt toys .
+/usr/elsa/toys /usr/elsa toys.txt toys .
  
 \family default
 The '
@@ -84008,7 +84052,218 @@ target "https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html"
 
 \family default
  for detailed documentation.
- 
+ Some useful commands are:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="9" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="left" valignment="top">
+<column alignment="left" valignment="top">
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+Left/Right arrow
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Move one character to the left or right
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+Home/End
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Move to beginning or end of line
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+Up/Down arrow
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Cycle through the history buffer
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+C-_-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Undo last editing command
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+C-r
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Incremental search backward
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+TAB
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+completion of a file name
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+C-ak
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Erase the command line (kill)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+C-y
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Retrieve last kill (yank)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+C-u
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Erase from cursor to start of line
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -84226,13 +84481,28 @@ let name = expr
 \end_layout
 
 \begin_layout Standard
-Creates a new vector called name with the value specified by expr, an expression
- as described above.
- If expr is [] (a zero-length vector) then the vector becomes undefined.
+Creates a new vector called name with the value specified by 
+\emph on
+expr
+\emph default
+, an expression as described above.
+ If 
+\emph on
+expr
+\emph default
+ is [] (a zero-length vector) then the vector becomes undefined.
  Individual elements of a vector may be modified by appending a subscript
  to name (ex.
  name[0]).
- If there are no arguments, let is the same as display.
+ If there are no arguments, 
+\family typewriter
+let
+\family default
+ is the same as 
+\family typewriter
+display
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -84240,7 +84510,8 @@ The command
 \series bold
 let
 \series default
- creates a vector in the current plot, use 
+ creates a vector in the current plot.
+ Use 
 \series bold
 setplot
 \series default
@@ -84252,6 +84523,82 @@ reference "sub:Setplot:-Switch-the"
 \end_inset
 
  to create a new plot.
+\end_layout
+
+\begin_layout Standard
+There is no straightforward way to initialize a new vector.
+ In general, one might want 
+\family typewriter
+let
+\family default
+ initialize a slice (i.e.
+ name[4:4,21:23] = [ 1 2 3 ]) of a multi-dimensional matrix of arbitrary
+ type (i.e.
+ real, complex ..), where all values and indexes are arbitrary expressions.
+ This will fail.
+ The procedure is to first allocate a real vector of the appropriate size
+ with either 
+\family typewriter
+vector
+\family default
+(), 
+\family typewriter
+unitvec
+\family default
+(), or 
+\family typewriter
+[ n1 n2 n3 ...
+ ]
+\family default
+.
+ The second step is to optionally change the type of the new vector (to
+ complex) with the 
+\family typewriter
+j
+\family default
+() function.
+ The third step 
+\family typewriter
+reshape
+\family default
+s the dimensions, and the final step (re)initializes the contents, like
+ so:
+\end_layout
+
+\begin_layout Quote
+
+\family typewriter
+let a = j(vector(10))
+\end_layout
+
+\begin_layout Quote
+
+\family typewriter
+reshape a [2][5]
+\end_layout
+
+\begin_layout Quote
+
+\family typewriter
+let a[0][0] = (pi,pi)
+\end_layout
+
+\begin_layout Standard
+Initialization of real vectors can be done quite efficiently with 
+\family typewriter
+compose:
+\end_layout
+
+\begin_layout Quote
+
+\family typewriter
+compose a values (pi, pi) (1,1) (2,sqrt(7)) (boltz,e)
+\end_layout
+
+\begin_layout Quote
+
+\family typewriter
+reshape a [2][2]
 \end_layout
 
 \begin_layout Standard
@@ -120778,7 +121125,11 @@ ERROR - Expected node/instance identifier
 
 \begin_layout Standard
 A special token (e.g.
- [ ] < > ...) was found when not expected.
+ 
+\family typewriter
+[ ] < >
+\family default
+ ...) was found when not expected.
  
 \end_layout
 
@@ -120788,7 +121139,11 @@ ERROR - Expected node identifier
 
 \begin_layout Standard
 A special token (e.g.
- [ ] < > ...) was found when not expected.
+ 
+\family typewriter
+[ ] < >
+\family default
+ ...) was found when not expected.
  
 \end_layout
 
@@ -120871,7 +121226,11 @@ ERROR - model: %s - Bad complex value
 
 \begin_layout Standard
 A badly formed complex number was found.
- Complex numbers must be enclosed in < > delimiters.
+ Complex numbers must be enclosed in 
+\family typewriter
+< >
+\family default
+ delimiters.
 \end_layout
 
 \begin_layout Section
