@@ -16991,8 +16991,16 @@ Each pair of values (
 .
  The value of the source at intermediate values of time is determined by
  using linear interpolation on the input values.
- The parameter r determines a repeat time point.
- If r is not given, the whole sequence of values (
+ The parameter 
+\emph on
+r
+\emph default
+ determines a repeat time point.
+ If 
+\emph on
+r
+\emph default
+ is not given, the whole sequence of values (
 \begin_inset Formula $T_{i}$
 \end_inset
 
@@ -17005,13 +17013,9 @@ Each pair of values (
 \shape italic
  r = 0
 \shape default
-, the whole sequence from 
+, the whole sequence from time 0 to time
 \shape italic
-time = 0
-\shape default
- to 
-\shape italic
-time = Tn
+ Tn
 \shape default
  is repeated forever.
  If 
@@ -17019,13 +17023,21 @@ time = Tn
 r = 10ns
 \shape default
 , the sequence between 10ns and 50ns is repeated forever.
- the r value has to be one of the time points T1 to Tn of the PWL sequence.
- If td is given, the whole PWL sequence is delayed by a delay time 
+ the 
+\emph on
+r
+\emph default
+ value has to be one of the time points T1 to Tn of the PWL sequence.
+ If 
+\emph on
+td
+\emph default
+ is given, the whole PWL sequence is delayed by the value of 
 \shape italic
-time = td
+td
 \shape default
 .
- The current source still needs to be patched, td and r are not yet available.
+ 
 \end_layout
 
 \begin_layout Subsection
