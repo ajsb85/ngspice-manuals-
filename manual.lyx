@@ -62075,11 +62075,11 @@ Allowed_Types:      [d]                    [d]
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             yes                    yes 
+Vector:             no                     no
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      [2 -]                  r 
+Vector_Bounds:      -                      - 
 \end_layout
 
 \begin_layout LyX-Code
@@ -63970,10 +63970,7 @@ Description: The digital source provides for straightforward descriptions
  of digital signal vectors in a tabular format.
  The model reads input from the input file and, at the times specified in
  the file, generates the inputs along with the strengths listed.
-\end_layout
-
-\begin_layout Description
-The format of the input file is as shown below.
+ The format of the input file is as shown below.
  Note that comment lines are delineated through the use of a single `
 \family typewriter
 *
@@ -64130,6 +64127,588 @@ reference "sub:Search-path-for"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:LUT"
+
+\end_inset
+
+LUT
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:  cm_d_lut
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name: d_lut
+\end_layout
+
+\begin_layout LyX-Code
+Description:      "digital n-input look-up table gate"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:        in out
+\end_layout
+
+\begin_layout LyX-Code
+Description:      "input"       "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:        in            out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:     d             d
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:    [d]           [d]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:           yes           no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:    [1 -]         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:     no            no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:   rise_delay    fall_delay
+\end_layout
+
+\begin_layout LyX-Code
+Description:      "rise delay"  "fall delay"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:        real          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:    1.0e-9        1.0e-9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:           [1.0e-12 -]   [1.0e-12 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:           no            no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:    -             -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:     yes           yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:  input_load
+\end_layout
+
+\begin_layout LyX-Code
+Description:     "input load value (F)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:       real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:   1.0e-12
+\end_layout
+
+\begin_layout LyX-Code
+Limits:          -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:          no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:   -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:    yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:  table_values
+\end_layout
+
+\begin_layout LyX-Code
+Description:     "lookup table values"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:       string
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:   "0"
+\end_layout
+
+\begin_layout LyX-Code
+Limits:          -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:          no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:   -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:    no
+\end_layout
+
+\begin_layout Subsubsection*
+Description: 
+\series medium
+The lookup table provides a way to map any arbitrary n-input, 1-output combinati
+onal logic block to XSPICE.
+ The inputs are mapped to the output using a string of length 2^n.
+ The string may contain values "0", "1" or "X", corresponding to an output
+ of low, high, or unknown, respectively.
+ The outputs are only mapped for inputs which are valid logic levels.
+ Any unknown bit in the input vector will always produce an unknown output.
+ The first character of the string 
+\family typewriter
+table_values
+\family default
+ corresponds to all inputs value zero, and the last (2^n) character corresponds
+ to all inputs value one, with the first signal in the input vector being
+ the least significant bit.
+ For example, a 2-input lookup table representing the function 
+\family typewriter
+(A * B)
+\family default
+ (that is, 
+\family typewriter
+A AND B
+\family default
+), with input vector 
+\family typewriter
+[A B]
+\family default
+ can be constructed with a 
+\family typewriter
+table_values
+\family default
+ string of "0001"; function 
+\family typewriter
+(~A * B)
+\family default
+ with input vector 
+\family typewriter
+[A B]
+\family default
+ can be constructed with a 
+\family typewriter
+table_values
+\family default
+ string of "0010".
+ The delays associated with an output rise and those associated with an
+ output fall may be specified independently.
+ The model also posts an input load value (in farads) based on the parameter
+ 
+\family typewriter
+input_load
+\family default
+.
+ The output of this model does not respond to the total loading it sees
+ on the output; it will always drive the output strongly with the specified
+ delays.
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+* LUT encoding 3-bit parity function
+\end_layout
+
+\begin_layout LyX-Code
+a4 [1 2 3] 5 lut_pty3_1
+\end_layout
+
+\begin_layout LyX-Code
+.model lut_pty3_1 d_lut(table_values = "01101001"
+\end_layout
+
+\begin_layout LyX-Code
++ input_load 2.0e-12)
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:GENLUT"
+
+\end_inset
+
+General LUT
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:     cm_d_genlut
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:    d_genlut
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "digital n-input x m-output look-up table gate"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:           in                 out
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "input"            "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:           in                 out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:        d                  d
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:       [d]                [d]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              yes                yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -                  -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:        no                 no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     rise_delay          fall_delay
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "rise delay"        "fall delay"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-9              1.0e-9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1.0e-12 -]         [1.0e-12 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             yes                 yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                   -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                 yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     input_load              input_delay
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "input load value (F)"  "input delay"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                    real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-12                 0.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                       -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             yes                     yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                       -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                     yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     table_values
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "lookup table values"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          string
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      "0"
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no
+\end_layout
+
+\begin_layout Subsubsection*
+Description: 
+\series medium
+The lookup table provides a way to map any arbitrary n-input, m-output combinati
+onal logic block to XSPICE.
+ The inputs are mapped to the output using a string of length m * (2^n).
+ The string may contain values "0", "1", "X", or "Z", corresponding to an
+ output of low, high, unknown, or high-impedance, respectively.
+ The outputs are only mapped for inputs which are valid logic levels.
+ Any unknown bit in the input vector will always produce an unknown output.
+ The character string is in groups of (2^n) characters, one group corresponding
+ to each output pin, in order.
+ The first character of a group in the string 
+\family typewriter
+table_values
+\family default
+ corresponds to all inputs value zero, and the last (2^n) character in the
+ group corresponds to all inputs value one, with the first signal in the
+ input vector being the least significant bit.
+ For example, a 2-input lookup table representing the function 
+\family typewriter
+(A * B)
+\family default
+ (that is, 
+\family typewriter
+A AND B
+\family default
+), with input vector 
+\family typewriter
+[A B]
+\family default
+ can be constructed with a 
+\family typewriter
+table_values
+\family default
+ string of "0001"; function 
+\family typewriter
+(~A * B)
+\family default
+ with input vector 
+\family typewriter
+[A B]
+\family default
+ can be constructed with a "table_values" string of "0010".
+ The delays associated with each output pin's rise and those associated
+ with each output pin's fall may be specified independently.
+ The model also posts independent input load values per input pin (in farads)
+ based on the parameter 
+\family typewriter
+input_load
+\family default
+.
+ The parameter 
+\family typewriter
+input_delay
+\family default
+ provides a way to specify additional delay between each input pin and the
+ output.
+ This delay is added to the rise- or fall-time of the output.
+ The output of this model does not respond to the total loading it sees
+ on the output; it will always drive the output strongly with the specified
+ delays.
+
+\series default
+ 
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+* LUT encoding 3-bit parity function
+\end_layout
+
+\begin_layout LyX-Code
+a4 [1 2 3] [5] lut_pty3_1
+\end_layout
+
+\begin_layout LyX-Code
+.model lut_pty3_1 d_genlut(table_values = "01101001"
+\end_layout
+
+\begin_layout LyX-Code
++ input_load [2.0e-12])
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+* LUT encoding a tristate inverter function (en in out)
+\end_layout
+
+\begin_layout LyX-Code
+a2 [1 2] [3] lut_triinv_1
+\end_layout
+
+\begin_layout LyX-Code
+.model lut_triinv_1 d_genlut(table_values = "Z1Z0")
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+* LUT encoding a half-adder function (A B Carry Sum)
+\end_layout
+
+\begin_layout LyX-Code
+a8 [1 2] [3 4] lut_halfadd_1
+\end_layout
+
+\begin_layout LyX-Code
+.model lut_halfadd_1 d_genlut(table_values = "00010110"
+\end_layout
+
+\begin_layout LyX-Code
++ rise_delay [ 1.5e-9 1.0e-9 ] fall_delay [ 1.5e-9 1.0e-9 ])
 \end_layout
 
 \begin_layout Section
