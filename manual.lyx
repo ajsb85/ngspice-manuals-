@@ -82447,7 +82447,11 @@ edit
 cmd.exe
 \family default
  with e.g.
- notepad++ and 
+ 
+\family sans
+notepad++
+\family default
+ and 
 \family typewriter
 file
 \family default
@@ -82476,11 +82480,81 @@ spinit
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
+name "sub:Edisplay*"
+
+\end_inset
+
+Edisplay: Print a list of all the event nodes 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+edisplay
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Print the names of all event driven nodes generated or used by XSPICE 'A'
+ devices.
+ See 
+\family typewriter
+eprint
+\family default
+, 
+\family typewriter
+eprvcd
+\family default
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Running-example-C3"
+
+\end_inset
+
+ for an example.
+ 
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
 name "sub:Eprint*:-Print-an"
 
 \end_inset
 
-Eprint*: Print an event driven node (only used with XSPICE option)
+Eprint: Print an event driven node 
 \end_layout
 
 \begin_layout Standard
@@ -82529,7 +82603,15 @@ eprint node [node] > nodeout.txt ; output redirected
 \begin_layout Standard
 Print an event driven node generated or used by an XSPICE 'A' device.
  These nodes are vectors not organized in plots.
- See Chapt.
+ See 
+\family typewriter
+edisplay
+\family default
+, 
+\family typewriter
+eprvcd
+\family default
+, and Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -82539,6 +82621,85 @@ reference "sub:Running-example-C3"
 
  for an example.
  Output redirection into a file is available.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Edisplay*-1"
+
+\end_inset
+
+Eprvcd: Dump event nodes in VCD format 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+eprvcd node1 node2 ..
+ noden [ > filename ]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Dump the data of the specified event driven nodes to a 
+\family sans
+.vcd
+\family default
+ file.
+ Such files may be viewed with an vcd viewer, for example 'gtkwave.' See
+ 
+\family typewriter
+edisplay
+\family default
+,
+\family typewriter
+ eprint
+\family default
+, 
+\family typewriter
+eprvcd
+\family default
+, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Running-example-C3"
+
+\end_inset
+
+ for an example.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -82657,9 +82818,9 @@ linearize
  command).
  The Fast Fourier Transform will be computed using a window function as
  given with the specwindow variable.
- A new plot named spec
-\family typewriter
-x
+ A new plot named 
+\family sans
+specx
 \family default
  will be generated with a new vector (having the same name as the input
  vector, see command above) containing the transformed data.
