@@ -44633,8 +44633,7 @@ X2MZ
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sens.
- of mobility to substrate bias at v=0
+Sensitivity of mobility to substrate bias at v=0
 \end_layout
 
 \end_inset
@@ -44675,8 +44674,7 @@ X2E
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sens.
- of drain-induced barrier lowering effect to substrate bias
+Sensitivity of drain-induced barrier lowering effect to substrate bias
 \end_layout
 
 \end_inset
@@ -44717,8 +44715,7 @@ X3E
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sens.
- of drain-induced barrier lowering effect to drain bias at 
+Sensitivityof drain-induced barrier lowering effect to drain bias at 
 \begin_inset Formula $V_{ds}=V_{dd}$
 \end_inset
 
@@ -44763,8 +44760,8 @@ X2U0
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sens.
- of transverse field mobility degradation effect to substrate bias
+Sensitivity of transverse field mobility degradation effect to substrate
+ bias
 \end_layout
 
 \end_inset
@@ -44805,8 +44802,7 @@ X2U1
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sens.
- of velocity saturation effect to substrate bias
+Sensitivityof velocity saturation effect to substrate bias
 \end_layout
 
 \end_inset
@@ -44892,8 +44888,7 @@ X2MS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sens.
- of mobility to substrate bias at 
+Sensitivity of mobility to substrate bias at 
 \begin_inset Formula $V_{ds}=V_{dd}$
 \end_inset
 
@@ -44938,8 +44933,7 @@ X3MS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sens.
- of mobility to drain bias at 
+Sensitivity of mobility to drain bias at 
 \begin_inset Formula $V_{ds}=V_{dd}$
 \end_inset
 
@@ -44984,8 +44978,7 @@ X3U1
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sens.
- of velocity saturation effect on drain bias at Vds=Vdd
+Sensitivity of velocity saturation effect on drain bias at Vds=Vdd
 \end_layout
 
 \end_inset
@@ -45348,8 +45341,7 @@ NB
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sens.
- of subthreshold slope to substrate bias
+Sensitivity of subthreshold slope to substrate bias
 \end_layout
 
 \end_inset
@@ -45387,8 +45379,7 @@ ND
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sens.
- of subthreshold slope to drain bias
+Sensitivity of subthreshold slope to drain bias
 \end_layout
 
 \end_inset
@@ -67924,12 +67915,31 @@ status open
 \end_layout
 
 \begin_layout Standard
-The sensitivity of OUTVAR to all non-zero device parameters is calculated
- when the SENS analysis is specified.
- OUTVAR is a circuit variable (node voltage or voltage-source branch current).
+The sensitivity of 
+\family sans
+OUTVAR
+\family default
+ to all non-zero device parameters is calculated when the 
+\family typewriter
+.SENS
+\family default
+ analysis is specified.
+ 
+\family sans
+OUTVAR
+\family default
+ is a circuit variable (node voltage or voltage-source branch current).
  The first form calculates sensitivity of the DC operating-point value of
- OUTVAR.
- The second form calculates sensitivity of the AC values of OUTVAR.
+ 
+\family sans
+OUTVAR
+\family default
+.
+ The second form calculates sensitivity of the AC values of 
+\family sans
+OUTVAR
+\family default
+.
  The parameters listed for AC sensitivity are the same as in an AC analysis
  (see 
 \family typewriter
@@ -67939,6 +67949,35 @@ The sensitivity of OUTVAR to all non-zero device parameters is calculated
  The output values are in dimensions of change in output per unit change
  of input (as opposed to percent change in output or per percent change
  of input).
+\end_layout
+
+\begin_layout Standard
+Note that 
+\family typewriter
+.SENS
+\family default
+ (and 
+\family typewriter
+sens
+\family default
+) abort with the error message 
+\begin_inset Quotes eld
+\end_inset
+
+ERROR: no data saved for Sensitivity analysis; analysis not run
+\begin_inset Quotes erd
+\end_inset
+
+ when there is a previous 
+\family typewriter
+.probe
+\family default
+ or 
+\family typewriter
+.save
+\family default
+ directive in the file (in other words: all circuit data must still be available
+ for this command to work).
 \end_layout
 
 \begin_layout Subsection
@@ -88605,6 +88644,35 @@ i(vtest)
  The output values are in dimensions of change in output per unit change
  of input (as opposed to percent change in output or per percent change
  of input).
+\end_layout
+
+\begin_layout Standard
+Note that 
+\family typewriter
+sens
+\family default
+ (and 
+\family typewriter
+.SENS
+\family default
+) abort with the error message 
+\begin_inset Quotes eld
+\end_inset
+
+ERROR: no data saved for Sensitivity analysis; analysis not run
+\begin_inset Quotes erd
+\end_inset
+
+ when there is a previous 
+\family typewriter
+.probe
+\family default
+ or 
+\family typewriter
+.save
+\family default
+ directive in the file (in other words: all circuit data must still be available
+ for this command to work).
 \end_layout
 
 \begin_layout Subsection
