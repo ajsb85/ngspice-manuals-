@@ -17024,7 +17024,7 @@ r
 r = 10ns
 \shape default
 , the sequence between 10ns and 50ns is repeated forever.
- the 
+ The 
 \emph on
 r
 \emph default
@@ -29134,7 +29134,7 @@ level=2 : This is a modified version of the original SPICE BJT that models
 \end_layout
 
 \begin_layout Itemize
-level=4: Advanced VBIC model (see 
+level=4, 9: Advanced VBIC model (see 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.designers-guide.org/VBIC/"
@@ -29431,12 +29431,12 @@ tnom
 \end_layout
 
 \begin_layout Standard
-The level 4 model (VBIC) has the following improvements beyond the GP models:
- improved Early effect modeling, quasi-saturation modeling, parasitic substrate
- transistor modeling, parasitic fixed (oxide) capacitance modeling, includes
- an avalanche multiplication model, improved temperature modeling, base
- current is decoupled from collector current, electrothermal modeling, smooth
- and continuous mode.
+The level 4 and level 9 models (VBIC) have the following improvements beyond
+ the GP models: improved Early effect modeling, quasi-saturation modeling,
+ parasitic substrate transistor modeling, parasitic fixed (oxide) capacitance
+ modeling, includes an avalanche multiplication model, improved temperature
+ modeling, base current is decoupled from collector current, electrothermal
+ modeling, smooth and continuous mode.
 \end_layout
 
 \begin_layout Standard
@@ -44716,7 +44716,7 @@ X3E
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivityof drain-induced barrier lowering effect to drain bias at 
+Sensitivity of drain-induced barrier lowering effect to drain bias at 
 \begin_inset Formula $V_{ds}=V_{dd}$
 \end_inset
 
@@ -44803,7 +44803,7 @@ X2U1
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivityof velocity saturation effect to substrate bias
+Sensitivity of velocity saturation effect to substrate bias
 \end_layout
 
 \end_inset
@@ -65929,6 +65929,19 @@ CHGTOL=x resets the charge tolerance of the program.
 \end_layout
 
 \begin_layout Description
+CONVLIMIT Enables convergence (amplitude) limiting for XSPICE code models.
+ See 
+\family typewriter
+CONVSTEP
+\family default
+ and 
+\family typewriter
+CONVABSSTEP
+\family default
+.
+\end_layout
+
+\begin_layout Description
 CONVSTEP=x relative step limit applied to code models.
 \end_layout
 
@@ -73921,7 +73934,11 @@ ngspice 1 -> source adder-mos.cir
 
 \begin_layout Standard
 others require the simulation being done already (e.g.
- plot):
+ 
+\family typewriter
+plot
+\family default
+):
 \end_layout
 
 \begin_layout Standard
@@ -79724,7 +79741,11 @@ In this ac analysis all non-linear devices are linearized around their actual
  Each output vector will be calculated relative to the input voltage (current)
  given by the ac value (Iin equals to 1 in the example below).
  The resulting node voltages (and branch currents) are complex vectors.
- Therefore you have to be careful using the plot command.
+ Therefore you have to be careful using the 
+\family typewriter
+plot
+\family default
+ command.
  
 \end_layout
 
@@ -79846,8 +79867,12 @@ plot 180/PI*phase(v(2)) $ phase in deg
 \end_layout
 
 \begin_layout Standard
-In addition to the plot examples given above you may use the variants of
- vxx(node) described in Chapt.
+In addition to the 
+\family typewriter
+plot
+\family default
+ examples given above you may use the variants of vxx(node) described in
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -81856,10 +81881,26 @@ deftype [v | p] typename abbrev
 \begin_layout Standard
 defines types for vectors and plots.
  abbrev will be used to parse things like abbrev(name) and to label axes
- with M<abbrev>, instead of numbers.
+ with 
+\family typewriter
+M<abbrev>
+\family default
+, instead of numbers.
  It may be omitted.
- Also, the command `deftype p plottype pattern ...' will assign plottype as
- the name to any plot with one of the patterns in its Name: field.
+ Also, the command `
+\family typewriter
+deftype
+\family default
+ p 
+\family typewriter
+plottype
+\family default
+ pattern ...' will assign plottype as the name to any plot with one of the
+ patterns in its 
+\family typewriter
+Name:
+\family default
+ field.
 \end_layout
 
 \begin_layout Standard
@@ -83415,12 +83456,24 @@ gnuplot file plotargs
 \end_layout
 
 \begin_layout Standard
-Like plot, but using gnuplot for graphics output and further data manipulation.
+Like 
+\family typewriter
+plot
+\family default
+, but using 
+\family sans
+gnuplot
+\family default
+ for graphics output and further data manipulation.
  ngspice creates a file called 
 \family typewriter
 file.plt
 \family default
- containing the gnuplot command sequence, a file called 
+ containing the 
+\family sans
+gnuplot
+\family default
+ command sequence, a file called 
 \family typewriter
 file.data
 \family default
@@ -83429,12 +83482,30 @@ file.data
 file.eps
 \family default
  containing a postscript hard-copy of the plot.
- On Linux gnuplot is called via xterm, which offers a gnuplot console to
- manipulate the data.
- On Windows a plot window is opened, the gnuplot command console window
- is available at a mouse click.
- Of course you have to have gnuplot installed properly on your system.
- This option is tested with Gnuplot 4.6 (as of Jan 2014).
+ On Linux, 
+\family sans
+gnuplot
+\family default
+ is called via 
+\family sans
+xterm
+\family default
+ and offers a 
+\family sans
+gnuplot
+\family default
+ console to manipulate the data.
+ On Windows a plot window is opened and the 
+\family sans
+gnuplot
+\family default
+ command console window is available after a mouse click.
+ Of course you have to have 
+\family sans
+gnuplot
+\family default
+ installed properly on your system.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -83451,7 +83522,11 @@ png,
 file.png
 \family default
  containing a compressed bitmap ready to including in text-processing programs
- like Word etc.
+ like 
+\family sans
+Word
+\family default
+ etc.
 \end_layout
 
 \begin_layout Subsection
@@ -83497,7 +83572,11 @@ hardcopy file plotargs
 \end_layout
 
 \begin_layout Standard
-Just like plot, except that it creates a file called 
+Just like 
+\family typewriter
+plot
+\family default
+, except that it creates a file called 
 \family typewriter
 file
 \family default
@@ -83507,7 +83586,11 @@ file
 \family typewriter
 plot
 \family default
-(5) format is available by setting the hcopydevtype variable to 
+(5) format is available by setting the 
+\family typewriter
+hcopydevtype
+\family default
+ variable to 
 \family typewriter
 \series bold
 plot5
@@ -83517,7 +83600,15 @@ plot5
 \family typewriter
 plot
 \family default
-(1) program or lpr with the -g flag.
+(1) program or 
+\family sans
+lpr
+\family default
+ with the 
+\family sans
+-g
+\family default
+ flag.
  See also Chapt.
  
 \begin_inset CommandInset ref
@@ -85167,7 +85258,7 @@ reference "sec:Accessing-internal-device"
 
 \end_inset
 
-) might not work yet.
+) may be useful here.
 \end_layout
 
 \begin_layout Subsection
@@ -86699,7 +86790,7 @@ plot exprs [ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
 \end_layout
 
 \begin_layout Standard
-Plot the given vectors or exprs on the screen (if you are on a graphics
+Plot the given vectors or expression on the screen (if you are using a graphics
  terminal).
  The 
 \family typewriter
@@ -86709,12 +86800,12 @@ xlimit
 \family typewriter
 ylimit
 \family default
- arguments determine the high and low x- and y-limits of the axes, respectively.
+ arguments determine the high and low x- and y-limits of the axes.
  The 
 \family typewriter
 xindices
 \family default
- arguments determine what range of points are to be plotted - everything
+ arguments determine what range of points are to be plotted — everything
  between the 
 \family typewriter
 xilo
@@ -86723,12 +86814,16 @@ xilo
 \family typewriter
 xihi
 \family default
-'th point is plotted.
+'th point is used.
  The 
 \family typewriter
 xcompress
 \family default
- argument specifies that only one out of every comp points should be plotted.
+ argument specifies that only one out of every 
+\family sans
+comp
+\family default
+ points should be plotted.
  If an 
 \family typewriter
 xdelta
@@ -86763,11 +86858,15 @@ xdel
 \family typewriter
 ydel
 \family default
- respectively.
+.
 \end_layout
 
 \begin_layout Standard
-The xname_expr argument is an expression to use as the scale on the x-axis.
+The 
+\family typewriter
+xname_expr
+\family default
+ argument is an expression to use as the scale of the x-axis.
  If 
 \family typewriter
 xlog
@@ -86776,7 +86875,7 @@ xlog
 \family typewriter
 ylog
 \family default
- are present then the X or Y scale, respectively, are logarithmic (
+ is present then respectively the X or Y scale is logarithmic (
 \family typewriter
 loglog
 \family default
@@ -86789,8 +86888,7 @@ xlabel
 \family typewriter
 ylabel
 \family default
- arguments cause the specified labels to be used for the X and Y axes, respectiv
-ely.
+ arguments cause the specified labels to be used for the X and Y axes.
 \end_layout
 
 \begin_layout Standard
@@ -86798,8 +86896,11 @@ If
 \family typewriter
 samep
 \family default
- is given, the values of the other parameters (other than xname_expr) from
- the previous 
+ is given, the values of the other parameters (other than 
+\family typewriter
+xname_expr
+\family default
+) from the previous 
 \family typewriter
 plot
 \family default
@@ -86811,7 +86912,7 @@ hardcopy
 \family typewriter
 asciiplot
 \family default
- command are used unless re-defined on the command line.
+ command are used, unless redefined on the command line.
 \end_layout
 
 \begin_layout Standard
@@ -86820,7 +86921,11 @@ The
 title
 \family default
  argument is used in the headline of the plot window and replaces the default
- text, which is `actual plot: first line of input file'.
+ text, which is `
+\family sans
+actual plot: first line of input file
+\family default
+'.
 \end_layout
 
 \begin_layout Standard
@@ -86850,7 +86955,7 @@ pointplot
 \family typewriter
 nointerp
 \family default
- turns of interpolation of the vector data, and 
+ turns off interpolation of the vector data, and 
 \family typewriter
 nogrid
 \family default
@@ -86864,14 +86969,14 @@ Finally, the keyword
 polar
 \family default
  generates a polar plot.
- To produce a smith plot, use the keyword 
+ To produce a Smith chart, use the keyword 
 \family typewriter
 smith
 \family default
 .
- Note that the data is transformed, so for smith plots you will see the
+ Note that the data is transformed, so for Smith plots you will see the
  data transformed by the function (x-1)/(x+1).
- To produce a polar plot with a smith grid but without performing the smith
+ To produce a polar plot with a Smith grid but without performing the Smith
  transform, use the keyword 
 \family typewriter
 smithgrid
@@ -86884,8 +86989,12 @@ If you specify
 \family typewriter
 plot all
 \family default
-, all vectors (including the scale vector) are plotted versus the scale
- vector (see commands display (
+, all vectors, including the scale vector, are plotted versus the scale
+ vector (see the commands 
+\family typewriter
+display
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Display:-List-known"
@@ -86908,7 +87017,7 @@ reference "sub:Setscale:-Set-the"
 \family typewriter
 plot ally
 \family default
- will not plot the scale vector, but all other 'real' y values.
+ will not plot the scale vector, but all other (real) y values.
  The command 
 \family typewriter
 plot alli
@@ -104702,11 +104811,6 @@ quit
 ngspice 11 -> quit 
 \end_layout
 
-\begin_layout Standard
-So long.
- 
-\end_layout
-
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -113024,10 +113128,6 @@ ngspice 6 -> quit
 \end_layout
 
 \begin_layout Standard
-So long.
-\end_layout
-
-\begin_layout Standard
 \begin_inset CommandInset index_print
 LatexCommand printindex
 type "idx"
@@ -113388,9 +113488,9 @@ reference "sec:Model-Definition-File"
 ).
  As a final step you have to notify ngspice of the new code model.
  You have to edit the file 
-\series bold
+\family sans
 modpath.lst
-\series default
+\family default
  that resides in the library directory 
 \family sans
 ngspice/src/xspice/icm/digital
@@ -113636,7 +113736,15 @@ mkdir
 
 \begin_layout Standard
 <directory name> is the name of the new library.
- Copy empty files modpath.lst and udnpath.lst into this directory.
+ Copy empty files 
+\family sans
+modpath.lst
+\family default
+ and 
+\family sans
+udnpath.lst
+\family default
+ into this directory.
 \end_layout
 
 \begin_layout Standard
@@ -121474,7 +121582,11 @@ ERROR - No pathnames found in file: <filename>
 \end_layout
 
 \begin_layout Standard
-The indicated modpath.lst file does not have pathnames properly listed.
+The indicated 
+\family sans
+modpath.lst
+\family default
+ file does not have pathnames properly listed.
  
 \end_layout
 
@@ -129434,7 +129546,7 @@ Resistor
 \begin_inset Text
 
 \begin_layout Plain Layout
-: Capacitor
+Capacitor
 \end_layout
 
 \end_inset
@@ -129463,7 +129575,7 @@ Capacitor
 \begin_inset Text
 
 \begin_layout Plain Layout
-: Diode
+Diode
 \end_layout
 
 \end_inset
@@ -129492,7 +129604,7 @@ Diode
 \begin_inset Text
 
 \begin_layout Plain Layout
-: Bipolar|BJT
+Bipolar|BJT
 \end_layout
 
 \end_inset
@@ -129521,7 +129633,7 @@ Bipolar transistor
 \begin_inset Text
 
 \begin_layout Plain Layout
-: MOSFET
+MOSFET
 \end_layout
 
 \end_inset
@@ -129550,7 +129662,7 @@ MOS field-effect transistor
 \begin_inset Text
 
 \begin_layout Plain Layout
-: JFET
+JFET
 \end_layout
 
 \end_inset
@@ -129579,7 +129691,7 @@ Junction field-effect transistor
 \begin_inset Text
 
 \begin_layout Plain Layout
-: MESFET
+MESFET
 \end_layout
 
 \end_inset
@@ -130004,7 +130116,19 @@ See also
 \end_layout
 
 \begin_layout Standard
-numd, nbjt, numos
+
+\family typewriter
+numd
+\family default
+,
+\family sans
+ 
+\family typewriter
+nbjt
+\family default
+, 
+\family typewriter
+numos
 \end_layout
 
 \begin_layout Section
@@ -131099,7 +131223,23 @@ SEE ALSO
 \end_layout
 
 \begin_layout Standard
-options, numd, nbjt, numos 
+
+\family typewriter
+options
+\family default
+, 
+\family typewriter
+numd
+\family default
+, 
+\family typewriter
+nbjt
+\family default
+, 
+\family typewriter
+numos
+\family default
+ 
 \end_layout
 
 \begin_layout Section
