@@ -5339,7 +5339,7 @@ status open
 
 \begin_layout LyX-Code
 
-.INCLUDE /users/spice/common/bsim3-param.mod
+.INCLUDE common/bsim3-param.mod
 \end_layout
 
 \end_inset
@@ -5370,6 +5370,82 @@ Frequently, portions of circuit descriptions will be reused in several input
 \begin_layout Standard
 There is no restriction on the file name imposed by ngspice beyond those
  imposed by the local operating system.
+ Filenames with spaces must be enclosed in either single or double quotes.
+ 
+\end_layout
+
+\begin_layout Standard
+The filename is found either in 
+\family typewriter
+
+\begin_inset Quotes eld
+\end_inset
+
+.
+\begin_inset Quotes erd
+\end_inset
+
+
+\family default
+, in one of the filepaths listed in 
+\family sans
+sourcepath
+\family default
+ (see 
+\family typewriter
+spinit
+\family default
+), or in the user's home directory as indicated by 
+\family sans
+
+\begin_inset Quotes eld
+\end_inset
+
+~
+\begin_inset Quotes erd
+\end_inset
+
+
+\family default
+ (this expands to 
+\family sans
+
+\begin_inset Quotes eld
+\end_inset
+
+drive:/Users/yourname/Documents
+\begin_inset Quotes erd
+\end_inset
+
+
+\family default
+ on the Windows OS).
+\end_layout
+
+\begin_layout Standard
+The 
+\family typewriter
+.include
+\family default
+ command works recursively.
+ This means that a 
+\family typewriter
+
+\begin_inset Quotes eld
+\end_inset
+
+.
+\begin_inset Quotes erd
+\end_inset
+
+
+\family default
+ reference in an included file refers to the directory the included file
+ is in, not to the directory of the file that first called 
+\family typewriter
+.inc
+\family default
+.
 \end_layout
 
 \begin_layout Section
@@ -5426,7 +5502,7 @@ status open
 
 \begin_layout LyX-Code
 
-.LIB /users/spice/common/mosfets.lib mos1
+.LIB common/mosfets.lib mos1
 \end_layout
 
 \end_inset
@@ -10661,7 +10737,7 @@ EF
 \begin_inset Text
 
 \begin_layout Plain Layout
-flicker noise frequnecy exponent
+flicker noise frequency exponent
 \end_layout
 
 \end_inset
@@ -28181,7 +28257,11 @@ Flicker noise exponent
 
 \begin_layout Standard
 Diode models may be described in the input file (or an file included by
- .inc) according to the following example:
+ 
+\family typewriter
+.inc
+\family default
+) according to the following example:
 \end_layout
 
 \begin_layout Standard
@@ -39728,7 +39808,11 @@ version
  Further model parameters are optional and replace ngspice default values.
  Due to the large number of parameters (more than 100 for modern models),
  model cards may be stored in extra files and loaded into the netlist by
- the .include (
+ the 
+\family typewriter
+.include
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:.INCLUDE"
@@ -76587,7 +76671,11 @@ Controls and commands
 \end_layout
 
 \begin_layout Standard
-The ngspice .lib command (see 
+The ngspice 
+\family typewriter
+.lib
+\family default
+ command (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:.LIB"
