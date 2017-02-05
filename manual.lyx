@@ -5342,6 +5342,21 @@ status open
 .INCLUDE common/bsim3-param.mod
 \end_layout
 
+\begin_layout LyX-Code
+
+.INCLUDE /ngspice/lib/common/bsim3-param.mod
+\end_layout
+
+\begin_layout LyX-Code
+
+.INCLUDE ~/bsim3-param.mod
+\end_layout
+
+\begin_layout LyX-Code
+
+.INCLUDE "factory bsim3 param.mod"
+\end_layout
+
 \end_inset
 
 
@@ -5420,6 +5435,19 @@ drive:/Users/yourname/Documents
 
 \family default
  on the Windows OS).
+ Absolute file paths (
+\family sans
+c:
+\backslash
+mypath
+\backslash
+test.lib
+\family default
+ on Windows or 
+\family sans
+/ngspice/lib/test.lib
+\family default
+ on Linux) are allowed, too.
 \end_layout
 
 \begin_layout Standard
@@ -67645,32 +67673,28 @@ pts_per_summary
 \end_layout
 
 \begin_layout Enumerate
-one for the Noise Spectral Density curves and 
+one for the Noise Spectral Density (in 
+\begin_inset Formula $\nicefrac{V}{\sqrt{Hz}}$
+\end_inset
+
+ or 
+\begin_inset Formula $\nicefrac{A}{\sqrt{Hz}}$
+\end_inset
+
+ ) curves and 
 \end_layout
 
 \begin_layout Enumerate
-one for the total Integrated Noise over the specified frequency range.
+one for the total Integrated Noise (in 
+\begin_inset Formula $V$
+\end_inset
+
+ or 
+\begin_inset Formula $A$
+\end_inset
+
+) over the specified frequency range.
  
-\end_layout
-
-\begin_layout Standard
-All noise voltages/currents are in squared units (
-\begin_inset Formula $\nicefrac{V^{2}}{Hz}$
-\end_inset
-
- and 
-\begin_inset Formula $\nicefrac{A^{2}}{Hz}$
-\end_inset
-
- for spectral density, 
-\begin_inset Formula $V^{2}$
-\end_inset
-
- and 
-\begin_inset Formula $A^{2}$
-\end_inset
-
- for integrated noise).
 \end_layout
 
 \begin_layout Subsection
@@ -89541,7 +89565,11 @@ onoise-spectrum
 \begin_inset Text
 
 \begin_layout Plain Layout
-(V or A)^2/Hz
+(V or A)/
+\begin_inset Formula $\sqrt{Hz}$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -89635,7 +89663,11 @@ inoise-spectrum
 \begin_inset Text
 
 \begin_layout Plain Layout
-(V or A)^2/Hz
+(V or A)/
+\begin_inset Formula $\sqrt{Hz}$
+\end_inset
+
+
 \end_layout
 
 \end_inset
