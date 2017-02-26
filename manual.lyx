@@ -142491,7 +142491,7 @@ name "sub:make-ngspice-with-1"
 
 \end_inset
 
-make ngspice with MS Visual Studio 2015
+Compile ngspice with MS Visual Studio 2015
 \end_layout
 
 \begin_layout Standard
@@ -142507,19 +142507,20 @@ CIDER and XSPICE are included, as well as the code models for XSPICE (
 *.cm
 \family default
 ).
- You may however use the code models (which in fact are dlls) created with
- MINGW, as e.g.
- found in the ngspice binary distribution.
- After compilation the executable, code models and initialization files
- are available in directory C: as C:
+ Verilog-A models compiled with ADMS however are not available.
+\end_layout
+
+\begin_layout Standard
+After compilation the executable, code models and initialization files are
+ available in directory C: as C:
 \backslash
 Spice, C:
 \backslash
 Spice64 etc., as described in the installation tree below.
  A true Windows installer is however not yet available.
- The directory (
+ The 'home' directory for Windows OS (
 \family sans
-visualc
+ngspice/visualc
 \family default
 ) with its files 
 \family sans
@@ -142535,7 +142536,7 @@ vngspice.vcxproj
 \begin_layout Standard
 
 \family sans
-/visualc/include/ngspice
+/visualc/src/include/ngspice
 \family default
  contains a dedicated 
 \family sans
@@ -142544,12 +142545,6 @@ config.h
  file.
  It contains the preprocessor definitions required to properly compile the
  code.
- 
-\family sans
-strings.h
-\family default
- has been necessary during setting up the project.
- 
 \end_layout
 
 \begin_layout Standard
@@ -142576,7 +142571,29 @@ x64
 \family default
 ).
  Standard for every day use are the ReleaseOMP variants for 32 or 64 bit.
- 
+\end_layout
+
+\begin_layout Standard
+Compilation of the ngspice and XSPICE codes requires the installation of
+ FLEX and BISON.
+ They may be downloaded as Windows executables from 
+\begin_inset CommandInset href
+LatexCommand href
+name "winflexbison"
+target "https://sourceforge.net/projects/winflexbison/files/win_flex_bison-latest.zip/download"
+
+\end_inset
+
+.
+ Please unzip the zip file and copy its content into a directory named 
+\family sans
+flex-bison 
+\family default
+at the same level as the 
+\family sans
+ngspice
+\family default
+ directory.
 \end_layout
 
 \begin_layout Standard
@@ -142586,7 +142603,48 @@ Procedure:
 \end_layout
 
 \begin_layout Standard
-Goto 
+Download ngspice.
+ You may obtain a snapshot from 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice git page"
+target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/"
+
+\end_inset
+
+ at SourceForge, where you will find on top of the page a link named 'Download
+ Snapshot'.
+ On the left you may select any of the branches which are of interest.
+ Branch 'master' is the most mature code selection, branch 'scope-inpcom-8'
+ is an actual development branch.
+ Another approach is to install 'git' from 
+\begin_inset CommandInset href
+LatexCommand href
+name "git-scm"
+target "https://git-scm.com/download/win"
+
+\end_inset
+
+ and installing ngspice source code with the command
+\end_layout
+
+\begin_layout LyX-Code
+git clone git://git.code.sf.net/p/ngspice/ngspice
+\end_layout
+
+\begin_layout Standard
+as described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Install-from-Git"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Go to directory 
 \family sans
 /ngspice/visualc
 \family default
@@ -143029,8 +143087,20 @@ MySpice64
 \end_layout
 
 \begin_layout Standard
-To use the FFTW-3 library, download the precompiled MS Windows distribution
- (either 32 bit or 64 bit) from 
+To use the FFTW-3 library for a 'calibrated' fast Fourier analysis with
+ the 
+\family typewriter
+fft
+\family default
+ command (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:fft:-fast-Fourier"
+
+\end_inset
+
+), download the precompiled MS Windows FFTW distribution (either 32 bit
+ or 64 bit) from 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.fftw.org/install/windows.html"
@@ -143059,12 +143129,178 @@ libfftw3-3.dll
  ../../fftw-3.3.4-dll64
 \family default
  (from 64 bit fftw3 for ngspice 64 bit).
+ So both directories are at the same level as the 
+\family sans
+ngspice
+\family default
+ directory.
  Then select the MS VC++ project file 
 \family sans
 visualc/vngspice-fftw.vcxproj
 \family default
  for starting VC++, select the appropriate configuration and platform, and
  off you go.
+ This is how the installed directory tree looks like:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\family typewriter
+D:
+\backslash
+MySpiceSources
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngspice
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+visualc
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+flex-bison
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+...
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+fftw-3.3.4-dll32
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+fftw-3.3.4-dll64
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+ngspice source tree under MS Windows
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
