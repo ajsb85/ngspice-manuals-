@@ -119,7 +119,7 @@ Version 26plus
 \begin_inset Newline newline
 \end_inset
 
-(Describes actual ngspice source code at git)
+(Describes actual ngspice source code in scope-inpcom-8 branch at git)
 \end_layout
 
 \begin_layout Author
@@ -142173,6 +142173,586 @@ Ngspice Compilation under Windows OS
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
+name "sub:make-ngspice-with-1"
+
+\end_inset
+
+make ngspice with MS Visual Studio 2015
+\end_layout
+
+\begin_layout Standard
+ngspice may be compiled with MS Visual Studio 2015.
+ A free version is offered by Microsoft with the Visual Studio Community
+ Edition.
+ 
+\end_layout
+
+\begin_layout Standard
+CIDER and XSPICE are included, as well as the code models for XSPICE (
+\family typewriter
+*.cm
+\family default
+).
+ You may however use the code models (which in fact are dlls) created with
+ MINGW, as e.g.
+ found in the ngspice binary distribution.
+ After compilation the executable, code models and initialization files
+ are available in directory C: as C:
+\backslash
+Spice, C:
+\backslash
+Spice64 etc., as described in the installation tree below.
+ A true Windows installer is however not yet available.
+ The directory (
+\family sans
+visualc
+\family default
+) with its files 
+\family sans
+vngspice.sln
+\family default
+ (project starter) and 
+\family sans
+vngspice.vcxproj
+\family default
+ (project contents) allows to compile and link ngspice with MS Visual Studio.
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+/visualc/include/ngspice
+\family default
+ contains a dedicated 
+\family sans
+config.h
+\family default
+ file.
+ It contains the preprocessor definitions required to properly compile the
+ code.
+ 
+\family sans
+strings.h
+\family default
+ has been necessary during setting up the project.
+ 
+\end_layout
+
+\begin_layout Standard
+Install Microsoft Visual Studio 2015.
+ The MS Visual Studio Community Edition (which is available at no cost from
+ 
+\begin_inset CommandInset href
+LatexCommand href
+target "https://www.microsoft.com/en-us/download/details.aspx?id=48146"
+
+\end_inset
+
+) is fully adequate.
+ It will generate a 32 bit Release with or without OpenMP support and a
+ Debug version of ngspice, using the 
+\family sans
+Win32
+\family default
+ flag.
+ In addition you may select a console version without graphics interface.
+ The same is available for 64 bit (flag 
+\family sans
+x64
+\family default
+).
+ Standard for every day use are the ReleaseOMP variants for 32 or 64 bit.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Procedure:
+\end_layout
+
+\begin_layout Standard
+Goto 
+\family sans
+/ngspice/visualc
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Start MS Visual Studio by double click onto 
+\family sans
+vngspice.sln.
+
+\family default
+ After MS Visual Studio has opened up, select the debug or release version
+ (with or without OpenMP support) by checking 
+\family sans
+Build
+\family default
+, 
+\family sans
+Configuration-Manager,
+\family default
+ 
+\family sans
+Debug,
+\family default
+ 
+\family sans
+Release
+\family default
+ or 
+\family sans
+ReleaseOMP
+\family default
+.
+ Start making 
+\family sans
+ngspice.exe
+\family default
+ by selecting 
+\family sans
+Build
+\family default
+ and 
+\family sans
+Build Solution
+\family default
+.
+ The executable will be created and stored in 
+\family sans
+visualc/vngspice/<configuration.platform
+\family default
+>.
+ Object files will be stored to 
+\family sans
+visualc/vngspice/<configuration.platform
+\family default
+>
+\family sans
+/obj
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+A simplified installation tree is created:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\family typewriter
+C:
+\backslash
+Spice
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+bin
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngspice.exe
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+vcomp140.dll
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+lib
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+spice
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+analog.cm 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+digital.cm 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+spice2poly.cm 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+extradev.cm 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+extravt.cm
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+table.cm
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+share
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+scripts
+\backslash
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+spinit 
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+ngspice standard installation tree under MS Windows
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If you intend to install vngspice into another directory, e.g.
+ 
+\family sans
+D:
+\backslash
+MySpice
+\family default
+, you have to edit 
+\family sans
+make-install-vngspice.bat
+\family default
+ and alter the following entries from:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set dst=c:
+\backslash
+Spice
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set dst=c:
+\backslash
+Spice64
+\end_layout
+
+\begin_layout Standard
+to 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set dst=D:
+\backslash
+MySpice 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+set dst=D:
+\backslash
+MySpice64
+\family default
+ 
+\end_layout
+
+\begin_layout Standard
+To use the FFTW-3 library, download the precompiled MS Windows distribution
+ (either 32 bit or 64 bit) from 
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.fftw.org/install/windows.html"
+
+\end_inset
+
+.
+ Extract at least the files 
+\family sans
+fftw3.h
+\family default
+, 
+\family sans
+libfftw3-3.def
+\family default
+, and 
+\family sans
+libfftw3-3.dll
+\family default
+ to directory 
+\family sans
+../../fftw-3.3.4-dll32
+\family default
+ (from 32 bit fftw3 for ngspice 32 bit), or to directory
+\family sans
+ ../../fftw-3.3.4-dll64
+\family default
+ (from 64 bit fftw3 for ngspice 64 bit).
+ Then select the MS VC++ project file 
+\family sans
+visualc/vngspice-fftw.vcxproj
+\family default
+ for starting VC++, select the appropriate configuration and platform, and
+ off you go.
+\end_layout
+
+\begin_layout Standard
+If you use the debugging features of Visual Studio, ngspice is started with
+ a special 
+\family sans
+spinit
+\family default
+ file located in 
+\family sans
+visualc
+\backslash
+vngspice
+\backslash
+share
+\backslash
+ngspice
+\backslash
+scripts.
+
+\family default
+ Your user-defined start-up commands are best addressed in a 
+\family sans
+.spiceinit
+\family default
+ file located in 
+\family sans
+C:
+\backslash
+users
+\backslash
+<username>.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
 name "sub:How-to-make"
 
 \end_inset
@@ -142800,184 +143380,17 @@ size_t
  etc.)! We will take care of that for the next release.
 \end_layout
 
-\begin_layout Subsection
-\begin_inset CommandInset label
-LatexCommand label
-name "sub:make-ngspice-with"
-
-\end_inset
-
-make ngspice with MS Visual Studio
-\end_layout
-
-\begin_layout Standard
-ngspice may be compiled with MS Visual Studio 2010, 2013 and 2015.
- A free version is offered by Microsoft with the Visual Studio Community
- Edition.
- 
-\end_layout
-
-\begin_layout Standard
-CIDER and XSPICE are included, but the code models for XSPICE (
-\family typewriter
-*.cm
-\family default
-) are not (yet) made.
- You may however use the code models (which in fact are dlls) created with
- MINGW, as e.g.
- found in the ngspice binary distribution.
- There is currently no installation procedure provided, you may however
- install the executable manually as described in the installation tree below.
- The directory (
-\family sans
-visualc
-\family default
-) with its files 
-\family sans
-vngspice.sln
-\family default
- (project starter) and 
-\family sans
-vngspice.vcxproj
-\family default
- (project contents) allows to compile and link ngspice with MS Visual Studio.
-\end_layout
-
 \begin_layout Standard
 
-\family sans
-/visualc/include/ngspice
-\family default
- contains a dedicated 
-\family sans
-config.h
-\family default
- file.
- It contains the preprocessor definitions required to properly compile the
- code.
- 
-\family sans
-strings.h
-\family default
- has been necessary during setting up the project.
- 
-\end_layout
-
-\begin_layout Standard
-Install Microsoft Visual Studio.
- The MS Visual Studio Community Edition (which is available at no cost from
- 
-\begin_inset CommandInset href
-LatexCommand href
-target "https://www.visualstudio.com/downloads/download-visual-studio-vs"
-
-\end_inset
-
-) is adequate, if you do not wish to have OpenMP or 64 bit support.
- So the express edition will allow a 32 bit Release and a Debug version
- of ngspice, using the 
-\family sans
-Win32
-\family default
- flag.
- In addition you may select a console version without graphics interface.
- The professional edition will offer Release and Debug and Console also
- for 64 bit (flag 
-\family sans
-x64
-\family default
-), as well as an OpenMP variant for 32 or 64 bit.
- 
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-Procedure:
-\end_layout
-
-\begin_layout Standard
-Goto 
-\family sans
-/ngspice/visualc
-\family default
-.
- 
-\end_layout
-
-\begin_layout Standard
-Start MS Visual Studio by double click onto 
-\family sans
-vngspice.vcxproj
-\family default
-.
- After MS Visual Studio has opened up, select 
-\family sans
-debug
-\family default
- or 
-\family sans
-release
-\family default
- version by checking 
-\family sans
-Build
-\family default
-, 
-\family sans
-Configuration-Manager
-\family default
- 
-\family sans
-Debug
-\family default
- or 
-\family sans
-Release
-\family default
-.
- Start making ngspice (called 
-\family sans
-vngspice.exe
-\family default
-) by selecting 
-\family sans
-Build
-\family default
- and 
-\family sans
-build vngspice
-\family default
-.
- Object files will be created and stored in 
-\family sans
-visualc/debug
-\family default
- or 
-\family sans
-visualc/release
-\family default
-.
- The executable will be stored to 
-\family sans
-visualc/debug/bin
-\family default
- or 
-\family sans
-visualc/release/bin
-\family default
-.
- 
-\end_layout
-
-\begin_layout Standard
-An installation tree (as provided with MINGW 
 \family sans
 make install
 \family default
-) and also used by vngspice in its current distribution is shown in the
- following table (maybe created manually): 
+ will create a directory tree as shown below:
+\end_layout
+
+\begin_layout Standard
 \begin_inset Float table
+placement H
 wide false
 sideways false
 status open
@@ -143753,114 +144166,6 @@ ngspice standard installation tree under MS Windows
 \end_inset
 
 
-\end_layout
-
-\begin_layout Standard
-If you intend to install vngspice into another directory, e.g.
- 
-\family sans
-D:
-\backslash
-MySpice
-\family default
-, you have to edit 
-\family sans
-/visualc/include/ngspice/config.h
-\family default
- and alter the following entries from:
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-#define NGSPICEBINDIR "C:/Spice/bin" 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-#define NGSPICEDATADIR "C:/Spice/share/ngspice" 
-\end_layout
-
-\begin_layout Standard
-to 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-#define NGSPICEBINDIR "D:/MySpice/bin" 
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-#define NGSPICEDATADIR "D:/MySpice/share/ngspice"
-\family default
- 
-\end_layout
-
-\begin_layout Standard
-
-\family sans
-nghelp.exe
-\family default
- is deprecated and no longer offered, but still available in the binary
- distribution.
- If the code model files 
-\family sans
-*.cm
-\family default
- are not available, you will get warning messages, but you may use ngspice
- in the normal way (of course without XSPICE extensions).
- 
-\series bold
-To-Do
-\series default
-: Some commands in 
-\family sans
-how-to-ngspice-vstudio.txt
-\family default
- and mentioned above have to be translated to English.
-\end_layout
-
-\begin_layout Standard
-To use the FFTW-3 library, download the precompiled MS Windows distribution
- (either 32 bit or 64 bit) from 
-\begin_inset CommandInset href
-LatexCommand href
-target "http://www.fftw.org/install/windows.html"
-
-\end_inset
-
-.
- Extract at least the files 
-\family sans
-fftw3.h
-\family default
-, 
-\family sans
-libfftw3-3.def
-\family default
-, and 
-\family sans
-libfftw3-3.dll
-\family default
- to directory 
-\family sans
-../../fftw-3.3.4-dll32
-\family default
- (from 32 bit fftw3 for ngspice 32 bit), or to directory
-\family sans
- ../../fftw-3.3.4-dll64
-\family default
- (from 64 bit fftw3 for ngspice 64 bit).
- Then select the MS VC++ project file 
-\family sans
-visualc/vngspice-fftw.vcxproj
-\family default
- for starting VC++, select the appropriate configuration and platform, and
- off you go.
 \end_layout
 
 \begin_layout Subsection
