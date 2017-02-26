@@ -142653,7 +142653,7 @@ visualc/vngspice/<configuration.platform
 \end_layout
 
 \begin_layout Standard
-A simplified installation tree is created:
+A simplified installation tree is created in parallel:
 \end_layout
 
 \begin_layout Standard
@@ -142941,14 +142941,49 @@ ngspice Visual Studio installation tree under MS Windows
 \end_layout
 
 \begin_layout Standard
-If you intend to install vngspice into another directory, e.g.
+The exact directory names depend on the configuration and platform you have
+ selected (
+\family sans
+C:
+\backslash
+Spice
+\family default
+, 
+\family sans
+C:
+\backslash
+Spice
+\family default
+64, 
+\family sans
+C:
+\backslash
+Spice
+\family default
+d, 
+\family sans
+C:
+\backslash
+Spice
+\family default
+64d).
+ If you intend to install ngspice into another directory, e.g.
  
 \family sans
 D:
 \backslash
 MySpice
 \family default
-, you have to edit 
+, you may simply copy the contents from 
+\family sans
+C:
+\backslash
+Spice
+\family default
+ to the new location.
+ This becomes possible because the paths to the code models or spinit are
+ set relative to ngspice.exe.
+ As an alternative you may edit 
 \family sans
 make-install-vngspice.bat
 \family default
