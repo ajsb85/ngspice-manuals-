@@ -94908,6 +94908,25 @@ source
  or other means of data evaluation.
 \end_layout
 
+\begin_layout Standard
+The input file may contain only the 
+\family typewriter
+.control
+\family default
+ ..
+
+\family typewriter
+ .endc
+\family default
+ section.
+ To notify ngspice about this (not mandatory) , the script may start with
+ 
+\family typewriter
+*ng_script
+\family default
+ in the first line.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
