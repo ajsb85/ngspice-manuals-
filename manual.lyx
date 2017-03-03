@@ -21378,6 +21378,98 @@ reference "sub:par('expression'):-Algebraic-expressions"
 \end_layout
 
 \begin_layout Subsection
+i(
+\series medium
+\shape italic
+<Device>
+\series default
+\shape default
+)
+\end_layout
+
+\begin_layout Standard
+A special function is available to measure current through a device.
+ 
+\family typewriter
+<Device>
+\family default
+ may be any of the devices as listed in table
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:ngspice-element-types"
+
+\end_inset
+
+.
+ If a device has more than one terminal, the current through the leftmost
+ terminal is measured.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example: 
+\family typewriter
+i(<Device>)
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* MOSFET device with four terminals
+\end_layout
+
+\begin_layout Plain Layout
+
+m1 d g s b n1 W=10u L=1u 
+\end_layout
+
+\begin_layout Plain Layout
+
+* use the drain current given by function i(M1) 
+\end_layout
+
+\begin_layout Plain Layout
+
+BMM 11 0 V='1E6 * i(M1)'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Device and function 
+\family typewriter
+i<Device>
+\family default
+ have to be at circuit top level or at the same level in a subcircuit.
+ Other hierarchial dependencies are not aknowledged.
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:PiecewiseLinearFunction:-pwl"
