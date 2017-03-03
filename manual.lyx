@@ -120473,6 +120473,10 @@ double cm_netlist_get_l()
 char* cm_get_path()
 \end_layout
 
+\begin_layout LyX-Code
+
+\end_layout
+
 \begin_layout Standard
 
 \family typewriter
@@ -120549,13 +120553,19 @@ cm_netlist_get_l()
 
 \family typewriter
 \series bold
-char* cm_get_path()
+cm_get_path()
 \family default
 \series default
  fetches the path of the first netlist input file found on the ngspice command
- line or in the 'source' command, which ngspice saves to the global variable
- Infile_Path.
- 
+ line or in the 
+\family typewriter
+source
+\family default
+ command, which ngspice saves to the global variable 
+\family typewriter
+Infile_Path
+\family default
+.
 \end_layout
 
 \begin_layout Subsubsection
