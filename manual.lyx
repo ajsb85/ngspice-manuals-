@@ -66165,6 +66165,18 @@ TRTOL=x resets the transient error tolerance.
  This will cost a factor of two in CPU time during transient analysis.
 \end_layout
 
+\begin_layout Description
+XMU=x sets a damping factor for trapezoidal integration.
+ The default value is XMU=0.5.
+ A value < 0.5 may be chosen.
+ Even a small reduction, e.g.
+ to 0.495, may suppress trap ringing.
+ The reduction has to be set carefully, so not to damp circuits that are
+ prone to ringing, and lead the simulation (and the user) to believe that
+ the circuit is stable.
+ 
+\end_layout
+
 \begin_layout Subsection
 ELEMENT Specific options
 \end_layout
