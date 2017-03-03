@@ -94514,6 +94514,16 @@ rspice
 \end_layout
 
 \begin_layout Description
+sim_status will bet set to 0 when the simulation starts.
+ If there is an error and the simulation fails with 'xx simulation(s) aborted',
+ then sim_status is set to 1.
+ The variable be used in repeat loops with transient simulation to allow
+ special handling e.g.
+ in case of non-convergence.
+ 
+\end_layout
+
+\begin_layout Description
 sourcepath A list of the directories to search when a source command is
  given.
  The default is the current directory and the standard ngspice library (
