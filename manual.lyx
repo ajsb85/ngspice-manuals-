@@ -119569,6 +119569,10 @@ Special Purpose Functions:
 \end_layout
 
 \begin_layout LyX-Code
+    CKTcircuit *cm_get_circuit
+\end_layout
+
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -120539,6 +120543,10 @@ char* cm_get_path()
 
 \end_layout
 
+\begin_layout LyX-Code
+CKTcircuit *cm_get_circuit()
+\end_layout
+
 \begin_layout Standard
 
 \family typewriter
@@ -120628,6 +120636,37 @@ source
 Infile_Path
 \family default
 .
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+cm_get_circuit()
+\family default
+\series default
+ returns a pointer to the (fundamental) ngspice 
+\family typewriter
+circuit
+\family default
+ structure.
+ This allows accessing a wealth of data, as defined by 
+\family typewriter
+CKTcircuit
+\family default
+ structure in 
+\family typewriter
+cktdefs.h
+\family default
+.
+ To build complex custom-built XSPICE-models, access to such parameters
+ (e.g.
+ maximum step size) may be needed to get reasonable results of a simulation.
+ This may be necessary when SPICE interacts with an external sensor-simulator
+ and the results of that external simulator do not have a direct impact
+ on the SPICE circuit.
+ Then, modifying the maximum step size on the fly may help to improve the
+ simulation results.
 \end_layout
 
 \begin_layout Subsubsection
