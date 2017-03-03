@@ -118047,6 +118047,10 @@ Special Purpose Functions:
 \end_layout
 
 \begin_layout LyX-Code
+    CKTcircuit *cm_get_circuit
+\end_layout
+
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -119013,6 +119017,14 @@ double cm_netlist_get_l()
 char* cm_get_path()
 \end_layout
 
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+CKTcircuit *cm_get_circuit()
+\end_layout
+
 \begin_layout Standard
 
 \family typewriter
@@ -119095,7 +119107,33 @@ char* cm_get_path()
  fetches the path of the first netlist input file found on the ngspice command
  line or in the 'source' command, which ngspice saves to the global variable
  Infile_Path.
- 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+CKTcircuit *cm_get_circuit()
+\family default
+\series default
+ returns a pointer to the ngspice circuit structure.
+ This allows accessing a whealth of data, as defined by CKTcircuit structure
+ in 
+\family typewriter
+cktdefs.h
+\family default
+.
+ To build complex custom-built xspice-models, access to such parameters
+ (e.g.
+ maximum step size) may be needed to get reasonable results of a simulation.
+ In detail, this may be necessary when spice interacts with an external
+ sensor-simulator and the results of that external simulator do not have
+ a direct impact on the spice circuit.
+ Then, modifying the maximum step size on the fly may help to improve the
+ simulation results.
+ Modifying such parameters has to be done carefully.
+ The patch enhances the xspice interface with access to the (fundamental)
+ ckt pointer.
 \end_layout
 
 \begin_layout Subsubsection
