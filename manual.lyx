@@ -85798,6 +85798,102 @@ Loads either binary or ascii format rawfile data from the files named.
 \end_layout
 
 \begin_layout Subsection
+Mc_source: Re-load a circuit file internally
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+mc_source
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Re-loads a circuit internally during a Monte-Carlo simulation.
+ Input files or (professional) PDKs and device parameter sets may contain
+ functions like
+\family typewriter
+ agauss
+\family default
+, 
+\family typewriter
+aunif
+\family default
+ etc.
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+), that are used to introduce statistical variations in certain parameters.
+ These functions are evaluated after loading and before parsing the circuit.
+ Thus a repeated call to e.g.
+ the tran (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Tran*:-Perform-a"
+
+\end_inset
+
+) command will not change these paramaters, because loading and parsing
+ is not repeated.
+ You may externally re-load the circuit by a repeated call to the 
+\family typewriter
+source
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Source:-Read-a"
+
+\end_inset
+
+) command, but this may be very inefficient, because loading the circuit
+ may take 10s of seconds, even minutes with huge professional PDKs.
+ After loading from extern, the circuit structure is stored internally.
+
+\family typewriter
+ mc_source
+\family default
+ now reads this structure from internal storage, thus avoiding loading from
+ extern, evalutes the statistical functions with nre random numbers and
+ parses the circuit.
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Meas*:-Mesurements-on"
