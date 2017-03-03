@@ -92641,6 +92641,26 @@ status open
 
 \begin_layout Plain Layout
 
+<set wr_singlescale>
+\end_layout
+
+\begin_layout Plain Layout
+
+<set wr_vecnames>
+\end_layout
+
+\begin_layout Plain Layout
+
+<option numdgt=7>
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
 wrdata [file] [vecs]
 \end_layout
 
@@ -92664,14 +92684,28 @@ file
 
 \begin_layout Standard
 This is a very simple printout of data in array form.
- Column one is the default scale data, column two the simulated data.
+ Data are written in pairs: scale vector, value vector.
+ If data are complex, a triple is printed (scale, real, imag).
  If more than one vector is given, the third column again is the default
  scale, the fourth the data of the second vector.
  The default format is ASCII.
  All vectors have to stem from the same plot, otherwise a segfault may occur.
- No further information is written to the file, so you have to keep track
- of multiple outputs yourself.
- This format may be changed in the near future.
+ Setting 
+\series bold
+wr_singlescale
+\series default
+ as variable, the scale vector will be printed once only, if scale vectors
+ are of same length (you have to take care of that!).
+ Setting 
+\series bold
+wr_vecnames
+\series default
+ as variable, scale and data vector names will be printed as the first row.
+ Width of numbers printed is set by option 
+\series bold
+numdgt
+\series default
+.
 \end_layout
 
 \begin_layout Standard
