@@ -81533,6 +81533,107 @@ altermod
 \end_layout
 
 \begin_layout Subsection
+Alterparam*: Change value of a global parameter 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+alterparam paramname=pvalue
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.param npar = 5
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+alterparam npar = 7 $ change npar from 5 to 7
+\end_layout
+
+\begin_layout Plain Layout
+
+mc_source
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Alterparam
+\series default
+ operates on global parameters defines by the 
+\family typewriter
+.param ...
+
+\family default
+ statement.
+ A subsequent call to 
+\family typewriter
+mc_source
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Mc_source:-Re-load-a"
+
+\end_inset
+
+) is required for the parameter value change to become effective.
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sub:Asciiplot:-Plot-values"
