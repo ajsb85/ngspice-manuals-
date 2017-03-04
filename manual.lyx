@@ -94701,6 +94701,11 @@ rspice
 \end_layout
 
 \begin_layout Description
+sharedmode Variable is set when ngspice runs in its shared mode (from ngspice.dll
+ or ngspice_xx.so)
+\end_layout
+
+\begin_layout Description
 sim_status will bet set to 0 when the simulation starts.
  If there is an error and the simulation fails with 'xx simulation(s) aborted',
  then sim_status is set to 1.
