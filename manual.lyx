@@ -90094,6 +90094,152 @@ set
 word
 \family default
 .
+ If this is not disered, please use setcf (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Setcf:-Set-the"
+
+\end_inset
+
+ below).
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Setcf:-Set-the"
+
+\end_inset
+
+Setcf: Set the value of a variable
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+setcf [word]
+\end_layout
+
+\begin_layout Plain Layout
+
+setcf [word = value] ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Set the value of word to 
+\family sans
+value
+\family default
+, if it is present.
+ You can set any word to be any value, numeric or string.
+ If no value is given then the value is the Boolean `true'.
+ If you enter a string, you have to enclose it in double quotes.
+ 
+\family typewriter
+\series bold
+setcf 
+\family default
+\series default
+conserves upper case or lower case letters in 
+\family typewriter
+word
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+The value of word may be inserted into a command by writing 
+\family typewriter
+$word
+\family default
+.
+ If a variable is set to a list of values that are enclosed in parentheses
+ (which must be separated from their values by white space), the value of
+ the variable is the list.
+ 
+\end_layout
+
+\begin_layout Standard
+The variables used by ngspice are listed in section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+Setcf
+\family default
+\series default
+ entered without any parameter will list all variables set, and their values,
+ if applicable.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+Setcf
+\family default
+\series default
+ is made available instead of simply changing 
+\family typewriter
+\series bold
+set
+\family default
+\series default
+ to avoid potential compatibility issues.
+ 
+\family typewriter
+\series bold
+Setcf
+\family default
+\series default
+ may be replaced by 
+\family typewriter
+\series bold
+set
+\family default
+\series default
+ at a later stage.
 \end_layout
 
 \begin_layout Subsection
