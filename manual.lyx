@@ -94484,6 +94484,26 @@ reference "sec:Ngspice-on-multi-core"
 \end_layout
 
 \begin_layout Description
+outputpath Set the path for all ngspice outputs that are written to files.
+ The directory has to be existing.
+ Path names with spaces have to be set in sinle quotes 
+\family typewriter
+'
+\family default
+ 
+\family typewriter
+'
+\family default
+ like 
+\family typewriter
+set outputpath = 'C:
+\backslash
+My Path'
+\family default
+.
+\end_layout
+
+\begin_layout Description
 plotstyle This should be one of 
 \family typewriter
 \series bold
@@ -94875,6 +94895,10 @@ reference "sub:.width"
 \end_inset
 
 ).
+\end_layout
+
+\begin_layout Description
+win_console will be set when ngspice is run as console under Windows.
 \end_layout
 
 \begin_layout Description
