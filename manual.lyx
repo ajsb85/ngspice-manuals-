@@ -77629,7 +77629,7 @@ The following functions are available:
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="29" columns="2">
+<lyxtabular version="3" rows="30" columns="2">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -78166,6 +78166,27 @@ The average of a vector.
 
 Returns a vector where each element is the mean of the preceding elements
  of the input vector (including the actual element).
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+stddev(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The result is a scalar (a length 1 vector) that is the standard deviation
+ of the elements of vector .
 \end_layout
 
 \end_inset
