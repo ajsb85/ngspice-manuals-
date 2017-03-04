@@ -74430,15 +74430,13 @@ spinit
 \family sans
 spinit
 \family default
- may be found in
+ may be found in a path relative to the location of the ngspice executable
 \begin_inset Newline newline
 \end_inset
 
  
 \family sans
-C:
-\backslash
-Spice
+..
 \backslash
 share
 \backslash
@@ -74446,18 +74444,14 @@ ngspice
 \backslash
 scripts
 \family default
- (Windows) or 
-\family sans
-/usr/local/share/ngspice/scripts
-\family default
- (Linux).
+.
  The path may be overridden by setting the environmental variable SPICE_SCRIPTS
  to a path where 
 \family sans
 spinit
 \family default
  is located.
- ngspice for Windows will also search for 
+ ngspice for Windows will in addition search for 
 \family sans
 spinit
 \family default
@@ -74518,22 +74512,17 @@ alias acct rusage all
 
 \begin_layout Plain Layout
 
-set x11lineararcs
+** set the number of threads in openmp 
 \end_layout
 
 \begin_layout Plain Layout
 
-*set rndseed=12
+** default (if compiled with --enable-openmp) is: 2 
 \end_layout
 
 \begin_layout Plain Layout
 
-*set filetype=ascii
-\end_layout
-
-\begin_layout Plain Layout
-
-*set ngdebug
+set num_threads=4
 \end_layout
 
 \begin_layout Plain Layout
@@ -74542,7 +74531,37 @@ set x11lineararcs
 
 \begin_layout Plain Layout
 
-*unset brief
+if $?sharedmode
+\end_layout
+
+\begin_layout Plain Layout
+
+  unset interactive
+\end_layout
+
+\begin_layout Plain Layout
+
+  unset moremode
+\end_layout
+
+\begin_layout Plain Layout
+
+else
+\end_layout
+
+\begin_layout Plain Layout
+
+  set interactive
+\end_layout
+
+\begin_layout Plain Layout
+
+  set x11lineararcs
+\end_layout
+
+\begin_layout Plain Layout
+
+end
 \end_layout
 
 \begin_layout Plain Layout
@@ -74565,46 +74584,32 @@ if $__flag = 0
 
 \begin_layout Plain Layout
 
-* For SPICE2 POLYs, edit the below line to point to the location 
+ codemodel ../lib/spice/spice2poly.cm
 \end_layout
 
 \begin_layout Plain Layout
 
-* of your codemodel.
+ codemodel ../lib/spice/analog.cm
 \end_layout
 
 \begin_layout Plain Layout
 
- codemodel C:/Spice/lib/spice/spice2poly.cm
+ codemodel ../lib/spice/digital.cm
 \end_layout
 
 \begin_layout Plain Layout
 
+ codemodel ../lib/spice/xtradev.cm
 \end_layout
 
 \begin_layout Plain Layout
 
-* The other codemodels
+ codemodel ../lib/spice/xtraevt.cm
 \end_layout
 
 \begin_layout Plain Layout
 
- codemodel C:/Spice/lib/spice/analog.cm
-\end_layout
-
-\begin_layout Plain Layout
-
- codemodel C:/Spice/lib/spice/digital.cm
-\end_layout
-
-\begin_layout Plain Layout
-
- codemodel C:/Spice/lib/spice/xtradev.cm
-\end_layout
-
-\begin_layout Plain Layout
-
- codemodel C:/Spice/lib/spice/xtraevt.cm
+ codemodel ../lib/spice/table.cm
 \end_layout
 
 \begin_layout Plain Layout
@@ -74636,15 +74641,16 @@ unset __flag
 \family sans
 spinit
 \family default
- contains a script that is run upon start up of ngspice.
- You may find details of scripting in the next chapter.
- Aliases (name equivalences) are set.
+ contains a script, made of commands from chapt.
  
-\family typewriter
-set filetype=ascii
-\family default
- will yield ASCII output in the output data file (rawfile), a more compact
- binary format is used otherwise.
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+ that is run upon start up of ngspice.
+ Aliases (name equivalences) are set.
  The asterisk `
 \family typewriter
 *
@@ -74654,18 +74660,14 @@ set filetype=ascii
 \family sans
 spinit
 \family default
- will then load the XSPICE code models from their absolute paths.
- You may also define relative paths here.
+ will then load the XSPICE code models from a path relative to the currant
+ directofy (where ngspice executable resides.
+ You may also define absolute paths here.
 
 \family typewriter
- set ngdebug
+ 
 \family default
- will yield a lot of additional debug output.
- Any other contents of the script.
- e.g.
- plotting preferences, may be included here and started automatically by
- ngspice.
- The compatibility mode of ngspice has to be set in 
+The compatibility mode of ngspice has to be set in 
 \family sans
 spinit
 \family default
@@ -74707,6 +74709,29 @@ lib64
  is acknowledged.
 \end_layout
 
+\begin_layout Standard
+Special care has to be taken when using the ngspice shared library.
+ If you apply ngspice.dll under Windows OS, the standard again is to use
+ relative paths for the code models as shown above.
+ However, they are relative to the calling programm, not to the dll.
+ This does not create any problems if ngspice.dll and the calling program
+ reside in the same directory.
+ If ngspice.dll has to be placed in a different directory, please check for
+ chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-Compilation-under"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The Linux shared library t.b.d.
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -74727,21 +74752,120 @@ spinit
 .spiceinit
 \family default
  and put it into the current directory or in your home directory.
+ The typical search sequence
+\family sans
+ .spiceinit
+\family default
+ for is: current directory, HOME (Linux) and then USERPROFILE (Windows).
+ USERPROFILE is typically C:
+\backslash
+Users
+\backslash
+<User name>.
  This file will be read in and executed after 
 \family sans
 spinit
 \family default
 , but before any other input file is read.
- It may contain any script and override the commands given in 
+ It may contain any script, set variables and use suitable commands from
+ chapt.
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+ and override the commands given in 
 \family sans
 spinit
 \family default
 .
+ For example 
+\family typewriter
+set filetype=ascii
+\family default
+ will yield ASCII output in the output data file (rawfile), a more compact
+ binary format is used otherwise.
+ 
+\family typewriter
+set ngdebug
+\family default
+ will yield a lot of additional debug output.
+ Any other contents of the script.
+ e.g.
+ plotting preferences, may be included here and started automatically by
+ ngspice.
  If the command line option 
 \family typewriter
 -n
 \family default
  is used upon ngspice start up, this file will be ignored.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+
+\family sans
+.spiceinit
+\family default
+ may contain:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* User defined ngspice init file
+\end_layout
+
+\begin_layout Plain Layout
+
+set filetype=ascii
+\end_layout
+
+\begin_layout Plain Layout
+
+*set ngdebug
+\end_layout
+
+\begin_layout Plain Layout
+
+set numthreads = 8
+\end_layout
+
+\begin_layout Plain Layout
+
+*set outputpath=C:
+\backslash
+Spice64
+\backslash
+out
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
@@ -89144,7 +89268,13 @@ value
  You can set any word to be any value, numeric or string.
  If no value is given then the value is the Boolean `true'.
  If you enter a string, you have to enclose it in double quotes.
- setcf conserves upper case or lower case letters in 
+ 
+\family typewriter
+\series bold
+setcf 
+\family default
+\series default
+conserves upper case or lower case letters in 
 \family typewriter
 word
 \family default
@@ -142946,6 +143076,12 @@ configure
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Ngspice-Compilation-under"
+
+\end_inset
+
 Ngspice Compilation under Windows OS 
 \end_layout
 
