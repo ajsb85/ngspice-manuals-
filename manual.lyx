@@ -90312,6 +90312,64 @@ Defines the scale vector for the current plot.
 \end_layout
 
 \begin_layout Subsection
+Setseed: Set a new seed value for the random number generator
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+setseed [value]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Sets a new seed value for the random number generator (integer between 1
+ and 2147483647).
+ If no argument is given, the value is taken from the variable 
+\series bold
+rndseed
+\series default
+.
+ 
+\series bold
+rndseed
+\series default
+ is set to 1 upon start-up of ngspice and may be reset by the user to an
+ positive integer value.
+\end_layout
+
+\begin_layout Subsection
 Settype: Set the type of a vector
 \end_layout
 
