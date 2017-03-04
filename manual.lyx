@@ -107900,9 +107900,9 @@ Example 3
 \begin_layout Standard
 The next example is contained in the files 
 \family sans
-MC_2_control.
+MC_2_control.sp
 \family default
-sp and 
+ and 
 \family sans
 MC_2_circ.sp
 \family default
@@ -107953,6 +107953,92 @@ reference "sub:Syntax-of-expressions"
 
 \family typewriter
 ngspice -o MC_2_control.log MC_2_control.sp
+\end_layout
+
+\begin_layout Subsection
+Example 4
+\end_layout
+
+\begin_layout Standard
+The next example, contained in the files 
+\family sans
+MC_ring_ts.sp
+\family default
+ from folder 
+\family sans
+/examples/Monte_Carlo/, 
+\family default
+makes use of several advanced ngspice features supporting MonteCarlo simulation
+ of circuits with foundry transistor parameters.
+ The current example has been checked with an X-FAB XH018 library or a TSMC
+ library.
+ You will have to obtain these libraries directly from the foundry or an
+ associated service organisation (MOSIS, CMP, Europractise etc.).
+ To simplify the evaluation, a simple BSIM3 model parameter set may be used
+ instead.
+
+\family sans
+ MC_ring_ts.sp
+\family default
+ is a ngspice script (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:SCRIPTS"
+
+\end_inset
+
+).
+ It sets some variables, eg 
+\series bold
+sourcepath
+\series default
+ and 
+\series bold
+outputpath
+\series default
+, sources the circuit file 
+\family sans
+mc_ring_circ.net
+\family default
+, starts a loop by setting the random number generator seed value to the
+ value of the loop counter, re-sources the circuit file from internal storage,
+ runs the simulation, stores some data, skips non-converging simulations,
+ makes an fft, saves the oscillator frequency thus measured, deletes all
+ outputs, increases the loop counter and restarts the loop.
+ The netlist file 
+\family sans
+mc_ring_circ.net
+\family default
+ contains the circuit, which is the same ring oscillator as of example 2.
+ However, now the MOS model parameter set is taken from a foundry library.
+ As an alternative a simple BSIM3 model set, which is included with this
+ netlist file, inherits some AGAUSS functions (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+) to vary threshold voltages of the NMOS and PMOS transistors.
+ Start example 4 by calling 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice -o MC_ring_ts.log MC_ring_ts.sp
+\end_layout
+
+\begin_layout Standard
+If using shared library ngspice or Windows console (both don't have a graphics
+ interface), gnuplot (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Data-evaluation-with"
+
+\end_inset
+
+ below) is used for plotting.
 \end_layout
 
 \begin_layout Section
