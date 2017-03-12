@@ -9274,8 +9274,6 @@ reference "tab:multiplier"
 .
  The parallel multiplier is implemented by multiplying the value of the
  element's matrix stamp with m.
- Thus it cannot be used to accurately simulate larger devices in integrated
- circuits.
  The netlist below shows how to correctly use the parallel multiplier:
 \end_layout
 
@@ -9377,7 +9375,7 @@ d1
 \family typewriter
 d01-d10
 \family default
- connected between 1 and 0.
+ connected between nodes 1 and 0.
  
 \end_layout
 
@@ -9692,6 +9690,219 @@ ngspice elements supporting multiplier 'm'
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Subcircuit invocation offers a special handling of the 'm' parameter, when
+ the x line (e.g.
+ 
+\family typewriter
+x1 a b sub1 m=5
+\family default
+) contains a token 
+\family typewriter
+m=value
+\family default
+ (as shown) or 
+\family typewriter
+m=expression
+\family default
+.
+ Each instance line of the subcircuit 
+\family typewriter
+sub1
+\family default
+ instantiated by the x line will get the additional parameter 
+\family typewriter
+m=5
+\family default
+ when it is an element as given in table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:multiplier"
+
+\end_inset
+
+.
+ If the element already has a multiplier as parameter, this original 'm'
+ will be multiplied with the new one derived from the x1 line.
+ The multiplication works hierarchically.
+ If a subcircuit contains another subcircuit invocation (x line), its 'm'
+ parameters will be multiplied.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example 1:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout LyX-Code
+
+.param madd = 6
+\end_layout
+
+\begin_layout LyX-Code
+
+X1 a b sub1 m=5
+\end_layout
+
+\begin_layout LyX-Code
+
+.subckt sub1 a1 b1
+\end_layout
+
+\begin_layout LyX-Code
+
+   Cs1 a1 b1 C=5p m='madd-2'
+\end_layout
+
+\begin_layout LyX-Code
+
+.ends
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The resulting capacitance of example 1 between nodes a and b will be 
+\family typewriter
+C = 5pF*(madd-2)*5 = 100pF
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example 2:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout LyX-Code
+
+.param madd = 4
+\end_layout
+
+\begin_layout LyX-Code
+
+X1 a b sub1 m=3
+\end_layout
+
+\begin_layout LyX-Code
+
+.subckt sub1 a1 b1
+\end_layout
+
+\begin_layout LyX-Code
+
+   X2 a1 b1 sub2 m='madd-2'
+\end_layout
+
+\begin_layout LyX-Code
+
+.ends
+\end_layout
+
+\begin_layout LyX-Code
+
+.subckt sub2 a2 b2
+\end_layout
+
+\begin_layout LyX-Code
+
+   Cs2 a2 b2 3p m=2
+\end_layout
+
+\begin_layout LyX-Code
+
+.ends
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The resulting capacitance of example 2 between nodes a and b will be 
+\family typewriter
+C = 3pF*2*(madd-2)*3 = 36pF
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+One has to be careful that using 'm' may fail to correctly describe geometrical
+ properties for real devices like MOS transistors.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+M1 d g s nmos W=0.3u L=0.18u m=20
+\end_layout
+
+\begin_layout Standard
+may not be the same as 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+M1 d g s nmos W=6u L=0.18u
+\end_layout
+
+\begin_layout Standard
+because the former may suffer from some small width (or edge) effects, whereas
+ the latter is simply a wide transistor.
 \end_layout
 
 \begin_layout Subsection
