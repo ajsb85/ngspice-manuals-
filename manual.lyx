@@ -21413,7 +21413,7 @@ Device and function
 i<Device>
 \family default
  have to be at circuit top level or at the same level in a subcircuit.
- Other hierarchial dependencies are not aknowledged.
+ Other hierarchical dependencies are not acknowledged.
 \end_layout
 
 \begin_layout Subsection
@@ -87791,7 +87791,7 @@ pointplot
 \family typewriter
 nointerp
 \family default
- turns of interpolation of the vector data, 
+ turns off interpolation of the vector data, and 
 \family typewriter
 nogrid
 \family default
@@ -95542,9 +95542,13 @@ sharedmode Variable is set when ngspice runs in its shared mode (from ngspice.dl
 \begin_layout Description
 sim_status will bet set to 0 when the simulation starts.
  If there is an error and the simulation fails with 'xx simulation(s) aborted',
- then sim_status is set to 1.
- The variable be used in repeat loops with transient simulation to allow
- special handling e.g.
+ then 
+\family typewriter
+sim_status
+\family default
+ is set to 1.
+ This variable can be used in scripted loops that use transient simulation
+ to allow special handling, e.g.
  in case of non-convergence.
  
 \end_layout
