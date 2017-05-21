@@ -345,9 +345,9 @@ info, which was the original encoding for the manual, further helped to
 \end_layout
 
 \begin_layout Standard
-In writing this text I followed the cut of spice3f5 manual, both in the
- chapter sequence and presentation of material, mostly because that was
- already the user manual of SPICE.
+In writing this text I followed the spice3f5 manual, both in the chapter
+ sequence and presentation of material, mostly because that was already
+ the user manual of SPICE.
  
 \end_layout
 
@@ -374,11 +374,11 @@ reference "cha:Compilation-notes"
 \end_layout
 
 \begin_layout Standard
-I want to acknowledge the work dome Emmanuel Rouat and Arno W.
- Peters for converting to TeXinfo the original spice3f documentation, their
- effort gave ngspice users the only available documentation that described
+I want to acknowledge the work done by Emmanuel Rouat and Arno W.
+ Peters for converting the original spice3f documentation to TeXinfo.
+ Their effort gave ngspice users the only available documentation that described
  the changes for many years.
- A good source of ideas for this manual comes from the on-line spice3f manual
+ A good source of ideas for this manual came from the on-line spice3f manual
  written by Charles D.H.
  Williams (
 \begin_inset CommandInset href
@@ -388,7 +388,7 @@ target "http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/index.html#t
 
 \end_inset
 
-), constantly updated and useful for some insight that he gives in it.
+), constantly updated and useful for its many insights.
 \end_layout
 
 \begin_layout Standard
@@ -1407,21 +1407,21 @@ Noise Analysis
 \end_layout
 
 \begin_layout Standard
-The noise analysis portion of Ngspice does analysis device-generated noise
- for the given circuit.
+The noise analysis portion of Ngspice gives the device-generated noise for
+ a given circuit.
  When provided with an input source and an output port, the analysis calculates
- the noise contributions of each device (and each noise generator within
- the device) to the output port voltage.
- It also calculates the input noise to the circuit, equivalent to the output
- noise referred to the specified input source.
+ the noise contributions of each device, and each noise generator within
+ the device, to the output port voltage.
+ It also calculates the equivalent input noise of the circuit, based on
+ the output noise.
  This is done for every frequency point in a specified range - the calculated
  value of the noise corresponds to the spectral density of the circuit variable
  viewed as a stationary Gaussian stochastic process.
  After calculating the spectral densities, noise analysis integrates these
  values over the specified frequency range to arrive at the total noise
- voltage/current (over this frequency range).
- This calculated value corresponds to the variance of the circuit variable
- viewed as a stationary Gaussian process.
+ voltage and current over this frequency range.
+ The calculated values correspond to the variance of the circuit variables
+ viewed as stationary Gaussian processes.
 \end_layout
 
 \begin_layout Subsection
@@ -1429,22 +1429,25 @@ Periodic Steady State Analysis
 \end_layout
 
 \begin_layout Standard
-(Experimental code, not yet made publicly available!)
+
+\emph on
+Experimental code, not yet made publicly available.
 \end_layout
 
 \begin_layout Standard
 PSS is a radio frequency periodical large-signal dedicated analysis.
- The implementation is based on a time domain shooting like method that
- make use of Transient analysis.
+ The implementation is based on a time domain shooting method that make
+ use of transient analysis.
  As it is in early development stage, PSS performs analysis only on autonomous
- circuits, meaning that it is only able to predict fundamental frequency
- and amplitude (and also harmonics) for oscillators, VCOs, etc..
- The algorithm is based on a minimum search of the error vector taken as
- the difference of RHS vectors between two occurrences of an estimated period.
- The convergence is reached when the mean of error vector decrease below
- a given threshold that can be set as a analysis parameter.
- Results of this analysis are the basis of every periodical large-signal
- analysis as PAC or PNoise.
+ circuits, meaning that it is able to predict fundamental frequency and
+ (harmonic) amplitude(s) for oscillators, VCOs, etc..
+ The algorithm is based on a search of the minimum error vector defined
+ as the difference of RHS vectors between two occurrences of an estimated
+ period.
+ Convergence is reached when the mean of this error vector decreases below
+ a given threshold parameter.
+ Results of PSS are the basis of periodical large-signal analyses like PAC
+ or PNoise.
 \end_layout
 
 \begin_layout Section
@@ -1478,11 +1481,15 @@ TEMP
  control line (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:General-Options"
+reference "subsec:General-Options"
 
 \end_inset
 
-) or by the .TEMP line (see 
+) or by the 
+\family typewriter
+.TEMP
+\family default
+ line (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:.temp"
@@ -2080,7 +2087,7 @@ The lines decribed in sections 2.1 to 2.12 are typically used in the core
  section (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interactive-mode-with"
+reference "subsec:Interactive-mode-with"
 
 \end_inset
 
@@ -2111,7 +2118,7 @@ reference "sec:.INCLUDE"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Circuit-elements-(device"
+name "subsec:Circuit-elements-(device"
 
 \end_inset
 
@@ -2379,7 +2386,7 @@ Capacitor
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Capacitors"
+reference "subsec:Capacitors"
 
 \end_inset
 
@@ -2450,7 +2457,7 @@ Voltage-controlled voltage source (VCVS)
 linear (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Exxxx:-Linear-Voltage-Controlled"
+reference "subsec:Exxxx:-Linear-Voltage-Controlled"
 
 \end_inset
 
@@ -2497,7 +2504,7 @@ Current-controlled current source (CCCs)
 linear (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Fxxxx:-Linear-Current-Controlled"
+reference "subsec:Fxxxx:-Linear-Current-Controlled"
 
 \end_inset
 
@@ -2533,7 +2540,7 @@ Voltage-controlled current source (VCCS)
 linear (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Gxxxx:-Linear-Voltage-Controlled"
+reference "subsec:Gxxxx:-Linear-Voltage-Controlled"
 
 \end_inset
 
@@ -2580,7 +2587,7 @@ Current-controlled voltage source (CCVS)
 linear (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Hxxxx:-Linear-Current-Controlled"
+reference "subsec:Hxxxx:-Linear-Current-Controlled"
 
 \end_inset
 
@@ -2685,7 +2692,7 @@ Coupled (Mutual) Inductors
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Coupled-(Mutual)-Inductors"
+reference "subsec:Coupled-(Mutual)-Inductors"
 
 \end_inset
 
@@ -2720,7 +2727,7 @@ Inductor
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Inductors"
+reference "subsec:Inductors"
 
 \end_inset
 
@@ -2766,7 +2773,7 @@ reference "cha:MOSFETs"
 BSIM3 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM3-model"
+reference "subsec:BSIM3-model"
 
 \end_inset
 
@@ -2777,7 +2784,7 @@ reference "sub:BSIM3-model"
 BSIM4 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM4-model"
+reference "subsec:BSIM4-model"
 
 \end_inset
 
@@ -2882,7 +2889,7 @@ Coupled multiconductor line (CPL)
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Coupled-Multiconductor-Line"
+reference "subsec:Coupled-Multiconductor-Line"
 
 \end_inset
 
@@ -2952,7 +2959,7 @@ Resistor
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Resistors"
+reference "subsec:Resistors"
 
 \end_inset
 
@@ -2987,7 +2994,7 @@ Switch (voltage-controlled)
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Switches"
+reference "subsec:Switches"
 
 \end_inset
 
@@ -3127,7 +3134,7 @@ Switch (current-controlled)
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Switches"
+reference "subsec:Switches"
 
 \end_inset
 
@@ -3162,7 +3169,7 @@ Subcircuit
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Subcircuit-Calls"
+reference "subsec:Subcircuit-Calls"
 
 \end_inset
 
@@ -3197,7 +3204,7 @@ Single lossy transmission line (TXL)
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Single-Lossy-Transmission"
+reference "subsec:Single-Lossy-Transmission"
 
 \end_inset
 
@@ -3738,7 +3745,7 @@ Nodes names may be arbitrary character strings and are case insensitive,
  if ngspice is used in batch mode (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Batch-mode"
+reference "subsec:Batch-mode"
 
 \end_inset
 
@@ -3746,14 +3753,14 @@ reference "sub:Batch-mode"
  If in interactive (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interactive-mode"
+reference "subsec:Interactive-mode"
 
 \end_inset
 
 ) or control (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interactive-mode-with"
+reference "subsec:Interactive-mode-with"
 
 \end_inset
 
@@ -4188,11 +4195,6 @@ status open
 
 \begin_layout Plain Layout
 
-<any command> ;<any comment>
-\end_layout
-
-\begin_layout Plain Layout
-
 <any command> $ <any comment>
 \end_layout
 
@@ -4213,7 +4215,7 @@ status open
 
 \begin_layout Plain Layout
 
-RF2=1K ;Gain should be 100
+RF2=1K $ Gain should be 100
 \end_layout
 
 \begin_layout Plain Layout
@@ -4232,11 +4234,7 @@ C1=10p $ Check open-loop gain and phase margin
 \end_layout
 
 \begin_layout Standard
-ngspice supports comments that begin with single characters `
-\family typewriter
-;
-\family default
-' or double characters `
+ngspice supports comments that begin with double characters `
 \family typewriter
 $ 
 \family default
@@ -4255,16 +4253,7 @@ $
 \end_layout
 
 \begin_layout Standard
-Please note that end-of-line comments 
-\emph on
-cannot be used
-\emph default
- inside a 
-\family typewriter
-.control
-\family default
- section.
- In 
+Please note that in 
 \family typewriter
 .control
 \family default
@@ -4816,8 +4805,15 @@ The subcircuit is defined in the input deck by a grouping of element cards
 \family typewriter
 .ends
 \family default
- cards (or the keywords defined by the substart and subend options (see
- 
+ cards (or the keywords defined by the 
+\family typewriter
+substart
+\family default
+ and 
+\family typewriter
+subend
+\family default
+ options (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Variables"
@@ -5059,7 +5055,7 @@ t definitions may contain anything else, including other subcircuit definitions,
  line will be extended (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Subcircuit-parameters"
+reference "subsec:Subcircuit-parameters"
 
 \end_inset
 
@@ -5141,7 +5137,7 @@ The
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Subcircuit-Calls"
+name "subsec:Subcircuit-Calls"
 
 \end_inset
 
@@ -5212,7 +5208,7 @@ Subcircuits are used in ngspice by specifying pseudo-elements beginning
  If you use parameters, the subcircuit call will be modified (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Subcircuit-parameters"
+reference "subsec:Subcircuit-parameters"
 
 \end_inset
 
@@ -5535,7 +5531,7 @@ ity to the circuit description language.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.param-line"
+name "subsec:.param-line"
 
 \end_inset
 
@@ -5647,7 +5643,7 @@ hertz
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-and-usage"
+reference "subsec:Syntax-and-usage"
 
 \end_inset
 
@@ -5655,7 +5651,7 @@ reference "sub:Syntax-and-usage"
  Other restrictions on naming conventions apply as well, see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Reserved-words"
+reference "subsec:Reserved-words"
 
 \end_inset
 
@@ -5713,28 +5709,28 @@ status open
 
 \begin_layout LyX-Code
 
-.param a = 123 * 3    b = sqrt(9) ; doesn't work, a <= 123 
+.param a = 123 * 3    b = sqrt(9) $ doesn't work, a <= 123 
 \end_layout
 
 \begin_layout LyX-Code
 
-.param a = '123 * 3'  b = sqrt(9) ; ok.
+.param a = '123 * 3'  b = sqrt(9) $ ok.
 \end_layout
 
 \begin_layout LyX-Code
 
-.param c = a + 123   ; won't work
+.param c = a + 123   $ won't work
 \end_layout
 
 \begin_layout LyX-Code
 
-.param c = 'a + 123' ; ok.
+.param c = 'a + 123' $ ok.
  
 \end_layout
 
 \begin_layout LyX-Code
 
-.param c = a+123     ; ok.
+.param c = a+123     $ ok.
  
 \end_layout
 
@@ -5805,7 +5801,7 @@ These are allowed in
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -5823,7 +5819,7 @@ reference "sub:Syntax-of-expressions"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Subcircuit-parameters"
+name "subsec:Subcircuit-parameters"
 
 \end_inset
 
@@ -6227,7 +6223,7 @@ params:
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Syntax-of-expressions"
+name "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -7980,7 +7976,7 @@ pwr(x,y)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Reserved-words"
+name "subsec:Reserved-words"
 
 \end_inset
 
@@ -8192,7 +8188,7 @@ This keyword defines a function.
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -8304,7 +8300,7 @@ name "sec:.csparam"
 Create a constant vector (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Vectors"
+reference "subsec:Vectors"
 
 \end_inset
 
@@ -8553,7 +8549,7 @@ This card overrides the circuit temperature given in an
  line (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:General-Options"
+reference "subsec:General-Options"
 
 \end_inset
 
@@ -8578,7 +8574,7 @@ boolean expression
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -8716,7 +8712,7 @@ R11 1 0 2
 
 \begin_layout LyX-Code
 
-R11 1 0 0.5   ; <-- selected
+R11 1 0 0.5   $ <-- selected
 \end_layout
 
 \begin_layout LyX-Code
@@ -8778,7 +8774,7 @@ M1 1 2 3 4 N1 W=1 L=0.5
 
 \begin_layout LyX-Code
 
-.model N1 NMOS level=49 Version=3.2.4  ; <-- selected
+.model N1 NMOS level=49 Version=3.2.4  $ <-- selected
 \end_layout
 
 \begin_layout LyX-Code
@@ -8868,7 +8864,7 @@ In ngspice there are several ways to describe functional dependencies.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Parameters"
+name "subsec:Parameters"
 
 \end_inset
 
@@ -8880,7 +8876,7 @@ Parameters (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -8912,7 +8908,7 @@ before
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -8960,7 +8956,7 @@ reference "sec:B-source-(ASRC)"
  listed in 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -9005,7 +9001,7 @@ after
  Parameters from 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -9037,7 +9033,7 @@ reference "sec:Expressions,-Functions,-and"
 ) will deviate from the one for parameters or B sources listed in 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -9056,7 +9052,7 @@ reference "sec:B-source-(ASRC)"
 If you want to use parameters from 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -9077,7 +9073,7 @@ reference "sec:.csparam"
  A feedback from here back into parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Parameters"
+reference "subsec:Parameters"
 
 \end_inset
 
@@ -9097,7 +9093,7 @@ altermod
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Alter*:-Change-a"
+reference "subsec:Alter*:-Change-a"
 
 \end_inset
 
@@ -9848,14 +9844,14 @@ Binning is a kind of range partitioning for geometry dependent models like
 This is implemented for BSIM3 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM3-model"
+reference "subsec:BSIM3-model"
 
 \end_inset
 
 ) and BSIM4 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM4-model"
+reference "subsec:BSIM4-model"
 
 \end_inset
 
@@ -9909,7 +9905,7 @@ The
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.NODESET"
+reference "subsec:.NODESET"
 
 \end_inset
 
@@ -9937,7 +9933,7 @@ OFF
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.IC:-Set-Initial"
+reference "subsec:.IC:-Set-Initial"
 
 \end_inset
 
@@ -9949,7 +9945,7 @@ reference "sub:.IC:-Set-Initial"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.TRAN:-Transient-Analysis"
+reference "subsec:.TRAN:-Transient-Analysis"
 
 \end_inset
 
@@ -9963,7 +9959,7 @@ Elementary Devices
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Resistors"
+name "subsec:Resistors"
 
 \end_inset
 
@@ -10128,7 +10124,7 @@ ac
 \series default
  keyword.
  This value must not be zero as described above.
- The AC resistance is used in AC analysis only (not Pole-Zero nor noise).
+ The AC resistance is used in AC analysis only (neither Pole-Zero nor Noise).
  If you do not specify the 
 \family typewriter
 \series bold
@@ -10267,7 +10263,7 @@ tc2
  line (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Semiconductor-Resistor-Model"
+reference "subsec:Semiconductor-Resistor-Model"
 
 \end_inset
 
@@ -10291,7 +10287,7 @@ tce
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-R\left(T\right)=R\left(T_{0}\right)\left[1.01{}^{TCE\cdot(T-T_{0})}\right]\label{eq:R-Temp-expo}
+R\left(T\right)=R\left(T_{0}\right)\left[1.01^{TCE\cdot(T-T_{0})}\right]\label{eq:R-Temp-expo}
 \end{equation}
 
 \end_inset
@@ -10469,7 +10465,7 @@ RMOD 3 7 RMODEL L=10u W=1u
 This is the more general form of the resistor presented before (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Resistors"
+reference "subsec:Resistors"
 
 \end_inset
 
@@ -10564,7 +10560,7 @@ dtemp
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Semiconductor-Resistor-Model"
+name "subsec:Semiconductor-Resistor-Model"
 
 \end_inset
 
@@ -11787,7 +11783,7 @@ n-well
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Resistors,-dependent-on"
+name "subsec:Resistors,-dependent-on"
 
 \end_inset
 
@@ -11880,7 +11876,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -11899,7 +11895,7 @@ hertz
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Special-B-Source-Variables"
+reference "subsec:Special-B-Source-Variables"
 
 \end_inset
 
@@ -12003,7 +11999,7 @@ plot i(V1)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Capacitors"
+name "subsec:Capacitors"
 
 \end_inset
 
@@ -12277,7 +12273,7 @@ tc2
  line (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Semiconductor-Capacitor-Model"
+reference "subsec:Semiconductor-Capacitor-Model"
 
 \end_inset
 
@@ -12359,7 +12355,7 @@ CMOD 3 7 CMODEL L=10u W=1u
 This is the more general form of the Capacitor presented in section (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Capacitors"
+reference "subsec:Capacitors"
 
 \end_inset
 
@@ -12416,7 +12412,7 @@ mname
  line (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Capacitors"
+reference "subsec:Capacitors"
 
 \end_inset
 
@@ -12427,7 +12423,7 @@ reference "sub:Capacitors"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Semiconductor-Capacitor-Model"
+name "subsec:Semiconductor-Capacitor-Model"
 
 \end_inset
 
@@ -13289,7 +13285,7 @@ dtemp
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Capacitors,-dependent-on"
+name "subsec:Capacitors,-dependent-on"
 
 \end_inset
 
@@ -13377,7 +13373,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -13396,7 +13392,7 @@ hertz
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Special-B-Source-Variables"
+reference "subsec:Special-B-Source-Variables"
 
 \end_inset
 
@@ -13565,7 +13561,7 @@ plot v(cc) v(cc2)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Inductors"
+name "subsec:Inductors"
 
 \end_inset
 
@@ -14437,7 +14433,7 @@ dtemp
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Coupled-(Mutual)-Inductors"
+name "subsec:Coupled-(Mutual)-Inductors"
 
 \end_inset
 
@@ -14521,7 +14517,7 @@ value
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Inductors,-dependent-on"
+name "subsec:Inductors,-dependent-on"
 
 \end_inset
 
@@ -14609,7 +14605,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -14628,7 +14624,7 @@ hertz
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Special-B-Source-Variables"
+reference "subsec:Special-B-Source-Variables"
 
 \end_inset
 
@@ -14949,7 +14945,7 @@ plot v(1) v(2)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Switches"
+name "subsec:Switches"
 
 \end_inset
 
@@ -15453,7 +15449,7 @@ SW,CSW
  control line (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:DC-Solution-Options"
+reference "subsec:DC-Solution-Options"
 
 \end_inset
 
@@ -16052,7 +16048,7 @@ and external data (only with ngspice shared library).
 \begin_layout Standard
 If parameters other than source values are omitted or set to zero, the default
  values shown are assumed.
- (
+ 
 \family typewriter
 \series bold
 TSTEP
@@ -16064,11 +16060,11 @@ TSTEP
 TSTOP
 \family default
 \series default
- is the final time (see the 
+ is the final time ― see the 
 \family typewriter
 .TRAN
 \family default
- control line for explanation)).
+ control line for an explanation.
 \end_layout
 
 \begin_layout Subsection
@@ -18372,7 +18368,7 @@ V(t)=V_{A}\left(VO+\sin\left(2\pi\cdot MF\cdot t\right)+PHASES\right)\sin\left(2
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Transient-noise-source"
+name "subsec:Transient-noise-source"
 
 \end_inset
 
@@ -18463,18 +18459,48 @@ Transient noise is an experimental feature allowing (low frequency) transient
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Transient-noise-analysis"
+reference "subsec:Transient-noise-analysis"
 
 \end_inset
 
  for a detailed description.
- NA is the Gaussian noise rms voltage amplitude, NT is the time between
- sample values (breakpoints will be enforced on multiples of this value).
- NALPHA (exponent to the frequency dependency), NAMP (rms voltage or current
- amplitude) are the parameters for 1/f noise, RTSAM the random telegraph
- signal amplitude, RTSCAPT the mean of the exponential distribution of the
- trap capture time, and RTSEMT its emission time mean.
- White Gaussian, 1/f, and RTS noise may be combined into a single statement.
+ 
+\family typewriter
+NA
+\family default
+ is the Gaussian noise rms voltage amplitude, 
+\family typewriter
+NT
+\family default
+ is the time between sample values (breakpoints will be enforced on multiples
+ of this value).
+ 
+\family typewriter
+NALPHA
+\family default
+ (exponent to the frequency dependency), 
+\family typewriter
+NAMP
+\family default
+ (rms voltage or current amplitude) are the parameters for 1/f noise, 
+\family typewriter
+RTSAM
+\family default
+ the random telegraph signal amplitude, 
+\family typewriter
+RTSCAPT
+\family default
+ the mean of the exponential distribution of the trap capture time, and
+ 
+\family typewriter
+RTSEMT
+\family default
+ its emission time mean.
+ White Gaussian, 1/f, and 
+\family typewriter
+RTS
+\family default
+ noise may be combined into a single statement.
 \end_layout
 
 \begin_layout Standard
@@ -18830,10 +18856,26 @@ Trap emission time
 \end_layout
 
 \begin_layout Standard
-If you set NT and RTSAM to 0, the noise option TRNOISE ...
+If you set 
+\family typewriter
+NT
+\family default
+ and 
+\family typewriter
+RTSAM
+\family default
+ to 0, the noise option 
+\family typewriter
+TRNOISE
+\family default
+ ...
  is ignored.
  Thus you may switch off the noise contribution of an individual voltage
- source VNOI by the command
+ source 
+\family typewriter
+VNOI
+\family default
+ by the command
 \end_layout
 
 \begin_layout Standard
@@ -18853,7 +18895,7 @@ See Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Alter*:-Change-a"
+reference "subsec:Alter*:-Change-a"
 
 \end_inset
 
@@ -18861,7 +18903,11 @@ reference "sub:Alter*:-Change-a"
 \end_layout
 
 \begin_layout Standard
-You may switch off all TRNOISE noise sources by setting
+You may switch off all 
+\family typewriter
+TRNOISE
+\family default
+ noise sources by setting
 \end_layout
 
 \begin_layout Standard
@@ -18905,7 +18951,7 @@ current
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Random-voltage-source"
+name "subsec:Random-voltage-source"
 
 \end_inset
 
@@ -18913,8 +18959,12 @@ Random voltage source
 \end_layout
 
 \begin_layout Standard
-The TRRANDOM option yields statistically distributed voltage values, derived
- from the ngspice random number generator.
+The 
+\family typewriter
+TRRANDOM
+\family default
+ option yields statistically distributed voltage values, derived from the
+ ngspice random number generator.
  These values may be used in the transient simulation directly within a
  circuit, e.g.
  for generating a specific noise voltage, but especially they may be used
@@ -18935,21 +18985,21 @@ reference "cha:Behavioral-Modeling"
 , capacitors 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Capacitors,-dependent-on"
+reference "subsec:Capacitors,-dependent-on"
 
 \end_inset
 
 , inductors 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Inductors,-dependent-on"
+reference "subsec:Inductors,-dependent-on"
 
 \end_inset
 
 , or resistors 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Resistors,-dependent-on"
+reference "subsec:Resistors,-dependent-on"
 
 \end_inset
 
@@ -18996,12 +19046,32 @@ VR1 r1  0 dc 0 trrandom (2 10m 0 1) $ Gaussian
 \end_layout
 
 \begin_layout Standard
-TYPE determines the random variates generated: 1 is uniformly distributed,
- 2 Gaussian, 3 exponential, 4 Poisson.
- TS is the duration of an individual voltage value.
- TD is a time delay with 0 V output before the random voltage values start
+
+\family typewriter
+TYPE
+\family default
+ determines the random variates generated: 1 is uniformly distributed, 2
+ Gaussian, 3 exponential, 4 Poisson.
+ 
+\family typewriter
+TS
+\family default
+ is the duration of an individual voltage value.
+ 
+\family typewriter
+TD
+\family default
+ is a time delay with 0 V output before the random voltage values start
  up.
- PARAM1 and PARAM2 depend on the type selected.
+ 
+\family typewriter
+PARAM1
+\family default
+ and 
+\family typewriter
+PARAM2
+\family default
+ depend on the type selected.
 \end_layout
 
 \begin_layout Standard
@@ -19447,7 +19517,7 @@ Voltages or currents may be set from the calling process, if ngspice is
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Callback-functions-1"
+reference "subsec:Callback-functions-1"
 
 \end_inset
 
@@ -19618,7 +19688,7 @@ reference "sec:Non-linear-Dependent-Sources"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Gxxxx:-Linear-Voltage-Controlled"
+name "subsec:Gxxxx:-Linear-Voltage-Controlled"
 
 \end_inset
 
@@ -19733,7 +19803,7 @@ val
  may be a numerical value or an expression according to 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -19743,7 +19813,7 @@ reference "sub:Syntax-of-expressions"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Exxxx:-Linear-Voltage-Controlled"
+name "subsec:Exxxx:-Linear-Voltage-Controlled"
 
 \end_inset
 
@@ -19846,7 +19916,7 @@ value
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Fxxxx:-Linear-Current-Controlled"
+name "subsec:Fxxxx:-Linear-Current-Controlled"
 
 \end_inset
 
@@ -19958,7 +20028,7 @@ m
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Hxxxx:-Linear-Current-Controlled"
+name "subsec:Hxxxx:-Linear-Current-Controlled"
 
 \end_inset
 
@@ -20086,7 +20156,7 @@ reference "cap:Dependent-Polynomial-Sources"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:POLY"
+reference "subsec:POLY"
 
 \end_inset
 
@@ -20407,7 +20477,7 @@ Bxxxx: Nonlinear dependent source (ASRC)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Syntax-and-usage"
+name "subsec:Syntax-and-usage"
 
 \end_inset
 
@@ -21265,7 +21335,7 @@ plot vres#branch
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Special-B-Source-Variables"
+name "subsec:Special-B-Source-Variables"
 
 \end_inset
 
@@ -21335,7 +21405,7 @@ The B source syntax may also be used in output lines like
  as algebraic expressions for output (see Chapt.
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:par('expression'):-Algebraic-expressions"
+reference "subsec:par('expression'):-Algebraic-expressions"
 
 \end_inset
 
@@ -21437,7 +21507,7 @@ i<Device>
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:PiecewiseLinearFunction:-pwl"
+name "subsec:PiecewiseLinearFunction:-pwl"
 
 \end_inset
 
@@ -21940,7 +22010,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -21959,7 +22029,7 @@ hertz
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Special-B-Source-Variables"
+reference "subsec:Special-B-Source-Variables"
 
 \end_inset
 
@@ -22039,7 +22109,7 @@ E41 4 0 value = {V(3)*V(3)-Offs}
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:table"
+name "subsec:table"
 
 \end_inset
 
@@ -22051,7 +22121,7 @@ Data may be entered from the listings of a data table similar to the pwl
  B-Source (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:PiecewiseLinearFunction:-pwl"
+reference "subsec:PiecewiseLinearFunction:-pwl"
 
 \end_inset
 
@@ -22075,7 +22145,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -22168,7 +22238,7 @@ ECMP 11 0 TABLE {V(10,9)} = (-5mV, 0V) (5mV, 5V)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:POLY"
+name "subsec:POLY"
 
 \end_inset
 
@@ -22335,7 +22405,7 @@ where X1 is the voltage difference of the first input node pair, X2 of the
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:LAPLACE"
+name "subsec:LAPLACE"
 
 \end_inset
 
@@ -22353,7 +22423,7 @@ s_xfer
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:S-Domain-Transfer-Function"
+reference "subsec:S-Domain-Transfer-Function"
 
 \end_inset
 
@@ -22369,14 +22439,14 @@ reference "sec:Ngspice-Installation-under"
  AC (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.AC:-Small-Signal-AC"
+reference "subsec:.AC:-Small-Signal-AC"
 
 \end_inset
 
 ) and transient analysis (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.TRAN:-Transient-Analysis"
+reference "subsec:.TRAN:-Transient-Analysis"
 
 \end_inset
 
@@ -22687,14 +22757,14 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
 ) and special variables (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Special-B-Source-Variables"
+reference "subsec:Special-B-Source-Variables"
 
 \end_inset
 
@@ -22711,7 +22781,7 @@ val
  may be a numerical value or an expression according to 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -22790,7 +22860,7 @@ A data entry by a tabulated listing is available with syntax similar to
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:table"
+reference "subsec:table"
 
 \end_inset
 
@@ -22877,7 +22947,7 @@ val
  may be a numerical value or an expression according to 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -22894,7 +22964,7 @@ see E-Source at Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:POLY"
+reference "subsec:POLY"
 
 \end_inset
 
@@ -22910,7 +22980,7 @@ See E-Source, Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:LAPLACE"
+reference "subsec:LAPLACE"
 
 \end_inset
 
@@ -23633,7 +23703,7 @@ n4
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Lossy-Transmission-Line"
+name "subsec:Lossy-Transmission-Line"
 
 \end_inset
 
@@ -25290,7 +25360,7 @@ S.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Single-Lossy-Transmission"
+name "subsec:Single-Lossy-Transmission"
 
 \end_inset
 
@@ -25745,7 +25815,7 @@ length
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Coupled-Multiconductor-Line"
+name "subsec:Coupled-Multiconductor-Line"
 
 \end_inset
 
@@ -25880,10 +25950,10 @@ no1
  
 \family typewriter
 \series bold
-n
+nox
 \family default
 \series default
-ox are the nodes at port 2 with gnd2.
+ are the nodes at port 2 with gnd2.
  The optional instance parameter 
 \family typewriter
 \series bold
@@ -40382,28 +40452,28 @@ reference "tab:MOSFET-model-summary"
  Current models for IC design are BSIM3 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM3-model"
+reference "subsec:BSIM3-model"
 
 \end_inset
 
 , down to channel length of 0.25 µm), BSIM4 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM4-model"
+reference "subsec:BSIM4-model"
 
 \end_inset
 
 , below 0.25 µm), BSIMSOI (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIMSOI-models"
+reference "subsec:BSIMSOI-models"
 
 \end_inset
 
 , silicon-on-insulator devices), HiSIM2 and HiSIM_HV (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:HiSIM-models-of"
+reference "subsec:HiSIM-models-of"
 
 \end_inset
 
@@ -44745,14 +44815,14 @@ Note that unlike the other models in ngspice, the BSIM models are designed
  BSIM3 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM3-model"
+reference "subsec:BSIM3-model"
 
 \end_inset
 
 ) and BSIM4 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM4-model"
+reference "subsec:BSIM4-model"
 
 \end_inset
 
@@ -46535,7 +46605,7 @@ This model contains many improvements over BSIM1 and is suitable for analog
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:BSIM3-model"
+name "subsec:BSIM3-model"
 
 \end_inset
 
@@ -46840,7 +46910,7 @@ If no version number is given in the
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:BSIM4-model"
+name "subsec:BSIM4-model"
 
 \end_inset
 
@@ -47457,7 +47527,7 @@ target "http://ekv.epfl.ch/"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:BSIMSOI-models"
+name "subsec:BSIMSOI-models"
 
 \end_inset
 
@@ -47507,7 +47577,7 @@ see literature citation [18] for a description.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:HiSIM-models-of"
+name "subsec:HiSIM-models-of"
 
 \end_inset
 
@@ -48682,7 +48752,7 @@ a8 3 %gd(6 7) switch3
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Search-path-for"
+name "subsec:Search-path-for"
 
 \end_inset
 
@@ -48697,7 +48767,7 @@ filesource
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Filesource"
+reference "subsec:Filesource"
 
 \end_inset
 
@@ -48708,7 +48778,7 @@ d_source
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Digital-Source"
+reference "subsec:Digital-Source"
 
 \end_inset
 
@@ -48719,7 +48789,7 @@ d_state
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:State-Machine"
+reference "subsec:State-Machine"
 
 \end_inset
 
@@ -50745,7 +50815,7 @@ a7 2 4 xfer_cntl1
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Filesource"
+name "subsec:Filesource"
 
 \end_inset
 
@@ -51088,7 +51158,7 @@ filename
 " is sought after according to a search list described in
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Search-path-for"
+reference "subsec:Search-path-for"
 
 \end_inset
 
@@ -51608,7 +51678,7 @@ Example SPICE Usage:
 \end_layout
 
 \begin_layout LyX-Code
-a8 3 (6 7) switch3 
+a8 3 %gd(6 7) switch3 
 \end_layout
 
 \begin_layout LyX-Code
@@ -53321,7 +53391,7 @@ a13 7 12 time_count
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:S-Domain-Transfer-Function"
+name "subsec:S-Domain-Transfer-Function"
 
 \end_inset
 
@@ -57572,7 +57642,7 @@ abridge1 [7] [2] dac1
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Analog-to-Digital-Node-Bridge"
+name "subsec:Analog-to-Digital-Node-Bridge"
 
 \end_inset
 
@@ -57816,7 +57886,7 @@ abridge2 [1] [8] adc_buff
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Controlled-Digital-Oscillator"
+name "subsec:Controlled-Digital-Oscillator"
 
 \end_inset
 
@@ -63139,7 +63209,7 @@ a4 12 4 5 6 3 14 16 latch2
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:State-Machine"
+name "subsec:State-Machine"
 
 \end_inset
 
@@ -63721,7 +63791,7 @@ filename
 " is sought after according to a search list described in
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Search-path-for"
+reference "subsec:Search-path-for"
 
 \end_inset
 
@@ -63731,7 +63801,7 @@ reference "sub:Search-path-for"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Frequency-Divider"
+name "subsec:Frequency-Divider"
 
 \end_inset
 
@@ -64443,7 +64513,7 @@ a4 [3 4 5 6] [3 4 5 6] [12 13 14 15 16 17 18 19] 30 [22 23 24] ram2
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Digital-Source"
+name "subsec:Digital-Source"
 
 \end_inset
 
@@ -64743,7 +64813,7 @@ filename
 " is sought after according to a search list described in
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Search-path-for"
+reference "subsec:Search-path-for"
 
 \end_inset
 
@@ -64753,7 +64823,7 @@ reference "sub:Search-path-for"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:LUT"
+name "subsec:LUT"
 
 \end_inset
 
@@ -65022,7 +65092,7 @@ input_load
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:GENLUT"
+name "subsec:GENLUT"
 
 \end_inset
 
@@ -65348,7 +65418,7 @@ plot
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Plot:-Plot-values"
+reference "subsec:Plot:-Plot-values"
 
 \end_inset
 
@@ -65359,7 +65429,7 @@ eprint
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Eprint*:-Print-an"
+reference "subsec:Eprint*:-Print-an"
 
 \end_inset
 
@@ -65369,7 +65439,7 @@ reference "sub:Eprint*:-Print-an"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Digital-Node-Type"
+name "subsec:Digital-Node-Type"
 
 \end_inset
 
@@ -65448,7 +65518,7 @@ plot
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Plot:-Plot-values"
+reference "subsec:Plot:-Plot-values"
 
 \end_inset
 
@@ -65459,7 +65529,7 @@ eprint
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Eprint*:-Print-an"
+reference "subsec:Eprint*:-Print-an"
 
 \end_inset
 
@@ -65468,21 +65538,21 @@ reference "sub:Eprint*:-Print-an"
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Controlled-Digital-Oscillator"
+reference "subsec:Controlled-Digital-Oscillator"
 
 \end_inset
 
 ), frequency divider (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Frequency-Divider"
+reference "subsec:Frequency-Divider"
 
 \end_inset
 
 ), state machine (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:State-Machine"
+reference "subsec:State-Machine"
 
 \end_inset
 
@@ -65490,7 +65560,7 @@ reference "sub:State-Machine"
  Reading data from a file is offered by d_source (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Digital-Source"
+reference "subsec:Digital-Source"
 
 \end_inset
 
@@ -65507,7 +65577,7 @@ target "http://sourceforge.net/projects/ngspice/forums/forum/133842/topic/483545
  You may also use the analog input from file, (filesource 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Filesource"
+reference "subsec:Filesource"
 
 \end_inset
 
@@ -65518,7 +65588,7 @@ adc_bridge
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Analog-to-Digital-Node-Bridge"
+reference "subsec:Analog-to-Digital-Node-Bridge"
 
 \end_inset
 
@@ -65960,7 +66030,7 @@ or when the default input source is redirected from a file (see also Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Batch-mode"
+reference "subsec:Batch-mode"
 
 \end_inset
 
@@ -66002,7 +66072,7 @@ load
  command (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Load:-Load-rawfile"
+reference "subsec:Load:-Load-rawfile"
 
 \end_inset
 
@@ -66062,7 +66132,7 @@ If ngspice is started in interactive mode (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interactive-mode"
+reference "subsec:Interactive-mode"
 
 \end_inset
 
@@ -66088,7 +66158,7 @@ and no control section (
 , see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interactive-mode-with"
+reference "subsec:Interactive-mode-with"
 
 \end_inset
 
@@ -66121,7 +66191,7 @@ option
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Option*:"
+reference "subsec:Option*:"
 
 \end_inset
 
@@ -66212,7 +66282,7 @@ option
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:General-Options"
+name "subsec:General-Options"
 
 \end_inset
 
@@ -66330,7 +66400,7 @@ SAVECURRENTS save currents through all terminals of the following devices:
  M, J, Q, D, R, C, L, B, F, G, W, S, I (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Circuit-elements-(device"
+reference "subsec:Circuit-elements-(device"
 
 \end_inset
 
@@ -66350,7 +66420,7 @@ reference "sec:Measuring-current-in"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:DC-Solution-Options"
+name "subsec:DC-Solution-Options"
 
 \end_inset
 
@@ -66428,7 +66498,7 @@ RSHUNT=x introduces a resistor from each analog node to ground.
  The XSPICE option has to be enabled (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Advanced-Install"
+reference "subsec:Advanced-Install"
 
 \end_inset
 
@@ -66498,7 +66568,7 @@ Another matrix conditioning problem might occur if you try to place an inductor
  Option noopac (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:AC-Solution-Options"
+reference "subsec:AC-Solution-Options"
 
 \end_inset
 
@@ -66517,7 +66587,7 @@ will add a series resistor to each inductor in the circuit.
  Be careful if you use behavioral inductors (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Inductors,-dependent-on"
+reference "subsec:Inductors,-dependent-on"
 
 \end_inset
 
@@ -66527,7 +66597,7 @@ reference "sub:Inductors,-dependent-on"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:AC-Solution-Options"
+name "subsec:AC-Solution-Options"
 
 \end_inset
 
@@ -66550,7 +66620,7 @@ lly.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Transient-Analysis-Options"
+name "subsec:Transient-Analysis-Options"
 
 \end_inset
 
@@ -66562,7 +66632,7 @@ AUTOSTOP stops a transient analysis after successfully calculating all measure
  functions (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.MEAS"
+reference "subsec:.MEAS"
 
 \end_inset
 
@@ -66578,7 +66648,7 @@ meas
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Meas*:-Mesurements-on"
+reference "subsec:Meas*:-Mesurements-on"
 
 \end_inset
 
@@ -66610,7 +66680,7 @@ INTERP interpolates output data onto fixed time steps, detemined by TSTEP
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.TRAN:-Transient-Analysis"
+reference "subsec:.TRAN:-Transient-Analysis"
 
 \end_inset
 
@@ -66631,7 +66701,7 @@ reference "sec:Starting-options"
  See command 'linearize' (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Linearize*:-Interpolate-to"
+reference "subsec:Linearize*:-Interpolate-to"
 
 \end_inset
 
@@ -66816,7 +66886,7 @@ Transmission Lines Specific Options
 TRYTOCOMPACT Applicable only to the LTRA model (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Lossy-Transmission-Line"
+reference "subsec:Lossy-Transmission-Line"
 
 \end_inset
 
@@ -66860,7 +66930,7 @@ option
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Option*:"
+reference "subsec:Option*:"
 
 \end_inset
 
@@ -66892,7 +66962,7 @@ Initial Conditions
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.NODESET"
+name "subsec:.NODESET"
 
 \end_inset
 
@@ -66997,7 +67067,7 @@ The
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.IC:-Set-Initial"
+name "subsec:.IC:-Set-Initial"
 
 \end_inset
 
@@ -67175,7 +67245,7 @@ Analyses
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.AC:-Small-Signal-AC"
+name "subsec:.AC:-Small-Signal-AC"
 
 \end_inset
 
@@ -67411,7 +67481,7 @@ plot
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.PRINT-Lines"
+reference "subsec:.PRINT-Lines"
 
 \end_inset
 
@@ -67425,7 +67495,7 @@ vdb(2)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.DC:-DC-Transfer"
+name "subsec:.DC:-DC-Transfer"
 
 \end_inset
 
@@ -68065,7 +68135,7 @@ MESFET (level 1).
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.NOISE:-Noise-Analysis"
+name "subsec:.NOISE:-Noise-Analysis"
 
 \end_inset
 
@@ -68250,7 +68320,7 @@ one for the total Integrated Noise (in
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.OP:-Operating-Point"
+name "subsec:.OP:-Operating-Point"
 
 \end_inset
 
@@ -68309,7 +68379,7 @@ Note: a DC analysis is automatically performed prior to a transient analysis
  models for nonlinear devices (see the KEEPOPINFO variable 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:DC-Solution-Options"
+reference "subsec:DC-Solution-Options"
 
 \end_inset
 
@@ -68699,7 +68769,7 @@ e measured across nodes 5 and 3.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.TRAN:-Transient-Analysis"
+name "subsec:.TRAN:-Transient-Analysis"
 
 \end_inset
 
@@ -68899,7 +68969,7 @@ uic
  control line has been specified (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.IC:-Set-Initial"
+reference "subsec:.IC:-Set-Initial"
 
 \end_inset
 
@@ -68930,7 +69000,7 @@ Look at the description on the
  control line (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.IC:-Set-Initial"
+reference "subsec:.IC:-Set-Initial"
 
 \end_inset
 
@@ -68946,7 +69016,7 @@ uic
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Transient-noise-analysis"
+name "subsec:Transient-noise-analysis"
 
 \end_inset
 
@@ -68960,7 +69030,7 @@ In contrast to the analysis types described above the transient noise simulation
  not yet available) (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Transient-noise-source"
+reference "subsec:Transient-noise-source"
 
 \end_inset
 
@@ -68971,7 +69041,7 @@ reference "sub:Transient-noise-source"
  transient analysis (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.TRAN:-Transient-Analysis"
+reference "subsec:.TRAN:-Transient-Analysis"
 
 \end_inset
 
@@ -69241,7 +69311,7 @@ The selection of the delta time step (NT) is worth discussing.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.NOISE:-Noise-Analysis"
+reference "subsec:.NOISE:-Noise-Analysis"
 
 \end_inset
 
@@ -69508,7 +69578,7 @@ application benefits and limits
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.PSS:-Periodic_Steady_State-Analysis"
+name "subsec:.PSS:-Periodic_Steady_State-Analysis"
 
 \end_inset
 
@@ -69764,7 +69834,7 @@ uic
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.MEAS"
+name "subsec:.MEAS"
 
 \end_inset
 
@@ -69792,7 +69862,7 @@ meas
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Meas*:-Mesurements-on"
+reference "subsec:Meas*:-Mesurements-on"
 
 \end_inset
 
@@ -69998,7 +70068,7 @@ meas
  command, see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Meas*:-Mesurements-on"
+reference "subsec:Meas*:-Mesurements-on"
 
 \end_inset
 
@@ -71111,7 +71181,7 @@ will evaluate the given expression fval + 7 and return the value 12.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -71202,7 +71272,7 @@ par(
  option (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:par('expression'):-Algebraic-expressions"
+reference "subsec:par('expression'):-Algebraic-expressions"
 
 \end_inset
 
@@ -71963,7 +72033,7 @@ The following commands
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.PRINT-Lines"
+reference "subsec:.PRINT-Lines"
 
 \end_inset
 
@@ -71974,7 +72044,7 @@ reference "sub:.PRINT-Lines"
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.PLOT-Lines"
+reference "subsec:.PLOT-Lines"
 
 \end_inset
 
@@ -71985,14 +72055,14 @@ reference "sub:.PLOT-Lines"
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.FOUR:-Fourier-Analysis"
+reference "subsec:.FOUR:-Fourier-Analysis"
 
 \end_inset
 
 ) are valid only if ngspice is started in batch mode (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Batch-mode"
+reference "subsec:Batch-mode"
 
 \end_inset
 
@@ -72052,7 +72122,7 @@ If you however add the command line option
  mode (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interactive-mode-with"
+reference "subsec:Interactive-mode-with"
 
 \end_inset
 
@@ -72066,7 +72136,7 @@ reference "sub:Interactive-mode-with"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.SAVE-Lines"
+name "subsec:.SAVE-Lines"
 
 \end_inset
 
@@ -72268,7 +72338,7 @@ reference "sec:Commands"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.PRINT-Lines"
+name "subsec:.PRINT-Lines"
 
 \end_inset
 
@@ -72607,7 +72677,7 @@ par
  option (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:par('expression'):-Algebraic-expressions"
+reference "subsec:par('expression'):-Algebraic-expressions"
 
 \end_inset
 
@@ -72623,7 +72693,7 @@ reference "sub:par('expression'):-Algebraic-expressions"
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.width"
+reference "subsec:.width"
 
 \end_inset
 
@@ -72633,7 +72703,7 @@ reference "sub:.width"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.PLOT-Lines"
+name "subsec:.PLOT-Lines"
 
 \end_inset
 
@@ -72803,7 +72873,7 @@ par(
  option (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:par('expression'):-Algebraic-expressions"
+reference "subsec:par('expression'):-Algebraic-expressions"
 
 \end_inset
 
@@ -72817,7 +72887,7 @@ reference "sub:par('expression'):-Algebraic-expressions"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.FOUR:-Fourier-Analysis"
+name "subsec:.FOUR:-Fourier-Analysis"
 
 \end_inset
 
@@ -72937,7 +73007,7 @@ par(
  option (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:par('expression'):-Algebraic-expressions"
+reference "subsec:par('expression'):-Algebraic-expressions"
 
 \end_inset
 
@@ -73023,7 +73093,7 @@ Same as
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.SAVE-Lines"
+reference "subsec:.SAVE-Lines"
 
 \end_inset
 
@@ -73033,7 +73103,7 @@ reference "sub:.SAVE-Lines"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:par('expression'):-Algebraic-expressions"
+name "subsec:par('expression'):-Algebraic-expressions"
 
 \end_inset
 
@@ -73325,7 +73395,7 @@ par
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:.width"
+name "subsec:.width"
 
 \end_inset
 
@@ -73524,7 +73594,7 @@ savecurrents
  lines (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.SAVE-Lines"
+reference "subsec:.SAVE-Lines"
 
 \end_inset
 
@@ -73564,7 +73634,7 @@ reference "cha:Model-and-Device"
  I (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Circuit-elements-(device"
+reference "subsec:Circuit-elements-(device"
 
 \end_inset
 
@@ -74381,7 +74451,7 @@ Further arguments to ngspice are taken to be ngspice input files, which
  card (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.width"
+reference "subsec:.width"
 
 \end_inset
 
@@ -74408,7 +74478,7 @@ write
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Write:-Write-data"
+reference "subsec:Write:-Write-data"
 
 \end_inset
 
@@ -74431,7 +74501,7 @@ Starting options
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Batch-mode"
+name "subsec:Batch-mode"
 
 \end_inset
 
@@ -74483,7 +74553,7 @@ reference "chap:Analyses-and-Output"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Interactive-mode"
+name "subsec:Interactive-mode"
 
 \end_inset
 
@@ -74598,7 +74668,7 @@ reference "sec:Commands"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Interactive-mode-with"
+name "subsec:Interactive-mode-with"
 
 \end_inset
 
@@ -74918,7 +74988,7 @@ before
  circuit parsing, you may use the prefix pre_ (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Pre_<command>-execute-commands"
+reference "subsec:Pre_<command>-execute-commands"
 
 \end_inset
 
@@ -75709,7 +75779,7 @@ save <nodes>
  You may alos choose option INTERP (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Transient-Analysis-Options"
+reference "subsec:Transient-Analysis-Options"
 
 \end_inset
 
@@ -75818,7 +75888,7 @@ set xtrtol=2
  using the set command 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Set:-Set-the"
+reference "subsec:Set:-Set-the"
 
 \end_inset
 
@@ -76453,7 +76523,7 @@ If you run a circuit, please keep in mind to select BSIM3 (levels 8, 49)
  version 3.3.0 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM3-model"
+reference "subsec:BSIM3-model"
 
 \end_inset
 
@@ -76461,14 +76531,14 @@ reference "sub:BSIM3-model"
  14, 54) version 4.6.5 or 4.8 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM4-model"
+reference "subsec:BSIM4-model"
 
 \end_inset
 
 ), or B4SOI (levels 10, 58) version 4.3.1 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIMSOI-models"
+reference "subsec:BSIMSOI-models"
 
 \end_inset
 
@@ -76583,7 +76653,7 @@ Under MS Windows you will need to compile ngspice as a console application
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:ngspice-mingw-or"
+reference "subsec:ngspice-mingw-or"
 
 \end_inset
 
@@ -77176,7 +77246,7 @@ target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Compatibility-mode"
+name "subsec:Compatibility-mode"
 
 \end_inset
 
@@ -77280,7 +77350,7 @@ see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:LAPLACE"
+reference "subsec:LAPLACE"
 
 \end_inset
 
@@ -77308,7 +77378,7 @@ may become
 \end_layout
 
 \begin_layout LyX-Code
-a1 11 (2 3) sw
+a1 %v(11) %gd(2 3) sw
 \end_layout
 
 \begin_layout LyX-Code
@@ -77359,7 +77429,7 @@ should be replaced by
 Alternatively, the compatibility mode (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Compatibility-mode"
+reference "subsec:Compatibility-mode"
 
 \end_inset
 
@@ -77383,7 +77453,7 @@ Repeated analysis in ngspice if offered by a short script inside of a
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Parameter-sweep"
+reference "subsec:Parameter-sweep"
 
 \end_inset
 
@@ -77589,7 +77659,7 @@ from within your compilation and development shell.
  This feature is momentarily used only to check for the BSIM3 model (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM3-model"
+reference "subsec:BSIM3-model"
 
 \end_inset
 
@@ -77612,14 +77682,14 @@ ngspice/tests
 Today's very complex device models (BSIM4 (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM4-model"
+reference "subsec:BSIM4-model"
 
 \end_inset
 
 ), HiSIM (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:HiSIM-models-of"
+reference "subsec:HiSIM-models-of"
 
 \end_inset
 
@@ -77660,7 +77730,7 @@ tee
  Be aware that under MS Windows you will need the console binary (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:ngspice-mingw-or"
+reference "subsec:ngspice-mingw-or"
 
 \end_inset
 
@@ -77742,7 +77812,7 @@ reference "chap:Analyses-and-Output"
  and 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Batch-mode"
+reference "subsec:Batch-mode"
 
 \end_inset
 
@@ -77804,14 +77874,14 @@ Finally, and most useful, is it to add a script to the input file, in addition
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interactive-mode-with"
+reference "subsec:Interactive-mode-with"
 
 \end_inset
 
 , and 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Parameter-sweep"
+reference "subsec:Parameter-sweep"
 
 \end_inset
 
@@ -77890,7 +77960,7 @@ let bar = 4 * 5; let zoo = bar * 4
 \family typewriter
 $&
 \family default
- construct is available -- it queries a variable in the numerical 
+ construct is available – it queries a variable in the numerical 
 \family typewriter
 let
 \family default
@@ -77942,7 +78012,7 @@ load
  command 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Load:-Load-rawfile"
+reference "subsec:Load:-Load-rawfile"
 
 \end_inset
 
@@ -77954,7 +78024,7 @@ let
  command 8
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Let:-Assign-a"
+reference "subsec:Let:-Assign-a"
 
 \end_inset
 
@@ -78233,7 +78303,7 @@ define
  command (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Define:-Define-a"
+reference "subsec:Define:-Define-a"
 
 \end_inset
 
@@ -79097,7 +79167,7 @@ fft(vector)
 fast fourier transform (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:fft:-fast-Fourier"
+reference "subsec:fft:-fast-Fourier"
 
 \end_inset
 
@@ -79124,7 +79194,7 @@ ifft(vector)
 inverse fast fourier transform (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:fft:-fast-Fourier"
+reference "subsec:fft:-fast-Fourier"
 
 \end_inset
 
@@ -80108,7 +80178,7 @@ reference "sec:Commands"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Output-redirection"
+reference "subsec:Output-redirection"
 
 \end_inset
 
@@ -80138,7 +80208,7 @@ reference "sub:Output-redirection"
  (Linux, MSYS etc.), see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Shell:-Call-the"
+reference "subsec:Shell:-Call-the"
 
 \end_inset
 
@@ -80251,7 +80321,7 @@ reference "sec:Commands"
  section to the circuit input file (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interactive-mode-with"
+reference "subsec:Interactive-mode-with"
 
 \end_inset
 
@@ -80368,7 +80438,7 @@ Commands marked with a * are only available in ngspice, not in ngnutmeg.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Ac*:-Perform-an"
+name "subsec:Ac*:-Perform-an"
 
 \end_inset
 
@@ -80418,7 +80488,7 @@ Do an small signal ac analysis (see also Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.AC:-Small-Signal-AC"
+reference "subsec:.AC:-Small-Signal-AC"
 
 \end_inset
 
@@ -80633,7 +80703,7 @@ In addition to the plot examples given above you may use the variants of
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.PRINT-Lines"
+reference "subsec:.PRINT-Lines"
 
 \end_inset
 
@@ -80646,7 +80716,7 @@ vdb(2)
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:AC-Solution-Options"
+reference "subsec:AC-Solution-Options"
 
 \end_inset
 
@@ -80707,7 +80777,7 @@ History
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Alter*:-Change-a"
+name "subsec:Alter*:-Change-a"
 
 \end_inset
 
@@ -80921,14 +80991,14 @@ alter
  may have vectors (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Vectors"
+reference "subsec:Vectors"
 
 \end_inset
 
 ) or variables (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Variables"
+reference "subsec:Variables"
 
 \end_inset
 
@@ -80965,7 +81035,7 @@ let newfreq = 10k
 
 \begin_layout Plain Layout
 
-alter  @vg[sin] [ -1 1.5 $&newfreq ]  ; vector
+alter  @vg[sin] [ -1 1.5 $&newfreq ]  $ vector
 \end_layout
 
 \begin_layout Plain Layout
@@ -80975,7 +81045,7 @@ set newperiod = 150u
 
 \begin_layout Plain Layout
 
-alter @Vi[pwl] = [ 0 1.2 $newperiod 0 ] ; variable
+alter @Vi[pwl] = [ 0 1.2 $newperiod 0 ] $ variable
 \end_layout
 
 \end_inset
@@ -81047,7 +81117,7 @@ alter @m.xm1.msub1[w] = 20u
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Altermod*:-Change-a"
+name "subsec:Altermod*:-Change-a"
 
 \end_inset
 
@@ -81211,7 +81281,7 @@ modn
  As usual the 'reset' command (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Reset*:-Reset-an"
+reference "subsec:Reset*:-Reset-an"
 
 \end_inset
 
@@ -81449,7 +81519,7 @@ mc_source
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Mc_source:-Re-load-a"
+reference "subsec:Mc_source:-Re-load-a"
 
 \end_inset
 
@@ -81459,7 +81529,7 @@ reference "sub:Mc_source:-Re-load-a"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Asciiplot:-Plot-values"
+name "subsec:Asciiplot:-Plot-values"
 
 \end_inset
 
@@ -81715,7 +81785,7 @@ Change the current working directory to directory, or to the user's home
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Cdump:-Dump-the"
+name "subsec:Cdump:-Dump-the"
 
 \end_inset
 
@@ -81914,7 +81984,7 @@ cdump
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Circbyline*:-Enter-a"
+name "subsec:Circbyline*:-Enter-a"
 
 \end_inset
 
@@ -82050,7 +82120,7 @@ plot i(v1)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Codemodel:-Load-an"
+name "subsec:Codemodel:-Load-an"
 
 \end_inset
 
@@ -82102,7 +82172,7 @@ Load a XSPICE code model shared library file (e.g.
 analog.cm
 \family default
  ...).
- Only available if ngspice is compiled with the XSPICE option (--enable-xspice)
+ Only available if ngspice is compiled with the XSPICE option (–enable-xspice)
  or with the Windows executable distributed since ngspice21.
  This command has to be called from 
 \family sans
@@ -82133,7 +82203,7 @@ reference "sec:User-defined-configuration"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Compose:-Compose-a"
+name "subsec:Compose:-Compose-a"
 
 \end_inset
 
@@ -82566,7 +82636,7 @@ Do a dc transfer curve analysis.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.DC:-DC-Transfer"
+reference "subsec:.DC:-DC-Transfer"
 
 \end_inset
 
@@ -82574,7 +82644,7 @@ reference "sub:.DC:-DC-Transfer"
  Several options may be set (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:DC-Solution-Options"
+reference "subsec:DC-Solution-Options"
 
 \end_inset
 
@@ -82584,7 +82654,7 @@ reference "sub:DC-Solution-Options"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Define:-Define-a"
+name "subsec:Define:-Define-a"
 
 \end_inset
 
@@ -82796,7 +82866,7 @@ plot moscap vs v(cc)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Delete*:-Remove-a"
+name "subsec:Delete*:-Remove-a"
 
 \end_inset
 
@@ -83128,7 +83198,7 @@ diff_vntol
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Display:-List-known"
+name "subsec:Display:-List-known"
 
 \end_inset
 
@@ -83211,7 +83281,7 @@ setscale
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Setscale:-Set-the"
+reference "subsec:Setscale:-Set-the"
 
 \end_inset
 
@@ -83221,7 +83291,7 @@ reference "sub:Setscale:-Set-the"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Echo:-Print-text"
+name "subsec:Echo:-Print-text"
 
 \end_inset
 
@@ -83402,7 +83472,7 @@ spinit
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Edisplay*"
+name "subsec:Edisplay*"
 
 \end_inset
 
@@ -83461,7 +83531,7 @@ eprvcd
 , and 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Running-example-C3"
+reference "subsec:Running-example-C3"
 
 \end_inset
 
@@ -83472,7 +83542,7 @@ reference "sub:Running-example-C3"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Eprint*:-Print-an"
+name "subsec:Eprint*:-Print-an"
 
 \end_inset
 
@@ -83509,7 +83579,7 @@ eprint node [node]
 
 \begin_layout Plain Layout
 
-eprint node [node] > nodeout.txt ; output redirected
+eprint node [node] > nodeout.txt $ output redirected
 \end_layout
 
 \end_inset
@@ -83537,7 +83607,7 @@ eprvcd
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Running-example-C3"
+reference "subsec:Running-example-C3"
 
 \end_inset
 
@@ -83548,7 +83618,7 @@ reference "sub:Running-example-C3"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Edisplay*-1"
+name "subsec:Edisplay*-1"
 
 \end_inset
 
@@ -83616,7 +83686,7 @@ eprvcd
 , and 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Running-example-C3"
+reference "subsec:Running-example-C3"
 
 \end_inset
 
@@ -83627,7 +83697,7 @@ reference "sub:Running-example-C3"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:fft:-fast-Fourier"
+name "subsec:fft:-fast-Fourier"
 
 \end_inset
 
@@ -83686,7 +83756,7 @@ spec
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Spec:-Create-a"
+reference "subsec:Spec:-Create-a"
 
 \end_inset
 
@@ -84054,7 +84124,7 @@ Fourier
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Tran*:-Perform-a"
+reference "subsec:Tran*:-Perform-a"
 
 \end_inset
 
@@ -84080,7 +84150,7 @@ reference "sec:Variables"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.FOUR:-Fourier-Analysis"
+reference "subsec:.FOUR:-Fourier-Analysis"
 
 \end_inset
 
@@ -84170,12 +84240,12 @@ tran 1n 1m
 
 \begin_layout Plain Layout
 
-fourier 3.34e6 v(2) v(3) ; first call
+fourier 3.34e6 v(2) v(3) $ first call
 \end_layout
 
 \begin_layout Plain Layout
 
-fourier 100e6 v(2) v(3)  ; second call
+fourier 100e6 v(2) v(3)  $ second call
 \end_layout
 
 \begin_layout Plain Layout
@@ -84252,11 +84322,11 @@ plot
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Gnuplot:-Graphics-output"
+name "subsec:Gnuplot:-Graphics-output"
 
 \end_inset
 
-Gnuplot: Graphics output via Gnuplot
+: Graphics output via 
 \end_layout
 
 \begin_layout Standard
@@ -84284,7 +84354,7 @@ status open
 
 \begin_layout Plain Layout
 
-gnuplot file plotargs
+ file plotargs
 \end_layout
 
 \end_inset
@@ -84298,43 +84368,59 @@ gnuplot file plotargs
 \end_layout
 
 \begin_layout Standard
-Like plot, but using gnuplot for graphics output and further data manipulation.
+Like plot, but using  for graphics output and further data manipulation.
  ngspice creates a file called 
-\family typewriter
+\family sans
 file.plt
 \family default
- containing the gnuplot command sequence, a file called 
-\family typewriter
+ containing the command sequence, a file called 
+\family sans
 file.data
 \family default
- containing the data to be plotted, and a file called 
-\family typewriter
+ containing the data to be plotted, and a file called either 
+\family sans
 file.eps
 \family default
- containing a postscript hard-copy of the plot.
- On Linux gnuplot is called via xterm, which offers a gnuplot console to
- manipulate the data.
- On Windows a plot window is opened, the gnuplot command console window
- is available at a mouse click.
- Of course you have to have gnuplot installed properly on your system.
- This option is tested with Gnuplot 4.6 (as of Jan 2014).
-\end_layout
-
-\begin_layout Standard
-By setting the variable 
+ (Postscript, this is the default) or 
+\family sans
+file.png
+\family default
+ (the compressed binary 
+\family typewriter
+png
+\family default
+ format, when the variable 
 \family typewriter
 gnuplot_terminal
 \family default
- inside the control section to 
+ is set to 
 \family typewriter
-png,
+png
 \family default
- gnuplot will generate a file 
+).
+ It is possible to suppress the latter hardcopy file by using a file name
+ that starts with '
+\family sans
+np_
+\family default
+'.
+ On Linux 
+\family sans
+gnuplot
+\family default
+ is called via 
 \family typewriter
-file.png
+xterm
 \family default
- containing a compressed bitmap ready to including in text-processing programs
- like Word etc.
+, and offers a console to manipulate the data.
+ On Windows a plot window is opened and the  command console window is available
+ with a mouse click.
+ Of course you have to have 
+\family sans
+gnuplot
+\family default
+  installed on your system.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -84390,7 +84476,11 @@ file
 \family typewriter
 plot
 \family default
-(5) format is available by setting the hcopydevtype variable to 
+(5) format is available by setting the 
+\family typewriter
+hcopydevtype
+\family default
+ variable to 
 \family typewriter
 \series bold
 plot5
@@ -84400,7 +84490,15 @@ plot5
 \family typewriter
 plot
 \family default
-(1) program or lpr with the -g flag.
+(1) program or 
+\family typewriter
+lpr
+\family default
+ with the 
+\family typewriter
+-g
+\family default
+ flag.
  See also Chapt.
  
 \begin_inset CommandInset ref
@@ -86105,7 +86203,7 @@ Report on the asynchronous ngspice jobs currently running.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Let:-Assign-a"
+name "subsec:Let:-Assign-a"
 
 \end_inset
 
@@ -86188,7 +86286,7 @@ setplot
  
 \begin_inset CommandInset ref
 LatexCommand eqref
-reference "sub:Setplot:-Switch-the"
+reference "subsec:Setplot:-Switch-the"
 
 \end_inset
 
@@ -86279,7 +86377,7 @@ unlet
  
 \begin_inset CommandInset ref
 LatexCommand eqref
-reference "sub:Unlet:-Delete-the"
+reference "subsec:Unlet:-Delete-the"
 
 \end_inset
 
@@ -86290,7 +86388,7 @@ compose
  
 \begin_inset CommandInset ref
 LatexCommand eqref
-reference "sub:Compose:-Compose-a"
+reference "subsec:Compose:-Compose-a"
 
 \end_inset
 
@@ -86300,7 +86398,7 @@ reference "sub:Compose:-Compose-a"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Linearize*:-Interpolate-to"
+name "subsec:Linearize*:-Interpolate-to"
 
 \end_inset
 
@@ -86457,7 +86555,7 @@ reset
  This command is needed for example if you want to do a fft analysis (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:fft:-fast-Fourier"
+reference "subsec:fft:-fast-Fourier"
 
 \end_inset
 
@@ -86470,7 +86568,7 @@ tstep
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.TRAN:-Transient-Analysis"
+reference "subsec:.TRAN:-Transient-Analysis"
 
 \end_inset
 
@@ -86485,7 +86583,7 @@ linearize
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Listing*:-Print-a"
+name "subsec:Listing*:-Print-a"
 
 \end_inset
 
@@ -86564,7 +86662,7 @@ param
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Load:-Load-rawfile"
+name "subsec:Load:-Load-rawfile"
 
 \end_inset
 
@@ -86618,7 +86716,7 @@ Loads either binary or ascii format rawfile data from the files named.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Mc_source:-Re-load-a"
+name "subsec:Mc_source:-Re-load-a"
 
 \end_inset
 
@@ -86678,7 +86776,7 @@ aunif
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -86688,7 +86786,7 @@ reference "sub:Syntax-of-expressions"
  the tran (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Tran*:-Perform-a"
+reference "subsec:Tran*:-Perform-a"
 
 \end_inset
 
@@ -86701,7 +86799,7 @@ source
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Source:-Read-a"
+reference "subsec:Source:-Read-a"
 
 \end_inset
 
@@ -86720,7 +86818,7 @@ reference "sub:Source:-Read-a"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Meas*:-Mesurements-on"
+name "subsec:Meas*:-Mesurements-on"
 
 \end_inset
 
@@ -86789,7 +86887,7 @@ MEAS {DC|AC|TRAN|SP} result TRIG trig_variable VAL=val <TD=td>
 Most of the input forms found in 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.MEAS"
+reference "subsec:.MEAS"
 
 \end_inset
 
@@ -86834,7 +86932,7 @@ result
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.MEAS"
+reference "subsec:.MEAS"
 
 \end_inset
 
@@ -86859,7 +86957,7 @@ autostop
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Transient-Analysis-Options"
+reference "subsec:Transient-Analysis-Options"
 
 \end_inset
 
@@ -86880,7 +86978,7 @@ par(
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:par('expression'):-Algebraic-expressions"
+reference "subsec:par('expression'):-Algebraic-expressions"
 
 \end_inset
 
@@ -87194,7 +87292,7 @@ See the
  analysis (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.NOISE:-Noise-Analysis"
+reference "subsec:.NOISE:-Noise-Analysis"
 
 \end_inset
 
@@ -87360,7 +87458,7 @@ Do an operating point analysis.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.OP:-Operating-Point"
+reference "subsec:.OP:-Operating-Point"
 
 \end_inset
 
@@ -87370,7 +87468,7 @@ reference "sub:.OP:-Operating-Point"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Option*:"
+name "subsec:Option*:"
 
 \end_inset
 
@@ -87618,7 +87716,7 @@ plot tran1.v(out25) tran1.v(out50) v(out25)  v(out50)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Plot:-Plot-values"
+name "subsec:Plot:-Plot-values"
 
 \end_inset
 
@@ -87877,7 +87975,7 @@ plot all
  vector (see commands display (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Display:-List-known"
+reference "subsec:Display:-List-known"
 
 \end_inset
 
@@ -87888,7 +87986,7 @@ setscale
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Setscale:-Set-the"
+reference "subsec:Setscale:-Set-the"
 
 \end_inset
 
@@ -87938,7 +88036,7 @@ Plotting of complex vectors, as may occur after an ac simulation, requires
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Ac*:-Perform-an"
+reference "subsec:Ac*:-Perform-an"
 
 \end_inset
 
@@ -87948,7 +88046,7 @@ reference "sub:Ac*:-Perform-an"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Pre_<command>-execute-commands"
+name "subsec:Pre_<command>-execute-commands"
 
 \end_inset
 
@@ -88107,7 +88205,7 @@ pre_<command>
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interactive-mode-with"
+reference "subsec:Interactive-mode-with"
 
 \end_inset
 
@@ -88127,7 +88225,7 @@ source
  command (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Source:-Read-a"
+reference "subsec:Source:-Read-a"
 
 \end_inset
 
@@ -88137,7 +88235,7 @@ reference "sub:Source:-Read-a"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Print:-Print-values"
+name "subsec:Print:-Print-values"
 
 \end_inset
 
@@ -88223,7 +88321,7 @@ asciiplot
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Asciiplot:-Plot-values"
+reference "subsec:Asciiplot:-Plot-values"
 
 \end_inset
 
@@ -88505,7 +88603,7 @@ setcirc
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Setcirc*:-Change-the"
+reference "subsec:Setcirc*:-Change-the"
 
 \end_inset
 
@@ -88517,7 +88615,7 @@ source
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Source:-Read-a"
+reference "subsec:Source:-Read-a"
 
 \end_inset
 
@@ -88529,7 +88627,7 @@ reference "sub:Source:-Read-a"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Reset*:-Reset-an"
+name "subsec:Reset*:-Reset-an"
 
 \end_inset
 
@@ -88755,7 +88853,7 @@ let newt = newvec[2][4]
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Resume*:-Continue-a"
+name "subsec:Resume*:-Continue-a"
 
 \end_inset
 
@@ -89136,7 +89234,7 @@ everything All of the above.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Save*:-Save-a"
+name "subsec:Save*:-Save-a"
 
 \end_inset
 
@@ -89218,7 +89316,7 @@ reference "sec:Accessing-internal-device"
  command (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.SAVE-Lines"
+reference "subsec:.SAVE-Lines"
 
 \end_inset
 
@@ -89260,7 +89358,7 @@ save
  the rawfile written by the write (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Write:-Write-data"
+reference "subsec:Write:-Write-data"
 
 \end_inset
 
@@ -89274,7 +89372,7 @@ trace
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Trace*:-Trace-nodes"
+reference "subsec:Trace*:-Trace-nodes"
 
 \end_inset
 
@@ -89285,7 +89383,7 @@ plot
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Plot:-Plot-values"
+reference "subsec:Plot:-Plot-values"
 
 \end_inset
 
@@ -89501,7 +89599,7 @@ listing expand (
 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Listing*:-Print-a"
+reference "subsec:Listing*:-Print-a"
 
 \end_inset
 
@@ -89516,7 +89614,7 @@ display
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Display:-List-known"
+reference "subsec:Display:-List-known"
 
 \end_inset
 
@@ -89545,7 +89643,7 @@ status
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Status*:-Display-breakpoint"
+reference "subsec:Status*:-Display-breakpoint"
 
 \end_inset
 
@@ -89556,7 +89654,7 @@ delete number
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Delete*:-Remove-a"
+reference "subsec:Delete*:-Remove-a"
 
 \end_inset
 
@@ -89640,7 +89738,7 @@ i(vtest)
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Set:-Set-the"
+name "subsec:Set:-Set-the"
 
 \end_inset
 
@@ -89755,7 +89853,7 @@ setcf
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Setcf:-Set-the"
+reference "subsec:Setcf:-Set-the"
 
 \end_inset
 
@@ -89765,7 +89863,7 @@ reference "sub:Setcf:-Set-the"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Setcf:-Set-the"
+name "subsec:Setcf:-Set-the"
 
 \end_inset
 
@@ -89922,7 +90020,7 @@ set
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Setcirc*:-Change-the"
+name "subsec:Setcirc*:-Change-the"
 
 \end_inset
 
@@ -89973,7 +90071,7 @@ The current circuit is the one that is used for the simulation commands
  When a circuit is loaded with the source command (see below, 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Source:-Read-a"
+reference "subsec:Source:-Read-a"
 
 \end_inset
 
@@ -89993,7 +90091,7 @@ Setcirc
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Setplot:-Switch-the"
+name "subsec:Setplot:-Switch-the"
 
 \end_inset
 
@@ -90083,7 +90181,7 @@ plot
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Setscale:-Set-the"
+name "subsec:Setscale:-Set-the"
 
 \end_inset
 
@@ -90787,7 +90885,7 @@ dB
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Shell:-Call-the"
+name "subsec:Shell:-Call-the"
 
 \end_inset
 
@@ -90903,7 +91001,7 @@ argv
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Show*:-List-device"
+name "subsec:Show*:-List-device"
 
 \end_inset
 
@@ -91085,7 +91183,7 @@ m.xbuf22.m4b
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Snload*:-List-model"
+name "subsec:Snload*:-List-model"
 
 \end_inset
 
@@ -91142,7 +91240,7 @@ snsave
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Snsave*:-List-model"
+reference "subsec:Snsave*:-List-model"
 
 \end_inset
 
@@ -91159,7 +91257,7 @@ resume
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Resume*:-Continue-a"
+reference "subsec:Resume*:-Continue-a"
 
 \end_inset
 
@@ -91294,7 +91392,7 @@ Due to a bug we currently need the term 'script' in the title line (first
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Snsave*:-List-model"
+name "subsec:Snsave*:-List-model"
 
 \end_inset
 
@@ -91348,14 +91446,14 @@ stop
  breakpoint (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Stop*:-Set-a"
+reference "subsec:Stop*:-Set-a"
 
 \end_inset
 
 ), you may resume simulation immediately (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Resume*:-Continue-a"
+reference "subsec:Resume*:-Continue-a"
 
 \end_inset
 
@@ -91366,7 +91464,7 @@ snsave
  for resuming simulation later (using snload (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Snload*:-List-model"
+reference "subsec:Snload*:-List-model"
 
 \end_inset
 
@@ -91563,7 +91661,7 @@ snload
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Source:-Read-a"
+name "subsec:Source:-Read-a"
 
 \end_inset
 
@@ -91720,9 +91818,9 @@ reference "sec:Environmental-variables"
 
 .
  This sequence may be overriden by setting the internal 
-\series bold
+\family typewriter
 sourcepath
-\series default
+\family default
  variable (see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91740,7 +91838,7 @@ source infile
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Spec:-Create-a"
+name "subsec:Spec:-Create-a"
 
 \end_inset
 
@@ -91904,7 +92002,7 @@ specwindoworder
  For a list of window functions see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:fft:-fast-Fourier"
+reference "subsec:fft:-fast-Fourier"
 
 \end_inset
 
@@ -91914,7 +92012,7 @@ reference "sub:fft:-fast-Fourier"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Status*:-Display-breakpoint"
+name "subsec:Status*:-Display-breakpoint"
 
 \end_inset
 
@@ -92013,7 +92111,7 @@ Iterate number times, or once, and then stop.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Stop*:-Set-a"
+name "subsec:Stop*:-Set-a"
 
 \end_inset
 
@@ -92786,7 +92884,7 @@ vs#input_impedance = 2.000000e+002
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Trace*:-Trace-nodes"
+name "subsec:Trace*:-Trace-nodes"
 
 \end_inset
 
@@ -92842,7 +92940,7 @@ delete
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Delete*:-Remove-a"
+reference "subsec:Delete*:-Remove-a"
 
 \end_inset
 
@@ -92852,7 +92950,7 @@ reference "sub:Delete*:-Remove-a"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Tran*:-Perform-a"
+name "subsec:Tran*:-Perform-a"
 
 \end_inset
 
@@ -92903,7 +93001,7 @@ Perform a transient analysis.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.TRAN:-Transient-Analysis"
+reference "subsec:.TRAN:-Transient-Analysis"
 
 \end_inset
 
@@ -92923,7 +93021,7 @@ resume
  command (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Resume*:-Continue-a"
+reference "subsec:Resume*:-Continue-a"
 
 \end_inset
 
@@ -92931,7 +93029,7 @@ reference "sub:Resume*:-Continue-a"
  Several options may be set to control the simulation (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Transient-Analysis-Options"
+reference "subsec:Transient-Analysis-Options"
 
 \end_inset
 
@@ -93149,7 +93247,7 @@ Definitions for the named user-defined functions are deleted.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Unlet:-Delete-the"
+name "subsec:Unlet:-Delete-the"
 
 \end_inset
 
@@ -93204,7 +93302,7 @@ let
  
 \begin_inset CommandInset ref
 LatexCommand eqref
-reference "sub:Let:-Assign-a"
+reference "subsec:Let:-Assign-a"
 
 \end_inset
 
@@ -93580,7 +93678,7 @@ where
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Wrdata:-Write-data"
+name "subsec:Wrdata:-Write-data"
 
 \end_inset
 
@@ -93780,7 +93878,7 @@ appendwrite
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Write:-Write-data"
+name "subsec:Write:-Write-data"
 
 \end_inset
 
@@ -93877,7 +93975,7 @@ appendwrite
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Wrs2p:-Write-scattering"
+name "subsec:Wrs2p:-Write-scattering"
 
 \end_inset
 
@@ -94797,7 +94895,7 @@ cdump
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Cdump:-Dump-the"
+reference "subsec:Cdump:-Dump-the"
 
 \end_inset
 
@@ -94823,7 +94921,7 @@ set
  command (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Set:-Set-the"
+reference "subsec:Set:-Set-the"
 
 \end_inset
 
@@ -94967,7 +95065,7 @@ device The name (
  To do plotting on another monitor you probably have to set both the device
  and term variables.
  (If device is set to the name of a file, nutmeg dumps the graphics control
- codes into this file -- this is useful for saving plots.)
+ codes into this file – this is useful for saving plots.)
 \end_layout
 
 \begin_layout Description
@@ -95396,7 +95494,7 @@ notrnoise Switch off the transient noise sources (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Transient-noise-source"
+reference "subsec:Transient-noise-source"
 
 \end_inset
 
@@ -95683,7 +95781,7 @@ spec
 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Spec:-Create-a"
+reference "subsec:Spec:-Create-a"
 
 \end_inset
 
@@ -95697,7 +95795,7 @@ fft
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:fft:-fast-Fourier"
+reference "subsec:fft:-fast-Fourier"
 
 \end_inset
 
@@ -95855,7 +95953,7 @@ asciiplot
  (see also 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.width"
+reference "subsec:.width"
 
 \end_inset
 
@@ -95978,7 +96076,7 @@ The input file may contain only the
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Variables"
+name "subsec:Variables"
 
 \end_inset
 
@@ -96093,7 +96191,7 @@ foo
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Vectors"
+name "subsec:Vectors"
 
 \end_inset
 
@@ -96112,7 +96210,7 @@ load
  command 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Load:-Load-rawfile"
+reference "subsec:Load:-Load-rawfile"
 
 \end_inset
 
@@ -96123,7 +96221,7 @@ let
  command 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Let:-Assign-a"
+reference "subsec:Let:-Assign-a"
 
 \end_inset
 
@@ -97059,7 +97157,7 @@ spec
  command (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Spec:-Create-a"
+reference "subsec:Spec:-Create-a"
 
 \end_inset
 
@@ -97070,7 +97168,7 @@ fft
  command (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:fft:-fast-Fourier"
+reference "subsec:fft:-fast-Fourier"
 
 \end_inset
 
@@ -97433,7 +97531,7 @@ status open
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Parameter-sweep"
+name "subsec:Parameter-sweep"
 
 \end_inset
 
@@ -97452,7 +97550,7 @@ alter
  command (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Alter*:-Change-a"
+reference "subsec:Alter*:-Change-a"
 
 \end_inset
 
@@ -97602,7 +97700,7 @@ end
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Output-redirection"
+name "subsec:Output-redirection"
 
 \end_inset
 
@@ -97617,7 +97715,7 @@ print
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Print:-Print-values"
+reference "subsec:Print:-Print-values"
 
 \end_inset
 
@@ -97628,7 +97726,7 @@ echo
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Echo:-Print-text"
+reference "subsec:Echo:-Print-text"
 
 \end_inset
 
@@ -97917,7 +98015,7 @@ wrs2p
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Wrs2p:-Write-scattering"
+reference "subsec:Wrs2p:-Write-scattering"
 
 \end_inset
 
@@ -98397,7 +98495,7 @@ Rbase
 Now edit the ac commands (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Ac*:-Perform-an"
+reference "subsec:Ac*:-Perform-an"
 
 \end_inset
 
@@ -98582,7 +98680,7 @@ MS Windows Graphical User Interface
 
 \begin_layout Standard
 If compiled properly (e.g.
- using the --with-wingui flag for 
+ using the –with-wingui flag for 
 \family sans
 ./configure
 \family default
@@ -98940,14 +99038,14 @@ MS Windows Console
 \end_layout
 
 \begin_layout Standard
-If the --with-wingui flag for 
+If the –with-wingui flag for 
 \family sans
 ./configure
 \family default
  under MINGW is omitted (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:ngspice-mingw-or"
+reference "subsec:ngspice-mingw-or"
 
 \end_inset
 
@@ -98964,7 +99062,7 @@ plot
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Plot:-Plot-values"
+reference "subsec:Plot:-Plot-values"
 
 \end_inset
 
@@ -98990,10 +99088,10 @@ This feature is used in the new CMC model test suite (to be described elsewhere)
 \end_layout
 
 \begin_layout Standard
-You still may generate graphics output plots or prints by gnuplot (
+You still may generate graphics output plots or prints by  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Gnuplot:-Graphics-output"
+reference "subsec:Gnuplot:-Graphics-output"
 
 \end_inset
 
@@ -99033,12 +99131,12 @@ plot
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Plot:-Plot-values"
+reference "subsec:Plot:-Plot-values"
 
 \end_inset
 
 ) command.
- If ngspice is compiled with the --without-x flag for 
+ If ngspice is compiled with the –without-x flag for 
 \family sans
 ./configure
 \family default
@@ -99401,11 +99499,11 @@ name "sec:Gnuplot"
 
 \end_inset
 
-Gnuplot
+
 \end_layout
 
 \begin_layout Standard
-Install Gnuplot (on Linux available from the distribution, on Windows available
+Install  (on Linux available from the distribution, on Windows available
  
 \begin_inset CommandInset href
 LatexCommand href
@@ -99418,13 +99516,13 @@ target "http://www.tatsuromatsuoka.com/gnuplot/Eng/winbin/"
  On Windows expand the zip file to a directory of your choice, add the path
  
 \family sans
-<any directory>/gnuplot/bin
+<any directory>//bin
 \family default
  to the PATH variable, and go...
- The command to invoke Gnuplot (
+ The command to invoke  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Gnuplot:-Graphics-output"
+reference "subsec:Gnuplot:-Graphics-output"
 
 \end_inset
 
@@ -99711,7 +99809,7 @@ Currently (as of ngspice-26 being the actual release), you will have to
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Install-from-Git"
+reference "subsec:Install-from-Git"
 
 \end_inset
 
@@ -99740,7 +99838,7 @@ reference "sec:Ngspice-Installation-under"
 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:How-to-make"
+reference "subsec:How-to-make"
 
 \end_inset
 
@@ -99786,7 +99884,7 @@ Compilation is similar to what has been described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:make-ngspice-with"
+reference "subsec:make-ngspice-with"
 
 \end_inset
 
@@ -99835,7 +99933,7 @@ Basically there are two methods (as with all
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Linking-during-creating"
+name "subsec:Linking-during-creating"
 
 \end_inset
 
@@ -99871,7 +99969,7 @@ ngspice.lib
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Linking-at-runtime"
+name "subsec:Linking-at-runtime"
 
 \end_inset
 
@@ -99920,7 +100018,7 @@ sharedspice.h
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:structs-and-types"
+name "subsec:structs-and-types"
 
 \end_inset
 
@@ -99931,7 +100029,7 @@ structs and types defined for transporting data
 pvector_info is returned by the exported function ngGet_Vec_Info (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:pvector_info-ngGet_Vec_Info(char"
+reference "subsec:pvector_info-ngGet_Vec_Info(char"
 
 \end_inset
 
@@ -100018,7 +100116,7 @@ The next two structures are used by the callback function SendInitData (see
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:typedef-int-(SendInitData)(pveci"
+reference "subsec:typedef-int-(SendInitData)(pveci"
 
 \end_inset
 
@@ -100241,7 +100339,7 @@ The next two structures are used by the callback function SendData (see
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:typedef-int-(SendData)(pvecvalue"
+reference "subsec:typedef-int-(SendData)(pvecvalue"
 
 \end_inset
 
@@ -100411,7 +100509,7 @@ The functions listed in this chapter are the (only) symbols exported by
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:int-ngSpice_Init(SendChar*,-Send"
+name "subsec:int-ngSpice_Init(SendChar*,-Send"
 
 \end_inset
 
@@ -100428,7 +100526,7 @@ ngspice.dll
  Address pointers of several callback functions (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Callback-functions"
+reference "subsec:Callback-functions"
 
 \end_inset
 
@@ -100444,7 +100542,7 @@ reference "sub:Callback-functions"
 Pointers to callback functions (details see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Callback-functions"
+reference "subsec:Callback-functions"
 
 \end_inset
 
@@ -100499,7 +100597,7 @@ ngspice.dll
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Callback-functions"
+reference "subsec:Callback-functions"
 
 \end_inset
 
@@ -100556,7 +100654,7 @@ Checks if ngspice is running in its background thread (returning 'true').
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:pvector_info-ngGet_Vec_Info(char"
+name "subsec:pvector_info-ngGet_Vec_Info(char"
 
 \end_inset
 
@@ -100599,7 +100697,7 @@ ngspice.dll
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:char*-ngSpice_CurPlot(void)"
+name "subsec:char*-ngSpice_CurPlot(void)"
 
 \end_inset
 
@@ -100622,7 +100720,7 @@ reference "sec:Plots"
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:char**-ngSpice_AllPlots(void)"
+name "subsec:char**-ngSpice_AllPlots(void)"
 
 \end_inset
 
@@ -100637,7 +100735,7 @@ returns to the caller a pointer to an array of all plots (listed by their
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:char**-ngSpice_AllVecs(char*)"
+name "subsec:char**-ngSpice_AllVecs(char*)"
 
 \end_inset
 
@@ -100668,7 +100766,7 @@ reference "sec:ngspice-parallel"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Callback-functions"
+name "subsec:Callback-functions"
 
 \end_inset
 
@@ -100684,7 +100782,7 @@ Callback functions are a means to return data from ngspice to the caller.
  the ngSpice_Init(...) function (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:int-ngSpice_Init(SendChar*,-Send"
+reference "subsec:int-ngSpice_Init(SendChar*,-Send"
 
 \end_inset
 
@@ -100697,7 +100795,7 @@ reference "sub:int-ngSpice_Init(SendChar*,-Send"
 If ngspice is run in the background thread (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Running-the-simulation"
+reference "subsec:Running-the-simulation"
 
 \end_inset
 
@@ -100720,7 +100818,7 @@ reference "sec:ngspice-parallel"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Callback-functions-1"
+reference "subsec:Callback-functions-1"
 
 \end_inset
 
@@ -100730,7 +100828,7 @@ reference "sub:Callback-functions-1"
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:typedef-int-(SendChar)(char*,"
+name "subsec:typedef-int-(SendChar)(char*,"
 
 \end_inset
 
@@ -100818,7 +100916,7 @@ ngSpice_Init
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:int-ngSpice_Init(SendChar*,-Send"
+reference "subsec:int-ngSpice_Init(SendChar*,-Send"
 
 \end_inset
 
@@ -100868,7 +100966,7 @@ tran
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:typedef-int-(ControlledExit)(int"
+name "subsec:typedef-int-(ControlledExit)(int"
 
 \end_inset
 
@@ -100916,7 +101014,7 @@ asking for a reaction after controlled exit.
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:typedef-int-(SendData)(pvecvalue"
+name "subsec:typedef-int-(SendData)(pvecvalue"
 
 \end_inset
 
@@ -100956,7 +101054,7 @@ send back actual vector data.
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:typedef-int-(SendInitData)(pveci"
+name "subsec:typedef-int-(SendInitData)(pveci"
 
 \end_inset
 
@@ -100992,7 +101090,7 @@ send back initialization vector data.
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:typedef-int-(BGThreadRunning)(bo"
+name "subsec:typedef-int-(BGThreadRunning)(bo"
 
 \end_inset
 
@@ -101031,7 +101129,7 @@ General remarks on using the API
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Loading-a-netlist"
+name "subsec:Loading-a-netlist"
 
 \end_inset
 
@@ -101091,7 +101189,7 @@ ngspice.dll
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Running-the-simulation"
+reference "subsec:Running-the-simulation"
 
 \end_inset
 
@@ -101129,7 +101227,7 @@ source
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Source:-Read-a"
+reference "subsec:Source:-Read-a"
 
 \end_inset
 
@@ -101186,7 +101284,7 @@ circbyline
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Circbyline*:-Enter-a"
+reference "subsec:Circbyline*:-Enter-a"
 
 \end_inset
 
@@ -101363,7 +101461,7 @@ ngSpice_Circ(circarray);
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Running-the-simulation"
+name "subsec:Running-the-simulation"
 
 \end_inset
 
@@ -101456,7 +101554,7 @@ Basically you may send the commands 'run' or 'resume' (no prefix bg_), starting
 After simulation is finished (test with callback 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:typedef-int-(BGThreadRunning)(bo"
+reference "subsec:typedef-int-(BGThreadRunning)(bo"
 
 \end_inset
 
@@ -101480,7 +101578,7 @@ reference "sec:Commands"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Accessing-data"
+name "subsec:Accessing-data"
 
 \end_inset
 
@@ -101499,7 +101597,7 @@ SendInitData
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:typedef-int-(SendInitData)(pveci"
+reference "subsec:typedef-int-(SendInitData)(pveci"
 
 \end_inset
 
@@ -101510,7 +101608,7 @@ SendData
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:typedef-int-(SendData)(pvecvalue"
+reference "subsec:typedef-int-(SendData)(pvecvalue"
 
 \end_inset
 
@@ -101538,7 +101636,7 @@ SendInitData
  Its parameter is a pointer to the structure vecinfoall (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:structs-and-types"
+reference "subsec:structs-and-types"
 
 \end_inset
 
@@ -101596,7 +101694,7 @@ ngSpice_CurPlot
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:char*-ngSpice_CurPlot(void)"
+reference "subsec:char*-ngSpice_CurPlot(void)"
 
 \end_inset
 
@@ -101607,7 +101705,7 @@ ngSpice_AllPlots
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:char**-ngSpice_AllPlots(void)"
+reference "subsec:char**-ngSpice_AllPlots(void)"
 
 \end_inset
 
@@ -101618,7 +101716,7 @@ ngSpice_AllVecs
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:char**-ngSpice_AllVecs(char*)"
+reference "subsec:char**-ngSpice_AllVecs(char*)"
 
 \end_inset
 
@@ -101629,7 +101727,7 @@ ngGet_Vec_Info
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:pvector_info-ngGet_Vec_Info(char"
+reference "subsec:pvector_info-ngGet_Vec_Info(char"
 
 \end_inset
 
@@ -101658,7 +101756,7 @@ Altering model or device parameters
 After halting ngspice by stopping the background thread (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Running-the-simulation"
+reference "subsec:Running-the-simulation"
 
 \end_inset
 
@@ -101670,7 +101768,7 @@ alter
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Alter*:-Change-a"
+reference "subsec:Alter*:-Change-a"
 
 \end_inset
 
@@ -101681,7 +101779,7 @@ altermod
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Altermod*:-Change-a"
+reference "subsec:Altermod*:-Change-a"
 
 \end_inset
 
@@ -101691,7 +101789,7 @@ reference "sub:Altermod*:-Change-a"
  You would need to load a complete new netlist (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Loading-a-netlist"
+reference "subsec:Loading-a-netlist"
 
 \end_inset
 
@@ -101710,7 +101808,7 @@ write
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Write:-Write-data"
+reference "subsec:Write:-Write-data"
 
 \end_inset
 
@@ -101721,7 +101819,7 @@ wrdata
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Wrdata:-Write-data"
+reference "subsec:Wrdata:-Write-data"
 
 \end_inset
 
@@ -101732,7 +101830,7 @@ print
  command (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Print:-Print-values"
+reference "subsec:Print:-Print-values"
 
 \end_inset
 
@@ -101743,7 +101841,7 @@ SendChar
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:typedef-int-(SendChar)(char*,"
+reference "subsec:typedef-int-(SendChar)(char*,"
 
 \end_inset
 
@@ -101751,7 +101849,7 @@ reference "sub:typedef-int-(SendChar)(char*,"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Accessing-data"
+reference "subsec:Accessing-data"
 
 \end_inset
 
@@ -101821,7 +101919,7 @@ controlled_exit
  as usual, this now calls the callback function 'ControlledExit' (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:typedef-int-(ControlledExit)(int"
+reference "subsec:typedef-int-(ControlledExit)(int"
 
 \end_inset
 
@@ -101837,7 +101935,7 @@ dlopen/LoadLibrary
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Linking-at-runtime"
+reference "subsec:Linking-at-runtime"
 
 \end_inset
 
@@ -101854,7 +101952,7 @@ dlclose/FreeLibrary
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:int-ngSpice_Init(SendChar*,-Send"
+reference "subsec:int-ngSpice_Init(SendChar*,-Send"
 
 \end_inset
 
@@ -101865,7 +101963,7 @@ reference "sub:int-ngSpice_Init(SendChar*,-Send"
 If ngspice is included during linking the caller (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Linking-during-creating"
+reference "subsec:Linking-during-creating"
 
 \end_inset
 
@@ -101967,7 +102065,7 @@ The following chapter describes an offer to the advanced user and developer
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Go-parallel!"
+name "subsec:Go-parallel!"
 
 \end_inset
 
@@ -102008,14 +102106,14 @@ ngspice1.dll
 , retrieve its address, initialize it by calling ngSpice_init() (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:int-ngSpice_Init(SendChar*,-Send"
+reference "subsec:int-ngSpice_Init(SendChar*,-Send"
 
 \end_inset
 
 ), then continue initialization by calling ngSpice_init_Sync() (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:int-ngSpice_Init_Sync(GetVSRCDat"
+reference "subsec:int-ngSpice_Init_Sync(GetVSRCDat"
 
 \end_inset
 
@@ -102208,7 +102306,7 @@ The following functions (exported or callback) are designed to support the
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:int-ngSpice_Init_Sync(GetVSRCDat"
+name "subsec:int-ngSpice_Init_Sync(GetVSRCDat"
 
 \end_inset
 
@@ -102220,7 +102318,7 @@ int ngSpice_Init_Sync(GetVSRCData* , GetISRCData* , GetSyncData* , int*,
 Pointers to callback functions (details see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Callback-functions"
+reference "subsec:Callback-functions"
 
 \end_inset
 
@@ -102277,7 +102375,7 @@ GetSyncData
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:typedef-int-(GetSyncData)(double"
+reference "subsec:typedef-int-(GetSyncData)(double"
 
 \end_inset
 
@@ -102288,7 +102386,7 @@ reference "sub:typedef-int-(GetSyncData)(double"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Callback-functions-1"
+name "subsec:Callback-functions-1"
 
 \end_inset
 
@@ -102376,7 +102474,7 @@ reference "sec:Independent-Sources-for"
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:typedef-int-(GetSyncData)(double"
+name "subsec:typedef-int-(GetSyncData)(double"
 
 \end_inset
 
@@ -102412,7 +102510,7 @@ Ask for new delta time depending on synchronization requirements.
  See 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Go-parallel!"
+reference "subsec:Go-parallel!"
 
 \end_inset
 
@@ -103602,7 +103700,7 @@ pack .checkvd
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Optimization-of-a"
+name "subsec:Optimization-of-a"
 
 \end_inset
 
@@ -107062,12 +107160,12 @@ X1     1  2  3  4  5  6  7  8  9 10 11 12  0 13 99 FOURBIT
 
 \begin_layout Plain Layout
 
-.save V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) ; INPUTS
+.save V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) $ INPUTS
 \end_layout
 
 \begin_layout Plain Layout
 
-.save V(9) V(10) V(11) V(12) V(13) ; OUTPUTS
+.save V(9) V(10) V(11) V(12) V(13) $ OUTPUTS
 \end_layout
 
 \begin_layout Plain Layout
@@ -107316,7 +107414,7 @@ The ngspice frontend (with its 'numparam' parser) contains the
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.param-line"
+reference "subsec:.param-line"
 
 \end_inset
 
@@ -107336,7 +107434,7 @@ reference "sec:func"
  Among the built-in functions supported (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -107883,7 +107981,7 @@ during
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Random-voltage-source"
+reference "subsec:Random-voltage-source"
 
 \end_inset
 
@@ -108063,7 +108161,7 @@ alter
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Alter*:-Change-a"
+reference "subsec:Alter*:-Change-a"
 
 \end_inset
 
@@ -108074,7 +108172,7 @@ altermod
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Altermod*:-Change-a"
+reference "subsec:Altermod*:-Change-a"
 
 \end_inset
 
@@ -108093,7 +108191,7 @@ stop
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Stop*:-Set-a"
+reference "subsec:Stop*:-Set-a"
 
 \end_inset
 
@@ -108104,7 +108202,7 @@ resume
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Resume*:-Continue-a"
+reference "subsec:Resume*:-Continue-a"
 
 \end_inset
 
@@ -108299,7 +108397,7 @@ define
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Define:-Define-a"
+reference "subsec:Define:-Define-a"
 
 \end_inset
 
@@ -108315,14 +108413,14 @@ reference "sec:Control-Structures"
 ) then you may call the alter (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Alter*:-Change-a"
+reference "subsec:Alter*:-Change-a"
 
 \end_inset
 
 ) or altermod (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Altermod*:-Change-a"
+reference "subsec:Altermod*:-Change-a"
 
 \end_inset
 
@@ -108333,7 +108431,7 @@ reference "sub:Altermod*:-Change-a"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Example-1-1"
+name "subsec:Example-1-1"
 
 \end_inset
 
@@ -108669,7 +108767,7 @@ target "http://ngspice.git.sourceforge.net/git/gitweb.cgi?p=ngspice/ngspice;a=bl
 nts over example 1 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Example-1-1"
+reference "subsec:Example-1-1"
 
 \end_inset
 
@@ -108828,7 +108926,7 @@ MC_2_circ.sp
  file, inherits some AGAUSS functions (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -108908,7 +109006,7 @@ mc_ring_circ.net
  netlist file, inherits some AGAUSS functions (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Syntax-of-expressions"
+reference "subsec:Syntax-of-expressions"
 
 \end_inset
 
@@ -108924,7 +109022,7 @@ ngspice -o MC_ring_ts.log MC_ring_ts.sp
 
 \begin_layout Standard
 When using the shared library ngspice or the Windows console (both don't
- have a graphics interface), gnuplot (see 
+ have a graphics interface),  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Data-evaluation-with"
@@ -108941,7 +109039,7 @@ name "sec:Data-evaluation-with"
 
 \end_inset
 
-Data evaluation with Gnuplot
+Data evaluation with 
 \end_layout
 
 \begin_layout Standard
@@ -108958,21 +109056,17 @@ reference "sec:Behavioral-sources-(B,"
 \end_inset
 
 .
- Generate a plot with Gnuplot by the ngspice command
+ Generate a plot with  by the ngspice command
 \end_layout
 
 \begin_layout Standard
-
-\family typewriter
-gnuplot
-\family default
  
 \family typewriter
 pl4mag v4mag xlimit 500 1500
 \end_layout
 
 \begin_layout Standard
-Open and run the command file in the Gnuplot command line window by
+Open and run the command file in the  command line window by
 \end_layout
 
 \begin_layout Standard
@@ -108984,7 +109078,7 @@ load 'pl-v4mag.p'
 \begin_layout Standard
 A Gaussian curve will be fitted to the simulation data.
  The mean oscillator frequency and its deviation are printed in the curve
- fitting log in the Gnuplot window.
+ fitting log in the  window.
 \end_layout
 
 \begin_layout Standard
@@ -109002,7 +109096,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Gnuplot script for data evaluation:
+ script for data evaluation:
 \end_layout
 
 \begin_layout LyX-Code
@@ -109028,17 +109122,17 @@ status open
 
 \begin_layout Plain Layout
 
- # gnuplot pl4mag v4mag xlimit 500 1500
+ #  pl4mag v4mag xlimit 500 1500
 \end_layout
 
 \begin_layout Plain Layout
 
- # a gnuplot manual:
+ # a  manual:
 \end_layout
 
 \begin_layout Plain Layout
 
- # http://www.duke.edu/~hpgavin/gnuplot.html
+ # http://www.duke.edu/~hpgavin/.html
 \end_layout
 
 \begin_layout Plain Layout
@@ -109083,7 +109177,7 @@ status open
 
 \begin_layout Plain Layout
 
- a2=a1 ; b2=b1 ; c2=c1
+ a2=a1  b2=b1 ; c2=c1
 \end_layout
 
 \begin_layout Plain Layout
@@ -109133,8 +109227,8 @@ pl4mag.data is the simulation data, f2(x) the starting curve, f1(x) the fitted
 
 \begin_layout Standard
 This is just a simple example.
- You might explore the powerful built-in functions of Gnuplot to do a much
- more sophisticated statistical data analysis.
+ You might explore the powerful built-in functions of  to do a much more
+ sophisticated statistical data analysis.
 \end_layout
 
 \begin_layout Chapter
@@ -109279,7 +109373,7 @@ reference "chap:TCLspice"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Optimization-of-a"
+reference "subsec:Optimization-of-a"
 
 \end_inset
 
@@ -109941,7 +110035,7 @@ altermod
  command (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Altermod*:-Change-a"
+reference "subsec:Altermod*:-Change-a"
 
 \end_inset
 
@@ -110157,7 +110251,7 @@ measure
  statements may not be used (as is done in example 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Class-E-power-amplifier"
+reference "subsec:Class-E-power-amplifier"
 
 \end_inset
 
@@ -110195,7 +110289,7 @@ bandpass.cfg
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Class-E-power-amplifier"
+name "subsec:Class-E-power-amplifier"
 
 \end_inset
 
@@ -110421,7 +110515,7 @@ VCVS Voltage Controlled Voltage Source
 \end_layout
 
 \begin_layout Description
-XSPICE Extended SPICE; option to ngspice integrating predefined or user
+XSPICE Extended SPICE; option to ngspice, integrating predefined or user
  defined code models for event-driven mixed-signal simulation.
 \end_layout
 
@@ -112445,7 +112539,7 @@ r5 5 0 1k
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:How-to-create"
+name "subsec:How-to-create"
 
 \end_inset
 
@@ -112483,7 +112577,7 @@ reference "cha:Compilation-notes"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Compilation-using-an"
+reference "subsec:Compilation-using-an"
 
 \end_inset
 
@@ -112491,7 +112585,7 @@ reference "sub:Compilation-using-an"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:How-to-make"
+reference "subsec:How-to-make"
 
 \end_inset
 
@@ -112904,7 +112998,7 @@ reference "cha:Code-Models-and"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interface-Specification-File"
+reference "subsec:Interface-Specification-File"
 
 \end_inset
 
@@ -113961,7 +114055,7 @@ The resulting analog waveform is then passed through an op-amp-based low-pass
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Running-example-C3"
+name "subsec:Running-example-C3"
 
 \end_inset
 
@@ -114519,7 +114613,7 @@ codemodel
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Codemodel:-Load-an"
+reference "subsec:Codemodel:-Load-an"
 
 \end_inset
 
@@ -114605,7 +114699,7 @@ A quick entry to get a new code model has already been presented in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:How-to-create"
+reference "subsec:How-to-create"
 
 \end_inset
 
@@ -114614,7 +114708,7 @@ reference "sub:How-to-create"
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interface-Specification-File"
+reference "subsec:Interface-Specification-File"
 
 \end_inset
 
@@ -114762,7 +114856,7 @@ You may choose existing files that are similar to the new code model you
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interface-Specification-File"
+reference "subsec:Interface-Specification-File"
 
 \end_inset
 
@@ -114807,7 +114901,7 @@ The Interface Specification File is a text file that describes, in a tabular
  is included in Section 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Interface-Specification-File"
+reference "subsec:Interface-Specification-File"
 
 \end_inset
 
@@ -114861,7 +114955,7 @@ d_counter
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Creating-User-Defined-Nodes"
+name "subsec:Creating-User-Defined-Nodes"
 
 \end_inset
 
@@ -115092,7 +115186,7 @@ if you have installed ngspice according to Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Compilation-using-an"
+reference "subsec:Compilation-using-an"
 
 \end_inset
 
@@ -115123,7 +115217,7 @@ codemodel
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Codemodel:-Load-an"
+reference "subsec:Codemodel:-Load-an"
 
 \end_inset
 
@@ -115219,7 +115313,7 @@ codemodel
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Interface-Specification-File"
+name "subsec:Interface-Specification-File"
 
 \end_inset
 
@@ -116115,7 +116209,7 @@ The values YES and TRUE are equivalent and specify that this port is a vector.
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Ports-Vector-Bounds"
+name "subsec:Ports-Vector-Bounds"
 
 \end_inset
 
@@ -116355,7 +116449,7 @@ The valid sizes for a vector parameter are specified in the same manner
  as are port sizes (see Section 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Ports-Vector-Bounds"
+reference "subsec:Ports-Vector-Bounds"
 
 \end_inset
 
@@ -120688,7 +120782,7 @@ udnfunc.c
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Example-UDN-Definition"
+reference "subsec:Example-UDN-Definition"
 
 \end_inset
 
@@ -122092,7 +122186,7 @@ Assign to IPC_VAL_SIZE an integer representing the size of the binary data
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Example-UDN-Definition"
+name "subsec:Example-UDN-Definition"
 
 \end_inset
 
@@ -133423,7 +133517,7 @@ show
  command (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Show*:-List-device"
+reference "subsec:Show*:-List-device"
 
 \end_inset
 
@@ -133434,7 +133528,7 @@ save/.SAVE (
 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Save*:-Save-a"
+reference "subsec:Save*:-Save-a"
 
 \end_inset
 
@@ -133445,7 +133539,7 @@ reference "sub:Save*:-Save-a"
 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:.SAVE-Lines"
+reference "subsec:.SAVE-Lines"
 
 \end_inset
 
@@ -138865,7 +138959,7 @@ The parameters are available in the BSIM3 models (level=8 or level=49) version=3
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:BSIM4-accessible-instance"
+reference "subsec:BSIM4-accessible-instance"
 
 \end_inset
 
@@ -138918,7 +139012,7 @@ reference "sec:Accessing-internal-device"
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:BSIM4-accessible-instance"
+name "subsec:BSIM4-accessible-instance"
 
 \end_inset
 
@@ -142085,7 +142179,7 @@ target "http://ngspice.sourceforge.net/books.html"
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:BSIM4-manual"
+name "subsec:BSIM4-manual"
 
 \end_inset
 
@@ -142217,7 +142311,7 @@ fftw-3
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Install-from-Git"
+name "subsec:Install-from-Git"
 
 \end_inset
 
@@ -142234,14 +142328,14 @@ This section describes how to install from source code taken direct from
  please see the sections titled 'Install from tarball' (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Install-from-a"
+reference "subsec:Install-from-a"
 
 \end_inset
 
 ) and 'Advanced Install' (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Advanced-Install"
+reference "subsec:Advanced-Install"
 
 \end_inset
 
@@ -142330,7 +142424,7 @@ $ sudo make install
 See the section titled 'Advanced Install' (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Advanced-Install"
+reference "subsec:Advanced-Install"
 
 \end_inset
 
@@ -142490,7 +142584,7 @@ target "http://git-scm.com/documentation"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Install-from-a"
+name "subsec:Install-from-a"
 
 \end_inset
 
@@ -142551,7 +142645,7 @@ The default install dir is
 See the section titled 'Advanced Install' (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Advanced-Install"
+reference "subsec:Advanced-Install"
 
 \end_inset
 
@@ -142565,7 +142659,7 @@ reference "sub:Advanced-Install"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Compilation-using-an"
+name "subsec:Compilation-using-an"
 
 \end_inset
 
@@ -142635,7 +142729,7 @@ This will create an object file directory tree, similar to the source file
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:Advanced-Install"
+name "subsec:Advanced-Install"
 
 \end_inset
 
@@ -142810,19 +142904,15 @@ plot
  command (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Plot:-Plot-values"
+reference "subsec:Plot:-Plot-values"
 
 \end_inset
 
 ) is now disabled.
- You may use 
-\family typewriter
-gnuplot
-\family default
- (
+ You may use  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Gnuplot:-Graphics-output"
+reference "subsec:Gnuplot:-Graphics-output"
 
 \end_inset
 
@@ -142998,7 +143088,7 @@ target "http://gss-tcad.sourceforge.net"
 --enable-nosqrt
 \family default
 \series default
- Use always log/exp for non-linear capacitances --enable-predictor Enable
+ Use always log/exp for non-linear capacitances –enable-predictor Enable
  a predictor method for convergence 
 \end_layout
 
@@ -143336,7 +143426,7 @@ configure
 \family default
  the option 
 \family sans
---prefix=PATH
+–prefix=PATH
 \family default
 .
 \end_layout
@@ -143350,7 +143440,7 @@ configure
 \family default
  the option 
 \family sans
---exec-prefix=PATH
+–exec-prefix=PATH
 \family default
 , the package will use 
 \family sans
@@ -143364,12 +143454,12 @@ PATH
 In addition, if you use an unusual directory layout you can give options
  like 
 \family sans
---bindir=PATH
+–bindir=PATH
 \family default
  to specify different values for particular kinds of files.
  Run 
 \family sans
-configure --help
+configure –help
 \family default
  for a list of the directories you can set and what kinds of files go in
  them.
@@ -143383,11 +143473,11 @@ configure
 \family default
  the option 
 \family sans
---program-prefix=PREFIX
+–program-prefix=PREFIX
 \family default
  or 
 \family sans
---program-suffix=SUFFIX
+–program-suffix=SUFFIX
 \family default
 .
 \end_layout
@@ -143404,7 +143494,7 @@ Optional Features
 \begin_layout Standard
 Some packages pay attention to 
 \family sans
---enable-FEATURE
+–enable-FEATURE
 \family default
  options to 
 \family sans
@@ -143413,7 +143503,7 @@ configure
 , where FEATURE indicates an optional part of the package.
  They may also pay attention to 
 \family sans
---with-PACKAGE
+–with-PACKAGE
 \family default
  options, where PACKAGE is something like 
 \family sans
@@ -143430,11 +143520,11 @@ README
 \family default
  should mention any 
 \family sans
---enable-
+–enable-
 \family default
  and 
 \family sans
---with-
+–with-
 \family default
  options that the package recognizes.
 \end_layout
@@ -143451,11 +143541,11 @@ configure
 \family default
  options 
 \family sans
---x-includes=DIR
+–x-includes=DIR
 \family default
  and 
 \family sans
---x-libraries=DIR
+–x-libraries=DIR
 \family default
  to specify their locations.
 \end_layout
@@ -143478,7 +143568,7 @@ configure
  can figure that out, but if it prints a message saying it can not guess
  the host type, give it the 
 \family sans
---host=TYPE
+–host=TYPE
 \family default
  option.
  TYPE can either be a short name for the system type, such as `sun4', or
@@ -143505,12 +143595,12 @@ config.sub
 If you are building compiler tools for cross-compiling, you can also use
  the 
 \family sans
---target=TYPE
+–target=TYPE
 \family default
  option to select the type of system they will produce code for and the
  
 \family sans
---build=TYPE
+–build=TYPE
 \family default
  option to select the type of system on which you are compiling the package.
 \end_layout
@@ -143680,7 +143770,7 @@ Ngspice Compilation under Windows OS
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:make-ngspice-with-1"
+name "subsec:make-ngspice-with-1"
 
 \end_inset
 
@@ -143828,7 +143918,7 @@ git clone git://git.code.sf.net/p/ngspice/ngspice ngspice-ngspice
 as described in chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Install-from-Git"
+reference "subsec:Install-from-Git"
 
 \end_inset
 
@@ -144287,7 +144377,7 @@ fft
  command (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:fft:-fast-Fourier"
+reference "subsec:fft:-fast-Fourier"
 
 \end_inset
 
@@ -144530,7 +144620,7 @@ users
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:How-to-make"
+name "subsec:How-to-make"
 
 \end_inset
 
@@ -144814,7 +144904,7 @@ The user defined build tree saves the object files, instead of putting them
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Compilation-using-an"
+reference "subsec:Compilation-using-an"
 
 \end_inset
 
@@ -145061,11 +145151,11 @@ Options used in the script:
 \begin_layout Standard
 
 \family sans
---adms
+–adms
 \family default
  and 
 \family sans
---enable-adms
+–enable-adms
 \family default
  ADMS is an experimental model compiler that translates Verilog-A compact
  models into C code that can be compiled into ngspice.
@@ -145090,7 +145180,7 @@ CIDER, XSPICE, and OpenMP may be selected at will.
 \begin_layout Standard
 
 \family sans
---disable-debug
+–disable-debug
 \family default
  will give 
 \family sans
@@ -146035,7 +146125,7 @@ $ cd /lib $ ln -s libcygwin.a libdl.a.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:ngspice-mingw-or"
+name "subsec:ngspice-mingw-or"
 
 \end_inset
 
@@ -146045,11 +146135,11 @@ ngspice mingw or cygwin console executable w/o graphics
 \begin_layout Standard
 If you omit the configure flag 
 \family sans
---with-wingui
+–with-wingui
 \family default
  or 
 \family sans
---with-x
+–with-x
 \family default
 , you will obtain a console application without graphics interface.
 \end_layout
@@ -146066,14 +146156,10 @@ If you omit the configure flag
 is an example for TDM mingw, 32 Bit ngspice console.
  No graphics interface is provided.
  A warning message will be issued upon starting ngspice.
- However, you may invoke 
-\family sans
-gnuplot
-\family default
- for plotting (see 
+ However, you may invoke  for plotting (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:Gnuplot:-Graphics-output"
+reference "subsec:Gnuplot:-Graphics-output"
 
 \end_inset
 
@@ -146370,7 +146456,7 @@ This license is now superseded by Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:XSPICE"
+reference "subsec:XSPICE"
 
 \end_inset
 
@@ -146381,7 +146467,7 @@ reference "sub:XSPICE"
 CIDER RESEARCH SOFTWARE AGREEMENT (superseded by 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:New,-modified-BSD"
+reference "subsec:New,-modified-BSD"
 
 \end_inset
 
@@ -146394,7 +146480,7 @@ n coming with the original distribution are provided.
  This agreement is superseded by 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:New,-modified-BSD"
+reference "subsec:New,-modified-BSD"
 
 \end_inset
 
@@ -146458,7 +146544,7 @@ All BSD licenses have been changed to the `modified' BSD license by UCB
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:New,-modified-BSD"
+reference "subsec:New,-modified-BSD"
 
 \end_inset
 
@@ -146496,7 +146582,7 @@ ngspice adopts this `Modified' BSD license as well for all of its source
  which is public domain (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sub:XSPICE"
+reference "subsec:XSPICE"
 
 \end_inset
 
@@ -146545,7 +146631,7 @@ IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:New,-modified-BSD"
+name "subsec:New,-modified-BSD"
 
 \end_inset
 
@@ -146617,7 +146703,7 @@ University of California, Berkeley
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sub:XSPICE"
+name "subsec:XSPICE"
 
 \end_inset
 
