@@ -462,6 +462,10 @@ Spice was originally written at The University of California at Berkeley
 \end_layout
 
 \begin_layout Standard
+XSPICE has been provided by Georgia Institute of Technology, Atlanta (USA).
+\end_layout
+
+\begin_layout Standard
 Since then, there have been many people working on the software, most of
  them releasing patches to the original code through the Internet.
  
@@ -11962,7 +11966,7 @@ V1 rr 0 PWL(0 0 100u {Vi})
 
 \begin_layout LyX-Code
 
-set noaskquit 
+unset askquit 
 \end_layout
 
 \begin_layout LyX-Code
@@ -13519,7 +13523,7 @@ aint2 %id(22 cc2) 3 time_count
 
 \begin_layout LyX-Code
 
-set noaskquit 
+unset askquit 
 \end_layout
 
 \begin_layout LyX-Code
@@ -14787,7 +14791,7 @@ V21 n1 0 {Vi}
 
 \begin_layout Plain Layout
 
-set noaskquit 
+unset askquit 
 \end_layout
 
 \begin_layout Plain Layout
@@ -20916,7 +20920,7 @@ Bcl 2 0 V = V(1) < Vlow ? Vlow : V(1) > Vhigh ? Vhigh : V(1)
 
 \begin_layout Plain Layout
 
-set noaskquit 
+unset askquit 
 \end_layout
 
 \begin_layout Plain Layout
@@ -23047,7 +23051,7 @@ V1 3 0 PWL(0 0 100u {Vi})
 
 \begin_layout Plain Layout
 
-set noaskquit 
+unset askquit 
 \end_layout
 
 \begin_layout Plain Layout
@@ -69014,7 +69018,11 @@ spinit
 \family sans
  .spiceinit
 \family default
- file, nn being a positive integer number.
+ file, 
+\family typewriter
+nn
+\family default
+ being a positive integer number.
 \end_layout
 
 \begin_layout Standard
@@ -71344,12 +71352,12 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result
+.MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE> out_variable 
 \end_layout
 
 \begin_layout Plain Layout
 
-+ DERIV<ATIVE> out_variable AT=val
++ AT=val
 \end_layout
 
 \begin_layout Plain Layout
@@ -71358,12 +71366,7 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result
-\end_layout
-
-\begin_layout Plain Layout
-
-+ DERIV<ATIVE> out_variable
+.MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE> out_variable
 \end_layout
 
 \begin_layout Plain Layout
@@ -71387,12 +71390,7 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result
-\end_layout
-
-\begin_layout Plain Layout
-
-+ DERIV<ATIVE> out_variable
+.MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE> out_variable
 \end_layout
 
 \begin_layout Plain Layout
@@ -74665,7 +74663,7 @@ status open
 
 \begin_layout Plain Layout
 
-set noaskquit 
+unset askquit 
 \end_layout
 
 \begin_layout Plain Layout
@@ -74760,7 +74758,7 @@ status open
 
 \begin_layout Plain Layout
 
-set noaskquit 
+unset askquit 
 \end_layout
 
 \begin_layout Plain Layout
@@ -74869,7 +74867,7 @@ status open
 
 \begin_layout LyX-Code
 
-set noaskquit 
+unset askquit 
 \end_layout
 
 \begin_layout LyX-Code
@@ -76961,7 +76959,7 @@ echo "source circuit.cir" >&3
 
 \begin_layout Plain Layout
 
-echo "set noaskquit" >&3
+echo "unset askquit" >&3
 \end_layout
 
 \begin_layout Plain Layout
@@ -83209,7 +83207,7 @@ status open
 
 \begin_layout Plain Layout
 
-edit [ file ]
+edit [ file-name ]
 \end_layout
 
 \end_inset
@@ -83280,7 +83278,7 @@ notepad++
 \family default
  and 
 \family typewriter
-file
+file-name
 \family default
  as parameter, if you have set
 \end_layout
@@ -83292,7 +83290,7 @@ set editor=notepad++.exe
 \end_layout
 
 \begin_layout Standard
-to 
+in 
 \family sans
 .spiceinit
 \family default
@@ -88217,7 +88215,7 @@ Quit ngnutmeg or ngspice.
  Ngspice will ask for an acknowledgment if parameters have not been saved.
  If 
 \family typewriter
-set noaskquit
+unset askquit
 \family default
  is specified, ngspice will terminate immediately.
 \end_layout
@@ -89594,7 +89592,7 @@ status open
 
 \begin_layout Plain Layout
 
-setcirc [circuit name]
+setcirc [circuit number]
 \end_layout
 
 \end_inset
@@ -91046,7 +91044,7 @@ snapshot
 
 \begin_layout Plain Layout
 
-set noaskquit
+unset askquit
 \end_layout
 
 \begin_layout Plain Layout
@@ -94470,6 +94468,11 @@ appendwrite
 \begin_layout Description
 
 \family typewriter
+askquit
+\family default
+ Check to make sure that there are circuits suspended or plots unsaved.
+ ngspice warns the user when he tries to quit if this is the case.
+\family typewriter
 brief
 \family default
  If set to
@@ -94863,6 +94866,20 @@ history
 \begin_layout Description
 
 \family typewriter
+interactive 
+\family default
+If
+\family typewriter
+ interactive 
+\family default
+is set, numparam error handling may be done manually with user input from
+ the console.
+ If not, ngspice will exit upon a numparam error.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 lprplot5
 \family default
  This is a 
@@ -94906,6 +94923,33 @@ modelcard
 .MODEL
 \family default
 )
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+moremode
+\family default
+ If 
+\family typewriter
+moremode
+\family default
+ is set, whenever a large amount of data is being printed to the screen
+ (e.g, the 
+\family typewriter
+print
+\family default
+ or 
+\family typewriter
+asciiplot
+\family default
+ commands), the output is stopped every screenful and continues when a carriage
+ return is typed.
+ If 
+\family typewriter
+moremode
+\family default
+ is unset, then data scrolls off the screen without pausing.
 \end_layout
 
 \begin_layout Description
@@ -94977,16 +95021,6 @@ reference "sec:Compatibility"
 \end_inset
 
 .
-\end_layout
-
-\begin_layout Description
-
-\family typewriter
-noaskquit
-\family default
- Do not check to make sure that there are no circuits suspended and no plots
- unsaved.
- Normally ngspice warns the user when he tries to quit if this is the case.
 \end_layout
 
 \begin_layout Description
@@ -95073,33 +95107,6 @@ noglob
 \family default
 '.
  This is the default.
-\end_layout
-
-\begin_layout Description
-
-\family typewriter
-nomoremode
-\family default
- If 
-\family typewriter
-nomoremode
-\family default
- is not set, whenever a large amount of data is being printed to the screen
- (e.g, the 
-\family typewriter
-print
-\family default
- or 
-\family typewriter
-asciiplot
-\family default
- commands), the output is stopped every screenful and continues when a carriage
- return is typed.
- If 
-\family typewriter
-nomoremode
-\family default
- is set, then data scrolls off the screen without pausing.
 \end_layout
 
 \begin_layout Description
@@ -112746,8 +112753,12 @@ adc_bridge
 
 \begin_layout Standard
 If you want to change the functionality of the new model, you have to edit
- ifspec.ifs for the code model interface and cfunc.mod for the detailed functional
-ity of the new model.
+ 
+\family sans
+ifspec.ifs
+\family default
+ for the code model interface and cfunc.mod for the detailed functionality
+ of the new model.
  Please see Chapt.
  
 \begin_inset CommandInset ref
@@ -114623,8 +114634,12 @@ reference "sub:Interface-Specification-File"
 \end_inset
 
 ).
- You then edit the template Model Definition File (cfunc.mod) to include
- the C-language source code that defines the model behavior (see Chapt.
+ You then edit the template Model Definition File (
+\family sans
+cfunc.mod
+\family default
+) to include the C-language source code that defines the model behavior
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -114635,9 +114650,9 @@ reference "sec:Model-Definition-File"
 ).
  As a final step you have to notify ngspice of the new code model.
  You have to edit the file 
-\series bold
+\family sans
 modpath.lst
-\series default
+\family default
  that resides in the library directory 
 \family sans
 ngspice/src/xspice/icm/digital
@@ -142309,11 +142324,11 @@ name "sub:Install-from-a"
 \end_inset
 
 Install from a tarball, e.g.
- ngspice-rework-25.tgz
+ ngspice-rework-26.tgz
 \end_layout
 
 \begin_layout Standard
-This covers installation from a tarball (for example ngspice-rework-25.tgz,
+This covers installation from a tarball (for example ngspice-rework-26.tgz,
  to be found at 
 \family sans
 http://sourceforge.net/projects/ngspice/files/
@@ -142325,7 +142340,7 @@ http://sourceforge.net/projects/ngspice/files/
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-rework-25.tgz 
+$ tar -zxvf ngspice-rework-26.tgz 
 \end_layout
 
 \begin_layout Standard
@@ -143498,13 +143513,18 @@ name "sub:make-ngspice-with-1"
 
 \end_inset
 
-Compile ngspice with MS Visual Studio 2015
+Compile ngspice with MS Visual Studio 2017
 \end_layout
 
 \begin_layout Standard
-ngspice may be compiled with MS Visual Studio 2015.
+ngspice may be compiled with MS Visual Studio 2017.
  A free version is offered by Microsoft with the Visual Studio Community
  Edition.
+ XSPICE project files are located in 
+\family sans
+visualc/XSPICE
+\family default
+ and are automatically invoked if you start the build procedure.
  
 \end_layout
 
@@ -143554,7 +143574,7 @@ config.h
 \end_layout
 
 \begin_layout Standard
-Install Microsoft Visual Studio 2015.
+Install Microsoft Visual Studio 2017.
  The MS Visual Studio Community Edition (which is available at no cost from
  
 \begin_inset CommandInset href
@@ -143621,7 +143641,7 @@ target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/"
  at SourceForge, where you will find on top of the page a link named 'Download
  Snapshot'.
  On the left you may select any of the branches which are of interest.
- Branch 'master' is the most mature code selection, branch 'scope-inpcom-8'
+ Branch 'master' is the most mature code selection, branch 'scope-inpcom-14'
  is an actual development branch.
  Another approach is to install 'git' from 
 \begin_inset CommandInset href
@@ -144062,8 +144082,15 @@ C:
 Spice
 \family default
  to the new location.
- This becomes possible because the paths to the code models or spinit are
- set relative to ngspice.exe.
+ This becomes possible because the paths to the code models or 
+\family sans
+spinit
+\family default
+ are set relative to 
+\family sans
+ngspice.exe
+\family default
+.
  As an alternative you may edit 
 \family sans
 make-install-vngspice.bat
