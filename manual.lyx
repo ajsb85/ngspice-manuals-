@@ -98481,7 +98481,11 @@ MS Windows Graphical User Interface
 
 \begin_layout Standard
 If compiled properly (e.g.
- using the --with-wingui flag for 
+ using the 
+\family typewriter
+--with-wingui
+\family default
+ flag for 
 \family sans
 ./configure
 \family default
@@ -98839,7 +98843,11 @@ MS Windows Console
 \end_layout
 
 \begin_layout Standard
-If the --with-wingui flag for 
+If the 
+\family typewriter
+--with-wingui
+\family default
+ flag for 
 \family sans
 ./configure
 \family default
@@ -142402,8 +142410,12 @@ Compilation using an user defined directory tree for object files
 \end_layout
 
 \begin_layout Standard
-The procedures described above will store the *.o files (output of the compilatio
-n step) into the directories where the sources (
+The procedures described above will store the 
+\family sans
+*.o
+\family default
+ files (output of the compilation step) into the directories where the sources
+ (
 \family sans
 *.c
 \family default
