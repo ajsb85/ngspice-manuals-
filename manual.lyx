@@ -91388,8 +91388,15 @@ If compiled properly (e.g.
  command line inputs, command history and program text output.
  First of all it applies the Windows api for data plotting.
  If you run the sample input file given below, you will get an output as
- shown in fig.
- 16.1.
+ shown in Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:MS-Windows-GUI"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -91553,6 +91560,12 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:MS-Windows-GUI"
+
+\end_inset
+
 MS Windows GUI
 \end_layout
 
@@ -118301,8 +118314,23 @@ The concentration in the constant box is then equal to the value of the
 ).
  The longer this length, the more gradually the profile will change.
  For example, in Fig.
- A.1 and Fig A.2, the profiles marked (a) have characteristic lengths twice
- those of the profiles marked (b).
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:1D-doping-profiles"
+
+\end_inset
+
+ and Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:1D-doping-profiles_lt0"
+
+\end_inset
+
+, the profiles marked (a) have characteristic lengths twice those of the
+ profiles marked (b).
  The location and characteristic length for the lateral profile are multiplied
  by the lateral ratio.
  This allows the use of different length scales for the primary and lateral
