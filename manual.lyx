@@ -9402,13 +9402,17 @@ status open
 
 \begin_layout Plain Layout
 
-RXXXXXXX n+ n- <resistance|r=>value <ac=val> <m=val> <scale=val> <temp=val>
- 
+RXXXXXXX n+ n- <resistance|r=>value <ac=val> <m=val>
 \end_layout
 
 \begin_layout Plain Layout
 
-+ <dtemp=val> <tc1=val> <tc2=val> <noisy=0|1>
++ <scale=val> <temp=val> <dtemp=val> <tc1=val> <tc2=val>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <noisy=0|1>
 \end_layout
 
 \end_inset
@@ -9817,12 +9821,17 @@ status open
 
 \begin_layout Plain Layout
 
-RXXXXXXX n+ n- <value> <mname> <l=length> <w=width> <temp=val> 
+RXXXXXXX n+ n- <value> <mname> <l=length> <w=width>
 \end_layout
 
 \begin_layout Plain Layout
 
-+ <dtemp=val> <m=val> <ac=val> <scale=val> <noisy = 0|1>
++ <temp=val> <dtemp=val> <m=val> <ac=val> <scale=val>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <noisy = 0|1>
 \end_layout
 
 \end_inset
@@ -12979,12 +12988,17 @@ status open
 
 \begin_layout Plain Layout
 
-LYYYYYYY n+ n- <value> <mname> <nt=val> <m=val> <scale=val> <temp=val> 
+LYYYYYYY n+ n- <value> <mname> <nt=val> <m=val>
 \end_layout
 
 \begin_layout Plain Layout
 
-+ <dtemp=val> <tc1=val> <tc2=val> <ic=init_condition>
++ <scale=val> <temp=val> <dtemp=val> <tc1=val>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <tc2=val> <ic=init_condition>
 \end_layout
 
 \end_inset
@@ -16795,7 +16809,12 @@ status open
 
 \begin_layout Plain Layout
 
-VCLOCK 7 5 PWL(0 -7 10NS -7 11NS -3 17NS -3 18NS -7 50NS -7) r=0 td=15NS
+VCLOCK 7 5 PWL(0 -7 10NS -7 11NS -3 17NS -3 18NS -7 50NS -7)
+\end_layout
+
+\begin_layout Plain Layout
+
++ r=0 td=15NS
 \end_layout
 
 \end_inset
@@ -17624,7 +17643,12 @@ VNoiw1of 1 0 DC 0 TRNOISE(20 10p 1.1 12p) $ white and 1/f
 
 \begin_layout Plain Layout
 
-IALL 10 0 DC 0 trnoise(1m 1u 1.0 0.1m 15m 22u 50u) $ white, 1/f, RTS
+IALL 10 0 DC 0 trnoise(1m 1u 1.0 0.1m 15m 22u 50u)
+\end_layout
+
+\begin_layout Plain Layout
+
+                                          $ white, 1/f, RTS
 \end_layout
 
 \end_inset
@@ -19661,7 +19685,12 @@ B4 3 4 V=exp(pi^i(vdd))
 
 \begin_layout Plain Layout
 
-B5 2 0 V = V(1) < {Vlow} ? {Vlow} : V(1) > {Vhigh} ? {Vhigh} : V(1)
+B5 2 0 V = V(1) < {Vlow} ? {Vlow} :
+\end_layout
+
+\begin_layout Plain Layout
+
++  V(1) > {Vhigh} ? {Vhigh} : V(1)
 \end_layout
 
 \end_inset
@@ -20669,12 +20698,17 @@ R 1 0 2
 
 \begin_layout Plain Layout
 
-* no limits outside of the tabulated x values (continues linearily)
+* no limits outside of the tabulated x values
 \end_layout
 
 \begin_layout Plain Layout
 
-Btest2 2 0   I = pwl(v(1), 'x0','y0', 'x1','y1', 'x2','y2', 'x3','y3')
+* (continues linearily)
+\end_layout
+
+\begin_layout Plain Layout
+
+Btest2 2 0  I = pwl(v(1),'x0','y0','x1','y1','x2','y2','x3','y3')
 \end_layout
 
 \begin_layout Plain Layout
@@ -20693,7 +20727,7 @@ Btest3 3 0   I = (v(1) < 'x0') ? 'y0' :  (v(1) < 'x3') ?
 
 \begin_layout Plain Layout
 
-+ pwl(v(1), 'x0','y0', 'x1','y1', 'x2','y2', 'x3','y3') : 'y3'
++ pwl(v(1),'x0','y0','x1','y1','x2','y2','x3','y3') : 'y3'
 \end_layout
 
 \begin_layout Plain Layout
@@ -20722,17 +20756,17 @@ Btest4 4 0   I = pwl(v(1),
 
 \begin_layout Plain Layout
 
-+              'x1','y1', 
++             'x1','y1',
 \end_layout
 
 \begin_layout Plain Layout
 
-+              'x2','y2', 
++             'x2','y2',
 \end_layout
 
 \begin_layout Plain Layout
 
-+              'x3','y3', 'xx3','y3')
++             'x3','y3', 'xx3','y3')
 \end_layout
 
 \begin_layout Plain Layout
@@ -20762,17 +20796,17 @@ Btest5 5 0   I = pwl(-2*i(Vin),
 
 \begin_layout Plain Layout
 
-+              'x1','y1', 
++             'x1','y1',
 \end_layout
 
 \begin_layout Plain Layout
 
-+              'x2','y2', 
++             'x2','y2',
 \end_layout
 
 \begin_layout Plain Layout
 
-+              'x3','y3', 'xx3','y3')
++             'x3','y3', 'xx3','y3')
 \end_layout
 
 \begin_layout Plain Layout
@@ -21748,7 +21782,12 @@ status open
 
 \begin_layout Plain Layout
 
-Gxxx n1 n2 TABLE {expression} = (x0, y0) (x1, y1) (x2, y2) <m=val>
+Gxxx n1 n2 TABLE  {expression} =
+\end_layout
+
+\begin_layout Plain Layout
+
++  (x0, y0) (x1, y1) (x2, y2) <m=val>
 \end_layout
 
 \end_inset
@@ -22321,12 +22360,12 @@ status open
 
 \begin_layout Plain Layout
 
-TXXXXXXX N1 N2 N3 N4 Z0=VALUE <TD=VALUE> <F=FREQ <NL=NRMLEN>>
+TXXXXXXX N1 N2 N3 N4 Z0=VALUE <TD=VALUE>
 \end_layout
 
 \begin_layout Plain Layout
 
-+ <IC=V1, I1, V2, I2>
++  <F=FREQ <NL=NRMLEN>> <IC=V1, I1, V2, I2>
 \end_layout
 
 \end_inset
@@ -25234,12 +25273,12 @@ status open
 
 \begin_layout Plain Layout
 
-DXXXXXXX n+ n- mname <area=val> <m=val> <pj=val> <off> <ic=vd>
+DXXXXXXX n+ n- mname <area=val> <m=val> <pj=val> <off>
 \end_layout
 
 \begin_layout Plain Layout
 
-+ <temp=val> <dtemp=val>
++   <ic=vd> <temp=val> <dtemp=val>
 \end_layout
 
 \end_inset
@@ -28472,12 +28511,17 @@ status open
 
 \begin_layout Plain Layout
 
-QXXXXXXX nc nb ne <ns> mname <area=val> <areac=val> <areab=val> 
+QXXXXXXX nc nb ne <ns> mname <area=val> <areac=val>
 \end_layout
 
 \begin_layout Plain Layout
 
-+ <m=val> <off> <ic=vbe,vce> <temp=val> <dtemp=val>
++ <areab=val> <m=val> <off> <ic=vbe,vce> <temp=val>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <dtemp=val>
 \end_layout
 
 \end_inset
@@ -38730,12 +38774,12 @@ status open
 
 \begin_layout Plain Layout
 
-MXXXXXXX nd ng ns nb mname <m=val> <l=val> <w=val> 
+MXXXXXXX nd ng ns nb mname <m=val> <l=val> <w=val>
 \end_layout
 
 \begin_layout Plain Layout
 
-+ <ad=val> <as=val> <pd=val> <ps=val> <nrd=val> 
++ <ad=val> <as=val> <pd=val> <ps=val> <nrd=val>
 \end_layout
 
 \begin_layout Plain Layout
@@ -67565,7 +67609,12 @@ File: simple-meas-tran.sp
 
 \begin_layout Plain Layout
 
-* transient simulation of two sine signals with different frequencies
+* transient simulation of two sine
+\end_layout
+
+\begin_layout Plain Layout
+
+* signals with different frequencies
 \end_layout
 
 \begin_layout Plain Layout
@@ -67693,10 +67742,27 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result TRIG trig_variable VAL=val <TD=td> <CROSS=#
- | CROSS=LAST> <RISE=# | RISE=LAST> <FALL=# | FALL=LAST> <TRIG AT=time>
- TARG targ_variable VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=# | RISE=LAST>
- <FALL=# | FALL=LAST> <TARG AT=time>
+.MEASURE {DC|AC|TRAN|SP} result TRIG trig_variable VAL=val
+\end_layout
+
+\begin_layout Plain Layout
+
++ <TD=td> <CROSS=# | CROSS=LAST> <RISE=# | RISE=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <FALL=# | FALL=LAST> <TRIG AT=time> TARG targ_variable
+\end_layout
+
+\begin_layout Plain Layout
+
++ VAL=val <TD=td> <CROSS=# | CROSS=LAST> <RISE=# |
+\end_layout
+
+\begin_layout Plain Layout
+
++ RISE=LAST> <FALL=# | FALL=LAST> <TARG AT=time>
 \end_layout
 
 \end_inset
@@ -67866,8 +67932,17 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result WHEN out_variable=val <TD=td> <FROM=val>
- <TO=val> <CROSS=# | CROSS=LAST> <RISE=# | RISE=LAST> <FALL=# | FALL=LAST>
+.MEASURE {DC|AC|TRAN|SP} result WHEN out_variable=val
+\end_layout
+
+\begin_layout Plain Layout
+
++ <TD=td> <FROM=val> <TO=val> <CROSS=# | CROSS=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <RISE=# | RISE=LAST> <FALL=# | FALL=LAST>
 \end_layout
 
 \end_inset
@@ -67921,9 +67996,22 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result WHEN out_variable=out_variable2  <TD=td>
- <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=# | RISE=LAST> <FALL=#
- | FALL=LAST>
+.MEASURE {DC|AC|TRAN|SP} result
+\end_layout
+
+\begin_layout Plain Layout
+
++ WHEN out_variable=out_variable2
+\end_layout
+
+\begin_layout Plain Layout
+
++ <TD=td> <FROM=val> <TO=val> <CROSS=# | CROSS=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <RISE=# | RISE=LAST> <FALL=# | FALL=LAST>
 \end_layout
 
 \end_inset
@@ -67977,9 +68065,22 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result FIND out_variable WHEN out_variable2=val
- <TD=td> <FROM=val> <TO=val> <CROSS=# | CROSS=LAST> <RISE=# | RISE=LAST>
- <FALL=# | FALL=LAST>
+.MEASURE {DC|AC|TRAN|SP} result FIND out_variable
+\end_layout
+
+\begin_layout Plain Layout
+
++ WHEN out_variable2=val <TD=td> <FROM=val> <TO=val>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <CROSS=# | CROSS=LAST> <RISE=# | RISE=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <FALL=# | FALL=LAST>
 \end_layout
 
 \end_inset
@@ -68033,8 +68134,22 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result FIND out_variable WHEN out_variable2=out_variable
-3  <TD=td> <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
+.MEASURE {DC|AC|TRAN|SP} result FIND out_variable
+\end_layout
+
+\begin_layout Plain Layout
+
++ WHEN out_variable2=out_variable3  <TD=td>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <CROSS=# | CROSS=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
 \end_layout
 
 \end_inset
@@ -68150,8 +68265,17 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result {AVG|MIN|MAX|PP|RMS|MIN_AT|MAX_AT} out_variable
- <TD=td> <FROM=val> <TO=val>
+.MEASURE {DC|AC|TRAN|SP} result
+\end_layout
+
+\begin_layout Plain Layout
+
++ {AVG|MIN|MAX|PP|RMS|MIN_AT|MAX_AT}
+\end_layout
+
+\begin_layout Plain Layout
+
++ out_variable <TD=td> <FROM=val> <TO=val>
 \end_layout
 
 \begin_layout Plain Layout
@@ -68257,8 +68381,12 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result INTEG<RAL> out_variable <TD=td> <FROM=val>
- <TO=val>
+.MEASURE {DC|AC|TRAN|SP} result INTEG<RAL> out_variable
+\end_layout
+
+\begin_layout Plain Layout
+
++ <TD=td> <FROM=val> <TO=val>
 \end_layout
 
 \end_inset
@@ -68466,7 +68594,12 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result  FIND par('expression') AT=val
+.MEASURE {DC|AC|TRAN|SP} result
+\end_layout
+
+\begin_layout Plain Layout
+
++ FIND par('expression') AT=val
 \end_layout
 
 \begin_layout Plain Layout
@@ -68527,7 +68660,12 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE> out_variable AT=val
+.MEASURE {DC|AC|TRAN|SP} result
+\end_layout
+
+\begin_layout Plain Layout
+
++ DERIV<ATIVE> out_variable AT=val
 \end_layout
 
 \begin_layout Plain Layout
@@ -68536,13 +68674,27 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE> out_variable WHEN out_variable2=val
-    + <TD=td> 
+.MEASURE {DC|AC|TRAN|SP} result
 \end_layout
 
 \begin_layout Plain Layout
 
-+ <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
++ DERIV<ATIVE> out_variable
+\end_layout
+
+\begin_layout Plain Layout
+
++ WHEN out_variable2=val <TD=td>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <FALL=#|FALL=LAST>
 \end_layout
 
 \begin_layout Plain Layout
@@ -68551,7 +68703,12 @@ status open
 
 \begin_layout Plain Layout
 
-.MEASURE {DC|AC|TRAN|SP} result DERIV<ATIVE> out_variable 
+.MEASURE {DC|AC|TRAN|SP} result
+\end_layout
+
+\begin_layout Plain Layout
+
++ DERIV<ATIVE> out_variable
 \end_layout
 
 \begin_layout Plain Layout
@@ -68561,12 +68718,12 @@ status open
 
 \begin_layout Plain Layout
 
-+ <TD=td> 
++ <TD=td> <CROSS=# | CROSS=LAST>
 \end_layout
 
 \begin_layout Plain Layout
 
-+ <CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
++ <RISE=#|RISE=LAST> <FALL=#|FALL=LAST>
 \end_layout
 
 \begin_layout Plain Layout
@@ -68620,27 +68777,32 @@ status open
 
 \begin_layout Plain Layout
 
-.meas tran inv_delay2 trig v(in) val='vp/2' td=1n fall=1 targ v(out)
+.meas tran inv_delay2 trig v(in) val='vp/2' td=1n fall=1
 \end_layout
 
 \begin_layout Plain Layout
 
-+val='vp/2' rise=1 
++     targ v(out) val='vp/2' rise=1
 \end_layout
 
 \begin_layout Plain Layout
 
-.meas tran test_data1 trig AT = 1n targ v(out) val='vp/2' rise=3 
+.meas tran test_data1 trig AT = 1n targ v(out)
 \end_layout
 
 \begin_layout Plain Layout
 
-.meas tran out_slew trig v(out) val='0.2*vp' rise=2 targ v(out)
++     val='vp/2' rise=3
 \end_layout
 
 \begin_layout Plain Layout
 
-+val='0.8*vp' rise=2 
+.meas tran out_slew trig v(out) val='0.2*vp' rise=2
+\end_layout
+
+\begin_layout Plain Layout
+
++     targ v(out) val='0.8*vp' rise=2
 \end_layout
 
 \begin_layout Plain Layout
@@ -68675,22 +68837,42 @@ status open
 
 \begin_layout Plain Layout
 
-.meas tran v0_min  min i(v0) from='dfall' to='dfall+period' 
+.meas tran v0_min  min i(v0)
 \end_layout
 
 \begin_layout Plain Layout
 
-.meas tran v0_avg avg i(v0) from='dfall' to='dfall+period' 
++     from='dfall' to='dfall+period'
 \end_layout
 
 \begin_layout Plain Layout
 
-.meas tran v0_integ integ i(v0) from='dfall' to='dfall+period' 
+.meas tran v0_avg avg i(v0)
 \end_layout
 
 \begin_layout Plain Layout
 
-.meas tran v0_rms rms i(v0) from='dfall' to='dfall+period'
++     from='dfall' to='dfall+period'
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran v0_integ integ i(v0)
+\end_layout
+
+\begin_layout Plain Layout
+
++     from='dfall' to='dfall+period'
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas tran v0_rms rms i(v0)
+\end_layout
+
+\begin_layout Plain Layout
+
++     from='dfall' to='dfall+period'
 \end_layout
 
 \begin_layout Plain Layout
@@ -68730,17 +68912,27 @@ status open
 
 \begin_layout Plain Layout
 
-.meas ac vout_diff trig v(out) val=0.1 rise=1 targ v(out) val=0.1 fall=1 
+.meas ac vout_diff trig v(out) val=0.1 rise=1 targ v(out)
 \end_layout
 
 \begin_layout Plain Layout
 
-.meas ac fixed_diff trig AT = 10k targ v(out) val=0.1 rise=1 
++     val=0.1 fall=1
 \end_layout
 
 \begin_layout Plain Layout
 
-.meas ac vout_avg  avg   v(out)  from=10k to=1MEG 
+.meas ac fixed_diff trig AT = 10k targ v(out)
+\end_layout
+
+\begin_layout Plain Layout
+
++     val=0.1 rise=1
+\end_layout
+
+\begin_layout Plain Layout
+
+.meas ac vout_avg   avg   v(out) from=10k to=1MEG
 \end_layout
 
 \begin_layout Plain Layout
@@ -70509,8 +70701,7 @@ status open
 
 \begin_layout Plain Layout
 
-ngspice [ -o logfile ] [ -r rawfile] [ -b ] [ -i ] [ input file ...
- ]
+ngspice [ -o logfile] [ -r rawfile] [ -b ] [ -i ] [ input files ]
 \end_layout
 
 \begin_layout Plain Layout
@@ -77873,7 +78064,12 @@ dowhile run < mc_runs
 
 \begin_layout Plain Layout
 
-  meas ac bw trig vdb(out) val=-10 rise=1 targ vdb(out) val=-10 fall=1
+  meas ac bw trig vdb(out) val=-10 rise=1 targ vdb(out)
+\end_layout
+
+\begin_layout Plain Layout
+
++ val=-10 fall=1
 \end_layout
 
 \begin_layout Plain Layout
@@ -78241,7 +78437,7 @@ status open
 
 \begin_layout Plain Layout
 
-dc Source-Name Vstart Vstop Vincr [ Source2 Vstart2 Vstop2 Vincr2 ]
+dc Source Vstart Vstop Vincr [ Source2 Vstart2 Vstop2 Vincr2 ]
 \end_layout
 
 \end_inset
@@ -80615,12 +80811,17 @@ MEAS {DC|AC|TRAN|SP} result TRIG trig_variable VAL=val <TD=td>
 
 \begin_layout Plain Layout
 
-<TRIG AT=time> TARG targ_variable VAL=val <TD=td> <CROSS=# | CROSS=LAST>
+<TRIG AT=time> TARG targ_variable VAL=val <TD=td>
 \end_layout
 
 \begin_layout Plain Layout
 
-<RISE=#|RISE=LAST> <FALL=#|FALL=LAST> <TRIG AT=time>
+<CROSS=# | CROSS=LAST> <RISE=#|RISE=LAST>
+\end_layout
+
+\begin_layout Plain Layout
+
+<FALL=#|FALL=LAST> <TRIG AT=time>
 \end_layout
 
 \end_inset
@@ -81454,17 +81655,17 @@ plot exprs [ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
 
 \begin_layout Plain Layout
 
-[xcompress comp] [xdelta xdel] [ydelta ydel] [xlog] [ylog] [loglog]
+[xcompress comp] [xdelta xdel] [ydelta ydel]
 \end_layout
 
 \begin_layout Plain Layout
 
-[vs xname] [xlabel word] [ylabel word] [title word] [samep]
+[xlog] [ylog] [loglog] [vs xname]
 \end_layout
 
 \begin_layout Plain Layout
 
-[linear]
+[xlabel word] [ylabel word] [title word] [samep] [linear]
 \end_layout
 
 \end_inset
@@ -85331,7 +85532,7 @@ status open
 
 \begin_layout Plain Layout
 
-step [number]
+step [ number ]
 \end_layout
 
 \end_inset
@@ -86984,52 +87185,52 @@ status open
 
 \begin_layout Plain Layout
 
-0.000000e+000  -1.845890e-006  0.000000e+000  0.000000e+000
+0.000000e+00  -1.845890e-06  0.000000e+00  0.000000e+00
 \end_layout
 
 \begin_layout Plain Layout
 
-7.629471e+006   4.243518e-006  7.629471e+006 -4.930171e-006
+7.629471e+06   4.243518e-06  7.629471e+06 -4.930171e-06
 \end_layout
 
 \begin_layout Plain Layout
 
-1.525894e+007  -5.794628e-006  1.525894e+007  4.769020e-006 
+1.525894e+07  -5.794628e-06  1.525894e+07  4.769020e-06
 \end_layout
 
 \begin_layout Plain Layout
 
-2.288841e+007   5.086875e-006  2.288841e+007 -3.670687e-006 
+2.288841e+07   5.086875e-06  2.288841e+07 -3.670687e-06
 \end_layout
 
 \begin_layout Plain Layout
 
-3.051788e+007  -3.683623e-006  3.051788e+007  1.754215e-006 
+3.051788e+07  -3.683623e-06  3.051788e+07  1.754215e-06
 \end_layout
 
 \begin_layout Plain Layout
 
-3.814735e+007   1.330798e-006  3.814735e+007 -1.091843e-006 
+3.814735e+07   1.330798e-06  3.814735e+07 -1.091843e-06
 \end_layout
 
 \begin_layout Plain Layout
 
-4.577682e+007  -3.804620e-007  4.577682e+007  2.274678e-006 
+4.577682e+07  -3.804620e-07  4.577682e+07  2.274678e-06
 \end_layout
 
 \begin_layout Plain Layout
 
-5.340630e+007   9.047444e-007  5.340630e+007 -3.815083e-006
+5.340630e+07   9.047444e-07  5.340630e+07 -3.815083e-06
 \end_layout
 
 \begin_layout Plain Layout
 
-6.103577e+007  -2.792511e-006  6.103577e+007  4.766727e-006 
+6.103577e+07  -2.792511e-06  6.103577e+07  4.766727e-06
 \end_layout
 
 \begin_layout Plain Layout
 
-6.866524e+007   5.657498e-006  6.866524e+007 -2.397679e-006   
+6.866524e+07   5.657498e-06  6.866524e+07 -2.397679e-06
 \end_layout
 
 \begin_layout Plain Layout
@@ -87292,23 +87493,18 @@ status open
 
 \begin_layout Plain Layout
 
-!freq            ReS11           ImS11           ReS21           ...
+!freq              ReS11          ImS11       ReS21    ...
  
 \end_layout
 
 \begin_layout Plain Layout
 
- 2.500000e+006  -1.358762e-003  -1.726349e-002   9.966563e-001
+ 2.500000e+06 -1.358762e-03 -1.726349e-02 9.966563e-01
 \end_layout
 
 \begin_layout Plain Layout
 
- 5.000000e+006  -5.439573e-003  -3.397117e-002   9.867253e-001 
-\end_layout
-
-\begin_layout Plain Layout
-
-....
+ 5.000000e+06 -5.439573e-03 -3.397117e-02 9.867253e-01 ...
  
 \end_layout
 
@@ -88807,13 +89003,11 @@ term The mfb name of the current terminal.
 
 \begin_layout Description
 ticmarks An integer value n, n tics (a small 'x') will be set on your graph.
- (Arrangement of the tics ?)
 \end_layout
 
 \begin_layout Description
 ticlist A list of integers, e.g.
- ( 4 14 24 ) to set tics (small 'x') on your graph.(Arrangement of the tics
- ?)
+ ( 4 14 24 ) to set tics (small 'x') on your graph.
 \end_layout
 
 \begin_layout Description
@@ -90212,7 +90406,7 @@ status open
 
 \begin_layout Plain Layout
 
-+ (val > (lolimit + (part-1)*delta)))
++         (val > (lolimit + (part-1)*delta)))
 \end_layout
 
 \begin_layout Plain Layout
@@ -90588,7 +90782,12 @@ status open
 
 \begin_layout Plain Layout
 
-** MOSFET Gain Stage (AC): Benchmarking Implementation of BSIM4.0.0 
+** MOSFET Gain Stage (AC):
+\end_layout
+
+\begin_layout Plain Layout
+
+** Benchmarking Implementation of BSIM4.0.0
 \end_layout
 
 \begin_layout Plain Layout
@@ -90676,33 +90875,52 @@ while loopcounter lt flen
 
 \begin_layout Plain Layout
 
-  let vout2 = v(2)[loopcounter]  $ generate a single point complex vector
+  let vout2 = v(2)[loopcounter] $ generate a single point
 \end_layout
 
 \begin_layout Plain Layout
 
-  let vout2re = real(vout2)  $ generate a single point real vector
+                                $ complex vector
 \end_layout
 
 \begin_layout Plain Layout
 
-  let vout2im = imag(vout2)  $ generate a single point imaginary vector
+  let vout2re = real(vout2)     $ generate a single point real vector
 \end_layout
 
 \begin_layout Plain Layout
 
-  let vout3 = v(3)[loopcounter]  $ generate a single point complex vector
-  
+  let vout2im = imag(vout2)     $ generate a single point
 \end_layout
 
 \begin_layout Plain Layout
 
-  let vout3re = real(vout3)  $ generate a single point real vector
+                                $ imaginary vector
 \end_layout
 
 \begin_layout Plain Layout
 
-  let vout3im = imag(vout3)  $ generate a single point imaginary vector
+  let vout3 = v(3)[loopcounter] $ generate a single
+\end_layout
+
+\begin_layout Plain Layout
+
+                                $ point complex vector
+\end_layout
+
+\begin_layout Plain Layout
+
+  let vout3re = real(vout3)     $ generate a single point real vector
+\end_layout
+
+\begin_layout Plain Layout
+
+  let vout3im = imag(vout3)     $ generate a single point
+\end_layout
+
+\begin_layout Plain Layout
+
+                                $ imaginary vector
 \end_layout
 
 \begin_layout Plain Layout
@@ -90712,12 +90930,22 @@ while loopcounter lt flen
 
 \begin_layout Plain Layout
 
-  echo  bbb "$&freq" "$&vout2re" "$&vout2im" "$&vout3re" "$&vout3im" >>
+  echo  bbb "$&freq" "$&vout2re" "$&vout2im"
 \end_layout
 
 \begin_layout Plain Layout
 
-+text.txt   $ append text and data to file (continued fromm line above)
++ "$&vout3re" "$&vout3im" >> text.txt   $ append text and
+\end_layout
+
+\begin_layout Plain Layout
+
+                                        $ data to file
+\end_layout
+
+\begin_layout Plain Layout
+
+                                        $ (continued from line above)
 \end_layout
 
 \begin_layout Plain Layout
@@ -91278,7 +91506,7 @@ ngspice s-param.cir
 \end_layout
 
 \begin_layout Section
-MISCELLANEOUS (old stuff, has to be checked for relevance)
+MISCELLANEOUS
 \end_layout
 
 \begin_layout Standard
@@ -91319,7 +91547,7 @@ If X is being used, the cursor may be positioned at any point on the screen
 \end_layout
 
 \begin_layout Section
-Bugs (old stuff, has to be checked for relevance)
+Bugs
 \end_layout
 
 \begin_layout Standard
@@ -91406,8 +91634,12 @@ status open
 
 \begin_layout Plain Layout
 
-*****Single NMOS Transistor For BSIM3V3.1  general purpose check (Id-Vd)
- *** 
+***** Single NMOS Transistor For BSIM3V3.1
+\end_layout
+
+\begin_layout Plain Layout
+
+***** general purpose check (Id-Vd) ***
 \end_layout
 
 \begin_layout Plain Layout
@@ -91998,10 +92230,6 @@ $ ngspice xspice_c1_print.cir
 \end_layout
 
 \begin_layout Standard
-================================================================
-\end_layout
-
-\begin_layout Standard
 One way is to setup your printing like this:
 \end_layout
 
@@ -92049,10 +92277,6 @@ hardcopy temp.ps vcc coll emit
 
 \begin_layout Standard
 Then print the postscript file temp.ps to a postscript printer.
-\end_layout
-
-\begin_layout Standard
-================================================================
 \end_layout
 
 \begin_layout Standard
@@ -92142,10 +92366,6 @@ Then print the postscript file temp.ps to a postscript printer.
 \end_layout
 
 \begin_layout Standard
-================================================================
-\end_layout
-
-\begin_layout Standard
 You can also direct your output directly to a designated printer (not available
  in MS Windows):
 \end_layout
@@ -92178,10 +92398,6 @@ set hcopydev=kec3112-clr
 
 \family typewriter
 hardcopy out.tmp vcc coll emit
-\end_layout
-
-\begin_layout Standard
-=================================================================
 \end_layout
 
 \begin_layout Section
@@ -92814,42 +93030,42 @@ typedef struct vecinfo
 
 \begin_layout Plain Layout
 
-    int number;       /* number of vector, as position in the 
+   int number;       /* number of vector, as position in the
 \end_layout
 
 \begin_layout Plain Layout
 
-                         linked list of vectors, starts with 0 */
+                        linked list of vectors, starts with 0 */
 \end_layout
 
 \begin_layout Plain Layout
 
-    char *vecname;    /* name of the actual vector */
+   char *vecname;    /* name of the actual vector */
 \end_layout
 
 \begin_layout Plain Layout
 
-    bool is_real;     /* TRUE if the actual vector has real data */
+   bool is_real;     /* TRUE if the actual vector has real data */
 \end_layout
 
 \begin_layout Plain Layout
 
-    void *pdvec;      /* a void pointer to struct dvec *d, the 
+   void *pdvec;      /* a void pointer to struct dvec *d, the
 \end_layout
 
 \begin_layout Plain Layout
 
-                         actual vector */
+                        actual vector */
 \end_layout
 
 \begin_layout Plain Layout
 
-    void *pdvecscale; /* a void pointer to struct dvec *ds, 
+   void *pdvecscale; /* a void pointer to struct dvec *ds,
 \end_layout
 
 \begin_layout Plain Layout
 
-                         the scale vector */
+                        the scale vector */
 \end_layout
 
 \begin_layout Plain Layout
@@ -96448,12 +96664,12 @@ for { set i 0 } { $i < $points } { incr i } {
 
 \begin_layout Plain Layout
 
-set t [ expr { $t + $tstep } ]
+    set t [ expr { $t + $tstep } ]
 \end_layout
 
 \begin_layout Plain Layout
 
-set temperatures "$temperatures $t"
+    set temperatures "$temperatures $t"
 \end_layout
 
 \begin_layout Plain Layout
@@ -96528,13 +96744,22 @@ foreach t $points {
 
 \begin_layout Plain Layout
 
-set res_temp [expr " $res * exp ( $B * ( 1 / ($tzero + $t) - 1 / ( $tzero
- + $tref ) ) ) " ]
+        set res_temp [expr " $res *
 \end_layout
 
 \begin_layout Plain Layout
 
-set thermistance "$thermistance $res_temp"
++       exp ( $B * ( 1 / ($tzero + $t) -
+\end_layout
+
+\begin_layout Plain Layout
+
++       1 / ( $tzero + $tref ) ) ) " ]
+\end_layout
+
+\begin_layout Plain Layout
+
+        set thermistance "$thermistance $res_temp"
 \end_layout
 
 \begin_layout Plain Layout
@@ -96598,7 +96823,7 @@ foreach t $points {
 
 \begin_layout Plain Layout
 
-set tref " $tref [ expr " 6 * (2.275-0.005*($t - 20) ) - 9" ] "
+    set tref "$tref[expr "6*(2.275-0.005*($t-20))-9"]"
 \end_layout
 
 \begin_layout Plain Layout
@@ -96653,16 +96878,38 @@ status open
 
 \begin_layout Plain Layout
 
-### As component values are modified by a spice::alter Component values
- can be considered as global variable.
+### As component values are modified by a spice::alter
 \end_layout
 
 \begin_layout Plain Layout
 
-### R10 and R12 are not passed to iteration function because it is expected
- to be correct, i.e.
- to have been modified soon before proc iteration { t } { set tzero 273.15
- spice::alter r11 = [ thermistance_calc 10000 3900 $t ]
+### Component values can be considered as global variable.
+\end_layout
+
+\begin_layout Plain Layout
+
+### R10 and R12 are not passed to iteration function
+\end_layout
+
+\begin_layout Plain Layout
+
+### because it is expected to be correct, i.e.
+ to
+\end_layout
+
+\begin_layout Plain Layout
+
+### have been modified soon before
+\end_layout
+
+\begin_layout Plain Layout
+
+proc iteration { t } { set tzero 273.15 spice::alter
+\end_layout
+
+\begin_layout Plain Layout
+
+   r11 = [ thermistance_calc 10000 3900 $t ]
 \end_layout
 
 \begin_layout Plain Layout
@@ -96688,19 +96935,28 @@ spice::vectoblt vref_temp tref_tmp
 
 \begin_layout Plain Layout
 
-###NOTE:
+### NOTE:
 \end_layout
 
 \begin_layout Plain Layout
 
-###As the library is executed once for the whole script execution, it is
- important to manage the memory
+### As the library is executed once for the
 \end_layout
 
 \begin_layout Plain Layout
 
-###and regularly destroy unused data set.
- The data computed here will not be reused.
+### whole script execution, it is important to manage the memory
+\end_layout
+
+\begin_layout Plain Layout
+
+### and regularly destroy unused data set.
+ The data
+\end_layout
+
+\begin_layout Plain Layout
+
+### computed here will not be reused.
  Clean it
 \end_layout
 
@@ -96767,13 +97023,17 @@ spice::alter r12 = $r12
 
 \begin_layout Plain Layout
 
-foreach point [ temperatures_blt range 0 [ expr " [temperatures_blt length
- ] - 1" ] ] {
+foreach point [ temperatures_blt range 0
 \end_layout
 
 \begin_layout Plain Layout
 
-tref_blt append [ iteration $point ]
++       [ expr " [temperatures_blt length ] - 1" ] ] {
+\end_layout
+
+\begin_layout Plain Layout
+
++       tref_blt append [ iteration $point ]
 \end_layout
 
 \begin_layout Plain Layout
@@ -96783,8 +97043,12 @@ tref_blt append [ iteration $point ]
 
 \begin_layout Plain Layout
 
-set result [ blt::vector expr " 1000 * sum(( tref_blt - expected_blt )^2
- )" ]
+set result [ blt::vector expr " 1000 *
+\end_layout
+
+\begin_layout Plain Layout
+
+        sum(( tref_blt - expected_blt )^2 )" ]
 \end_layout
 
 \begin_layout Plain Layout
@@ -96834,8 +97098,12 @@ status open
 
 \begin_layout Plain Layout
 
-proc disp_curve { r10 r12 } { .g configure -title "Valeurs optimales: R10
- = $r10 R12 = $r12" }
+proc disp_curve { r10 r12 }
+\end_layout
+
+\begin_layout Plain Layout
+
++  { .g configure -title "Valeurs optimales: R10 = $r10 R12 = $r12" }
 \end_layout
 
 \end_inset
@@ -96909,8 +97177,12 @@ append [ temperatures_calc -25 75 30 ] expected_blt
 
 \begin_layout Plain Layout
 
-append [ tref_calc [temperatures_blt range 0 [ expr " [ temperatures_blt
- length ] - 1" ] ] ]
+append [ tref_calc [temperatures_blt range 0
+\end_layout
+
+\begin_layout Plain Layout
+
++      [ expr " [ temperatures_blt length ] - 1" ] ] ]
 \end_layout
 
 \begin_layout Plain Layout
@@ -96925,13 +97197,22 @@ pack .g -side top -fill both -expand true
 
 \begin_layout Plain Layout
 
-.g element create real -pixels 4 -xdata temperatures_blt -ydata tref_blt
+.g element create real -pixels 4 -xdata temperatures_blt
 \end_layout
 
 \begin_layout Plain Layout
 
-.g element create expected -fill red -pixels 0 -dashes dot -xdata temperatures_bl
-t -ydata expected_blt
++       -ydata tref_blt
+\end_layout
+
+\begin_layout Plain Layout
+
+.g element create expected -fill red -pixels 0 -dashes
+\end_layout
+
+\begin_layout Plain Layout
+
++       dot -xdata temperatures_blt -ydata expected_blt
 \end_layout
 
 \end_inset
@@ -96977,8 +97258,12 @@ spice::source FB14.cir
 
 \begin_layout Plain Layout
 
-set r10r12 [ ::math::optimize::minimumSteepestDescent cost { 10000 10000
- } 0.1 50 ]
+set r10r12 [ ::math::optimize::minimumSteepestDescent
+\end_layout
+
+\begin_layout Plain Layout
+
++            cost { 10000 10000 } 0.1 50 ]
 \end_layout
 
 \begin_layout Plain Layout
@@ -97042,13 +97327,17 @@ spice::alter r12 = $r12
 
 \begin_layout Plain Layout
 
-foreach point [ temperatures_blt range 0 [ expr " [temperatures_blt length
- ] - 1" ] ] {
+foreach point [ temperatures_blt range 0
 \end_layout
 
 \begin_layout Plain Layout
 
-tref_blt append [ iteration $point ]
++   [ expr " [temperatures_blt length ] - 1" ] ] {
+\end_layout
+
+\begin_layout Plain Layout
+
+        tref_blt append [ iteration $point ]
 \end_layout
 
 \begin_layout Plain Layout
@@ -97310,7 +97599,12 @@ after 100 bltupdate }
 
 \begin_layout Plain Layout
 
-bltupdate .chart element create a0 -color red -xdata stime -ydata a0
+bltupdate .chart element create a0 -color red -xdata
+\end_layout
+
+\begin_layout Plain Layout
+
++       stime -ydata a0
 \end_layout
 
 \begin_layout Plain Layout
@@ -98614,7 +98908,12 @@ M1 1 2 0 0 MOD1 L=4U W=6U AD=10P AS=10P
 
 \begin_layout Plain Layout
 
-* VIDS MEASURES ID, WE COULD HAVE USED VDS, BUT ID WOULD BE NEGATIVE
+* VIDS MEASURES ID, WE COULD HAVE USED VDS,
+\end_layout
+
+\begin_layout Plain Layout
+
+* BUT ID WOULD BE NEGATIVE
 \end_layout
 
 \begin_layout Plain Layout
@@ -98884,7 +99183,7 @@ height_special "totalheight"
 status open
 
 \begin_layout Plain Layout
-Continue 4 Bit adder :
+Continue 4 Bit adder:
 \end_layout
 
 \begin_layout Plain Layout
@@ -99203,22 +99502,42 @@ status open
 
 \begin_layout Plain Layout
 
-M1 out in2 Vdd Vdd p1 W=7.5u L=0.35u pd=13.5u ad=22.5p ps=13.5u as=22.5p
+M1 out in2 Vdd Vdd p1 W=7.5u L=0.35u pd=13.5u ad=22.5p
 \end_layout
 
 \begin_layout Plain Layout
 
-M2 net.1 in2 0 0 n1   W=3u   L=0.35u pd=9u    ad=9p    ps=9u    as=9p
++  ps=13.5u as=22.5p
 \end_layout
 
 \begin_layout Plain Layout
 
-M3 out in1 Vdd Vdd p1 W=7.5u L=0.35u pd=13.5u ad=22.5p ps=13.5u as=22.5p
+M2 net.1 in2 0 0 n1   W=3u   L=0.35u pd=9u    ad=9p
 \end_layout
 
 \begin_layout Plain Layout
 
-M4 out in1 net.1 0 n1 W=3u   L=0.35u pd=9u    ad=9p    ps=9u    as=9p
++  ps=9u    as=9p
+\end_layout
+
+\begin_layout Plain Layout
+
+M3 out in1 Vdd Vdd p1 W=7.5u L=0.35u pd=13.5u ad=22.5p
+\end_layout
+
+\begin_layout Plain Layout
+
++  ps=13.5u as=22.5p
+\end_layout
+
+\begin_layout Plain Layout
+
+M4 out in1 net.1 0 n1 W=3u   L=0.35u pd=9u    ad=9p
+\end_layout
+
+\begin_layout Plain Layout
+
++  ps=9u    as=9p
 \end_layout
 
 \begin_layout Plain Layout
@@ -99549,57 +99868,69 @@ status open
 
 \begin_layout Plain Layout
 
-TRANSMISSION-LINE INVERTER
+Transmission-line inverter
 \end_layout
 
 \begin_layout Plain Layout
 
-V1 1 0 PULSE(0 1 0 0.1N)
 \end_layout
 
 \begin_layout Plain Layout
 
-R1 1 2 50
+v1 1 0 pulse(0 1 0 0.1n)
 \end_layout
 
 \begin_layout Plain Layout
 
-X1 2 0 0 4 TLINE
+r1 1 2 50
 \end_layout
 
 \begin_layout Plain Layout
 
-R2 4 0 50
+x1 2 0 0 4 tline
 \end_layout
 
 \begin_layout Plain Layout
 
-.SUBCKT TLINE 1 2 3 4
+r2 4 0 50
 \end_layout
 
 \begin_layout Plain Layout
 
-T1 1 2 3 4 Z0=50 TD=1.5NS
 \end_layout
 
 \begin_layout Plain Layout
 
-T2 2 0 4 0 Z0=100 TD=1NS
+.subckt tline 1 2 3 4
 \end_layout
 
 \begin_layout Plain Layout
 
-.ENDS TLINE
+t1 1 2 3 4 z0=50 td=1.5ns
 \end_layout
 
 \begin_layout Plain Layout
 
-.TRAN 0.1NS 20NS
+t2 2 0 4 0 z0=100 td=1ns
 \end_layout
 
 \begin_layout Plain Layout
 
-.END
+.ends tline
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 0.1ns 20ns
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
 \end_layout
 
 \end_inset
@@ -100839,32 +101170,32 @@ R2 0 OUT 141
 
 \begin_layout Plain Layout
 
-*    alter c1 = unif(1e-09, 0.1)
+*   alter c1 = unif(1e-09, 0.1)
 \end_layout
 
 \begin_layout Plain Layout
 
-*    alter l1 = aunif(10e-06, 2e-06)
+*   alter l1 = aunif(10e-06, 2e-06)
 \end_layout
 
 \begin_layout Plain Layout
 
-*    alter c2 = aunif(1e-09, 100e-12)
+*   alter c2 = aunif(1e-09, 100e-12)
 \end_layout
 
 \begin_layout Plain Layout
 
-*    alter l2 = unif(10e-06, 0.2)
+*   alter l2 = unif(10e-06, 0.2)
 \end_layout
 
 \begin_layout Plain Layout
 
-*    alter l3 = aunif(40e-06, 8e-06)
+*   alter l3 = aunif(40e-06, 8e-06)
 \end_layout
 
 \begin_layout Plain Layout
 
-*    alter c3 = unif(250e-12, 0.15)
+*   alter c3 = unif(250e-12, 0.15)
 \end_layout
 
 \begin_layout Plain Layout
@@ -101870,27 +102201,27 @@ Tutorial #1
 \end_layout
 
 \begin_layout LyX-Code
-Alter:yes         $do we want to do corner analysis?
+Alter:yes         $ do we want to do corner analysis?
 \end_layout
 
 \begin_layout LyX-Code
-MonteCarlo:yes    $do we want to do MonteCarlo analysis?
+MonteCarlo:yes    $ do we want to do MonteCarlo analysis?
 \end_layout
 
 \begin_layout LyX-Code
-AlterMC cost:3.00 $point at which we want to start ALTER and/or
-\begin_inset Newline newline
-\end_inset
-
-                   MONTECARLO
+AlterMC cost:3.00 $ point at which we want to start ALTER and/or
 \end_layout
 
 \begin_layout LyX-Code
-ExecuteRF:no      $Execute or no the RF module to add RF parasitics?
+                  $ MONTECARLO
 \end_layout
 
 \begin_layout LyX-Code
-SomethingElse:    $
+ExecuteRF:no      $ Execute or no the RF module to add RF parasitics?
+\end_layout
+
+\begin_layout LyX-Code
+SomethingElse:
 \end_layout
 
 \begin_layout LyX-Code
