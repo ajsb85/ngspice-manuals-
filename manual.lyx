@@ -103224,87 +103224,59 @@ reference "cap:Example-Circuit-1"
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 Small Signal Amplifier 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 * 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *This circuit simulates a simple small signal amplifier.
  
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 * 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 Vin          Input 0                    0 SIN(0 .1 500Hz)
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 R_source     Input Amp_In               100 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 C1           Amp_In 0                   1uF 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 R_Amp_Input  Amp_In 0                   1MEG 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 E1           (Amp:Out 0) (Amp_In 0)    -10 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 R_Load       Amp_Out 0                  1000
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 * 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .Tran 1.0u 0.01 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 * 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .end
 \end_layout
 
@@ -103511,164 +103483,110 @@ reference "cap:Example-Circuit-2"
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 Small Signal Amplifier with Limit Diodes
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *This circuit simulates a small signal amplifier
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *with a diode limiter.
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .dc Vin -1 1 .05
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 Vin       Input 0 DC            0
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 R_source  Input Amp_In        100
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 D_Neg     0 Amp_In            1n4148
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 D_Pos     Amp_In 0            1n4148
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 C1        Amp_In 0            1uF
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 X1        Amp_In 0 Amp.Out    Amplifier
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 R_Load    Amp_Out 0           1000
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 + tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 + ibv=1.000E-04)
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .subckt Amplifier Input Common Output
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 E1        (Output Common) (Input Common) -10
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 R_Input   Input           Common 1meg
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .ends Amplifier
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .end
 \end_layout
 
@@ -103772,20 +103690,14 @@ The model statement that provides this information is:
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 +                tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 +                bv=1.000E+02 ibv=1.000E-04)
 \end_layout
 
@@ -103837,8 +103749,6 @@ reference "cap:Example-Circuit-1"
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 X1 Amp_In 0 Amp_Out 
 \end_layout
 
@@ -103861,8 +103771,6 @@ X
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .subckt <Name> <Node1> <Node2> <Node3> ...
 \end_layout
 
@@ -103876,8 +103784,6 @@ This statement specifies that the lines that follow are part of the Amplifier
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .ends <Name>
 \end_layout
 
@@ -103915,153 +103821,103 @@ reference "cap:Example-Circuit-2"
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 Small Signal Amplifier 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 * 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *This circuit simulates a small signal amplifier 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *with a diode limiter.
  
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 * 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .dc Vin -1 1 .05 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 * 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 Vin       Input 0             DC 0 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 R_source  Input Amp_In        100 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 * 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 D_Neg 0   Amp_In              1n4148 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 D_Pos     Amp_In 0            1n4148 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 C1        Amp_In 0            1uF 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 A1        Amp_In 0 Amp_Out    Amplifier 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 R_Load    Amp_Out 0           1000 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 * 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 + tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 + ibv=1.000E-04)
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 *
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .model Amplifier Amp (gain = -10 in_offset = 1e-3 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 +                     rin = 1meg rout = 0.4) 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 * 
 \end_layout
 
 \begin_layout LyX-Code
-
-\size small
 .end
 \end_layout
 
