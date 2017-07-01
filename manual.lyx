@@ -63842,8 +63842,12 @@ PIVREL=x resets the relative ratio between the largest column entry and
  an acceptable pivot value.
  The default value is 1.0e-3.
  In the numerical pivoting algorithm the allowed minimum pivot value is
- determined by EPSREL=AMAX1(PIVREL*MAXVAL, PIVTOL) where MAXVAL is the maximum
- element in the column where a pivot is sought (partial pivoting).
+ determined by 
+\begin_inset Formula $\mathtt{EPSREL}=\mathtt{AMAX1}(\mathtt{PIVREL}\cdot\mathtt{MAXVAL},\:\mathtt{PIVTOL})$
+\end_inset
+
+ where MAXVAL is the maximum element in the column where a pivot is sought
+ (partial pivoting).
 \end_layout
 
 \begin_layout Description
