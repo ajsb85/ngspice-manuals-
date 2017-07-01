@@ -1952,7 +1952,7 @@ The algorithm has reached convergence when the difference between the last
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\left|v_{n}^{(k+1)}-v_{n}^{(k)}\right|\leq\mathtt{RELTOL}\:v_{n_{max}}+\mathtt{VNTOL}
+\left|v_{n}^{(k+1)}-v_{n}^{(k)}\right|\leq\mathtt{RELTOL}\:v_{n_{max}}+\mathtt{VNTOL},
 \end{equation}
 
 \end_inset
@@ -1967,7 +1967,7 @@ where
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-v_{n_{max}}=\max\left(\left|v_{n}^{(k+1)}\right|,\left|v_{n}^{(k)}\right|\right)
+v_{n_{max}}=\max\left(\left|v_{n}^{(k+1)}\right|,\left|v_{n}^{(k)}\right|\right).
 \end{equation}
 
 \end_inset
@@ -2027,7 +2027,7 @@ Ngspice computes the difference between the value of the nonlinear function
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-\left|\widehat{i_{branch}^{(k+1)}}-i_{branch}^{(k)}\right|\leq\mathtt{RELTOL}\:i_{br_{max}}+\mathtt{ABSTOL}
+\left|\widehat{i_{branch}^{(k+1)}}-i_{branch}^{(k)}\right|\leq\mathtt{RELTOL}\:i_{br_{max}}+\mathtt{ABSTOL},
 \end{equation}
 
 \end_inset
@@ -2042,7 +2042,7 @@ where
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-i_{br_{max}}=\max\left(\widehat{i_{branch}^{(k+1)}},i_{branch}^{(k)}\right)
+i_{br_{max}}=\max\left(\widehat{i_{branch}^{(k+1)}},i_{branch}^{(k)}\right).
 \end{equation}
 
 \end_inset
@@ -9567,7 +9567,7 @@ Ngspice calculates the nominal resistance as
 \begin{alignedat}{1}\begin{array}{cc}
 R_{nom}= & \frac{{{\rm VALUE}\:{\rm scale}}}{m}\\
 \\
-R_{acnom}= & \frac{{{\rm ac}\:{\rm scale}}}{m}
+R_{acnom}= & \frac{{{\rm ac}\:{\rm scale}}}{m}.
 \end{array}\end{alignedat}
 \end{equation}
 
@@ -13786,7 +13786,7 @@ with
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-L(T)=L({\rm TNOM})\:\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr)
+L(T)=L({\rm TNOM})\:\Bigl(1+TC_{1}(T-{\rm TNOM})+TC_{2}(T-{\rm TNOM})^{2}\Bigr),
 \end{equation}
 
 \end_inset
@@ -16364,7 +16364,7 @@ The shape of the waveform is described by the following formula:
 \begin{equation}
 V\left(t\right)=\begin{cases}
 V0 & \mathrm{if\;0\leq t}<TD\\
-V0+VA\:\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi\cdot FREQ\cdot\left(t-TD\right)\right) & \mathrm{if}\;TD\leq t<TSTOP
+V0+VA\:\mathrm{e}^{-\left(t-TD\right)THETA}\sin\left(2\pi\cdot FREQ\cdot\left(t-TD\right)\right) & \mathrm{if}\;TD\leq t<TSTOP.
 \end{cases}
 \end{equation}
 
@@ -16735,7 +16735,7 @@ The shape of the waveform is described by the following formula:
 
 \begin_layout Standard
 Let 
-\begin_inset Formula $V21=V2-V1\;V12=V1-V2$
+\begin_inset Formula $V21=V2-V1\text{,}\:V12=V1-V2$
 \end_inset
 
 :
