@@ -5340,22 +5340,7 @@ status open
 
 \begin_layout LyX-Code
 
-.INCLUDE common/bsim3-param.mod
-\end_layout
-
-\begin_layout LyX-Code
-
-.INCLUDE /ngspice/lib/common/bsim3-param.mod
-\end_layout
-
-\begin_layout LyX-Code
-
-.INCLUDE ~/bsim3-param.mod
-\end_layout
-
-\begin_layout LyX-Code
-
-.INCLUDE "factory bsim3 param.mod"
+.INCLUDE /users/spice/common/bsim3-param.mod
 \end_layout
 
 \end_inset
@@ -5386,95 +5371,6 @@ Frequently, portions of circuit descriptions will be reused in several input
 \begin_layout Standard
 There is no restriction on the file name imposed by ngspice beyond those
  imposed by the local operating system.
- Filenames with spaces must be enclosed in either single or double quotes.
- 
-\end_layout
-
-\begin_layout Standard
-The filename is found either in 
-\family typewriter
-
-\begin_inset Quotes eld
-\end_inset
-
-.
-\begin_inset Quotes erd
-\end_inset
-
-
-\family default
-, in one of the filepaths listed in 
-\family sans
-sourcepath
-\family default
- (see 
-\family typewriter
-spinit
-\family default
-), or in the user's home directory as indicated by 
-\family sans
-
-\begin_inset Quotes eld
-\end_inset
-
-~
-\begin_inset Quotes erd
-\end_inset
-
-
-\family default
- (this expands to 
-\family sans
-
-\begin_inset Quotes eld
-\end_inset
-
-drive:/Users/yourname/Documents
-\begin_inset Quotes erd
-\end_inset
-
-
-\family default
- on the Windows OS).
- Absolute file paths (
-\family sans
-c:
-\backslash
-mypath
-\backslash
-test.lib
-\family default
- on Windows or 
-\family sans
-/ngspice/lib/test.lib
-\family default
- on Linux) are allowed, too.
-\end_layout
-
-\begin_layout Standard
-The 
-\family typewriter
-.include
-\family default
- command works recursively.
- This means that a 
-\family typewriter
-
-\begin_inset Quotes eld
-\end_inset
-
-.
-\begin_inset Quotes erd
-\end_inset
-
-
-\family default
- reference in an included file refers to the directory the included file
- is in, not to the directory of the file that first called 
-\family typewriter
-.inc
-\family default
-.
 \end_layout
 
 \begin_layout Section
@@ -5531,7 +5427,7 @@ status open
 
 \begin_layout LyX-Code
 
-.LIB common/mosfets.lib mos1
+.LIB /users/spice/common/mosfets.lib mos1
 \end_layout
 
 \end_inset
@@ -11272,7 +11168,7 @@ EF
 \begin_inset Text
 
 \begin_layout Plain Layout
-flicker noise frequency exponent
+flicker noise frequnecy exponent
 \end_layout
 
 \end_inset
@@ -17634,7 +17530,7 @@ r
 r = 10ns
 \shape default
 , the sequence between 10ns and 50ns is repeated forever.
- The 
+ the 
 \emph on
 r
 \emph default
@@ -21432,7 +21328,7 @@ reference "sub:par('expression'):-Algebraic-expressions"
 i(
 \series medium
 \shape italic
-'Device'
+<Device>
 \series default
 \shape default
 )
@@ -28884,11 +28780,7 @@ Flicker noise exponent
 
 \begin_layout Standard
 Diode models may be described in the input file (or an file included by
- 
-\family typewriter
-.inc
-\family default
-) according to the following example:
+ .inc) according to the following example:
 \end_layout
 
 \begin_layout Standard
@@ -29840,7 +29732,7 @@ level=2 : This is a modified version of the original SPICE BJT that models
 \end_layout
 
 \begin_layout Itemize
-level=4, 9: Advanced VBIC model (see 
+level=4: Advanced VBIC model (see 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.designers-guide.org/VBIC/"
@@ -30137,12 +30029,12 @@ tnom
 \end_layout
 
 \begin_layout Standard
-The level 4 and level 9 models (VBIC) have the following improvements beyond
- the GP models: improved Early effect modeling, quasi-saturation modeling,
- parasitic substrate transistor modeling, parasitic fixed (oxide) capacitance
- modeling, includes an avalanche multiplication model, improved temperature
- modeling, base current is decoupled from collector current, electrothermal
- modeling, smooth and continuous mode.
+The level 4 model (VBIC) has the following improvements beyond the GP models:
+ improved Early effect modeling, quasi-saturation modeling, parasitic substrate
+ transistor modeling, parasitic fixed (oxide) capacitance modeling, includes
+ an avalanche multiplication model, improved temperature modeling, base
+ current is decoupled from collector current, electrothermal modeling, smooth
+ and continuous mode.
 \end_layout
 
 \begin_layout Standard
@@ -40435,11 +40327,7 @@ version
  Further model parameters are optional and replace ngspice default values.
  Due to the large number of parameters (more than 100 for modern models),
  model cards may be stored in extra files and loaded into the netlist by
- the 
-\family typewriter
-.include
-\family default
- (
+ the .include (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:.INCLUDE"
@@ -45344,7 +45232,8 @@ X2MZ
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivity of mobility to substrate bias at v=0
+Sens.
+ of mobility to substrate bias at v=0
 \end_layout
 
 \end_inset
@@ -45385,7 +45274,8 @@ X2E
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivity of drain-induced barrier lowering effect to substrate bias
+Sens.
+ of drain-induced barrier lowering effect to substrate bias
 \end_layout
 
 \end_inset
@@ -45426,7 +45316,8 @@ X3E
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivity of drain-induced barrier lowering effect to drain bias at 
+Sens.
+ of drain-induced barrier lowering effect to drain bias at 
 \begin_inset Formula $V_{ds}=V_{dd}$
 \end_inset
 
@@ -45471,8 +45362,8 @@ X2U0
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivity of transverse field mobility degradation effect to substrate
- bias
+Sens.
+ of transverse field mobility degradation effect to substrate bias
 \end_layout
 
 \end_inset
@@ -45513,7 +45404,8 @@ X2U1
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivity of velocity saturation effect to substrate bias
+Sens.
+ of velocity saturation effect to substrate bias
 \end_layout
 
 \end_inset
@@ -45599,7 +45491,8 @@ X2MS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivity of mobility to substrate bias at 
+Sens.
+ of mobility to substrate bias at 
 \begin_inset Formula $V_{ds}=V_{dd}$
 \end_inset
 
@@ -45644,7 +45537,8 @@ X3MS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivity of mobility to drain bias at 
+Sens.
+ of mobility to drain bias at 
 \begin_inset Formula $V_{ds}=V_{dd}$
 \end_inset
 
@@ -45689,7 +45583,8 @@ X3U1
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivity of velocity saturation effect on drain bias at Vds=Vdd
+Sens.
+ of velocity saturation effect on drain bias at Vds=Vdd
 \end_layout
 
 \end_inset
@@ -46052,7 +45947,8 @@ NB
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivity of subthreshold slope to substrate bias
+Sens.
+ of subthreshold slope to substrate bias
 \end_layout
 
 \end_inset
@@ -46090,7 +45986,8 @@ ND
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sensitivity of subthreshold slope to drain bias
+Sens.
+ of subthreshold slope to drain bias
 \end_layout
 
 \end_inset
@@ -66676,19 +66573,6 @@ CHGTOL=x resets the charge tolerance of the program.
 \end_layout
 
 \begin_layout Description
-CONVLIMIT Enables convergence (amplitude) limiting for XSPICE code models.
- See 
-\family typewriter
-CONVSTEP
-\family default
- and 
-\family typewriter
-CONVABSSTEP
-\family default
-.
-\end_layout
-
-\begin_layout Description
 CONVSTEP=x relative step limit applied to code models.
 \end_layout
 
@@ -68684,31 +68568,12 @@ status open
 \end_layout
 
 \begin_layout Standard
-The sensitivity of 
-\family sans
-OUTVAR
-\family default
- to all non-zero device parameters is calculated when the 
-\family typewriter
-.SENS
-\family default
- analysis is specified.
- 
-\family sans
-OUTVAR
-\family default
- is a circuit variable (node voltage or voltage-source branch current).
+The sensitivity of OUTVAR to all non-zero device parameters is calculated
+ when the SENS analysis is specified.
+ OUTVAR is a circuit variable (node voltage or voltage-source branch current).
  The first form calculates sensitivity of the DC operating-point value of
- 
-\family sans
-OUTVAR
-\family default
-.
- The second form calculates sensitivity of the AC values of 
-\family sans
-OUTVAR
-\family default
-.
+ OUTVAR.
+ The second form calculates sensitivity of the AC values of OUTVAR.
  The parameters listed for AC sensitivity are the same as in an AC analysis
  (see 
 \family typewriter
@@ -68718,35 +68583,6 @@ OUTVAR
  The output values are in dimensions of change in output per unit change
  of input (as opposed to percent change in output or per percent change
  of input).
-\end_layout
-
-\begin_layout Standard
-Note that 
-\family typewriter
-.SENS
-\family default
- (and 
-\family typewriter
-sens
-\family default
-) abort with the error message 
-\begin_inset Quotes eld
-\end_inset
-
-ERROR: no data saved for Sensitivity analysis; analysis not run
-\begin_inset Quotes erd
-\end_inset
-
- when there is a previous 
-\family typewriter
-.probe
-\family default
- or 
-\family typewriter
-.save
-\family default
- directive in the file (in other words: all circuit data must still be available
- for this command to work).
 \end_layout
 
 \begin_layout Subsection
@@ -74689,11 +74525,7 @@ ngspice 1 -> source adder-mos.cir
 
 \begin_layout Standard
 others require the simulation being done already (e.g.
- 
-\family typewriter
-plot
-\family default
-):
+ plot):
 \end_layout
 
 \begin_layout Standard
@@ -77467,11 +77299,7 @@ Controls and commands
 \end_layout
 
 \begin_layout Standard
-The ngspice 
-\family typewriter
-.lib
-\family default
- command (see 
+The ngspice .lib command (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:.LIB"
@@ -80645,11 +80473,7 @@ In this ac analysis all non-linear devices are linearized around their actual
  Each output vector will be calculated relative to the input voltage (current)
  given by the ac value (Iin equals to 1 in the example below).
  The resulting node voltages (and branch currents) are complex vectors.
- Therefore you have to be careful using the 
-\family typewriter
-plot
-\family default
- command.
+ Therefore you have to be careful using the plot command.
  
 \end_layout
 
@@ -80771,12 +80595,8 @@ plot 180/PI*phase(v(2)) $ phase in deg
 \end_layout
 
 \begin_layout Standard
-In addition to the 
-\family typewriter
-plot
-\family default
- examples given above you may use the variants of vxx(node) described in
- Chapt.
+In addition to the plot examples given above you may use the variants of
+ vxx(node) described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -81580,10 +81400,10 @@ mc_source
 
 \begin_layout Standard
 
-\family typewriter
-alterparam
-\family default
- operates on global parameters defined by the 
+\series bold
+Alterparam
+\series default
+ operates on global parameters defines by the 
 \family typewriter
 .param ...
 
@@ -82886,26 +82706,10 @@ deftype [v | p] typename abbrev
 \begin_layout Standard
 defines types for vectors and plots.
  abbrev will be used to parse things like abbrev(name) and to label axes
- with 
-\family typewriter
-M<abbrev>
-\family default
-, instead of numbers.
+ with M<abbrev>, instead of numbers.
  It may be omitted.
- Also, the command `
-\family typewriter
-deftype
-\family default
- p 
-\family typewriter
-plottype
-\family default
- pattern ...' will assign plottype as the name to any plot with one of the
- patterns in its 
-\family typewriter
-Name:
-\family default
- field.
+ Also, the command `deftype p plottype pattern ...' will assign plottype as
+ the name to any plot with one of the patterns in its Name: field.
 \end_layout
 
 \begin_layout Standard
@@ -84461,24 +84265,12 @@ gnuplot file plotargs
 \end_layout
 
 \begin_layout Standard
-Like 
-\family typewriter
-plot
-\family default
-, but using 
-\family sans
-gnuplot
-\family default
- for graphics output and further data manipulation.
+Like plot, but using gnuplot for graphics output and further data manipulation.
  ngspice creates a file called 
 \family typewriter
 file.plt
 \family default
- containing the 
-\family sans
-gnuplot
-\family default
- command sequence, a file called 
+ containing the gnuplot command sequence, a file called 
 \family typewriter
 file.data
 \family default
@@ -84487,30 +84279,12 @@ file.data
 file.eps
 \family default
  containing a postscript hard-copy of the plot.
- On Linux, 
-\family sans
-gnuplot
-\family default
- is called via 
-\family sans
-xterm
-\family default
- and offers a 
-\family sans
-gnuplot
-\family default
- console to manipulate the data.
- On Windows a plot window is opened and the 
-\family sans
-gnuplot
-\family default
- command console window is available after a mouse click.
- Of course you have to have 
-\family sans
-gnuplot
-\family default
- installed properly on your system.
- 
+ On Linux gnuplot is called via xterm, which offers a gnuplot console to
+ manipulate the data.
+ On Windows a plot window is opened, the gnuplot command console window
+ is available at a mouse click.
+ Of course you have to have gnuplot installed properly on your system.
+ This option is tested with Gnuplot 4.6 (as of Jan 2014).
 \end_layout
 
 \begin_layout Standard
@@ -84527,11 +84301,7 @@ png,
 file.png
 \family default
  containing a compressed bitmap ready to including in text-processing programs
- like 
-\family sans
-Word
-\family default
- etc.
+ like Word etc.
 \end_layout
 
 \begin_layout Subsection
@@ -84577,11 +84347,7 @@ hardcopy file plotargs
 \end_layout
 
 \begin_layout Standard
-Just like 
-\family typewriter
-plot
-\family default
-, except that it creates a file called 
+Just like plot, except that it creates a file called 
 \family typewriter
 file
 \family default
@@ -84591,11 +84357,7 @@ file
 \family typewriter
 plot
 \family default
-(5) format is available by setting the 
-\family typewriter
-hcopydevtype
-\family default
- variable to 
+(5) format is available by setting the hcopydevtype variable to 
 \family typewriter
 \series bold
 plot5
@@ -84605,15 +84367,7 @@ plot5
 \family typewriter
 plot
 \family default
-(1) program or 
-\family sans
-lpr
-\family default
- with the 
-\family sans
--g
-\family default
- flag.
+(1) program or lpr with the -g flag.
  See also Chapt.
  
 \begin_inset CommandInset ref
@@ -86263,7 +86017,7 @@ reference "sec:Accessing-internal-device"
 
 \end_inset
 
-) may be useful here.
+) might not work yet.
 \end_layout
 
 \begin_layout Subsection
@@ -86907,7 +86661,7 @@ reference "sub:Tran*:-Perform-a"
 
 ) command will not change these paramaters, because loading and parsing
  is not repeated.
- You may explicitly re-load the circuit by a repeated call to the 
+ You may externally re-load the circuit by a repeated call to the 
 \family typewriter
 source
 \family default
@@ -86919,15 +86673,15 @@ reference "sub:Source:-Read-a"
 \end_inset
 
 ) command, but this may be very inefficient, because loading the circuit
- may take 10s of seconds, or even minutes with huge professional PDKs.
- After loading from source, the circuit structure is stored internally.
+ may take 10s of seconds, even minutes with huge professional PDKs.
+ After loading from extern, the circuit structure is stored internally.
 
 \family typewriter
  mc_source
 \family default
  now reads this structure from internal storage, thus avoiding loading from
- file, evalutes the statistical functions with new random numbers, and parses
- the circuit.
+ extern, evalutes the statistical functions with nre random numbers and
+ parses the circuit.
 \end_layout
 
 \begin_layout Subsection
@@ -87897,7 +87651,7 @@ plot exprs [ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
 \end_layout
 
 \begin_layout Standard
-Plot the given vectors or expression on the screen (if you are using a graphics
+Plot the given vectors or exprs on the screen (if you are on a graphics
  terminal).
  The 
 \family typewriter
@@ -87907,12 +87661,12 @@ xlimit
 \family typewriter
 ylimit
 \family default
- arguments determine the high and low x- and y-limits of the axes.
+ arguments determine the high and low x- and y-limits of the axes, respectively.
  The 
 \family typewriter
 xindices
 \family default
- arguments determine what range of points are to be plotted — everything
+ arguments determine what range of points are to be plotted - everything
  between the 
 \family typewriter
 xilo
@@ -87921,16 +87675,12 @@ xilo
 \family typewriter
 xihi
 \family default
-'th point is used.
+'th point is plotted.
  The 
 \family typewriter
 xcompress
 \family default
- argument specifies that only one out of every 
-\family sans
-comp
-\family default
- points should be plotted.
+ argument specifies that only one out of every comp points should be plotted.
  If an 
 \family typewriter
 xdelta
@@ -87965,15 +87715,11 @@ xdel
 \family typewriter
 ydel
 \family default
-.
+ respectively.
 \end_layout
 
 \begin_layout Standard
-The 
-\family typewriter
-xname_expr
-\family default
- argument is an expression to use as the scale of the x-axis.
+The xname_expr argument is an expression to use as the scale on the x-axis.
  If 
 \family typewriter
 xlog
@@ -87982,7 +87728,7 @@ xlog
 \family typewriter
 ylog
 \family default
- is present then respectively the X or Y scale is logarithmic (
+ are present then the X or Y scale, respectively, are logarithmic (
 \family typewriter
 loglog
 \family default
@@ -87995,7 +87741,8 @@ xlabel
 \family typewriter
 ylabel
 \family default
- arguments cause the specified labels to be used for the X and Y axes.
+ arguments cause the specified labels to be used for the X and Y axes, respectiv
+ely.
 \end_layout
 
 \begin_layout Standard
@@ -88003,11 +87750,8 @@ If
 \family typewriter
 samep
 \family default
- is given, the values of the other parameters (other than 
-\family typewriter
-xname_expr
-\family default
-) from the previous 
+ is given, the values of the other parameters (other than xname_expr) from
+ the previous 
 \family typewriter
 plot
 \family default
@@ -88019,7 +87763,7 @@ hardcopy
 \family typewriter
 asciiplot
 \family default
- command are used, unless redefined on the command line.
+ command are used unless re-defined on the command line.
 \end_layout
 
 \begin_layout Standard
@@ -88028,11 +87772,7 @@ The
 title
 \family default
  argument is used in the headline of the plot window and replaces the default
- text, which is `
-\family sans
-actual plot: first line of input file
-\family default
-'.
+ text, which is `actual plot: first line of input file'.
 \end_layout
 
 \begin_layout Standard
@@ -88062,7 +87802,7 @@ pointplot
 \family typewriter
 nointerp
 \family default
- turns off interpolation of the vector data, and 
+ turns of interpolation of the vector data, 
 \family typewriter
 nogrid
 \family default
@@ -88080,14 +87820,14 @@ Finally, the keyword
 polar
 \family default
  generates a polar plot.
- To produce a Smith chart, use the keyword 
+ To produce a smith plot, use the keyword 
 \family typewriter
 smith
 \family default
 .
- Note that the data is transformed, so for Smith plots you will see the
+ Note that the data is transformed, so for smith plots you will see the
  data transformed by the function (x-1)/(x+1).
- To produce a polar plot with a Smith grid but without performing the Smith
+ To produce a polar plot with a smith grid but without performing the smith
  transform, use the keyword 
 \family typewriter
 smithgrid
@@ -88100,12 +87840,8 @@ If you specify
 \family typewriter
 plot all
 \family default
-, all vectors, including the scale vector, are plotted versus the scale
- vector (see the commands 
-\family typewriter
-display
-\family default
- (
+, all vectors (including the scale vector) are plotted versus the scale
+ vector (see commands display (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Display:-List-known"
@@ -88128,7 +87864,7 @@ reference "sub:Setscale:-Set-the"
 \family typewriter
 plot ally
 \family default
- will not plot the scale vector, but all other (real) y values.
+ will not plot the scale vector, but all other 'real' y values.
  The command 
 \family typewriter
 plot alli
@@ -89868,35 +89604,6 @@ i(vtest)
  of input).
 \end_layout
 
-\begin_layout Standard
-Note that 
-\family typewriter
-sens
-\family default
- (and 
-\family typewriter
-.SENS
-\family default
-) abort with the error message 
-\begin_inset Quotes eld
-\end_inset
-
-ERROR: no data saved for Sensitivity analysis; analysis not run
-\begin_inset Quotes erd
-\end_inset
-
- when there is a previous 
-\family typewriter
-.probe
-\family default
- or 
-\family typewriter
-.save
-\family default
- directive in the file (in other words: all circuit data must still be available
- for this command to work).
-\end_layout
-
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -90423,7 +90130,7 @@ rndseed
 \family typewriter
 rndseed
 \family default
- is set to 1 upon start-up of ngspice and may be reset by the user to a
+ is set to 1 upon start-up of ngspice and may be reset by the user to an
  positive integer value.
 \end_layout
 
@@ -93890,27 +93597,27 @@ file
 
 \begin_layout Standard
 This is a very simple printout of data in array form.
- Variables are written in pairs: scale vector, value vector.
- If a variable is complex, a triple is printed (scale, real, imag).
+ Data are written in pairs: scale vector, value vector.
+ If data are complex, a triple is printed (scale, real, imag).
  If more than one vector is given, the third column again is the default
  scale, the fourth the data of the second vector.
  The default format is ASCII.
  All vectors have to stem from the same plot, otherwise a segfault may occur.
  Setting 
-\family typewriter
+\series bold
 wr_singlescale
-\family default
-, the scale vector will be printed once only, if scale vectors are of same
- length (you have to take care of that yourself).
+\series default
+ as variable, the scale vector will be printed once only, if scale vectors
+ are of same length (you have to take care of that!).
  Setting 
-\family typewriter
+\series bold
 wr_vecnames
-\family default
-, scale and data vector names are printed on the first row.
- The number of significant digits is set with option 
-\family typewriter
+\series default
+ as variable, scale and data vector names will be printed as the first row.
+ Width of numbers printed is set by option 
+\series bold
 numdgt
-\family default
+\series default
 .
 \end_layout
 
@@ -94006,9 +93713,9 @@ status open
 
 \begin_layout Standard
 If variable 
-\family typewriter
+\series bold
 appendwrite
-\family default
+\series default
  is set, the data may be added to an existing file.
 \end_layout
 
@@ -94103,9 +93810,9 @@ all
 
 \begin_layout Standard
 If variable 
-\family typewriter
+\series bold
 appendwrite
-\family default
+\series default
  is set, the data may be added to an existing file.
 \end_layout
 
@@ -106241,6 +105948,11 @@ quit
 ngspice 11 -> quit 
 \end_layout
 
+\begin_layout Standard
+So long.
+ 
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -114644,6 +114356,10 @@ ngspice 6 -> quit
 \end_layout
 
 \begin_layout Standard
+So long.
+\end_layout
+
+\begin_layout Standard
 \begin_inset CommandInset index_print
 LatexCommand printindex
 type "idx"
@@ -115004,9 +114720,9 @@ reference "sec:Model-Definition-File"
 ).
  As a final step you have to notify ngspice of the new code model.
  You have to edit the file 
-\family sans
+\series bold
 modpath.lst
-\family default
+\series default
  that resides in the library directory 
 \family sans
 ngspice/src/xspice/icm/digital
@@ -115252,15 +114968,7 @@ mkdir
 
 \begin_layout Standard
 <directory name> is the name of the new library.
- Copy empty files 
-\family sans
-modpath.lst
-\family default
- and 
-\family sans
-udnpath.lst
-\family default
- into this directory.
+ Copy empty files modpath.lst and udnpath.lst into this directory.
 \end_layout
 
 \begin_layout Standard
@@ -120705,15 +120413,8 @@ char* cm_get_path()
 \family default
 \series default
  fetches the path of the first netlist input file found on the ngspice command
- line or in the 
-\family typewriter
-source
-\family default
- command, which ngspice saves to the global variable 
-\family typewriter
-Infile_Path
-\family default
-.
+ line or in the 'source' command, which ngspice saves to the global variable
+ Infile_Path.
 \end_layout
 
 \begin_layout Standard
@@ -123147,11 +122848,7 @@ ERROR - No pathnames found in file: <filename>
 \end_layout
 
 \begin_layout Standard
-The indicated 
-\family sans
-modpath.lst
-\family default
- file does not have pathnames properly listed.
+The indicated modpath.lst file does not have pathnames properly listed.
  
 \end_layout
 
@@ -131111,7 +130808,7 @@ Resistor
 \begin_inset Text
 
 \begin_layout Plain Layout
-Capacitor
+: Capacitor
 \end_layout
 
 \end_inset
@@ -131140,7 +130837,7 @@ Capacitor
 \begin_inset Text
 
 \begin_layout Plain Layout
-Diode
+: Diode
 \end_layout
 
 \end_inset
@@ -131169,7 +130866,7 @@ Diode
 \begin_inset Text
 
 \begin_layout Plain Layout
-Bipolar|BJT
+: Bipolar|BJT
 \end_layout
 
 \end_inset
@@ -131198,7 +130895,7 @@ Bipolar transistor
 \begin_inset Text
 
 \begin_layout Plain Layout
-MOSFET
+: MOSFET
 \end_layout
 
 \end_inset
@@ -131227,7 +130924,7 @@ MOS field-effect transistor
 \begin_inset Text
 
 \begin_layout Plain Layout
-JFET
+: JFET
 \end_layout
 
 \end_inset
@@ -131256,7 +130953,7 @@ Junction field-effect transistor
 \begin_inset Text
 
 \begin_layout Plain Layout
-MESFET
+: MESFET
 \end_layout
 
 \end_inset
@@ -131681,19 +131378,7 @@ See also
 \end_layout
 
 \begin_layout Standard
-
-\family typewriter
-numd
-\family default
-,
-\family sans
- 
-\family typewriter
-nbjt
-\family default
-, 
-\family typewriter
-numos
+numd, nbjt, numos
 \end_layout
 
 \begin_layout Section
@@ -132788,23 +132473,7 @@ SEE ALSO
 \end_layout
 
 \begin_layout Standard
-
-\family typewriter
-options
-\family default
-, 
-\family typewriter
-numd
-\family default
-, 
-\family typewriter
-nbjt
-\family default
-, 
-\family typewriter
-numos
-\family default
- 
+options, numd, nbjt, numos 
 \end_layout
 
 \begin_layout Section
@@ -144415,33 +144084,6 @@ share
 \length 5mm
 \end_inset
 
-ngspice
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
 scripts
 \backslash
  
@@ -144450,11 +144092,6 @@ scripts
 \begin_layout Plain Layout
 
 \family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
 \begin_inset space \hspace{}
 \length 5mm
 \end_inset
@@ -144518,7 +144155,7 @@ Spiced
 \family sans
 C:
 \backslash
-Spice64de
+Spice64d
 \family default
 ).
  If you intend to install ngspice into another directory, e.g.
@@ -144663,7 +144300,7 @@ MySpiceSources
 \length 5mm
 \end_inset
 
-ngspice-ngspice
+ngspice
 \backslash
 
 \end_layout
@@ -145428,7 +145065,7 @@ Spice
 \backslash
 lib
 \backslash
-ngspice
+spice
 \family default
  or 
 \family sans
@@ -145438,7 +145075,7 @@ Spice64
 \backslash
 lib
 \backslash
-ngspice
+spice
 \family default
  respectively.
  
