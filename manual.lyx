@@ -9253,28 +9253,29 @@ General options and information
 \end_layout
 
 \begin_layout Subsection
-Simulating more devices in parallel
+Paralleling devices with multiplier m
 \end_layout
 
 \begin_layout Standard
-If you need to simulate more devices of the same kind in parallel, you can
- use the `
+If you need to simulate several devices of the same kind in parallel, you
+ can use the `
 \family typewriter
 \series bold
 m
 \family default
 \series default
-' (often called parallel multiplier) option available for all instances
- except transmission lines and sources (both independent and controlled).
- The parallel multiplier is implemented by multiplying the value of 
-\family typewriter
-\series bold
-m
-\family default
-\series default
- the element's matrix stamp, thus it cannot be used to accurately simulate
- larger devices in integrated circuits.
- The netlist below show how to correctly use the parallel multiplier:
+' (parallel multiplier) instance parameter available for the devices listed
+ in Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:multiplier"
+
+\end_inset
+
+.
+ The parallel multiplier is implemented by multiplying the value of the
+ element's matrix stamp with m.
+ The netlist below shows how to correctly use the parallel multiplier:
 \end_layout
 
 \begin_layout Standard
@@ -9375,13 +9376,534 @@ d1
 \family typewriter
 d01-d10
 \family default
- connected between 1 and 0.
+ connected between nodes 1 and 0.
  
 \end_layout
 
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+The following devices support the multiplier m:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="13" columns="2">
+<features rotate="0" tabularvalignment="middle">
+<column alignment="center" valignment="middle">
+<column alignment="center" valignment="middle">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+First letter
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Element description 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+C
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Capacitor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+D
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Diode
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+F
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Current-controlled current source (CCCs)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+G
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Voltage-controlled current source (VCCS)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+I
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Current source
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+J
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Junction field effect transistor (JFET)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+L
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Inductor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+M
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Metal oxide field effect transistor (MOSFET)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Q
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Bipolar junction transistor (BJT)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+R
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Resistor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+X
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Subcircuit (for details see below)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Z
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Metal semiconductor field effect transistor (MESFET)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:multiplier"
+
+\end_inset
+
+ngspice elements supporting multiplier 'm'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Subcircuit invocation offers a special handling of the 'm' parameter, when
+ the x line (e.g.
+ 
+\family typewriter
+x1 a b sub1 m=5
+\family default
+) contains a token 
+\family typewriter
+m=value
+\family default
+ (as shown) or 
+\family typewriter
+m=expression
+\family default
+.
+ Each instance line of the subcircuit 
+\family typewriter
+sub1
+\family default
+ instantiated by the x line will get the additional parameter 
+\family typewriter
+m=5
+\family default
+ when it is an element as given in table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:multiplier"
+
+\end_inset
+
+.
+ If the element already has a multiplier as parameter, this original 'm'
+ will be multiplied with the new one derived from the x1 line.
+ The multiplication works hierarchically.
+ If a subcircuit contains another subcircuit invocation (x line), its 'm'
+ parameters will be multiplied.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example 1:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout LyX-Code
+
+.param madd = 6
+\end_layout
+
+\begin_layout LyX-Code
+
+X1 a b sub1 m=5
+\end_layout
+
+\begin_layout LyX-Code
+
+.subckt sub1 a1 b1
+\end_layout
+
+\begin_layout LyX-Code
+
+   Cs1 a1 b1 C=5p m='madd-2'
+\end_layout
+
+\begin_layout LyX-Code
+
+.ends
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The resulting capacitance of example 1 between nodes a and b will be 
+\family typewriter
+C = 5pF*(madd-2)*5 = 100pF
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Example 2:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout LyX-Code
+
+.param madd = 4
+\end_layout
+
+\begin_layout LyX-Code
+
+X1 a b sub1 m=3
+\end_layout
+
+\begin_layout LyX-Code
+
+.subckt sub1 a1 b1
+\end_layout
+
+\begin_layout LyX-Code
+
+   X2 a1 b1 sub2 m='madd-2'
+\end_layout
+
+\begin_layout LyX-Code
+
+.ends
+\end_layout
+
+\begin_layout LyX-Code
+
+.subckt sub2 a2 b2
+\end_layout
+
+\begin_layout LyX-Code
+
+   Cs2 a2 b2 3p m=2
+\end_layout
+
+\begin_layout LyX-Code
+
+.ends
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The resulting capacitance of example 2 between nodes a and b will be 
+\family typewriter
+C = 3pF*2*(madd-2)*3 = 36pF
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+One has to be careful that using 'm' may fail to correctly describe geometrical
+ properties for real devices like MOS transistors.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+M1 d g s nmos W=0.3u L=0.18u m=20
+\end_layout
+
+\begin_layout Standard
+may not be the same as 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+M1 d g s nmos W=6u L=0.18u
+\end_layout
+
+\begin_layout Standard
+because the former may suffer from some small width (or edge) effects, whereas
+ the latter is simply a wide transistor.
 \end_layout
 
 \begin_layout Subsection
@@ -9427,23 +9949,7 @@ reference "sub:BSIM4-model"
 \end_layout
 
 \begin_layout Subsection
-Multiplier m, initial conditions
-\end_layout
-
-\begin_layout Standard
-The area factor `
-\family typewriter
-\series bold
-m
-\family default
-\series default
-' (often called parallel multiplier) used on the diode, BJT, JFET, and MESFET
- devices determines the number of equivalent parallel devices of a specified
- model.
- The affected parameters are marked with an asterisk under the heading `area'
- in the model descriptions (see the various chapters on models below).
- Several geometric factors associated with the channel and the drain and
- source diffusions can be specified on the MOSFET device line.
+Initial conditions
 \end_layout
 
 \begin_layout Standard
@@ -74609,15 +75115,13 @@ spinit
 \family sans
 spinit
 \family default
- may be found in
+ may be found in a path relative to the location of the ngspice executable
 \begin_inset Newline newline
 \end_inset
 
  
 \family sans
-C:
-\backslash
-Spice
+..
 \backslash
 share
 \backslash
@@ -74625,18 +75129,14 @@ ngspice
 \backslash
 scripts
 \family default
- (Windows) or 
-\family sans
-/usr/local/share/ngspice/scripts
-\family default
- (Linux).
+.
  The path may be overridden by setting the environmental variable SPICE_SCRIPTS
  to a path where 
 \family sans
 spinit
 \family default
  is located.
- ngspice for Windows will also search for 
+ ngspice for Windows will in addition search for 
 \family sans
 spinit
 \family default
@@ -74697,22 +75197,17 @@ alias acct rusage all
 
 \begin_layout Plain Layout
 
-set x11lineararcs
+** set the number of threads in openmp 
 \end_layout
 
 \begin_layout Plain Layout
 
-*set rndseed=12
+** default (if compiled with --enable-openmp) is: 2 
 \end_layout
 
 \begin_layout Plain Layout
 
-*set filetype=ascii
-\end_layout
-
-\begin_layout Plain Layout
-
-*set ngdebug
+set num_threads=4
 \end_layout
 
 \begin_layout Plain Layout
@@ -74721,7 +75216,37 @@ set x11lineararcs
 
 \begin_layout Plain Layout
 
-*unset brief
+if $?sharedmode
+\end_layout
+
+\begin_layout Plain Layout
+
+  unset interactive
+\end_layout
+
+\begin_layout Plain Layout
+
+  unset moremode
+\end_layout
+
+\begin_layout Plain Layout
+
+else
+\end_layout
+
+\begin_layout Plain Layout
+
+  set interactive
+\end_layout
+
+\begin_layout Plain Layout
+
+  set x11lineararcs
+\end_layout
+
+\begin_layout Plain Layout
+
+end
 \end_layout
 
 \begin_layout Plain Layout
@@ -74744,46 +75269,32 @@ if $__flag = 0
 
 \begin_layout Plain Layout
 
-* For SPICE2 POLYs, edit the below line to point to the location 
+ codemodel ../lib/spice/spice2poly.cm
 \end_layout
 
 \begin_layout Plain Layout
 
-* of your codemodel.
+ codemodel ../lib/spice/analog.cm
 \end_layout
 
 \begin_layout Plain Layout
 
- codemodel C:/Spice/lib/spice/spice2poly.cm
+ codemodel ../lib/spice/digital.cm
 \end_layout
 
 \begin_layout Plain Layout
 
+ codemodel ../lib/spice/xtradev.cm
 \end_layout
 
 \begin_layout Plain Layout
 
-* The other codemodels
+ codemodel ../lib/spice/xtraevt.cm
 \end_layout
 
 \begin_layout Plain Layout
 
- codemodel C:/Spice/lib/spice/analog.cm
-\end_layout
-
-\begin_layout Plain Layout
-
- codemodel C:/Spice/lib/spice/digital.cm
-\end_layout
-
-\begin_layout Plain Layout
-
- codemodel C:/Spice/lib/spice/xtradev.cm
-\end_layout
-
-\begin_layout Plain Layout
-
- codemodel C:/Spice/lib/spice/xtraevt.cm
+ codemodel ../lib/spice/table.cm
 \end_layout
 
 \begin_layout Plain Layout
@@ -74815,15 +75326,16 @@ unset __flag
 \family sans
 spinit
 \family default
- contains a script that is run upon start up of ngspice.
- You may find details of scripting in the next chapter.
- Aliases (name equivalences) are set.
+ contains a script, made of commands from chapt.
  
-\family typewriter
-set filetype=ascii
-\family default
- will yield ASCII output in the output data file (rawfile), a more compact
- binary format is used otherwise.
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+ that is run upon start up of ngspice.
+ Aliases (name equivalences) are set.
  The asterisk `
 \family typewriter
 *
@@ -74833,18 +75345,14 @@ set filetype=ascii
 \family sans
 spinit
 \family default
- will then load the XSPICE code models from their absolute paths.
- You may also define relative paths here.
+ will then load the XSPICE code models from a path relative to the currant
+ directofy (where ngspice executable resides.
+ You may also define absolute paths here.
 
 \family typewriter
- set ngdebug
+ 
 \family default
- will yield a lot of additional debug output.
- Any other contents of the script.
- e.g.
- plotting preferences, may be included here and started automatically by
- ngspice.
- The compatibility mode of ngspice has to be set in 
+The compatibility mode of ngspice has to be set in 
 \family sans
 spinit
 \family default
@@ -74886,6 +75394,29 @@ lib64
  is acknowledged.
 \end_layout
 
+\begin_layout Standard
+Special care has to be taken when using the ngspice shared library.
+ If you apply ngspice.dll under Windows OS, the standard again is to use
+ relative paths for the code models as shown above.
+ However, they are relative to the calling programm, not to the dll.
+ This does not create any problems if ngspice.dll and the calling program
+ reside in the same directory.
+ If ngspice.dll has to be placed in a different directory, please check for
+ chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-Compilation-under"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The Linux shared library t.b.d.
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -74906,21 +75437,120 @@ spinit
 .spiceinit
 \family default
  and put it into the current directory or in your home directory.
+ The typical search sequence
+\family sans
+ .spiceinit
+\family default
+ for is: current directory, HOME (Linux) and then USERPROFILE (Windows).
+ USERPROFILE is typically C:
+\backslash
+Users
+\backslash
+<User name>.
  This file will be read in and executed after 
 \family sans
 spinit
 \family default
 , but before any other input file is read.
- It may contain any script and override the commands given in 
+ It may contain any script, set variables and use suitable commands from
+ chapt.
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+ and override the commands given in 
 \family sans
 spinit
 \family default
 .
+ For example 
+\family typewriter
+set filetype=ascii
+\family default
+ will yield ASCII output in the output data file (rawfile), a more compact
+ binary format is used otherwise.
+ 
+\family typewriter
+set ngdebug
+\family default
+ will yield a lot of additional debug output.
+ Any other contents of the script.
+ e.g.
+ plotting preferences, may be included here and started automatically by
+ ngspice.
  If the command line option 
 \family typewriter
 -n
 \family default
  is used upon ngspice start up, this file will be ignored.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+
+\family sans
+.spiceinit
+\family default
+ may contain:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* User defined ngspice init file
+\end_layout
+
+\begin_layout Plain Layout
+
+set filetype=ascii
+\end_layout
+
+\begin_layout Plain Layout
+
+*set ngdebug
+\end_layout
+
+\begin_layout Plain Layout
+
+set numthreads = 8
+\end_layout
+
+\begin_layout Plain Layout
+
+*set outputpath=C:
+\backslash
+Spice64
+\backslash
+out
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
@@ -77755,7 +78385,7 @@ The following functions are available:
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="29" columns="2">
+<lyxtabular version="3" rows="30" columns="2">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -78292,6 +78922,27 @@ The average of a vector.
 
 Returns a vector where each element is the mean of the preceding elements
  of the input vector (including the actual element).
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+stddev(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The result is a scalar (a length 1 vector) that is the standard deviation
+ of the elements of vector .
 \end_layout
 
 \end_inset
@@ -87227,7 +87878,7 @@ plot exprs [ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
 
 \begin_layout Plain Layout
 
-[linplot] [combplot] [pointplot] [nointerp]
+[linplot] [combplot] [pointplot] [nointerp] [noretraceplot]
 \end_layout
 
 \begin_layout Plain Layout
@@ -87415,8 +88066,12 @@ nointerp
 \family typewriter
 nogrid
 \family default
- suppresses the drawing of gridlines.
- 
+ suppresses the drawing of gridlines, and 
+\family typewriter
+noretraceplot
+\family default
+ may be helpful in some cases where the plot generates an unwanted visible
+ trace from one line's end point to the start point of a next line.
 \end_layout
 
 \begin_layout Standard
@@ -89304,6 +89959,11 @@ value
  You can set any word to be any value, numeric or string.
  If no value is given then the value is the Boolean `true'.
  If you enter a string, you have to enclose it in double quotes.
+ Set save the lower case version of a 
+\family typewriter
+word
+\family default
+ string.
 \end_layout
 
 \begin_layout Standard
@@ -89338,6 +89998,160 @@ Set
 \series default
  entered without any parameter will list all variables set, and their values,
  if applicable.
+\end_layout
+
+\begin_layout Standard
+Be careful because set will finally set the lower case variant of 
+\family typewriter
+word
+\family default
+.
+ If this is not disered, please use setcf (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Setcf:-Set-the"
+
+\end_inset
+
+ below).
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Setcf:-Set-the"
+
+\end_inset
+
+Setcf: Set the value of a variable
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+setcf [word]
+\end_layout
+
+\begin_layout Plain Layout
+
+setcf [word = value] ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Set the value of word to 
+\family sans
+value
+\family default
+, if it is present.
+ You can set any word to be any value, numeric or string.
+ If no value is given then the value is the Boolean `true'.
+ If you enter a string, you have to enclose it in double quotes.
+ 
+\family typewriter
+\series bold
+setcf 
+\family default
+\series default
+conserves upper case or lower case letters in 
+\family typewriter
+word
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+The value of word may be inserted into a command by writing 
+\family typewriter
+$word
+\family default
+.
+ If a variable is set to a list of values that are enclosed in parentheses
+ (which must be separated from their values by white space), the value of
+ the variable is the list.
+ 
+\end_layout
+
+\begin_layout Standard
+The variables used by ngspice are listed in section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+Setcf
+\family default
+\series default
+ entered without any parameter will list all variables set, and their values,
+ if applicable.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+Setcf
+\family default
+\series default
+ is made available instead of simply changing 
+\family typewriter
+\series bold
+set
+\family default
+\series default
+ to avoid potential compatibility issues.
+ 
+\family typewriter
+\series bold
+Setcf
+\family default
+\series default
+ may be replaced by 
+\family typewriter
+\series bold
+set
+\family default
+\series default
+ at a later stage.
 \end_layout
 
 \begin_layout Subsection
@@ -94851,6 +95665,26 @@ reference "sec:Ngspice-on-multi-core"
 \end_layout
 
 \begin_layout Description
+outputpath Set the path for all ngspice outputs that are written to files.
+ The directory has to be existing.
+ Path names with spaces have to be set in sinle quotes 
+\family typewriter
+'
+\family default
+ 
+\family typewriter
+'
+\family default
+ like 
+\family typewriter
+set outputpath = 'C:
+\backslash
+My Path'
+\family default
+.
+\end_layout
+
+\begin_layout Description
 plotstyle This should be one of 
 \family typewriter
 \series bold
@@ -95010,6 +95844,11 @@ rprogram The name of the remote program to use in the
 rspice
 \family default
  command.
+\end_layout
+
+\begin_layout Description
+sharedmode Variable is set when ngspice runs in its shared mode (from ngspice.dll
+ or ngspice_xx.so)
 \end_layout
 
 \begin_layout Description
@@ -95256,6 +96095,10 @@ reference "sub:.width"
 \end_inset
 
 ).
+\end_layout
+
+\begin_layout Description
+win_console will be set when ngspice is run as console under Windows.
 \end_layout
 
 \begin_layout Description
@@ -108179,9 +109022,9 @@ Example 3
 \begin_layout Standard
 The next example is contained in the files 
 \family sans
-MC_2_control.
+MC_2_control.sp
 \family default
-sp and 
+ and 
 \family sans
 MC_2_circ.sp
 \family default
@@ -108232,6 +109075,92 @@ reference "sub:Syntax-of-expressions"
 
 \family typewriter
 ngspice -o MC_2_control.log MC_2_control.sp
+\end_layout
+
+\begin_layout Subsection
+Example 4
+\end_layout
+
+\begin_layout Standard
+The next example, contained in the files 
+\family sans
+MC_ring_ts.sp
+\family default
+ from folder 
+\family sans
+/examples/Monte_Carlo/, 
+\family default
+makes use of several advanced ngspice features supporting MonteCarlo simulation
+ of circuits with foundry transistor parameters.
+ The current example has been checked with an X-FAB XH018 library or a TSMC
+ library.
+ You will have to obtain these libraries directly from the foundry or an
+ associated service organisation (MOSIS, CMP, Europractise etc.).
+ To simplify the evaluation, a simple BSIM3 model parameter set may be used
+ instead.
+
+\family sans
+ MC_ring_ts.sp
+\family default
+ is a ngspice script (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:SCRIPTS"
+
+\end_inset
+
+).
+ It sets some variables, eg 
+\series bold
+sourcepath
+\series default
+ and 
+\series bold
+outputpath
+\series default
+, sources the circuit file 
+\family sans
+mc_ring_circ.net
+\family default
+, starts a loop by setting the random number generator seed value to the
+ value of the loop counter, re-sources the circuit file from internal storage,
+ runs the simulation, stores some data, skips non-converging simulations,
+ makes an fft, saves the oscillator frequency thus measured, deletes all
+ outputs, increases the loop counter and restarts the loop.
+ The netlist file 
+\family sans
+mc_ring_circ.net
+\family default
+ contains the circuit, which is the same ring oscillator as of example 2.
+ However, now the MOS model parameter set is taken from a foundry library.
+ As an alternative a simple BSIM3 model set, which is included with this
+ netlist file, inherits some AGAUSS functions (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Syntax-of-expressions"
+
+\end_inset
+
+) to vary threshold voltages of the NMOS and PMOS transistors.
+ Start example 4 by calling 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice -o MC_ring_ts.log MC_ring_ts.sp
+\end_layout
+
+\begin_layout Standard
+If using shared library ngspice or Windows console (both don't have a graphics
+ interface), gnuplot (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Data-evaluation-with"
+
+\end_inset
+
+ below) is used for plotting.
 \end_layout
 
 \begin_layout Section
@@ -143011,6 +143940,12 @@ configure
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Ngspice-Compilation-under"
+
+\end_inset
+
 Ngspice Compilation under Windows OS 
 \end_layout
 
