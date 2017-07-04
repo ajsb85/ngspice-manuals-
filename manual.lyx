@@ -82001,8 +82001,11 @@ Load a XSPICE code model shared library file (e.g.
 analog.cm
 \family default
  ...).
- Only available if ngspice is compiled with the XSPICE option (--enable-xspice)
- or with the Windows executable distributed since ngspice21.
+ Only available if ngspice is compiled with the XSPICE option (
+\family typewriter
+--enable-xspice
+\family default
+) or with the Windows executable distributed since ngspice21.
  This command has to be called from 
 \family sans
 spinit
@@ -142870,8 +142873,11 @@ target "http://gss-tcad.sourceforge.net"
 --enable-nosqrt
 \family default
 \series default
- Use always log/exp for non-linear capacitances --enable-predictor Enable
- a predictor method for convergence 
+ Use always log/exp for non-linear capacitances 
+\family typewriter
+--enable-predictor
+\family default
+ Enable a predictor method for convergence 
 \end_layout
 
 \begin_layout Standard
