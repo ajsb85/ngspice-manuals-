@@ -752,16 +752,15 @@ XSPICE
 \end_layout
 
 \begin_layout Standard
-The XSPICE simulator is based on the SPICE3 program developed by the Electronics
- Research Laboratory, Department of Electrical Engineering and Computer
- Sciences, University of California at Berkeley.
+The XSPICE simulator, developed at Georgia Tech., is based on the SPICE3
+ program developed by the Electronics Research Laboratory, Department of
+ Electrical Engineering and Computer Sciences, University of California
+ at Berkeley.
  The authors of XSPICE gratefully acknowledge UC Berkeley's development
  and distribution of this software, and their licensing policies which promote
  further improvements to simulation technology.
-\end_layout
-
-\begin_layout Standard
-We also gratefully acknowledge the participation and support of our U.S.
+ They also gratefully acknowledge the participation and support of their
+ U.S.
  Air Force sponsors, the Aeronautical Systems Center and the Warner Robins
  Air Logistics Command, without which the development of XSPICE would not
  have been possible.
@@ -88656,7 +88655,7 @@ status open
 
 \begin_layout Plain Layout
 
-rspice input file
+rspice <input file>
 \end_layout
 
 \end_inset
@@ -143562,11 +143561,11 @@ name "sub:make-ngspice-with-1"
 
 \end_inset
 
-Compile ngspice with MS Visual Studio 2017
+Compile ngspice with MS Visual Studio 2015 or 2017
 \end_layout
 
 \begin_layout Standard
-ngspice may be compiled with MS Visual Studio 2017.
+ngspice may be compiled with MS Visual Studio 2015 or 2017.
  A free version is offered by Microsoft with the Visual Studio Community
  Edition.
  XSPICE project files are located in 
@@ -143690,7 +143689,7 @@ target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/"
  at SourceForge, where you will find on top of the page a link named 'Download
  Snapshot'.
  On the left you may select any of the branches which are of interest.
- Branch 'master' is the most mature code selection, branch 'scope-inpcom-14'
+ Branch 'master' is the most mature code selection, branch 'scope-inpcom-16'
  is an actual development branch.
  Another approach is to install 'git' from 
 \begin_inset CommandInset href
