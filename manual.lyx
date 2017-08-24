@@ -8226,6 +8226,11 @@ status open
 .func <ident> { <expr> }
 \end_layout
 
+\begin_layout LyX-Code
+
+.func <ident> = { <expr> }
+\end_layout
+
 \end_inset
 
 
@@ -8248,6 +8253,11 @@ status open
 \begin_layout LyX-Code
 
 .func f(x,y) {x*y}
+\end_layout
+
+\begin_layout LyX-Code
+
+.func foo(a,b) = {a + b}
 \end_layout
 
 \end_inset
@@ -20731,7 +20741,7 @@ and
 \begin_inset space ~
 \end_inset
 
-logarithmic: exp, ln, log
+logarithmic: exp, ln, log, log10 (ln, log with base e, log10 with base 10)
 \end_layout
 
 \begin_layout Description
@@ -78445,7 +78455,7 @@ db(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-log(vector)
+log10(vector)
 \end_layout
 
 \end_inset
