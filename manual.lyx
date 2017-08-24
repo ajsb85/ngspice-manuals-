@@ -145991,6 +145991,24 @@ reference "sub:Gnuplot:-Graphics-output"
 \end_layout
 
 \begin_layout Subsection
+ngspice for MS Windows, cross compiled from Linux
+\end_layout
+
+\begin_layout Standard
+The ngspice main directory contains two scripts that provide cross compiling
+ ngspice.exe or ngspice.dll from a Linux setup.
+ For details and prerequisites please have a look at 
+\family typewriter
+cross-compile.sh
+\family default
+ or 
+\family typewriter
+cross-compile-shared.sh
+\family default
+.
+\end_layout
+
+\begin_layout Subsection
 make ngspice with CYGWIN and external MINGW32
 \end_layout
 
@@ -146568,7 +146586,7 @@ target "http://www.gnu.org/licenses/lgpl-2.1.html"
 
 \begin_layout Subsection
 Linking to GPLd libraries (e.g.
- readline, fftw):
+ readline, fftw, table.cm):
 \end_layout
 
 \begin_layout Standard
