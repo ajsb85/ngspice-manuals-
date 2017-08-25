@@ -46848,6 +46848,14 @@ If no version number is given in the
  only.
 \end_layout
 
+\begin_layout Standard
+BSIM3v3.2.4 supports the extra model parameter 
+\family typewriter
+lmlt
+\family default
+ on channel length scaling.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -75322,7 +75330,7 @@ In addition to
 \family sans
 spinit
 \family default
- you may define a file 
+ you may define a (personal) file 
 \family sans
 .spiceinit
 \family default
@@ -142883,6 +142891,28 @@ reference "sub:Gnuplot:-Graphics-output"
 \end_layout
 
 \begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-relpath
+\family default
+\series default
+ This options introduces a search path for spinit relative to the calling
+ executable (ngspice or the caller using the ngspice shared library) as
+ 
+\family typewriter
+../share/ngspice
+\family default
+.
+ In spinit the search path for code models is also set as relative as 
+\family typewriter
+../lib
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Standard
 The following options are seldom used today, not tested, some may even no
  longer be implemented.
 \end_layout
@@ -145032,7 +145062,7 @@ Procedure:
 \end_layout
 
 \begin_layout Standard
-Install MSYS, plus 
+Install MSYS or preferently the newer MSYS2, plus 
 \family sans
 bison
 \family default
@@ -145101,7 +145131,7 @@ msys/xx/etc/fstab
 \family sans
 c:/MinGW64 /mingw
 \family default
-)
+), if not set automatically as in MSYS2.
 \end_layout
 
 \begin_layout Standard
@@ -145990,6 +146020,31 @@ ngspice standard installation tree under MS Windows
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+The ./configure flag 
+\family typewriter
+--enable-relpath
+\family default
+ may be useful if the install path (e.g.
+ 
+\family typewriter
+C:
+\backslash
+Spice64
+\family default
+) is only preliminary, because a Windows installer is preferred.
+ Then all search paths for spinit and code models are made relative to the
+ executable (either ngspice.exe or the caller to ngspice.dll), see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Advanced-Install"
+
+\end_inset
+
+.
+ 
 \end_layout
 
 \begin_layout Subsection
