@@ -22026,6 +22026,10 @@ E41 4 0 value = {V(3)*V(3)-Offs}
 
 \end_layout
 
+\begin_layout Standard
+The '=' sign is optional.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -22153,6 +22157,14 @@ ECMP 11 0 TABLE {V(10,9)} = (-5mV, 0V) (5mV, 5V)
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+An '=' sign may follow the keyword 
+\family typewriter
+TABLE
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -22770,6 +22782,10 @@ G51 55 225 value = 'V(3)*V(3)-Offs'
 
 \end_layout
 
+\begin_layout Standard
+The '=' sign is optional.
+\end_layout
+
 \begin_layout Subsection
 TABLE
 \end_layout
@@ -22873,6 +22889,11 @@ reference "sub:Syntax-of-expressions"
 
  containing only references to other parameters (no node voltages or branch
  currents!), because it is evaluated before the simulation commences.
+ An '=' sign may follow the keyword 
+\family typewriter
+TABLE
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
