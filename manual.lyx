@@ -86440,6 +86440,22 @@ reference "sub:.TRAN:-Transient-Analysis"
 linearize
 \family default
  will do sub-sampling of your signal.
+ If no circuit is loaded and the data have been acquired by the 
+\family typewriter
+load
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Load:-Load-rawfile"
+
+\end_inset
+
+) command, 
+\family typewriter
+Linearize
+\family default
+ will take time data from transient analysis scale vector.
 \end_layout
 
 \begin_layout Subsection
