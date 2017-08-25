@@ -88172,6 +88172,78 @@ print v(1) > outfile.out
 \end_layout
 
 \begin_layout Subsection
+Psd: power spectral density of vectors
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+psd ave vector1 [vector2] ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Calculate the single sided power spectral density of signals (vectors) resulting
+ from a transient analysis.
+ Windowing is available as described in the fft command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:fft:-fast-Fourier"
+
+\end_inset
+
+).
+ The FFT data are squared, summarized, weighted and printed as total noise
+ power up to Nyquist frequency, and as noise voltage or current.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ave
+\family default
+ is the number of points used for averaging and smoothing in a postprocess,
+ useful for noisy data.
+ A new plot vector is created that holds the averaged results of the FFT,
+ weighted by the frequency bin.
+ The result can be plotted and has the units V^2/Hz or A^2/Hz, depending
+ on the the input vector.
+ 
+\end_layout
+
+\begin_layout Subsection
 Quit: Leave Ngspice or Nutmeg
 \end_layout
 
