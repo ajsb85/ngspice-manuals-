@@ -95608,6 +95608,30 @@ spicepath
 \begin_layout Description
 
 \family typewriter
+sqrnoise
+\family default
+ If set, noise data outputs will be given as
+\family typewriter
+ V^2/Hz
+\family default
+ or 
+\family typewriter
+A^2/Hz
+\family default
+, otherwise as the usual 
+\family typewriter
+V/√Hz
+\family default
+ or 
+\family typewriter
+A/√Hz
+\family default
+.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 strict_errorhandling
 \family default
  If set by the user, an error detected during circuit parsing will immediately
