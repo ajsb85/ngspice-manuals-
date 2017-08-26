@@ -97883,7 +97883,12 @@ while loopcounter lt flen
 
 \begin_layout Plain Layout
 
-  let vout2re = real(vout2)     $ generate a single point real vector
+  let vout2re = real(vout2)     $ generate a single point
+\end_layout
+
+\begin_layout Plain Layout
+
+                                $ real vector
 \end_layout
 
 \begin_layout Plain Layout
@@ -97908,7 +97913,12 @@ while loopcounter lt flen
 
 \begin_layout Plain Layout
 
-  let vout3re = real(vout3)     $ generate a single point real vector
+  let vout3re = real(vout3)     $ generate a single point
+\end_layout
+
+\begin_layout Plain Layout
+
+                                $ real vector
 \end_layout
 
 \begin_layout Plain Layout
@@ -97933,17 +97943,22 @@ while loopcounter lt flen
 
 \begin_layout Plain Layout
 
-+ "$&vout3re" "$&vout3im" >> text.txt   $ append text and
++ "$&vout3re" "$&vout3im" >> text.txt
 \end_layout
 
 \begin_layout Plain Layout
 
-                                        $ data to file
+                                $ append text and
 \end_layout
 
 \begin_layout Plain Layout
 
-                                        $ (continued from line above)
+                                $ data to file
+\end_layout
+
+\begin_layout Plain Layout
+
+                                $ (continued from line above)
 \end_layout
 
 \begin_layout Plain Layout
@@ -97967,7 +97982,7 @@ end
 
 \begin_layout Plain Layout
 
-.MODEL N1 NMOS LEVEL=14 VERSION=4.3.0 TNOM=27
+.MODEL N1 NMOS LEVEL=14 VERSION=4.8.1 TNOM=27
 \end_layout
 
 \begin_layout Plain Layout
@@ -111201,6 +111216,7 @@ Although different SPICE-based simulators may include various enhancements
  and the definition of the significant parameters for each device.
  For example, the circuit description below shows the equivalent input file
  for the circuit shown in Fig.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Example-Circuit-1"
@@ -111275,7 +111291,7 @@ R_Amp_Input  Amp_In 0                   1MEG
 
 \begin_layout Plain Layout
 
-E1           (Amp:Out 0) (Amp_In 0)    -10
+E1           (Amp_Out 0) (Amp_In 0)    -10
 \end_layout
 
 \begin_layout Plain Layout
@@ -111620,7 +111636,7 @@ C1        Amp_In 0            1uF
 
 \begin_layout Plain Layout
 
-X1        Amp_In 0 Amp.Out    Amplifier
+X1        Amp_In 0 Amp_Out    Amplifier
 \end_layout
 
 \begin_layout Plain Layout
@@ -111634,17 +111650,17 @@ R_Load    Amp_Out 0           1000
 
 \begin_layout Plain Layout
 
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
+.model 1n4148 D (is=2.495e-09 rs=4.755e-01 n=1.679e+00
 \end_layout
 
 \begin_layout Plain Layout
 
-+ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02
++ tt=3.030e-09 cjo=1.700e-12 vj=1 m=1.959e-01 bv=1.000e+02
 \end_layout
 
 \begin_layout Plain Layout
 
-+ ibv=1.000E-04)
++ ibv=1.000e-04)
 \end_layout
 
 \begin_layout Plain Layout
@@ -111788,17 +111804,17 @@ status open
 
 \begin_layout Plain Layout
 
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
+.model 1n4148 D (is=2.495e-09 rs=4.755e-01 n=1.679e+00
 \end_layout
 
 \begin_layout Plain Layout
 
-+ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01
++ tt=3.030e-09 cjo=1.700e-12 vj=1 m=1.959e-01
 \end_layout
 
 \begin_layout Plain Layout
 
-+ bv=1.000E+02 ibv=1.000E-04)
++ bv=1.000e+02 ibv=1.000e-04)
 \end_layout
 
 \end_inset
@@ -112110,17 +112126,17 @@ R_Load    Amp_Out 0           1000
 
 \begin_layout Plain Layout
 
-.model 1n4148 D (is=2.495E-09 rs=4.755E-01 n=1.679E+00
+.model 1n4148 D (is=2.495e-09 rs=4.755e-01 n=1.679e+00
 \end_layout
 
 \begin_layout Plain Layout
 
-+ tt=3.030E-09 cjo=1.700E-12 vj=1 m=1.959E-01 bv=1.000E+02
++ tt=3.030e-09 cjo=1.700e-12 vj=1 m=1.959e-01 bv=1.000e+02
 \end_layout
 
 \begin_layout Plain Layout
 
-+ ibv=1.000E-04)
++ ibv=1.000e-04)
 \end_layout
 
 \begin_layout Plain Layout
