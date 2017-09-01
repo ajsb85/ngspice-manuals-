@@ -44640,6 +44640,14 @@ Parameter measurement temperature
 \end_layout
 
 \begin_layout Subsection
+MOS Level 9
+\end_layout
+
+\begin_layout Standard
+Documentation is not available..
+\end_layout
+
+\begin_layout Subsection
 BSIM Models
 \end_layout
 
@@ -44655,9 +44663,30 @@ target "http://www-device.eecs.berkeley.edu/bsim/"
 .
  BSIM stands for Berkeley Short-Channel IGFET Model and groups a class of
  models that is continuously updated.
- In general, all parameters of BSIM models are obtained from process characteriz
-ation, in particular level 4 and level 5 (BSIM1 and BSIM2) parameters are
- can be generated automatically.
+ BSIM3 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM3-model"
+
+\end_inset
+
+) and BSIM4 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:BSIM4-model"
+
+\end_inset
+
+) are industry standards for CMOS processes down to 0.15 µm (BSIM3) and below
+ (BSIM4), are very stable and are supported by model parameter sets from
+ foundries all over the world.
+ BSIM1 and BSIM2 are obsolete today.
+\end_layout
+
+\begin_layout Standard
+In general, all parameters of BSIM models are obtained from process characteriza
+tion, in particular level 4 and level 5 (BSIM1 and BSIM2) parameters can
+ be generated automatically.
  J.
  Pierret [4] describes a means of generating a `process' file, and the program
  
@@ -44751,7 +44780,7 @@ Note that unlike the other models in ngspice, the BSIM models are designed
 , thus there are no defaults for the parameters, and leaving one out is
  considered an error.
  For an example set of parameters and the format of a process file, see
- the SPICE2 implementation notes[3].
+ the SPICE2 implementation notes [3].
  For more information on BSIM2, see reference [5].
  BSIM3 (
 \begin_inset CommandInset ref
@@ -46825,7 +46854,7 @@ target "http://www-device.eecs.berkeley.edu/bsim/Files/BSIM3/ftpv330/Mod_doc/b3v
 \end_layout
 
 \begin_layout Standard
-We recommend that you use only the most recent BSIM3 model (version 3.3.0),
+We recommend that you use only the most recent BSIM3 models (version 3.3.0),
  because it contains corrections to all known bugs.
  To achieve that, change the version parameter in your modelcard files to
 \end_layout
@@ -46844,8 +46873,6 @@ If no version number is given in the
 .model
 \family default
  card, this (newest) version is selected as the default.
- The older models will not be supported, they are made available for reference
- only.
 \end_layout
 
 \begin_layout Standard
@@ -46853,7 +46880,12 @@ BSIM3v3.2.4 supports the extra model parameter
 \family typewriter
 lmlt
 \family default
- on channel length scaling.
+ on channel length scaling and is still used by many foundries today.
+\end_layout
+
+\begin_layout Standard
+The older models will not be supported, they are made available for reference
+ only.
 \end_layout
 
 \begin_layout Subsection
@@ -47592,15 +47624,15 @@ Ngspice implements XSPICE extensions for behavioral and mixed-mode (analog
  Even more flexibility is available because you may define your own models
  and use them in addition and in combination with all the already existing
  ngspice functionality.
- Mixed mode simulation is speeded up significantly by simulating the digital
- part in an event driven manner, in that state equations use only a few
- allowed states and are evaluated only during switching, and not continuously
- in time and signal as in a pure analog simulator.
+ Digital and mixed mode simulation is speeded up significantly by simulating
+ the digital part in an event driven manner, in that state equations use
+ only a few allowed states and are evaluated only during switching, and
+ not continuously in time and signal as in a pure analog simulator.
 \end_layout
 
 \begin_layout Standard
 This chapter describes the predefined models available in ngspice, stemming
- from the original XSPICE simulator.
+ from the original XSPICE simulator or being added to enhance the usability.
  The instructions for writing new code models are given in Chapt.
  
 \begin_inset CommandInset ref
