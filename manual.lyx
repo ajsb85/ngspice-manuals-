@@ -437,7 +437,7 @@ target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-manua
 
 , the manual is constantly updated.
  Every new ngspice feature should enter this manual as soon as it has been
- made available in the Git source code.
+ made available in the Git source code master branch.
 \end_layout
 
 \begin_layout Standard
@@ -457,8 +457,8 @@ ngspice contributors
 \end_layout
 
 \begin_layout Standard
-Spice was originally written at The University of California at Berkeley
- (USA).
+Spice3 and CIDER were originally written at The University of California
+ at Berkeley (USA).
 \end_layout
 
 \begin_layout Standard
@@ -747,25 +747,6 @@ type "mailto:"
  Do not be shy, we would like to make a list as complete as possible.
 \end_layout
 
-\begin_layout Section*
-XSPICE
-\end_layout
-
-\begin_layout Standard
-The XSPICE simulator, developed at Georgia Tech., is based on the SPICE3
- program developed by the Electronics Research Laboratory, Department of
- Electrical Engineering and Computer Sciences, University of California
- at Berkeley.
- The authors of XSPICE gratefully acknowledge UC Berkeley's development
- and distribution of this software, and their licensing policies which promote
- further improvements to simulation technology.
- They also gratefully acknowledge the participation and support of their
- U.S.
- Air Force sponsors, the Aeronautical Systems Center and the Warner Robins
- Air Logistics Command, without which the development of XSPICE would not
- have been possible.
-\end_layout
-
 \begin_layout Chapter
 Introduction
 \end_layout
@@ -869,28 +850,15 @@ Ngspice supports mixed-level simulation and provides a direct link between
  A mixed-level circuit and device simulator can provide greater simulation
  accuracy than a stand-alone circuit or device simulator by numerically
  modeling the critical devices in a circuit.
- Compact models can be used for noncritical devices.
- The mixed-level extensions to ngspice are two:
-\end_layout
-
-\begin_layout Itemize
-CIDER: a mixed-level circuit and device simulator integrated into ngspice
- code.
- CIDER was originally the name of the mixed-level extension made to spice3f5.
-\end_layout
-
-\begin_layout Itemize
-GSS: GSS (now called GENIUS) TCAD is a 2D simulator developed independently
- from ngspice.
- The device simulator itself is free and not included into ngspice, but
- a socket interface is provided.
- 
+ Compact models can be used for all other devices.
+ The mixed-level extensions to ngspice is CIDER, a mixed-level circuit and
+ device simulator integrated into ngspice code.
 \end_layout
 
 \begin_layout Standard
 Ngspice supports mixed-signal simulation through the integration of XSPICE
  code into it.
- XSPICE software, developed as an extension to Spice3C1 from GeorgiaTech,
+ XSPICE software, developed as an extension to Spice3C1 by GeorgiaTech,
  has been ported to ngspice to provide `board' level and mixed-signal simulation.
 \end_layout
 
@@ -999,7 +967,7 @@ s of analog components.
 \end_layout
 
 \begin_layout Subsection
-Mixed-Mode Simulation
+Mixed-Signal Simulation
 \end_layout
 
 \begin_layout Standard
@@ -1077,7 +1045,8 @@ CIDER (DSIM)
 \end_layout
 
 \begin_layout Standard
-DSIM provides accurate, one- and two-dimensional numerical device models
+CIDER integrates the DSIM simulator with Spice3.
+ It provides accurate, one- and two-dimensional numerical device models
  based on the solution of Poisson's equation, and the electron and hole
  current-continuity equations.
  DSIM incorporates many of the same basic physical models found in the Stanford
@@ -1087,12 +1056,8 @@ DSIM provides accurate, one- and two-dimensional numerical device models
 ly modeled devices.
  As a result, CIDER should seem familiar to designers already accustomed
  to these two tools.
- CIDER is based on the mixed-level circuit and device simulator CODECS,
- and is a replacement for this program.
- The basic algorithms of the two programs are the same.
- Some of the differences between CIDER and CODECS are described below.
- The CIDER input format has greater flexibility and allows increased access
- to physical model parameters.
+ The CIDER input format has great flexibility and allows access to physical
+ model parameters.
  New physical models have been added to allow simulation of state-of-the-art
  devices.
  These include transverse field mobility degradation important in scaled-down
@@ -1130,6 +1095,8 @@ GSS is a TCAD software that enables two-dimensional numerical simulation
 \begin_layout Standard
 GSS is no longer updated, but is still available as open source as a limited
  edition of the commercial GENIUS TCAD tool.
+ This interface has not been tested with actual ngspice versions and may
+ need some maintainance efforts.
 \end_layout
 
 \begin_layout Section
@@ -1185,7 +1152,7 @@ In order to understand the relationship between the different analyses and
 \end_layout
 
 \begin_layout Subsection
-DC Analyses
+DC Analysis
 \end_layout
 
 \begin_layout Standard
@@ -1233,24 +1200,9 @@ A dc analysis is automatically performed prior to a transient analysis to
  output variable to input source), input resistance, and output resistance
  is also computed as a part of the dc solution.
  The dc analysis can also be used to generate dc transfer curves: a specified
- independent voltage, current source, resistor or temperature
-\begin_inset Foot
-status collapsed
-
-\begin_layout Plain Layout
-Temperature (
-\family typewriter
-TEMP
-\family default
-) and resistance sweeps have been introduced in Ngspice, they were not available
- in the original code of Spice3f5.
- 
-\end_layout
-
-\end_inset
-
- is stepped over a user-specified range and the dc output variables are
- stored for each sequential source value.
+ independent voltage, current source, resistor or temperature is stepped
+ over a user-specified range and the dc output variables are stored for
+ each sequential source value.
 \end_layout
 
 \begin_layout Subsection
@@ -1382,7 +1334,7 @@ ns used for distortion calculations.
 
 \begin_layout Standard
 If a device model does not support direct small signal distortion analysis,
- please use the Fourier statement and evaluate the output per scripting.
+ please use the Fourier of FFT statements and evaluate the output per scripting.
 \end_layout
 
 \begin_layout Subsection
@@ -1433,7 +1385,7 @@ Periodic Steady State Analysis
 \begin_layout Standard
 
 \emph on
-Experimental code, not yet made publicly available.
+Experimental code.
 \end_layout
 
 \begin_layout Standard
