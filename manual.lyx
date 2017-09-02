@@ -58569,8 +58569,17 @@ reference "sub:Digital-Node-Type"
 \end_layout
 
 \begin_layout Enumerate
-Digital models typically have defined their rise and fall delays as well
- as an (capacitive) input load value.
+Digital models typically have defined their rise and fall delays for their
+ output signals.
+ A capacitive input load value may be defined as well to determine a load-depend
+ent delay, but is currently not used in any code model (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "TOTAL_LOAD(a)"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Enumerate
@@ -117670,6 +117679,12 @@ LOAD(a) is used in a digital model to post a capacitive load value to a
 \end_layout
 
 \begin_layout Description
+\begin_inset CommandInset label
+LatexCommand label
+name "TOTAL_LOAD(a)"
+
+\end_inset
+
 TOTAL_LOAD(a) returns a double value that represents the total capacitive
  load seen on a specified node to which a digital code model is connected.
  This information may be used after the INIT pass by the code model to modify
