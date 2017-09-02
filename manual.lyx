@@ -58556,6 +58556,51 @@ All digital nodes are initialized to ZERO at the start of a simulation (i.e.,
  such would certainly cause no harm).
 \end_layout
 
+\begin_layout Enumerate
+Digital nodes may have one out of twelve possible node values.
+ See 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Digital-Node-Type"
+
+\end_inset
+
+ for details.
+\end_layout
+
+\begin_layout Enumerate
+Digital models typically have defined their rise and fall delays as well
+ as an (capacitive) input load value.
+\end_layout
+
+\begin_layout Enumerate
+Several commands are available for outputting data, e.g.
+ eprint, edisplay, and eprvcd.
+ Digital inputs may be read from files.
+ Please see Chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:(Digital)-Input/Output"
+
+\end_inset
+
+ for more details.
+\end_layout
+
+\begin_layout Enumerate
+Hybrid models (see Chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:XSPICE-Hybrid-Models"
+
+\end_inset
+
+) provide an interface between the digital event driven world and the analog
+ world of ngspice to enable true mixed mode simulation.
+\end_layout
+
 \begin_layout Subsection
 Buffer
 \end_layout
@@ -65480,6 +65525,12 @@ ngspice/src/xspice/icm/xtraevt/int
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:(Digital)-Input/Output"
+
+\end_inset
+
 (Digital) Input/Output
 \end_layout
 
@@ -65490,9 +65541,8 @@ The analog code models use the standard (analog) nodes provided by ngspice
 \end_layout
 
 \begin_layout Standard
-I/O for event nodes (digital, real, int, and UDNs) currently is much more
- limited to a few tools.
- For output you may use the 
+I/O for event nodes (digital, real, int, and UDNs) is offered by the following
+ tools: For output you may use the 
 \family typewriter
 plot
 \family default
@@ -65514,7 +65564,47 @@ reference "sub:Eprint*:-Print-an"
 
 \end_inset
 
-) commands.
+) commands, as well as 
+\family typewriter
+edisplay
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Edisplay*"
+
+\end_inset
+
+) and 
+\family typewriter
+eprvcd
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Edisplay*-1"
+
+\end_inset
+
+).
+ The latter writes all node data to a 
+\begin_inset CommandInset href
+LatexCommand href
+name "VCD"
+target "http://en.wikipedia.org/wiki/Value_change_dump"
+
+\end_inset
+
+ file (a digital standard interface) that may be analysed by viewers like
+ 
+\begin_inset CommandInset href
+LatexCommand href
+name "gtkwave"
+target "http://gtkwave.sourceforge.net/"
+
+\end_inset
+
+.
  For input, you may create a test bench with existing code models (oscillator
  (
 \begin_inset CommandInset ref
@@ -65550,7 +65640,7 @@ reference "sub:Digital-Source"
 \begin_inset CommandInset href
 LatexCommand href
 name "comments and hints"
-target "http://sourceforge.net/projects/ngspice/forums/forum/133842/topic/4835459"
+target "https://sourceforge.net/p/ngspice/discussion/ngspice-tips/thread/3e193172/"
 
 \end_inset
 
@@ -65582,11 +65672,11 @@ target "http://en.wikipedia.org/wiki/Value_change_dump"
 
 \end_inset
 
- file, you may have a look at 
+ file, please have a look at 
 \begin_inset CommandInset href
 LatexCommand href
-name "ngspice-users forum"
-target "http://sourceforge.net/projects/ngspice/forums/forum/133842/topic/4839104 "
+name "ngspice tips and examples forum"
+target "https://sourceforge.net/p/ngspice/discussion/ngspice-tips/thread/635bb14a/"
 
 \end_inset
 
