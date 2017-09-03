@@ -325,7 +325,7 @@ LaTex
 
 \end_inset
 
- and Lyx instead of 
+ and LyX instead of 
 \begin_inset ERT
 status open
 
@@ -2081,7 +2081,7 @@ ion lines must immediately follow the line being continued).
 \end_layout
 
 \begin_layout Standard
-The lines decribed in sections 2.1 to 2.12 are typically used in the core
+The lines described in sections 2.1 to 2.12 are typically used in the core
  of the input file, outside of a 
 \family typewriter
 .control
@@ -10287,13 +10287,13 @@ reference "eq:R-Temp-expo"
 
 \end_inset
 
- parameterised by 
+ parametrized by 
 \family typewriter
 tce
 \family default
  given in model or instance line.
  If all parameters are given (quadratic and exponential) the exponential
- temperature model is choosen.
+ temperature model is chosen.
 \end_layout
 
 \begin_layout Standard
@@ -15483,7 +15483,7 @@ The use of an ideal element that is highly nonlinear such as a switch can
 \end_layout
 
 \begin_layout Itemize
-First, it is wise to set ideal switch impedances just high or low enough
+First, it is wise to set the ideal switch impedance just high or low enough
  to be negligible with respect to other circuit elements.
  Using switch impedances that are close to `ideal' in all cases aggravates
  the problem of discontinuities mentioned above.
@@ -47655,7 +47655,7 @@ To make use of the XSPICE extensions, you need to compile them in.
 ./configure
 \family default
  command and then recompile.
- The prebuilt ngspice for Windows distribution has XSPICE already enabled.
+ The pre-built ngspice for Windows distribution has XSPICE already enabled.
  For detailed compiling instructions see Chapt.
  
 \begin_inset CommandInset ref
@@ -48828,7 +48828,7 @@ NGSPICE_INPUT_DIR/<path/filename>
 \family typewriter
 <path/filename> 
 \family default
-(where the search is relativ to the current directory (OS dependant))
+(where the search is relative to the current directory (OS dependent))
 \end_layout
 
 \begin_layout Section
@@ -63585,12 +63585,19 @@ Null_Allowed:       yes
 
 \begin_layout Description
 Description: The digital state machine provides for straightforward descriptions
- of clocked combinatorial logic blocks with a variable number of inputs
- and outputs and with an unlimited number of possible states.
+ of clocked 
+\series medium
+combinational
+\series default
+ logic blocks with a variable number of inputs and outputs and with an unlimited
+ number of possible states.
  The model can be configured to behave as virtually any type of counter
- or clocked combinatorial logic block and can be used to replace very large
- digital circuit schematics with an identically functional but faster representa
-tion.
+ or clocked 
+\series medium
+combinational
+\series default
+ logic block and can be used to replace very large digital circuit schematics
+ with an identically functional but faster representation.
 \begin_inset Newline newline
 \end_inset
 
@@ -65442,7 +65449,7 @@ Predefined Node Types for event driven simulation
 \end_layout
 
 \begin_layout Standard
-The following prewritten node types are included with the XSPICE simulator.
+The following pre-written node types are included with the XSPICE simulator.
  These should provide you not only with valuable event-driven modeling capabilit
 ies, but also with examples to use for guidance in creating new UDN (user
  defined node) types.
@@ -68579,7 +68586,7 @@ pz
 \family default
 \series default
  for both.
- This feature is provided mainly because if there is a nonconvergence in
+ This feature is provided mainly because if there is a non-convergence in
  finding poles or zeros, then, at least the other can be found.
  Finally, 
 \family typewriter
@@ -80399,7 +80406,7 @@ Add-on to circuit file
 \end_layout
 
 \begin_layout Standard
-The problably most common way to invoke the commands described in the following
+The probably most common way to invoke the commands described in the following
  Chapt.
  
 \begin_inset CommandInset ref
@@ -83671,8 +83678,16 @@ Dump the data of the specified event driven nodes to a
 .vcd
 \family default
  file.
- Such files may be viewed with an vcd viewer, for example 'gtkwave.' See
- 
+ Such files may be viewed with an vcd viewer, for example 
+\begin_inset CommandInset href
+LatexCommand href
+name "gtkwave"
+target "http://gtkwave.sourceforge.net/"
+
+\end_inset
+
+.
+ See 
 \family typewriter
 edisplay
 \family default
@@ -83836,7 +83851,7 @@ target "http://hyperarchive.lcs.mit.edu/HyperArchive/Archive/dev/src/ffts-for-ri
 .
  These are a power-of-two routines for fft and ifft.
  If the input size doesn't fit this requirement the remaining data will
- be zero padded upto the next 2
+ be zero padded up to the next 2
 \begin_inset Formula $N$
 \end_inset
 
@@ -84121,7 +84136,7 @@ fourier fundamental_frequency [expression ...]
 \series bold
 Fourier
 \series default
- is used to analyse the output vector(s) of a preceeding transient analysis
+ is used to analyze the output vector(s) of a preceding transient analysis
  (see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91572,7 +91587,7 @@ reference "sec:Environmental-variables"
 \end_inset
 
 .
- This sequence may be overriden by setting the internal 
+ This sequence may be overridden by setting the internal 
 \family typewriter
 sourcepath
 \family default
@@ -91749,7 +91764,7 @@ none
 flattop
 \family default
 .
- In the case of a gaussian window 
+ In the case of a Gaussian window 
 \family typewriter
 specwindoworder
 \family default
@@ -99697,6 +99712,15 @@ In this chapter you will find some links and comments on GUIs for ngspice
  The data given rely mostly on information available from the web and thus
  is out of our control.
  It also may be far from complete.
+ For actual links please have a look at the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice web pages"
+target "http://ngspice.sourceforge.net/resources.html"
+
+\end_inset
+
+.
  The GUIs KJWaves and GNUSpiceGUI help you to navigate the commands to need
  to perform your simulation.
  XCircuit and the GEDA tools gschem and gnetlist offer integrating schematic
@@ -99704,31 +99728,30 @@ In this chapter you will find some links and comments on GUIs for ngspice
 \end_layout
 
 \begin_layout Subsection
-KJWaves
+KiCad
 \end_layout
 
 \begin_layout Standard
-KJWaves was written to be a cross-platform SPICE tool in pure Java.
- It aids in viewing, modifying, and simulating SPICE CIRCUIT files.
- Output from SPICE3 (ngspice) can be read and displayed.
- Resulting graphs may be printed and saved.
- The Java executable will run under Linux and Windows (and maybe other OSs).
- The development site is available at 
 \begin_inset CommandInset href
 LatexCommand href
-target "http://sourceforge.net/projects/kjwaves/"
+name "KiCad"
+target "http://kicad-pcb.org/"
 
 \end_inset
 
-.
- You may find the project home page at 
-\begin_inset CommandInset href
-LatexCommand href
-target "http://www.comefly.us/"
+ is a cross platform and open source electronics design automation suite.
+ Its schematic editor Eeschema fully integrates shared ngspice (see Chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:ngspice-as-shared"
 
 \end_inset
 
-.
+) as the simulation tool.
+ Whereas this feature is not yet part of the actual KiCad release, the code
+ is already available in the master branch, and also compiled as a nightly
+ build for MS Windows.
 \end_layout
 
 \begin_layout Subsection
@@ -99736,7 +99759,7 @@ GNU Spice GUI
 \end_layout
 
 \begin_layout Standard
-Another GUI, to be found at 
+A GUI, to be found at 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://sourceforge.net/projects/gspiceui/"
@@ -99744,6 +99767,7 @@ target "http://sourceforge.net/projects/gspiceui/"
 \end_inset
 
 .
+ It aids in viewing, modifying, and simulating SPICE CIRCUIT files.
 \end_layout
 
 \begin_layout Subsection
@@ -99912,6 +99936,12 @@ in your browser, including schematics entry.
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:ngspice-as-shared"
+
+\end_inset
+
 ngspice as shared library or dynamic link library
 \end_layout
 
@@ -100185,7 +100215,7 @@ reference "sub:pvector_info-ngGet_Vec_Info(char"
 \end_inset
 
 ).
- Adresses of the vector name, type, real or complex data are transferred
+ Addresses of the vector name, type, real or complex data are transferred
  and may be read asynchronously during or after the simulation.
 \end_layout
 
@@ -102061,7 +102091,7 @@ There are several occasions where standard ngspice suffers from an error,
  cannot recover internally and then exits.
  If this is happening to the shared module this would mean that the parent
  application, the caller, is also forced to exit.
- Therefore (if not suffering from a seg fault) 
+ Therefore (if not suffering from a segfault) 
 \family sans
 ngspice.dll
 \family default
@@ -102284,7 +102314,7 @@ and so on.
 \begin_layout Standard
 Inter-process communication and synchronization is now done by using three
  callback functions.
- To understand their interdependency, it might be useful to have a look
+ To understand their interdependence, it might be useful to have a look
  at the transient simulation sequence as defined in the ngspice source file
  dctran.c.
  The following listing includes the shared library option (It differs somewhat
@@ -105556,7 +105586,7 @@ reference "sec:Differential-Pair"
 
 \end_inset
 
- onwards) lists several circuits, which have been accompanying any ngspice
+ onward) lists several circuits, which have been accompanying any ngspice
  distribution, and may be regarded as the `classical' SPICE circuits.
  
 \end_layout
@@ -123388,7 +123418,7 @@ Incompatible port types in `allowed_types' clause
 \begin_layout Standard
 Port types listed under `Allowed_Types' in the Interface Specification File
  must all have the same underlying data type.
- It is illegal to mix analog and eventdriven types in a list of allowed
+ It is illegal to mix analog and event driven types in a list of allowed
  types.
 \end_layout
 
@@ -129689,7 +129719,7 @@ The mobility model is one of the most complicated models of a material's
 
 \begin_layout Standard
 Mobile carriers in a device are divided into a number of different classes,
- each of which has different mobility modelling.
+ each of which has different mobility modeling.
  There are three levels of division.
  First, electrons and holes are obviously handled separately.
  Second, carriers in surface inversion or accumulation layers are treated
@@ -144798,7 +144828,7 @@ Creating ngspice with MINGW is a straight forward procedure, if you have
  MSYS/MINGW installed properly.
  Unfortunately the installation is rather tedious because you will need
  several enhancements to the standard install, especially if you want to
- include XSpice.
+ include XSPICE.
  Some links are given below that describe the procedures.
  The default installation location of ngspice is the Windows path 
 \family sans
@@ -145138,7 +145168,7 @@ target "http://www.mingw.org/"
 \family sans
 *.cm
 \family default
- for XSpice and one of the ngspice parsers require the installation of BISON
+ for XSPICE and one of the ngspice parsers require the installation of BISON
  and FLEX to MSYS.
  A typical installation was tested with: 
 \family sans
