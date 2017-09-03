@@ -84342,7 +84342,7 @@ name "sub:Gnuplot:-Graphics-output"
 
 \end_inset
 
-Gnuplot: Graphics output via Gnuplot
+Gnuplot: Graphics output via gnuplot
 \end_layout
 
 \begin_layout Standard
@@ -84384,12 +84384,20 @@ gnuplot file plotargs
 \end_layout
 
 \begin_layout Standard
-Like plot, but using gnuplot for graphics output and further data manipulation.
+Like plot, but using 
+\family sans
+gnuplot
+\family default
+ for graphics output and further data manipulation.
  ngspice creates a file called 
 \family sans
 file.plt
 \family default
- containing the gnuplot command sequence, a file called 
+ containing the 
+\family sans
+gnuplot
+\family default
+ command sequence, a file called 
 \family sans
 file.data
 \family default
@@ -84428,9 +84436,9 @@ gnuplot
 \family typewriter
 xterm
 \family default
-, and offers a console to manipulate the data.
- On Windows a plot window is opened and the gnuplot command console window
- is available with a mouse click.
+, and offers a Gnuplot console to manipulate the data.
+ On Windows a plot window is opened and the  command console window is available
+ with a mouse click.
  Of course you have to have 
 \family sans
 gnuplot
@@ -109154,11 +109162,7 @@ reference "sec:Behavioral-sources-(B,"
 \begin_layout Standard
 
 \family typewriter
-gnuplot
-\family default
- 
-\family typewriter
-pl4mag v4mag xlimit 500 1500
+gnuplot pl4mag v4mag xlimit 500 1500
 \end_layout
 
 \begin_layout Standard
@@ -109218,7 +109222,7 @@ status open
 
 \begin_layout Plain Layout
 
- # gnuplot pl4mag v4mag xlimit 500 1500
+ #  gnuplot pl4mag v4mag xlimit 500 1500
 \end_layout
 
 \begin_layout Plain Layout
@@ -143047,11 +143051,7 @@ reference "sub:Plot:-Plot-values"
 \end_inset
 
 ) is now disabled.
- You may use 
-\family typewriter
-gnuplot
-\family default
- (
+ You may use Gnuplot (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Gnuplot:-Graphics-output"
@@ -146381,11 +146381,7 @@ If you omit the configure flag
 is an example for TDM mingw, 32 Bit ngspice console.
  No graphics interface is provided.
  A warning message will be issued upon starting ngspice.
- However, you may invoke 
-\family sans
-gnuplot
-\family default
- for plotting (see 
+ However, you may invoke Gnuplot for plotting (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Gnuplot:-Graphics-output"
