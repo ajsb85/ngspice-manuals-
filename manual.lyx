@@ -344,9 +344,9 @@ info, which was the original encoding for the manual, further helped to
 \end_layout
 
 \begin_layout Standard
-In writing this text I followed the cut of spice3f5 manual, both in the
- chapter sequence and presentation of material, mostly because that was
- already the user manual of SPICE.
+In writing this text I followed the spice3f5 manual, both in the chapter
+ sequence and presentation of material, mostly because that was already
+ the user manual of SPICE.
  
 \end_layout
 
@@ -373,11 +373,11 @@ reference "cha:Compilation-notes"
 \end_layout
 
 \begin_layout Standard
-I want to acknowledge the work dome Emmanuel Rouat and Arno W.
- Peters for converting to TeXinfo the original spice3f documentation, their
- effort gave ngspice users the only available documentation that described
+I want to acknowledge the work done by Emmanuel Rouat and Arno W.
+ Peters for converting the original spice3f documentation to TeXinfo.
+ Their effort gave ngspice users the only available documentation that described
  the changes for many years.
- A good source of ideas for this manual comes from the on-line spice3f manual
+ A good source of ideas for this manual came from the on-line spice3f manual
  written by Charles D.H.
  Williams (
 \begin_inset CommandInset href
@@ -387,7 +387,7 @@ target "http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/index.html#t
 
 \end_inset
 
-), constantly updated and useful for some insight that he gives in it.
+), constantly updated and useful for its many insights.
 \end_layout
 
 \begin_layout Standard
@@ -1406,21 +1406,21 @@ Noise Analysis
 \end_layout
 
 \begin_layout Standard
-The noise analysis portion of Ngspice does analysis device-generated noise
- for the given circuit.
+The noise analysis portion of Ngspice gives the device-generated noise for
+ a given circuit.
  When provided with an input source and an output port, the analysis calculates
- the noise contributions of each device (and each noise generator within
- the device) to the output port voltage.
- It also calculates the input noise to the circuit, equivalent to the output
- noise referred to the specified input source.
+ the noise contributions of each device, and each noise generator within
+ the device, to the output port voltage.
+ It also calculates the equivalent input noise of the circuit, based on
+ the output noise.
  This is done for every frequency point in a specified range - the calculated
  value of the noise corresponds to the spectral density of the circuit variable
  viewed as a stationary Gaussian stochastic process.
  After calculating the spectral densities, noise analysis integrates these
  values over the specified frequency range to arrive at the total noise
- voltage/current (over this frequency range).
- This calculated value corresponds to the variance of the circuit variable
- viewed as a stationary Gaussian process.
+ voltage and current over this frequency range.
+ The calculated values correspond to the variance of the circuit variables
+ viewed as stationary Gaussian processes.
 \end_layout
 
 \begin_layout Subsection
@@ -1428,22 +1428,25 @@ Periodic Steady State Analysis
 \end_layout
 
 \begin_layout Standard
-(Experimental code, not yet made publicly available!)
+
+\emph on
+Experimental code, not yet made publicly available.
 \end_layout
 
 \begin_layout Standard
 PSS is a radio frequency periodical large-signal dedicated analysis.
- The implementation is based on a time domain shooting like method that
- make use of Transient analysis.
+ The implementation is based on a time domain shooting method that make
+ use of transient analysis.
  As it is in early development stage, PSS performs analysis only on autonomous
- circuits, meaning that it is only able to predict fundamental frequency
- and amplitude (and also harmonics) for oscillators, VCOs, etc..
- The algorithm is based on a minimum search of the error vector taken as
- the difference of RHS vectors between two occurrences of an estimated period.
- The convergence is reached when the mean of error vector decrease below
- a given threshold that can be set as a analysis parameter.
- Results of this analysis are the basis of every periodical large-signal
- analysis as PAC or PNoise.
+ circuits, meaning that it is able to predict fundamental frequency and
+ (harmonic) amplitude(s) for oscillators, VCOs, etc..
+ The algorithm is based on a search of the minimum error vector defined
+ as the difference of RHS vectors between two occurrences of an estimated
+ period.
+ Convergence is reached when the mean of this error vector decreases below
+ a given threshold parameter.
+ Results of PSS are the basis of periodical large-signal analyses like PAC
+ or PNoise.
 \end_layout
 
 \begin_layout Section
@@ -1481,7 +1484,11 @@ reference "sub:General-Options"
 
 \end_inset
 
-) or by the .TEMP line (see 
+) or by the 
+\family typewriter
+.TEMP
+\family default
+ line (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:.temp"
@@ -4187,11 +4194,6 @@ status open
 
 \begin_layout Plain Layout
 
-<any command> ;<any comment>
-\end_layout
-
-\begin_layout Plain Layout
-
 <any command> $ <any comment>
 \end_layout
 
@@ -4212,7 +4214,7 @@ status open
 
 \begin_layout Plain Layout
 
-RF2=1K ;Gain should be 100
+RF2=1K $ Gain should be 100
 \end_layout
 
 \begin_layout Plain Layout
@@ -4231,11 +4233,7 @@ C1=10p $ Check open-loop gain and phase margin
 \end_layout
 
 \begin_layout Standard
-ngspice supports comments that begin with single characters `
-\family typewriter
-;
-\family default
-' or double characters `
+ngspice supports comments that begin with double characters `
 \family typewriter
 $ 
 \family default
@@ -4254,16 +4252,7 @@ $
 \end_layout
 
 \begin_layout Standard
-Please note that end-of-line comments 
-\emph on
-cannot be used
-\emph default
- inside a 
-\family typewriter
-.control
-\family default
- section.
- In 
+Please note that in 
 \family typewriter
 .control
 \family default
@@ -4815,8 +4804,15 @@ The subcircuit is defined in the input deck by a grouping of element cards
 \family typewriter
 .ends
 \family default
- cards (or the keywords defined by the substart and subend options (see
- 
+ cards (or the keywords defined by the 
+\family typewriter
+substart
+\family default
+ and 
+\family typewriter
+subend
+\family default
+ options (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Variables"
@@ -5712,28 +5708,28 @@ status open
 
 \begin_layout LyX-Code
 
-.param a = 123 * 3    b = sqrt(9) ; doesn't work, a <= 123 
+.param a = 123 * 3    b = sqrt(9) $ doesn't work, a <= 123 
 \end_layout
 
 \begin_layout LyX-Code
 
-.param a = '123 * 3'  b = sqrt(9) ; ok.
+.param a = '123 * 3'  b = sqrt(9) $ ok.
 \end_layout
 
 \begin_layout LyX-Code
 
-.param c = a + 123   ; won't work
+.param c = a + 123   $ won't work
 \end_layout
 
 \begin_layout LyX-Code
 
-.param c = 'a + 123' ; ok.
+.param c = 'a + 123' $ ok.
  
 \end_layout
 
 \begin_layout LyX-Code
 
-.param c = a+123     ; ok.
+.param c = a+123     $ ok.
  
 \end_layout
 
@@ -8715,7 +8711,7 @@ R11 1 0 2
 
 \begin_layout LyX-Code
 
-R11 1 0 0.5   ; <-- selected
+R11 1 0 0.5   $ <-- selected
 \end_layout
 
 \begin_layout LyX-Code
@@ -8777,7 +8773,7 @@ M1 1 2 3 4 N1 W=1 L=0.5
 
 \begin_layout LyX-Code
 
-.model N1 NMOS level=49 Version=3.2.4  ; <-- selected
+.model N1 NMOS level=49 Version=3.2.4  $ <-- selected
 \end_layout
 
 \begin_layout LyX-Code
@@ -10127,7 +10123,7 @@ ac
 \series default
  keyword.
  This value must not be zero as described above.
- The AC resistance is used in AC analysis only (not Pole-Zero nor noise).
+ The AC resistance is used in AC analysis only (neither Pole-Zero nor Noise).
  If you do not specify the 
 \family typewriter
 \series bold
@@ -10290,7 +10286,7 @@ tce
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-R\left(T\right)=R\left(T_{0}\right)\left[1.01{}^{TCE\cdot(T-T_{0})}\right]\label{eq:R-Temp-expo}
+R\left(T\right)=R\left(T_{0}\right)\left[1.01^{TCE\cdot(T-T_{0})}\right]\label{eq:R-Temp-expo}
 \end{equation}
 
 \end_inset
@@ -18467,13 +18463,43 @@ reference "sub:Transient-noise-analysis"
 \end_inset
 
  for a detailed description.
- NA is the Gaussian noise rms voltage amplitude, NT is the time between
- sample values (breakpoints will be enforced on multiples of this value).
- NALPHA (exponent to the frequency dependency), NAMP (rms voltage or current
- amplitude) are the parameters for 1/f noise, RTSAM the random telegraph
- signal amplitude, RTSCAPT the mean of the exponential distribution of the
- trap capture time, and RTSEMT its emission time mean.
- White Gaussian, 1/f, and RTS noise may be combined into a single statement.
+ 
+\family typewriter
+NA
+\family default
+ is the Gaussian noise rms voltage amplitude, 
+\family typewriter
+NT
+\family default
+ is the time between sample values (breakpoints will be enforced on multiples
+ of this value).
+ 
+\family typewriter
+NALPHA
+\family default
+ (exponent to the frequency dependency), 
+\family typewriter
+NAMP
+\family default
+ (rms voltage or current amplitude) are the parameters for 1/f noise, 
+\family typewriter
+RTSAM
+\family default
+ the random telegraph signal amplitude, 
+\family typewriter
+RTSCAPT
+\family default
+ the mean of the exponential distribution of the trap capture time, and
+ 
+\family typewriter
+RTSEMT
+\family default
+ its emission time mean.
+ White Gaussian, 1/f, and 
+\family typewriter
+RTS
+\family default
+ noise may be combined into a single statement.
 \end_layout
 
 \begin_layout Standard
@@ -18829,10 +18855,26 @@ Trap emission time
 \end_layout
 
 \begin_layout Standard
-If you set NT and RTSAM to 0, the noise option TRNOISE ...
+If you set 
+\family typewriter
+NT
+\family default
+ and 
+\family typewriter
+RTSAM
+\family default
+ to 0, the noise option 
+\family typewriter
+TRNOISE
+\family default
+ ...
  is ignored.
  Thus you may switch off the noise contribution of an individual voltage
- source VNOI by the command
+ source 
+\family typewriter
+VNOI
+\family default
+ by the command
 \end_layout
 
 \begin_layout Standard
@@ -18860,7 +18902,11 @@ reference "sub:Alter*:-Change-a"
 \end_layout
 
 \begin_layout Standard
-You may switch off all TRNOISE noise sources by setting
+You may switch off all 
+\family typewriter
+TRNOISE
+\family default
+ noise sources by setting
 \end_layout
 
 \begin_layout Standard
@@ -18912,8 +18958,12 @@ Random voltage source
 \end_layout
 
 \begin_layout Standard
-The TRRANDOM option yields statistically distributed voltage values, derived
- from the ngspice random number generator.
+The 
+\family typewriter
+TRRANDOM
+\family default
+ option yields statistically distributed voltage values, derived from the
+ ngspice random number generator.
  These values may be used in the transient simulation directly within a
  circuit, e.g.
  for generating a specific noise voltage, but especially they may be used
@@ -18995,12 +19045,32 @@ VR1 r1  0 dc 0 trrandom (2 10m 0 1) $ Gaussian
 \end_layout
 
 \begin_layout Standard
-TYPE determines the random variates generated: 1 is uniformly distributed,
- 2 Gaussian, 3 exponential, 4 Poisson.
- TS is the duration of an individual voltage value.
- TD is a time delay with 0 V output before the random voltage values start
+
+\family typewriter
+TYPE
+\family default
+ determines the random variates generated: 1 is uniformly distributed, 2
+ Gaussian, 3 exponential, 4 Poisson.
+ 
+\family typewriter
+TS
+\family default
+ is the duration of an individual voltage value.
+ 
+\family typewriter
+TD
+\family default
+ is a time delay with 0 V output before the random voltage values start
  up.
- PARAM1 and PARAM2 depend on the type selected.
+ 
+\family typewriter
+PARAM1
+\family default
+ and 
+\family typewriter
+PARAM2
+\family default
+ depend on the type selected.
 \end_layout
 
 \begin_layout Standard
@@ -25787,10 +25857,10 @@ no1
  
 \family typewriter
 \series bold
-n
+nox
 \family default
 \series default
-ox are the nodes at port 2 with gnd2.
+ are the nodes at port 2 with gnd2.
  The optional instance parameter 
 \family typewriter
 \series bold
@@ -51515,7 +51585,7 @@ Example SPICE Usage:
 \end_layout
 
 \begin_layout LyX-Code
-a8 3 (6 7) switch3 
+a8 3 %gd(6 7) switch3 
 \end_layout
 
 \begin_layout LyX-Code
@@ -77182,7 +77252,7 @@ may become
 \end_layout
 
 \begin_layout LyX-Code
-a1 11 (2 3) sw
+a1 %v(11) %gd(2 3) sw
 \end_layout
 
 \begin_layout LyX-Code
@@ -80839,7 +80909,7 @@ let newfreq = 10k
 
 \begin_layout Plain Layout
 
-alter  @vg[sin] [ -1 1.5 $&newfreq ]  ; vector
+alter  @vg[sin] [ -1 1.5 $&newfreq ]  $ vector
 \end_layout
 
 \begin_layout Plain Layout
@@ -80849,7 +80919,7 @@ set newperiod = 150u
 
 \begin_layout Plain Layout
 
-alter @Vi[pwl] = [ 0 1.2 $newperiod 0 ] ; variable
+alter @Vi[pwl] = [ 0 1.2 $newperiod 0 ] $ variable
 \end_layout
 
 \end_inset
@@ -83282,7 +83352,7 @@ eprint node [node]
 
 \begin_layout Plain Layout
 
-eprint node [node] > nodeout.txt ; output redirected
+eprint node [node] > nodeout.txt $ output redirected
 \end_layout
 
 \end_inset
@@ -83943,12 +84013,12 @@ tran 1n 1m
 
 \begin_layout Plain Layout
 
-fourier 3.34e6 v(2) v(3) ; first call
+fourier 3.34e6 v(2) v(3) $ first call
 \end_layout
 
 \begin_layout Plain Layout
 
-fourier 100e6 v(2) v(3)  ; second call
+fourier 100e6 v(2) v(3)  $ second call
 \end_layout
 
 \begin_layout Plain Layout
@@ -84073,41 +84143,57 @@ gnuplot file plotargs
 \begin_layout Standard
 Like plot, but using gnuplot for graphics output and further data manipulation.
  ngspice creates a file called 
-\family typewriter
+\family sans
 file.plt
 \family default
  containing the gnuplot command sequence, a file called 
-\family typewriter
+\family sans
 file.data
 \family default
- containing the data to be plotted, and a file called 
-\family typewriter
+ containing the data to be plotted, and a file called either 
+\family sans
 file.eps
 \family default
- containing a postscript hard-copy of the plot.
- On Linux gnuplot is called via xterm, which offers a gnuplot console to
- manipulate the data.
- On Windows a plot window is opened, the gnuplot command console window
- is available at a mouse click.
- Of course you have to have gnuplot installed properly on your system.
- This option is tested with Gnuplot 4.6 (as of Jan 2014).
-\end_layout
-
-\begin_layout Standard
-By setting the variable 
+ (Postscript, this is the default) or 
+\family sans
+file.png
+\family default
+ (the compressed binary 
+\family typewriter
+png
+\family default
+ format, when the variable 
 \family typewriter
 gnuplot_terminal
 \family default
- inside the control section to 
+ is set to 
 \family typewriter
-png,
+png
 \family default
- gnuplot will generate a file 
+).
+ It is possible to suppress the latter hardcopy file by using a file name
+ that starts with '
+\family sans
+np_
+\family default
+'.
+ On Linux 
+\family sans
+gnuplot
+\family default
+ is called via 
 \family typewriter
-file.png
+xterm
 \family default
- containing a compressed bitmap ready to including in text-processing programs
- like Word etc.
+, and offers a console to manipulate the data.
+ On Windows a plot window is opened and the gnuplot command console window
+ is available with a mouse click.
+ Of course you have to have 
+\family sans
+gnuplot
+\family default
+  installed on your system.
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -84163,7 +84249,11 @@ file
 \family typewriter
 plot
 \family default
-(5) format is available by setting the hcopydevtype variable to 
+(5) format is available by setting the 
+\family typewriter
+hcopydevtype
+\family default
+ variable to 
 \family typewriter
 \series bold
 plot5
@@ -84173,7 +84263,15 @@ plot5
 \family typewriter
 plot
 \family default
-(1) program or lpr with the -g flag.
+(1) program or 
+\family typewriter
+lpr
+\family default
+ with the 
+\family typewriter
+-g
+\family default
+ flag.
  See also Chapt.
  
 \begin_inset CommandInset ref
@@ -91142,9 +91240,9 @@ reference "sec:Environmental-variables"
 
 .
  This sequence may be overriden by setting the internal 
-\series bold
+\family typewriter
 sourcepath
-\series default
+\family default
  variable (see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -106461,12 +106559,12 @@ X1     1  2  3  4  5  6  7  8  9 10 11 12  0 13 99 FOURBIT
 
 \begin_layout Plain Layout
 
-.save V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) ; INPUTS
+.save V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) $ INPUTS
 \end_layout
 
 \begin_layout Plain Layout
 
-.save V(9) V(10) V(11) V(12) V(13) ; OUTPUTS
+.save V(9) V(10) V(11) V(12) V(13) $ OUTPUTS
 \end_layout
 
 \begin_layout Plain Layout
@@ -108395,7 +108493,7 @@ status open
 
 \begin_layout Plain Layout
 
- a2=a1 ; b2=b1 ; c2=c1
+ a2=a1  b2=b1 ; c2=c1
 \end_layout
 
 \begin_layout Plain Layout
@@ -109733,7 +109831,7 @@ VCVS Voltage Controlled Voltage Source
 \end_layout
 
 \begin_layout Description
-XSPICE Extended SPICE; option to ngspice integrating predefined or user
+XSPICE Extended SPICE; option to ngspice, integrating predefined or user
  defined code models for event-driven mixed-signal simulation.
 \end_layout
 
