@@ -94603,6 +94603,17 @@ brief
 \begin_layout Description
 
 \family typewriter
+batchmode
+\family default
+ Set by ngspice if run with the -b command line parameter.
+ May be used in input files to suppress plotting if ngspice runs in batch
+ mode.
+ 
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 colorN
 \family default
  These variables determine the colors used, if X is being run on a color
