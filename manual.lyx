@@ -90094,7 +90094,11 @@ set
 word
 \family default
 .
- If this is not disered, please use setcf (see 
+ If this is not desired, please use 
+\family typewriter
+setcf
+\family default
+ (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Setcf:-Set-the"
@@ -90158,21 +90162,42 @@ setcf [word = value] ...
 \end_layout
 
 \begin_layout Standard
-Set the value of word to 
+Set the value of 
+\family sans
+word
+\family default
+ to 
 \family sans
 value
 \family default
 , if it is present.
- You can set any word to be any value, numeric or string.
- If no value is given then the value is the Boolean `true'.
- If you enter a string, you have to enclose it in double quotes.
+ You can set a 
+\family sans
+word
+\family default
+ to be any 
+\family sans
+value
+\family default
+, be it number or a string.
+ If no 
+\family sans
+value
+\family default
+ is given then the 
+\family sans
+value
+\family default
+ is the Boolean `true'.
+ A string has to be enclosed in double quotes.
  
 \family typewriter
+setcf
 \series bold
-setcf 
+ 
 \family default
 \series default
-conserves upper case or lower case letters in 
+conserves case when setting 
 \family typewriter
 word
 \family default
@@ -90180,14 +90205,22 @@ word
 \end_layout
 
 \begin_layout Standard
-The value of word may be inserted into a command by writing 
+The 
+\family sans
+value
+\family default
+ of 
+\family sans
+word
+\family default
+ may be inserted into a command by writing 
 \family typewriter
 $word
 \family default
 .
  If a variable is set to a list of values that are enclosed in parentheses
- (which must be separated from their values by white space), the value of
- the variable is the list.
+ (separated from their values by white space), the value of the variable
+ is the list.
  
 \end_layout
 
@@ -90205,40 +90238,30 @@ reference "sec:Variables"
 \begin_layout Standard
 
 \family typewriter
-\series bold
 Setcf
 \family default
-\series default
- entered without any parameter will list all variables set, and their values,
- if applicable.
+ entered without any parameters lists all variables that are set, and their
+ values, if applicable.
 \end_layout
 
 \begin_layout Standard
 
 \family typewriter
-\series bold
 Setcf
 \family default
-\series default
  is made available instead of simply changing 
 \family typewriter
-\series bold
 set
 \family default
-\series default
  to avoid potential compatibility issues.
  
 \family typewriter
-\series bold
 Setcf
 \family default
-\series default
  may be replaced by 
 \family typewriter
-\series bold
 set
 \family default
-\series default
  at a later stage.
 \end_layout
 
