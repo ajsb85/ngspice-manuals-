@@ -96250,6 +96250,17 @@ ngspice_xx.so
 \begin_layout Description
 
 \family typewriter
+sharedmode
+\family default
+ Set by ngspice if run as a shared library.
+ May be used in universal input files to suppress plotting because a graphics
+ interface is lacking.
+ 
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 sim_status
 \family default
  will bet set to 0 when the simulation starts.
