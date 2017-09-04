@@ -90354,18 +90354,18 @@ setseed [value]
 \end_layout
 
 \begin_layout Standard
-Sets a new seed value for the random number generator (integer between 1
- and 2147483647).
+Sets a new seed value for the random number generator (value is an integer
+ between 1 and 2147483647).
  If no argument is given, the value is taken from the variable 
-\series bold
+\family typewriter
 rndseed
-\series default
+\family default
 .
  
-\series bold
+\family typewriter
 rndseed
-\series default
- is set to 1 upon start-up of ngspice and may be reset by the user to an
+\family default
+ is set to 1 upon start-up of ngspice and may be reset by the user to a
  positive integer value.
 \end_layout
 
