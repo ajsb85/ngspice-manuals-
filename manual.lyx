@@ -96250,9 +96250,13 @@ ngspice_xx.so
 \begin_layout Description
 sim_status will bet set to 0 when the simulation starts.
  If there is an error and the simulation fails with 'xx simulation(s) aborted',
- then sim_status is set to 1.
- The variable be used in repeat loops with transient simulation to allow
- special handling e.g.
+ then 
+\family typewriter
+sim_status
+\family default
+ is set to 1.
+ This variable can be used in scripted loops that use transient simulation
+ to allow special handling, e.g.
  in case of non-convergence.
 \end_layout
 
