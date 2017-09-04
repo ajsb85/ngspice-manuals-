@@ -89523,6 +89523,11 @@ value
  You can set any word to be any value, numeric or string.
  If no value is given then the value is the Boolean `true'.
  If you enter a string, you have to enclose it in double quotes.
+ Set save the lower case version of a 
+\family typewriter
+word
+\family default
+ string.
 \end_layout
 
 \begin_layout Standard
@@ -89555,6 +89560,18 @@ Set
 \family default
  entered without any parameter will list all variables set, and their values,
  if applicable.
+\end_layout
+
+\begin_layout Standard
+Be advised that 
+\family typewriter
+set
+\family default
+ sets the lower case variant of 
+\family typewriter
+word
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
