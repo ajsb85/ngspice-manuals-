@@ -96248,15 +96248,19 @@ ngspice_xx.so
 \end_layout
 
 \begin_layout Description
-sim_status will bet set to 0 when the simulation starts.
+
+\family typewriter
+sim_status
+\family default
+ will bet set to 0 when the simulation starts.
  If there is an error and the simulation fails with 'xx simulation(s) aborted',
  then 
 \family typewriter
 sim_status
 \family default
  is set to 1.
- This variable can be used in scripted loops that use transient simulation
- to allow special handling, e.g.
+ The variable can be used in scripted loops within a transient simulation
+ to allow special handling e.g.
  in case of non-convergence.
 \end_layout
 
