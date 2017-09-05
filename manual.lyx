@@ -109023,8 +109023,8 @@ MC_ring_ts.sp
 \family default
 makes use of several advanced ngspice features supporting MonteCarlo simulation
  of circuits with foundry transistor parameters.
- The current example has been checked with an X-FAB XH018 library or a TSMC
- library.
+ The current example has been checked with an X-FAB XH018 library and a
+ TSMC library.
  You will have to obtain these libraries directly from the foundry or an
  associated service organisation (MOSIS, CMP, Europractise etc.).
  To simplify the evaluation, a simple BSIM3 model parameter set may be used
@@ -109041,14 +109041,15 @@ reference "sec:SCRIPTS"
 \end_inset
 
 ).
- It sets some variables, eg 
-\series bold
+ It sets some variables, i.e.
+ 
+\family typewriter
 sourcepath
-\series default
+\family default
  and 
-\series bold
+\family typewriter
 outputpath
-\series default
+\family default
 , sources the circuit file 
 \family sans
 mc_ring_circ.net
@@ -109062,7 +109063,7 @@ mc_ring_circ.net
 \family sans
 mc_ring_circ.net
 \family default
- contains the circuit, which is the same ring oscillator as of example 2.
+ contains the circuit, which is the same ring oscillator as in example 2.
  However, now the MOS model parameter set is taken from a foundry library.
  As an alternative a simple BSIM3 model set, which is included with this
  netlist file, inherits some AGAUSS functions (see 
@@ -109083,8 +109084,8 @@ ngspice -o MC_ring_ts.log MC_ring_ts.sp
 \end_layout
 
 \begin_layout Standard
-If using shared library ngspice or Windows console (both don't have a graphics
- interface), gnuplot (see 
+When using the shared library ngspice or the Windows console (both don't
+ have a graphics interface), gnuplot (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Data-evaluation-with"
