@@ -86833,7 +86833,7 @@ reference "sub:Tran*:-Perform-a"
 
 ) command will not change these paramaters, because loading and parsing
  is not repeated.
- You may externally re-load the circuit by a repeated call to the 
+ You may explicitly re-load the circuit by a repeated call to the 
 \family typewriter
 source
 \family default
@@ -86845,15 +86845,15 @@ reference "sub:Source:-Read-a"
 \end_inset
 
 ) command, but this may be very inefficient, because loading the circuit
- may take 10s of seconds, even minutes with huge professional PDKs.
- After loading from extern, the circuit structure is stored internally.
+ may take 10s of seconds, or even minutes with huge professional PDKs.
+ After loading from source, the circuit structure is stored internally.
 
 \family typewriter
  mc_source
 \family default
  now reads this structure from internal storage, thus avoiding loading from
- extern, evalutes the statistical functions with nre random numbers and
- parses the circuit.
+ file, evalutes the statistical functions with new random numbers, and parses
+ the circuit.
 \end_layout
 
 \begin_layout Subsection
