@@ -109066,7 +109066,11 @@ mc_ring_circ.net
  contains the circuit, which is the same ring oscillator as in example 2.
  However, now the MOS model parameter set is taken from a foundry library.
  As an alternative a simple BSIM3 model set, which is included with this
- netlist file, inherits some AGAUSS functions (see 
+ netlist file, inherits some 
+\family typewriter
+AGAUSS
+\family default
+ functions (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:Syntax-of-expressions"
