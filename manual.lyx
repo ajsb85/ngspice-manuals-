@@ -9152,13 +9152,11 @@ Paralleling devices with multiplier m
 \end_layout
 
 \begin_layout Standard
-If you need to simulate several devices of the same kind in parallel, you
- can use the `
+When it is needed to simulate several devices of the same kind in parallel,
+ use the `
 \family typewriter
-\series bold
 m
 \family default
-\series default
 ' (parallel multiplier) instance parameter available for the devices listed
  in Table 
 \begin_inset CommandInset ref
@@ -9168,8 +9166,11 @@ reference "tab:multiplier"
 \end_inset
 
 .
- The parallel multiplier is implemented by multiplying the value of the
- element's matrix stamp with m.
+ This multiplies the value of the element's matrix stamp with 
+\family typewriter
+m
+\family default
+'s value.
  The netlist below shows how to correctly use the parallel multiplier:
 \end_layout
 
@@ -9266,8 +9267,8 @@ The
 \family typewriter
 d1
 \family default
- instance connected between nodes 2 and 0 is equivalent to the parallel
- 
+ instance connected between nodes 2 and 0 is equivalent to the 10 parallel
+ devices 
 \family typewriter
 d01-d10
 \family default
@@ -9589,13 +9590,12 @@ ngspice elements supporting multiplier 'm'
 \end_layout
 
 \begin_layout Standard
-Subcircuit invocation offers a special handling of the 'm' parameter, when
- the x line (e.g.
+When the X line (e.g.
  
 \family typewriter
 x1 a b sub1 m=5
 \family default
-) contains a token 
+) contains the token 
 \family typewriter
 m=value
 \family default
@@ -9603,28 +9603,42 @@ m=value
 \family typewriter
 m=expression
 \family default
-.
- Each instance line of the subcircuit 
+, subcircuit invocation is done in a special way.
+ If an instance line of the subcircuit 
 \family typewriter
 sub1
 \family default
- instantiated by the x line will get the additional parameter 
-\family typewriter
-m=5
-\family default
- when it is an element as given in table 
+ contains any of the elements shown in table 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:multiplier"
 
 \end_inset
 
-.
- If the element already has a multiplier as parameter, this original 'm'
- will be multiplied with the new one derived from the x1 line.
- The multiplication works hierarchically.
- If a subcircuit contains another subcircuit invocation (x line), its 'm'
- parameters will be multiplied.
+, then these elements are instantiated with the additional parameter 
+\family typewriter
+m 
+\family default
+(in this example having the value 5).
+ If such an element already has an 
+\family typewriter
+m
+\family default
+ multiplier parameter, the element
+\family typewriter
+ m
+\family default
+ is multiplied with the 
+\family typewriter
+m
+\family default
+ derived from the X line.
+ This works recursively, meaning that if a subcircuit contains another subcircui
+t (a nested X line), then the latter 
+\family typewriter
+m
+\family default
+ parameter will be multiplied by the former one, and so on.
 \end_layout
 
 \begin_layout Standard
@@ -9686,7 +9700,7 @@ X1 a b sub1 m=5
 \end_layout
 
 \begin_layout Standard
-The resulting capacitance of example 1 between nodes a and b will be 
+In example 1, the capacitance between nodes a and b will be 
 \family typewriter
 C = 5pF*(madd-2)*5 = 100pF
 \family default
@@ -9767,7 +9781,7 @@ X1 a b sub1 m=3
 \end_layout
 
 \begin_layout Standard
-The resulting capacitance of example 2 between nodes a and b will be 
+In example 2, the capacitance between nodes a and b is 
 \family typewriter
 C = 3pF*2*(madd-2)*3 = 36pF
 \family default
@@ -9775,8 +9789,12 @@ C = 3pF*2*(madd-2)*3 = 36pF
 \end_layout
 
 \begin_layout Standard
-One has to be careful that using 'm' may fail to correctly describe geometrical
- properties for real devices like MOS transistors.
+Using 
+\family typewriter
+m
+\family default
+ may fail to correctly describe geometrical properties for real devices
+ like MOS transistors.
  
 \end_layout
 
@@ -9787,7 +9805,7 @@ M1 d g s nmos W=0.3u L=0.18u m=20
 \end_layout
 
 \begin_layout Standard
-may not be the same as 
+is probably not be the same as 
 \end_layout
 
 \begin_layout Standard
@@ -9797,7 +9815,7 @@ M1 d g s nmos W=6u L=0.18u
 \end_layout
 
 \begin_layout Standard
-because the former may suffer from some small width (or edge) effects, whereas
+because the former may suffer from small width (or edge) effects, whereas
  the latter is simply a wide transistor.
 \end_layout
 
@@ -74812,7 +74830,7 @@ Standard configuration file spinit
 \end_layout
 
 \begin_layout Standard
-Upon start up ngspice reads its configuration file 
+At startup ngspice reads its configuration file 
 \family sans
 spinit
 \family default
@@ -74842,7 +74860,7 @@ scripts
 spinit
 \family default
  is located.
- ngspice for Windows will in addition search for 
+ Ngspice for Windows will additionally search for 
 \family sans
 spinit
 \family default
@@ -74855,8 +74873,7 @@ ngspice.exe
 \family sans
 spinit
 \family default
- is not found, a warning message is issued, but ngspice will continue (but
- of course without code models etc.).
+ is not found a warning message is issued, but ngspice continues.
 \end_layout
 
 \begin_layout Standard
@@ -75040,29 +75057,29 @@ reference "sec:Commands"
 
 \end_inset
 
- that is run upon start up of ngspice.
- Aliases (name equivalences) are set.
+, that is run upon start up of ngspice.
+ Aliases (name equivalences) can be set.
  The asterisk `
 \family typewriter
 *
 \family default
-' will comment out this line.
+' comments out a line.
  If used by ngspice, 
 \family sans
 spinit
 \family default
- will then load the XSPICE code models from a path relative to the currant
- directofy (where ngspice executable resides.
- You may also define absolute paths here.
+ will then load the XSPICE code models from a path relative to the current
+ directory where the ngspice executable resides.
+ You may also define absolute paths.
 
 \family typewriter
  
 \family default
-The compatibility mode of ngspice has to be set in 
+The compatibility mode of ngspice can be set in 
 \family sans
 spinit
 \family default
- by 
+ with 
 \family typewriter
 set ngbehavior=all.
 \end_layout
@@ -75076,7 +75093,7 @@ spinit
 \family typewriter
 /usr/local/lib/spice
 \family default
- under CYGWIN and Linux) is not adequate, you may add for example the 
+ under CYGWIN and Linux) is not adequate, you can add the 
 \family sans
 ./configure
 \family default
@@ -75102,13 +75119,23 @@ lib64
 
 \begin_layout Standard
 Special care has to be taken when using the ngspice shared library.
- If you apply ngspice.dll under Windows OS, the standard again is to use
- relative paths for the code models as shown above.
- However, they are relative to the calling programm, not to the dll.
- This does not create any problems if ngspice.dll and the calling program
- reside in the same directory.
- If ngspice.dll has to be placed in a different directory, please check for
- Chapt.
+ If you apply 
+\family sans
+ngspice.dll
+\family default
+ under Windows OS, the standard is to use relative paths for the code models
+ as shown above.
+ However, the path is relative to the calling program, not to the dll.
+ This is fine when 
+\family sans
+ngspice.dll
+\family default
+ and the calling program reside in the same directory.
+ If 
+\family sans
+ngspice.dll
+\family default
+ is placed in a different directory, please check Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -75120,7 +75147,8 @@ reference "sec:Ngspice-Compilation-under"
 \end_layout
 
 \begin_layout Standard
-The Linux shared library t.b.d.
+The Linux shared library ...
+ t.b.d.
 \end_layout
 
 \begin_layout Section
@@ -75143,30 +75171,37 @@ spinit
 .spiceinit
 \family default
  and put it into the current directory or in your home directory.
- The typical search sequence
+ The typical search sequence for
 \family sans
  .spiceinit
 \family default
- for is: current directory, HOME (Linux) and then USERPROFILE (Windows).
- USERPROFILE is typically C:
+ is: current directory, HOME (Linux) and then USERPROFILE (Windows).
+ USERPROFILE is typically 
+\family sans
+C:
 \backslash
 Users
 \backslash
-<User name>.
+<User name>
+\family default
+.
  This file will be read in and executed after 
 \family sans
 spinit
 \family default
 , but before any other input file is read.
- It may contain any script, set variables and use suitable commands from
- Chapt.
+ It may contain further scripts, 
+\family typewriter
+set
+\family default
+ variables, or issue commands from Chapt.
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Commands"
 
 \end_inset
 
- and override the commands given in 
+ to override commands given in 
 \family sans
 spinit
 \family default
@@ -75175,17 +75210,15 @@ spinit
 \family typewriter
 set filetype=ascii
 \family default
- will yield ASCII output in the output data file (rawfile), a more compact
- binary format is used otherwise.
+ will yield ASCII output in the output data file (rawfile), instead of the
+ compact binary format that is used by default.
  
 \family typewriter
 set ngdebug
 \family default
  will yield a lot of additional debug output.
- Any other contents of the script.
- e.g.
- plotting preferences, may be included here and started automatically by
- ngspice.
+ Any other contents of the script, e.g.
+ plotting preferences, may be included here also.
  If the command line option 
 \family typewriter
 -n
@@ -89360,10 +89393,8 @@ reference "sec:Variables"
 \begin_layout Standard
 
 \family typewriter
-\series bold
 Set
 \family default
-\series default
  entered without any parameter will list all variables set, and their values,
  if applicable.
 \end_layout
@@ -94822,8 +94853,8 @@ reference "sec:Ngspice-on-multi-core"
 
 \begin_layout Description
 outputpath Set the path for all ngspice outputs that are written to files.
- The directory has to be existing.
- Path names with spaces have to be set in sinle quotes 
+ The directory must exist.
+ Path names with spaces are set in single quotes 
 \family typewriter
 '
 \family default
@@ -94831,7 +94862,7 @@ outputpath Set the path for all ngspice outputs that are written to files.
 \family typewriter
 '
 \family default
- like 
+, like 
 \family typewriter
 set outputpath = 'C:
 \backslash
@@ -95235,7 +95266,7 @@ reference "sub:.width"
 \end_layout
 
 \begin_layout Description
-win_console will be set when ngspice is run as console under Windows.
+win_console is set when ngspice runs in a console under Windows.
 \end_layout
 
 \begin_layout Description
