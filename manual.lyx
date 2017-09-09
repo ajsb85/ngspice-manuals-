@@ -99954,6 +99954,19 @@ reference "sub:How-to-make"
 \family default
 \series default
 .
+ In addition you might add (optionally) 
+\family typewriter
+\series bold
+--enable-relpath
+\family default
+\series default
+ to avoid absolute paths when searching for code models.
+ For MINGW you may edit 
+\family typewriter
+compile_min.sh
+\family default
+ accordingly and compile using this script in the MSYS2 window.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -144725,6 +144738,28 @@ users
 <username>.
 \end_layout
 
+\begin_layout Standard
+For compiling ngspice as a dll (shared library) there is a dedicated project
+ file coming with the source code to generate 
+\family sans
+ngspice.dll
+\family default
+.
+ Go to the directory 
+\family typewriter
+\series bold
+visualc
+\family default
+\series default
+ and start the project with double clicking on 
+\family typewriter
+\series bold
+sharedspice.vcxproj
+\family default
+\series default
+.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -146154,6 +146189,40 @@ reference "sub:Advanced-Install"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Standard
+For compiling ngspice as a dll (shared library) use the configure option
+\family typewriter
+\series bold
+ --with-ngshared
+\family default
+\series default
+ instead of 
+\family typewriter
+\series bold
+--with-x
+\family default
+\series default
+ or 
+\family typewriter
+\series bold
+--with-wingui
+\family default
+\series default
+.
+ In addition you might add (optionally) 
+\family typewriter
+\series bold
+--enable-relpath
+\family default
+\series default
+ to avoid absolute paths when searching for code models.
+ You may edit 
+\family typewriter
+compile_min.sh
+\family default
+ accordingly and compile using this script in the MSYS2 window.
  
 \end_layout
 
