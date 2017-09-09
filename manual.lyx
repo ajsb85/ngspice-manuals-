@@ -99634,7 +99634,8 @@ In this chapter you will find some links and comments on GUIs for ngspice
  The data given rely mostly on information available from the web and thus
  is out of our control.
  It also may be far from complete.
- For actual links please have a look at the 
+ For a list of actual links with more than 20 entries please have a look
+ at the 
 \begin_inset CommandInset href
 LatexCommand href
 name "ngspice web pages"
@@ -99643,10 +99644,12 @@ target "http://ngspice.sourceforge.net/resources.html"
 \end_inset
 
 .
- The GUIs KJWaves and GNUSpiceGUI help you to navigate the commands to need
- to perform your simulation.
+ Some open source tools are listed here.
+ The GUIs MSEspice and GNUSpiceGUI help you to navigate the commands to
+ need to perform your simulation.
  XCircuit and the GEDA tools gschem and gnetlist offer integrating schematic
  capture and simulation.
+ KiCAD offers a complete design environment for electronic circuits.
 \end_layout
 
 \begin_layout Subsection
@@ -99756,50 +99759,6 @@ target "http://geda.seul.org/wiki/geda:ngspice_and_gschem"
 \end_layout
 
 \begin_layout Subsection
-CppSim
-\end_layout
-
-\begin_layout Standard
-A complete simulation environment called 
-\begin_inset CommandInset href
-LatexCommand href
-name "CppSim"
-target "http://www.cppsim.com/index.html"
-
-\end_inset
-
- has been developed and made available for system level simulation of complex
- mixed signal circuits.
- ngspice has been integrated into the simulation flow, as described 
-\begin_inset CommandInset href
-LatexCommand href
-name "here"
-target "http://www.cppsim.com/about_ngspice.html"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Subsection
-NGSPICE Online
-\end_layout
-
-\begin_layout Standard
-A web browser based interface is offered 
-\begin_inset CommandInset href
-LatexCommand href
-name "here"
-target "http://www.ngspice.com/"
-
-\end_inset
-
-.
- Simulation is performed on a remote server.
- The project is not directly linked to our ngspice development project.
-\end_layout
-
-\begin_layout Subsection
 MSEspice
 \end_layout
 
@@ -99824,20 +99783,27 @@ target "http://mseide-msegui.sourceforge.net/"
 \end_layout
 
 \begin_layout Subsection
-PartSim
+GNU Octave
 \end_layout
 
 \begin_layout Standard
-A 
 \begin_inset CommandInset href
 LatexCommand href
-name "web based gui"
-target "http://www.partsim.com/"
+name "GNU Octave"
+target "http://www.gnu.org/software/octave"
 
 \end_inset
 
- in your browser, including schematics entry.
- Simulation is performed on a remote server.
+ is a high-level language, primarily intended for numerical computations.
+ An interface to ngspice is available 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "https://www.dsprelated.com/showarticle/707.php"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Chapter
