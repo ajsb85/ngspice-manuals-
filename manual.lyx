@@ -144873,7 +144873,11 @@ $ make install
 \end_layout
 
 \begin_layout Standard
-The useful options are: 
+The useful options to 
+\family typewriter
+../configure
+\family default
+ are: 
 \end_layout
 
 \begin_layout Standard
@@ -144899,6 +144903,25 @@ The useful options are:
 --disable-debug
 \family default
  (-O2 optimization, no debug information)
+\end_layout
+
+\begin_layout Standard
+An option to 
+\family typewriter
+make
+\family default
+ is
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+-j8
+\end_layout
+
+\begin_layout Standard
+If you have a processor with 4 real (or 8 logical) cores, this will speed
+ up compilation considerably.
 \end_layout
 
 \begin_layout Standard
@@ -145035,7 +145058,7 @@ $ ../configure --with-wingui
 \begin_layout Standard
 
 \family typewriter
-$ make 
+$ make -j8
 \end_layout
 
 \begin_layout Standard
@@ -146278,13 +146301,23 @@ $ make clean 2>&1 | tee make_clean.log
 \begin_layout Standard
 
 \family typewriter
-$ make 2>&1 | tee make.log
+$ make 2>&1 -j8 | tee make.log
 \end_layout
 
 \begin_layout Standard
 
 \family typewriter
 $ make install 2>&1 | tee make_install.log
+\end_layout
+
+\begin_layout Standard
+The (optional) statement 
+\family typewriter
+-j8
+\family default
+ (or -jn, n is the number of logical cores available) will speed up compilation
+ considerably.
+ 
 \end_layout
 
 \begin_layout Standard
