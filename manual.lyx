@@ -8029,61 +8029,20 @@ hertz
 \end_layout
 
 \begin_layout Subsection
-Alternative syntax
+A word of caution on the three ngspice expression parsers
 \end_layout
 
 \begin_layout Standard
-The & sign is tolerated to provide some `historical' parameter notation:
- 
+The historical parameter notation using 
 \family typewriter
 &
 \family default
- as the first character of a line is equivalent to: 
+ as the first character of a line as equivalence to 
 \family typewriter
 .param
 \family default
 .
-\end_layout
-
-\begin_layout Standard
-Inside a line, the notation 
-\family typewriter
-&(....)
-\family default
- is equivalent to 
-\family typewriter
-{....}
-\family default
-, and 
-\family typewriter
-&identifier
-\family default
- means the same thing as 
-\family typewriter
-{identifier}
-\family default
- .
-\end_layout
-
-\begin_layout Standard
-Comments in the style of C++ line trailers (
-\family typewriter
-//
-\family default
-) are detected and erased.
- 
-\end_layout
-
-\begin_layout Standard
-Warning: this is 
-\emph on
-not
-\emph default
- possible in embedded 
-\family typewriter
-.control
-\family default
- parts of a source file, these lines are outside of this scope.
+ is deprecated and will be removed in a coming release.
 \end_layout
 
 \begin_layout Standard
