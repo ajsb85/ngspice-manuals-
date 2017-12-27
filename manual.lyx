@@ -94772,6 +94772,7 @@ black
 
 \family default
  with white grid and text.
+ Colors of its graph traces are set automatically.
 \end_layout
 
 \begin_layout Description
@@ -94780,6 +94781,17 @@ black
 cpdebug
 \family default
  Print control debugging information.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+curplot
+\family default
+ (read only) Returns <type><no.> of the current plot.
+ Type is one of tran, ac, op, sp, dc, unknown, no.
+ is a number, sequentially set internally.
+ This information is used to uniquely identify each plot.
 \end_layout
 
 \begin_layout Description
