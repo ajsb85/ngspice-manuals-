@@ -75939,8 +75939,45 @@ Using circuits comprising mostly of transistors and e.g.
  Thus this function should be paralleled, if possible.
  Resulting from that the parallel processing has to be within a dedicated
  device model.
- Interestingly solving the matrix takes only about 10% of the CPU time,
- so paralleling the matrix solver is of secondary interest here!
+ Solving the matrix takes about 10% to 50% of the CPU time, so paralleling
+ the matrix solver is sometimes of secondary interest only! And it is difficult
+ to achive with our Sparse Matrix und KLU solvers.
+\end_layout
+
+\begin_layout Standard
+Another alternative is using CUSPICE, that is ngspice (current version 27)
+ designed for running massively parallel on NVIDIA GPUs.
+ 
+\begin_inset CommandInset href
+LatexCommand href
+name "CUDA"
+target "https://developer.nvidia.com/cuda-toolkit"
+
+\end_inset
+
+ enhancements to C code are applied.
+ For LINUX, please see the 
+\begin_inset CommandInset href
+LatexCommand href
+name "user guide"
+target "http://ngspice.sourceforge.net/cuspice/CUSPICE_User_Guide.pdf"
+
+\end_inset
+
+.
+ For MS Windows, an executable is available at the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice download pages"
+target "http://ngspice.sourceforge.net/download.html#exp1"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Internals
 \end_layout
 
 \begin_layout Standard
@@ -76407,20 +76444,27 @@ Usage
 \begin_layout Standard
 To state it clearly: OpenMP is installed inside the model equations of a
  particular model.
- So for the moment it is available only in 
+ It is available in 
 \series bold
-BSIM3 version 3.3.0
+BSIM3 versions 3.3.0
 \series default
-, not in version 3.2.4 nor in any other BSIM3 model, in 
+ and 
 \series bold
-BSIM4 versions 4.6.5
+3.2.4
+\series default
+, but not in any other BSIM3 model, in 
+\series bold
+BSIM4 versions 4.5, 4.6.5, 4.7
 \series default
  or 
 \series bold
 4.8
 \series default
-, not in any other BSIM4 model, and in B4SOI, version 4.3.1, not in any other
- SOI model.
+, but not in any other BSIM4 model, and in 
+\series bold
+B4SOI, version 4.4
+\series default
+, not in any other SOI model.
  Older parameter files of version 4.6.x (x any number up to 5) are accepted,
  you have to check for compatibility.
 \end_layout
@@ -76443,9 +76487,7 @@ Linux
 
 \family typewriter
 ./configure ...
- 
-\series bold
---enable-openmp
+ --enable-openmp
 \end_layout
 
 \begin_layout Standard
@@ -76475,19 +76517,17 @@ MS Windows
 \series bold
 Visual Studio Professional
 \series default
- you have to place an additional preprocessor flag 
+ the preprocessor flag 
 \family typewriter
 USE_OMP
 \family default
-, and then enable 
+, and the 
 \family sans
 /openmp
 \family default
-.
- Visual Studio Express allone is not sufficient due to lack of OpenMP support.
- But OpenMP is provided after installation of the Microsoft SDK version
- 7.1.
- Even Visual Studio Professional lacks debugging support for OpenMP.
+ flag in Visual Studio are enabled by default.
+ Visual Studio 2015 or 2017 offer OpenMP support inherently.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -76518,8 +76558,8 @@ num_threads=2
 \end_layout
 
 \begin_layout Standard
-If you run a circuit, please keep in mind to select BSIM3 (levels 8, 49)
- version 3.3.0 (
+If you simulate a circuit, please keep in mind to select BSIM3 (levels 8,
+ 49) version 3.2.4 or 3.3.0 (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:BSIM3-model"
@@ -76527,14 +76567,14 @@ reference "sub:BSIM3-model"
 \end_inset
 
 ), by placing this version number into your parameter files, BSIM4 (levels
- 14, 54) version 4.6.5 or 4.8 (
+ 14, 54) version 4.5, 4.6.5, 4.7 or 4.8 (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:BSIM4-model"
 
 \end_inset
 
-), or B4SOI (levels 10, 58) version 4.3.1 (
+), or B4SOI (levels 10, 58) version 4.4 (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sub:BSIMSOI-models"
@@ -76542,6 +76582,7 @@ reference "sub:BSIMSOI-models"
 \end_inset
 
 ).
+ All other transistor models run as usual (without multithreading support).
 \end_layout
 
 \begin_layout Standard
@@ -76557,11 +76598,11 @@ If you run
 \family typewriter
 USE_OMP
 \family default
- preprocessor flag under MS Windows), you will get the standard, not paralleled
- BSIM3 and BSIM4 model, as has been available from Berkeley.
+ preprocessor flag under MS Windows), you will get only the standard, not
+ paralleled BSIM3 and BSIM4 models, as has been available from Berkeley.
  If OpenMP is selected and the number of threads set to 1, there will be
  only a very slight CPU time disadvantage (typ.
- 3%) compared to the standard, non OpenMP build.
+ 3%) compared to the old, non OpenMP build.
 \end_layout
 
 \begin_layout Subsection
