@@ -142956,6 +142956,10 @@ target "http://www.thrysoee.dk/editline/"
 \end_inset
 
 .
+ To be used instead of 
+\family typewriter
+\series bold
+--with-readline=yes.
 \end_layout
 
 \begin_layout Standard
@@ -143033,7 +143037,44 @@ reference "sub:Gnuplot:-Graphics-output"
 ../lib
 \family default
 .
+ This option may be effective especially when not using standard installation
+ paths in Linux, but especially for ngspice.dll under MS Windows, if to be
+ installed in other directories than in C:
+\backslash
+Spice64.
  
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--disable-debug
+\family default
+\series default
+ This option will remove the '-g' option passed to the compiler.
+ This speeds up execution time, creates a small executable, and is recommended
+ for normal use.
+ If you want to run ngspice in a debugger (e.g.
+ gdb), you should 
+\series bold
+not
+\series default
+ select this option.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-pss
+\family default
+\series default
+ This is an experimental feature to enable Periodic Steady State Analysis.
+\end_layout
+
+\begin_layout Subsubsection
+Options for experimental usage only
 \end_layout
 
 \begin_layout Standard
@@ -143142,7 +143183,7 @@ Enable the NEWPRED symbol in the code.
 \family default
 \series default
  Enable NDEV interface, (experimental) A TCP/IP interface to external device
- simulator such as GSS.
+ simulators such as GSS.
  For more information, please visit the homepage of GSS at 
 \begin_inset CommandInset href
 LatexCommand href
@@ -143210,30 +143251,14 @@ target "http://gss-tcad.sourceforge.net"
 \end_layout
 
 \begin_layout Subsubsection
-Options Useful for Debugging Ngspice
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---disable-debug
-\family default
-\series default
- This option will remove the '-g' option passed to the compiler.
- This speeds up execution time, creates a small executable, and is recommended
- for normal use.
- If you want to run ngspice in a debugger (e.g.
- gdb), you should 
-\series bold
-not
-\series default
- select this option.
+Options useful only for debugging specific issues in ngspice
 \end_layout
 
 \begin_layout Standard
 The following options are seldom used today, not tested, some may even no
  longer be implemented.
+ Only experienced users should switch on these options, often they are effective
+ only in conjunction with looking at the respective source code.
 \end_layout
 
 \begin_layout Standard
