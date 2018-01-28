@@ -66503,6 +66503,10 @@ KEEPOPINFO Retain the operating point information when either an AC, Distortion,
 \end_layout
 
 \begin_layout Description
+NOOPITER Go directly to gmin stepping, skipping the first iteration.
+\end_layout
+
+\begin_layout Description
 PIVREL=x resets the relative ratio between the largest column entry and
  an acceptable pivot value.
  The default value is 1.0e-3.
