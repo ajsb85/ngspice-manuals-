@@ -116,11 +116,11 @@ Ngspice Users Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 26plus
+Version 27plus
 \begin_inset Newline newline
 \end_inset
 
-(Describes actual ngspice source code in scope-inpcom-8 branch at git)
+
 \end_layout
 
 \begin_layout Author
@@ -65378,18 +65378,22 @@ LUT
 \end_layout
 
 \begin_layout Verbatim
+
 	NAME_TABLE: 
 \end_layout
 
 \begin_layout Verbatim
+
 	C_Function_Name:  cm_d_lut 
 \end_layout
 
 \begin_layout Verbatim
+
 	Spice_Model_Name: d_lut 
 \end_layout
 
 \begin_layout Verbatim
+
 	Description:      "digital n-input look-up table gate" 
 \end_layout
 
@@ -65398,38 +65402,47 @@ LUT
 \end_layout
 
 \begin_layout Verbatim
+
 	PORT_TABLE: 
 \end_layout
 
 \begin_layout Verbatim
+
 	Port_Name:        in out 
 \end_layout
 
 \begin_layout Verbatim
+
 	Description:      "input" "output" 
 \end_layout
 
 \begin_layout Verbatim
+
 	Direction:        in    out 
 \end_layout
 
 \begin_layout Verbatim
+
 	Default_Type:     d     d 
 \end_layout
 
 \begin_layout Verbatim
+
 	Allowed_Types:    [d]   [d] 
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector:           yes   no 
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector_Bounds:    [1 -] - 
 \end_layout
 
 \begin_layout Verbatim
+
 	Null_Allowed:     no    no 
 \end_layout
 
@@ -65438,38 +65451,47 @@ LUT
 \end_layout
 
 \begin_layout Verbatim
+
 	PARAMETER_TABLE: 
 \end_layout
 
 \begin_layout Verbatim
+
 	Parameter_Name:   rise_delay    fall_delay 
 \end_layout
 
 \begin_layout Verbatim
+
 	Description:      "rise delay"  "fall delay" 
 \end_layout
 
 \begin_layout Verbatim
+
 	Data_Type:        real          real 
 \end_layout
 
 \begin_layout Verbatim
+
 	Default_Value:    1.0e-9        1.0e-9 
 \end_layout
 
 \begin_layout Verbatim
+
 	Limits:           [1.0e-12 -]   [1.0e-12 -] 
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector:           no            no 
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector_Bounds:    -             - 
 \end_layout
 
 \begin_layout Verbatim
+
 	Null_Allowed:     yes           yes 
 \end_layout
 
@@ -65478,38 +65500,47 @@ LUT
 \end_layout
 
 \begin_layout Verbatim
+
 	PARAMETER_TABLE:  
 \end_layout
 
 \begin_layout Verbatim
+
 	Parameter_Name:  input_load    
 \end_layout
 
 \begin_layout Verbatim
+
 	Description:     "input load value (F)" 
 \end_layout
 
 \begin_layout Verbatim
+
 	Data_Type:       real 
 \end_layout
 
 \begin_layout Verbatim
+
 	Default_Value:   1.0e-12 
 \end_layout
 
 \begin_layout Verbatim
+
 	Limits:          - 
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector:          no 
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector_Bounds:   - 
 \end_layout
 
 \begin_layout Verbatim
+
 	Null_Allowed:    yes 
 \end_layout
 
@@ -65518,38 +65549,47 @@ LUT
 \end_layout
 
 \begin_layout Verbatim
+
 	PARAMETER_TABLE: 
 \end_layout
 
 \begin_layout Verbatim
+
 	Parameter_Name:  table_values 
 \end_layout
 
 \begin_layout Verbatim
+
 	Description:     "lookup table values" 
 \end_layout
 
 \begin_layout Verbatim
+
 	Data_Type:       string 
 \end_layout
 
 \begin_layout Verbatim
+
 	Default_Value:   "0" 
 \end_layout
 
 \begin_layout Verbatim
+
 	Limits:          - 
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector:          no 
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector_Bounds:   - 
 \end_layout
 
 \begin_layout Verbatim
+
 	Null_Allowed:    no
 \end_layout
 
@@ -65613,6 +65653,7 @@ input_load
 \end_layout
 
 \begin_layout Verbatim
+
 	Example SPICE Usage:
 \end_layout
 
@@ -65621,18 +65662,22 @@ input_load
 \end_layout
 
 \begin_layout Verbatim
+
 	* LUT encoding 3-bit parity function
 \end_layout
 
 \begin_layout Verbatim
+
 	a4 [1 2 3] 5 lut_pty3_1  
 \end_layout
 
 \begin_layout Verbatim
+
 	.model lut_pty3_1 d_lut(table_values = "01101001"        
 \end_layout
 
 \begin_layout Verbatim
+
 	+ input_load 2.0e-12) 
 \end_layout
 
@@ -65647,18 +65692,22 @@ General LUT
 \end_layout
 
 \begin_layout Verbatim
+
 	NAME_TABLE:
 \end_layout
 
 \begin_layout Verbatim
+
 	C_Function_Name:     cm_d_genlut        
 \end_layout
 
 \begin_layout Verbatim
+
 	Spice_Model_Name:    d_genlut        
 \end_layout
 
 \begin_layout Verbatim
+
 	Description:         "digital n-input x m-output look-up table gate"
 \end_layout
 
@@ -65667,38 +65716,47 @@ General LUT
 \end_layout
 
 \begin_layout Verbatim
+
 	PORT_TABLE:        
 \end_layout
 
 \begin_layout Verbatim
+
 	Port_Name:           in                 out        
 \end_layout
 
 \begin_layout Verbatim
+
 	Description:         "input"            "output"        
 \end_layout
 
 \begin_layout Verbatim
+
 	Direction:           in                 out        
 \end_layout
 
 \begin_layout Verbatim
+
 	Default_Type:        d                  d        
 \end_layout
 
 \begin_layout Verbatim
+
 	Allowed_Types:       [d]                [d]        
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector:              yes                yes        
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector_Bounds:       -                  -        
 \end_layout
 
 \begin_layout Verbatim
+
 	Null_Allowed:        no                 no        
 \end_layout
 
@@ -65707,38 +65765,47 @@ General LUT
 \end_layout
 
 \begin_layout Verbatim
+
 	PARAMETER_TABLE:        
 \end_layout
 
 \begin_layout Verbatim
+
 	Parameter_Name:     rise_delay          fall_delay        
 \end_layout
 
 \begin_layout Verbatim
+
 	Description:        "rise delay"        "fall delay"        
 \end_layout
 
 \begin_layout Verbatim
+
 	Data_Type:          real                real        
 \end_layout
 
 \begin_layout Verbatim
+
 	Default_Value:      1.0e-9              1.0e-9        
 \end_layout
 
 \begin_layout Verbatim
+
 	Limits:             [1.0e-12 -]         [1.0e-12 -]
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector:             yes                 yes
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector_Bounds:      -                   -
 \end_layout
 
 \begin_layout Verbatim
+
 	Null_Allowed:       yes                 yes
 \end_layout
 
@@ -65747,38 +65814,47 @@ General LUT
 \end_layout
 
 \begin_layout Verbatim
+
 	PARAMETER_TABLE:
 \end_layout
 
 \begin_layout Verbatim
+
 	Parameter_Name:     input_load              input_delay        
 \end_layout
 
 \begin_layout Verbatim
+
 	Description:        "input load value (F)"  "input delay"
 \end_layout
 
 \begin_layout Verbatim
+
 	Data_Type:          real                    real
 \end_layout
 
 \begin_layout Verbatim
+
 	Default_Value:      1.0e-12                 0.0
 \end_layout
 
 \begin_layout Verbatim
+
 	Limits:             -                       -
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector:             yes                     yes
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector_Bounds:      -                       -
 \end_layout
 
 \begin_layout Verbatim
+
 	Null_Allowed:       yes                     yes
 \end_layout
 
@@ -65787,38 +65863,47 @@ General LUT
 \end_layout
 
 \begin_layout Verbatim
+
 	PARAMETER_TABLE:    
 \end_layout
 
 \begin_layout Verbatim
+
 	Parameter_Name:     table_values        
 \end_layout
 
 \begin_layout Verbatim
+
 	Description:        "lookup table values"
 \end_layout
 
 \begin_layout Verbatim
+
 	Data_Type:          string        
 \end_layout
 
 \begin_layout Verbatim
+
 	Default_Value:      "0"
 \end_layout
 
 \begin_layout Verbatim
+
 	Limits:             -
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector:             no
 \end_layout
 
 \begin_layout Verbatim
+
 	Vector_Bounds:      -
 \end_layout
 
 \begin_layout Verbatim
+
 	Null_Allowed:       no
 \end_layout
 
@@ -65890,6 +65975,7 @@ input_delay
 \end_layout
 
 \begin_layout Verbatim
+
 	Example SPICE Usage:
 \end_layout
 
@@ -65898,18 +65984,22 @@ input_delay
 \end_layout
 
 \begin_layout Verbatim
+
 	* LUT encoding 3-bit parity function
 \end_layout
 
 \begin_layout Verbatim
+
 	a4 [1 2 3] [5] lut_pty3_1
 \end_layout
 
 \begin_layout Verbatim
+
 	.model lut_pty3_1 d_genlut(table_values = "01101001"
 \end_layout
 
 \begin_layout Verbatim
+
 	+ input_load [2.0e-12])
 \end_layout
 
@@ -65918,14 +66008,17 @@ input_delay
 \end_layout
 
 \begin_layout Verbatim
+
 	* LUT encoding a tristate inverter function (en in out)
 \end_layout
 
 \begin_layout Verbatim
+
 	a2 [1 2] [3] lut_triinv_1
 \end_layout
 
 \begin_layout Verbatim
+
 	.model lut_triinv_1 d_genlut(table_values = "Z1Z0")
 \end_layout
 
@@ -65934,18 +66027,22 @@ input_delay
 \end_layout
 
 \begin_layout Verbatim
+
 	* LUT encoding a half-adder function (A B Carry Sum)
 \end_layout
 
 \begin_layout Verbatim
+
 	a8 [1 2] [3 4] lut_halfadd_1
 \end_layout
 
 \begin_layout Verbatim
+
 	.model lut_halfadd_1 d_genlut(table_values = "00010110"
 \end_layout
 
 \begin_layout Verbatim
+
 	+ rise_delay [ 1.5e-9 1.0e-9 ] fall_delay [ 1.5e-9 1.0e-9 ]) 
 \end_layout
 
@@ -67071,36 +67168,40 @@ Matrix Conditioning info
 \end_layout
 
 \begin_layout Standard
-In most SPICE-based simulators, problems can arise with certain circuit
+In SPICE-based simulators, specific problems arise with certain circuit
  topologies.
- One of the most common problems is the absence of a DC path to ground at
- some node.
- This may happen, for example, when two capacitors are connected in series
- with no other connection at the common node or when certain code models
- are cascaded.
+ One issue is the absence of a DC path to ground at some node.
+ This may happen when two capacitors are connected in series with no other
+ connection at the common node, or when code models are cascaded.
  The result is an ill-conditioned or nearly singular matrix that prevents
  the simulation from completing.
- The XSPICE option introduces the 
+ Configuring with 
+\family sans
+XSPICE
+\family default
+ introduces the 
 \family typewriter
 rshunt
 \family default
  option to help eliminate this problem.
- When used, this option inserts resistors to ground at all the analog nodes
- in the circuit.
+ The option inserts resistors to ground at all the analog nodes in the circuit.
  In general, the value of 
 \family typewriter
 rshunt
 \family default
- should be set to some very high resistance (e.g.
- 1000 Meg Ohms or greater) so that the operation of the circuit is essentially
- unaffected, but the matrix problems are corrected.
- If you should encounter a `no DC path to ground' or a `matrix is nearly
- singular' error message with your circuit, you should try adding the following
+ is set to some high resistance (e.g.
  
+\begin_inset Formula $1000\:\mathsf{M}\Omega$
+\end_inset
+
+ or greater) so that the operation of the circuit is essentially unaffected
+ but the matrix problems are corrected.
+ If a `no DC path to ground' or a `matrix is nearly singular' error message
+ is encountered, add the following 
 \family typewriter
 .option
 \family default
- card to your circuit description deck.
+ card to the circuit deck:
 \end_layout
 
 \begin_layout LyX-Code
@@ -67108,16 +67209,31 @@ rshunt
 \end_layout
 
 \begin_layout Standard
-Usually a value of 1.0e12 is sufficient to correct the matrix problems.
- However, if you still have problems, you may wish to try lowering this
- value to 1.0e10 or 1.0e9.
+Usually a value of 
+\begin_inset Formula $1\mathsf{\:T}\Omega$
+\end_inset
+
+ is sufficient to correct the problem.
+ In bad cases one can try lowering the value to 
+\begin_inset Formula $10\mathsf{\:G}\Omega$
+\end_inset
+
+ or even 
+\begin_inset Formula $1\:\mathsf{G}\Omega$
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
-Another matrix conditioning problem might occur if you try to place an inductor
+A different matrix conditioning problem occurs if an inductor is placed
  in parallel to a voltage source.
- An ac simulation will fail, because it is preceded by an op analysis.
- Option noopac (
+ The AC simulation will fail, because it is preceded by an OP analysis.
+ Option 
+\family typewriter
+NOOPAC
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:AC-Solution-Options"
@@ -67125,9 +67241,13 @@ reference "subsec:AC-Solution-Options"
 \end_inset
 
 ) will help if the circuit is linear.
- If the circuit is non-linear, you will need the op analysis.
- Then adding a small resistor (e.g.
- 1e-4 Ohms) in series to the inductor will help to obtain convergence.
+ However, if the circuit is non-linear the OP analysis is essential.
+ In such a case, adding a small resistor (e.g.
+ 
+\begin_inset Formula $0.1\mathsf{m}\Omega$
+\end_inset
+
+) in series to the inductor will help to obtain convergence.
 \end_layout
 
 \begin_layout LyX-Code
@@ -67135,15 +67255,15 @@ reference "subsec:AC-Solution-Options"
 \end_layout
 
 \begin_layout Standard
-will add a series resistor to each inductor in the circuit.
- Be careful if you use behavioral inductors (see 
+adds a series resistor to each inductor in the circuit.
+ Be careful when using behavioral inductors (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:Inductors,-dependent-on"
 
 \end_inset
 
-), because the result may become unpredictable.
+), as the result may become unpredictable.
 \end_layout
 
 \begin_layout Subsection
@@ -67157,16 +67277,23 @@ AC Solution Options
 \end_layout
 
 \begin_layout Description
-NOOPAC Do not do an operating point (OP) analysis before the AC analysis.
- To become valid, this option requires that the circuit is linear, thus
+NOOPAC Do not run an operating point (OP) analysis prior to an AC analysis.
+ This option requires that the circuit is linear, 
+\emph on
+i.e.
+
+\emph default
  consists only of R, L, and C devices, independent V, I sources and linear
  dependent E, G, H, and F sources (without poly statement, non-behavioral).
- If a non-linear device is detected, the OP analysis will be executed automatica
-lly.
- This option is of interest for example in nested LC circuits, where there
- is no series resistance for the L device given, which during OP analysis
- may result in an ill formed matrix, yields an error message and aborts
- the simulation.
+ If a non-linear device is detected, the OP analysis is executed automatically.
+ This option is of interest 
+\emph on
+e.g.
+
+\emph default
+ in nested LC circuits where no series resistance for L devices is present.
+ During the OP analysis an ill-formed matrix may be encountered, causing
+ the simulator to abort with an error message.
 \end_layout
 
 \begin_layout Subsection
@@ -67180,8 +67307,8 @@ Transient Analysis Options
 \end_layout
 
 \begin_layout Description
-AUTOSTOP stops a transient analysis after successfully calculating all measure
- functions (
+AUTOSTOP stops a transient analysis after successfully calculating all functions
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:.MEAS"
@@ -67193,7 +67320,7 @@ reference "subsec:.MEAS"
 .meas
 \family default
 .
- Autostop is not available with 
+ Autostop is not available with the 
 \family typewriter
 meas
 \family default
@@ -67204,7 +67331,7 @@ reference "subsec:Meas*:-Mesurements-on"
 
 \end_inset
 
-) used in control mode.
+) command used in control mode.
 \end_layout
 
 \begin_layout Description
@@ -67221,15 +67348,18 @@ CONVABSSTEP=x absolute step limit applied to code models.
 \end_layout
 
 \begin_layout Description
-GMINSTEPS=x [*] sets number of Gmin steps to be attempted.
- If the value is set to zero, the gmin stepping algorithm is disabled.
- In such case the source stepping algorithm becomes the standard when the
- standard procedure fails to converge to a solution.
+GMINSTEPS=x [*] sets the number of Gmin steps to be attempted.
+ If the value is set to zero, the standard gmin stepping algorithm is skipped.
+ The standard behavior is that gmin stepping is tried before going to the
+ source stepping algorithm.
 \end_layout
 
 \begin_layout Description
-INTERP interpolates output data onto fixed time steps, detemined by TSTEP
- (
+INTERP interpolates output data onto fixed time steps on a 
+\family typewriter
+TSTEP 
+\family default
+grid (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:.TRAN:-Transient-Analysis"
@@ -67237,9 +67367,10 @@ reference "subsec:.TRAN:-Transient-Analysis"
 \end_inset
 
 ).
- Uses linear interpolation between previous and next time value.
+ Uses linear interpolation between previous and next time values.
  Simulation itself is not influenced by this option.
- May be used in all simulation modes (batch, control or interactive, 
+ This option can be used in all simulation modes (batch, control or interactive,
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Starting-options"
@@ -67247,58 +67378,69 @@ reference "sec:Starting-options"
 \end_inset
 
 ).
- This option may drastically reduce memory requirements in control mode
- or file size in batch mode, but be careful not to choose a too large TSTEP
- value, otherwise your output data may be corrupted by undersampling.
- See command 'linearize' (
+ It may drastically reduce memory requirements in control mode, and file
+ size in batch mode, but care is needed not to undersample the output data.
+ See also the command 
+\family typewriter
+linearize
+\family default
+ (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:Linearize*:-Interpolate-to"
 
 \end_inset
 
-) in control or interactive mode to achieve similar outputs by post-processing
- of data.
- See 
+) that achieves a similar result by post-processing the data in control
+ mode.
+ The 
 \family sans
 ngspice/examples/xspice/delta-sigma/delta-sigma-1.cir
 \family default
- how INTERP will reduce memory requirements and speeds up plotting.
+ example demonstrates how INTERP reduces memory requirements and speeds
+ up plotting.
 \end_layout
 
 \begin_layout Description
 ITL3=x resets the lower transient analysis iteration limit.
- the default value is 4.
+ The default value is 4.
  (Note: not implemented in Spice3).
  
 \end_layout
 
 \begin_layout Description
 ITL4=x resets the transient analysis time-point iteration limit.
- the default is 10.
+ The default is 10.
  
 \end_layout
 
 \begin_layout Description
 ITL5=x resets the transient analysis total iteration limit.
- the default is 5000.
- Set ITL5=0 to omit this test.
+ The default is 5000.
+ Set 
+\family sans
+ITL5
+\family default
+=0 to omit this test.
  (Note: not implemented in Spice3).
  
 \end_layout
 
 \begin_layout Description
-ITL6=x [*] synonym for SRCSTEPS.
+ITL6=x [*] synonym for 
+\family sans
+SRCSTEPS
+\family default
+.
 \end_layout
 
 \begin_layout Description
-MAXEVITER=x sets the number of event iterations that are allowed at an analysis
- point
+MAXEVITER=x sets the maximum number of event iterations per analysis point.
 \end_layout
 
 \begin_layout Description
 MAXOPALTER=x specifies the maximum number of analog/event alternations that
- the simulator can use in solving a hybrid circuit.
+ the simulator will use to solve a hybrid circuit.
 \end_layout
 
 \begin_layout Description
@@ -67317,19 +67459,21 @@ METHOD=name sets the numerical integration method used by SPICE.
 \end_layout
 
 \begin_layout Description
-NOOPALTER=TRUE|FALSE if set to false alternations between analog/event are
- enabled.
+NOOPALTER=TRUE|FALSE if set to false, alternations between analog/event
+ are enabled.
 \end_layout
 
 \begin_layout Description
-RAMPTIME=x this options sets the rate of change of independent supplies
- and code model inductors and capacitors with initial conditions specified.
+RAMPTIME=x During source stepping, this option sets the rate of change of
+ independent supplies.
+ It also affects code model inductors and capacitors that have initial condition
+s specified.
 \end_layout
 
 \begin_layout Description
 SRCSTEPS=x [*] a non-zero value causes SPICE to use a source-stepping method
  to find the DC operating point.
- Its value specifies the number of steps.
+ The value specifies the number of steps.
 \end_layout
 
 \begin_layout Description
@@ -67341,15 +67485,15 @@ name "des:TRTOL"
 
 TRTOL=x resets the transient error tolerance.
  The default value is 7.
- This parameter is an estimate of the factor by which ngspice overestimates
+ This parameter is an estimate of the factor by which SPICE overestimates
  the actual truncation error.
- If XSPICE is enabled and 'A' devices included, the value is internally
+ If XSPICE is configured and 'A' devices are included, the value is internally
  set to 1 for higher precision.
- This will cost a factor of two in CPU time during transient analysis.
+ This slows down transient analysis with a factor of two.
 \end_layout
 
 \begin_layout Description
-XMU=x sets a damping factor for trapezoidal integration.
+XMU=x sets the damping factor for trapezoidal integration.
  The default value is 
 \family typewriter
 XMU
@@ -67361,10 +67505,10 @@ XMU
 \family default
 0.5 may be chosen.
  Even a small reduction, e.g.
- to 0.495, may suppress trap ringing.
+ to 0.495, may already suppress trap ringing.
  The reduction has to be set carefully in order not to excessively damp
- circuits that are prone to ringing, and lead the simulation (and the user)
- to believe that the circuit is stable.
+ circuits that are prone to ringing or oscillation, which might lead the
+ user to believe that the circuit is stable.
  
 \end_layout
 
@@ -67377,15 +67521,15 @@ BADMOS3 Use the older version of the MOS3 model with the `kappa' discontinuity.
 \end_layout
 
 \begin_layout Description
-DEFAD=x resets the value for MOS drain diffusion area; the default is 0.0.
+DEFAD=x resets the value for MOS drain diffusion area; the default is 0.
 \end_layout
 
 \begin_layout Description
-DEFAS=x resets the value for MOS source diffusion area; the default is 0.0.
+DEFAS=x resets the value for MOS source diffusion area; the default is 0.
 \end_layout
 
 \begin_layout Description
-DEFL=x resets the value for MOS channel length; the default is 100.0 
+DEFL=x resets the value for MOS channel length; the default is 100 
 \begin_inset Formula $\mu m$
 \end_inset
 
@@ -67393,7 +67537,7 @@ DEFL=x resets the value for MOS channel length; the default is 100.0
 \end_layout
 
 \begin_layout Description
-DEFW=x resets the value for MOS channel width; the default is 100.0 
+DEFW=x resets the value for MOS channel width; the default is 100 
 \begin_inset Formula $\mu m$
 \end_inset
 
@@ -67403,19 +67547,25 @@ DEFW=x resets the value for MOS channel width; the default is 100.0
 \begin_layout Description
 SCALE=x set the element scaling factor for geometric element parameters
  whose default unit is meters.
- As an example: scale=1u and a MOSFET instance parameter W=10 will result
- in a width of 10
+ As an example: 
+\family typewriter
+scale=1u
+\family default
+ and a MOSFET instance parameter 
+\family typewriter
+W=10
+\family default
+ will result in a width of 10
 \begin_inset Formula $\mu m$
 \end_inset
 
  for this device.
- An area parameter AD=20 will result in 20e-12 m
-\begin_inset script superscript
-
-\begin_layout Plain Layout
-2
-\end_layout
-
+ An area parameter 
+\family typewriter
+AD=20
+\family default
+ will result in 
+\begin_inset Formula $\mathsf{20e-12\:m^{2}}$
 \end_inset
 
 .
@@ -67451,7 +67601,7 @@ reference "subsec:Lossy-Transmission-Line"
 \end_inset
 
 ).
- When specified, the simulator tries to condense LTRA transmission line's
+ When specified, the simulator tries to condense an LTRA transmission line's
  past history of input voltages and currents.
 \end_layout
 
@@ -67495,14 +67645,14 @@ reference "subsec:Option*:"
 \end_inset
 
 ).
- The values given here will supersede the default values.
+ The values given there will supersede the default values.
  If you set options via the 
 \family typewriter
 .options
 \family default
  line in your input file, their values will supersede the default and init
  file data.
- Finally if you set options inside a 
+ Finally, if you set options inside a 
 \family typewriter
 .control
 \family default
@@ -67511,8 +67661,8 @@ reference "subsec:Option*:"
 \family typewriter
 .endc
 \family default
- section, these values will supersede any values of the respective simulator
- variables given so far.
+ section, these values will again supersede any simulator variables given
+ so far.
 \end_layout
 
 \begin_layout Section
@@ -67559,12 +67709,12 @@ status open
 
 \begin_layout Plain Layout
 
-.NODESET V(NODNUM)=VAL V(NODNUM)=VAL ...
+.nodeset v(nodnum)=val v(nodnum)=val ...
 \end_layout
 
 \begin_layout Plain Layout
 
-.NODESET ALL=VAL
+.nodeset all=val
 \end_layout
 
 \end_inset
@@ -67583,12 +67733,12 @@ status open
 
 \begin_layout Plain Layout
 
-.NODESET V(12)=4.5 V(4)=2.23
+.nodeset v(12)=4.5 v(4)=2.23
 \end_layout
 
 \begin_layout Plain Layout
 
-.NODESET ALL=1.5
+.nodeset all=1.5
 \end_layout
 
 \end_inset
@@ -67606,9 +67756,9 @@ The
 \family typewriter
 .nodeset
 \family default
- line helps the program find the dc or initial transient solution by making
+ line helps the program find the DC or initial transient solution by making
  a preliminary pass with the specified nodes held to the given voltages.
- The restriction is then released and the iteration continues to the true
+ The restrictions are then released and the iteration continues to the true
  solution.
  The 
 \family typewriter
@@ -67619,8 +67769,8 @@ The
 \family typewriter
 .nodeset all=val
 \family default
- allows to set all starting node voltages (except for the ground node) in
- a single line.
+ allows to set all starting node voltages (except for the ground node) to
+ the same value.
  In general, the 
 \family typewriter
 .nodeset
@@ -67717,8 +67867,8 @@ uic
 \family typewriter
 .tran
 \family default
- control line.
- Also, one should not confuse this line with the 
+ control line, or not.
+ One should not confuse this line with the 
 \family typewriter
 .nodeset
 \family default
@@ -67727,9 +67877,9 @@ uic
 \family typewriter
 .nodeset
 \family default
- line is only to help dc convergence, and does not affect the final bias
+ line is only to help DC convergence, and does not affect the final bias
  solution (except for multi-stable circuits).
- The two interpretations of this line are as follows:
+ The two indicated interpretations of this line are as follows:
 \end_layout
 
 \begin_layout Enumerate
@@ -67743,7 +67893,7 @@ uic
 \family typewriter
 .tran
 \family default
- line, then the node voltages specified on the 
+ line, the node voltages specified on the 
 \family typewriter
 .ic
 \family default
@@ -67789,7 +67939,7 @@ uic
 \family typewriter
 .tran
 \family default
- control line, the dc bias (initial transient) solution is computed before
+ control line, the DC bias (initial transient) solution is computed before
  the transient analysis.
  In this case, the node voltages specified on the 
 \family typewriter
@@ -67962,7 +68112,7 @@ fstop
  Note that in order for this analysis to be meaningful, at least one independent
  source must have been specified with an ac value.
  Typically it does not make much sense to specify more than one ac source.
- If you do, the result will be a superposition of all sources, thus difficult
+ If you do, the result will be a superposition of all sources and difficult
  to interpret.
 \end_layout
 
@@ -68045,19 +68195,23 @@ vin 1 0 dc 0 ac 1  $ <--- the ac source
 \end_layout
 
 \begin_layout Standard
-In this ac (or 'small signal') analysis all non-linear devices are linearized
- around their actual dc operating point.
- All Ls and Cs get their imaginary value, depending on the actual frequency
- step.
+In this AC (or 'small signal') analysis all non-linear devices are linearized
+ around their actual DC operating point.
+ All L and C devices get their imaginary value that depends on the actual
+ frequency step.
  Each output vector will be calculated relative to the input voltage (current)
- given by the ac value (Vin equals to 1 in the example above).
+ given by the AC value (
+\begin_inset Formula $V_{in}$
+\end_inset
+
+ equals 1 in the example above).
  The resulting node voltages (and branch currents) are complex vectors.
- Therefore you have to be careful using the 
+ Therefore one has to be careful using the 
 \family typewriter
 plot
 \family default
- command.
- Especially you may use the variants of vxx(node) described in Chapt.
+ command, specifically, one may use the variants of vxx(node) described
+ in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -68069,7 +68223,7 @@ reference "subsec:.PRINT-Lines"
 \family typewriter
 vdb(2)
 \family default
- (see example above).
+ (see also the above example).
 \end_layout
 
 \begin_layout Subsection
@@ -68173,15 +68327,15 @@ The
 \family typewriter
 .dc
 \family default
- line defines the dc transfer curve source and sweep limits (again with
- capacitors open and inductors shorted).
+ line defines the dc transfer curve source and sweep limits (with capacitors
+ open and inductors shorted).
  
 \family typewriter
 \series bold
 srcnam
 \family default
 \series default
- is the name of an independent voltage or current source, a resistor or
+ is the name of an independent voltage or current source, a resistor, or
  the circuit temperature.
  
 \family typewriter
@@ -68201,21 +68355,23 @@ vstop
 vincr
 \family default
 \series default
- are the starting, final, and incrementing values respectively.
- The first example causes the value of the voltage source VIN to be swept
- from 0.25 Volts to 5.0 Volts in increments of 0.25 Volts.
+ are the starting, final, and incrementing values, respectively.
+ The first example causes the value of the voltage source 
+\begin_inset Formula $V_{IN}$
+\end_inset
+
+ to be swept from 0.25 Volts to 5.0 Volts with steps of 0.25 Volt.
  A second source (
 \family typewriter
 \series bold
 src2
 \family default
 \series default
-) may optionally be specified with associated sweep parameters.
- In this case, the first source is swept over its range for each value of
- the second source.
- This option can be useful for obtaining semiconductor device output characteris
-tics.
- See the example circuit description on transistor characteristics (
+) may optionally be specified with its own associated sweep parameters.
+ In such a case the first source is swept over its own range for each value
+ of the second source.
+ This option is useful for obtaining semiconductor device output characteristics.
+ See the example on transistor characterization (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:MOSFET-Characterization"
