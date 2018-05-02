@@ -55214,7 +55214,14 @@ The core model in PWL mode takes as input a voltage that it treats as a
 
 \begin_layout Standard
 \align center
-H = mmf =L, where L = Length 
+\begin_inset Formula 
+\[
+H=\frac{mmf}{L},{\textstyle \;where}\;L=Length
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -55227,7 +55234,14 @@ Here H, the Magnetic Field Intensity, is expressed in ampere-turns/meter.
 
 \begin_layout Standard
 \align center
-B = f (H) 
+\begin_inset Formula 
+\[
+B=f(H)
+\]
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -55243,10 +55257,14 @@ The B value is derived from a piecewise linear transfer function described
 
 \begin_layout Standard
 \align center
-\begin_inset Formula $\phi$
+\begin_inset Formula 
+\[
+\phi=BA,{\textstyle \;where}\;A=Area
+\]
+
 \end_inset
 
- = BA, where A = Area 
+
 \end_layout
 
 \begin_layout Standard
@@ -87450,7 +87468,11 @@ vector
 \family typewriter
 unitvec
 \family default
-(), or 
+(), 
+\family typewriter
+compose
+\family default
+ or 
 \family typewriter
 [ n1 n2 n3 ...
  ]
