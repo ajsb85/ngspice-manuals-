@@ -47987,7 +47987,7 @@ Zero-bias threshold voltage (
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0
+
 \end_layout
 
 \end_inset
@@ -48028,7 +48028,7 @@ Transconductance parameter
 \begin_inset Text
 
 \begin_layout Plain Layout
-2.0e-5
+1.0
 \end_layout
 
 \end_inset
@@ -48037,7 +48037,7 @@ Transconductance parameter
 \begin_inset Text
 
 \begin_layout Plain Layout
-3.1e-5
+
 \end_layout
 
 \end_inset
@@ -48091,7 +48091,7 @@ Channel length modulation (
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.02
+
 \end_layout
 
 \end_inset
@@ -48141,7 +48141,7 @@ Drain ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0
+
 \end_layout
 
 \end_inset
@@ -48191,7 +48191,7 @@ Source ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0
+
 \end_layout
 
 \end_inset
@@ -48241,7 +48241,7 @@ Gate ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-20fF
+
 \end_layout
 
 \end_inset
@@ -48288,7 +48288,7 @@ Flicker noise coefficient
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-26
+
 \end_layout
 
 \end_inset
@@ -48335,7 +48335,7 @@ Flicker noise exponent
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.2
+
 \end_layout
 
 \end_inset
@@ -48385,7 +48385,7 @@ Parameter measurement temperature
 \begin_inset Text
 
 \begin_layout Plain Layout
-50
+
 \end_layout
 
 \end_inset
@@ -48482,7 +48482,7 @@ Quasi saturation resistance fitting parameter
 \begin_inset Text
 
 \begin_layout Plain Layout
-20fF
+
 \end_layout
 
 \end_inset
@@ -48532,7 +48532,7 @@ Quasi saturation voltage fitting parameter
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-15
+
 \end_layout
 
 \end_inset
@@ -48573,7 +48573,7 @@ Conductance multiplier in triode region
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.8
+1.0
 \end_layout
 
 \end_inset
@@ -48582,7 +48582,7 @@ Conductance multiplier in triode region
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.87
+
 \end_layout
 
 \end_inset
@@ -48667,7 +48667,7 @@ slope in the dual parameter subthreshold model
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.0
 \end_layout
 
 \end_inset
@@ -48717,7 +48717,7 @@ shift along gate voltage axis in the dual parameter subthreshold model
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.0
 \end_layout
 
 \end_inset
@@ -48764,7 +48764,7 @@ slope in the single parameter subthreshold model
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.0
 \end_layout
 
 \end_inset
@@ -48914,7 +48914,7 @@ Current at Vds=bv
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0
+1.0e-10
 \end_layout
 
 \end_inset
@@ -48961,7 +48961,7 @@ Vds breakdown emission coefficient
 \begin_inset Text
 
 \begin_layout Plain Layout
-1
+1.0
 \end_layout
 
 \end_inset
@@ -49111,7 +49111,7 @@ Body diode emission coefficient
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.5
+0.0
 \end_layout
 
 \end_inset
@@ -49199,7 +49199,7 @@ Body diode activation energy for temperature effect on IS
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $J$
+\begin_inset Formula $eV$
 \end_inset
 
 
@@ -49211,7 +49211,7 @@ Body diode activation energy for temperature effect on IS
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+1.11
 \end_layout
 
 \end_inset
@@ -49308,7 +49308,7 @@ Body diode saturation current
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-7
+1e-14
 \end_layout
 
 \end_inset
@@ -49317,7 +49317,7 @@ Body diode saturation current
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-7
+
 \end_layout
 
 \end_inset
@@ -49358,7 +49358,7 @@ Body diode junction potential
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0
+0.8
 \end_layout
 
 \end_inset
@@ -49646,7 +49646,7 @@ Minimum non-linear G-D capacitance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.0
 \end_layout
 
 \end_inset
@@ -49696,7 +49696,7 @@ Maximum non-linear G-D capacitance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.0
 \end_layout
 
 \end_inset
@@ -49793,7 +49793,7 @@ Gate-source capacitance
 \begin_inset Text
 
 \begin_layout Plain Layout
-0
+0.0
 \end_layout
 
 \end_inset
@@ -79981,6 +79981,191 @@ plot dc1.v(2) dc2.v(2) dc3.v(2) dc4.v(2) dc5.v(2)
 \begin_layout Plain Layout
 
 .end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Compatibility-mode-1"
+
+\end_inset
+
+PSPICE Compatibility mode
+\end_layout
+
+\begin_layout Standard
+If the variable (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) 
+\family typewriter
+ngbehavior
+\family default
+ is set to 
+\family typewriter
+'ps'
+\family default
+ with the command 
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+set ngbehavior=ps
+\family default
+ 
+\end_layout
+
+\begin_layout Standard
+in 
+\family sans
+spinit
+\family default
+ or 
+\family sans
+.spiceinit, ngspice 
+\family default
+will translate all files that have been read into ngspice netlist by the
+ .include command from PSPICE syntax to ngspice.
+ This feature allows reading of PSPICE (or TINA) compatible device libraries
+ that are often supplied by the semiconductor device manufacturers.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Translation PSPICE to ngspice 
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.model replacement in ako (a kind of) model descriptions 
+\end_layout
+
+\begin_layout Plain Layout
+
+replace the E source TABLE function by a B source pwl 
+\end_layout
+
+\begin_layout Plain Layout
+
+add predefined params TEMP, VT, GMIN to beginning of deck 
+\end_layout
+
+\begin_layout Plain Layout
+
+add predefined params TEMP, VT to beginning of each .subckt call 
+\end_layout
+
+\begin_layout Plain Layout
+
+add .functions limit, pwr, pwrs, stp, if, int 
+\end_layout
+
+\begin_layout Plain Layout
+
+replace   
+\end_layout
+
+\begin_layout Plain Layout
+
+S1 D S DG GND SWN  
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL SWN VSWITCH(VON=0.55 VOFF=0.49 
+\end_layout
+
+\begin_layout Plain Layout
+
++ RON={1/(2*M*(W/LE)*(KPN/2)*10)} ROFF=1G) 
+\end_layout
+
+\begin_layout Plain Layout
+
+by   
+\end_layout
+
+\begin_layout Plain Layout
+
+as1 %vd(DG GND) % gd(D S) aswn   
+\end_layout
+
+\begin_layout Plain Layout
+
+.model aswn aswitch(cntl_off=0.49 cntl_on=0.55 
+\end_layout
+
+\begin_layout Plain Layout
+
++ r_off=1G r_on={1/(2*M*(W/LE)*(KPN/2)*10)} log=TRUE) 
+\end_layout
+
+\begin_layout Plain Layout
+
+replace & by && 
+\end_layout
+
+\begin_layout Plain Layout
+
+replace | by ||
+\end_layout
+
+\begin_layout Plain Layout
+
+replace T_ABS by temp and T_REL_GLOBAL by dtemp
+\end_layout
+
+\begin_layout Plain Layout
+
+get the area factor for diodes and bipolar devices     
+\end_layout
+
+\begin_layout Plain Layout
+
+d1 n1 n2 dmod 7 --> d1 n1 n2 dmod area=7     
+\end_layout
+
+\begin_layout Plain Layout
+
+q2 n1 n2 n3 [n4] bjtmod 1.35 --> q2 n1 n2 n3 n4 bjtmod area=1.35     
+\end_layout
+
+\begin_layout Plain Layout
+
+q3 1 2 3 4 bjtmod 1.45 --> q2 1 2 3 4 bjtmod area=1.45
 \end_layout
 
 \end_inset
