@@ -90299,7 +90299,7 @@ plot exprs [ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
 
 \begin_layout Plain Layout
 
-[linplot] [combplot] [pointplot] [nointerp]
+[linplot] [combplot] [pointplot] [nointerp] [noretraceplot]
 \end_layout
 
 \begin_layout Plain Layout
@@ -90469,11 +90469,16 @@ pointplot
 \family typewriter
 nointerp
 \family default
- turns of interpolation of the vector data, 
+ turns off interpolation of the vector data, 
 \family typewriter
 nogrid
 \family default
- suppresses the drawing of grid lines.
+ suppresses the drawing of gridlines, and 
+\family typewriter
+noretraceplot
+\family default
+ may be helpful in some cases where the plot generates an unwanted visible
+ trace from one line's end point to the start point of the next line.
 \end_layout
 
 \begin_layout Standard
