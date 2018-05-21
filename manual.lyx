@@ -144996,7 +144996,7 @@ $ ./configure --enable-xspice --enable-cider
 \begin_inset Newline newline
 \end_inset
 
- --disable-debug --with-readline=yes
+ --disable-debug --with-readline=yes CFLAGS="-m64 -O2" LDFLAGS="-m64 -s"
 \end_layout
 
 \begin_layout Standard
@@ -145113,6 +145113,52 @@ reference "sec:Ngspice-on-multi-core"
 
 ), and is enabled for certain MOS models.
  
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+CFLAGS="-m64 -O2" LDFLAGS="-m64 -s"
+\family default
+ will enable a 64 bit build (
+\family typewriter
+-m64
+\family default
+) and stress the optmisation (
+\family typewriter
+-O2
+\family default
+).
+ 
+\family typewriter
+-s
+\family default
+ will yield a minimum size executable (debug information stripped).
+ On most systems 
+\family typewriter
+--disable-debug
+\family default
+ will have the same effect.
+ A 32bit build can be made if all 32 bit tools (compiler etc.) are installed
+ and 
+\family typewriter
+-m32
+\family default
+ is given instead of 
+\family typewriter
+-m64
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+For your convenience a shell script compile_linux.sh is available in ngspice
+ directory.
+ to be started with 
+\family typewriter
+./compile_linux.sh 64
+\family default
+ for a 64 bit build.
 \end_layout
 
 \begin_layout Standard
@@ -145319,6 +145365,55 @@ This will create an object file directory tree, similar to the source file
 \family default
  in ngspice, you have to do a maintainer-clean, before the above procedure
  will work.
+\end_layout
+
+\begin_layout Subsection
+ngspice as a shared library
+\end_layout
+
+\begin_layout Standard
+With the GNU build process and the options selected:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./autogen.sh 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./configure --with-ngshared --enable-xspice --enable-cider
+\begin_inset Newline newline
+\end_inset
+
+ --enable-openmp --disable-debug
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ sudo make install
+\end_layout
+
+\begin_layout Standard
+you will get the ngspice shared library.
+ A file 
+\family typewriter
+ngspice.pc
+\family default
+ for 
+\family typewriter
+pkg-config
+\family default
+ is generated.
 \end_layout
 
 \begin_layout Subsection
