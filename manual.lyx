@@ -98531,6 +98531,23 @@ ngspice_xx.so
 \begin_layout Description
 
 \family typewriter
+sim_status
+\family default
+ will bet set to 0 when the simulation starts.
+ If there is an error and the simulation fails with 'xx simulation(s) aborted',
+ then 
+\family typewriter
+sim_status
+\family default
+ is set to 1.
+ The variable can be used in scripted loops within a transient simulation
+ to allow special handling e.g.
+ in case of non-convergence.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 sourcepath
 \family default
  A list of the directories to search when a source command is given.
