@@ -443,7 +443,7 @@ Kevin Aylward, Warden of the King's Ale
 \end_layout
 
 \begin_layout Section*
-Preface to the actual edition (as of September 2017)
+Preface to the actual edition (as May 2018)
 \end_layout
 
 \begin_layout Standard
@@ -472,7 +472,7 @@ Holger Vogt
 \end_layout
 
 \begin_layout Standard
-Mülheim, 2017
+Mülheim, 2018
 \end_layout
 
 \begin_layout Chapter*
@@ -4380,7 +4380,7 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Tabular
-<lyxtabular version="3" rows="17" columns="2">
+<lyxtabular version="3" rows="18" columns="2">
 <features rotate="0" tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -4705,7 +4705,7 @@ N-channel MESFET model
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -4714,11 +4714,31 @@ PMF
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 P-channel MESFET model
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+VDMOS
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Power MOS model
 \end_layout
 
 \end_inset
@@ -9773,11 +9793,84 @@ because the former may suffer from small width (or edge) effects, whereas
 \end_layout
 
 \begin_layout Subsection
-Technology scaling
+Instance and model parameters
 \end_layout
 
 \begin_layout Standard
-Still to be implemented and written.
+The simple device example below consists of two lines: The device is defined
+ on the instance line, starting with Lload ...: The first letter determines
+ the device type (an inductor in this example).
+ Following the device name are two nodes 1 and 2, then the inductance value
+ 1u is set.
+ The model name ind1 is a connection to the respective model line.
+ Finally we have a parameter on the instance line, together with its value
+ dtemp=5.
+ Parameters on an instance line are called instance parameters.
+ 
+\end_layout
+
+\begin_layout Standard
+The model line starts with the token .model, folloed by the model name, the
+ model type and at leat one model parameter, here tc1=0.001.
+ There are complex models with more than 100 model parameters.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Lload 1 2 1u ind1 dtemp=5 
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL ind1 L tc1=0.001
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Instance parameters are listed in each of the following device descriptions.
+ Model parameters sometimes are given below as well, for complex models
+ like the BSIM transistor models, they are available in the model makers
+ 
+\begin_inset CommandInset href
+LatexCommand href
+name "documentation"
+target "http://ngspice.sourceforge.net/literature.html"
+
+\end_inset
+
+.
+ Instance parameters may also be placed in the .model line.
+ Thus they are reckognized by each device instance referring to that model.
+ Their values may be overridden for a specific instance of a device by placing
+ them additionally onto its instance line.
 \end_layout
 
 \begin_layout Subsection
@@ -10148,17 +10241,17 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
-RE1 1 2 800 newres dtemp=5 
+RE1 1 2 800 newres dtemp=5
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .MODEL newres R tc1=0.001
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 \end_layout
 
