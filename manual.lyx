@@ -92269,6 +92269,49 @@ reference "sub:Delete*:-Remove-a"
 ).
 \end_layout
 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+status open
+
+\begin_layout Plain Layout
+Don't save anything:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+save none
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Useful if shared ngspice library is used and data are immediately tranferred
+ to the caller via the sharedngspice interface.
+\end_layout
+
 \begin_layout Subsection
 Sens*: Run a sensitivity analysis
 \end_layout
