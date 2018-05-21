@@ -103687,6 +103687,31 @@ reference "sec:ngspice-parallel"
 .
 \end_layout
 
+\begin_layout Subsubsection
+int ngSpice_Init_Evt(SendEvtData*, SendInitEvtData*, void*)
+\end_layout
+
+\begin_layout Standard
+return callback initialization addresses to caller
+\end_layout
+
+\begin_layout Subsubsection
+pevt_shared_data ngGet_Evt_NodeInfo(char*)
+\end_layout
+
+\begin_layout Standard
+Get info about the event node vector.
+ If node_name is NULL, just delete previous data
+\end_layout
+
+\begin_layout Subsubsection
+char** ngSpice_AllEvtNodes(void)
+\end_layout
+
+\begin_layout Standard
+get a list of all event nodes
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
