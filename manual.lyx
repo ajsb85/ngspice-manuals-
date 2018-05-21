@@ -145357,6 +145357,12 @@ The following sections provide some guidance and descriptions for many,
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "sub:Options-Specific-to"
+
+\end_inset
+
 Options Specific to Using Ngspice
 \end_layout
 
@@ -147421,7 +147427,14 @@ $ cd release
 \family typewriter
 $ ../configure --with-wingui 
 \family default
-...and other options
+...and other options (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Options-Specific-to"
+
+\end_inset
+
+)
 \family typewriter
  
 \end_layout
@@ -147619,6 +147632,15 @@ $ ../configure --with-wingui
  ...and other options
 \family typewriter
  
+\family default
+(
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Options-Specific-to"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Standard
@@ -147752,36 +147774,25 @@ target "https://sourceforge.net/projects/gnuwin32/files/"
 \end_layout
 
 \begin_layout Standard
-You may also look at 
-\end_layout
-
-\begin_layout Standard
+A more recent and well managable development environment is 
 \begin_inset CommandInset href
 LatexCommand href
-target "http://www.mingw.org/wiki/HOWTO_Install_the_MinGW_GCC_Compiler_Suite"
+name "msys2"
+target "https://www.msys2.org/"
 
 \end_inset
 
-
+.
+ All tools required and mentioned above may be installed with the msys2
+ installer 
+\family typewriter
+pacman
+\family default
+.
+ This tool chain is to be preferred if your Windows is newer than WindowsXP.
 \end_layout
 
 \begin_layout Standard
-\begin_inset CommandInset href
-LatexCommand href
-target "http://www.mingw.org/wiki/MSYS "
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-\begin_inset CommandInset href
-LatexCommand href
-target "http://www.mingw.org/wiki/HOWTO_Create_an_MSYS_Build_Environment"
-
-\end_inset
-
 .
 \end_layout
 
