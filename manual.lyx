@@ -144821,7 +144821,23 @@ bison, flex
 \series default
  and 
 \family typewriter
-X11 
+X11
+\family default
+ (and 
+\family typewriter
+Xaw
+\family default
+, 
+\family typewriter
+Xmu
+\family default
+,
+\family typewriter
+ Xext
+\family default
+)
+\family typewriter
+ 
 \family default
 headers and libs.
 \end_layout
@@ -144832,36 +144848,37 @@ The X11 headers and libraries are typically available in an X11 development
 \end_layout
 
 \begin_layout Standard
-If you want to compile the Git source you need additional software: 
+If you want to compile the source code from Git, you will need additional
+ software: 
 \family typewriter
-autoconf, automake, libtool, texinfo
+autoconf, automake, libtool
 \family default
 .
  
 \end_layout
 
 \begin_layout Standard
-The following software may be needed when enabling additional features:
- 
+For your convenience you always should add 
 \family typewriter
 readline
 \family default
 \series bold
-, 
-\family typewriter
+ 
 \series default
+(or 
+\family typewriter
 editline
 \family default
-\series bold
-, 
+) libs and headers.
+\end_layout
+
+\begin_layout Standard
+If you intend to make tclspice, you will need 
 \family typewriter
-\series default
 tcl/tk
 \family default
-\series bold
-, 
+ and 
 \family typewriter
-\series default
 blt
 \family default
 \series bold
@@ -144878,8 +144895,8 @@ fftw-3
 .
 
 \series default
- Ngspice configure script will find the library and will induce the build
- process to link against it.
+ The ngspice configure script will find the library and will induce the
+ build process to link against it.
 \end_layout
 
 \begin_layout Subsection
@@ -145163,7 +145180,7 @@ name "sub:Install-from-a"
 \end_inset
 
 Install from a tarball, e.g.
- ngspice-rework-27.tgz
+ ngspice-rework-28.tgz
 \end_layout
 
 \begin_layout Standard
@@ -145179,7 +145196,7 @@ http://sourceforge.net/projects/ngspice/files/
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-rework-27.tgz 
+$ tar -zxvf ngspice-rework-28.tgz 
 \end_layout
 
 \begin_layout Standard
@@ -145581,13 +145598,26 @@ not
  This is an experimental feature to enable Periodic Steady State Analysis.
 \end_layout
 
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-oldapps
+\family default
+\series default
+ Beginning with ngspice-28, only ngspice executable is made.
+ If you need old apps like ngnutmeg, ngmakeidx, ngmultidec, ngproc2mod,
+ ngsconvert, use this ./configure flag.
+ 
+\end_layout
+
 \begin_layout Subsubsection
 Options for experimental usage only
 \end_layout
 
 \begin_layout Standard
 The following options are seldom used today, not tested, some may even no
- longer be implemented.
+ longer be implemented (correctly) and lead to errors.
 \end_layout
 
 \begin_layout Standard
