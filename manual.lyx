@@ -20782,7 +20782,7 @@ logarithmic: exp, ln, log, log10 (ln, log with base e, log10 with base 10)
 \end_layout
 
 \begin_layout Description
-Other: abs, sqrt, u, u2, uramp, floor, ceil
+Other: abs, sqrt, u, u2, uramp, floor, ceil, i
 \end_layout
 
 \begin_layout Description
@@ -20814,6 +20814,14 @@ uramp
  x is less than zero, or if x is greater than zero the value is x.
  These three functions are useful in synthesizing piece-wise non-linear
  functions, though convergence may be adversely affected.
+\end_layout
+
+\begin_layout Standard
+The function 
+\family typewriter
+i(xyz)
+\family default
+ returns the current through the first node of device instance xyz.
 \end_layout
 
 \begin_layout Standard
