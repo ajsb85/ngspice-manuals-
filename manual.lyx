@@ -68024,8 +68024,10 @@ Introduction
 \end_layout
 
 \begin_layout Standard
-The ngspice-adms interface will implement extra HICUM level0 and level2
- (
+New compact device models today are released as Verilog-A code.
+ Ngspice applies ADMS to translate the va code into ngspice C syntax.
+ Currently a limited number of Verilog-A models is supported: HICUM level0
+ and level2 (
 \begin_inset CommandInset href
 LatexCommand href
 name "HICUM model web page"
@@ -68033,7 +68035,7 @@ target "http://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html"
 
 \end_inset
 
-), MEXTRAM(
+), MEXTRAM (
 \begin_inset CommandInset href
 LatexCommand href
 name "MEXTRAM model web page"
@@ -68041,7 +68043,7 @@ target "http://mextram.ewi.tudelft.nl/"
 
 \end_inset
 
-), EKV(
+), EKV (
 \begin_inset CommandInset href
 LatexCommand href
 name "EKV model web page"
@@ -68049,7 +68051,7 @@ target "http://ekv.epfl.ch/"
 
 \end_inset
 
-) and PSP(
+) and PSP (
 \begin_inset CommandInset href
 LatexCommand href
 name "NXP MOS model 9 web page"
@@ -68057,57 +68059,26 @@ target "http://www.nxp.com/models/mos_models/model9/index.html"
 
 \end_inset
 
-) models written in Verilog-A behavior language.
+).
  
 \end_layout
 
 \begin_layout Section
-adms
+ADMS
 \end_layout
 
 \begin_layout Standard
-To compile Verilog-A compact models into ngspice-ready C models the the
- program admsXml is required.
- Details of this software are described in 
-\begin_inset CommandInset href
-LatexCommand href
-name "adms home page"
-target "http://mot-adms.sourceforge.net"
-
-\end_inset
-
-.
- 
-\end_layout
-
-\begin_layout Section
-How to integrate a Verilog-A model into ngspice
-\end_layout
-
-\begin_layout Subsection
-How to setup a *.va model for ngspice
+ADMS is a code generator that converts electrical compact device models
+ specified in high-level description language into ready-to-compile C code
+ for the API of spice simulators.
+ Based on transformations specified in XML language, ADMS transforms Verilog-AMS
+ code into other target languages.
+ Here we use it to to translate the va code into ngspice C syntax.
 \end_layout
 
 \begin_layout Standard
-The root entry for new Verilog-A models is 
-\family sans
-
-\backslash
-src
-\backslash
-spicelib
-\backslash
-devices
-\backslash
-adms
-\family default
-.
- Below the modelname entry the Verilog-A code should reside in folder admsva
- 
-\begin_inset Newline newline
-\end_inset
-
-(e.g.: 
+To make use of it, a set of ngspice specific XML files is distributed with
+ ngspice in 
 \family sans
 ngspice
 \backslash
@@ -68119,23 +68090,52 @@ devices
 \backslash
 adms
 \backslash
-ekv
-\backslash
-admsva
-\backslash
-ekv.va
+admst
 \family default
-).
- The file extension is fixed to .va.
+.
+ Their translation is done by the code generator executable admsXml (see
+ below).
+\end_layout
+
+\begin_layout Section
+How to integrate a Verilog-A model into ngspice
+\end_layout
+
+\begin_layout Subsection
+How to setup a *.va model for ngspice
 \end_layout
 
 \begin_layout Standard
-Certain files must modified to create the interface to ngspice - see the
- guideline 
-\family sans
-README.adms
-\family default
- in the ngspice root.
+Unfortunately most of the above named models' licenses are not compatible
+ to free software rules as defined by 
+\begin_inset CommandInset href
+LatexCommand href
+name "DFSG"
+target "https://wiki.debian.org/DFSGLicense"
+
+\end_inset
+
+.
+ Therefore since ngspice-28 the va model files are no longer part of the
+ standard ngspice distribution.
+ They may however be downloaded as a 7z archive from the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice-28 file distribution folder"
+target "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/28/"
+
+\end_inset
+
+.
+ After downloading, you may expand the zipped files into your ngspice top
+ level folder.
+ The models enable dc, ac, and tran simulations.
+ Noise simulation is not supported.
+\end_layout
+
+\begin_layout Standard
+Other (foreign) va model files will not compile without code tweaking, due
+ to the limited capabilities of our ADMS installation.
 \end_layout
 
 \begin_layout Subsection
@@ -68143,122 +68143,107 @@ Adding admsXml to your build environment
 \end_layout
 
 \begin_layout Standard
-To facilitate the installation of adms, a source code package has been assembled
- for use with ngspice, available as a zip file for 
+The actual admsXml code is maintained by the 
 \begin_inset CommandInset href
 LatexCommand href
-name "download"
-target "http://ngspice.sourceforge.net/adms2/adms-svn-ngspice-src.zip"
+name "QUCS"
+target "http://qucs.sourceforge.net/"
+
+\end_inset
+
+ project and is available at 
+\begin_inset CommandInset href
+LatexCommand href
+name "GitHub"
+target "https://github.com/Qucs/ADMS"
 
 \end_inset
 
 .
- It is based on adms source code from the subversion repository downloaded
- on August 1st, 2010, and has been slightly modified (see ChangeLog).
 \end_layout
 
 \begin_layout Standard
-Under OS Linux (tested with SUSE 11.2, 64 bit) you may expand the zip file
- and run
-\begin_inset Newline newline
-\end_inset
-
- 
-\family typewriter
-./autogen_lin.sh
-\family default
-, followed by '
-\family typewriter
-make
-\family default
-' and '
-\family typewriter
-make install
-\family default
-'.
-\end_layout
-
-\begin_layout Standard
-Under OS CYGWIN (tested with actual CYGWIN on MS Windows 7, 64 bit), please
- use 
-\family typewriter
-./autogen_cyg.sh
-\family default
-, followed by '
-\family typewriter
-make
-\family default
-' and '
-\family typewriter
-make install
-\family default
-'.
-\end_layout
-
-\begin_layout Standard
-Under OS MINGW, a direct compilation would require the additional installation
- of perl module XML-LibXML, which is not as straightforward as it should
- be.
- However you may start with a CYGWIN compile as described above.
- If you then go to your MSYS window, cd to the adms top directory and start
- 
-\family typewriter
-./mingw-compile.sh
-\family default
-, you will obtain 
-\family sans
-admsXml.exe
-\family default
-, copied to MSYS 
-\family sans
-/bin
-\family default
-, and you are ready to go.
- To facilitate installation under MS Windows, a 
-\family sans
-admsXml.exe
-\family default
- 
+Information on how to compile and install admsXml for Linux or Cygwin is
+ available on the GitHub page.
+ For MS Windows users admsXml.exe is available for download 
 \begin_inset CommandInset href
 LatexCommand href
-name "zipped binary"
-target "http://ngspice.sourceforge.net/adms2/adms-admsXml-Win32-bin.zip"
+name "here"
+target "https://sourceforge.net/projects/mot-adms/"
 
 \end_inset
 
- is available.
- Just copy it to MSYS 
+.
+ You may copy admsXml.exe to your MSYS2 setup into the folder 
 \family sans
-/bin
+msys64
+\backslash
+mingw64
+\backslash
+bin
 \family default
- directory and start working on your verilog models.
+, if 64 bit compilation is intended.
+ 
 \end_layout
 
 \begin_layout Standard
-A short test of a successful installation is:
-\end_layout
+More information, though partially outdated, is obtainable from the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice web pages"
+target "http://ngspice.sourceforge.net/admshowto.html"
 
-\begin_layout Standard
-
-\family typewriter
-$ admsXml -v
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ [usage..] release name="admsXml" version="2.3.0" date="Aug 4 2010"
-\begin_inset Newline newline
 \end_inset
 
- time="10:24:18"
+.
+\end_layout
+
+\begin_layout Subsection
+Compile ngspice with ADMS
 \end_layout
 
 \begin_layout Standard
-Compilation of admsXml with MS Visual Studio is not possible, because the
- source code has variable declarations not only at the top of a block, but
- deliberately also in the following lines.
- This is ok by the C99 standard, but not supported by MS Visual Studio.
+In the top level ngspice folder there are two compile scripts
+\family sans
+ compile_min.sh
+\family default
+ and 
+\family sans
+compile_linux.sh
+\family default
+.
+ They contain information how to compile ngspice with ADMS.
+ You will have to run autogen.sh with the adms flag
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+./autogen.sh - -adms
+\end_layout
+
+\begin_layout Standard
+In addition you have to add 
+\family sans
+- -enable-adms
+\family default
+ to the 
+\family sans
+./configure
+\family default
+ command.
+ Please check 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-Installation-under"
+
+\end_inset
+
+ for perequisites and further details.
+\end_layout
+
+\begin_layout Standard
+Compiling ngspice with ADMS with MS Visual Studio is not supported.
 \end_layout
 
 \begin_layout Chapter
