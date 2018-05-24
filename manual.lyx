@@ -103738,6 +103738,31 @@ int ngSpice_Init_Evt(SendEvtData*, SendInitEvtData*, void*)
 return callback initialization addresses to caller
 \end_layout
 
+\begin_layout Paragraph
+Pointers to callback functions (details see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Callback-functions"
+
+\end_inset
+
+):
+\end_layout
+
+\begin_layout Description
+SendEvtData* data for a specific event node at time 'step' 
+\end_layout
+
+\begin_layout Description
+SendInitEvtData* single line entry of event node dictionary (list) 
+\end_layout
+
+\begin_layout Description
+void* pointer to user-defined data, will not be modified, but handed over
+ back to caller during Callback, e.g.
+ address of calling object
+\end_layout
+
 \begin_layout Subsubsection
 pevt_shared_data ngGet_Evt_NodeInfo(char*)
 \end_layout
@@ -103781,6 +103806,11 @@ reference "sub:int-ngSpice_Init(SendChar*,-Send"
 ).
  If the caller will not make use of a callback, it may send NULL instead
  of the address (except for ControlledExit, which is always required).
+\end_layout
+
+\begin_layout Standard
+If XSPICE is enabled, additional callback functions are made accessible
+ by ngSpice_Init_Evt(...) to obtain digital event node data.
 \end_layout
 
 \begin_layout Standard
@@ -104012,7 +104042,7 @@ name "sub:typedef-int-(SendData)(pvecvalue"
 
 \end_inset
 
-typedef int (SendData)(pvecvaluesall, int, int, void*
+typedef int (SendData)(pvecvaluesall, int, int, void*)
 \end_layout
 
 \begin_layout Description
@@ -104114,6 +104144,90 @@ void* return pointer received from caller
 
 \begin_layout Standard
 indicate if background thread is running
+\end_layout
+
+\begin_layout Paragraph
+Callback functions addresses received from caller with ngSpice_Init_Evt()
+ function:
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (SendEvtData)(int, double, double, char *, void *, int, int,
+ int, void*)
+\end_layout
+
+\begin_layout Description
+int node index 
+\end_layout
+
+\begin_layout Description
+double actual simulation time 
+\end_layout
+
+\begin_layout Description
+double a real value for specified structure component for plotting purposes
+ 
+\end_layout
+
+\begin_layout Description
+char* a string value for specified structure component for printing 
+\end_layout
+
+\begin_layout Description
+void* a binary data structure
+\end_layout
+
+\begin_layout Description
+int size of the binary data structure
+\end_layout
+
+\begin_layout Description
+int the mode (op, dc, tran) we are in 
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+Upon a time step finished, called per node.
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (SendInitEvtData)(int, int, char*, char*, int, void*)
+\end_layout
+
+\begin_layout Description
+int node index
+\end_layout
+
+\begin_layout Description
+int maximum node index, number of nodes 
+\end_layout
+
+\begin_layout Description
+char* node name 
+\end_layout
+
+\begin_layout Description
+char* udn-name, node type
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib 
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+Upon initialization, called once per event node to build up a dictionary
+ of nodes.
 \end_layout
 
 \begin_layout Section
@@ -104742,6 +104856,55 @@ reference "sec:Example-applications"
 ).
 \end_layout
 
+\begin_layout Subsubsection
+XSPICE event node data
+\end_layout
+
+\begin_layout Standard
+After starting the simulation, in a first step the callback function 
+\series bold
+SendInitEvtData
+\series default
+ is called once for each event node.
+ All nodes are numbered in ascending order.
+ The first function argument is the actual node number, the second sets
+ the total amount of nodes, then node name and node type follow.
+ You may set up an array to store name and type, indexed by the node number.
+ 
+\end_layout
+
+\begin_layout Standard
+During simulation, after each time step ngspice checks if a node has changed.
+ If so, 
+\series bold
+SendEvtData
+\series default
+ is called for each node that changed, returning the simulation time, the
+ node number, and the node value as a char* string, consisting of one out
+ of 0s, 1s, Us, 0r, 1r, Ur, 0z, 1z, Uz, 0u, 1u, Uu (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sub:Digital-Node-Type"
+
+\end_inset
+
+).
+ The double real value and the void* binary data structure arguments are
+ for future enhancements of the data interface.
+ The int mode returns 0 for op, 1 for dc, 2 for ac , and 3 for tran simulation.
+ The final int is useful to identify the ngspice lib by number if you run
+ several in parallel (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:ngspice-parallel"
+
+\end_inset
+
+) The final *void just returns the pointer received from caller.
+ e.g.
+ to identify the calling object.
+\end_layout
+
 \begin_layout Subsection
 Altering model or device parameters
 \end_layout
@@ -105026,6 +105189,11 @@ target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice_cb.7z"
 ly at runtime.
  A simple feedback loop is shown in tests 3 and 4, where a device parameter
  is changed upon having an output vector value crossing a limit.
+\end_layout
+
+\begin_layout Standard
+An XSPICE event node example may be assessed at ngspice/visualc/ng_shared_xspice
+_v, currently tested only with MS Windows and compiled with Visual Studio.
 \end_layout
 
 \begin_layout Section
