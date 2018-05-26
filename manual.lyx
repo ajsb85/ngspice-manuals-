@@ -98322,30 +98322,6 @@ reference "sec:Ngspice-on-multi-core"
 \begin_layout Description
 
 \family typewriter
-outputpath
-\family default
- Set the path for all ngspice outputs that are written to files.
- The directory must exist.
- Path names with spaces are set in single quotes 
-\family typewriter
-'
-\family default
- 
-\family typewriter
-'
-\family default
-, like 
-\family typewriter
-set outputpath = 'C:
-\backslash
-My Path'
-\family default
-.
-\end_layout
-
-\begin_layout Description
-
-\family typewriter
 plotstyle
 \family default
  This should be one of 
@@ -104900,7 +104876,8 @@ reference "sec:ngspice-parallel"
 
 \end_inset
 
-) The final *void just returns the pointer received from caller.
+).
+ The final *void just returns the pointer received from caller.
  e.g.
  to identify the calling object.
 \end_layout
