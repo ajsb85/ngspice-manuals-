@@ -20,7 +20,6 @@
 \end_preamble
 \use_default_options true
 \begin_modules
-algorithm2e
 fix-cm
 \end_modules
 \maintain_unincluded_children false
@@ -11445,7 +11444,10 @@ default value if element value not given
 \begin_inset Text
 
 \begin_layout Plain Layout
-Ω
+\begin_inset Formula $\Omega$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -82353,7 +82355,11 @@ group_delay(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Calculates the group delay -dphase[rad]/dω[rad/s].
+Calculates the group delay 
+\begin_inset Formula $-dphase[rad]/dω[rad/s]$
+\end_inset
+
+.
  Input is the complex vector of a system transfer function versus frequency,
  resembling damping and phase per frequency value.
  Output is a vector of group delay values (real values of delay times) versus
@@ -82852,7 +82858,11 @@ poisson(vector)
 Returns a vector with its elements being integers drawn from a Poisson distribut
 ion.
  The elements of the input vector (real numbers) are the expected numbers
- λ.
+ 
+\begin_inset Formula $λ$
+\end_inset
+
+.
  Complex vectors are allowed, real and imaginary values are treated separately.
 \end_layout
 
@@ -113262,7 +113272,11 @@ poisson(vector)
 Returns a vector with its elements being integers drawn from a Poisson distribut
 ion.
  The elements of the input vector (real numbers) are the expected numbers
- λ.
+ 
+\begin_inset Formula $\lambda$
+\end_inset
+
+.
  Complex vectors are allowed, real and imaginary values are treated separately.
 \end_layout
 
@@ -137783,7 +137797,11 @@ output phin phjp phic phiv vac.psi
 \begin_layout Standard
 Sometimes it is desirable to save certain key solutions, and then reload
  them for use in subsequent simulations.
- In such cases only the essential values ( Ψ, n, and p ) need to be saved.
+ In such cases only the essential values ( 
+\begin_inset Formula $\Psi$
+\end_inset
+
+, n, and p ) need to be saved.
  This example turns off the nonessential default values (and indicates the
  essential ones explicitly): 
 \end_layout
