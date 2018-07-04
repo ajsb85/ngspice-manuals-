@@ -29,14 +29,14 @@ fix-cm
 \fontencoding global
 \font_roman "times" "default"
 \font_sans "helvet" "default"
-\font_typewriter "txtt" "default"
+\font_typewriter "beramono" "default"
 \font_math "auto" "auto"
 \font_default_family default
 \use_non_tex_fonts false
 \font_sc false
 \font_osf false
 \font_sf_scale 100 100
-\font_tt_scale 100 100
+\font_tt_scale 85 100
 \graphics default
 \default_output_format default
 \output_sync 0
@@ -66603,7 +66603,7 @@ A line that is not one of the above will cause a file-loading error.
 \family typewriter
 >>
 \family default
-, `
+, '
 \family typewriter
 :
 \family default
@@ -66616,7 +66616,7 @@ resolves_to
 
 \begin_layout Standard
 The order of the output and input bits in the file is important; the first
- column is always interpreted to refer to the `zeroth' bit of input and
+ column is always interpreted to refer to the 'zeroth' bit of input and
  output.
  Thus, in the file above, the output from state 1 sets 
 \family typewriter
@@ -100165,19 +100165,35 @@ sqrnoise
 \family default
  If set, noise data outputs will be given as
 \family typewriter
- V^2/Hz
+ 
+\begin_inset Formula $V^{2}/Hz$
+\end_inset
+
+
 \family default
  or 
 \family typewriter
-A^2/Hz
+
+\begin_inset Formula $A^{2}/Hz$
+\end_inset
+
+
 \family default
 , otherwise as the usual 
 \family typewriter
-V/√Hz
+
+\begin_inset Formula $V/√Hz$
+\end_inset
+
+
 \family default
  or 
 \family typewriter
-A/√Hz
+
+\begin_inset Formula $A/√Hz$
+\end_inset
+
+
 \family default
 .
 \end_layout
@@ -103385,7 +103401,6 @@ The output window displays messages issued by ngspice.
  interrupt has to wait until the window is accessible from within ngspice,
  e.g.
  during an update of the progress window.
- 
 \end_layout
 
 \begin_layout Standard
