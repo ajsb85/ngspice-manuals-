@@ -148193,13 +148193,7 @@ ngspice as a shared library
 \end_layout
 
 \begin_layout Standard
-With the GNU build process and the options selected:
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-$ ./autogen.sh 
+From the tarball, with the GNU build process and the following options selected:
 \end_layout
 
 \begin_layout Standard
@@ -148241,6 +148235,50 @@ ngspice.pc
 pkg-config
 \family default
  is generated.
+ 
+\family typewriter
+$make clean
+\family default
+ may sometimes help avoiding mixing up old and newly created object files.
+ 
+\end_layout
+
+\begin_layout Standard
+From git sources you have to do:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./autogen.sh 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./configure --with-ngshared --enable-xspice --enable-cider
+\begin_inset Newline newline
+\end_inset
+
+ --enable-openmp --disable-debug
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make clean
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ sudo make install
 \end_layout
 
 \begin_layout Subsection
