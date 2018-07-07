@@ -148041,14 +148041,14 @@ name "subsec:Install-from-a"
 \end_inset
 
 Install from a tarball, e.g.
- ngspice-rework-28.tgz
+ from ngspice-28.tar.gz
 \end_layout
 
 \begin_layout Standard
-This covers installation from a tarball (for example ngspice-rework-27.tgz,
+This covers installation from a tarball (for example ngspice-rework-28.tgz,
  to be found at 
 \family sans
-http://sourceforge.net/projects/ngspice/files/
+http://sourceforge.net/projects/ngspice/files/ng-spice-rework/28/
 \family default
 ).
  After downloading the tar ball to a local directory unpack it using:
@@ -148057,7 +148057,7 @@ http://sourceforge.net/projects/ngspice/files/
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-rework-28.tgz 
+$ tar -zxvf ngspice-28.tar.gz 
 \end_layout
 
 \begin_layout Standard
@@ -148193,7 +148193,8 @@ ngspice as a shared library
 \end_layout
 
 \begin_layout Standard
-From the tarball, with the GNU build process and the following options selected:
+From the tarball (for example ngspice-rework-28.tgz, see above), with the
+ GNU build process and the following options selected:
 \end_layout
 
 \begin_layout Standard
@@ -148236,15 +148237,20 @@ pkg-config
 \family default
  is generated.
  
+\end_layout
+
+\begin_layout Standard
+
 \family typewriter
 $make clean
 \family default
  may sometimes help avoiding mixing up old and newly created object files.
- 
+ It is required if you make both shared and standard ngspice from the same
+ setup.
 \end_layout
 
 \begin_layout Standard
-From git sources you have to do:
+With sources from git you have to do:
 \end_layout
 
 \begin_layout Standard
