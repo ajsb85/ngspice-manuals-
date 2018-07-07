@@ -147802,6 +147802,12 @@ $ ./configure --enable-xspice --enable-cider
 \begin_layout Standard
 
 \family typewriter
+$ make clean
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
 $ make 
 \end_layout
 
@@ -147952,6 +147958,15 @@ CFLAGS="-m64 -O2" LDFLAGS="-m64 -s"
 \end_layout
 
 \begin_layout Standard
+
+\family typewriter
+$make clean
+\family default
+ may sometimes help avoiding mixing up old and newly created object files.
+ 
+\end_layout
+
+\begin_layout Standard
 For your convenience a shell script compile_linux.sh is available in ngspice
  directory.
  to be started with 
@@ -148058,6 +148073,12 @@ You should be able to do:
 
 \family typewriter
 $ ./configure --enable-xspice --disable-debug --with-readline=yes 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make clean
 \end_layout
 
 \begin_layout Standard
@@ -148189,6 +148210,12 @@ $ ./configure --with-ngshared --enable-xspice --enable-cider
 \end_inset
 
  --enable-openmp --disable-debug
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ make clean
 \end_layout
 
 \begin_layout Standard
