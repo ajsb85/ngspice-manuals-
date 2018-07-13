@@ -22553,175 +22553,19 @@ TABLE
 \end_layout
 
 \begin_layout Subsection
-\begin_inset CommandInset label
-LatexCommand label
-name "subsec:POLY"
-
-\end_inset
-
 POLY
 \end_layout
 
 \begin_layout Standard
-Polynomial sources are only available when the XSPICE option (see 
+see E-Source at Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:Compilation-notes"
+reference "subsec:POLY"
 
 \end_inset
 
-) is enabled.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-thickness "0.4pt"
-separation "3pt"
-shadowsize "4pt"
-framecolor "black"
-backgroundcolor "none"
-status open
-
-\begin_layout Plain Layout
-General form:
-\end_layout
-
-\begin_layout LyX-Code
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-EXXXX N+ N- POLY(ND) NC1+ NC1- (NC2+ NC2-...) P0 (P1...)
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-Example:
-\end_layout
-
-\begin_layout LyX-Code
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-ENONLIN 100 101 POLY(2) 3 0 4 0 0.0 13.6 0.2 0.005 
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-POLY(ND) Specifies the number of dimensions of the polynomial.
- The number of pairs of controlling nodes must be equal to the number of
- dimensions.
-\end_layout
-
-\begin_layout Standard
-(N+) and (N-) nodes are output nodes.
- Positive current flows from the (+) node through the source to the (-)
- node.
-\end_layout
-
-\begin_layout Standard
-The
-\family typewriter
- <NC1+>
-\family default
- and 
-\family typewriter
-<NC1->
-\family default
- are in pairs and define a set of controlling voltages.
- A particular node can appear more than once, and the output and controlling
- nodes need not be different.
- 
-\end_layout
-
-\begin_layout Standard
-The example yields a voltage output controlled by two input voltages v(3,0)
- and v(4,0).
- Four polynomial coefficients are given.
- The equivalent function to generate the output is:
-\end_layout
-
-\begin_layout LyX-Code
-0 + 13.6 * v(3) + 0.2 * v(4) + 0.005 * v(3) * v(3)
-\end_layout
-
-\begin_layout Standard
-Generally you will set the equation according to
-\end_layout
-
-\begin_layout LyX-Code
-POLY(1) y = p0 + p1*X1  + p2*X1*X1    + p3*X1*X1*X1 + ...
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-POLY(2) y = p0 + p1*X1         + p2*X2 + 
-\end_layout
-
-\begin_layout LyX-Code
-               + p3*X1*X1      + p4*X2*X1    + p5*X2*X2    + 
-\end_layout
-
-\begin_layout LyX-Code
-               + p6*X1*X1*X1   + p7*X2*X1*X1 + p8*X2*X2*X1 +    
-\end_layout
-
-\begin_layout LyX-Code
-               + p9*X2*X2*X2   + ...
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-POLY(3) y = p0 + p1*X1    + p2*X2    + p3*X3    + 
-\end_layout
-
-\begin_layout LyX-Code
-               + p4*X1*X1 + p5*X2*X1 + p6*X3*X1 + 
-\end_layout
-
-\begin_layout LyX-Code
-               + p7*X2*X2 + p8*X2*X3 + p9*X3*X3 + ...
-\end_layout
-
-\begin_layout Standard
-where X1 is the voltage difference of the first input node pair, X2 of the
- second pair and so on.
- Keeping track of all polynomial coefficient is rather tedious for large
- polynomials.
+.
 \end_layout
 
 \begin_layout Subsection
@@ -23745,6 +23589,281 @@ reference "sec:Variables"
 
 ) is set, ngspice exits after this message.
  If not, gmin and source stepping may be started, typically without success.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:POLY"
+
+\end_inset
+
+POLY Sources
+\end_layout
+
+\begin_layout Standard
+Polynomial sources are only available when the XSPICE option (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Compilation-notes"
+
+\end_inset
+
+) is enabled.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:E-voltage-source"
+
+\end_inset
+
+E voltage source, G current source
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+EXXXX N+ N- POLY(ND) NC1+ NC1- (NC2+ NC2-...) P0 (P1...)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ENONLIN 100 101 POLY(2) 3 0 4 0 0.0 13.6 0.2 0.005 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+POLY(ND) Specifies the number of dimensions of the polynomial.
+ The number of pairs of controlling nodes must be equal to the number of
+ dimensions.
+\end_layout
+
+\begin_layout Standard
+(N+) and (N-) nodes are output nodes.
+ Positive current flows from the (+) node through the source to the (-)
+ node.
+\end_layout
+
+\begin_layout Standard
+The
+\family typewriter
+ <NC1+>
+\family default
+ and 
+\family typewriter
+<NC1->
+\family default
+ are in pairs and define a set of controlling voltages.
+ A particular node can appear more than once, and the output and controlling
+ nodes need not be different.
+ 
+\end_layout
+
+\begin_layout Standard
+The example yields a voltage output controlled by two input voltages v(3,0)
+ and v(4,0).
+ Four polynomial coefficients are given.
+ The equivalent function to generate the output is:
+\end_layout
+
+\begin_layout LyX-Code
+0 + 13.6 * v(3) + 0.2 * v(4) + 0.005 * v(3) * v(3)
+\end_layout
+
+\begin_layout Standard
+Generally you will set the equation according to
+\end_layout
+
+\begin_layout LyX-Code
+POLY(1) y = p0 + p1*X1  + p2*X1*X1    + p3*X1*X1*X1 + ...
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+POLY(2) y = p0 + p1*X1         + p2*X2 + 
+\end_layout
+
+\begin_layout LyX-Code
+               + p3*X1*X1      + p4*X2*X1    + p5*X2*X2    + 
+\end_layout
+
+\begin_layout LyX-Code
+               + p6*X1*X1*X1   + p7*X2*X1*X1 + p8*X2*X2*X1 +    
+\end_layout
+
+\begin_layout LyX-Code
+               + p9*X2*X2*X2   + ...
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+POLY(3) y = p0 + p1*X1    + p2*X2    + p3*X3    + 
+\end_layout
+
+\begin_layout LyX-Code
+               + p4*X1*X1 + p5*X2*X1 + p6*X3*X1 + 
+\end_layout
+
+\begin_layout LyX-Code
+               + p7*X2*X2 + p8*X2*X3 + p9*X3*X3 + ...
+\end_layout
+
+\begin_layout Standard
+where X1 is the voltage difference of the first input node pair, X2 of the
+ second pair and so on.
+ Keeping track of all polynomial coefficient is rather tedious for large
+ polynomials.
+\end_layout
+
+\begin_layout Subsection
+F voltage source, H current source
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+FXXXX N+ N- POLY(ND) V1 (V2 V3 ...) P0 (P1...)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+FNONLIN 100 101 POLY(2) VDD Vxx 0 0.0 13.6 0.2 0.005 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+POLY(ND) Specifies the number of dimensions of the polynomial.
+ The number of controlling sources must be equal to the number of dimensions.
+\end_layout
+
+\begin_layout Standard
+(N+) and (N-) nodes are output nodes.
+ Positive current flows from the (+) node through the source to the (-)
+ node.
+\end_layout
+
+\begin_layout Standard
+V1 (V2 V3 ...) are the controlling voltage sources.
+ Control variable is the current through these sources.
+\end_layout
+
+\begin_layout Standard
+P0 (P1...) are the coefficients, as have been described in 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:E-voltage-source"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Chapter
