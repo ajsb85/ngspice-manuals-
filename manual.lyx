@@ -81211,6 +81211,24 @@ q3 1 2 3 4 bjtmod 1.45
 q2 1 2 3 4 bjtmod area=1.45
 \end_layout
 
+\begin_layout Standard
+In ps mode ngspice will treat all .lib entries like .include.
+ There is no hierarchically library handling.
+ So for reading HSPICE compatible libraries, you definitely have to unset
+ the ps mode, e.g.
+ by not adding 
+\family typewriter
+set ngbehavior=ps
+\family default
+ or disabling it by
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+unset ngbehavior=ps
+\end_layout
+
 \begin_layout Section
 Tests
 \end_layout
