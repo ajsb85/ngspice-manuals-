@@ -27091,7 +27091,7 @@ Junction DC parameters
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="9" columns="6">
+<lyxtabular version="3" rows="17" columns="6">
 <features tabularvalignment="middle">
 <column alignment="left" valignment="top">
 <column alignment="left" valignment="top">
@@ -27168,6 +27168,242 @@ Example
 \series bold
 \shape italic
 Scale factor
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+IS (JS)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Saturation current
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.0e-14
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.0e-16
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+area
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+JSW
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Sidewall saturation current
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.0e-15
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+perimeter
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+N
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Emission coefficient
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+RS
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Ohmic resistance
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\Omega$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+100
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nicefrac{1}{area}$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -27299,7 +27535,63 @@ Current at breakdown voltage
 \begin_inset Text
 
 \begin_layout Plain Layout
-IK (IKF)
+NBV
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Breakdown Emission Coefficient
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+N
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+IKF (IK)
 \end_layout
 
 \end_inset
@@ -27329,7 +27621,7 @@ Forward knee current
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-3
+0.0
 \end_layout
 
 \end_inset
@@ -27338,7 +27630,7 @@ Forward knee current
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-6
+1.0e-3
 \end_layout
 
 \end_inset
@@ -27388,7 +27680,7 @@ Reverse knee current
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-3
+0.0
 \end_layout
 
 \end_inset
@@ -27397,7 +27689,7 @@ Reverse knee current
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-6
+1.0e-3
 \end_layout
 
 \end_inset
@@ -27417,7 +27709,7 @@ Reverse knee current
 \begin_inset Text
 
 \begin_layout Plain Layout
-IS (JS)
+JTUN
 \end_layout
 
 \end_inset
@@ -27426,7 +27718,7 @@ IS (JS)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Saturation current
+Tunneling saturation current
 \end_layout
 
 \end_inset
@@ -27447,7 +27739,7 @@ Saturation current
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-14
+0.0
 \end_layout
 
 \end_inset
@@ -27456,7 +27748,7 @@ Saturation current
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-16
+
 \end_layout
 
 \end_inset
@@ -27476,7 +27768,7 @@ area
 \begin_inset Text
 
 \begin_layout Plain Layout
-JSW
+JTUNSW
 \end_layout
 
 \end_inset
@@ -27485,7 +27777,7 @@ JSW
 \begin_inset Text
 
 \begin_layout Plain Layout
-Sidewall saturation current
+Tunneling sidewall saturation current
 \end_layout
 
 \end_inset
@@ -27506,7 +27798,7 @@ Sidewall saturation current
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-14
+0.0
 \end_layout
 
 \end_inset
@@ -27515,7 +27807,7 @@ Sidewall saturation current
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.0e-15
+
 \end_layout
 
 \end_inset
@@ -27535,7 +27827,7 @@ perimeter
 \begin_inset Text
 
 \begin_layout Plain Layout
-N
+NTUN
 \end_layout
 
 \end_inset
@@ -27544,7 +27836,7 @@ N
 \begin_inset Text
 
 \begin_layout Plain Layout
-Emission coefficient
+Tunneling emission coefficient
 \end_layout
 
 \end_inset
@@ -27562,7 +27854,7 @@ Emission coefficient
 \begin_inset Text
 
 \begin_layout Plain Layout
-1
+30
 \end_layout
 
 \end_inset
@@ -27571,7 +27863,7 @@ Emission coefficient
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.5
+
 \end_layout
 
 \end_inset
@@ -27587,11 +27879,182 @@ Emission coefficient
 </cell>
 </row>
 <row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+XTITUN
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Tunneling saturation current exponential
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+KEG
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+EG correction factor for tunneling
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+ISR
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Recombination saturation current
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1e-14
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1pA
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+area
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-RS
+NR
 \end_layout
 
 \end_inset
@@ -27600,7 +28063,7 @@ RS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Ohmic resistance
+Recombination current emission coefficient
 \end_layout
 
 \end_inset
@@ -27609,10 +28072,7 @@ Ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\Omega$
-\end_inset
-
-
+-
 \end_layout
 
 \end_inset
@@ -27621,7 +28081,7 @@ Ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0
+1
 \end_layout
 
 \end_inset
@@ -27630,7 +28090,7 @@ Ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-100
+2
 \end_layout
 
 \end_inset
@@ -27639,9 +28099,6 @@ Ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\nicefrac{1}{area}$
-\end_inset
-
 
 \end_layout
 
@@ -29579,6 +30036,11 @@ Diode DC, Transient and AC model equations
 \end_layout
 
 \begin_layout Standard
+The diode model has certain dc currents for bottom and sidewall components.
+ Exemplary here is the equation for the bottom part:
+\end_layout
+
+\begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
 I_{D}=\begin{cases}
@@ -29591,6 +30053,12 @@ IS_{eff}(e^{\frac{qV_{D}}{NkT}}-1)+V_{D}\cdot GMIN, & \mathrm{if}\;V_{D}\geq-3\f
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Two secondary effects are modelled if the appropriate parameters (see table
+ Junction DC parameters) are given: Recombination current and bottom and
+ sidewall tunnel current.
 \end_layout
 
 \begin_layout Standard
