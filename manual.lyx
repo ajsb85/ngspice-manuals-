@@ -69846,6 +69846,25 @@ OPTS causes the option values to be printed.
 \end_layout
 
 \begin_layout Description
+SEED=val|random Sets the seed value of the random number generator.
+ 
+\series bold
+val 
+\series default
+may be any integer number greater than 0.
+ As an alternative 
+\series bold
+random
+\series default
+ will set the seed value to the time in seconds since 1.1.1970.
+\end_layout
+
+\begin_layout Description
+SEEDINFO will print the seed value when it has been set to a new integer
+ number.
+\end_layout
+
+\begin_layout Description
 TEMP=x Resets the operating temperature of the circuit.
  The default value is 27 
 \begin_inset Formula $°C$
