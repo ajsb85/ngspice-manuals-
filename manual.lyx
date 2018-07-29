@@ -94716,6 +94716,71 @@ Defines the scale vector for the current plot.
 \end_layout
 
 \begin_layout Subsection
+Setseed: Set the seed value for the random number generator
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+setseed [number]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+When this command is given, the seed value for the random number generator
+ is set to number.
+ Number has to be an integer greater than 0.
+ The random numbers retrieved after this command are a sequence of pseudo
+ random numbers with a huge runtime.
+ Setting the seed value will provide a reproducible sequence of random numbers.
+ Se also the options SEED and SEEDINFO in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:General-Options"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
 Settype: Set the type of a vector
 \end_layout
 
