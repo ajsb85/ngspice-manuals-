@@ -100048,6 +100048,21 @@ history
 \begin_layout Description
 
 \family typewriter
+inputdir
+\family default
+ The directory path of the last input file.
+ It may be used to direct outputs into a directory relative to the input
+ (even the into the same directory) by e.g.
+ the command 
+\family typewriter
+write $inputdir/outfile.raw vec1 vec2
+\family default
+.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 interactive 
 \family default
 If
