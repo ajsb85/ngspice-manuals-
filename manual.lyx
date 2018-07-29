@@ -94764,12 +94764,22 @@ setseed [number]
 
 \begin_layout Standard
 When this command is given, the seed value for the random number generator
- is set to number.
- Number has to be an integer greater than 0.
+ is set to 
+\family typewriter
+number
+\family default
+.
+ 
+\family typewriter
+Number
+\family default
+ has to be an integer greater than 0.
  The random numbers retrieved after this command are a sequence of pseudo
- random numbers with a huge runtime.
- Setting the seed value will provide a reproducible sequence of random numbers.
- Se also the options SEED and SEEDINFO in chapt.
+ random numbers with a huge period.
+ Setting the seed value will provide a reproducible sequence of random numbers,
+ i.e.
+ the same seed results in the same sequence.
+ See also the options SEED and SEEDINFO in chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -94777,7 +94787,15 @@ reference "subsec:General-Options"
 
 \end_inset
 
-.
+and chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Statistical-circuit-analysis"
+
+\end_inset
+
+ on statistical circuit analysis..
 \end_layout
 
 \begin_layout Subsection
