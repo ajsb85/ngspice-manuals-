@@ -72756,7 +72756,7 @@ If you want a random, but reproducible sequence, you may select a seed value
 \begin_layout Standard
 
 \family typewriter
-set rndseed=nn
+setseed nn
 \end_layout
 
 \begin_layout Standard
@@ -94716,6 +94716,12 @@ Defines the scale vector for the current plot.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Setseed:-Set-the"
+
+\end_inset
+
 Setseed: Set the seed value for the random number generator
 \end_layout
 
@@ -113044,24 +113050,74 @@ To obtain circuits operating reliably under varying parameters, it might
  be necessary to simulate them taking certain parameter spreads into account.
  ngspice offers several methods supporting this task.
  A powerful random number generator is working in the background.
- Its seed value is derived from the process id upon start-up of ngspice.
- If you need reproducible random numbers, you may start ngspice setting
- the command 
+ It is not providing true random numbers, but a long sequence of pseudo
+ random numbers.
+ This sequence depends on a seed value.
+ The same seed valuue will deliver the same sequence of random numbers.
+ 
+\end_layout
+
+\begin_layout Standard
+ngspice offers several methods to set this seed value.
+ If no input is given, then ngspice sets the seed (stored in variable 
 \family typewriter
-\series bold
-set rndseed=<int value>
+rndseed
 \family default
-\series default
- into 
-\family sans
-spinit
+) to 1 upon start up.
+ With the option SEED you may either set a value to 
+\family typewriter
+rndseed
 \family default
- or 
+ upon start up of ngspice (
+\family typewriter
+option SEED=nn
+\family default
+, 
+\family typewriter
+nn
+\family default
+ is an integer greater than 0), or obtain a 
+\begin_inset Quotes eld
+\end_inset
+
+random
+\begin_inset Quotes erd
+\end_inset
+
+ number as seed, that is the number of seconds since 01.01.1970 (
+\family typewriter
+option SEED=random
+\family default
+).
+ This command is best set in 
 \family sans
 .spiceinit
 \family default
-.
- The following three chapters offer a short introduction to the statistical
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+).
+ With the command 
+\family typewriter
+setseed
+\family default
+ (see chapt.
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Setseed:-Set-the"
+
+\end_inset
+
+) you may choose any other seed value (integer greater than 0).
+ 
+\end_layout
+
+\begin_layout Standard
+The following three chapters offer a short introduction to the statistical
  methods available in ngspice.
  The diversity of approaches stems from historical reasons, and from some
  efforts to make ngspice compatible to other simulators.
