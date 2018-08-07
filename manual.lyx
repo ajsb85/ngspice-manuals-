@@ -71904,11 +71904,15 @@ pts_per_summary
 \family typewriter
 .noise
 \family default
- control line produces two plots:
+ control line produces two plots, which can selected by 
+\family typewriter
+setplot
+\family default
+ command:
 \end_layout
 
-\begin_layout Enumerate
-one for the Noise Spectral Density (in 
+\begin_layout Itemize
+one for the Voltage or Current Noise Spectral Density (in 
 \begin_inset Formula $\nicefrac{V}{\sqrt{Hz}}$
 \end_inset
 
@@ -71916,11 +71920,44 @@ one for the Noise Spectral Density (in
 \begin_inset Formula $\nicefrac{A}{\sqrt{Hz}}$
 \end_inset
 
- ) curves and 
+ respective the input is a voltage or current source) curves (e.g.
+ after 
+\family typewriter
+setplot noise1
+\family default
+).
+ There are two vectors over frequency:
 \end_layout
 
-\begin_layout Enumerate
-one for the total Integrated Noise (in 
+\begin_deeper
+\begin_layout Itemize
+
+\family typewriter
+\series bold
+onoise_spectrum
+\family default
+\series default
+: This is the output noise voltage or current divided by 
+\begin_inset Formula $\sqrt{Hz}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Itemize
+
+\family typewriter
+\series bold
+inoise_spectrum
+\family default
+\series default
+: This the equivalent input noise = output noise divided by the gain of
+ the circuit.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+one for the Total Integrated Noise (in 
 \begin_inset Formula $V$
 \end_inset
 
@@ -71928,8 +71965,74 @@ one for the total Integrated Noise (in
 \begin_inset Formula $A$
 \end_inset
 
-) over the specified frequency range.
+) over the specified frequency range (e.g.
+ after 
+\family typewriter
+setplot noise
+\family default
+2).
+ There are two vectors which are in reality scalars:
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+
+\family typewriter
+\series bold
+onoise_total
+\family default
+\series default
+: This is the output noise voltage over the specified frequency range
+\end_layout
+
+\begin_layout Itemize
+
+\family typewriter
+\series bold
+inoise_total
+\family default
+\series default
+: This the equivalent input noise over the specified frequency range = output
+ noise divided by the gain of the circuit.
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+The units of all result vectors can be changed by using control variable
  
+\family typewriter
+\series bold
+sqrnoise:
+\end_layout
+
+\begin_layout Itemize
+
+\family typewriter
+\series bold
+set sqrnoise:
+\family default
+\series default
+ will deliver results in squared form, means the unit is 
+\begin_inset Formula $\nicefrac{V^{2}}{Hz}$
+\end_inset
+
+ or 
+\begin_inset Formula $\nicefrac{A^{2}}{Hz}$
+\end_inset
+
+ .
+ This value refers more to the convinient Power Spectral Density.
+\end_layout
+
+\begin_layout Standard
+Default setting of ngspice is 
+\family typewriter
+\series bold
+unset sqrnoise,
+\family default
+\series default
+ which delivers Voltage or Current Noise Spectral Density.
+ This is more practical from designers point of view.
 \end_layout
 
 \begin_layout Subsection
