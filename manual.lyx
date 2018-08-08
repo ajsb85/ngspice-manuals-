@@ -94586,6 +94586,11 @@ set
 word
 \family default
 .
+ An exceptions to this rule is the variable 
+\family typewriter
+sourcepath
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -94704,7 +94709,27 @@ status open
 
 \begin_layout Plain Layout
 
+setplot
+\end_layout
+
+\begin_layout Plain Layout
+
 setplot [plotname]
+\end_layout
+
+\begin_layout Plain Layout
+
+setplot previous
+\end_layout
+
+\begin_layout Plain Layout
+
+setplot next
+\end_layout
+
+\begin_layout Plain Layout
+
+setplot new
 \end_layout
 
 \end_inset
@@ -94719,7 +94744,7 @@ setplot [plotname]
 
 \begin_layout Standard
 Set the current plot to the plot with the given name, or if no name is given,
- prompt the user with a menu.
+ prompt the user with a list of all plots generated so far.
  (Note that the plots are named as they are loaded, with names like 
 \family typewriter
 tran1
@@ -94756,7 +94781,28 @@ plot
  refers to a group of vectors that are the result of one ngspice run.
  When more than one file is loaded in, or more than one plot is present
  in one file, ngspice keeps them separate and only shows you the vectors
- in the current plot.
+ in the current plot with the 
+\family sans
+display
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Display:-List-known"
+
+\end_inset
+
+) command.
+ 
+\family sans
+setplot previous
+\family default
+ will show the previous plot in the plot list, if available, 
+\family sans
+setplot next
+\family default
+ the next plot.
+ If not avaialble, a warning is issued and the current plot stays active.
 \end_layout
 
 \begin_layout Subsection
