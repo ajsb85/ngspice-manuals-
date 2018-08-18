@@ -86013,6 +86013,12 @@ BUGADDR
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Cd:-Change-directory"
+
+\end_inset
+
 Cd: Change directory
 \end_layout
 
@@ -86061,7 +86067,7 @@ cd [directory]
 
 \begin_layout Standard
 Change the current working directory to directory, or to the user's home
- directory if none is given.
+ directory (Linux: HOME, MS Windows: USERPROFILE), if none is given.
 \end_layout
 
 \begin_layout Subsection
@@ -88740,6 +88746,57 @@ plot
  by the first call to fourier and evaluating the first expression in this
  call, against the vector of the frequency values.
  
+\end_layout
+
+\begin_layout Subsection
+Getcwd: Print the current working directory
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+getcwd
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Print the current working directory.
 \end_layout
 
 \begin_layout Subsection
@@ -149224,6 +149281,92 @@ $ make
 
 \family typewriter
 $ sudo make install
+\end_layout
+
+\begin_layout Subsection
+Relative paths for spinit and code models
+\end_layout
+
+\begin_layout Standard
+The 
+\family sans
+./configure
+\family default
+ option
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./configure --enable-relpath 
+\end_layout
+
+\begin_layout Standard
+deserves some extra mentioning:
+\end_layout
+
+\begin_layout Standard
+It sets relative search paths for the file 
+\family sans
+spinit
+\family default
+ and the XSPICE code models 
+\family sans
+*.cm
+\family default
+.
+ spinit will be look up in 
+\family typewriter
+../share/ngspice/scripts
+\family default
+.
+ The search path for the code models (as set by the parameter to the 
+\family typewriter
+codemodel
+\family default
+ command in 
+\family sans
+spinit
+\family default
+) is set to 
+\family typewriter
+../lib/ngspice
+\family default
+.
+ The binary is found in
+\family typewriter
+ ../bin
+\family default
+.
+ All these paths are relative to the current directory.
+ Under MS Windows, this is the directory of ngspice.exe as per default, but
+ may be set to any other diretory with the cd (chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Cd:-Change-directory"
+
+\end_inset
+
+) command.
+\end_layout
+
+\begin_layout Standard
+The install path for the ngspice executable is deterrmined by the 
+\family typewriter
+–-prefix
+\family default
+ flag of 
+\family typewriter
+./configure
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+The current diretory for the ngspice shared library is determined by the
+ calling program.
 \end_layout
 
 \begin_layout Subsection
