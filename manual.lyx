@@ -149586,11 +149586,14 @@ The following options are seldom used today, not tested, some may even no
 --enable-experimental
 \family default
 \series default
- This enables some experimental code.
- Specifically it enables: * support for altering options in interactive
- mode by adding the interactive keyword 'options'.
- * The ability to save and load snapshots: adds interactive keywords 'savesnap'
- and 'loadsnap'.
+ This may be used to enable some experimental code.
+ The code has to be encapsuated into 
+\family typewriter
+#ifdef EXPERIMENTAL_CODE ...
+ #endif
+\family default
+ constructs.
+ Currently there is no such code available.
 \end_layout
 
 \begin_layout Standard
