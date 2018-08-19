@@ -93842,6 +93842,22 @@ Print resource usage statistics.
 \end_layout
 
 \begin_layout Description
+time Total Analysis Time
+\end_layout
+
+\begin_layout Description
+cputime The amount of time elapsed since the last
+\family typewriter
+ rusage cputime
+\family default
+ call.
+\end_layout
+
+\begin_layout Description
+totalcputime Total elapsed time used so far.
+\end_layout
+
+\begin_layout Description
 decklineno Number of lines in deck
 \end_layout
 
@@ -93854,19 +93870,11 @@ netparsetime Netlist parsing time
 \end_layout
 
 \begin_layout Description
-elapsed The amount of time elapsed since the last rusage elapsed call.
-\end_layout
-
-\begin_layout Description
 faults Number of page faults and context switches (BSD only).
 \end_layout
 
 \begin_layout Description
-space Data space used.
-\end_layout
-
-\begin_layout Description
-time CPU time used so far.
+space Data space used (output is depending on the operating system).
 \end_layout
 
 \begin_layout Description
@@ -93878,11 +93886,7 @@ tnom Temperature at which device parameters were measured.
 \end_layout
 
 \begin_layout Description
-equations Circuit Equations
-\end_layout
-
-\begin_layout Description
-time Total Analysis Time
+equations Number of circuit equations
 \end_layout
 
 \begin_layout Description
@@ -93926,7 +93930,7 @@ traniter Transient iterations
 \end_layout
 
 \begin_layout Description
-trancuriters Transient iterations for the last time point*
+trancuriters Transient iterations for the last time point
 \end_layout
 
 \begin_layout Description
@@ -93941,8 +93945,13 @@ transolvetime Transient matrix solve time
 everything All of the above.
 \end_layout
 
+\begin_layout Description
+all All of the above.
+\end_layout
+
 \begin_layout Standard
-* listed incorrectly as `Transient iterations per point'.
+If rusage is given without any parameter, a sequence of outputs is printed
+ using the following rusage parameters: time, totalcputime, space.
 \end_layout
 
 \begin_layout Subsection
