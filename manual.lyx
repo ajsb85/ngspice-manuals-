@@ -85683,6 +85683,12 @@ altermod
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Alterparam*:-Change-value"
+
+\end_inset
+
 Alterparam*: Change value of a global parameter 
 \end_layout
 
@@ -85719,13 +85725,18 @@ status open
 alterparam paramname=pvalue
 \end_layout
 
+\begin_layout Plain Layout
+
+alterparam subname paramname=pvalue
+\end_layout
+
 \end_inset
 
 
 \end_layout
 
 \begin_layout Plain Layout
-Example:
+Example (global, top level parameter):
 \end_layout
 
 \begin_layout LyX-Code
@@ -85750,7 +85761,56 @@ alterparam npar = 7 $ change npar from 5 to 7
 
 \begin_layout Plain Layout
 
-mc_source
+reset
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example (parameter in a subcircuit):
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.subckt sname
+\end_layout
+
+\begin_layout Plain Layout
+
+.param subpar = 13
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+alterparam sname subpar = 11 $ change subpar from 13 to 11
+\end_layout
+
+\begin_layout Plain Layout
+
+reset
 \end_layout
 
 \end_inset
@@ -85768,7 +85828,8 @@ mc_source
 \series bold
 Alterparam
 \series default
- operates on global parameters defined by the 
+ operates on global parameters or on parameters in a subcircuit defined
+ by the 
 \family typewriter
 .param ...
 
@@ -85776,12 +85837,12 @@ Alterparam
  statement.
  A subsequent call to 
 \family typewriter
-mc_source
+reset
 \family default
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:Mc_source*:-Reload-the"
+reference "subsec:Reset*:-Reset-an"
 
 \end_inset
 
@@ -93369,6 +93430,11 @@ set
 alter
 \family default
  commands.
+ These two need to be repated after the 
+\family typewriter
+reset
+\family default
+ command.
 \end_layout
 
 \begin_layout Standard
@@ -93385,6 +93451,25 @@ run
 tran
 \family default
  ...) command.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+Reset
+\family default
+ is required after an 
+\family typewriter
+alterparam
+\family default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Alterparam*:-Change-value"
+
+\end_inset
+
+) for making the parameter change effective.
 \end_layout
 
 \begin_layout Subsection
