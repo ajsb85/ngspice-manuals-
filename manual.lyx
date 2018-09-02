@@ -60137,8 +60137,6 @@ verbose
 \family default
  computations.
  The x horizontal and y vertical address values have to increase monotonically.
- The usage example consists of two input voltages referenced to ground and
- a current source output with two floating nodes.
 \end_layout
 
 \begin_layout LyX-Code
@@ -60225,8 +60223,11 @@ Table Example:
 1 4 7 10 13 16 19 22
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Description
 
+\family roman
+Description: The usage example consists of two input voltages referenced
+ to ground and a current source output with two floating nodes.
 \end_layout
 
 \begin_layout LyX-Code
@@ -60523,13 +60524,7 @@ verbose
  calculation.
  The x horizontal, y vertical, and z table address values have to increase
  monotonically.
- The usage example simulates a NMOS transistor with independent drain, gate
- and bulk nodes, referenced to source.
- Parameter 
-\emph on
-gain
-\emph default
- may be used to emulate transistor width, with respect to the table transistor.
+ 
 \end_layout
 
 \begin_layout LyX-Code
@@ -60653,8 +60648,18 @@ Table Example:
 ...
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Description
+\noindent
+\align left
 
+\family roman
+Description: The usage example simulates a NMOS transistor with independent
+ drain, gate and bulk nodes, referenced to source.
+ Parameter 
+\emph on
+gain
+\emph default
+ may be used to emulate transistor width, with respect to the table transistor.
 \end_layout
 
 \begin_layout LyX-Code
