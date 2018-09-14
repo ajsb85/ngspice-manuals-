@@ -149761,6 +149761,32 @@ not
  Beginning with ngspice-28, only ngspice executable is made.
  If you need old apps like ngnutmeg, ngmakeidx, ngmultidec, ngproc2mod,
  ngsconvert, use this ./configure flag.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-fftw3=no
+\family default
+\series default
+ Do not check for and use the fftw fast fourier transform library (
+\begin_inset CommandInset href
+LatexCommand href
+name "www.fftw.org"
+target "www.fftw.org"
+
+\end_inset
+
+).
+ Use an internal fft algorithm instead.
+ Default is 
+\family typewriter
+\series bold
+yes
+\family default
+\series default
+.
  
 \end_layout
 
