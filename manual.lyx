@@ -3785,6 +3785,11 @@ gnd
 \family default
 \series default
 '.
+ If this is not feasible, you may switch the conversion off by setting
+\family typewriter
+ set no_auto_gnd
+\family default
+ in one of the configuration files spinit or .spiceinit.
  
 \emph on
 Each circuit has to have a ground node (gnd or 0)!
@@ -100644,6 +100649,22 @@ reference "sec:Compatibility"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+no_auto_gnd
+\family default
+ Setting this boolean variable by 
+\family typewriter
+set no_auto_gnd
+\family default
+ in spinit or .spiceinit, ngspice will refrain from replacing all nodes named
+ gnd by node 0.
+ In using this setting, you will have to take care of proper zeroing appropriate
+ ground nodes.
+ If you failes to do so, ngspice may crash, or deliver wrong results.
 \end_layout
 
 \begin_layout Description
