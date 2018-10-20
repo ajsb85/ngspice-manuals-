@@ -150669,16 +150669,38 @@ CIDER and XSPICE are included, as well as the code models for XSPICE (
 
 \begin_layout Standard
 After compilation the executable, code models and initialization files are
- available in directory C: as C:
+ available in directory 
+\family sans
+C:
 \backslash
-Spice, C:
+
+\family default
+ as 
+\family sans
+C:
 \backslash
-Spice64, C:
+Spice
+\family default
+, 
+\family sans
+C:
 \backslash
-Spice64, or C:
+Spice64
+\family default
+, 
+\family sans
+C:
 \backslash
-Spice64d, depending on 32 versdus 64 bit and release versus debug.
- A typical installation tree is shown below.
+Spice64
+\family default
+, or 
+\family sans
+C:
+\backslash
+Spice64d
+\family default
+, depending on 32 or 64 bit and release or debug.
+ A typical installation tree (32 bit, release) is shown below.
  A true Windows installer is however not yet available.
  The 'home' directory for Windows OS (
 \family sans
@@ -150739,8 +150761,12 @@ Spice64d
 
 \begin_layout Itemize
 Select another storage place (e.g.
- D:
+ 
+\family sans
+D:
 \backslash
+
+\family default
 ) to install the ngspice tree.
  To allow this, edit files 
 \family sans
