@@ -150673,7 +150673,12 @@ After compilation the executable, code models and initialization files are
 \backslash
 Spice, C:
 \backslash
-Spice64 etc., as described in the installation tree below.
+Spice64, C:
+\backslash
+Spice64, or C:
+\backslash
+Spice64d, depending on 32 versdus 64 bit and release versus debug.
+ A typical installation tree is shown below.
  A true Windows installer is however not yet available.
  The 'home' directory for Windows OS (
 \family sans
@@ -150688,6 +150693,76 @@ vngspice.sln
 vngspice.vcxproj
 \family default
  (project contents) allows to compile and link ngspice with MS Visual Studio.
+\end_layout
+
+\begin_layout Standard
+On Windows 10 with its strict security model some complications will arise.
+ A normal user is not allowed to create directories in C:
+\backslash
+.
+ You will need admin access rights.
+ So how to cope with this situation? Three different methods are listed
+ below:
+\end_layout
+
+\begin_layout Itemize
+Open and run Visual Studio as admin.
+\end_layout
+
+\begin_layout Itemize
+Create the directories 
+\family sans
+C:
+\backslash
+Spice
+\family default
+, 
+\family sans
+C:
+\backslash
+Spice64
+\family default
+, 
+\family sans
+C:
+\backslash
+Spice64
+\family default
+, or 
+\family sans
+C:
+\backslash
+Spice64d
+\family default
+ as admin and give them full access rights for the ordinary user.
+\end_layout
+
+\begin_layout Itemize
+Select another storage place (e.g.
+ D:
+\backslash
+) to install the ngspice tree.
+ To allow this, edit files 
+\family sans
+make-install-vngspice.bat
+\family default
+ (for 32 and 64 bit release) or 
+\family sans
+make-install-vngspiced.bat
+\family default
+ (for 32 or 64 bit debug), found in 
+\family sans
+ngspice
+\backslash
+visualc
+\family default
+, and change lines 10 (
+\family typewriter
+set dst=c:
+\backslash
+Spice
+\family default
+) and 40 to the new destination.
 \end_layout
 
 \begin_layout Standard
@@ -150809,11 +150884,30 @@ Go to directory
 \end_layout
 
 \begin_layout Standard
-Start MS Visual Studio by double click on 
+Start MS Visual Studio as admin if you need to create 
 \family sans
-vngspice.sln.
-
+C:
+\backslash
+Spice
 \family default
+ etc and open the input file 
+\family sans
+vngspice.sln
+\family default
+.
+ Or start MS Visual Studio by double click on 
+\family sans
+vngspice.sln
+\family default
+ if 
+\family sans
+C:
+\backslash
+Spice
+\family default
+ etc.
+ already exist or your have selected any other accessible stroage location
+ (see comment from above).
  After MS Visual Studio opens, select the debug or release version (with
  or without OpenMP support) by checking 
 \family sans
