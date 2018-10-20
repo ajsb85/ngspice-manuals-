@@ -60695,6 +60695,387 @@ amos1 %vd(d s) %vd(g s) %vd(b s) %id(d s) mostable1
 + verbose=1 file="table-3D-bsim4n.txt")
 \end_layout
 
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Simple-Diode-Model"
+
+\end_inset
+
+Simple Diode Model
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:    cm_sidiode
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:   sidiode
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "simple diode"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:          ds
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "diode port"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:          inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:       gd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:      [gd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     ron                      roff
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "resistance on-state"    "resistance off-state"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                     real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1                        1
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+If roff is not given, ron is the default
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1e-6  - ]               [1e-12 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                       no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -                        -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no                       no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     vfwd                     vrev
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "forward voltage"        "reverse breakdown voltage"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:     	 real                     real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.
+                       1e30
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [0.
+ -]                   [0.
+ -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                       no
+\end_layout
+
+\begin_layout LyX-Code
+Vector Bounds:       -                        -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                      yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     ilimit                   revilimit
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "limit of on-current"    "limit of breakdown current"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                     real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1e30                     1e30
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1e-15 -]                [1e-15 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                       no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -                        -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                      yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     epsilon                  revepsilon
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "width quadrat.
+ reg.
+ 1"  "width quadratic region 2"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:     	 real                     real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.
+                       0.
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [0.
+ -]                   [0.
+ -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                       no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -                        -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                      yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     rrev
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "resistance in breakdown"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.
+\end_layout
+
+\begin_layout LyX-Code
+Limits:              -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+STATIC_VAR_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Static_Var_Name:    locdata
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          pointer
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "table with constants" 
+\end_layout
+
+\begin_layout Standard
+This is a model for a simple diode.
+ Three regions are modelled as linear I(V) curves: Reverse (breakdown) current
+ with 
+\family sans
+Rrev
+\family default
+ starting at 
+\family sans
+Vrev
+\family default
+ into the negative direction, Off current with 
+\family sans
+Roff
+\family default
+ between 
+\family sans
+Vrev
+\family default
+ and 
+\family sans
+Vfwd
+\family default
+ and an On region with 
+\family sans
+Ron
+\family default
+, staring at 
+\family sans
+Vfwd
+\family default
+.
+ The interface between the regions is described by a quadratic function,
+ the width of the interface region is determined by 
+\family sans
+Revepsilon
+\family default
+ and 
+\family sans
+Epsilon
+\family default
+.
+ Current limits in the reverse breakdown (
+\family sans
+Revilimit
+\family default
+) and in the forward (on) state (
+\family sans
+Ilimit
+\family default
+) may be set.
+ The interface is a tanh function.
+ Thus the first derivative of the I(V) curve is continuous.
+ All parameter values are entered as positive numbers.
+ A diode capacitance is not modelled.
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+a1 a k ds1
+\end_layout
+
+\begin_layout LyX-Code
+.model ds1 sidiode(Roff=1000 Ron=0.7 Rrev=0.2 Vfwd=1
+\end_layout
+
+\begin_layout LyX-Code
++ Vrev=10 Revepsilon=0.2 Epsilon=0.2 Ilimit=7 Revilimit=7)
+\end_layout
+
 \begin_layout LyX-Code
 
 \end_layout
@@ -81963,9 +82344,49 @@ lta
 \begin_layout Standard
 Currently we offer only a subset of the documented or undocumented functions
  (uplim, dnlim, uplim_tanh, dnlim_tanh).
- More user input is definitely required here! This compatibility mode also
- adds a simple diode to the list of code models (chapt.
- ).
+ More user input is definitely required here! 
+\end_layout
+
+\begin_layout Standard
+This compatibility mode also adds a simple diode using the sidiode code
+ model (chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Simple-Diode-Model"
+
+\end_inset
+
+).
+ The diode model
+\end_layout
+
+\begin_layout LyX-Code
+d1 a k ds1
+\end_layout
+
+\begin_layout LyX-Code
+.model ds1 d(Roff=1000 Ron=0.7 Rrev=0.2 Vfwd=1
+\end_layout
+
+\begin_layout LyX-Code
++ Vrev=10 Revepsilon=0.2 Epsilon=0.2 Ilimit=7 Revilimit=15)
+\end_layout
+
+\begin_layout Standard
+is translated automatically to the equivalent code model diode
+\end_layout
+
+\begin_layout LyX-Code
+ad1 a k ads1
+\end_layout
+
+\begin_layout LyX-Code
+.model ads1 sidiode(Roff=1000 Ron=0.7 Rrev=0.2 Vfwd=1
+\end_layout
+
+\begin_layout LyX-Code
++ Vrev=10 Revepsilon=0.2 Epsilon=0.2 Ilimit=7 Revilimit=15)
 \end_layout
 
 \begin_layout Subsection
