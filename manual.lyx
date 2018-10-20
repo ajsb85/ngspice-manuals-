@@ -81675,15 +81675,27 @@ ngbehavior
 \family typewriter
 'ps'
 \family default
- with the command 
+ or 
+\family typewriter
+'psa'
+\family default
+ with the commands
 \end_layout
 
 \begin_layout LyX-Code
 
 \family typewriter
 set ngbehavior=ps
-\family default
- 
+\end_layout
+
+\begin_layout Standard
+or
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+set ngbehavior=psa
 \end_layout
 
 \begin_layout Standard
@@ -81696,9 +81708,46 @@ spinit
 .spiceinit, ngspice 
 \family default
 will translate all files that have been read into ngspice netlist by the
- .include command from PSPICE syntax to ngspice.
+ .include command (
+\family sans
+ps
+\family default
+) or the complete netlist (
+\family sans
+psa
+\family default
+) from PSPICE syntax to ngspice.
  This feature allows reading of PSPICE (or TINA) compatible device libraries
- that are often supplied by the semiconductor device manufacturers.
+ (
+\family sans
+ps
+\family default
+) that are often supplied by the semiconductor device manufacturers.
+ Or you may choose to use complete PSPICE simulation decks (
+\family sans
+psa
+\family default
+).
+ Some ngspice input files may fail, however.
+ For example 
+\family sans
+ngspice
+\backslash
+examples
+\backslash
+memristor
+\backslash
+memristor.sp
+\family default
+ will not do, because it uses the parameter 
+\family sans
+vt
+\family default
+, and 
+\family sans
+vt
+\family default
+ is a reserved word in PSPICE.
 \end_layout
 
 \begin_layout Standard
@@ -81820,7 +81869,7 @@ q2 1 2 3 4 bjtmod area=1.45
 \end_layout
 
 \begin_layout Standard
-In ps mode ngspice will treat all .lib entries like .include.
+In ps or psa mode ngspice will treat all .lib entries like .include.
  There is no hierarchically library handling.
  So for reading HSPICE compatible libraries, you definitely have to unset
  the ps mode, e.g.
@@ -81835,6 +81884,176 @@ set ngbehavior=ps
 
 \family typewriter
 unset ngbehavior=ps
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Compatibility-mode-1-1"
+
+\end_inset
+
+LTSPICE Compatibility mode
+\end_layout
+
+\begin_layout Standard
+If the variable (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) 
+\family typewriter
+ngbehavior
+\family default
+ is set to 
+\family typewriter
+'lt'
+\family default
+ or
+\family typewriter
+ 'lta'
+\family default
+ with the commands
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+set ngbehavior=lt
+\family default
+ 
+\end_layout
+
+\begin_layout Standard
+or
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+set ngbehavior=lta
+\end_layout
+
+\begin_layout Standard
+in 
+\family sans
+spinit
+\family default
+ or 
+\family sans
+.spiceinit, ngspice 
+\family default
+will translate all files that have been read into ngspice netlist by the
+ .include command (
+\family sans
+lt
+\family default
+) or the complete netlist (
+\family sans
+lta
+\family default
+) from LTSPICE syntax to ngspice.
+ This feature allows reading of LTSPICE compatible device libraries or complete
+ netlists.
+\end_layout
+
+\begin_layout Standard
+Currently we offer only a subset of the documented or undocumented functions
+ (uplim, dnlim, uplim_tanh, dnlim_tanh).
+ More user input is definitely required here! This compatibility mode also
+ adds a simple diode to the list of code models (chapt.
+ ).
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Compatibility-mode-1-1-1"
+
+\end_inset
+
+LTSPICE/PSPICE Compatibility mode
+\end_layout
+
+\begin_layout Standard
+If the variable (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) 
+\family typewriter
+ngbehavior
+\family default
+ is set to 
+\family typewriter
+'ltps'
+\family default
+ or
+\family typewriter
+ 'ltpsa'
+\family default
+ with the commands
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+set ngbehavior=ltps
+\family default
+ 
+\end_layout
+
+\begin_layout Standard
+or
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+set ngbehavior=ltpsa
+\end_layout
+
+\begin_layout Standard
+in 
+\family sans
+spinit
+\family default
+ or 
+\family sans
+.spiceinit, ngspice 
+\family default
+will translate all files that have been read into ngspice netlist by the
+ .include command (
+\family sans
+ltps
+\family default
+) or the complete netlist (
+\family sans
+ltpsa
+\family default
+) 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode-1-1"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode-1"
+
+\end_inset
+
+ from LTSPICE and PSPICE syntax to ngspice.
+ This feature allows reading of LTSPICE and PSPICE compatible device libraries
+ or complete netlists.
 \end_layout
 
 \begin_layout Section
