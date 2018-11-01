@@ -99791,88 +99791,6 @@ status open
 
 \end_layout
 
-\begin_layout Subsection
-Xgraph: use the xgraph(1) program for plotting.
-\end_layout
-
-\begin_layout Standard
-\begin_inset Box Frameless
-position "t"
-hor_pos "c"
-has_inner_box 1
-inner_pos "t"
-use_parbox 0
-use_makebox 0
-width "100col%"
-special "none"
-height "1in"
-height_special "totalheight"
-thickness "0.4pt"
-separation "3pt"
-shadowsize "4pt"
-framecolor "black"
-backgroundcolor "none"
-status open
-
-\begin_layout Plain Layout
-General Form:
-\end_layout
-
-\begin_layout LyX-Code
-\begin_inset listings
-inline false
-status open
-
-\begin_layout Plain Layout
-
-xgraph file [exprs] [plot options]
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-The ngspice/ngnutmeg 
-\family typewriter
-xgraph
-\family default
- command plots data like the 
-\family typewriter
-plot
-\family default
- command but via 
-\family sans
-xgraph
-\family default
-, a popular X11 plotting program.
- If file is either 
-\family typewriter
-\series bold
-temp
-\family default
-\series default
- or 
-\family typewriter
-\series bold
-tmp
-\family default
-\series default
- a temporary file is used to hold the data while being plotted.
- For available plot options, see the 
-\family sans
-plot
-\family default
- command.
- All options except for polar or smith plots are supported.
-\end_layout
-
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -150625,18 +150543,6 @@ target "http://gss-tcad.sourceforge.net"
 \family default
 \series default
  Use spice2 sensitivity analysis
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-xgraph
-\family default
-\series default
- Compile the Xgraph plotting program.
- Xgraph is a plotting package for X11 and was once very popular.
- 
 \end_layout
 
 \begin_layout Subsubsection
