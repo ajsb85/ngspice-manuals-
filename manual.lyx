@@ -52024,7 +52024,7 @@ reference "sec:XSPICE-Digital-Models"
 
 \end_inset
 
- (digital) .
+ (digital).
  The steps required in order to specify parameters for user-defined models
  are described in Chapter 
 \begin_inset CommandInset ref
@@ -52058,6 +52058,10 @@ a1 1 2 amp
 \end_inset
 
 
+\begin_inset Newline newline
+\end_inset
+
+
 \end_layout
 
 \begin_layout LyX-Code
@@ -52074,6 +52078,10 @@ a2 %i[1 2] 3 sum1
 \end_inset
 
 
+\begin_inset Newline newline
+\end_inset
+
+
 \end_layout
 
 \begin_layout LyX-Code
@@ -52082,6 +52090,10 @@ a21 %i[1 %vd(2 5) 7 10] 3 sum2
 
 \begin_layout LyX-Code
 .model sum2 summer(out_gain=10.0)
+\begin_inset Newline newline
+\end_inset
+
+
 \begin_inset Newline newline
 \end_inset
 
@@ -52097,7 +52109,7 @@ a5 1 2 limit5
 \end_layout
 
 \begin_layout LyX-Code
-+ out_lower.limit=-5.0 out_upper_limit=5.0 limit_domain=0.10 
++ out_lower_limit=-5.0 out_upper_limit=5.0 limit_range=0.10 
 \end_layout
 
 \begin_layout LyX-Code
@@ -52106,10 +52118,14 @@ a5 1 2 limit5
 \end_inset
 
 
+\begin_inset Newline newline
+\end_inset
+
+
 \end_layout
 
 \begin_layout LyX-Code
-a7 2 %id(4 7) xfer.cntl1 
+a7 2 %id(4 7) xfer_cntl1 
 \end_layout
 
 \begin_layout LyX-Code
@@ -52122,6 +52138,10 @@ a7 2 %id(4 7) xfer.cntl1
 
 \begin_layout LyX-Code
 + input_domain=0.05 fraction=TRUE)
+\begin_inset Newline newline
+\end_inset
+
+
 \begin_inset Newline newline
 \end_inset
 
