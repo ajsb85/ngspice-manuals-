@@ -52049,7 +52049,7 @@ The following is a list of instance card and associated
 \end_layout
 
 \begin_layout LyX-Code
-a1 1 2 amp 
+a1 1 2 amp
 \end_layout
 
 \begin_layout LyX-Code
@@ -52061,15 +52061,11 @@ a1 1 2 amp
 \begin_inset Newline newline
 \end_inset
 
-
+a2 %i[1 2] 3 sum1
 \end_layout
 
 \begin_layout LyX-Code
-a2 %i[1 2] 3 sum1 
-\end_layout
-
-\begin_layout LyX-Code
-.model sum1 summer(in_offset=[0.1 -0.2] in_gain=[2.0 1.0] 
+.model sum1 summer(in_offset=[0.1 -0.2] in_gain=[2.0 1.0]
 \end_layout
 
 \begin_layout LyX-Code
@@ -52085,7 +52081,7 @@ a2 %i[1 2] 3 sum1
 \end_layout
 
 \begin_layout LyX-Code
-a21 %i[1 %vd(2 5) 7 10] 3 sum2 
+a21 %i[1 %vd(2 5) 7 10] 3 sum2
 \end_layout
 
 \begin_layout LyX-Code
@@ -52097,19 +52093,15 @@ a21 %i[1 %vd(2 5) 7 10] 3 sum2
 \begin_inset Newline newline
 \end_inset
 
-
+a5 1 2 limit5
 \end_layout
 
 \begin_layout LyX-Code
-a5 1 2 limit5 
+.model limit5 limit(in_offset=0.1 gain=2.5
 \end_layout
 
 \begin_layout LyX-Code
-.model limit5 limit(in_offset=0.1 gain=2.5 
-\end_layout
-
-\begin_layout LyX-Code
-+ out_lower_limit=-5.0 out_upper_limit=5.0 limit_range=0.10 
++ out_lower_limit=-5.0 out_upper_limit=5.0 limit_range=0.10
 \end_layout
 
 \begin_layout LyX-Code
@@ -52121,11 +52113,7 @@ a5 1 2 limit5
 \begin_inset Newline newline
 \end_inset
 
-
-\end_layout
-
-\begin_layout LyX-Code
-a7 2 %id(4 7) xfer_cntl1 
+a7 2 %id(4 7) xfer_cntl1
 \end_layout
 
 \begin_layout LyX-Code
@@ -52133,7 +52121,7 @@ a7 2 %id(4 7) xfer_cntl1
 \end_layout
 
 \begin_layout LyX-Code
-+ y_array=[-0.2 -0.2 0.1 2.0 10.0] 
++ y_array=[-0.2 -0.2 0.1 2.0 10.0]
 \end_layout
 
 \begin_layout LyX-Code
@@ -52145,15 +52133,11 @@ a7 2 %id(4 7) xfer_cntl1
 \begin_inset Newline newline
 \end_inset
 
-
+a8 3 %gd(6 7) switch3
 \end_layout
 
 \begin_layout LyX-Code
-a8 3 %gd(6 7) switch3 
-\end_layout
-
-\begin_layout LyX-Code
-.model switch3 aswitch(cntl_off=0.0 cntl_on=5.0 r_off=1e6 
+.model switch3 aswitch(cntl_off=0.0 cntl_on=5.0 r_off=1e6
 \end_layout
 
 \begin_layout LyX-Code
