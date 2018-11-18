@@ -12043,12 +12043,12 @@ status open
 
 \begin_layout LyX-Code
 
-RXXXXXXX n+ n- R = 'expression' <tc1=value> <tc2=value>
+RXXXXXXX n+ n- R = 'expression' <tc1=value> <tc2=value> <noisy=0>
 \end_layout
 
 \begin_layout LyX-Code
 
-RXXXXXXX n+ n- 'expression' <tc1=value> <tc2=value>
+RXXXXXXX n+ n- 'expression' <tc1=value> <tc2=value> <noisy=0>
 \end_layout
 
 \end_inset
@@ -12073,6 +12073,16 @@ R1 rr 0 r = 'V(rr) < {Vt} ? {R0} : {2*R0}' tc1=2e-03 tc2=3.3e-06
 \begin_layout LyX-Code
 
 R2 r2 rr r = {5k + 50*TEMPER}
+\end_layout
+
+\begin_layout LyX-Code
+
+.param1 = 20
+\end_layout
+
+\begin_layout LyX-Code
+
+R3 no1 no2 r = '5k * param1' noisy=0
 \end_layout
 
 \end_inset
@@ -12131,6 +12141,13 @@ reference "subsec:Special-B-Source-Variables"
  An example file is given below.
  Noise may be evaluated as white noise, depending on resistance, temperature
  and tcs.
+ To avoid the (small) overhead needed to enable noise calculation, you may
+ add the flag 
+\family typewriter
+noisy=0
+\family default
+.
+ The behavioral resister then becomes noiseless.
 \end_layout
 
 \begin_layout Standard
