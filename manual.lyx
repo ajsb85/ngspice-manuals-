@@ -8898,7 +8898,7 @@ M1 1 2 3 4 N1 W=1 L=0.5
 \begin_layout Standard
 Nesting of 
 \family typewriter
-.IF-.ELSE(IF)
+.IF-.ELSE(IF)-.ENDIF
 \family default
  blocks is possible.
  Several 
@@ -8914,11 +8914,8 @@ Nesting of
  ngspice/tests/regression/misc/if-elseif.cir
 \family default
 ).
- However some restrictions apply to every 
-\family typewriter
-.IF-.ELSE(IF)
-\family default
- block, as the following netlist components are 
+ However some restrictions apply, as the following netlist components are
+ 
 \emph on
 not
 \emph default
