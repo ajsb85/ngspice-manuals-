@@ -12074,12 +12074,12 @@ R2 r2 rr r = {5k + 50*TEMPER}
 
 \begin_layout LyX-Code
 
-.param1 = 20
+.param rp1 = 20
 \end_layout
 
 \begin_layout LyX-Code
 
-R3 no1 no2 r = '5k * param1' noisy=0
+R3 no1 no2 r = '5k * rp1' noisy=1
 \end_layout
 
 \end_inset
@@ -12136,15 +12136,21 @@ reference "subsec:Special-B-Source-Variables"
 
 ).
  An example file is given below.
- Noise may be evaluated as white noise, depending on resistance, temperature
- and tcs.
- To avoid the (small) overhead needed to enable noise calculation, you may
- add the flag 
+ Small signal noise in the resistor (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.NOISE:-Noise-Analysis"
+
+\end_inset
+
+) may be evaluated as white noise, depending on resistance, temperature
+ and tc1, tc2.
+ To enable noise calculation, add the flag 
 \family typewriter
-noisy=0
+noisy=1
 \family default
-.
- The behavioral resister then becomes noiseless.
+ to the instance line.
+ As a default the behavioral resistor is noiseless.
 \end_layout
 
 \begin_layout Standard
