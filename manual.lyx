@@ -96616,7 +96616,7 @@ all
 \end_layout
 
 \begin_layout Standard
-Note: there must be spaces separating the `
+Note: there must be spaces around the `
 \family typewriter
 :
 \family default
@@ -96708,6 +96708,58 @@ m.xbuf22.m4b
 #p1
 \family default
 ).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Typical usage (e.g.
+ for BSIM4 model):
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+showmod #cmosn #cmosp : lkvth0 vth0
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Note: there must be spaces around the `
+\family typewriter
+:
+\family default
+' that divides the device list from the parameter list.
 \end_layout
 
 \begin_layout Subsection
