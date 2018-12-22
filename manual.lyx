@@ -48791,7 +48791,8 @@ Power MOSFET model (VDMOS)
 \end_layout
 
 \begin_layout Standard
-The VDMOS model is a relativly simple power MOS model.
+The VDMOS model is a relativly simple power MOS model with 3 terminals drain,
+ gate, and source.
  Its current equations are based on the MOS1 model.
  The gate-source capacitance is set to a constant value by parameter 
 \family typewriter
@@ -48863,14 +48864,7 @@ This model does not have a level parameter.
 \end_layout
 
 \begin_layout Standard
-Please note that if you call the transistor using the general form given
- below, the third and fourth nodes have always to be the same (e.g.
- 
-\family typewriter
-ns
-\family default
-).
- The device multiplier for this model is named 
+Please note that the device multiplier for this model is named 
 \family typewriter
 mu
 \family default
@@ -48922,7 +48916,7 @@ status open
 
 \begin_layout Plain Layout
 
-MXXXXXXX nd ng ns ns mname <mu> <temp=t> <dtemp=t>
+MXXXXXXX nd ng ns mname <mu> <temp=t> <dtemp=t>
 \end_layout
 
 \end_inset
@@ -48941,7 +48935,7 @@ status open
 
 \begin_layout Plain Layout
 
-M1 24 2 0 0 IXTH48P20P
+M1 24 2 0 IXTH48P20P
 \end_layout
 
 \begin_layout Plain Layout
@@ -48988,7 +48982,7 @@ NGSPICE VDMOS parameters
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="41" columns="5">
+<lyxtabular version="3" rows="42" columns="5">
 <features islongtable="true" longtabularalignment="center">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top" width="30text%">
@@ -49269,6 +49263,56 @@ Channel length modulation (
 \end_inset
 
 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nicefrac{1}{V}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+THETA
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Vgs influence on mobility
 \end_layout
 
 \end_inset
