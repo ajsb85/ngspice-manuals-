@@ -100820,6 +100820,35 @@ black
 \begin_layout Description
 
 \family typewriter
+controlswait
+\family default
+ (only available with shared ngspice) If the simulation is started with
+ the background thread (command 
+\family typewriter
+bg_run
+\family default
+), the .control section commands are executed immediately after 
+\family typewriter
+bg_run
+\family default
+ has been given, i.e.
+ typically before the simulation has finished.
+ This often is not very useful because you want to evaluate the simulation
+ results.
+ If controlswait is set in .spiceinit or spice.rc, the command execution is
+ delayed until the background thread has returned (aka the simulation has
+ finished).
+ If 
+\family typewriter
+set controlswait
+\family default
+ is given inside of the .control section, only the commands following this
+ statement are delayed.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 cpdebug
 \family default
  Print control debugging information.
