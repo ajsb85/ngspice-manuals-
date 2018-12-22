@@ -100822,8 +100822,15 @@ black
 \family typewriter
 controlswait
 \family default
- (only available with shared ngspice) If the simulation is started with
- the background thread (command 
+ (only available with shared ngspice, chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Using-a-.control"
+
+\end_inset
+
+) If the simulation is started with the background thread (command 
 \family typewriter
 bg_run
 \family default
@@ -107643,8 +107650,22 @@ reference "sec:Commands"
 \end_layout
 
 \begin_layout Standard
-The `typical usage' examples given below are excerpted from a caller written
- in C.
+However, for users without direct access to source code commands (e.g.
+ KiCad users), it might be advantageous to add a .control section to their
+ netlist simulation dot commands.
+ please be careful and check for chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Using-a-.control"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The `typical usage' examples given below are part of a caller written in
+ C.
 \end_layout
 
 \begin_layout Subsubsection
@@ -107903,6 +107924,43 @@ ngSpice_Circ(circarray);
 \family default
  sends the array to ngspice, where circuit parsing is started immediately.
  Don't forget to free the array after sending it, to avoid a memory leak.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Using-a-.control"
+
+\end_inset
+
+Using a .control section
+\end_layout
+
+\begin_layout Standard
+If the simulation is started with the background thread (command 
+\family typewriter
+bg_run
+\family default
+), the .control section commands are executed immediately after 
+\family typewriter
+bg_run
+\family default
+ has been given, i.e.
+ typically before the simulation has finished.
+ This often is not very useful because you want to evaluate the simulation
+ results.
+ If the predefined variable 
+\family sans
+controlswait
+\family default
+ is set in .spiceinit or spice.rc, the command execution is delayed until
+ the background thread has returned (aka the simulation has finished).
+ If 
+\family typewriter
+set controlswait
+\family default
+ is given inside of the .control section, only the commands following this
+ statement are delayed.
 \end_layout
 
 \begin_layout Subsection
