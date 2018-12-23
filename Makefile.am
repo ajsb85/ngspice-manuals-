@@ -31,6 +31,15 @@ install-html-am: manual.html
 
 install-data-am: install-pdf-am install-html-am
 
+uninstall-am:
+    rm -rf $(DESTDIR)$(docdir) $(DESTDIR)$(htmldir)
+
+clean-local:
+    rm -rf $(top_builddir)/$(BUILD_PDF)
+    rm -rf $(top_builddir)/$(BUILD_HTML)
+
+distclean-local: clean-local
+
 upload:
     chmod 664 manual.pdf
     scp manual.pdf web.sourceforge.net:htdocs/docs
