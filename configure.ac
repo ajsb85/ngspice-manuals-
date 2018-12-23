@@ -1,5 +1,14 @@
 #                                               -*- Autoconf -*-
 # Process this file with autoconf to produce a configure script.
+# configure.ac for ngspice-doc
+
+# Copyright (C) Holger Vogt
+#           (C) 2018 Carsten Schoenert <c.schoenert@...>
+#
+# This file is part of the ngspice-doc. Please see README and COPYING for
+# terms of use.
+#
+# SPDX-License-Identifier:        CC-BY-SA-4.0
 
 # To regenerate the configure script call
 #    autoreconf  -vi
