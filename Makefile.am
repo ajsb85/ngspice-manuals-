@@ -75,12 +75,12 @@ all: manual.pdf manual.html
 manual.pdf:
 	@$(MKDIR_P) $(top_builddir)/$(BUILD_PDF) ;\
 		echo "building $(top_builddir)/$(BUILD_PDF)/manual.pdf" ;\
-		lyx @LYX_USER_DIR@ -E pdf2 $(BUILD_PDF)/manual.pdf
+		lyx @LYX_USER_DIR@ -E pdf2 $(BUILD_PDF)/manual.pdf $(top_srcdir)/manual.lyx
 
 manual.html:
 	@$(MKDIR_P) $(top_builddir)/$(BUILD_HTML) ;\
 		echo "building $(top_builddir)/$(BUILD_HTML)/manual.xhtml" ;\
-		lyx @LYX_USER_DIR@ -E xhtml $(BUILD_HTML)/manual.html
+		lyx @LYX_USER_DIR@ -E xhtml $(BUILD_HTML)/manual.html $(top_srcdir)/manual.lyx
 
 install-pdf-am: manual.pdf
 	$(MKDIR_P) $(DESTDIR)$(docdir) || exit 1
