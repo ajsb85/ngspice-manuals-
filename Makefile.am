@@ -1,5 +1,13 @@
-# install and dist
-dist_doc_DATA = manual.pdf
+# Makefile.am for ngspice-doc
+#
+# Copyright (C) Holger Vogt
+#           (C) 2018 Carsten Schoenert <c.schoenert@...>
+#
+# This file is part of the ngspice-doc. Please see README and COPYING for
+# terms of use.
+#
+# SPDX-License-Identifier:        CC-BY-SA-4.0
+
 ## Additional targets that will be processed by the distcheck target.
 installcheck-am: check-lyx-files check-png-files
 
