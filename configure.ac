@@ -26,5 +26,22 @@ if test "x$LYX" != "xyes"; then
    AC_MSG_ERROR([This package requires LyX!])
 fi
 
+AC_ARG_WITH([lyxuserdir],
+            [AS_HELP_STRING([--with-lyxuserdir=DIR],
+                            [use a dedicated Lyx user directory])],
+            [with_lyxuserdir="$withval"],
+            [with_lyxuserdir="no"])
+
+# If the user has given the option '--with-lyxuserdir' substitute the given
+# argument into the Makefile.
+if test "x$with_lyxuserdir" != "xno"; then
+    LYX_USER_DIR="-userdir $with_lyxuserdir"
+    AC_MSG_NOTICE([==> LYX_USER_DIR is configured to '$with_lyxuserdir'.])
+else
+    LYX_USER_DIR=""
+fi
+
+AC_SUBST([LYX_USER_DIR])
+
 AC_CONFIG_FILES([Makefile])
 AC_OUTPUT
