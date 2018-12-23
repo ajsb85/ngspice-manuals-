@@ -1,8 +1,8 @@
 #                                               -*- Autoconf -*-
 # Process this file with autoconf to produce a configure script.
 
-# To regenerate run:
-#    autoreconf  -Wno-portability
+# To regenerate the configure script call
+#    autoreconf  -vi
 
 AC_INIT(ngspice-doc,29,[http://ngspice.sourceforge.net/bugrep.html])
 AC_PREREQ(2.61)
