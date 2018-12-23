@@ -21,6 +21,16 @@ manual.html:
         echo "building $(top_builddir)/$(BUILD_HTML)/manual.xhtml" ;\
         lyx -E xhtml $(BUILD_HTML)/manual.html $(top_srcdir)/manual.lyx
 
+install-pdf-am: manual.pdf
+    $(MKDIR_P) $(DESTDIR)$(docdir) || exit 1
+    cp -a -f $(top_builddir)/$(BUILD_PDF)/manual.pdf $(DESTDIR)$(docdir)
+
+install-html-am: manual.html
+    $(MKDIR_P) $(DESTDIR)$(docdir)/html || exit 1
+    cp -a -f $(top_builddir)/$(BUILD_HTML)/* $(DESTDIR)$(htmldir)/html
+
+install-data-am: install-pdf-am install-html-am
+
 upload:
     chmod 664 manual.pdf
     scp manual.pdf web.sourceforge.net:htdocs/docs
