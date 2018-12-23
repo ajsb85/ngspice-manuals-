@@ -6,11 +6,6 @@ EXTRA_DIST  = manual.lyx Tables Images
 
 MAINTAINERCLEANFILES = manual.pdf
 
-lyx_fragments := \
-	 $(wildcard Tables/*.lyx) \
-	 $(wildcard Images/*.png) \
-	 $(wildcard Images/*.gif)
-
 manual.pdf : manual.lyx $(lyx_fragments)
 	rm -f $@ ; lyx --export pdf2 $<
 
