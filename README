@@ -6,16 +6,17 @@ DESCRIPTION:
   The Manual is composed from several LyX and image files.
   This Package provides rules to:
     * generate a pdf file from those.
-    * install the pdf somewhere
-    * build a tar-ball, for distribution
+    * generate a HTML based documentation.
+    * install the pdf somewhere.
+    * build a tar-ball for distribution.
 
 USAGE:
 ======
   eventually run:
-    autoreconf  -Wno-portability --install
+    autoreconf  [--verbose] --install
 
   To `install' do something like:
-    ./configure ; make ; make install
+    ./configure [--prefix=DIR] ; make ; make install
   Please read `INSTALL'
     for detailed instructions.
 
@@ -24,7 +25,7 @@ REQUIREMENTS:
   You need:
     `LyX 2.2' `TeX' and something like `texlive-lang-greek'
   You need:
-    `GNU make' (wildcards are used)
+    `GNU make'
 
 BUGS:
 =====
