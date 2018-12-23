@@ -11,10 +11,10 @@ AC_CONFIG_AUX_DIR(config)
 
 AM_INIT_AUTOMAKE
 
-AC_CHECK_PROG(lyx_found, lyx, [yes])
+AC_CHECK_PROG([LYX], lyx, [yes], [no], [$PATH])
 
-if test "$lyx_found" != "yes"; then
-   AC_MSG_ERROR([this package requires LyX])
+if test "x$LYX" != "xyes"; then
+   AC_MSG_ERROR([This package requires LyX!])
 fi
 
 AC_CONFIG_FILES([Makefile])
