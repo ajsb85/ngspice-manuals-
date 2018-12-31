@@ -21147,7 +21147,7 @@ Other: abs, sqrt, u, u2, uramp, floor, ceil, i
 \end_layout
 
 \begin_layout Description
-Functions of two variables are: min, max, pow
+Functions of two variables are: min, max, pow, **, pwr, ^
 \end_layout
 
 \begin_layout Description
@@ -21271,6 +21271,112 @@ IF a, THEN b, ELSE c
 ?
 \family default
 ' to allow the parser distinguishing it from other tokens.
+\end_layout
+
+\begin_layout Standard
+The B source functions 
+\family typewriter
+pow
+\family default
+,
+\family typewriter
+ **
+\family default
+,
+\family typewriter
+ ^
+\family default
+, and 
+\family typewriter
+pwr
+\family default
+ need some special care.
+ Avoiding undefined regions in 
+\family typewriter
+x1
+\family default
+, they differ from the common mathematical usage (and from the functions
+ depicted in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Syntax-of-expressions"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+The functions 
+\family typewriter
+y = pow
+\family default
+(x1,x2),
+\family typewriter
+ x1**
+\family default
+x2, and
+\family typewriter
+ x1^x2
+\family default
+ , all of them describing 
+\begin_inset Formula $y=x1^{x2}$
+\end_inset
+
+, resolve to the following:
+\end_layout
+
+\begin_layout LyX-Code
+y = pow(fabs(x1), x2)
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+pow
+\family default
+ in the preceding line is the standard C math library function.
+ 
+\end_layout
+
+\begin_layout Standard
+The function 
+\family typewriter
+y = pwr(x1,x2)
+\family default
+ resolves to
+\end_layout
+
+\begin_layout LyX-Code
+if (x1 < 0.0)
+\end_layout
+
+\begin_layout LyX-Code
+  y = (-pow(-x1, x2));
+\end_layout
+
+\begin_layout LyX-Code
+else
+\end_layout
+
+\begin_layout LyX-Code
+  y = (pow(x1, x2));
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+pow
+\family default
+ here again is the standard C math library function.
+\end_layout
+
+\begin_layout Standard
+\begin_inset VSpace 0.5cm
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
