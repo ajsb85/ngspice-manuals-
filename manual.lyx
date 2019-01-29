@@ -81957,12 +81957,30 @@ spinit
 \family typewriter
 'ps'
 \family default
- will enable including a library by a simple 
+ will enable reading PSPICE compatible device libraries (see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode-1"
+
+\end_inset
+
+).
+ It includes a library by a simple 
 \family typewriter
 .lib <lib_filename>
 \family default
- statement that is not compatible to the more comfortable library handling
- described in Chapt.
+ statement like the 
+\family typewriter
+.inc
+\family default
+ statement.
+ Both simply include the file contents to the netlist in place of the statement.
+\family typewriter
+'hs','all'
+\family default
+ or no flag set will enable reading HSPICE libs by the more complex but
+ comfortable recursive method for library handling described in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -81971,6 +81989,15 @@ reference "sec:.LIB"
 \end_inset
 
 .
+ For further flags see chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode-1"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
