@@ -1,5 +1,5 @@
-#LyX 2.2 created this file. For more info see http://www.lyx.org/
-\lyxformat 508
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -37,6 +37,8 @@ fix-cm
 \font_osf false
 \font_sf_scale 100 100
 \font_tt_scale 85 100
+\use_microtype false
+\use_dash_ligatures false
 \graphics default
 \default_output_format default
 \output_sync 0
@@ -80,6 +82,7 @@ fix-cm
 \suppress_date true
 \justification true
 \use_refstyle 0
+\use_minted 0
 \index Index
 \shortcut idx
 \color #008000
@@ -95,7 +98,10 @@ fix-cm
 \tocdepth 2
 \paragraph_separation skip
 \defskip medskip
-\quotes_language english
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
 \papercolumns 1
 \papersides 2
 \paperpagestyle default
@@ -159,6 +165,7 @@ Ngspice home page
 LatexCommand href
 name "http://ngspice.sourceforge.net/"
 target "http://ngspice.sourceforge.net/"
+literal "false"
 
 \end_inset
 
@@ -171,6 +178,7 @@ Project page at sourceforge
 LatexCommand href
 name "http://sourceforge.net/projects/ngspice/"
 target "http://sourceforge.net/projects/ngspice/"
+literal "false"
 
 \end_inset
 
@@ -183,6 +191,7 @@ Download page at sourceforge
 LatexCommand href
 name "http://sourceforge.net/projects/ngspice/files/"
 target "http://sourceforge.net/projects/ngspice/files/"
+literal "false"
 
 \end_inset
 
@@ -194,6 +203,7 @@ Git source download
 \begin_inset CommandInset href
 LatexCommand href
 target "http://sourceforge.net/scm/?type=cvs&group_id=38962"
+literal "false"
 
 \end_inset
 
@@ -255,6 +265,7 @@ reference "cha:Compilation-notes"
 LatexCommand href
 name "ngspice web pages"
 target "http://ngspice.sourceforge.net/download.html"
+literal "false"
 
 \end_inset
 
@@ -266,6 +277,7 @@ target "http://ngspice.sourceforge.net/download.html"
 LatexCommand href
 name "here"
 target "http://ngspice.sourceforge.net/packages.html"
+literal "false"
 
 \end_inset
 
@@ -282,6 +294,7 @@ This document is covered by the
 LatexCommand href
 name "Creative Commons Attribution Share-Alike (CC-BY-SA) v4.0."
 target "https://creativecommons.org/licenses/by-sa/4.0/"
+literal "false"
 
 \end_inset
 
@@ -426,6 +439,7 @@ info.
 LatexCommand href
 name "Spice3f5 User Guide"
 target "http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/index.html#toc"
+literal "false"
 
 \end_inset
 
@@ -475,6 +489,7 @@ Due to the wealth of new material and options in ngspice the actual order
 LatexCommand href
 name "ngspice manuals"
 target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-manuals/"
+literal "false"
 
 \end_inset
 
@@ -783,6 +798,7 @@ If someone helped in the development and has not been inserted in this list
 LatexCommand href
 target "ngspice-devel@lists.sourceforge.net"
 type "mailto:"
+literal "false"
 
 \end_inset
 
@@ -861,6 +877,7 @@ The semiconductor diode model can be used for either junction diodes or
 LatexCommand href
 name "Berkeley BSIM3 web page"
 target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM3"
+literal "false"
 
 \end_inset
 
@@ -869,6 +886,7 @@ target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM3"
 LatexCommand href
 name "Berkeley BSIM4 web page"
 target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM4"
+literal "false"
 
 \end_inset
 
@@ -879,6 +897,7 @@ target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM4"
 LatexCommand href
 name "Berkeley BSIMSOI web page"
 target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIMSOI"
+literal "false"
 
 \end_inset
 
@@ -1636,6 +1655,7 @@ For details of the BSIM temperature adjustment, see
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-6"
+literal "true"
 
 \end_inset
 
@@ -1643,6 +1663,7 @@ key "key-6"
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-7"
+literal "true"
 
 \end_inset
 
@@ -4922,51 +4943,51 @@ Example:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 * The following is the instance card: 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 *
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 xdiv1 10 7 0 vdivide
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 * The following are the subcircuit definition cards: 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 *
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .subckt vdivide 1 2 3 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 r1 1 2 10K 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 r2 2 3 5K 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .ends
 \end_layout
@@ -5053,7 +5074,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .SUBCKT subnam N1 <N2 N3 ...>
 \end_layout
@@ -5072,7 +5093,7 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .SUBCKT OPAMP 1 2 3 4
 \end_layout
@@ -5167,7 +5188,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .ENDS <SUBNAM>
 \end_layout
@@ -5186,7 +5207,7 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .ENDS OPAMP
 \end_layout
@@ -5250,7 +5271,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 XYYYYYYY N1 <N2 N3 ...> SUBNAM
 \end_layout
@@ -5269,7 +5290,7 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 X1 2 4 17 3 1 MULTI
 \end_layout
@@ -5330,7 +5351,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .GLOBAL nodename
 \end_layout
@@ -5349,7 +5370,7 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .GLOBAL gnd vcc
 \end_layout
@@ -5408,7 +5429,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .INCLUDE filename
 \end_layout
@@ -5427,7 +5448,7 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .INCLUDE /users/spice/common/bsim3-param.mod
 \end_layout
@@ -5500,7 +5521,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .LIB filename libname
 \end_layout
@@ -5519,7 +5540,7 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .LIB /users/spice/common/mosfets.lib mos1
 \end_layout
@@ -5664,7 +5685,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param <ident> = <expr>  <ident> = <expr> ...
 \end_layout
@@ -5683,27 +5704,27 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param pippo=5
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param po=6 pp=7.8 pap={AGAUSS(pippo, 1, 1.67)}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param pippp={pippo + pp}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param p={pp}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param pop='pp+p'
 \end_layout
@@ -5815,28 +5836,28 @@ status open
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param a = 123 * 3    b = sqrt(9) $ doesn't work, a <= 123 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param a = '123 * 3'  b = sqrt(9) $ ok.
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param c = a + 123   $ won't work
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param c = 'a + 123' $ ok.
  
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param c = a+123     $ ok.
  
@@ -5884,7 +5905,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 { <expr> }
 \end_layout
@@ -5967,7 +5988,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .subckt <identn> node node ...
   <ident>=<value> <ident>=<value> ...
@@ -5987,7 +6008,7 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .subckt myfilter in out rval=100k cval=100nF
 \end_layout
@@ -6095,7 +6116,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 X<name> node node ...
  <identn> <ident>=<value> <ident>=<value> ...
@@ -6115,7 +6136,7 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 X1 input output myfilter rval=1k cval=1n
 \end_layout
@@ -6211,77 +6232,77 @@ Subcircuit example with parameters:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 * Param-example 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param amplitude= 1V
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 *
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .subckt myfilter in out rval=100k  cval=100nF 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Ra in p1   {2*rval} 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Rb p1 out  {2*rval} 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 C1 p1 0    {2*cval} 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Ca in p2   {cval} 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Cb p2 out  {cval} 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 R1 p2 0    {rval} 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .ends myfilter
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 *
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 X1 input output myfilter rval=1k cval=1n 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 V1 input 0 AC {amplitude}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .end
 \end_layout
@@ -6390,27 +6411,27 @@ An expression may be one of:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 <atom> where <atom> is either a spice number or an identifier 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 <unary-operator> <atom> 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 <function-name> ( <expr> [ , <expr> ...] ) 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 <atom> <binary-operator> <expr> 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 ( <expr> )
 \end_layout
@@ -7248,76 +7269,76 @@ Example input file with logical operators:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 * Logical operators
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 v1or   1 0  {1 || 0}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 v1and  2 0  {1 && 0}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 v1not  3 0  {! 1}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 v1mod  4 0  {5 % 3}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 v1div  5 0  {5 
 \backslash
  3}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 v0not  6 0  {! 0}  
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .control
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 op
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 print allv
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .endc
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .end
 \end_layout
@@ -8299,12 +8320,12 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .func <ident> { <expr> }
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .func <ident> = { <expr> }
 \end_layout
@@ -8323,17 +8344,17 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .func icos(x) {cos(x) - 1}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .func f(x,y) {x*y}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .func foo(a,b) = {a + b}
 \end_layout
@@ -8440,7 +8461,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .csparam <ident> = <expr>
 \end_layout
@@ -8459,27 +8480,27 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param pippo=5
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param pp=6
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .csparam pippp={pippo + pp}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param p={pp}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .csparam pap='pp+p'
 \end_layout
@@ -8607,7 +8628,7 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .temp value
 \end_layout
@@ -8626,7 +8647,7 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .temp 27
 \end_layout
@@ -8723,37 +8744,37 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .if(boolean expression)
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 ...
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .elseif(boolean expression)
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 ...
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .else
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 ...
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .endif
 \end_layout
@@ -8772,55 +8793,55 @@ Example 1:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 * device instance in IF-ELSE block
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param ok=0 ok2=1
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 v1 1 0 1
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 R1 1 0 2
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .if (ok && ok2)
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 R11 1 0 2
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .else
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 R11 1 0 0.5   $ <-- selected
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .endif
 \end_layout
@@ -8839,60 +8860,60 @@ Example 2:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 * .model in IF-ELSE block
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param m0=0 m1=1
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 M1 1 2 3 4 N1 W=1 L=0.5
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .if(m0==1)
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .model N1 NMOS level=49 Version=3.1
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .elseif(m1==1)
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .model N1 NMOS level=49 Version=3.2.4  $ <-- selected
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .else
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .model N1 NMOS level=49 Version=3.3.0
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .endif
 \end_layout
@@ -9310,62 +9331,62 @@ Multiple device example:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d1 2 0 mydiode m=10
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d01 1 0 mydiode
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d02 1 0 mydiode
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d03 1 0 mydiode
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d04 1 0 mydiode
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d05 1 0 mydiode
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d06 1 0 mydiode
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d07 1 0 mydiode
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d08 1 0 mydiode
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d09 1 0 mydiode
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 d10 1 0 mydiode
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 ...
 \end_layout
@@ -9782,27 +9803,27 @@ Example 1:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param madd = 6
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 X1 a b sub1 m=5
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .subckt sub1 a1 b1
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
    Cs1 a1 b1 C=5p m='madd-2'
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .ends
 \end_layout
@@ -9853,42 +9874,42 @@ Example 2:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param madd = 4
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 X1 a b sub1 m=3
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .subckt sub1 a1 b1
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
    X2 a1 b1 sub2 m='madd-2'
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .ends
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .subckt sub2 a2 b2
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
    Cs2 a2 b2 3p m=2
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .ends
 \end_layout
@@ -10018,6 +10039,7 @@ Instance parameters are listed in each of the following device descriptions.
 LatexCommand href
 name "documentation"
 target "http://ngspice.sourceforge.net/literature.html"
+literal "false"
 
 \end_inset
 
@@ -10198,17 +10220,17 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 RXXXXXXX n+ n- <resistance|r=>value <ac=val> <m=val>
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 + <scale=val> <temp=val> <dtemp=val> <tc1=val> <tc2=val>
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 + <noisy=0|1>
 \end_layout
@@ -10227,22 +10249,22 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 R1 1 2 100
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 RC1 12 17 1K
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 R2 5 7 1K ac=2K
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 RL 1 4 2K m=2
 \end_layout
@@ -10589,7 +10611,7 @@ Example:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Rmd 134 57 1.5k noisy=0 
 \end_layout
@@ -10641,17 +10663,17 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 RXXXXXXX n+ n- <value> <mname> <l=length> <w=width>
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 + <temp=val> <dtemp=val> <m=val> <ac=val> <scale=val>
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 + <noisy = 0|1>
 \end_layout
@@ -10670,12 +10692,12 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 RLOAD 2 10 10K
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 RMOD 3 7 RMODEL L=10u W=1u
 \end_layout
@@ -12050,12 +12072,12 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 RXXXXXXX n+ n- R = 'expression' <tc1=value> <tc2=value> <noisy=0>
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 RXXXXXXX n+ n- 'expression' <tc1=value> <tc2=value> <noisy=0>
 \end_layout
@@ -12074,22 +12096,22 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 R1 rr 0 r = 'V(rr) < {Vt} ? {R0} : {2*R0}' tc1=2e-03 tc2=3.3e-06
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 R2 r2 rr r = {5k + 50*TEMPER}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param rp1 = 20
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 R3 no1 no2 r = '5k * rp1' noisy=1
 \end_layout
@@ -12193,62 +12215,62 @@ Example input file for non-linear resistor:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Non-linear resistor   
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param R0=1k Vi=1 Vt=0.5
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 * resistor depending on control voltage V(rr) 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 R1 rr 0 r = 'V(rr) < {Vt} ? {R0} : {2*R0}'
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 * control voltage 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 V1 rr 0 PWL(0 0 100u {Vi})
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .control 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 unset askquit 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 tran 100n 100u uic 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 plot i(V1) 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .endc   
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .end
 \end_layout
@@ -12301,12 +12323,12 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 CXXXXXXX n+ n- <value> <mname> <m=val> <scale=val> <temp=val> 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 + <dtemp=val> <tc1=val> <tc2=val> <ic=init_condition>
 \end_layout
@@ -12325,12 +12347,12 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 CBYP 13 0 1UF
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 COSC 17 23 10U IC=3V
 \end_layout
@@ -12409,17 +12431,17 @@ status open
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 C1 15 5 cstd
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 C2 2 7 cstd
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .model cstd C cap=3n
 \end_layout
@@ -12471,12 +12493,12 @@ status open
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 CEB 1 2 1u cap1 dtemp=5 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .MODEL cap1 C tc1=0.001
 \end_layout
@@ -12594,12 +12616,12 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 CXXXXXXX n+ n- <value> <mname> <l=length> <w=width> <m=val> 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 + <scale=val> <temp=val> <dtemp=val> <ic=init_condition>
 \end_layout
@@ -12618,12 +12640,12 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 CLOAD 2 10 10P
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 CMOD 3 7 CMODEL L=10u W=1u
 \end_layout
@@ -13607,12 +13629,12 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 CXXXXXXX n+ n- C = 'expression' <tc1=value> <tc2=value>
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 CXXXXXXX n+ n- 'expression' <tc1=value> <tc2=value>
 \end_layout
@@ -13631,7 +13653,7 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 C1 cc 0 c = 'V(cc) < {Vt} ? {C1} : {Ch}' tc1=-1e-03 tc2=1.3e-05
 \end_layout
@@ -13720,127 +13742,127 @@ Example input file:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Behavioral Capacitor   
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .param Cl=5n Ch=1n Vt=1m Il=100n 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .ic v(cc) = 0    v(cc2) = 0 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 * capacitor depending on control voltage V(cc)
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 C1 cc 0 c = 'V(cc) < {Vt} ? {Cl} : {Ch}' 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 *C1 cc 0 c ={Ch} 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 I1 0 1 {Il}
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Exxx  n1-copy n2  n2 cc2  1 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Cxxx  n1-copy n2  1 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Bxxx  cc2 n2  I = '(V(cc2) < {Vt} ? {Cl} : {Ch})' * i(Exxx) 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 I2 n2 22 {Il} 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 vn2 n2 0 DC 0
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 * measure charge by integrating current 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 aint1 %id(1 cc) 2 time_count 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 aint2 %id(22 cc2) 3 time_count
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .model time_count int(in_offset=0.0 gain=1.0 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 + out_lower_limit=-1e12 out_upper_limit=1e12 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 + limit_range=1e-9 out_ic=0.0)   
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .control 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 unset askquit 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 tran 100n 100u 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 plot v(2) 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 plot v(cc) v(cc2) 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .endc   
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .end
 \end_layout
@@ -13893,17 +13915,17 @@ General form:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 LYYYYYYY n+ n- <value> <mname> <nt=val> <m=val>
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 + <scale=val> <temp=val> <dtemp=val> <tc1=val>
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 + <tc2=val> <ic=init_condition>
 \end_layout
@@ -13922,12 +13944,12 @@ Examples:
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 LLINK 42 69 1UH
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 LSHUNT 23 51 10U IC=15.7MA
 \end_layout
@@ -30965,6 +30987,7 @@ level=4: Advanced VBIC model (see
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.designers-guide.org/VBIC/"
+literal "false"
 
 \end_inset
 
@@ -36916,6 +36939,7 @@ Note that in Spice3f and later, the fitting parameter B has been added by
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-9"
+literal "true"
 
 \end_inset
 
@@ -38133,6 +38157,7 @@ The level 2 model is an improvement to level 1.
 LatexCommand href
 name "Macquarie University"
 target "http://www.engineering.mq.edu.au/research/groups/cnerf/psmodel/index.htm"
+literal "false"
 
 \end_inset
 
@@ -38187,6 +38212,7 @@ The model equations are described in this
 LatexCommand href
 name "pdf document"
 target "http://www.engineering.mq.edu.au/research/groups/cnerf/psfet.pdf"
+literal "false"
 
 \end_inset
 
@@ -38194,6 +38220,7 @@ target "http://www.engineering.mq.edu.au/research/groups/cnerf/psfet.pdf"
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-19"
+literal "true"
 
 \end_inset
 
@@ -40031,6 +40058,7 @@ level 1
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-11"
+literal "true"
 
 \end_inset
 
@@ -41607,6 +41635,7 @@ MOSFET models are the central part of ngspice, probably because they are
 LatexCommand href
 name "UC Berkeley's Device Group"
 target "http://www-device.eecs.berkeley.edu/bsim/"
+literal "false"
 
 \end_inset
 
@@ -41674,6 +41703,7 @@ reference "sec:.INCLUDE"
 LatexCommand href
 name "UC Berkeley's Device Group"
 target "http://www-device.eecs.berkeley.edu/bsim/"
+literal "false"
 
 \end_inset
 
@@ -43489,6 +43519,7 @@ This model is described in
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-2"
+literal "true"
 
 \end_inset
 
@@ -45958,6 +45989,7 @@ Ngspice implements many of the BSIM models developed by
 LatexCommand href
 name "Berkeley's BSIM group"
 target "http://bsim.berkeley.edu/"
+literal "false"
 
 \end_inset
 
@@ -47894,6 +47926,7 @@ BSIM3 solves the numerical problems of previous models with the introduction
 LatexCommand href
 name "BSIM3"
 target "http://bsim.berkeley.edu/models/bsim3/"
+literal "false"
 
 \end_inset
 
@@ -48136,6 +48169,7 @@ BSIM3v2 and 3v3 models has proved for accurate use in 0.18
 LatexCommand href
 name "source code"
 target "http://bsim.berkeley.edu/BSIM4/BSIM3/ftpv330.zip"
+literal "false"
 
 \end_inset
 
@@ -48148,6 +48182,7 @@ A detailed description is given in the user's manual available from
 LatexCommand href
 name "here"
 target "http://ngspice.sourceforge.net/external-documents/models/bsim330_manual.pdf"
+literal "false"
 
 \end_inset
 
@@ -48213,6 +48248,7 @@ This is the newest class of the BSIM family and introduces noise modeling
 LatexCommand href
 name "BSIM4 home page"
 target "http://bsim.berkeley.edu/models/bsim4/"
+literal "false"
 
 \end_inset
 
@@ -48757,6 +48793,7 @@ Details of any revision are to be found in the Berkeley user's manuals,
 LatexCommand href
 name "here"
 target "http://ngspice.sourceforge.net/external-documents/models/BSIM480_Manual.pdf"
+literal "false"
 
 \end_inset
 
@@ -48799,6 +48836,7 @@ Level 44 model (EKV) is not available in the standard distribution since
 LatexCommand href
 name "EKV model home page"
 target "http://ekv.epfl.ch/"
+literal "false"
 
 \end_inset
 
@@ -48823,6 +48861,7 @@ BSIMSOI is a SPICE compact model for SOI (Silicon-On-Insulator) circuit
 LatexCommand href
 name "University of California at Berkeley"
 target "http://bsim.berkeley.edu/models/bsimsoi/"
+literal "false"
 
 \end_inset
 
@@ -48840,6 +48879,7 @@ target "http://bsim.berkeley.edu/models/bsimsoi/"
 LatexCommand href
 name "BSIMSOIv4.4 User Manual"
 target "http://ngspice.sourceforge.net/external-documents/models/BSIMSOIv4.4_UsersManual.pdf"
+literal "false"
 
 \end_inset
 
@@ -48872,6 +48912,7 @@ There are two model implementations available - see also
 LatexCommand href
 name "HiSIM Research Center"
 target "https://www.hisim.hiroshima-u.ac.jp/index.php?id=87"
+literal "false"
 
 \end_inset
 
@@ -48885,6 +48926,7 @@ HiSIM2 model: Surface-Potential-Based MOSFET Model for Circuit Simulation
 LatexCommand href
 name "link to HiSIM2"
 target "http://home.hiroshima-u.ac.jp/usdl/HiSIM2/HiSIM_2.5.1_Release_20110407.zip"
+literal "false"
 
 \end_inset
 
@@ -48898,6 +48940,7 @@ n version 1.2.4 and 2.2.0 - level 73 (see
 LatexCommand href
 name "link to HiSIM_HV"
 target "http://home.hiroshima-u.ac.jp/usdl/HiSIM_HV/C-Code/HiSIM_HV_1.2.2_Release_20110629.zip"
+literal "false"
 
 \end_inset
 
@@ -60088,6 +60131,7 @@ Description: The memristor is a two-terminal resistor with memory, whose
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-23"
+literal "true"
 
 \end_inset
 
@@ -69648,6 +69692,7 @@ reference "subsec:Edisplay*-1"
 LatexCommand href
 name "VCD"
 target "http://en.wikipedia.org/wiki/Value_change_dump"
+literal "false"
 
 \end_inset
 
@@ -69657,6 +69702,7 @@ target "http://en.wikipedia.org/wiki/Value_change_dump"
 LatexCommand href
 name "gtkwave"
 target "http://gtkwave.sourceforge.net/"
+literal "false"
 
 \end_inset
 
@@ -69697,6 +69743,7 @@ reference "subsec:Digital-Source"
 LatexCommand href
 name "comments and hints"
 target "https://sourceforge.net/p/ngspice/discussion/ngspice-tips/thread/3e193172/"
+literal "false"
 
 \end_inset
 
@@ -69725,6 +69772,7 @@ reference "subsec:Analog-to-Digital-Node-Bridge"
 LatexCommand href
 name "VCD"
 target "http://en.wikipedia.org/wiki/Value_change_dump"
+literal "false"
 
 \end_inset
 
@@ -69733,6 +69781,7 @@ target "http://en.wikipedia.org/wiki/Value_change_dump"
 LatexCommand href
 name "ngspice tips and examples forum"
 target "https://sourceforge.net/p/ngspice/discussion/ngspice-tips/thread/635bb14a/"
+literal "false"
 
 \end_inset
 
@@ -69757,6 +69806,7 @@ New compact device models today are released as Verilog-A code.
 LatexCommand href
 name "HICUM model web page"
 target "http://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html"
+literal "false"
 
 \end_inset
 
@@ -69765,6 +69815,7 @@ target "http://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html"
 LatexCommand href
 name "MEXTRAM model web page"
 target "http://mextram.ewi.tudelft.nl/"
+literal "false"
 
 \end_inset
 
@@ -69773,6 +69824,7 @@ target "http://mextram.ewi.tudelft.nl/"
 LatexCommand href
 name "EKV model web page"
 target "http://ekv.epfl.ch/"
+literal "false"
 
 \end_inset
 
@@ -69781,6 +69833,7 @@ target "http://ekv.epfl.ch/"
 LatexCommand href
 name "NXP PSP web site"
 target "https://www.nxp.com/pages/model-psp:MODELPSP"
+literal "false"
 
 \end_inset
 
@@ -69837,6 +69890,7 @@ Unfortunately most of the above named models' licenses are not compatible
 LatexCommand href
 name "DFSG"
 target "https://wiki.debian.org/DFSGLicense"
+literal "false"
 
 \end_inset
 
@@ -69848,6 +69902,7 @@ target "https://wiki.debian.org/DFSGLicense"
 LatexCommand href
 name "ngspice-28 file distribution folder"
 target "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/28/"
+literal "false"
 
 \end_inset
 
@@ -69873,6 +69928,7 @@ The actual admsXml code is maintained by the
 LatexCommand href
 name "QUCS"
 target "http://qucs.sourceforge.net/"
+literal "false"
 
 \end_inset
 
@@ -69881,6 +69937,7 @@ target "http://qucs.sourceforge.net/"
 LatexCommand href
 name "GitHub"
 target "https://github.com/Qucs/ADMS"
+literal "false"
 
 \end_inset
 
@@ -69895,6 +69952,7 @@ Information on how to compile and install admsXml for Linux or Cygwin is
 LatexCommand href
 name "here"
 target "https://sourceforge.net/projects/mot-adms/"
+literal "false"
 
 \end_inset
 
@@ -69917,6 +69975,7 @@ More information, though partially outdated, is obtainable from the
 LatexCommand href
 name "ngspice web pages"
 target "http://ngspice.sourceforge.net/admshowto.html"
+literal "false"
 
 \end_inset
 
@@ -70086,6 +70145,7 @@ For Linux users the cooperation of the TCAD software GSS with ngspice might
 \begin_inset CommandInset href
 LatexCommand href
 target "http://ngspice.sourceforge.net/gss.html"
+literal "false"
 
 \end_inset
 
@@ -70096,6 +70156,7 @@ target "http://ngspice.sourceforge.net/gss.html"
 LatexCommand href
 name "cogenda genius"
 target "http://www.cogenda.com/article/download"
+literal "false"
 
 \end_inset
 
@@ -73911,6 +73972,7 @@ RTS
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-20"
+literal "true"
 
 \end_inset
 
@@ -73919,6 +73981,7 @@ key "key-20"
 LatexCommand href
 name "here"
 target "http://www.see.ed.ac.uk/~tbt/iscas09.pdf"
+literal "false"
 
 \end_inset
 
@@ -78242,6 +78305,7 @@ The actual distribution of ngspice may be downloaded from the
 LatexCommand href
 name "ngspice download web page"
 target "http://sourceforge.net/projects/ngspice/files/"
+literal "false"
 
 \end_inset
 
@@ -78271,6 +78335,7 @@ If you want to check out the source code that is actually under development,
 LatexCommand href
 name "Git web page"
 target "http://sourceforge.net/scm/?type=git&group_id=38962"
+literal "false"
 
 \end_inset
 
@@ -78334,6 +78399,7 @@ To learn more about git, which can be both powerful and difficult to master,
 \begin_inset CommandInset href
 LatexCommand href
 target "http://git-scm.com/"
+literal "false"
 
 \end_inset
 
@@ -78341,6 +78407,7 @@ target "http://git-scm.com/"
 \begin_inset CommandInset href
 LatexCommand href
 target "http://git-scm.com/documentation"
+literal "false"
 
 \end_inset
 
@@ -79447,42 +79514,42 @@ Control section overriding the
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 *  ADDER - 4 BIT ALL-NAND-GATE BINARY ADDER 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .control 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 unset askquit 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 save vcc#branch  
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 tran 1n 500n 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 plot vcc#branch  
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 rusage all 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 .endc
 \end_layout
@@ -80482,6 +80549,7 @@ Another alternative is using CUSPICE, that is ngspice (current version 27)
 LatexCommand href
 name "CUDA"
 target "https://developer.nvidia.com/cuda-toolkit"
+literal "false"
 
 \end_inset
 
@@ -80491,6 +80559,7 @@ target "https://developer.nvidia.com/cuda-toolkit"
 LatexCommand href
 name "user guide"
 target "http://ngspice.sourceforge.net/cuspice/CUSPICE_User_Guide.pdf"
+literal "false"
 
 \end_inset
 
@@ -80500,6 +80569,7 @@ target "http://ngspice.sourceforge.net/cuspice/CUSPICE_User_Guide.pdf"
 LatexCommand href
 name "ngspice download pages"
 target "http://ngspice.sourceforge.net/download.html#exp1"
+literal "false"
 
 \end_inset
 
@@ -81808,6 +81878,7 @@ ngspice is a direct derivative of spice3f5 from UC Berkeley and thus inherits
 LatexCommand href
 name "here"
 target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
+literal "false"
 
 \end_inset
 
@@ -82801,6 +82872,7 @@ If you happen to experience an error during the usage of ngspice, please
 LatexCommand href
 name "ngspice bug tracker"
 target "http://sourceforge.net/tracker/?group_id=38962&atid=423915"
+literal "false"
 
 \end_inset
 
@@ -88726,6 +88798,7 @@ edit
 LatexCommand href
 name "here"
 target "http://en.wikipedia.org/wiki/Environment_variable#Examples_of_DOS_environment_variables"
+literal "false"
 
 \end_inset
 
@@ -88990,6 +89063,7 @@ Dump the data of the specified event driven nodes to a
 LatexCommand href
 name "gtkwave"
 target "http://gtkwave.sourceforge.net/"
+literal "false"
 
 \end_inset
 
@@ -89157,6 +89231,7 @@ Standard code is based on the FFT function provided by John Green `FFTs
 LatexCommand href
 name "here"
 target "http://hyperarchive.lcs.mit.edu/HyperArchive/Archive/dev/src/ffts-for-risc-2-c.hqx"
+literal "false"
 
 \end_inset
 
@@ -89184,6 +89259,7 @@ reference "cha:Compilation-notes"
 LatexCommand href
 name "here"
 target "http://www.fftw.org/"
+literal "false"
 
 \end_inset
 
@@ -89942,6 +90018,7 @@ help
 LatexCommand href
 name "Spice 3  User manual"
 target "http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/"
+literal "false"
 
 \end_inset
 
@@ -91231,6 +91308,7 @@ or it is (on Unix/Linux/CYGWIN) the file
 \begin_inset CommandInset href
 LatexCommand href
 target "https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html"
+literal "false"
 
 \end_inset
 
@@ -98453,38 +98531,38 @@ status open
 inline false
 status open
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 ngspice 1 -> sysinfo
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 OS: CYGWIN_NT-5.1 1.5.25(0.156/4/2) 2008-06-12 19:34 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 CPU: Intel(R) Pentium(R) 4 CPU 3.40GHz 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Logical processors: 2 
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 Total DRAM available = 1535.480469 MB.
  
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 DRAM currently available = 984.683594 MB.
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 ngspice 2 -> 
 \end_layout
@@ -104440,6 +104518,7 @@ on, Version 2.0, available from
 LatexCommand href
 name "here"
 target "http://www.eda.org/ibis/touchstone_ver2.0/"
+literal "false"
 
 \end_inset
 
@@ -105059,6 +105138,7 @@ ngspice offers a variety of user interfaces.
 LatexCommand href
 name "ngspice web page"
 target "http://sourceforge.net/project/screenshots.php?group_id=38962"
+literal "false"
 
 \end_inset
 
@@ -105699,6 +105779,7 @@ This info is compiled from Roger L.
 LatexCommand href
 name "web page"
 target "http://web.engr.oregonstate.edu/~traylor/ece391/ngspice_printing"
+literal "false"
 
 \end_inset
 
@@ -105923,6 +106004,7 @@ Install Gnuplot (on Linux available from the distribution, on Windows available
 LatexCommand href
 name "here"
 target "http://www.tatsuromatsuoka.com/gnuplot/Eng/winbin/"
+literal "false"
 
 \end_inset
 
@@ -105966,6 +106048,7 @@ In this chapter you will find some links and comments on GUIs for ngspice
 LatexCommand href
 name "ngspice web pages"
 target "http://ngspice.sourceforge.net/resources.html"
+literal "false"
 
 \end_inset
 
@@ -105987,6 +106070,7 @@ KiCad
 LatexCommand href
 name "KiCad"
 target "http://kicad-pcb.org/"
+literal "false"
 
 \end_inset
 
@@ -106014,6 +106098,7 @@ A GUI, to be found at
 \begin_inset CommandInset href
 LatexCommand href
 target "http://sourceforge.net/projects/gspiceui/"
+literal "false"
 
 \end_inset
 
@@ -106031,6 +106116,7 @@ CYGWIN and especially Linux users may find
 LatexCommand href
 name "XCircuit"
 target "http://opencircuitdesign.com/xcircuit/"
+literal "false"
 
 \end_inset
 
@@ -106039,6 +106125,7 @@ target "http://opencircuitdesign.com/xcircuit/"
 LatexCommand href
 name "schematic capture"
 target "http://opencircuitdesign.com/xcircuit/tutorial/tutorial2.html"
+literal "false"
 
 \end_inset
 
@@ -106055,6 +106142,7 @@ The
 LatexCommand href
 name "gEDA project"
 target "http://www.gpleda.org/"
+literal "false"
 
 \end_inset
 
@@ -106068,6 +106156,7 @@ target "http://www.gpleda.org/"
 \begin_inset CommandInset href
 LatexCommand href
 target "http://geda-project.org/wiki/geda:csygas"
+literal "false"
 
 \end_inset
 
@@ -106078,6 +106167,7 @@ target "http://geda-project.org/wiki/geda:csygas"
 \begin_inset CommandInset href
 LatexCommand href
 target "http://geda-project.org/wiki/geda:ngspice_and_gschem"
+literal "false"
 
 \end_inset
 
@@ -106094,6 +106184,7 @@ A
 LatexCommand href
 name "graphical front end"
 target "http://sourceforge.net/projects/mseuniverse/"
+literal "false"
 
 \end_inset
 
@@ -106102,6 +106193,7 @@ target "http://sourceforge.net/projects/mseuniverse/"
 LatexCommand href
 name "MSEide+MSEgui"
 target "http://mseide-msegui.sourceforge.net/"
+literal "false"
 
 \end_inset
 
@@ -106117,6 +106209,7 @@ GNU Octave
 LatexCommand href
 name "GNU Octave"
 target "http://www.gnu.org/software/octave"
+literal "false"
 
 \end_inset
 
@@ -106126,6 +106219,7 @@ target "http://www.gnu.org/software/octave"
 LatexCommand href
 name "here"
 target "https://www.dsprelated.com/showarticle/707.php"
+literal "false"
 
 \end_inset
 
@@ -108687,6 +108781,7 @@ ngspice.dll
 LatexCommand href
 name "here"
 target "http://ngspice.sourceforge.net/ngspice-shared-lib/ng_dll_src_delphi.7z"
+literal "false"
 
 \end_inset
 
@@ -108695,6 +108790,7 @@ target "http://ngspice.sourceforge.net/ngspice-shared-lib/ng_dll_src_delphi.7z"
 LatexCommand href
 name "here"
 target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice-sh_bin_win32.7z"
+literal "false"
 
 \end_inset
 
@@ -108708,6 +108804,7 @@ Two console applications, compilable with Linux, CYGWIN, MINGW or MS Visual
 LatexCommand href
 name "here"
 target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice_cb.7z"
+literal "false"
 
 \end_inset
 
@@ -109215,6 +109312,7 @@ A first
 LatexCommand href
 name "example"
 target "http://ngspice.sourceforge.net/ngspice-shared-lib/ngspice_sync_win.7z"
+literal "false"
 
 \end_inset
 
@@ -109332,6 +109430,7 @@ A detailed documentation on
 LatexCommand href
 name "tclspice commands"
 target "http://tclspice.sourceforge.net/docs/tclspice_com.html"
+literal "false"
 
 \end_inset
 
@@ -109340,6 +109439,7 @@ target "http://tclspice.sourceforge.net/docs/tclspice_com.html"
 LatexCommand href
 name "original tclspice web page"
 target "http://tclspice.sourceforge.net/"
+literal "false"
 
 \end_inset
 
@@ -111881,6 +111981,7 @@ Get tcl8.4 from your distribution.
 LatexCommand href
 name "here"
 target "http://sourceforge.net/projects/blt/files/BLT/BLT%202.4z/"
+literal "false"
 
 \end_inset
 
@@ -111890,6 +111991,7 @@ target "http://sourceforge.net/projects/blt/files/BLT/BLT%202.4z/"
 LatexCommand href
 name "blt wiki"
 target "http://wiki.tcl.tk/199"
+literal "false"
 
 \end_inset
 
@@ -112091,6 +112193,7 @@ blt source files have been downloaded from the
 LatexCommand href
 name "blt web page"
 target "ftp://www.sourceforge.net/projects/blt/files/BLT2.4z.tar.gz"
+literal "false"
 
 \end_inset
 
@@ -112104,6 +112207,7 @@ blt24.dll
 LatexCommand href
 name "7z compressed file"
 target "http://ngspice.sourceforge.net/experimental/blt2.4z.7z"
+literal "false"
 
 \end_inset
 
@@ -112130,6 +112234,7 @@ wish86t.exe
 LatexCommand href
 name "7z compressed file"
 target "http://ngspice.sourceforge.net/experimental/visualc-tcl.7z"
+literal "false"
 
 \end_inset
 
@@ -112162,6 +112267,7 @@ You may download the compiled binaries, including tcl, tk, blt and tclspice,
 \begin_inset CommandInset href
 LatexCommand href
 target "http://ngspice.sourceforge.net/experimental/tclspice-25.7z"
+literal "false"
 
 \end_inset
 
@@ -115420,6 +115526,7 @@ The first examples is a LC band pass filter, where L and C device parameters
 LatexCommand href
 name "CVS repository"
 target "http://ngspice.cvs.sourceforge.net/viewvc/ngspice/ngspice/ng-spice-rework/examples/Monte_Carlo/MonteCarlo.sp?view=log"
+literal "false"
 
 \end_inset
 
@@ -115732,6 +115839,7 @@ A more sophisticated input file for Monte Carlo simulation is distributed
 LatexCommand href
 name "or git repository"
 target "http://ngspice.git.sourceforge.net/git/gitweb.cgi?p=ngspice/ngspice;a=blob;f=examples/Monte_Carlo/MC_ring.sp;h=58e5c141f5abcb6aa1e22cfcc0d22acabae56170;hb=HEAD"
+literal "false"
 
 \end_inset
 
@@ -116203,6 +116311,7 @@ Friedrich Schmidt (see
 LatexCommand href
 name "his web site"
 target "http://members.aon.at/fschmid7/page_2_1.html"
+literal "false"
 
 \end_inset
 
@@ -116223,6 +116332,7 @@ reference "sec:SCRIPTS"
 LatexCommand href
 name "here"
 target "http://members.aon.at/fschmid7/examples_new.zip"
+literal "false"
 
 \end_inset
 
@@ -116233,6 +116343,7 @@ target "http://members.aon.at/fschmid7/examples_new.zip"
 LatexCommand href
 name "ngspice optimizer directory"
 target "http://ngspice.sourceforge.net/optimizers/ngspice-optimizer.7z"
+literal "false"
 
 \end_inset
 
@@ -116281,6 +116392,7 @@ Werner Hoch has developed a ngspice optimization procedure based on the
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-21"
+literal "true"
 
 \end_inset
 
@@ -116290,6 +116402,7 @@ key "key-21"
 LatexCommand href
 name "web page"
 target "http://www.h-renrew.de/h/python_spice/optimisation.html"
+literal "false"
 
 \end_inset
 
@@ -116306,6 +116419,7 @@ The
 LatexCommand href
 name "ASCO optimizer"
 target "http://asco.sourceforge.net/index.html"
+literal "false"
 
 \end_inset
 
@@ -116314,6 +116428,7 @@ target "http://asco.sourceforge.net/index.html"
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-21"
+literal "true"
 
 \end_inset
 
@@ -116324,6 +116439,7 @@ key "key-21"
 LatexCommand href
 name "here"
 target "http://ngspice.sourceforge.net/optimizers/asco-dist.7z"
+literal "false"
 
 \end_inset
 
@@ -116344,6 +116460,7 @@ ASCO is a standalone executable, which communicates with ngspice via ngspice
 LatexCommand href
 name "MPICH2"
 target "http://www.mcs.anl.gov/research/projects/mpich2/"
+literal "false"
 
 \end_inset
 
@@ -116368,6 +116485,7 @@ Setting up an optimization project with ASCO requires advanced know-how
 LatexCommand href
 name "here"
 target "http://asco.sourceforge.net/manual.html"
+literal "false"
 
 \end_inset
 
@@ -116888,6 +117006,7 @@ inv.cfg
 \begin_inset CommandInset citation
 LatexCommand cite
 key "key-22"
+literal "true"
 
 \end_inset
 
@@ -117438,6 +117557,7 @@ MOS level 9 description
 LatexCommand bibitem
 label "1"
 key "key-1"
+literal "true"
 
 \end_inset
 
@@ -117457,6 +117577,7 @@ A.
 LatexCommand bibitem
 label "2"
 key "key-2"
+literal "true"
 
 \end_inset
 
@@ -117473,6 +117594,7 @@ key "key-2"
 LatexCommand href
 name "ERL Memo No. ERL M90/19"
 target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1990/1429.html"
+literal "false"
 
 \end_inset
 
@@ -117485,6 +117607,7 @@ target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1990/1429.html"
 LatexCommand bibitem
 label "3"
 key "key-3"
+literal "true"
 
 \end_inset
 
@@ -117508,6 +117631,7 @@ SPICE2 Implementation of BSIM'
 LatexCommand bibitem
 label "4"
 key "key-4"
+literal "true"
 
 \end_inset
 
@@ -117527,6 +117651,7 @@ a, Berkeley, November 1984
 LatexCommand bibitem
 label "5"
 key "key-5"
+literal "true"
 
 \end_inset
 
@@ -117539,6 +117664,7 @@ Design and Modeling of Deep Submicrometer MOSFETSs'
 LatexCommand href
 name "ERL Memo Nos. ERL M90/90"
 target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1990/1601.html"
+literal "false"
 
 \end_inset
 
@@ -117551,6 +117677,7 @@ target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1990/1601.html"
 LatexCommand bibitem
 label "6"
 key "key-6"
+literal "true"
 
 \end_inset
 
@@ -117566,6 +117693,7 @@ Analysis and SPICE implementation of High Temperature Effects on MOSFET
 LatexCommand bibitem
 label "7"
 key "key-7"
+literal "true"
 
 \end_inset
 
@@ -117581,6 +117709,7 @@ Simulation of Temperature Effects in MOSFETs (STEIM)
 LatexCommand bibitem
 label "8"
 key "key-8"
+literal "true"
 
 \end_inset
 
@@ -117600,6 +117729,7 @@ J.S.
 LatexCommand bibitem
 label "9"
 key "key-9"
+literal "true"
 
 \end_inset
 
@@ -117622,6 +117752,7 @@ An Improved FET Model for Computer Simulators
 LatexCommand bibitem
 label "10"
 key "key-10"
+literal "true"
 
 \end_inset
 
@@ -117642,6 +117773,7 @@ Simulation and Modeling
 LatexCommand bibitem
 label "11"
 key "key-11"
+literal "true"
 
 \end_inset
 
@@ -117658,6 +117790,7 @@ GaAs FET Device and Circuit Simulation in SPICE
 LatexCommand bibitem
 label "12"
 key "key-12"
+literal "true"
 
 \end_inset
 
@@ -117670,6 +117803,7 @@ BSIM3v3.2.2 MOSFET Model User's Manual
 LatexCommand href
 name "BSIM3v3.2.2"
 target "http://ngspice.sourceforge.net/external-documents/models/bsim322_manual.pdf"
+literal "false"
 
 \end_inset
 
@@ -117681,6 +117815,7 @@ target "http://ngspice.sourceforge.net/external-documents/models/bsim322_manual.
 LatexCommand bibitem
 label "13"
 key "key-13"
+literal "true"
 
 \end_inset
 
@@ -117693,6 +117828,7 @@ BSIM3.v3.3.0 MOSFET Model User's Manual
 LatexCommand href
 name "BSIM3v3.3.0"
 target "http://ngspice.sourceforge.net/external-documents/models/bsim330_manual.pdf"
+literal "false"
 
 \end_inset
 
@@ -117704,6 +117840,7 @@ target "http://ngspice.sourceforge.net/external-documents/models/bsim330_manual.
 LatexCommand bibitem
 label "14"
 key "key-14"
+literal "true"
 
 \end_inset
 
@@ -117720,6 +117857,7 @@ Nutmeg Programmer's Manual
 LatexCommand bibitem
 label "15"
 key "key-15"
+literal "true"
 
 \end_inset
 
@@ -117729,6 +117867,7 @@ Thomas L.
 LatexCommand href
 name "SPICE3 Version 3C1 User's Guide"
 target "www.eecs.berkeley.edu/Pubs/TechRpts/1989/ERL-89-46.pdf"
+literal "false"
 
 \end_inset
 
@@ -117741,6 +117880,7 @@ target "www.eecs.berkeley.edu/Pubs/TechRpts/1989/ERL-89-46.pdf"
 LatexCommand bibitem
 label "16"
 key "key-16"
+literal "true"
 
 \end_inset
 
@@ -117756,6 +117896,7 @@ The C Programming Language
 LatexCommand bibitem
 label "17"
 key "key-17"
+literal "true"
 
 \end_inset
 
@@ -117777,6 +117918,7 @@ Code-Level Modeling in XSPICE
 LatexCommand bibitem
 label "18"
 key "key-18"
+literal "true"
 
 \end_inset
 
@@ -117800,6 +117942,7 @@ A Physically Based Compact Model of Partially Depleted SOI MOSFETs for Analog
 LatexCommand bibitem
 label "19"
 key "key-19"
+literal "true"
 
 \end_inset
 
@@ -117824,6 +117967,7 @@ A Realistic Large-signal MESFET Model for SPICE
 LatexCommand bibitem
 label "20"
 key "key-20"
+literal "true"
 
 \end_inset
 
@@ -117844,6 +117988,7 @@ Integrating RTS Noise into Circuit Analysis
 LatexCommand bibitem
 label "21"
 key "key-21"
+literal "true"
 
 \end_inset
 
@@ -117858,6 +118003,7 @@ Differential Evolution
 LatexCommand href
 name "report download"
 target "http://www.icsi.berkeley.edu/~storn/TR-95-012.pdf"
+literal "false"
 
 \end_inset
 
@@ -117866,6 +118012,7 @@ target "http://www.icsi.berkeley.edu/~storn/TR-95-012.pdf"
 LatexCommand href
 name "DE web page"
 target "http://www.icsi.berkeley.edu/~storn/code.html"
+literal "false"
 
 \end_inset
 
@@ -117877,6 +118024,7 @@ target "http://www.icsi.berkeley.edu/~storn/code.html"
 LatexCommand bibitem
 label "22"
 key "key-22"
+literal "true"
 
 \end_inset
 
@@ -117901,6 +118049,7 @@ Matching Properties of MOS Transistors
 LatexCommand bibitem
 label "23"
 key "key-23"
+literal "true"
 
 \end_inset
 
@@ -117915,6 +118064,7 @@ model of memristive devices with threshold
 \begin_inset CommandInset href
 LatexCommand href
 target "http://arxiv.org/pdf/1204.2600.pdf"
+literal "false"
 
 \end_inset
 
@@ -117985,6 +118135,7 @@ The XSPICE option has been developed by the Computer Science and Information
 LatexCommand href
 name "ngspice web site"
 target "http://ngspice.sourceforge.net/literature.html"
+literal "false"
 
 \end_inset
 
@@ -121547,6 +121698,8 @@ So long.
 \begin_inset CommandInset index_print
 LatexCommand printindex
 type "idx"
+name "Index"
+literal "true"
 
 \end_inset
 
@@ -121608,6 +121761,7 @@ n at the
 LatexCommand href
 name "XSPICE web page"
 target "http://users.ece.gatech.edu/~mrichard/Xspice/"
+literal "false"
 
 \end_inset
 
@@ -128929,6 +129083,7 @@ reference "cap:User-Defined-Node-Macros"
 LatexCommand href
 name "Interface Diesign Document for the XSPICE Simulator"
 target "http://users.ece.gatech.edu/~mrichard/Xspice/XSpice_InterfaceDesignDoc_Sep92.pdf"
+literal "false"
 
 \end_inset
 
@@ -131214,6 +131369,7 @@ The CIDER User’s Manual that follows is derived from the original manual
 LatexCommand href
 name "PhD thesis"
 target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1993/2382.html"
+literal "false"
 
 \end_inset
 
@@ -131227,6 +131383,7 @@ target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1993/2382.html"
 LatexCommand href
 name "TechRpt ERL-90-96"
 target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1990/1611.html"
+literal "false"
 
 \end_inset
 
@@ -131235,6 +131392,7 @@ target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1990/1611.html"
 LatexCommand href
 name "TechRpt ERL-88-71"
 target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1988/1118.htmlTechRpt "
+literal "false"
 
 \end_inset
 
@@ -140515,7 +140673,7 @@ status open
 x.mesh w=0.75 h.e=0.001 h.m=0.l ratio=1.5
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Plain Layout
 
 x.mesh w=2.25 h.s=0.001 h.m=0.l ratio=1.5 
 \end_layout
@@ -143035,6 +143193,7 @@ The original
 LatexCommand href
 name "Cider User's manual"
 target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1993/2382.html"
+literal "false"
 
 \end_inset
 
@@ -143047,6 +143206,7 @@ target "http://www.eecs.berkeley.edu/Pubs/TechRpts/1993/2382.html"
 LatexCommand href
 name "ngspice users' mailing list"
 target "http://sourceforge.net/mailarchive/forum.php?forum_name=ngspice-users"
+literal "false"
 
 \end_inset
 
@@ -146369,6 +146529,7 @@ Further detailed descriptions will not be given here.
 LatexCommand href
 name "pdf manual (tarred)"
 target "http://www-device.eecs.berkeley.edu/bsim/Files/BSIM3/ftpv330/Mod_doc/b3v33manu.tar"
+literal "false"
 
 \end_inset
 
@@ -149551,6 +149712,7 @@ Negative capacitance values may occur, depending on the internal calculation.
 LatexCommand href
 name "BSIM4 and MOSFET modeling by Liu and Hu"
 target "http://ngspice.sourceforge.net/books.html"
+literal "false"
 
 \end_inset
 
@@ -149576,6 +149738,7 @@ Detailed descriptions will not be given here.
 LatexCommand href
 name "pdf manual"
 target "http://www-device.eecs.berkeley.edu/bsim/Files/BSIM4/BSIM470/BSIM470_Manual.pdf"
+literal "false"
 
 \end_inset
 
@@ -149755,6 +149918,7 @@ Download source from Git as described on the
 LatexCommand href
 name "sourceforge ngspice Git page"
 target "http://sourceforge.net/scm/?type=git&group_id=38962"
+literal "false"
 
 \end_inset
 
@@ -150036,6 +150200,7 @@ To learn more about Git, which can be both powerful and difficult to master,
 \begin_inset CommandInset href
 LatexCommand href
 target "http://git-scm.com/"
+literal "false"
 
 \end_inset
 
@@ -150043,6 +150208,7 @@ target "http://git-scm.com/"
 \begin_inset CommandInset href
 LatexCommand href
 target "http://git-scm.com/documentation"
+literal "false"
 
 \end_inset
 
@@ -150494,6 +150660,7 @@ reference "par:XSPICE-Software-User's"
 LatexCommand href
 name "GNU readline support"
 target "http://tiswww.case.edu/php/chet/readline/rltop.html"
+literal "false"
 
 \end_inset
 
@@ -150530,6 +150697,7 @@ target "http://tiswww.case.edu/php/chet/readline/rltop.html"
 LatexCommand href
 name "ADMS section"
 target "http://ngspice.sourceforge.net/admshowto.html"
+literal "false"
 
 \end_inset
 
@@ -150551,6 +150719,7 @@ target "http://ngspice.sourceforge.net/admshowto.html"
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.thrysoee.dk/editline/"
+literal "false"
 
 \end_inset
 
@@ -150696,6 +150865,7 @@ not
 LatexCommand href
 name "www.fftw.org"
 target "www.fftw.org"
+literal "false"
 
 \end_inset
 
@@ -150829,6 +150999,7 @@ Enable the NEWPRED symbol in the code.
 \begin_inset CommandInset href
 LatexCommand href
 target "http://gss-tcad.sourceforge.net"
+literal "false"
 
 \end_inset
 
@@ -151691,6 +151862,7 @@ Install Microsoft Visual Studio 2017.
 \begin_inset CommandInset href
 LatexCommand href
 target "https://www.visualstudio.com/"
+literal "false"
 
 \end_inset
 
@@ -151718,6 +151890,7 @@ Compilation of the ngspice and XSPICE codes requires the installation of
 LatexCommand href
 name "winflexbison"
 target "https://sourceforge.net/projects/winflexbison/files/win_flex_bison-latest.zip/download"
+literal "false"
 
 \end_inset
 
@@ -151746,6 +151919,7 @@ Download ngspice.
 LatexCommand href
 name "ngspice git page"
 target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/"
+literal "false"
 
 \end_inset
 
@@ -151759,6 +151933,7 @@ target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/"
 LatexCommand href
 name "git for Windows"
 target "https://git-for-windows.github.io/"
+literal "false"
 
 \end_inset
 
@@ -152284,6 +152459,7 @@ reference "subsec:fft:-fast-Fourier"
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.fftw.org/install/windows.html"
+literal "false"
 
 \end_inset
 
@@ -152758,6 +152934,7 @@ available for example
 LatexCommand href
 name "here"
 target "https://git-for-windows.github.io/"
+literal "false"
 
 \end_inset
 
@@ -152773,6 +152950,7 @@ Download source from Git as described on the
 LatexCommand href
 name "sourceforge ngspice Git page"
 target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/"
+literal "false"
 
 \end_inset
 
@@ -152905,6 +153083,7 @@ To learn more about Git, which can be both powerful and difficult to master,
 \begin_inset CommandInset href
 LatexCommand href
 target "http://git-scm.com/"
+literal "false"
 
 \end_inset
 
@@ -152912,6 +153091,7 @@ target "http://git-scm.com/"
 \begin_inset CommandInset href
 LatexCommand href
 target "http://git-scm.com/documentation"
+literal "false"
 
 \end_inset
 
@@ -152923,6 +153103,7 @@ MINGW and MSYS can be downloaded from
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.mingw.org/"
+literal "false"
 
 \end_inset
 
@@ -152960,6 +153141,7 @@ Bison 2.0 is now superseded by newer releases
 LatexCommand href
 name "Bison 2.4"
 target "https://sourceforge.net/projects/mingw/files/MSYS/Extension/bison/"
+literal "false"
 
 \end_inset
 
@@ -152972,6 +153154,7 @@ The last three are from
 LatexCommand href
 name "GnuWin"
 target "https://sourceforge.net/projects/gnuwin32/files/"
+literal "false"
 
 \end_inset
 
@@ -152984,6 +153167,7 @@ A more recent and well managable development environment is
 LatexCommand href
 name "msys2"
 target "https://www.msys2.org/"
+literal "false"
 
 \end_inset
 
@@ -153046,6 +153230,7 @@ See either
 \begin_inset CommandInset href
 LatexCommand href
 target "http://mingw-w64.org/"
+literal "false"
 
 \end_inset
 
@@ -153053,6 +153238,7 @@ target "http://mingw-w64.org/"
 \begin_inset CommandInset href
 LatexCommand href
 target "http://tdm-gcc.tdragon.net/"
+literal "false"
 
 \end_inset
 
@@ -153121,6 +153307,7 @@ Options used in the script:
 LatexCommand href
 name "ADMS section"
 target "http://ngspice.sourceforge.net/admshowto.html"
+literal "false"
 
 \end_inset
 
@@ -154231,6 +154418,7 @@ If you happen to experience an error during compilation of ngspice, please
 LatexCommand href
 name "ngspice bug tracker"
 target "http://sourceforge.net/tracker/?group_id=38962&atid=423915"
+literal "false"
 
 \end_inset
 
@@ -154257,6 +154445,7 @@ The license for this document is covered by the
 LatexCommand href
 name "Creative Commons Attribution Share-Alike (CC-BY-SA) v4.0."
 target "https://creativecommons.org/licenses/by-sa/4.0/"
+literal "false"
 
 \end_inset
 
@@ -154269,6 +154458,7 @@ See
 LatexCommand href
 name "here"
 target "https://creativecommons.org/licenses/by-sa/4.0/legalcode"
+literal "false"
 
 \end_inset
 
@@ -154304,6 +154494,7 @@ reference "subsec:`Modified'-BSD-license"
 LatexCommand href
 name "Spice link at UCB"
 target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
+literal "false"
 
 \end_inset
 
@@ -154339,6 +154530,7 @@ This is a human-readable summary of (and not a substitute for) the license
 LatexCommand href
 name "CC-BY-SA"
 target "https://creativecommons.org/licenses/by-sa/4.0/"
+literal "false"
 
 \end_inset
 
@@ -154419,6 +154611,7 @@ This deed highlights only some of the key features and terms of the
 LatexCommand href
 name "actual license"
 target "https://creativecommons.org/licenses/by-sa/4.0/legalcode"
+literal "false"
 
 \end_inset
 
@@ -154429,6 +154622,7 @@ target "https://creativecommons.org/licenses/by-sa/4.0/legalcode"
 LatexCommand href
 name "actual license"
 target "https://creativecommons.org/licenses/by-sa/4.0/legalcode"
+literal "false"
 
 \end_inset
 
@@ -154496,6 +154690,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
 LatexCommand href
 name "Source"
 target "https://opensource.org/licenses/BSD-3-Clause"
+literal "false"
 
 \end_inset
 
@@ -154516,6 +154711,7 @@ The SPICE license is the
 LatexCommand href
 name "Spice link at UCB"
 target "http://embedded.eecs.berkeley.edu/pubs/downloads/spice/index.htm"
+literal "false"
 
 \end_inset
 
@@ -154691,6 +154887,7 @@ All `old' BSD licenses (of SPICE or CIDER) have been changed to the `modified'
 \begin_inset CommandInset href
 LatexCommand href
 target "ftp://ftp.cs.berkeley.edu/pub/4bsd/README.Impt.License.Change"
+literal "false"
 
 \end_inset
 
@@ -154758,6 +154955,7 @@ According to
 \begin_inset CommandInset href
 LatexCommand href
 target "http://users.ece.gatech.edu/mrichard/Xspice/"
+literal "false"
 
 \end_inset
 
@@ -154779,6 +154977,7 @@ Both software packages are copyrighted and are released under LGPLv2
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.gnu.org/licenses/lgpl-2.1.html"
+literal "false"
 
 \end_inset
 
@@ -154795,6 +154994,7 @@ The readline manual at
 \begin_inset CommandInset href
 LatexCommand href
 target "http://tiswww.case.edu/php/chet/readline/rltop.html"
+literal "false"
 
 \end_inset
 
@@ -154811,6 +155011,7 @@ According to
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.gnu.org/licenses/license-list.html"
+literal "false"
 
 \end_inset
 
