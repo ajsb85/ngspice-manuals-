@@ -70580,14 +70580,28 @@ name "subsec:DC-Solution-Options"
 
 \end_inset
 
-DC Solution Options
+OP and DC Solution Options
 \end_layout
 
 \begin_layout Standard
-The following options controls properties pertaining to DC analysis and
- algorithms.
- Since transient analysis is based on DC many of the options affect the
- latter one.
+The following options controls properties pertaining to DC and OP (operating
+ point) analysis and algorithms.
+ Since transient analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Transient-Analysis-Options"
+
+\end_inset
+
+) is based on OP, many of the options affect transient simulation as well.
+ AC analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:AC-Solution-Options"
+
+\end_inset
+
+) can be performed only when a stable operating point has been found.
 \end_layout
 
 \begin_layout Description
