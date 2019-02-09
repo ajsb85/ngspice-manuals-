@@ -70602,6 +70602,13 @@ GMIN=x resets the value of GMIN, the minimum conductance allowed by the
 \end_layout
 
 \begin_layout Description
+GMINSTEPS=x [*] sets the number of Gmin steps to be attempted.
+ If the value is set to zero, the standard gmin stepping algorithm is skipped.
+ The standard behavior is that gmin stepping is tried before going to the
+ source stepping algorithm.
+\end_layout
+
+\begin_layout Description
 ITL1=x resets the dc iteration limit.
  The default is 100.
 \end_layout
@@ -70856,13 +70863,6 @@ CONVSTEP=x relative step limit applied to code models.
 
 \begin_layout Description
 CONVABSSTEP=x absolute step limit applied to code models.
-\end_layout
-
-\begin_layout Description
-GMINSTEPS=x [*] sets the number of Gmin steps to be attempted.
- If the value is set to zero, the standard gmin stepping algorithm is skipped.
- The standard behavior is that gmin stepping is tried before going to the
- source stepping algorithm.
 \end_layout
 
 \begin_layout Description
