@@ -14844,7 +14844,7 @@ value
  than or equal to 1.
  Using the `dot' convention for drawing the coupled inductors, place a `dot'
  on the first node of each inductor.
- If you have more than two inductors, pairwise coupling is supported.
+ If you have more than two inductors interacting, pairwise coupling is supported.
 \end_layout
 
 \begin_layout Standard
@@ -14920,7 +14920,7 @@ K13 L1 L3 0.98
 \end_layout
 
 \begin_layout Standard
-When there are more than two coupled inductors in a netlist, some combination
+When there are more than two inductors coupled for interaction, some combination
  of coupling constants are not possible physically because the magnetic
  fields then would violate energy conservation.
  ngspice checks the coupling matrix for such conditions and issues a warning.
