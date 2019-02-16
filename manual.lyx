@@ -14842,7 +14842,88 @@ value
 \series default
  is the coefficient of coupling, K, which must be greater than 0 and less
  than or equal to 1.
- Using the `dot' convention, place a `dot' on the first node of each inductor.
+ Using the `dot' convention for drawing the coupled inductors, place a `dot'
+ on the first node of each inductor.
+ If you have more than two inductors, pairwise coupling is supported.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Pairwise coupling of more than two inductors:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+L1 1 0  10u
+\end_layout
+
+\begin_layout Plain Layout
+
+L2 2 0  11u
+\end_layout
+
+\begin_layout Plain Layout
+
+L3 3 0  10u
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+K12 L1 L2 0.99
+\end_layout
+
+\begin_layout Plain Layout
+
+K23 L2 L3 0.99
+\end_layout
+
+\begin_layout Plain Layout
+
+K13 L1 L3 0.98
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+When there are more than two coupled inductors in a netlist, some combination
+ of coupling constants are not possible physically because the magnetic
+ fields then would violate energy conservation.
+ ngspice checks the coupling matrix for such conditions and issues a warning.
 \end_layout
 
 \begin_layout Subsection
