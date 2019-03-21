@@ -92244,6 +92244,135 @@ Linearize
  will take time data from transient analysis scale vector.
 \end_layout
 
+\begin_layout Standard
+The 
+\family typewriter
+linearize
+\family default
+ command may be used to create a linearized cutout of the original vector
+ by defining the vectors
+\family typewriter
+ lin-tstart
+\family default
+,
+\family typewriter
+ lin-tstop
+\family default
+, and
+\family typewriter
+ lin-tstep
+\family default
+ before issuing the 
+\family typewriter
+linearize
+\family default
+ command.
+ At least 
+\family typewriter
+lin-tstart
+\family default
+ or 
+\family typewriter
+lin-tstop
+\family default
+ has to be defined.
+ This may be used to plot just a portion of a vector, or to prepare a better
+ fft by skipping the start-up phase of a ring oscillator.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Excerpt from the ring oscillator example soi/ring51_40.sp:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* original time scale by .tran command is from 0 to 16ns
+\end_layout
+
+\begin_layout Plain Layout
+
+save  out25 out50
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+plot out25 out50
+\end_layout
+
+\begin_layout Plain Layout
+
+let lin-tstart = 4n $ skip the start-up phase
+\end_layout
+
+\begin_layout Plain Layout
+
+let lin-tstop = 14n $ end earlier(just for demonstration)
+\end_layout
+
+\begin_layout Plain Layout
+
+let lin-tstep = 5p
+\end_layout
+
+\begin_layout Plain Layout
+
+linearize out25 out50
+\end_layout
+
+\begin_layout Plain Layout
+
+plot out25 out50
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The 
+\family typewriter
+linearize
+\family default
+ command should explicitely name the vectors of interest.
+ Otherwise warning messages pop up that the vectors lin-tstart etc cannot
+ be linearized.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -102329,6 +102458,19 @@ sqrnoise
 
 \family default
 .
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+stepsizelimit
+\family default
+ Setting this variable to a value as TSTEP in .spiceinit will retain the
+ (old) behaviour that the maximum step size during transient simulation
+ is given by TSTEP.
+ If not set, ngspice may choose a larger step size that potentially speeds
+ up the simulation.
+ However precision may suffer, so one has to find a compromise.
 \end_layout
 
 \begin_layout Description
