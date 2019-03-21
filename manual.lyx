@@ -101823,6 +101823,31 @@ print col
 \begin_layout Description
 
 \family typewriter
+nosavecurrents
+\family default
+ If set by '
+\family typewriter
+set nosavecurrents
+\family default
+' and followed by '
+\family typewriter
+reset
+\family default
+', the setting of internal current vectors (
+\family typewriter
+.options savecurrents
+\family default
+) is suppressed.
+ This is useful in ac simulation which does not support '
+\family typewriter
+options savecurrents
+\family default
+' and you have a mix of several simulations in a single script.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 nosort
 \family default
  Don't let 
