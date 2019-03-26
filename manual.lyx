@@ -219,23 +219,30 @@ reference "sec:To-Do"
 .
  More is surely needed.
  You are invited to report bugs, missing items, wrongly described items,
- bad English style etc.
+ bad English style, etc.
 \end_layout
 
 \begin_layout Section*
-How to use this manual
+How to use this Manual
 \end_layout
 
 \begin_layout Standard
-The manual is a `work in progress'.
+The manual is a 
+\begin_inset Quotes eld
+\end_inset
+
+work in progress.
+\begin_inset Quotes erd
+\end_inset
+
  It may accompany a specific ngspice release, e.g.
  ngspice-24 as manual version 24.
  If its name contains `Version xxplus', it describes the actual code status,
  found at the date of issue in the Git Source Code Management (SCM) tool.
- The manual is intended to provide a complete description of the ngspice
- functionality, its features, commands, or procedures.
- It is not a book about learning SPICE usage, but the novice user may find
- some hints how to start using ngspice.
+ This manual is intended to provide a complete description of ngspice's
+ functionality, features, commands, and procedures.
+ This manual is not a book about learning SPICE usage, however the novice
+ user may find some hints how to start using ngspice.
  Chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -835,8 +842,18 @@ Ngspice is an update of Spice3f5, the last Berkeley's release of Spice3
 \end_layout
 
 \begin_layout Standard
-Ngspice has built-in models for the semiconductor devices, and the user
- need specify only the pertinent model parameter values.
+Ngspice has built-in
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+This shouldn't be part of the introduction.
+\end_layout
+
+\end_inset
+
+ models for the semiconductor devices, and the user need specify only the
+ pertinent model parameter values.
  There are three models for bipolar junction transistors, all based on the
  integral-charge model of Gummel and Poon; however, if the Gummel-Poon parameter
 s are not specified, the basic model (BJT) reduces to the simpler Ebers-Moll
@@ -1127,8 +1144,7 @@ ly modeled devices.
 or devices: resistors, MOS capacitors, diodes, BJTs, JFETs and MOSFETs.
  BJTs and JFETs can be modeled with or without a substrate contact.
  Support has been added for the management of device internal states.
- Post-processing of device states can be performed using the ngnutmeg user
- interface.
+ 
 \end_layout
 
 \begin_layout Subsubsection
@@ -1216,9 +1232,9 @@ DC Analysis
 \end_layout
 
 \begin_layout Standard
-The dc analysis portion of ngspice determines the dc operating point of
+The DC analysis portion of ngspice determines the dc operating point of
  the circuit with inductors shorted and capacitors opened.
- The dc analysis options are specified on the 
+ DC analysis options are specified on the 
 \family typewriter
 .DC
 \family default
@@ -1234,10 +1250,10 @@ The dc analysis portion of ngspice determines the dc operating point of
 \end_layout
 
 \begin_layout Standard
-There is assumed to be no time dependence on any of the sources within the
- system description.
+DC analysis does not consider any time dependence on any of the sources
+ within the system description.
  The simulator algorithm subdivides the circuit into those portions that
- require the analog simulator algorithm and such that require the event-driven
+ require the analog simulator algorithm and those that require the event-driven
  algorithm.
  Each subsystem block is then iterated to solution, with the interfaces
  between analog nodes and event-driven nodes iterated for consistency across
@@ -1256,12 +1272,12 @@ A dc analysis is automatically performed prior to a transient analysis to
  determine the transient initial conditions, and prior to an ac small-signal
  analysis to determine the linearized, small-signal models for nonlinear
  devices.
- If requested, the dc small-signal value of a transfer function (ratio of
+ If requested, the DC small-signal value of a transfer function (ratio of
  output variable to input source), input resistance, and output resistance
- is also computed as a part of the dc solution.
- The dc analysis can also be used to generate dc transfer curves: a specified
+ is also computed as a part of the DC solution.
+ DC analysis can also be used to generate DC transfer curves: a specified
  independent voltage, current source, resistor or temperature is stepped
- over a user-specified range and the dc output variables are stored for
+ over a user-specified range and the DC output variables are stored for
  each sequential source value.
 \end_layout
 
@@ -1300,8 +1316,8 @@ Transient Analysis
 
 \begin_layout Standard
 Transient analysis is an extension of DC analysis to the time domain.
- A transient analysis begins by obtaining a DC solution to provide a point
- of departure for simulating time-varying behavior.
+ A transient analysis first obtains a DC solution to provide a point of
+ departure for simulating time-varying behavior.
  Once the DC solution is obtained, the time-dependent aspects of the system
  are reintroduced, and the two simulator algorithms incrementally solve
  for the time varying behavior of the entire system.
@@ -1327,11 +1343,12 @@ Pole-Zero Analysis
 \end_layout
 
 \begin_layout Standard
-The pole-zero analysis portion of Ngspice computes the poles and/or zeros
- in the small-signal ac transfer function.
- The program first computes the dc operating point and then determines the
- linearized, small-signal models for all the nonlinear devices in the circuit.
- This circuit is then used to find the poles and zeros of the transfer function.
+Pole-zero analysis in ngspice computes the poles and/or zeros in the small-signa
+l ac transfer function.
+ Ngspice first computes the dc operating point and then determines the linearize
+d, small-signal models for all the nonlinear devices in the circuit.
+ The small-signal circuit model is then used to find the poles and zeros
+ of the transfer function.
  Two types of transfer functions are allowed: one of the form (output voltage)/(
 input voltage) and the other of the form (output voltage)/(input current).
  These two types of transfer functions cover all the cases and one can find
@@ -1340,11 +1357,21 @@ input voltage) and the other of the form (output voltage)/(input current).
  The pole-zero analysis works with resistors, capacitors, inductors, linear-cont
 rolled sources, independent sources, BJTs, MOSFETs, JFETs and diodes.
  Transmission lines are not supported.
- The method used in the analysis is a sub-optimal numerical search.
+\end_layout
+
+\begin_layout Standard
+The method used in the analysis is a sub-optimal numerical search.
  For large circuits it may take a considerable time or fail to find all
  poles and zeros.
- For some circuits, the method becomes `lost' and finds an excessive number
- of poles or zeros.
+ Please note, that for some circuits, the method becomes 
+\begin_inset Quotes eld
+\end_inset
+
+lost
+\begin_inset Quotes erd
+\end_inset
+
+ and may find an excessive number of poles or zeros.
 \end_layout
 
 \begin_layout Subsection
@@ -1352,8 +1379,8 @@ Small-Signal Distortion Analysis
 \end_layout
 
 \begin_layout Standard
-The distortion analysis portion of Ngspice computes steady-state harmonic
- and intermodulation products for small input signal magnitudes.
+Distortion analysis in ngspice computes steady-state harmonic and intermodulatio
+n products for small input signal magnitudes.
  If signals of a single frequency are specified as the input to the circuit,
  the complex values of the second and third harmonics are determined at
  every point in the circuit.
@@ -1402,8 +1429,8 @@ Sensitivity Analysis
 \end_layout
 
 \begin_layout Standard
-Ngspice will calculate either the DC operating-point sensitivity or the
- AC small-signal sensitivity of an output variable with respect to all circuit
+Ngspice can calculate either the DC operating-point sensitivity or the AC
+ small-signal sensitivity of an output variable with respect to all circuit
  variables, including model parameters.
  Ngspice calculates the difference in an output variable (either a node
  voltage or a branch current) by perturbing each parameter of each device
@@ -1411,9 +1438,12 @@ Ngspice will calculate either the DC operating-point sensitivity or the
  Since the method is a numerical approximation, the results may demonstrate
  second order effects in highly sensitive parameters, or may fail to show
  very low but non-zero sensitivity.
- Further, since each variable is perturb by a small fraction of its value,
- zero-valued parameters are not analyzed (this has the benefit of reducing
- what is usually a very large amount of data).
+\end_layout
+
+\begin_layout Standard
+Since each variable is perturbated by a small fraction of its value, zero-valued
+ parameters are not analyzed, reducing what is usually a very large amount
+ of data.
 \end_layout
 
 \begin_layout Subsection
@@ -1421,13 +1451,13 @@ Noise Analysis
 \end_layout
 
 \begin_layout Standard
-The noise analysis portion of Ngspice gives the device-generated noise for
- a given circuit.
+Noise analysis in ngspice measures the device-generated noise for a given
+ circuit.
  When provided with an input source and an output port, the analysis calculates
  the noise contributions of each device, and each noise generator within
- the device, to the output port voltage.
- It also calculates the equivalent input noise of the circuit, based on
- the output noise.
+ each device, as measured as a voltage at the output port.
+ Noise analysis also calculates the equivalent input noise of the circuit,
+ based on the output noise.
  This is done for every frequency point in a specified range - the calculated
  value of the noise corresponds to the spectral density of the circuit variable
  viewed as a stationary Gaussian stochastic process.
