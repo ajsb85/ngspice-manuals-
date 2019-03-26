@@ -842,77 +842,8 @@ Ngspice is an update of Spice3f5, the last Berkeley's release of Spice3
 \end_layout
 
 \begin_layout Standard
-Ngspice has built-in
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-This shouldn't be part of the introduction.
-\end_layout
-
-\end_inset
-
- models for the semiconductor devices, and the user need specify only the
- pertinent model parameter values.
- There are three models for bipolar junction transistors, all based on the
- integral-charge model of Gummel and Poon; however, if the Gummel-Poon parameter
-s are not specified, the basic model (BJT) reduces to the simpler Ebers-Moll
- model.
- In either case and in either models, charge storage effects, ohmic resistances,
- and a current-dependent output conductance may be included.
- The second bipolar model BJT2 adds dc current computation in the substrate
- diode.
- The third model (VBIC) contains further enhancements for advanced bipolar
- devices.
-\end_layout
-
-\begin_layout Standard
-The semiconductor diode model can be used for either junction diodes or
- Schottky barrier diodes.
- There are two models for JFET: the first (JFET) is based on the model of
- Shichman and Hodges, the second (JFET2) is based on the Parker-Skellern
- model.
- All the original six MOSFET models are implemented: MOS1 is described by
- a square-law I-V characteristic, MOS2 [1] is an analytical model, while
- MOS3 [1] is a semi-empirical model; MOS6 [2] is a simple analytic model
- accurate in the short channel region; MOS9, is a slightly modified Level
- 3 MOSFET model - not to confuse with Philips level 9; BSIM 1 [3, 4]; BSIM2
- [5] are the old BSIM (Berkeley Short-channel IGFET Model) models.
- MOS2, MOS3, and BSIM include second-order effects such as channel-length
- modulation, subthreshold conduction, scattering-limited velocity saturation,
- small-size effects, and charge controlled capacitances.
- The recent MOS models for submicron devices are the BSIM3 (
-\begin_inset CommandInset href
-LatexCommand href
-name "Berkeley BSIM3 web page"
-target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM3"
-literal "false"
-
-\end_inset
-
-) and BSIM4 (
-\begin_inset CommandInset href
-LatexCommand href
-name "Berkeley BSIM4 web page"
-target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM4"
-literal "false"
-
-\end_inset
-
-) models.
- Silicon-on-insulator MOS transistors are described by the SOI models from
- the BSIMSOI family (
-\begin_inset CommandInset href
-LatexCommand href
-name "Berkeley BSIMSOI web page"
-target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIMSOI"
-literal "false"
-
-\end_inset
-
-) and the STAG [18] one.
- There is partial support for a couple of HFET models and one model for
- MESA devices.
+Ngspice has built-in models for the semiconductor devices, and the user
+ need specify only the pertinent model parameter values.
 \end_layout
 
 \begin_layout Standard
@@ -1015,7 +946,72 @@ The response of a circuit is a function of the applied sources.
  of frequency.
  For transient analysis, the circuit response, including reactive elements,
  is analyzed to calculate the behavior of the circuit as a function of time.
- 
+\end_layout
+
+\begin_layout Subsection
+Device Models for Analog Simulation
+\end_layout
+
+\begin_layout Standard
+There are three models for bipolar junction transistors, all based on the
+ integral-charge model of Gummel and Poon; however, if the Gummel-Poon parameter
+s are not specified, the basic model (BJT) reduces to the simpler Ebers-Moll
+ model.
+ In either case and in either models, charge storage effects, ohmic resistances,
+ and a current-dependent output conductance may be included.
+ The second bipolar model BJT2 adds dc current computation in the substrate
+ diode.
+ The third model (VBIC) contains further enhancements for advanced bipolar
+ devices.
+\end_layout
+
+\begin_layout Standard
+The semiconductor diode model can be used for either junction diodes or
+ Schottky barrier diodes.
+ There are two models for JFET: the first (JFET) is based on the model of
+ Shichman and Hodges, the second (JFET2) is based on the Parker-Skellern
+ model.
+ All the original six MOSFET models are implemented: MOS1 is described by
+ a square-law I-V characteristic, MOS2 [1] is an analytical model, while
+ MOS3 [1] is a semi-empirical model; MOS6 [2] is a simple analytic model
+ accurate in the short channel region; MOS9, is a slightly modified Level
+ 3 MOSFET model - not to confuse with Philips level 9; BSIM 1 [3, 4]; BSIM2
+ [5] are the old BSIM (Berkeley Short-channel IGFET Model) models.
+ MOS2, MOS3, and BSIM include second-order effects such as channel-length
+ modulation, subthreshold conduction, scattering-limited velocity saturation,
+ small-size effects, and charge controlled capacitances.
+ The recent MOS models for submicron devices are the BSIM3 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Berkeley BSIM3 web page"
+target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM3"
+literal "false"
+
+\end_inset
+
+) and BSIM4 (
+\begin_inset CommandInset href
+LatexCommand href
+name "Berkeley BSIM4 web page"
+target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM4"
+literal "false"
+
+\end_inset
+
+) models.
+ Silicon-on-insulator MOS transistors are described by the SOI models from
+ the BSIMSOI family (
+\begin_inset CommandInset href
+LatexCommand href
+name "Berkeley BSIMSOI web page"
+target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIMSOI"
+literal "false"
+
+\end_inset
+
+) and the STAG [18] one.
+ There is partial support for a couple of HFET models and one model for
+ MESA devices.
 \end_layout
 
 \begin_layout Subsection
