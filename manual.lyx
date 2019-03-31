@@ -95956,6 +95956,116 @@ sourcepath
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
+name "subsec:Setcs:-Set-the"
+
+\end_inset
+
+Setcs: Set the value of a variable, case preserved
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+setcs [word]
+\end_layout
+
+\begin_layout Plain Layout
+
+setcs [word = value] ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Set the value of word to 
+\family sans
+value
+\family default
+, if it is present.
+ You can set any word to be any value, numeric or string.
+ If no value is given then the value is the Boolean `true'.
+ If you enter a string, you have to enclose it in double quotes.
+ 
+\family typewriter
+Setcs
+\family default
+ keeps the case of a 
+\family typewriter
+word
+\family default
+ string.
+\end_layout
+
+\begin_layout Standard
+The value of word may be inserted into a command by writing 
+\family typewriter
+$word
+\family default
+.
+ If a variable is set to a list of values that are enclosed in parentheses
+ (which must be separated from their values by white space), the value of
+ the variable is the list.
+ 
+\end_layout
+
+\begin_layout Standard
+The variables used by ngspice are listed in section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+Setcs
+\family default
+ entered without any parameter will list all variables set, and their values,
+ if applicable.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
 name "subsec:Setcirc*:-Change-the"
 
 \end_inset
