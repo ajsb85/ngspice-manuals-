@@ -95953,6 +95953,21 @@ sourcepath
 .
 \end_layout
 
+\begin_layout Standard
+
+\family typewriter
+Set
+\family default
+ automatically tries to distinguish between values given as numbers, strings
+ or lists.
+ If a string starts with a numerical value, like "2N5401_C", it is interpreted
+ as a real number 2n, i.e.
+ 2e-9.
+ The rest of the string is discarded.
+ To avoid this, add a space in front of the string, e.g.
+ " 2N5401_C".
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -96061,6 +96076,21 @@ Setcs
 \family default
  entered without any parameter will list all variables set, and their values,
  if applicable.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+Setcs
+\family default
+ automatically tries to distinguish between values given as numbers, strings
+ or lists.
+ If a string starts with a numerical value, like "2N5401_C", it is interpreted
+ as a real number 2n, i.e.
+ 2e-9.
+ The rest of the string is discarded.
+ To avoid this, add a space in front of the string, e.g.
+ " 2N5401_C".
 \end_layout
 
 \begin_layout Subsection
