@@ -682,6 +682,10 @@ Wolfgang Muees,
 \end_layout
 
 \begin_layout Quotation
+Jim Monte,
+\end_layout
+
+\begin_layout Quotation
 Paolo Nenzi,
 \end_layout
 
@@ -6099,8 +6103,8 @@ status open
 \series default
  parts are supposed to be default values of the parameters.
  However, in the current version of ngspice, they are not used and each
- invocation of the subcircuit must supply the _exact_ number of actual
- parameters.
+ invocation of the subcircuit must supply the _exact_ number of actual parameter
+s.
 \end_layout
 
 \begin_layout Standard
@@ -10358,8 +10362,8 @@ status open
 
 \begin_layout Plain Layout
 Simulating small valued resistors: If you need to simulate very small resistors
- (0.001 Ohm or less), you should use CCVS (transresistance). It is less
- efficient but improves overall numerical accuracy.
+ (0.001 Ohm or less), you should use CCVS (transresistance).
+ It is less efficient but improves overall numerical accuracy.
  Consider a small resistance as a large conductance.
  
 \end_layout
@@ -20985,8 +20989,8 @@ reference "sec:G-source-(non-linear"
 
 \end_inset
 
-) described in this chapter allow the generation of voltages or currents that
- result from evaluating a mathematical expression.
+) described in this chapter allow the generation of voltages or currents
+ that result from evaluating a mathematical expression.
  Internally E and G sources are converted to the more general B source.
  All three sources may be used to introduce behavioral modeling and analysis.
 \end_layout
@@ -21282,7 +21286,8 @@ The function `
 u
 \family default
 ' is the unit step function, with a value of one for arguments greater than
- zero, a value of 0.5 at zero, and a value of zero for arguments less than zero.
+ zero, a value of 0.5 at zero, and a value of zero for arguments less than
+ zero.
  The function `
 \family typewriter
 u2
@@ -21294,7 +21299,8 @@ u2
 uramp
 \family default
 ' is the integral of the unit step: for an input x, the value is zero if
- x is less than zero, or, if x is greater than or equal to zero, the value is x.
+ x is less than zero, or, if x is greater than or equal to zero, the value
+ is x.
  These three functions are useful in synthesizing piece-wise non-linear
  functions, though convergence may be adversely affected.
 \end_layout
@@ -23883,7 +23889,8 @@ POLY Sources
 \end_layout
 
 \begin_layout Standard
-Polynomial sources are only available when the XSPICE option (see Chapt. 
+Polynomial sources are only available when the XSPICE option (see Chapt.
+ 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Compilation-notes"
@@ -70273,8 +70280,8 @@ Analyses and Output Control (batch mode)
 \end_layout
 
 \begin_layout Standard
-The command lines described in this chapter are used to specify analyses and
- outputs within the circuit description file.
+The command lines described in this chapter are used to specify analyses
+ and outputs within the circuit description file.
  They start with a `
 \family typewriter
 .
@@ -71284,8 +71291,7 @@ spinit
 \family typewriter
 option
 \family default
- command (see
- 
+ command (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:Option*:"
@@ -71417,8 +71423,8 @@ The
 \family typewriter
 .nodeset all=val
 \family default
- sets all starting node voltages (except for the ground node) to
- the same value.
+ sets all starting node voltages (except for the ground node) to the same
+ value.
  In general, the 
 \family typewriter
 .nodeset
@@ -73555,9 +73561,9 @@ Transient noise analysis (at low frequency)
 \end_layout
 
 \begin_layout Standard
-In contrast to the analysis types described above, the transient noise
- simulation (noise current or voltage versus time) is not implemented as a dot
- command, but is integrated with the independent voltage source 
+In contrast to the analysis types described above, the transient noise simulatio
+n (noise current or voltage versus time) is not implemented as a dot command,
+ but is integrated with the independent voltage source 
 \family typewriter
 vsrc
 \family default
@@ -75896,10 +75902,10 @@ par(
 'expression'
 \series default
 \shape default
-\family default
  
 \family typewriter
 the use of_layout
+\end_layout
 
 \begin_layout Standard
 The 
@@ -76742,8 +76748,8 @@ If you start ngspice in batch mode using the -b command line option, the
  are printed to the console output.
  You may use the output redirection of your shell to direct this printout
  into a file (not available with MS Windows GUI).
- As an alternative, you may extend the ngspice command by specifying an output
- file:
+ As an alternative, you may extend the ngspice command by specifying an
+ output file:
 \end_layout
 
 \begin_layout Standard
@@ -77770,8 +77776,7 @@ Same as
 \family typewriter
 .SAVE
 \family default
- (see
- 
+ (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:.SAVE-Lines"
@@ -77888,8 +77893,8 @@ With the output lines
 \family typewriter
 .measure
 \family default
- evaluation, it is possible to add algebraic expressions for output, in addition
- to vectors.
+ evaluation, it is possible to add algebraic expressions for output, in
+ addition to vectors.
  All of these output lines accept 
 \family typewriter
 par
@@ -78064,6 +78069,7 @@ or between
  and 
 \family typewriter
 '.
+
 \family default
  Also,
 \family typewriter
@@ -78122,8 +78128,8 @@ Adding a voltage source in series
 \end_layout
 
 \begin_layout Standard
-The ngspice matrix solver determines node voltages and currents
- through independent voltage sources.
+The ngspice matrix solver determines node voltages and currents through
+ independent voltage sources.
  So to measure the currents through a resistor, you may add a voltage source
  in series with dc voltage 0.
 \end_layout
@@ -78394,8 +78400,8 @@ machine:0.0
 \end_layout
 
 \begin_layout Standard
-The MS Windows versions of ngspice and ngnutmeg have a native graphics
- interface (see Chapt.
+The MS Windows versions of ngspice and ngnutmeg have a native graphics interface
+ (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -80621,9 +80627,9 @@ reference "subsec:Set:-Set-the"
 \end_layout
 
 \begin_layout Standard
-If your circuit is composed mostly of MOS transistors, and you have a
- multi-core processor at hand, you may benefit from OpenMP parallel
- processing, as described next (
+If your circuit is composed mostly of MOS transistors, and you have a multi-core
+ processor at hand, you may benefit from OpenMP parallel processing, as
+ described next (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Ngspice-on-multi-core"
@@ -80657,13 +80663,14 @@ Today's computers typically come with CPUs having more than one core.
 \begin_layout Standard
 Using circuits cotaining mostly transistors and e.g.
  the BSIM3 model, around 2/3 of the CPU time is spent in evaluating the
- model equations (e.g. in the BSIM3Load() function).
+ model equations (e.g.
+ in the BSIM3Load() function).
  The same happens with other advanced transistor models.
  Thus, such functions should be parallelized, if possible.
  Solving the matrix takes about 10% to 50% of the CPU time, so parallel
  processing in the matrix solver is sometimes of secondary interest only!
- Further, such paralelization is difficult
- to achive with our Sparse Matrix and KLU solvers.
+ Further, such paralelization is difficult to achive with our Sparse Matrix
+ and KLU solvers.
 \end_layout
 
 \begin_layout Standard
@@ -80706,9 +80713,9 @@ Internals
 \end_layout
 
 \begin_layout Standard
-A publication [1] has described a way to exactly do that using OpenMP,
- which is available on many platforms and is easy to use, especially if
- you want to perform parallel processing of a for-loop.
+A publication [1] has described a way to exactly do that using OpenMP, which
+ is available on many platforms and is easy to use, especially if you want
+ to perform parallel processing of a for-loop.
  
 \end_layout
 
@@ -80733,14 +80740,14 @@ BSIM3load() is now a wrapper function, calling the for-loop, which runs
 Typically it is necessary to use synchronization constructs such as mutexes
  when multple  threads write to a common memory location.
  To avoid the performance degradation of such synchronization, temporary
- per-thread memory locations are used within the for loop of
- the BSIM3LoadOMP() function as defined in
+ per-thread memory locations are used within the for loop of the BSIM3LoadOMP()
+ function as defined in
 \family sans
  bsim3def.h
 \family default
 .
- After all threads complete the for-loop, the update to the matrix
- is done in an extra function BSIM3LoadRhsMat() in the main thread.
+ After all threads complete the for-loop, the update to the matrix is done
+ in an extra function BSIM3LoadRhsMat() in the main thread.
 \end_layout
 
 \begin_layout Standard
@@ -82156,8 +82163,7 @@ E Source with LAPLACE
 \end_layout
 
 \begin_layout Standard
-see
- 
+see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:LAPLACE"
@@ -82764,8 +82770,7 @@ Currently we offer only a subset of the documented or undocumented functions
 
 \begin_layout Standard
 This compatibility mode also adds a simple diode using the sidiode code
- model (
- 
+ model ( 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:Simple-Diode-Model"
@@ -87738,6 +87743,7 @@ Patch number 83 should have changes to this table
 \end_layout
 
 \end_inset
+
 
 \begin_inset Tabular
 <lyxtabular version="3" rows="13" columns="2">
@@ -94076,8 +94082,8 @@ not
 \emph on
 interactive mode
 \emph default
-, where the user may determine when a circuit is to be parsed, using
- the 
+, where the user may determine when a circuit is to be parsed, using the
+ 
 \family typewriter
 source
 \family default
@@ -95319,8 +95325,8 @@ Save a set of outputs, discarding the rest (if keyword
 all
 \family default
  is not given).
- May be used to dramatically reduce memory (RAM) requirements if only a few
- useful node voltages or branch currents are saved.
+ May be used to dramatically reduce memory (RAM) requirements if only a
+ few useful node voltages or branch currents are saved.
 \end_layout
 
 \begin_layout Standard
@@ -106487,8 +106493,8 @@ literal "false"
 \end_inset
 
 ).
- On Windows, expand the zip file to a directory of your choice, add the path
- 
+ On Windows, expand the zip file to a directory of your choice, add the
+ path 
 \family sans
 <any directory>/gnuplot/bin
 \family default
@@ -109690,8 +109696,8 @@ reference "sec:Independent-Sources-for"
 
 \end_inset
 
-) with EXTERNAL option sets a voltage value to the node defined
- in the netlist and named here at the time returned by the simulator.
+) with EXTERNAL option sets a voltage value to the node defined in the netlist
+ and named here at the time returned by the simulator.
  
 \end_layout
 
@@ -112773,8 +112779,8 @@ reference "sec:AC-coupled-transistor"
 
 \end_inset
 
- to
- \begin_inset CommandInset ref
+ to 
+\begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Transmission-Line-Inverter"
 
@@ -115522,7 +115528,8 @@ reference "sec:Using-random-param(eters)"
 
 ).
  In addition the nonlinear voltage or current sources (B-source, Chapt.
- \begin_inset CommandInset ref
+ 
+\begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Non-linear-Dependent-Sources"
 
@@ -115865,7 +115872,8 @@ sunif(vector)
 
 \begin_layout Plain Layout
 Returns a vector of random real numbers uniformly distributed in the interval
- [-1 .. 1].
+ [-1 ..
+ 1].
  The length of the vector returned is determined by the input vector.
  The contents of the input vector will not be used.
  A call to sunif(0) will return a single value of a random number as a vector
@@ -116780,9 +116788,9 @@ The optimizer algorithms, its parameters and the starting point influence
 \begin_layout Standard
 ngspice does not have an integral optimization processor.
  Thus this chapter will rely on work done by third parties to introduce
- ngspice optimization capability. ngspice provides the simulation engine,
- a script or program controls the simulator and provides the optimizer functiona
-lity.
+ ngspice optimization capability.
+ ngspice provides the simulation engine, a script or program controls the
+ simulator and provides the optimizer functionality.
 \end_layout
 
 \begin_layout Standard
@@ -118690,8 +118698,8 @@ reference "cha:Behavioral-Modeling"
 The code models are generated upon compiling ngspice.
  They are stored in shared libraries, which may be distributed independently
  from the ngspice sources.
- During runtime initialization, ngspice will load the code model libraries and
- make the code model instances available for simulation.
+ During runtime initialization, ngspice will load the code model libraries
+ and make the code model instances available for simulation.
  
 \end_layout
 
@@ -119905,9 +119913,8 @@ XSPICE Syntax Extensions
 In the preceding discussion, ngspice syntax was reviewed, and those features
  of ngspice that are specifically supported by the XSPICE simulator were
  enumerated.
- In addition to these features, there exist extensions to the ngspice
- capabilities that provide much more flexibility in describing and simulating
- a circuit.
+ In addition to these features, there exist extensions to the ngspice capabiliti
+es that provide much more flexibility in describing and simulating a circuit.
  The following sections describe these capabilities, as well as the syntax
  required to make use of them.
 \end_layout
@@ -120234,10 +120241,10 @@ reference "subsec:How-to-make"
 
 \end_inset
 
- for MINGW and MS Windows. (MS Visual Studio will not do, because we have not
- yet integrated the code model generator into this compiler! You may
- however use all code models later with any ngspice executable.)
- Then change into directory 
+ for MINGW and MS Windows.
+ (MS Visual Studio will not do, because we have not yet integrated the code
+ model generator into this compiler! You may however use all code models
+ later with any ngspice executable.) Then change into directory 
 \family sans
 ngspice/src/xspice/icm/xtradev
 \family default
@@ -120914,8 +120921,7 @@ gain_block
  In this example, the gain has been specified as -3.9 to approximate the
  gain of the transistor amplifier, and the output offset (out_offset) has
  been set to 7.003 according to the DC bias point information obtained from
- the DC analysis in Example 1 from Chapter
- 
+ the DC analysis in Example 1 from Chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Execution-Procedures"
@@ -122255,8 +122261,8 @@ reference "sec:XSPICE-Digital-Models"
 The original manual cited an XSPICE `Code Model Toolkit' that enabled one
  to define new models and node data types to be passed between them offline,
  independent from ngspice.
- Whereas this Toolkit is still available in the original source code
- distribution at the 
+ Whereas this Toolkit is still available in the original source code distributio
+n at the 
 \begin_inset CommandInset href
 LatexCommand href
 name "XSPICE web page"
@@ -128231,8 +128237,8 @@ cm_climit_fcn()
  was originally used in the ilimit code model to handle much of the primary
  limiting in that model, and can be used by a code model developer to take
  care of limiting in larger models that require it.
- See the detailed description of the climit model a for more in-depth
- description.
+ See the detailed description of the climit model a for more in-depth descriptio
+n.
 \end_layout
 
 \begin_layout Standard
@@ -128485,6 +128491,7 @@ linebreak
 \end_layout
 
 \end_inset
+
 
 \family typewriter
 /ngspice/src/xspice/icm/xtraevt/new_type/
@@ -147041,8 +147048,7 @@ Further detailed descriptions will not be given here.
 \begin_inset CommandInset href
 LatexCommand href
 name "pdf manual"
-target
- "http://ngspice.sourceforge.net/external-documents/models/BSIM480_Manual.pdf"
+target "http://ngspice.sourceforge.net/external-documents/models/BSIM480_Manual.pdf"
 literal "false"
 
 \end_inset
@@ -150218,8 +150224,8 @@ The parameters are available in all BSIM4 models (level=14 or level=54)
 
 \begin_layout Standard
 Negative capacitance values may occur, depending on the internal calculation.
- To compar with measured data, please just use the absolute values of
- the capacitance data.
+ To compar with measured data, please just use the absolute values of the
+ capacitance data.
  For an explanation of negative values and the basics on how capacitance
  values are evaluated in a BSIM model, please refer to the book 
 \begin_inset CommandInset href
@@ -152212,9 +152218,9 @@ Building ngspice with MS Visual Studio 2015, 2017, or 2019
 \end_layout
 
 \begin_layout Standard
-ngspice may be compiled and linked with MS Visual Studio 2015, 2017, or 2019.
- A free version is offered by Microsoft as the Visual Studio Community
- Edition.
+ngspice may be compiled and linked with MS Visual Studio 2015, 2017, or
+ 2019.
+ A free version is offered by Microsoft as the Visual Studio Community Edition.
  XSPICE project files are located in 
 \family sans
 visualc/XSPICE
