@@ -105524,6 +105524,137 @@ ngspice s-param.cir
 \end_layout
 
 \begin_layout Section
+Using shell variables
+\end_layout
+
+\begin_layout Standard
+You may use the 
+\family typewriter
+shell
+\family default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Shell:-Call-the"
+
+\end_inset
+
+) to execute a command in the shell.
+ Its return value is printed at the ngspice prompt.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+shell echo $HOME
+\end_layout
+
+\begin_layout Plain Layout
+
+/home/holger
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The following is valid only if you are working with ngspice as a console
+ app (Linux, Cygwin).
+ In interactive mode or from a .control section you may transfer the return
+ of a command from the shell into an ngspice variable by backquote substitution.
+ Any text between backquotes is replaced by the result of executing the
+ text as a command to the shell.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+set myvar2=`/bin/bash -c "echo $HOME"` 
+\end_layout
+
+\begin_layout Plain Layout
+
+echo $myvar2 
+\end_layout
+
+\begin_layout Plain Layout
+
+/home/holger
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
 MISCELLANEOUS
 \end_layout
 
@@ -105532,20 +105663,13 @@ C-shell type quoting with
 \family typewriter
 '
 \family default
- and 
-\family typewriter
-'
-\family default
-, and backquote substitution may be used.
+ and " may be used.
  Within single quotes, no further substitution (like 
 \family typewriter
 history
 \family default
  substitution) is done, and within double quotes, the words are kept together
  but further substitution is done.
- Any text between backquotes is replaced by the result of executing the
- text as a command to the shell.
- 
 \end_layout
 
 \begin_layout Standard
