@@ -102382,6 +102382,53 @@ display
 \begin_layout Description
 
 \family typewriter
+nostepsizelimit
+\family default
+ The maximum step size during transient simulation is per default limited
+ to 
+\family sans
+tstep
+\family default
+ given by 
+\family sans
+.tran tstep tstop <tstart <tmax>>
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.TRAN:-Transient-Analysis"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Tran*:-Perform-a"
+
+\end_inset
+
+).
+ It may be overridden and set to a value of (tstop - tstart)/50 by adding
+\family sans
+ 
+\family typewriter
+'set nostepsizelimit'
+\family default
+ to .spiceinit.
+ Both may be overriden by setting 
+\family sans
+tmax
+\family default
+ on the 
+\family sans
+.tran
+\family default
+ line.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 nosubckt
 \family default
  Don't expand subcircuits.
@@ -102842,19 +102889,6 @@ sqrnoise
 
 \family default
 .
-\end_layout
-
-\begin_layout Description
-
-\family typewriter
-stepsizelimit
-\family default
- Setting this variable to a value as TSTEP in .spiceinit will retain the
- (old) behaviour that the maximum step size during transient simulation
- is given by TSTEP.
- If not set, ngspice may choose a larger step size that potentially speeds
- up the simulation.
- However precision may suffer, so one has to find a compromise.
 \end_layout
 
 \begin_layout Description
