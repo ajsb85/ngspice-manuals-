@@ -87692,7 +87692,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-General Form:
+General form 1 - List of values:
 \end_layout
 
 \begin_layout LyX-Code
@@ -87706,10 +87706,105 @@ compose name values value1 [ value2 ...
  ]      
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+General forms 2 - Linearly spaced values:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
 \begin_layout Plain Layout
 
-compose name param = val [ param = val ...
- ] 
+compose name start=val stop=val step=val
+\end_layout
+
+\begin_layout Plain Layout
+
+compose name center=val span=val step=val
+\end_layout
+
+\begin_layout Plain Layout
+
+compose name lin=val center=val span=val
+\end_layout
+
+\begin_layout Plain Layout
+
+compose name lin=val <start=val> <stop=val> <step=val>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+General forms 3 - Logarithmically spaced values:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+compose name (log=val | dec=val | oct=val) start=val stop=val
+\end_layout
+
+\begin_layout Plain Layout
+
+compose name (log=val | dec=val | oct=val) center=val span=val
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+General form 4 - Gaussian distributed values:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+compose name gauss=val <mean=val> <sd=val>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+General forms 5 - Uniformly distributed values:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+compose name unif=val <mean=val> <span=val>
+\end_layout
+
+\begin_layout Plain Layout
+
+compose name unif=val start=val stop=val
 \end_layout
 
 \end_inset
@@ -87723,31 +87818,27 @@ compose name param = val [ param = val ...
 \end_layout
 
 \begin_layout Standard
-The first form takes the values and creates a new vector, where the 
+The general form 1 takes the values and creates a new vector, where the
+ 
 \emph on
 values
 \emph default
  may be arbitrary expressions.
+ If negative numbers or expressions starting with '-' are to be entered,
+ put them into brackets, e.g.
+ (-2.364) or (-5*PI).
 \end_layout
 
 \begin_layout Standard
-The second form has the following possible parameters:
+The other forms 2 - 5 create a new vector according the following possible
+ parameters:
 \end_layout
 
 \begin_layout Standard
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Patch number 83 should have changes to this table
-\end_layout
-
-\end_inset
-
-
 \begin_inset Tabular
-<lyxtabular version="3" rows="13" columns="2">
+<lyxtabular version="3" rows="13" columns="3">
 <features tabularvalignment="middle">
+<column alignment="left" valignment="top">
 <column alignment="left" valignment="top">
 <column alignment="left" valignment="top">
 <row>
@@ -87762,15 +87853,24 @@ start
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-The value of 
+Value of 
 \emph on
 name
 \emph default
-[0]
+[0] (default: 0)
 \end_layout
 
 \end_inset
@@ -87788,11 +87888,20 @@ stop
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
 <cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-The last value of 
+Last value of 
 \emph on
 name
 \end_layout
@@ -87812,11 +87921,21 @@ step
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
 <cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-The difference between successive elements of the created vector
+Difference between successive elements of the linearly spaced vector (default:
+ 1)
 \end_layout
 
 \end_inset
@@ -87834,11 +87953,20 @@ lin
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-How many linearly spaced elements the new vector should have
+Number of points, linearly spaced
 \end_layout
 
 \end_inset
@@ -87856,15 +87984,20 @@ log
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
 <cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-The number of points, logarithmically spaced (
-\emph on
-not working
-\emph default
-)
+Number of points, logarithmically spaced
 \end_layout
 
 \end_inset
@@ -87882,15 +88015,49 @@ dec
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
 <cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-The number of points per decade, logarithmically spaced (
-\emph on
-not working
-\emph default
-)
+Number of points per decade, logarithmically spaced
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+oct
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Number of points per octave, logarithmically spaced
 \end_layout
 
 \end_inset
@@ -87908,15 +88075,20 @@ center
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
 <cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-Where to center the range of points (
-\emph on
-not working
-\emph default
-)
+Where to center the range of points
 \end_layout
 
 \end_inset
@@ -87934,15 +88106,20 @@ span
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
 <cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-The size of the range of points (
-\emph on
-not working
-\emph default
-)
+Size of the range of points (default for uniform distribution: 1)
 \end_layout
 
 \end_inset
@@ -87960,11 +88137,20 @@ gauss
 
 \end_inset
 </cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
 <cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-The nominal value for the used Gaussian distribution
+Number of points, Gaussian distributed
 \end_layout
 
 \end_inset
@@ -87977,16 +88163,55 @@ The nominal value for the used Gaussian distribution
 \begin_layout Plain Layout
 
 \family typewriter
+mean
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Mean value of the Gaussian (default 0) or uniform distribution (default
+ 0.5)
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 sd
 \end_layout
 
 \end_inset
 </cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-The standard deviation for the used Gaussian distribution
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Standard deviation for the Gaussian distribution (default 1)
 \end_layout
 
 \end_inset
@@ -87999,7 +88224,16 @@ The standard deviation for the used Gaussian distribution
 \begin_layout Plain Layout
 
 \family typewriter
-sigma
+unif
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \end_inset
@@ -88008,51 +88242,7 @@ sigma
 \begin_inset Text
 
 \begin_layout Plain Layout
-The sigma for the used Gaussian distribution
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\family typewriter
-random
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The nominal value for a uniform random distribution
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\family typewriter
-rvar
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="left" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The percentage variation for the uniform random distribution
+Number of points, uniformly distributed
 \end_layout
 
 \end_inset
