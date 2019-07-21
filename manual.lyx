@@ -81666,29 +81666,32 @@ ctrl D
  instead is being evaluated.
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
 \begin_layout Section
-Ngspice control via input, output fifos
+Pipe mode option -p
 \end_layout
 
 \begin_layout Standard
-The following bash script (under Linux)
-\end_layout
+A program may write a set of ngspice commands (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
 
-\begin_layout Standard
-- launches ngspice in another thread.
- 
-\end_layout
+\end_inset
 
-\begin_layout Standard
-- writes some commands in ngspice input 
-\end_layout
-
-\begin_layout Standard
-- reads the output and prints them on the console.
+) to the console.
+ This output is redirected to ngspice via `
+\family typewriter
+|
+\family default
+'.
+ ngspice called with the -p option immediately executes the commands and
+ then exits.
+ In the following simple example 
+\series bold
+cat
+\series default
+ reads the input file and prints it content to the console, which is redirected
+ to ngspice by a pipe, ngspice executes the commands.
 \end_layout
 
 \begin_layout Standard
@@ -81711,7 +81714,200 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-Example:
+Example command line:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+cat pipe-circuit.cir | ngspice -p
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Under MS Windows you will need to compile ngspice as a console application
+ (see Chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:ngspice-mingw-or"
+
+\end_inset
+
+) for this pipe mode usage.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example input file:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+*pipe-circuit.cir
+\end_layout
+
+\begin_layout Plain Layout
+
+source circuit.cir
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 10u 2m
+\end_layout
+
+\begin_layout Plain Layout
+
+write pcir.raw all
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example circuit file:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* Circuit.cir
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 n0 0 SIN(0 10 1kHz)
+\end_layout
+
+\begin_layout Plain Layout
+
+C1 n1 n0 3.3nF
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 0 n1 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+.end 
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The raw file pcir.raw will contain the final simulation results.
+\end_layout
+
+\begin_layout Section
+Ngspice control via input, output fifos
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example bash script:
 \end_layout
 
 \begin_layout LyX-Code
@@ -81918,7 +82114,28 @@ echo "End processing"
 \end_layout
 
 \begin_layout Standard
-The input file for SPICE is:
+The bash script listed above (tested under Linux and Cygwin)
+\end_layout
+
+\begin_layout Standard
+- launches ngspice in pipe mode (-p) in another thread.
+ 
+\end_layout
+
+\begin_layout Standard
+- writes some commands to the ngspice input 
+\end_layout
+
+\begin_layout Standard
+- runs ngspice with the tran command
+\end_layout
+
+\begin_layout Standard
+- reads the output and prints it onto the console.
+\end_layout
+
+\begin_layout Standard
+The input file with a small circuit is:
 \end_layout
 
 \begin_layout Standard
