@@ -101583,7 +101583,7 @@ status open
 
 \begin_layout Plain Layout
 
-continue
+continue [n]
 \end_layout
 
 \end_inset
@@ -101609,13 +101609,25 @@ dowhile
 \family typewriter
 foreach
 \family default
- block enclosing this statement, control passes to the test, or in the case
- of 
+ block
 \family typewriter
-foreach
+ n
 \family default
-, the next value is taken.
- Otherwise an error results.
+ levels of loops above the enclosing this statement,
+ control passes to the test controlling that loop, or in the case of
+\family typewriter
+ foreach
+\family default
+, the next value for that loop is taken. If
+\family typewriter
+ n
+\family default
+ is not specified, it is assumed to be 1 and acts on the loop immediately
+ enclosing the
+\family typewriter
+ continue
+\family default
+ command. If the value of 0 is given, it treated as a no-op.
 \end_layout
 
 \begin_layout Subsection
@@ -101652,7 +101664,7 @@ status open
 
 \begin_layout Plain Layout
 
-break
+break [n]
 \end_layout
 
 \end_inset
@@ -101678,8 +101690,21 @@ dowhile
 \family typewriter
 foreach
 \family default
- block enclosing this statement, control passes out of the block.
- Otherwise an error results.
+ block
+\family typewriter
+ n
+\family default
+ levels of loops above the enclosing this statement,
+ control passes out of the block. If
+\family typewriter
+ n
+\family default
+ is not specified, it is assumed to be 1 and acts on the loop immediately
+ enclosing the
+\family typewriter
+ break
+\family default
+ command. If the value of 0 is given, it treated as a no-op.
 \end_layout
 
 \begin_layout Standard
