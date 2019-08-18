@@ -94006,7 +94006,12 @@ status open
 
 \begin_layout Plain Layout
 
-plot exprs [ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
+plot expr1 [vs scale_expr1] [expr2 [vs scale_expr2]] ...
+\end_layout
+
+\begin_layout Plain Layout
+
+[ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
 \end_layout
 
 \begin_layout Plain Layout
@@ -94016,7 +94021,7 @@ plot exprs [ylimit ylo yhi] [xlimit xlo xhi] [xindices xilo xihi]
 
 \begin_layout Plain Layout
 
-[xlog] [ylog] [loglog] [nogrid] [vs xname_expr]
+[xlog] [ylog] [loglog] [nogrid]
 \end_layout
 
 \begin_layout Plain Layout
@@ -94108,8 +94113,8 @@ ydel
 \end_layout
 
 \begin_layout Standard
-The xname_expr argument is an expression to use as the scale on the x-axis.
- If 
+The scal_expr argument(s) are expressions to use as the scale on the x-axis
+ instead of the default scale for the plot. If 
 \family typewriter
 xlog
 \family default
@@ -94117,7 +94122,7 @@ xlog
 \family typewriter
 ylog
 \family default
- are present then the X or Y scale, respectively, are logarithmic (
+ are present, then the X or Y scale, respectively, are logarithmic (
 \family typewriter
 loglog
 \family default
@@ -94139,10 +94144,9 @@ If
 \family typewriter
 samep
 \family default
- is given, the values of the other parameters (other than xname_expr) from
- the previous 
+ is given, the values of the other parameters from the previous
 \family typewriter
-plot
+ plot
 \family default
 , 
 \family typewriter
@@ -94152,7 +94156,7 @@ hardcopy
 \family typewriter
 asciiplot
 \family default
- command are used unless re-defined on the command line.
+ command are used even if they are redefined on the command line.
 \end_layout
 
 \begin_layout Standard
