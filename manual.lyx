@@ -94031,6 +94031,11 @@ plot expr1 [vs scale_expr1] [expr2 [vs scale_expr2]] ...
 
 \begin_layout Plain Layout
 
+[polar] [smith] [smithgrid]
+\end_layout
+
+\begin_layout Plain Layout
+
 [xlabel word] [ylabel word] [title word] [samep] [linear]
 \end_layout
 
@@ -94213,14 +94218,25 @@ Finally, the keyword
 polar
 \family default
  generates a polar plot.
- To produce a smith plot, use the keyword 
+ To produce a Smith plot, use the keyword 
 \family typewriter
 smith
 \family default
 .
- Note that the data is transformed, so for smith plots you will see the
- data transformed by the function (x-1)/(x+1).
- To produce a polar plot with a smith grid but without performing the smith
+ Note that the data is transformed, so for Smith plots you will see the
+ data a + jb transformed to
+
+\begin_inset Formula 
+\begin{equation}
+a = (a^2 + b^2 - 1) / ((a + 1)^2 + b^2)
+\end{equation}
+\begin{equation}
+b = (2 * b) / ((a + 1)^2 + b^2)
+\end{equation}
+
+\end_inset
+
+ To produce a polar plot with a Smith grid but without performing the Smith
  transform, use the keyword 
 \family typewriter
 smithgrid
