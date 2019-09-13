@@ -89262,7 +89262,7 @@ status open
 
 \begin_layout Plain Layout
 
-echo [text...] [$variable] ["$&vector"]
+echo [-n] [text | $variable | $&vector] ...
 \end_layout
 
 \end_inset
@@ -89276,12 +89276,9 @@ echo [text...] [$variable] ["$&vector"]
 \end_layout
 
 \begin_layout Standard
-Echos the given text, variable or vector to the screen.
- 
-\series bold
-echo
-\series default
- without parameters issues a blank line.
+Echos all text, variables and vectors to the screen or the redirected output
+ location. If -n included as the first argument, a newline will not be printed.
+ Otherwise one will be appended to the output.
 \end_layout
 
 \begin_layout Subsection
