@@ -324,7 +324,7 @@ reference "subsec:`Modified'-BSD-license"
 \end_layout
 
 \begin_layout Part
-Ngspice User Manual
+Ngspice User's Manual
 \end_layout
 
 \begin_layout Standard
@@ -87365,10 +87365,11 @@ bug
 
 \begin_layout Standard
 Get URL to file a bug report.
- Please go the the URL provided by this command when you have a bug report to
- file. Include a short summary of the problem, the version number and name of
- the operating system that you are running, the version of ngspice that you
- are running, and any relevant ngspice input and output files.
+ Please go the the URL provided by this command when you have a bug report
+ to file.
+ Include a short summary of the problem, the version number and name of
+ the operating system that you are running, the version of ngspice that
+ you are running, and any relevant ngspice input and output files.
 \end_layout
 
 \begin_layout Subsection
@@ -89277,7 +89278,8 @@ echo [-n] [text | $variable | $&vector] ...
 
 \begin_layout Standard
 Echos all text, variables and vectors to the screen or the redirected output
- location. If -n included as the first argument, a newline will not be printed.
+ location.
+ If -n included as the first argument, a newline will not be printed.
  Otherwise one will be appended to the output.
 \end_layout
 
@@ -94116,7 +94118,8 @@ ydel
 
 \begin_layout Standard
 The scal_expr argument(s) are expressions to use as the scale on the x-axis
- instead of the default scale for the plot. If 
+ instead of the default scale for the plot.
+ If 
 \family typewriter
 xlog
 \family default
@@ -94222,13 +94225,13 @@ smith
 .
  Note that the data is transformed, so for Smith plots you will see the
  data a + jb transformed to
-
 \begin_inset Formula 
 \begin{equation}
-a = (a^2 + b^2 - 1) / ((a + 1)^2 + b^2)
+a=(a^{2}+b^{2}-1)/((a+1)^{2}+b^{2})
 \end{equation}
+ 
 \begin{equation}
-b = (2 * b) / ((a + 1)^2 + b^2)
+b=(2*b)/((a+1)^{2}+b^{2})
 \end{equation}
 
 \end_inset
@@ -101630,12 +101633,13 @@ foreach
 \family typewriter
  n
 \family default
- levels of loops above the enclosing this statement,
- control passes to the test controlling that loop, or in the case of
+ levels of loops above the enclosing this statement, control passes to the
+ test controlling that loop, or in the case of
 \family typewriter
  foreach
 \family default
-, the next value for that loop is taken. If
+, the next value for that loop is taken.
+ If
 \family typewriter
  n
 \family default
@@ -101644,7 +101648,8 @@ foreach
 \family typewriter
  continue
 \family default
- command. If the value of 0 is given, it treated as a no-op.
+ command.
+ If the value of 0 is given, it treated as a no-op.
 \end_layout
 
 \begin_layout Subsection
@@ -101711,8 +101716,9 @@ foreach
 \family typewriter
  n
 \family default
- levels of loops above the enclosing this statement,
- control passes out of the block. If
+ levels of loops above the enclosing this statement, control passes out
+ of the block.
+ If
 \family typewriter
  n
 \family default
@@ -101721,7 +101727,8 @@ foreach
 \family typewriter
  break
 \family default
- command. If the value of 0 is given, it treated as a no-op.
+ command.
+ If the value of 0 is given, it treated as a no-op.
 \end_layout
 
 \begin_layout Standard
