@@ -80792,10 +80792,11 @@ Some results
 \end_layout
 
 \begin_layout Standard
-Some results on an inverter chain with 627 CMOS inverters, running for 200ns,
- compiled with Visual Studio professional 2008 on Windows 7 (full optimization)
- or gcc 4.4, SUSE Linux 11.2, -O2, on a i7 860 machine with four real cores
- (eight logical processors using hyperthreading) are shown in table 
+Some results on an inverter chain with 627 CMOS inverters, BSIM4.7, 45 nm,
+ running for 200ns, compiled with Visual Studio Community 2019 on Windows
+ 7 (full optimization) or gcc 9.2, SUSE Linux Tumbleweed, -O2, on a i7 860
+ machine with four real cores (eight logical processors using hyperthreading)
+ are shown in table 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:OpenMP-performance"
@@ -80920,7 +80921,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-167
+192
 \end_layout
 
 \end_inset
@@ -80931,7 +80932,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-165
+194
 \end_layout
 
 \end_inset
@@ -80955,7 +80956,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-174
+195
 \end_layout
 
 \end_inset
@@ -80966,7 +80967,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-167
+197
 \end_layout
 
 \end_inset
@@ -80990,7 +80991,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-110
+139
 \end_layout
 
 \end_inset
@@ -81001,7 +81002,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-110
+148
 \end_layout
 
 \end_inset
@@ -81025,7 +81026,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-95
+136
 \end_layout
 
 \end_inset
@@ -81036,7 +81037,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-94-120
+134
 \end_layout
 
 \end_inset
@@ -81060,7 +81061,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-83
+123
 \end_layout
 
 \end_inset
@@ -81071,7 +81072,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-107
+123
 \end_layout
 
 \end_inset
@@ -81095,7 +81096,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-94
+118
 \end_layout
 
 \end_inset
@@ -81106,7 +81107,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-90
+118
 \end_layout
 
 \end_inset
@@ -81130,7 +81131,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-93
+114
 \end_layout
 
 \end_inset
@@ -81141,7 +81142,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-91
+112
 \end_layout
 
 \end_inset
@@ -81160,10 +81161,8 @@ Linux
 \end_layout
 
 \begin_layout Standard
-So we see a ngspice speed up of nearly a factor of two! Even on an older
- notebook with a dual core processor, more than 1.5x improvement using two
- threads was attained.
- Similar results are to be expected from BSIM4.
+So we see a ngspice speed up of 1.7! Even on an older notebook with a dual
+ core processor, more than 1.5x improvement using two threads was attained.
 \end_layout
 
 \begin_layout Subsection
