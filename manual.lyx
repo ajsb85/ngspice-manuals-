@@ -30889,7 +30889,7 @@ status open
 
 \begin_layout Plain Layout
 
-QXXXXXXX nc nb ne <ns> mname <area=val> <areac=val>
+QXXXXXXX nc nb ne <ns> <tj> mname <area=val> <areac=val>
 \end_layout
 
 \begin_layout Plain Layout
@@ -30967,7 +30967,22 @@ ns
  
 \family typewriter
 \series bold
-mname
+tj
+\family default
+\series default
+ is the (optional) junction temperature node, available in the VBIC model
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:VBIC-Model"
+
+\end_inset
+
+).
+
+\family typewriter
+\series bold
+ mname
 \family default
 \series default
  is the model name, 
@@ -31049,6 +31064,10 @@ dtemp
 BJT Models (NPN/PNP)
 \end_layout
 
+\begin_layout Subsection
+Gummel-Poon Models
+\end_layout
+
 \begin_layout Standard
 Ngspice provides three BJT device models, which are selected by the 
 \family typewriter
@@ -31098,6 +31117,13 @@ level=2: This is a modified version of the original SPICE BJT that models
 
 \begin_layout Itemize
 level=4: Advanced VBIC model (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:VBIC-Model"
+
+\end_inset
+
+ and 
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.designers-guide.org/VBIC/"
@@ -31392,15 +31418,6 @@ tnom
  .model
 \family default
  line.
-\end_layout
-
-\begin_layout Standard
-The level 4 model (VBIC) has the following improvements beyond the GP models:
- improved Early effect modeling, quasi-saturation modeling, parasitic substrate
- transistor modeling, parasitic fixed (oxide) capacitance modeling, includes
- an avalanche multiplication model, improved temperature modeling, base
- current is decoupled from collector current, electrothermal modeling, smooth
- and continuous mode.
 \end_layout
 
 \begin_layout Standard
@@ -33551,7 +33568,7 @@ VJS (PS)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Substrate junction built-in potential.
+Substrate junction buil20t-in potential.
 \end_layout
 
 \end_inset
@@ -34885,7 +34902,7 @@ TIKF1
 \begin_inset Text
 
 \begin_layout Plain Layout
-1st order temperature coefficient for IKF
+1st order temperature20 coefficient for IKF
 \end_layout
 
 \end_inset
@@ -36419,7 +36436,8 @@ TTF2
 \begin_inset Text
 
 \begin_layout Plain Layout
-2nd order temperature coefficient for TF
+2nd order temperature coehttp://www.designers-guide.org/VBIC/fficient for
+ TF
 \end_layout
 
 \end_inset
@@ -36819,6 +36837,108 @@ TMJC2
 </cell>
 </row>
 </lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:VBIC-Model"
+
+\end_inset
+
+VBIC Model
+\end_layout
+
+\begin_layout Standard
+The VBIC model is an extended development of the Standard Gummel-Poon (SGP)
+ model with the focus of integrated bipolar transistors in today’s modern
+ semiconductor technologies.
+ With the implemented modified Quasi-Saturation model from Kull and Nagel
+ it is also possible to model the special output characteristic of switching
+ transistors.
+ It is a improved alternative to the SGP model for silicon, SiGe and III-V
+ HBT devices.
+\end_layout
+
+\begin_layout Standard
+VBIC Capabilities compared to Standard Gummel-Poon Model:
+\end_layout
+
+\begin_layout Itemize
+Integrated substrate transistor for parasitic devices in integrated processes
+ 
+\end_layout
+
+\begin_layout Itemize
+Weak avalanche and Base-emitter breakdown model 
+\end_layout
+
+\begin_layout Itemize
+Improved Early Effect modeling 
+\end_layout
+
+\begin_layout Itemize
+Physical separation of Ic and Ib
+\end_layout
+
+\begin_layout Itemize
+Improved Depletion capacitance model
+\end_layout
+
+\begin_layout Itemize
+Improved temperature modeling 
+\end_layout
+
+\begin_layout Itemize
+Self-heating modeling
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+VBIC examples:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Q1 10 24 13 15 QVBMOD
+\end_layout
+
+\begin_layout Plain Layout
+
+Q60A C1 B1 E1 S1 TJ1 SHMOD1
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
