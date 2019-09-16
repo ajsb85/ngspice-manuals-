@@ -31064,10 +31064,6 @@ dtemp
 BJT Models (NPN/PNP)
 \end_layout
 
-\begin_layout Subsection
-Gummel-Poon Models
-\end_layout
-
 \begin_layout Standard
 Ngspice provides three BJT device models, which are selected by the 
 \family typewriter
@@ -31132,6 +31128,10 @@ literal "false"
 \end_inset
 
  for details)
+\end_layout
+
+\begin_layout Subsection
+Gummel-Poon Models
 \end_layout
 
 \begin_layout Standard
@@ -33568,7 +33568,7 @@ VJS (PS)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Substrate junction buil20t-in potential.
+Substrate junction built-in potential.
 \end_layout
 
 \end_inset
@@ -34902,7 +34902,7 @@ TIKF1
 \begin_inset Text
 
 \begin_layout Plain Layout
-1st order temperature20 coefficient for IKF
+1st order temperature coefficient for IKF
 \end_layout
 
 \end_inset
@@ -36436,8 +36436,7 @@ TTF2
 \begin_inset Text
 
 \begin_layout Plain Layout
-2nd order temperature coehttp://www.designers-guide.org/VBIC/fficient for
- TF
+2nd order temperature coefficient for TF
 \end_layout
 
 \end_inset
@@ -36874,11 +36873,11 @@ Integrated substrate transistor for parasitic devices in integrated processes
 \end_layout
 
 \begin_layout Itemize
-Weak avalanche and Base-emitter breakdown model 
+Weak avalanche and base-emitter breakdown model 
 \end_layout
 
 \begin_layout Itemize
-Improved Early Effect modeling 
+Improved Early effect modeling 
 \end_layout
 
 \begin_layout Itemize
@@ -36886,7 +36885,7 @@ Physical separation of Ic and Ib
 \end_layout
 
 \begin_layout Itemize
-Improved Depletion capacitance model
+Improved depletion capacitance model
 \end_layout
 
 \begin_layout Itemize
@@ -36895,6 +36894,79 @@ Improved temperature modeling
 
 \begin_layout Itemize
 Self-heating modeling
+\end_layout
+
+\begin_layout Subsubsection*
+VBIC self-heating model
+\end_layout
+
+\begin_layout Standard
+This model has implemented a simple 1-pole thermal network to cover self-heating
+ effects.
+ That means that the power dissipation is gathered in all branches of the
+ device model and is conducted as an equivalent current Ith into one internal
+ model node dt.
+ This node has a resistor and capacitor parallel connection to ground.
+ Because the resistor plays the role of the thermal resistance from junction
+ to case the arising voltage at node dt is equivalent the BJT junctions
+ temperature.
+ The model realisizes that this temperature rise follows in deviations for
+ internal resistor, current and capacitor calculations according the temperature
+ update equations.
+ This process is included into the ngspice iteration schema for all analysis.
+\end_layout
+
+\begin_layout Standard
+The simple thermal network of the VBIC model is shown in Fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:VBIC-thermal-network"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement h
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/vbic-thermal-network.png
+	scale 80
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:VBIC-thermal-network"
+
+\end_inset
+
+VBIC thermal network
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -36917,7 +36989,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-VBIC examples:
+BJT instantiation VBIC model (only minimal version) with self-heating:
 \end_layout
 
 \begin_layout LyX-Code
@@ -36927,17 +36999,105 @@ status open
 
 \begin_layout Plain Layout
 
-Q1 10 24 13 15 QVBMOD
+vc c 0 0
 \end_layout
 
 \begin_layout Plain Layout
 
-Q60A C1 B1 E1 S1 TJ1 SHMOD1
+vb b 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+ve e 0 0
+\end_layout
+
+\begin_layout Plain Layout
+
+vs s 0 0
+\end_layout
+
+\begin_layout Plain Layout
+
+Q1 c b e s dt mod1 area=1
+\end_layout
+
+\begin_layout Plain Layout
+
+.model mod1 npn Level=4
 \end_layout
 
 \end_inset
 
 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Of course it is possible to connect an more accurate thermal network to
+ the node dt.
+ The following example is showing a simplified thermal network covering
+ the thermal resistances and capacitors of junction-case and case-ambient
+ junctions including a heat-sink.
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Q1 c b e s dt mod2
+\end_layout
+
+\begin_layout Plain Layout
+
+X1 dt tamb junction-ambient
+\end_layout
+
+\begin_layout Plain Layout
+
+VTamb tamb 0 30
+\end_layout
+
+\begin_layout Plain Layout
+
+.subckt junction-ambient jct amb
+\end_layout
+
+\begin_layout Plain Layout
+
+rjc jct 1 0.4
+\end_layout
+
+\begin_layout Plain Layout
+
+ccs 1 0 5m
+\end_layout
+
+\begin_layout Plain Layout
+
+rcs 1 2 0.1
+\end_layout
+
+\begin_layout Plain Layout
+
+csa 2 0 30m
+\end_layout
+
+\begin_layout Plain Layout
+
+rsa 2 amb 1.3
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends
 \end_layout
 
 \end_inset
