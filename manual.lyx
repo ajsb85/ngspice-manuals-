@@ -36857,8 +36857,8 @@ The VBIC model is an extended development of the Standard Gummel-Poon (SGP)
  model with the focus of integrated bipolar transistors in today’s modern
  semiconductor technologies.
  With the implemented modified Quasi-Saturation model from Kull and Nagel
- it is also possible to model the special output characteristic of switching
- transistors.
+ it is also possible to model the special output characteristic of discrete
+ switching and RF transistors.
  It is a improved alternative to the SGP model for silicon, SiGe and III-V
  HBT devices.
 \end_layout
@@ -36904,15 +36904,15 @@ VBIC self-heating model
 This model has implemented a simple 1-pole thermal network to cover self-heating
  effects.
  That means that the power dissipation is gathered in all branches of the
- device model and is conducted as an equivalent current Ith into one internal
- model node dt.
- This node has a resistor and capacitor parallel connection to ground.
+ device model and is conducted as an equivalent current Ith into one model
+ node dt.
+ This node has a resistor Rth and capacitor Cth parallel connection to ground.
  Because the resistor plays the role of the thermal resistance from junction
  to case the arising voltage at node dt is equivalent the BJT junctions
  temperature.
  The model realisizes that this temperature rise follows in deviations for
- internal resistor, current and capacitor calculations according the temperature
- update equations.
+ internal resistors, currents and capacitors calculations according the
+ temperature update equations.
  This process is included into the ngspice iteration schema for all analysis.
 \end_layout
 
@@ -37042,7 +37042,7 @@ Of course it is possible to connect an more accurate thermal network to
  the node dt.
  The following example is showing a simplified thermal network covering
  the thermal resistances and capacitors of junction-case and case-ambient
- junctions including a heat-sink.
+ transitions including a heat-sink.
 \end_layout
 
 \begin_layout LyX-Code
