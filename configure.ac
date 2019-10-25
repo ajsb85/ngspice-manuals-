@@ -20,10 +20,28 @@ AC_CONFIG_AUX_DIR(config)
 
 AM_INIT_AUTOMAKE
 
-AC_CHECK_PROG([LYX], lyx, [yes], [no], [$PATH])
+# The minimum required LyX version for building the documentation.
+# This is the LyX version the file manual.lyx was created with.
+lyx_version_required=2.3
 
-if test "x$LYX" != "xyes"; then
-   AC_MSG_ERROR([This package requires LyX!])
+AC_CHECK_PROG([LYX],
+              lyx,
+              [yes],
+              [no],
+              [$PATH])
+
+if test "x$LYX" = "xyes"; then
+    # There is no easy way to detect the installed version of lyx.
+    lyx_version=`lyx -version | head -1 | awk '{print $2}'`
+
+    AS_VERSION_COMPARE([$lyx_version],
+                       [$lyx_version_required],
+                       [AC_MSG_ERROR([Lyx version $lyx_version found, but at least $lyx_version_required needed])]
+                       [AC_MSG_RESULT([yes $lyx_version])],
+                       [AC_MSG_RESULT([yes $lyx_version])])
+else
+   echo
+   AC_MSG_ERROR([The LyX package was not found!])
 fi
 
 AC_ARG_WITH([lyxuserdir],
