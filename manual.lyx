@@ -81074,9 +81074,9 @@ Some results
 \begin_layout Standard
 Some results on an inverter chain with 627 CMOS inverters, BSIM4.7, 45 nm,
  running for 200ns, compiled with Visual Studio Community 2019 on Windows
- 7 (full optimization) or gcc 9.2, SUSE Linux Tumbleweed, -O2, on a i7 860
- machine with four real cores (eight logical processors using hyperthreading)
- are shown in table 
+ 10 (full optimization) or gcc 7.4, SUSE Linux Leap 15.1, -O2, on a i9 9900K
+ machine with 8 real cores (16 logical processors using hyperthreading)
+ and 32 GB of memory are shown in table 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "tab:OpenMP-performance"
@@ -81190,7 +81190,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-1 (standard)
+1
 \end_layout
 
 \end_inset
@@ -81201,7 +81201,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-192
+65.4
 \end_layout
 
 \end_inset
@@ -81212,42 +81212,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-194
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\family typewriter
-1 (OpenMP)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\family typewriter
-195
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\family typewriter
-197
+69.3
 \end_layout
 
 \end_inset
@@ -81271,7 +81236,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-139
+46.7
 \end_layout
 
 \end_inset
@@ -81282,42 +81247,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-148
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\family typewriter
-3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\family typewriter
-136
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\family typewriter
-134
+47.4
 \end_layout
 
 \end_inset
@@ -81341,7 +81271,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-123
+37.2
 \end_layout
 
 \end_inset
@@ -81352,7 +81282,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-123
+36.9
 \end_layout
 
 \end_inset
@@ -81376,7 +81306,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-118
+33.6
 \end_layout
 
 \end_inset
@@ -81387,7 +81317,77 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-118
+33.6
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+8
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+32.4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+32.4
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+12
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+35.7
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+31.7
 \end_layout
 
 \end_inset
@@ -81400,7 +81400,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-8
+16
 \end_layout
 
 \end_inset
@@ -81411,7 +81411,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-114
+38.2
 \end_layout
 
 \end_inset
@@ -81422,7 +81422,7 @@ Linux
 \begin_layout Plain Layout
 
 \family typewriter
-112
+34.3
 \end_layout
 
 \end_inset
@@ -81441,8 +81441,16 @@ Linux
 \end_layout
 
 \begin_layout Standard
-So we see a ngspice speed up of 1.7! Even on an older notebook with a dual
- core processor, more than 1.5x improvement using two threads was attained.
+So we see a ngspice speed up of more than a factor of two! Even on an Windows
+ 7 notebook with a dual core i7 processor, more than 1.5x improvement using
+ two threads was attained.
+ This is consistent with the fact that roughly half of the CPU time is used
+ for evaluating the device model, half of the time for solving the matrix.
+ Only the device evaluation is parallelized by OpenMP.
+ The time for doing this becomes negligible with 8 or more threads.
+ Allowing more than 8 threads (using the 8 physical cores) does not yield
+ much improvement, even leads to a slight increase of simulation time, because
+ the code is not optimized for hyperthreading.
 \end_layout
 
 \begin_layout Subsection
