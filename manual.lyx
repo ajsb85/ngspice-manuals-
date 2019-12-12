@@ -89167,7 +89167,15 @@ destroy [plotnames | all]
 
 \begin_layout Standard
 Release the memory holding the output data (the given plot or all plots)
- for the specified runs.
+ for the specified runs. The initial plot named const is an exception.
+ It cannot be deleted either using
+\family sans
+ destroy all
+\family default
+ or explicitly using
+\family sans
+ destroy const.
+\family default
 \end_layout
 
 \begin_layout Subsection
@@ -96968,7 +96976,7 @@ setplot new
 
 \begin_layout Standard
 Set the current plot to the plot with the given name, or if no name is given,
- prompt the user with a list of all plots generated so far.
+ print a list of all plots generated so far.
  (Note that the plots are named as they are loaded, with names like 
 \family typewriter
 tran1
@@ -96994,7 +97002,8 @@ diff
 \family typewriter
 New
 \family default
-' item is selected, a new plot is generated that has no vectors defined.
+' item is selected, a new plot is generated with no vectors defined, and
+ it becomes the current plot.
 \end_layout
 
 \begin_layout Standard
@@ -97021,12 +97030,13 @@ reference "subsec:Display:-List-known"
 \family sans
 setplot previous
 \family default
- will show the previous plot in the plot list, if available, 
+ will make the previous plot in the plot list, if present, the current plot;
+ otherwise a warning is issued and the current plot is unchanged 
 \family sans
 setplot next
 \family default
- the next plot.
- If not avaialble, a warning is issued and the current plot stays active.
+ similiarly updates the current plot, except with the next plot in the plot
+ list.
 \end_layout
 
 \begin_layout Subsection
