@@ -84217,7 +84217,7 @@ j(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-i(sqrt(-1)) times vector.
+i (sqrt(-1)) times vector.
 \end_layout
 
 \end_inset
@@ -84228,7 +84228,7 @@ i(sqrt(-1)) times vector.
 \begin_inset Text
 
 \begin_layout Plain Layout
-real(vector
+real(vector)
 \end_layout
 
 \end_inset
@@ -84258,6 +84258,26 @@ imag(vector)
 
 \begin_layout Plain Layout
 The imaginary part of vector.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+conj(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Complex conjugate of vector. Can be applied to a real or complex vector.
 \end_layout
 
 \end_inset
@@ -85140,8 +85160,7 @@ sunif(vector)
 
 \begin_layout Plain Layout
 Returns a vector of random real numbers uniformly distributed in the interval
- [-1 ..
- 1[.
+ [-1, 1].
  The length of the vector returned is determined by the input vector.
  The contents of the input vector will not be used.
  A call to sunif(0) will return a single value of a random number as a vector
