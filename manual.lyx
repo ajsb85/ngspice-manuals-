@@ -78887,7 +78887,7 @@ Options are shown below.
 \begin_layout Standard
 \noindent
 \begin_inset Tabular
-<lyxtabular version="3" rows="14" columns="3">
+<lyxtabular version="3" rows="15" columns="3">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -79185,6 +79185,42 @@ Run in interactive mode.
 Use rawfile as the default file into which the results of the simulation
  are saved.
  This option is valid for ngspice only.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+-D var[=val]
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+--define=var[=val]
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Define a variable that can be used in the program. If a value is given, it
+ becomes a string variable given the value as the text of the string.
+ Otherwise, the variable is boolean with a value of TRUE.
+ Multiple variables can be defined using several -D flags.
 \end_layout
 
 \end_inset
