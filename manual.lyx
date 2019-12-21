@@ -92669,8 +92669,16 @@ inline false
 status open
 
 \begin_layout Plain Layout
-
-let name = expr
+(1) let
+\end_layout
+\begin_layout Plain Layout
+(2) let name = expr
+\end_layout
+\begin_layout Plain Layout
+(3) let name[range1][range2]...[rangeN] = expr
+\end_layout
+\begin_layout Plain Layout
+(4) let name[range1, range2,...rangeN] = expr
 \end_layout
 
 \end_inset
@@ -92684,36 +92692,8 @@ let name = expr
 \end_layout
 
 \begin_layout Standard
-Creates a new vector called name with the value specified by 
-\emph on
-expr
-\emph default
-, an expression as described above.
- If 
-\emph on
-expr
-\emph default
- is [] (a zero-length vector) then the vector becomes undefined.
- Individual elements of a vector may be modified by appending a subscript
- to name (ex.
- name[0]).
- If there are no arguments, 
-\family typewriter
-let
-\family default
- is the same as 
-\family typewriter
-display
-\family default
-.
-\end_layout
-
-\begin_layout Standard
-The command 
-\series bold
-let
-\series default
- creates a vector in the current plot.
+Allows vectors to be displayed, created, or modified in the current plot,
+ depending on the form chosen.
  Use 
 \series bold
 setplot
@@ -92725,44 +92705,121 @@ reference "subsec:Setplot:-Switch-the"
 
 \end_inset
 
- to create a new plot.
+ to create a new plot and change the plot that is the current plot.
 \end_layout
-
 \begin_layout Standard
-There is no straightforward way to initialize a new vector.
- In general, one might want to have 
+Form 1 dispays existing variables in the current plot.
+ Its output is identical to the command
+\begin_layout Standard
 \family typewriter
-let
+ display
 \family default
- initialize a slice (i.e.
- name[4:4,21:23] = [ 1 2 3 ]) of a multi-dimensional matrix of arbitrary
- type (i.e.
- real, complex ..), where all values and indexes are arbitrary expressions.
- This will fail.
- The procedure is to first allocate a real vector of the appropriate size
+.
+\end_layout
+\begin_layout Standard
+Form 2 creates a new vector or modifies an existing vector in its entirety.
+ When the let command completes, the vector is created if it did not exist.
+ If it did exist, its value becomes the value of
+\family typewriter
+ expr
+\family default
+, which is an ordinary ngspice expression.
+ The assignment may change the vector in any way, including in its length,
+ data type (real or complex), number of dimensions, and extents in each
+ dimension. The key points about this form are that it operates on the whole
+ vector rather than its individual elements and there is no required
+ relationship between the vector defined by
+\family typewriter
+ expr
+\family default
+ and any existing properties of the vector getting the data.
+ This behavior is quite different from how the remaining forms works.
+\end_layout
+\begin_layout Standard
+Forms 3 and 4 enable the changing of individual elements or slices of data.
+ They are functionally identical, differing only in notation.
+ The range identifies which elements of the vector will be modified by the
+ expression on the right.
+ Since specific locations are being defined by the range values, several
+ restrictions apply.
+ First, the vector must exist already. Otherwise the number of dimensions and
+ their extents would be unknown, and specific elements could not be located.
+ The length of the source vector created by evaluating expr must also exactly
+ match the number of elements being modified.
+ Dimensional information in the source vector is not considered: It is treated
+ as a flat array, and its elements are taken in order to update the vector
+ being modified.
+\end_layout
+\begin_layout Standard
+Because the elements of
+\family typewriter
+ expr
+\family default
+ are replacing existing data, there also requirements for matching data types.
+ Elements in real vectors can only be replaced with expressions that produce
+ real values. For complex vectors, either a real or a complex value can replace
+ the value of an element, and if a real value is used, the complex part of the
+ element is set to 0.
+\end_layout
+\begin_layout Standard
+The range expressions are of the form
+\family typewriter
+ expr
+\family default
+ or
+\family typewriter
+ expr:expr
+\family default
+.
+ Each
+\family typewriter
+ expr
+\family default
+ must evaluate to a real scalar (1 dimensional with one element).
+ The form with a colon defines a slice within the array, and all elements in
+ that slice are replaced with the vector defined by the expression on the
+ right.
+ The indices affected are inclusive of both ends of the range, and the
+ expression on the right of the colon must evaluate to a number at least as
+ large as the number resulting from the evaluation of the expression on its
+ left.
+ If the two numbers are equal, it is equivalent to a single number.
+ The total number of elemments affected is equal to the product of all of
+ the numbers of items selected by each range term.
+ Again it is essential for the number of elements being replaced to match
+ the length of the vector that is used to replace them. If there is a mismatch,
+ the replacement will not take place.
+\end_layout
+\begin_layout Standard
+To create a vector using let, first allocate a real vector of the appropriate
+ size
  with either 
 \family typewriter
 vector
 \family default
-(), 
+() or 
 \family typewriter
 unitvec
 \family default
-(), or 
-\family typewriter
-[ n1 n2 n3 ...
- ]
-\family default
-.
+().
  The second step is to optionally change the type of the new vector (to
  complex) with the 
 \family typewriter
 j
 \family default
 () function.
+ These can be combined with
+\family typewriter
+ j
+\family default
+(
+\family typewriter
+unitvec
+\family default
+()).
  The third step 
 \family typewriter
-reshape
+ reshape
 \family default
 s the dimensions, and the final step (re)initializes the contents, like
  so:
@@ -92787,9 +92844,9 @@ let a[0][0] = (pi,pi)
 \end_layout
 
 \begin_layout Standard
-Initialization of real vectors can be done quite efficiently with 
+An alternative way to initialize a vector uses the command 
 \family typewriter
-compose:
+ compose:
 \end_layout
 
 \begin_layout Quote
@@ -92805,7 +92862,7 @@ reshape a [2][2]
 \end_layout
 
 \begin_layout Standard
-See also 
+ See also 
 \series bold
 unlet
 \series default
