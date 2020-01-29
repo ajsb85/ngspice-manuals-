@@ -4894,11 +4894,15 @@ reference "cha:Model-and-Device"
 \end_layout
 
 \begin_layout Standard
-A subcircuit that consists of ngspice elements can be defined and referenced
- in a fashion similar to device models.
- Subcircuits are the way ngspice implements hierarchical modeling, but this
- is not entirely true because each subcircuit instance is flattened during
- parsing, and thus ngspice is not a hierarchical simulator.
+Subcircuits are used in ngspice to implement hierarchy in modeling.
+ As such, they can make circuits with repeated sections easier represent.
+ A subcircuit may consist of ngspice elements including other subcircuits and
+ can be defined and referenced in a fashion similar to device models.
+ However, during parsing of a SPICE deck, each subcircuit instance is replaced
+ by its definition using simple text expansion.
+ Consequently, the hierarchy is not present after input processing, so
+ subcircuits will not allow larger circuits to be run by the simulator via
+ treating them in a hierarchical manner.
 \end_layout
 
 \begin_layout Standard
