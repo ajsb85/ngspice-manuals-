@@ -961,7 +961,7 @@ There are three models for bipolar junction transistors, all based on the
  integral-charge model of Gummel and Poon; however, if the Gummel-Poon parameter
 s are not specified, the basic model (BJT) reduces to the simpler Ebers-Moll
  model.
- In either case and in either models, charge storage effects, ohmic resistances,
+ In either case and in either model, charge storage effects, ohmic resistances,
  and a current-dependent output conductance may be included.
  The second bipolar model BJT2 adds dc current computation in the substrate
  diode.
@@ -1049,7 +1049,7 @@ Mixed-Signal Simulation
 
 \begin_layout Standard
 Modern circuits often contain a mix of analog and digital circuits.
- To simulate such circuits efficiently and accurately a mix of analog and
+ To simulate such circuits efficiently and accurately, a mix of analog and
  digital simulation techniques is required.
  When analog simulation algorithms are combined with digital simulation
  algorithms, the result is termed `mixed-mode simulation'.
@@ -3792,7 +3792,7 @@ meg
 \end_layout
 
 \begin_layout Standard
-Nodes names may be arbitrary character strings and are case insensitive,
+Node names may be arbitrary character strings and are case insensitive,
  if ngspice is used in batch mode (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -4275,8 +4275,10 @@ inline false
 status open
 
 \begin_layout Plain Layout
-
-<any command> $ <any comment>
+<any command> [$ [<any comment>]]
+\end_layout
+\begin_layout Plain Layout
+<any command> [//[<any comment>]]
 \end_layout
 
 \end_inset
@@ -5379,7 +5381,7 @@ status open
 
 \begin_layout Plain Layout
 
-.GLOBAL nodename
+.GLOBAL nodename1[ nodename2 ... nodenameN]
 \end_layout
 
 \end_inset
@@ -20117,7 +20119,7 @@ Ngspice allows circuits to contain linear dependent sources characterized
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $i=gv$
+\begin_inset Formula $i_o =gv_i$
 \end_inset
 
 
@@ -20129,7 +20131,7 @@ Ngspice allows circuits to contain linear dependent sources characterized
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $v=ev$
+\begin_inset Formula $v_o=ev_i$
 \end_inset
 
 
@@ -20141,7 +20143,7 @@ Ngspice allows circuits to contain linear dependent sources characterized
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $i=fi$
+\begin_inset Formula $i_o=fi_i$
 \end_inset
 
 
@@ -20153,7 +20155,7 @@ Ngspice allows circuits to contain linear dependent sources characterized
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $v=hi$
+\begin_inset Formula $v_o=hi_i$
 \end_inset
 
 
@@ -66069,7 +66071,7 @@ Null_Allowed:       yes                    yes
 \end_layout
 
 \begin_layout LyX-Code
-PORT.TABLE: 
+PORT_TABLE: 
 \end_layout
 
 \begin_layout LyX-Code
@@ -125754,7 +125756,7 @@ void code.model(ARGS) /* private structure accessed by
 
 \begin_layout Plain Layout
 
-      for(i = 0; i < PORT.SIZE(a); i++)
+      for(i = 0; i < PORT_SIZE(a); i++)
 \end_layout
 
 \begin_layout Plain Layout
@@ -155994,7 +155996,6 @@ literal "false"
 
 \end_inset
 
-.
 \end_layout
 
 \begin_layout Standard
