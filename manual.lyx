@@ -49404,7 +49404,7 @@ Mtriode
 This model does not have a level parameter.
  It is invoked by the VDMOS token preceeding the parameters on the .model
  line.
- P-channel or n-channel are selected by the model parameter VDMOSP and VDMOSN.
+ P-channel or n-channel are selected by the model parameter PCHAN and NCHAN.
  If no flag is given, n-channel is the default.
  Standard MOS instance parameters W and L are not aknowledged because they
  are no design parameters and are not provided by the device manufacturers.
@@ -49494,7 +49494,7 @@ M1 24 2 0 IXTH48P20P
 
 \begin_layout Plain Layout
 
-+ Is=2e-6 Rb=20m BV=200 IBV=250e-6 NBV=4  TT=260e-9
++ Is=2e-6 Rb=20m BV=200 IBV=250e-6 NBV=4 TT=260e-9
 \end_layout
 
 \end_inset
@@ -50077,7 +50077,7 @@ VDMOS model parameters
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="61" columns="5">
+<lyxtabular version="3" rows="62" columns="5">
 <features islongtable="true" longtabularalignment="center">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top" width="30text%">
@@ -50146,7 +50146,7 @@ Example
 \begin_inset Text
 
 \begin_layout Plain Layout
-VDMOSN
+VDMOS
 \end_layout
 
 \end_inset
@@ -50155,7 +50155,54 @@ VDMOSN
 \begin_inset Text
 
 \begin_layout Plain Layout
-NMOS
+select VDMOS model
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+must given
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+NCHAN
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+nch type transistor
 \end_layout
 
 \end_inset
@@ -50193,7 +50240,7 @@ default, if not given
 \begin_inset Text
 
 \begin_layout Plain Layout
-VDMOSP
+PCHAN
 \end_layout
 
 \end_inset
@@ -50202,7 +50249,7 @@ VDMOSP
 \begin_inset Text
 
 \begin_layout Plain Layout
-PMOS
+pch type transistor
 \end_layout
 
 \end_inset
@@ -50211,7 +50258,7 @@ PMOS
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-
 \end_layout
 
 \end_inset
@@ -53126,7 +53173,7 @@ The transistor now has 5 nodes.
  its temperature is available and may be measured at node TJ, and is fed
  back internally into the device equations.
  Within the transistor package the heat is flowing from the channel to the
- metal surface of the case, at node tcase.
+ metal surface of the case, at node TCASE.
  Here you may connect a heat sink, to offer a flow path for the heat away
  from the device.
  The internal heat resistance is RTHJC (junction to case), a typical data
