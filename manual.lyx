@@ -49340,7 +49340,7 @@ Power MOSFET model (VDMOS)
 \begin_layout Standard
 The VDMOS model is a relativly simple power MOS model with 3 terminals drain,
  gate and source.
- Its current equations are partly based on the MOS1 model.
+ Its current equations are partly based on a modified MOS1 model.
  The gate-source capacitance is set to a constant value by parameter 
 \family typewriter
 Cgs
@@ -49713,7 +49713,7 @@ width (no meaning)
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-
 \end_layout
 
 \end_inset
@@ -49910,7 +49910,7 @@ device temperature
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+100
 \end_layout
 
 \end_inset
@@ -49960,7 +49960,7 @@ device temperature difference
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+50
 \end_layout
 
 \end_inset
@@ -50077,7 +50077,7 @@ VDMOS model parameters
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="57" columns="5">
+<lyxtabular version="3" rows="61" columns="5">
 <features islongtable="true" longtabularalignment="center">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top" width="30text%">
@@ -50283,7 +50283,7 @@ Zero-bias threshold voltage (
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+4
 \end_layout
 
 \end_inset
@@ -50333,7 +50333,7 @@ Transconductance parameter
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+5.9
 \end_layout
 
 \end_inset
@@ -50437,7 +50437,7 @@ Channel length modulation (
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.001
 \end_layout
 
 \end_inset
@@ -50487,7 +50487,7 @@ Vgs influence on mobility
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.015
 \end_layout
 
 \end_inset
@@ -50528,7 +50528,7 @@ Drain ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0
+1e-3
 \end_layout
 
 \end_inset
@@ -50537,7 +50537,7 @@ Drain ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+61m
 \end_layout
 
 \end_inset
@@ -50578,7 +50578,7 @@ Source ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0
+1e-3
 \end_layout
 
 \end_inset
@@ -50587,7 +50587,7 @@ Source ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+18m
 \end_layout
 
 \end_inset
@@ -50628,7 +50628,7 @@ Gate ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0
+1e-3
 \end_layout
 
 \end_inset
@@ -50637,7 +50637,7 @@ Gate ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+3
 \end_layout
 
 \end_inset
@@ -50781,7 +50781,7 @@ Parameter measurement temperature
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+25
 \end_layout
 
 \end_inset
@@ -50878,7 +50878,7 @@ Quasi saturation resistance fitting parameter
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.5
 \end_layout
 
 \end_inset
@@ -50928,7 +50928,7 @@ Quasi saturation voltage fitting parameter
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+100
 \end_layout
 
 \end_inset
@@ -50978,7 +50978,7 @@ Conductance multiplier in triode region
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.8
 \end_layout
 
 \end_inset
@@ -51113,7 +51113,7 @@ slope in the single parameter subthreshold model
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0
+0.1
 \end_layout
 
 \end_inset
@@ -51122,7 +51122,7 @@ slope in the single parameter subthreshold model
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.27
 \end_layout
 
 \end_inset
@@ -51372,7 +51372,7 @@ Drain-source shunt resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+1e7
 \end_layout
 
 \end_inset
@@ -51422,7 +51422,7 @@ Body diode ohmic resistance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+14m
 \end_layout
 
 \end_inset
@@ -51469,7 +51469,7 @@ Body diode emission coefficient
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+1.1
 \end_layout
 
 \end_inset
@@ -51616,7 +51616,7 @@ Body diode saturation current temperature exponent
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+3
 \end_layout
 
 \end_inset
@@ -51666,7 +51666,7 @@ Body diode saturation current
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+60p
 \end_layout
 
 \end_inset
@@ -51860,7 +51860,7 @@ Zero-bias body diode junction capacitance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+1.5n
 \end_layout
 
 \end_inset
@@ -51907,7 +51907,7 @@ Body diode grading coefficient
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.5
 \end_layout
 
 \end_inset
@@ -52004,7 +52004,7 @@ Minimum non-linear G-D capacitance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+10p
 \end_layout
 
 \end_inset
@@ -52054,7 +52054,7 @@ Maximum non-linear G-D capacitance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+2.45n
 \end_layout
 
 \end_inset
@@ -52101,7 +52101,7 @@ Non-linear Cgd capacitance parameter
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.3
 \end_layout
 
 \end_inset
@@ -52151,7 +52151,7 @@ Gate-source capacitance
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+1.2n
 \end_layout
 
 \end_inset
@@ -52248,7 +52248,7 @@ Linear Vth0 temperature coefficient
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+0.0065
 \end_layout
 
 \end_inset
@@ -52295,7 +52295,7 @@ Exponent of gain temperature dependency
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-1.27
 \end_layout
 
 \end_inset
@@ -52846,7 +52846,7 @@ Linear temperature coefficient of ksubthres
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -52855,7 +52855,7 @@ TKSUBTHRES2
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -52864,7 +52864,7 @@ Quadratic temperature coefficient of ksubthres
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -52876,11 +52876,208 @@ Quadratic temperature coefficient of ksubthres
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+RTHJC
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Thermal resistance junction-case
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nicefrac{W}{K}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1e-3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.4
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+CTHJ
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Thermal capacitance
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nicefrac{J}{K}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+10e-6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5e-3
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+RTHCA
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Thermal resistance case-ambient (w/o heatsink)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nicefrac{W}{K}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+100
 \end_layout
 
 \end_inset
@@ -52896,6 +53093,155 @@ Quadratic temperature coefficient of ksubthres
 </cell>
 </row>
 </lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection*
+\noindent
+VDMOS electro-thermal model
+\end_layout
+
+\begin_layout Standard
+Power electronic devices suffer the effect of self-heating effect.
+ That means that the dissipated power has an impact to the electrical behaviour
+ of the terminal currents.
+ To minimize this effect and to protect the element from thermal destruction
+ heat sinks are supplied to this kind of power devices.
+\end_layout
+
+\begin_layout Standard
+The ngspice VDMOS model has introduced an electro-thermal approach by stamping
+ additional elements into the circuit matrix and by iteration the additional
+ current control inside the spice solver.
+\end_layout
+
+\begin_layout Standard
+The transistor now has 5 nodes.
+ Besides D, G, and S we have TJ and TCASE.
+ The additional nodes must be activated by the device switch TNODEOUT.
+ Heat is generated in the MOS channel and periphal elements like resistors,
+ its temperature is available and may be measured at node TJ, and is fed
+ back internally into the device equations.
+ Within the transistor package the heat is flowing from the channel to the
+ metal surface of the case, at node tcase.
+ Here you may connect a heat sink, to offer a flow path for the heat away
+ from the device.
+ The internal heat resistance is RTHJC (junction to case), a typical data
+ sheet value.
+ The model also includes the heat capacitance CTHJ of the semiconductor
+ die and package (typically not available in the data sheet, so to be estimated
+ only).
+\end_layout
+
+\begin_layout Standard
+The following example show the usage of ngspice electro-thermal model including
+ a simple heatsink:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+MXXXXXXX nd ng ns tj tc mname tnodeout <m=val> <temp=t> <dtemp=t>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+M1 24 2 0 tj tc IXTH48P20P tnodeout
+\end_layout
+
+\begin_layout Plain Layout
+
+rcs tc 1 0.1 
+\end_layout
+
+\begin_layout Plain Layout
+
+csa 1 0 30m 
+\end_layout
+
+\begin_layout Plain Layout
+
+rsa 1 amb 1.3
+\end_layout
+
+\begin_layout Plain Layout
+
+VTamb tamb 0 25
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL IXTH48P20P VDMOS Pchan Vds=200 VTO=-4 KP=10 Lambda=5m
+\end_layout
+
+\begin_layout Plain Layout
+
++ Mtriode=0.3 Ksubthres=120m Rs=10m Rd=20m Rds=200e6
+\end_layout
+
+\begin_layout Plain Layout
+
++ Cgdmax=6000p Cgdmin=100p A=0.25 Cgs=5000p Cjo=9000p
+\end_layout
+
+\begin_layout Plain Layout
+
++ Is=2e-6 Rb=20m BV=200 IBV=250e-6 NBV=4 TT=260e-9
+\end_layout
+
+\begin_layout Plain Layout
+
++ Rthjc=0.4 Cthj=5e-3
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
