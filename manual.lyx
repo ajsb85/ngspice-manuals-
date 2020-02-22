@@ -103833,51 +103833,63 @@ batchmode
 \family typewriter
 colorN
 \family default
- These variables determine the colors used, if X is being run on a color
- display.
- N may be between 0 and 15.
- Color 0 is the background, color 1 is the grid and text color, and colors
- 2 through 15 are used in order for vectors plotted.
- The value of the color variables should be names of colors, which may be
- found in the file 
+ These variables determine the colors used during plotting.
+ Color values may be entered as RGB values from 0 to 255 (hex or decimal)
+ or stating a color name.
+ The identification number N may be an integer between 0 and 22.
+ 
+\family typewriter
+Color0
+\family default
+ is the background, 
+\family typewriter
+color1
+\family default
+ is the grid and text color, and color ids from 2 through 22 are used for
+ graphs (vectors) plotted.
+ Hex color coding is done according to 
+\family typewriter
+set colorN=rgb:r/g/b
+\family default
+, where r, g, and b may range from 00 to FF each.
+ For example green is selected by 
+\family typewriter
+set color3=rgb:00/FF/
+\family default
+00.
+ Decimal coding is available as 
+\family typewriter
+set colorN=rgbd:rd/gd/b
+\family default
+d, where rd, gd, and bd may range from 0 to 255.
+ If X11 is being run (Linux, macOS, Cygwin), the value of the color variables
+ may be any of the standard X-Server color names, which may be found in
+ file 
 \family typewriter
 /usr/lib/rgb.txt
 \family default
 .
- ngspice for Windows supports only white background (
+ ngspice GUI for Windows supports color names according to the 
+\begin_inset CommandInset href
+LatexCommand href
+name "Naming Common Colors"
+target "https://www.codeproject.com/Articles/1276/Naming-Common-Colors"
+literal "false"
+
+\end_inset
+
+ project.
+ Details are to be found in file 
 \family typewriter
-color0
+wincolor.h
 \family default
-=
-\family sans
-
-\begin_inset Quotes erd
-\end_inset
-
-white
-\begin_inset Quotes erd
-\end_inset
-
-
-\family default
- with black grid and text) or or 
+.
+ An example is
 \family typewriter
-color0
+set color3=blue
 \family default
-=
-\family sans
-
-\begin_inset Quotes erd
-\end_inset
-
-black
-\begin_inset Quotes erd
-\end_inset
-
-
-\family default
- with white grid and text.
- Colors of its graph traces are set automatically.
+.
+ If no color id is set, then a predefined set of colors is applied automatically.
 \end_layout
 
 \begin_layout Description
@@ -104419,6 +104431,18 @@ not
 \family default
 , 
 \family typewriter
+'psa'
+\family default
+, 
+\family typewriter
+'lt'
+\family default
+, 
+\family typewriter
+'lta',
+\family default
+ 
+\family typewriter
 'hs'
 \family default
  and 
@@ -104537,6 +104561,18 @@ noglob
 \family default
 '.
  This is the default.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+nolegend
+\family default
+ Don't plot the legend, when using the 
+\family typewriter
+plot
+\family default
+ command..
 \end_layout
 
 \begin_layout Description
@@ -104692,8 +104728,8 @@ print col
 \family default
 ).
  The default precision is 6 digits.
- On the VAX, approximately 16 decimal digits are available using double
- precision, so p should not be more than 16.
+ On the PC, approximately 16 decimal digits are available using double precision
+, so p should not be more than 16.
  If the number is negative, one fewer digit is printed to ensure constant
  widths in tables.
 \end_layout
@@ -104713,6 +104749,17 @@ reference "sec:Ngspice-on-multi-core"
 
 ) is selected.
  The default value is 2.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+oscompiled
+\family default
+ is set during ngspice compilation and returns a number corresponding to
+ the operating environment used during compilation.
+ 0 Other, 1 MINGW for MS Windows, 2 Cygwin for MS Windows, 3 FreeBSD, 4
+ OpenBSD, 5 Solaris, 6 Linux, 7 macOS, 8 Visual Studio for MS Windows .
 \end_layout
 
 \begin_layout Description
@@ -105209,9 +105256,18 @@ term
 \begin_layout Description
 
 \family typewriter
+ticchar
+\family default
+ A character applied as a tic mark (replaces the default 'x').
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 ticmarks
 \family default
- An integer value n, n tics (a small 'x') will be set on your graph.
+ An integer value n, every n data points a tic (default: a small 'x') will
+ be set on your graph.
 \end_layout
 
 \begin_layout Description
@@ -105220,7 +105276,7 @@ ticmarks
 ticlist
 \family default
  A list of integers, e.g.
- ( 4 14 24 ) to set tics (small 'x') on your graph.
+ ( 4 14 24 ), selects data points to set tics (small 'x') on your graph.
 \end_layout
 
 \begin_layout Description
@@ -105322,7 +105378,21 @@ x11lineararcs
 \family typewriter
 xbrushwidth
 \family default
- Linewidth for grid, border and graph.
+ Linewidth for graph (see 
+\family typewriter
+xgridwidth
+\family default
+ for border and grid).
+ Valid for MS Windows GUI, X11, gnuplot and Postscript.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+xgridwidth
+\family default
+ Linewidth for border and grid.
+ Valid for MS Windows GUI, X11, gnuplot and Postscript.
 \end_layout
 
 \begin_layout Description
@@ -105330,8 +105400,32 @@ xbrushwidth
 \family typewriter
 xfont
 \family default
- Set the font for the graphics plot in X11 (Linux, Cygwin, etc.).
- Input format still has to be checked.
+ Set the font for text (x and y lables, axis values) in the graphics plot
+ in X11 (Linux, Cygwin, macOS etc.).
+ The command 
+\family typewriter
+fc-list | cut -f2 -d: | sort -u | less -r
+\family default
+ lists the font names that are installed on the computer and are suited
+ for this variable.
+ Use xfont with the setcs command to keep lower case and upper case characters,
+ e.g.
+ in 
+\family typewriter
+setcs xfont='Noto Sans CJK JP'
+\family default
+.
+ The
+\begin_inset CommandInset href
+LatexCommand href
+name "'Noto Sans'"
+target "https://www.google.com/get/noto/"
+literal "false"
+
+\end_inset
+
+ font family is very well suited, covering Western and Asian fonts.
+ Also valid for gnuplot and Postscript.
 \end_layout
 
 \begin_layout Description
