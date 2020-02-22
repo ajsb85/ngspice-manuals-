@@ -152969,8 +152969,7 @@ Prerequisites
 \begin_layout Standard
 Ngspice is written in C and thus a complete C compilation environment is
  needed.
- Almost any UNIX comes with a complete C development environment.
- Ngspice is developed on GNU/Linux with gcc and GNU make.
+ Ngspice is developed on GNU/Linux with autotools, gcc, and GNU make.
  
 \end_layout
 
@@ -152987,17 +152986,13 @@ bison, flex
 \family typewriter
 X11
 \family default
- (and 
+ (and
 \family typewriter
-Xaw
+ Xaw, Xmu, Xext, Xft, FontConfig, Xrender, 
 \family default
-, 
+and
 \family typewriter
-Xmu
-\family default
-,
-\family typewriter
- Xext
+ freetype
 \family default
 )
 \family typewriter
@@ -153154,6 +153149,24 @@ ngspice
 \begin_layout Standard
 The project uses the GNU build process.
  You should be able to do the following:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./compile_linux.sh
+\end_layout
+
+\begin_layout Standard
+This script will run autogen.sh, create a release directory, run ./configure,
+ clean, make and make install, all with suitable parameters to compile a
+ 64 bit version of ngspice, including the XSPICE code models.
+ 
+\end_layout
+
+\begin_layout Standard
+A suitable manual approach for compiling (without release directory) might
+ be:
 \end_layout
 
 \begin_layout Standard
@@ -153416,7 +153429,7 @@ name "subsec:Install-from-a"
 \end_inset
 
 Install from a tarball, e.g.
- from ngspice-28.tar.gz
+ from ngspice-31.tar.gz
 \end_layout
 
 \begin_layout Standard
@@ -153432,7 +153445,7 @@ http://sourceforge.net/projects/ngspice/files/ng-spice-rework/29/
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-28.tar.gz 
+$ tar -zxvf ngspice-31.tar.gz 
 \end_layout
 
 \begin_layout Standard
@@ -153561,6 +153574,11 @@ This will create an object file directory tree, similar to the source file
 \family default
  in ngspice, you have to do a maintainer-clean, before the above procedure
  will work.
+ The script 
+\family typewriter
+./compile_linux.sh
+\family default
+ is made according to the procedure described above.
 \end_layout
 
 \begin_layout Subsection
@@ -154071,7 +154089,17 @@ yes
 \family default
 \series default
 .
- 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--disable-utf8
+\family default
+\series default
+ Switch off UNICODE support, use extended ASCII with Western character support
+ instead.
 \end_layout
 
 \begin_layout Subsubsection
@@ -154887,19 +154915,18 @@ name "subsec:make-ngspice-with-1"
 
 \end_inset
 
-Building ngspice with MS Visual Studio 2015, 2017, or 2019
+Building ngspice with MS Visual Studio 2019
 \end_layout
 
 \begin_layout Standard
-ngspice may be compiled and linked with MS Visual Studio 2015, 2017, or
- 2019.
+ngspice may be compiled and linked with MS Visual Studio 2019.
  A free version is offered by Microsoft as the Visual Studio Community Edition.
  XSPICE project files are located in 
 \family sans
 visualc/XSPICE
 \family default
  and are automatically invoked if you start the build procedure.
- The projects are in the format for Visual Studio 2015, but a later version
+ The projects are in the format for Visual Studio 2019, but any later version
  of Visual Studio can upgrade the projects to its version.
  
 \end_layout
@@ -155051,7 +155078,7 @@ config.h
 \end_layout
 
 \begin_layout Standard
-Install Microsoft Visual Studio 2017.
+Install Microsoft Visual Studio 2019.
  The MS Visual Studio Community Edition (which is available at no cost from
  
 \begin_inset CommandInset href
@@ -155062,16 +155089,16 @@ literal "false"
 \end_inset
 
 ) is fully adequate.
- It will generate a 32 bit Release with or without OpenMP support and a
+ It will generate a 64 bit Release with or without OpenMP support and a
  Debug version of ngspice, using the 
 \family sans
-Win32
+x64
 \family default
  flag.
  In addition you may select a console version without graphics interface.
- The same is available for 64 bit (flag 
+ The same is available for 32 bit (flag 
 \family sans
-x64
+Win32
 \family default
 ).
  Standard for everyday use are the ReleaseOMP variants for 32 or 64 bit.
@@ -155121,7 +155148,7 @@ literal "false"
  at SourceForge, where you will find on top of the page a link named 'Download
  Snapshot'.
  On the left you may select any of the branches which are of interest.
- Branch 'master' is the most mature code selection, branch 'scope-inpcom-16'
+ Branch 'master' is the most mature code selection, branch 'pre-master'
  is an actual development branch.
  Another approach is to install 'git' from 
 \begin_inset CommandInset href
@@ -156630,51 +156657,6 @@ ngspice.exe
 \length 5mm
 \end_inset
 
-nghelp.exe 
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngmakeidx.exe 
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngnutmeg.exe 
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
 cmpp.exe 
 \end_layout
 
@@ -156998,81 +156980,6 @@ man1
 \length 5mm
 \end_inset
 
-ngmultidec.1 
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngnutmeg.1 
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngsconvert.1 
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
 ngspice.1 
 \end_layout
 
@@ -157091,78 +156998,6 @@ ngspice.1
 ngspice
 \backslash
  
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-helpdir
-\backslash
- 
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngspice.idx 
-\end_layout
-
-\begin_layout Plain Layout
-
-\family typewriter
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-
-\begin_inset space \hspace{}
-\length 5mm
-\end_inset
-
-ngspice.txt 
 \end_layout
 
 \begin_layout Plain Layout
