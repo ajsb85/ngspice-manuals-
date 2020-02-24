@@ -50021,7 +50021,7 @@ Vector of D-S, G-S voltages
 \begin_inset Text
 
 \begin_layout Plain Layout
-tnodeout
+thermal
 \end_layout
 
 \end_inset
@@ -53168,7 +53168,7 @@ The ngspice VDMOS model has introduced an electro-thermal approach by stamping
 \begin_layout Standard
 The transistor now has 5 nodes.
  Besides D, G, and S we have TJ and TCASE.
- The additional nodes must be activated by the device switch TNODEOUT.
+ The additional nodes must be activated by the device switch THERMAL.
  Heat is generated in the MOS channel and periphal elements like resistors,
  its temperature is available and may be measured at node TJ, and is fed
  back internally into the device equations.
@@ -53218,7 +53218,7 @@ status open
 
 \begin_layout Plain Layout
 
-MXXXXXXX nd ng ns tj tc mname tnodeout <m=val> <temp=t> <dtemp=t>
+MXXXXXXX nd ng ns tj tc mname thermal <m=val> <temp=t> <dtemp=t>
 \end_layout
 
 \end_inset
@@ -53237,7 +53237,7 @@ status open
 
 \begin_layout Plain Layout
 
-M1 24 2 0 tj tc IXTH48P20P tnodeout
+M1 24 2 0 tj tc IXTH48P20P thermal
 \end_layout
 
 \begin_layout Plain Layout
