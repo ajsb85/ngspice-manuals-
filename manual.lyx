@@ -9296,7 +9296,303 @@ Data fields that are enclosed in less-than and greater-than signs (`
 \end_layout
 
 \begin_layout Section
-General options and information
+About netlists, device instances, models and model parameters
+\end_layout
+
+\begin_layout Standard
+The input to ngspice is a netlist, which lists all circuit elements, their
+ interconnects and model parameters.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Netlist example of a simple bipolar amplifier:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+bipolar amplifier
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+R3 vcc intc 10k 
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 vcc intb 68k 
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 intb 0 10k 
+\end_layout
+
+\begin_layout Plain Layout
+
+Cout out intc 10u 
+\end_layout
+
+\begin_layout Plain Layout
+
+Cin intb in 10u
+\end_layout
+
+\begin_layout Plain Layout
+
+RLoad out 0 100k 
+\end_layout
+
+\begin_layout Plain Layout
+
+Q1 intc intb 0 BC546B
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+VCC vcc 0 5 
+\end_layout
+
+\begin_layout Plain Layout
+
+Vin in 0 dc 0 ac 1 sin(0 1m 500)
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.model BC546B npn ( IS=7.59E-15 VAF=73.4 BF=480 IKF=0.0962 NE=1.2665 
+\end_layout
+
+\begin_layout Plain Layout
+
++ ISE=3.278E-15 IKR=0.03 ISC=2.00E-13 NC=1.2 NR=1 BR=5 RC=0.25 CJC=6.33E-12 
+\end_layout
+
+\begin_layout Plain Layout
+
++ FC=0.5 MJC=0.33 VJC=0.65 CJE=1.25E-11 MJE=0.55 VJE=0.65 TF=4.26E-10 
+\end_layout
+
+\begin_layout Plain Layout
+
++ ITF=0.6 VTF=3 XTF=20 RB=100 IRB=0.0001 RBM=10 RE=0.5 TR=1.50E-07)
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+After the first line, which is always a title line only, the netlist starts.
+ Each line here is a device instance (except for lines starting with a dot
+ '.').
+ We have simple circuit elements that consist of a single line only, e.g.
+ resistors like R3.
+ In its simplest implementation, the resistor model does not need any model
+ parameters except for the resistance value (same for capacitors like Cout).
+ Netlist lines like 
+\family sans
+R3 vcc intc 10k
+\family default
+ are called instance lines, as each line is the representation of an instance
+ of a generic model hardcoded into the ngspice simulator (here: resistor).
+ R3 denotes the device name.
+ Its first character 
+\family sans
+R
+\family default
+ denotes a resistor.
+ The next two tokens
+\family sans
+ vcc intc 
+\family default
+are the two nodes of the resistor,
+\family sans
+ 10k
+\family default
+ is the resistance value.
+ Equal node names on different devices denote a connection between these
+ nodes.
+\end_layout
+
+\begin_layout Standard
+A more complex device is described by the instance line 
+\family sans
+Q1 intc intb 0 BC546B
+\family default
+.
+ 
+\family sans
+Q
+\family default
+ denotes a bipolar transistor, 
+\family sans
+intc intb 0
+\family default
+ are the three nodes collector, base, and emitter.
+ 
+\family sans
+BC546B
+\family default
+ is the name of a model parameter set, named after a real transistor and
+ describing (together with the implemented bipolar transistor model) its
+ electrical behavior.
+ The associated model parameters are given in the line 
+\family sans
+.model BC546B npn (IS=7.59E-15 ...)
+\family default
+.
+ This is not an instance line, because starting with a dot.
+ It contains the model parameters as supplied by the device manufacturer
+ or by people having them extracted from the eletrical behavior and data
+ sheet (to be found e.g.
+ on his or her web pages).
+ 
+\family sans
+BC546B 
+\family default
+is the name of the model parameter set and relates it to the device instance.
+ 
+\family sans
+npn
+\family default
+ ist the type of the device.
+ The parameters (
+\family sans
+name=value
+\family default
+) are given in brackets.
+\end_layout
+
+\begin_layout Standard
+The instance 
+\family sans
+Q1...
+
+\family default
+ requires model parameters.
+ For a quick test one may do without device maker's model parameters.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Simplified bipolar transistor instance and model parameter set:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+Q1 intc intb 0 defaultmod
+\end_layout
+
+\begin_layout Plain Layout
+
+.model defaultmod npn
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If you enter the bipolar transistor instance as shown above, you make use
+ of a default model parameter set supplied by ngspice.
+ 
+\family sans
+defaultmod
+\family default
+ is an arbitrary name.
+ This procedure models a generic bipolar transistor, not resembling any
+ commercial device.
+ The default parameter values may be assessed by the command 
+\family sans
+showmod Q1
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+You will get more information on devices, instances and models in the following
+ chapters 3.3 to 12.
+\end_layout
+
+\begin_layout Section
+General options
 \end_layout
 
 \begin_layout Subsection
