@@ -89044,14 +89044,31 @@ tox
 \begin_layout Standard
 If you want to run corner simulations within a single simulation flow, the
  following option of altermod may be of help.
+ The existing models are defined during circuit setup at start up of ngspice.
+ Model parameter sets have been included by 
+\family typewriter
+.model
+\family default
+ statements (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Device-Models"
+
+\end_inset
+
+) in your input file or included by the
+\family typewriter
+ .include
+\family default
+ command.
  The parameter set with name
 \family typewriter
- modn
+ nc1
 \family default
  may be overrun by the altermod command specifying a model file.
  All parameter values fitting to the existing model 
 \family typewriter
-modn
+nc1
 \family default
  will be modified.
  As usual the 'reset' command (see 
@@ -89144,12 +89161,12 @@ status open
 
 \begin_layout Plain Layout
 
-altermod nch file = BSIM3_nmos.mod
+altermod nc1 file = BSIM3_nmos.mod
 \end_layout
 
 \begin_layout Plain Layout
 
-altermod pch nch file BSIM4_mos.mod
+altermod nc1 pc1 file BSIM4_mos.mod
 \end_layout
 
 \end_inset
@@ -89164,46 +89181,55 @@ altermod pch nch file BSIM4_mos.mod
 
 \begin_layout Standard
 Be careful that the new model file corresponds to the existing model selected
- by 
-\family typewriter
-modn
+ by token 
+\family sans
+nc1
 \family default
 .
- The existing models are defined during circuit setup at start up of ngspice.
- Models have been included by 
-\family typewriter
-.model
+ In the example given above, the models 
+\family sans
+nc1
 \family default
- statements (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Device-Models"
-
-\end_inset
-
-) in your input file or included by the
-\family typewriter
- .include
+ (or 
+\family sans
+nc1
 \family default
- command.
- In the example given above, the models nch (or nch and pch) have to be
- already available before calling 
+ and 
+\family sans
+pc1
+\family default
+) have to be already included in the netlist before calling 
 \family typewriter
 altermod
 \family default
 .
  If they are not found in the active circuit, ngspice will terminate with
  an error message.
+ The file BSIM3_nmos.mod has to include a .model line starting with
+\family sans
+ .MODEL nc1 nmos
+\family default
+....
  There is no checking however of the version and level parameters! So you
- have to be responsible for offering model data of the same model level
- (e.g.
+ have to be responsible for offering model data of the same model name (
+\family sans
+nc1
+\family default
+) and level (e.g.
  level 8 for BSIM3).
  Thus no new model is selectable by 
 \family typewriter
 altermod
 \family default
-, but the parameters of the existing model(s) may be changed (partially,
- completely, temporarily).
+, but the parameters of the existing model(s) (here 
+\family sans
+nc1
+\family default
+ and 
+\family sans
+pc1
+\family default
+) may be changed (partially, completely, temporarily).
 \end_layout
 
 \begin_layout Subsection
