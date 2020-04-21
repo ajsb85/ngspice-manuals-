@@ -73171,6 +73171,8 @@ e.g.
  in nested LC circuits where no series resistance for L devices is present.
  During the OP analysis an ill-formed matrix may be encountered, causing
  the simulator to abort with an error message.
+ It is also useful if you have very large linear arrays (10000 nodes and
+ more), where simulation speedup by a factor of 10 may be achieved.
 \end_layout
 
 \begin_layout Subsection
@@ -74093,6 +74095,31 @@ reference "subsec:.PRINT-Lines"
 vdb(2)
 \family default
  (see also the above example).
+\end_layout
+
+\begin_layout Standard
+If one wants to simulate ac on a large linear array, the option 
+\family typewriter
+noopac
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:AC-Solution-Options"
+
+\end_inset
+
+) may be useful.
+ Linear circuits are containing only linear device instances starting with
+ letters r, l, c, i, v, e, g, f, h, k.
+ If the option 
+\family typewriter
+noopac
+\family default
+ is set, ngspice tests for the absence of any other devices.
+ If sucessfull, the often lengthy op calculation is skipped, ac is started
+ immediately.
+ Considerable simulation time savings may result.
 \end_layout
 
 \begin_layout Subsection
