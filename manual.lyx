@@ -20388,6 +20388,12 @@ r2 2 0 1k
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Linear-Dependent-Sources"
+
+\end_inset
+
 Linear Dependent Sources
 \end_layout
 
@@ -74098,7 +74104,11 @@ vdb(2)
 \end_layout
 
 \begin_layout Standard
-If one wants to simulate ac on a large linear array, the option 
+If one wants to simulate ac on a 
+\series bold
+large linear array
+\series default
+, the option 
 \family typewriter
 noopac
 \family default
@@ -74112,6 +74122,15 @@ reference "subsec:AC-Solution-Options"
 ) may be useful.
  Linear circuits are containing only linear device instances starting with
  letters r, l, c, i, v, e, g, f, h, k.
+ The instances e, g, f, h have to be the simple ones, as of chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Linear-Dependent-Sources"
+
+\end_inset
+
+, not the polynomial nor the behavioral variants.
  If the option 
 \family typewriter
 noopac
