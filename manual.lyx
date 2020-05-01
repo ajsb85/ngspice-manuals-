@@ -1172,7 +1172,7 @@ GSS is a TCAD software that enables two-dimensional numerical simulation
 GSS is no longer updated, but is still available as open source as a limited
  edition of the commercial GENIUS TCAD tool.
  This interface has not been tested with actual ngspice versions and may
- need some maintainance efforts.
+ need some maintenance efforts.
 \end_layout
 
 \begin_layout Section
@@ -1441,7 +1441,7 @@ Ngspice can calculate either the DC operating-point sensitivity or the AC
 \end_layout
 
 \begin_layout Standard
-Since each variable is perturbated by a small fraction of its value, zero-valued
+Since each variable is perturbed by a small fraction of its value, zero-valued
  parameters are not analyzed, reducing what is usually a very large amount
  of data.
 \end_layout
@@ -5962,7 +5962,7 @@ reference "subsec:Syntax-of-expressions"
 \end_inset
 
 ).
- Brace expressions ({..}) cannot be used to parametrize node names or parts
+ Brace expressions ({..}) cannot be used to parameterize node names or parts
  of names.
  All identifiers used within an 
 \family typewriter
@@ -9442,7 +9442,7 @@ After the first line, which is always a title line only, the netlist starts.
 R3 vcc intc 10k
 \family default
  are called instance lines, as each line is the representation of an instance
- of a generic model hardcoded into the ngspice simulator (here: resistor).
+ of a generic model hard-coded into the ngspice simulator (here: resistor).
  R3 denotes the device name.
  Its first character 
 \family sans
@@ -9491,7 +9491,7 @@ BC546B
 .
  This is not an instance line, because starting with a dot.
  It contains the model parameters as supplied by the device manufacturer
- or by people having them extracted from the eletrical behavior and data
+ or by people having them extracted from the electrical behavior and data
  sheet (to be found e.g.
  on his or her web pages).
  
@@ -9503,7 +9503,7 @@ is the name of the model parameter set and relates it to the device instance.
 \family sans
 npn
 \family default
- ist the type of the device.
+ is the type of the device.
  The parameters (
 \family sans
 name=value
@@ -10301,7 +10301,7 @@ The simple device example below consists of two lines: The device is defined
 
 \begin_layout Standard
 The model line starts with the token .model, followed by the model name,
- the model type and at leat one model parameter, here tc1=0.001.
+ the model type and at least one model parameter, here tc1=0.001.
  There are complex models with more than 100 model parameters.
 \end_layout
 
@@ -10364,7 +10364,7 @@ literal "false"
 
 .
  Instance parameters may also be placed in the .model line.
- Thus they are reckognized by each device instance referring to that model.
+ Thus they are recognized by each device instance referring to that model.
  Their values may be overridden for a specific instance of a device by placing
  them additionally onto its instance line.
 \end_layout
@@ -10835,7 +10835,7 @@ reference "eq:R-Temp-expo"
 
 \end_inset
 
- parametrized by 
+ parameterized by 
 \family typewriter
 tce
 \family default
@@ -30646,7 +30646,7 @@ IS_{eff}(e^{\frac{qV_{D}}{NkT}}-1)+V_{D}\cdot GMIN, & \mathrm{if}\;V_{D}\geq-3\f
 \end_layout
 
 \begin_layout Standard
-Two secondary effects are modelled if the appropriate parameters (see table
+Two secondary effects are modeled if the appropriate parameters (see table
  Junction DC parameters) are given: Recombination current and bottom and
  sidewall tunnel current.
 \end_layout
@@ -37283,7 +37283,8 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-BJT instantiation VBIC model (only minimal version) with self-heating:
+How to instantiate the bipolar VBIC model (only minimal version) with self-heati
+ng:
 \end_layout
 
 \begin_layout LyX-Code
@@ -41786,7 +41787,7 @@ MOSFETs
 \end_layout
 
 \begin_layout Standard
-Ngspice supports all the original mosfet models present in SPICE3f5 and
+Ngspice supports all the original MOSFET models present in SPICE3f5 and
  almost all the newer ones that have been published and made open-source.
  Both bulk and SOI (Silicon on Insulator) models are available.
  When compiled with the cider option, ngspice implements the four terminals
@@ -41971,7 +41972,7 @@ w
 \family default
 \series default
 , channel length and width respectively, are expressed in meters.
- The areas of drain and source diffusions: 
+ The drain and source diffusion areas are 
 \family typewriter
 \series bold
 ad
@@ -41983,7 +41984,7 @@ ad
 as
 \family default
 \series default
-, in squared meters (
+, in square meters (
 \begin_inset Formula $\mathrm{m^{2}}$
 \end_inset
 
@@ -49675,7 +49676,7 @@ fc
 m
 \family default
 .
- Leakage and breakdown are modelled by the parallel pn diodes as well, using
+ Leakage and breakdown are modeled by the parallel pn diodes as well, using
  
 \family typewriter
 is
@@ -49756,11 +49757,11 @@ VDMOS model including thermal network
 
 \begin_layout Standard
 This model does not have a level parameter.
- It is invoked by the VDMOS token preceeding the parameters on the .model
+ It is invoked by the VDMOS token preceding the parameters on the .model
  line.
- P-channel or n-channel are selected by the model parameter PCHAN and NCHAN.
+ P-channel or n-channel are selected by the model parameter CHAN and NANCHANG.
  If no flag is given, n-channel is the default.
- Standard MOS instance parameters W and L are not aknowledged because they
+ Standard MOS instance parameters W and L are not acknowledged because they
  are no design parameters and are not provided by the device manufacturers.
 \end_layout
 
@@ -53412,7 +53413,7 @@ VDMOS electro-thermal model
 
 \begin_layout Standard
 Power electronic devices suffer the effect of self-heating effect.
- That means that the dissipated power has an impact to the electrical behaviour
+ That means that the dissipated power has an impact to the electrical behavior
  of the terminal currents.
  To minimize this effect and to protect the element from thermal destruction
  heat sinks are supplied to this kind of power devices.
@@ -53428,7 +53429,7 @@ The ngspice VDMOS model has introduced an electro-thermal approach by stamping
 The transistor now has 5 nodes.
  Besides D, G, and S we have TJ and TCASE.
  The additional nodes must be activated by the device switch THERMAL.
- Heat is generated in the MOS channel and periphal elements like resistors,
+ Heat is generated in the MOS channel and peripheral elements like resistors,
  its temperature is available and may be measured at node TJ, and is fed
  back internally into the device equations.
  Within the transistor package the heat is flowing from the channel to the
@@ -53444,7 +53445,7 @@ The transistor now has 5 nodes.
 
 \begin_layout Standard
 The following example show the usage of ngspice electro-thermal model including
- a simple heatsink:
+ a simple heat sink:
 \end_layout
 
 \begin_layout Standard
@@ -53575,7 +53576,7 @@ Ngspice implements XSPICE extensions for behavioral and mixed-mode (analog
  Even more flexibility is available because you may define your own models
  and use them in addition and in combination with all the already existing
  ngspice functionality.
- Digital and mixed mode simulation is speeded up significantly by simulating
+ Digital and mixed mode simulation is sped up significantly by simulating
  the digital part in an event driven manner, in that state equations use
  only a few allowed states and are evaluated only during switching, and
  not continuously in time and signal as in a pure analog simulator.
@@ -71860,7 +71861,7 @@ Predefined Node Types for event driven simulation
 \end_layout
 
 \begin_layout Standard
-The following pre-written node types are included with the XSPICE simulator.
+The following predefined node types are included with the XSPICE simulator.
  These should provide you not only with valuable event-driven modeling capabilit
 ies, but also with examples to use for guidance in creating new UDN (user
  defined node) types.
@@ -72023,7 +72024,7 @@ literal "false"
 
 \end_inset
 
- file (a digital standard interface) that may be analysed by viewers like
+ file (a digital standard interface) that may be analyzed by viewers like
  
 \begin_inset CommandInset href
 LatexCommand href
@@ -72350,7 +72351,7 @@ reference "sec:Ngspice-Installation-under"
 
 \end_inset
 
- for perequisites and further details.
+ for prerequisites and further details.
 \end_layout
 
 \begin_layout Standard
@@ -74136,7 +74137,7 @@ reference "sec:Linear-Dependent-Sources"
 noopac
 \family default
  is set, ngspice tests for the absence of any other devices.
- If sucessfull, the often lengthy op calculation is skipped, ac is started
+ If successful, the often lengthy op calculation is skipped, ac is started
  immediately.
  Considerable simulation time savings may result.
 \end_layout
@@ -75072,7 +75073,7 @@ set sqrnoise:
 \end_inset
 
  .
- This value refers more to the convinient Power Spectral Density.
+ This value refers more to the convenient Power Spectral Density.
 \end_layout
 
 \begin_layout Standard
@@ -82922,7 +82923,7 @@ Today's computers typically come with CPUs having more than one core.
 \end_layout
 
 \begin_layout Standard
-Using circuits cotaining mostly transistors and e.g.
+Using circuits containing mostly transistors and e.g.
  the BSIM3 model, around 2/3 of the CPU time is spent in evaluating the
  model equations (e.g.
  in the BSIM3Load() function).
@@ -82930,7 +82931,7 @@ Using circuits cotaining mostly transistors and e.g.
  Thus, such functions should be parallelized, if possible.
  Solving the matrix takes about 10% to 50% of the CPU time, so parallel
  processing in the matrix solver is sometimes of secondary interest only!
- Further, such paralelization is difficult to achive with our Sparse Matrix
+ Further, such paralellization is difficult to achieve with our Sparse Matrix
  and KLU solvers.
 \end_layout
 
@@ -82999,7 +83000,7 @@ BSIM3load() is now a wrapper function, calling the for-loop, which runs
 
 \begin_layout Standard
 Typically it is necessary to use synchronization constructs such as mutexes
- when multple  threads write to a common memory location.
+ when multiple  threads write to a common memory location.
  To avoid the performance degradation of such synchronization, temporary
  per-thread memory locations are used within the for loop of the BSIM3LoadOMP()
  function as defined in
@@ -95109,7 +95110,7 @@ The
 \family typewriter
 linearize
 \family default
- command should explicitely name the vectors of interest.
+ command should explicitly name the vectors of interest.
  Otherwise warning messages pop up that the vectors lin-tstart etc cannot
  be linearized.
 \end_layout
@@ -97374,7 +97375,7 @@ set
 alter
 \family default
  commands.
- These two need to be repated after the 
+ These two need to be repeated after the 
 \family typewriter
 reset
 \family default
@@ -98482,8 +98483,8 @@ save none
 \end_layout
 
 \begin_layout Standard
-Useful if shared ngspice library is used and data are immediately tranferred
- to the caller via the sharedngspice interface.
+Useful if shared ngspice library is used and data are immediately transferred
+ to the caller via the shared ngspice interface.
 \end_layout
 
 \begin_layout Subsection
@@ -99033,7 +99034,7 @@ setplot previous
 setplot next
 \family default
  the next plot.
- If not avaialble, a warning is issued and the current plot stays active.
+ If not available, a warning is issued and the current plot stays active.
 \end_layout
 
 \begin_layout Subsection
@@ -99623,7 +99624,7 @@ admittance
 \begin_inset Text
 
 \begin_layout Plain Layout
-Mhos
+S
 \end_layout
 
 \end_inset
@@ -105725,7 +105726,7 @@ xgridwidth
 \family typewriter
 xfont
 \family default
- Set the font for text (x and y lables, axis values) in the graphics plot
+ Set the font for text (x and y labels, axis values) in the graphics plot
  in X11 (Linux, Cygwin, macOS etc.).
  The command 
 \family typewriter
@@ -108469,7 +108470,8 @@ shell echo $HOME
 The following is valid only if you are working with ngspice as a console
  app (Linux, Cygwin).
  In interactive mode or from a .control section you may transfer the return
- of a command from the shell into an ngspice variable by backquote substitution.
+ of a command from the shell into an ngspice variable by backquote or backtick
+ substitution.
  Any text between backquotes is replaced by the result of executing the
  text as a command to the shell.
  
@@ -117881,7 +117883,7 @@ To obtain circuits operating reliably under varying parameters, it might
  It is not providing true random numbers, but a long sequence of pseudo
  random numbers.
  This sequence depends on a seed value.
- The same seed valuue will deliver the same sequence of random numbers.
+ The same seed value will deliver the same sequence of random numbers.
  
 \end_layout
 
@@ -124916,7 +124918,7 @@ name "fig:Nutmeg-Plot-of"
 
 \end_inset
 
-Nutmeg Plot of Subcircuit Internal Node
+Plot of Subcircuit Internal Node
 \end_layout
 
 \end_inset
@@ -153222,7 +153224,7 @@ The parameters are available in all BSIM4 models (level=14 or level=54)
 
 \begin_layout Standard
 Negative capacitance values may occur, depending on the internal calculation.
- To compar with measured data, please just use the absolute values of the
+ To compare with measured data, please just use the absolute values of the
  capacitance data.
  For an explanation of negative values and the basics on how capacitance
  values are evaluated in a BSIM model, please refer to the book 
@@ -154062,7 +154064,7 @@ spinit
 .
  All these paths are relative to the current directory.
  Under MS Windows, this is the directory of ngspice.exe as per default, but
- may be set to any other diretory with the cd (chapt.
+ may be set to any other directory with the cd (chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -154074,7 +154076,7 @@ reference "subsec:Cd:-Change-directory"
 \end_layout
 
 \begin_layout Standard
-The install path for the ngspice executable is deterrmined by the 
+The install path for the ngspice executable is determined by the 
 \family typewriter
 –-prefix
 \family default
@@ -154087,7 +154089,7 @@ The install path for the ngspice executable is deterrmined by the
 \end_layout
 
 \begin_layout Standard
-The current diretory for the ngspice shared library is determined by the
+The current directory for the ngspice shared library is determined by the
  calling program.
 \end_layout
 
@@ -154950,7 +154952,14 @@ configure
 
 \begin_layout Standard
 When installed on MinGW with MSYS alternative paths are not fully supported.
- See `How to make ngspice with MINGW and MSYS' below for details.
+ See `How to make ngspice with MINGW and MSYS' (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:How-to-make"
+
+\end_inset
+
+) for details.
 \end_layout
 
 \begin_layout Subsection
@@ -155300,7 +155309,7 @@ Spice64d
 , depending on 32 or 64 bit and release or debug.
  A typical installation tree (64-bit, release) is shown below.
  A true Windows installer is however not yet available.
- The 'home' directory for Windows OS (
+ The project's 'home' directory for Windows OS (
 \family sans
 ngspice/visualc
 \family default
@@ -156290,7 +156299,7 @@ literal "false"
 msys64.
  There are now several ways to move on.
  A very nice description of the installation procedure for all the tools
- rerquired to compile some source code is given in this 
+ required to compile some source code is given in this 
 \begin_inset CommandInset href
 LatexCommand href
 name "link"
