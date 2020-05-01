@@ -72425,8 +72425,8 @@ CIDER is based on the mixed-level circuit and device simulator CODECS [MAYA88]
 or devices: resistors, MOS capacitors, diodes, BJTs, JFETs and MOSFETs.
  BJTs and JFETs can be modeled with or without a substrate contact.
  Support has been added for the management of device internal states.
- Post-processing of device states can be performed using the NUTMEG user
- interface of SPICE3.
+ Post-processing of device states can be performed using the control language
+ user interface of ngspice (formerly called NUTMEG in SPICE3).
  Previously computed states can be loaded into the program to provide accurate
  initial guesses for subsequent analyses.
  Finally, numerous small bugs have been discovered and fixed, and the program
@@ -74473,7 +74473,8 @@ The analysis produces information about the AC values of all node voltages
 \begin_inset Formula $3F_{1}$
 \end_inset
 
-) can be selected using commands in ngnutmeg, and then printed or plotted.
+) can be selected using interactive or control commands in ngspice, and
+ then printed or plotted.
  (Normally, one is interested primarily in the magnitude of the harmonic
  components, so the magnitude of the AC distortion value is looked at).
  It should be noted that these are the AC values of the actual harmonic
@@ -74488,7 +74489,7 @@ The analysis produces information about the AC values of all node voltages
 .ac
 \family default
  line.
- This division can be done using ngnutmeg commands.
+ This division can be done again using interactive or control commands.
  
 \end_layout
 
@@ -79136,9 +79137,7 @@ The vectors listed on the
 \family typewriter
 .SAVE
 \family default
- line are recorded in the rawfile for use later with ngspice or ngnutmeg
- (ngnutmeg is just the data-analysis half of ngspice, without the ability
- to simulate).
+ line are recorded in the rawfile for use later with ngspice.
  The standard vector names are accepted.
  Node voltages may be saved by giving the 
 \emph on
@@ -79244,7 +79243,7 @@ out
 \family default
  are stored.
  The request for storing the magnitude is ignored, because this may be added
- later during rawfile data evaluation with ngnutmeg or ngspice.
+ later during rawfile data evaluation with ngspice.
  See also the section on the interactive command interpreter (Chapt.
  
 \begin_inset CommandInset ref
@@ -80662,8 +80661,8 @@ machine:0.0
 \end_layout
 
 \begin_layout Standard
-The MS Windows versions of ngspice and ngnutmeg have a native graphics interface
- (see Chapt.
+The MS Windows GUI version of ngspice has a native graphics interface (see
+ Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -80677,8 +80676,8 @@ reference "sec:MS-Windows"
 \begin_layout Standard
 The front-end may be run as a separate `stand-alone' program under the name
  ngnutmeg.
- ngnutmeg is a subset of ngspice dedicated to data evaluation, still made
- available for historical reasons.
+ ngnutmeg is a subset of ngspice dedicated to data evaluation, still optionally
+ compilable (Linux, Mingw) for historical reasons.
  Ngnutmeg will read in the `raw' data output file created by ngspice 
 \family typewriter
 -r
@@ -80810,7 +80809,7 @@ literal "false"
 \end_layout
 
 \begin_layout Section
-Command line options for starting ngspice and ngnutmeg
+Command line options for starting ngspice
 \end_layout
 
 \begin_layout Standard
@@ -80846,6 +80845,48 @@ status open
 ngspice [ -o logfile] [ -r rawfile] [ -b ] [ -i ] [ input files ]
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The oudated, optional ngnutmeg may be called by
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Command Synopsis:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
 \begin_layout Plain Layout
 
 ngnutmeg [ - ] [ datafile ...
@@ -80860,6 +80901,10 @@ ngnutmeg [ - ] [ datafile ...
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Where data file is the standard ngspice rawfile.
 \end_layout
 
 \begin_layout Standard
@@ -85755,11 +85800,11 @@ Expressions, Functions, and Constants
 \end_layout
 
 \begin_layout Standard
-Ngspice and ngnutmeg store data in the form of vectors: time, voltage, etc.
+Ngspice stores data in the form of vectors: time, voltage, etc.
  Each vector has a type, and vectors can be operated on and combined algebraical
 ly in ways consistent with their types.
  Vectors are normally created as the output of a simulation, or when a data
- file (output raw file) is read in again (ngspice, ngnutmeg, see the 
+ file (output raw file) is read in again (ngspice using the the 
 \family sans
 load
 \family default
@@ -88025,8 +88070,7 @@ argc
  since they are altered.
  Also, command files may not be re-entrant since there are no local variables.
  Of course, the procedures may explicitly manipulate a stack....
- This way one can write scripts analogous to shell scripts for ngnutmeg
- and ngspice.
+ This way one can write scripts analogous to shell scripts for ngspice.
 \end_layout
 
 \begin_layout Standard
@@ -97108,7 +97152,7 @@ ave
 \end_layout
 
 \begin_layout Subsection
-Quit: Leave Ngspice or Nutmeg
+Quit: Leave Ngspice
 \end_layout
 
 \begin_layout Standard
@@ -97160,7 +97204,7 @@ quit [exitcode]
 \end_layout
 
 \begin_layout Standard
-Quit ngnutmeg or ngspice.
+Quit  ngspice.
  Ngspice will ask for an acknowledgment if parameters have not been saved.
  If 
 \family typewriter
@@ -97681,8 +97725,8 @@ rspice <input file>
 \begin_layout Standard
 Runs a ngspice remotely taking the input file as a ngspice input file, or
  the current circuit if no argument is given.
- Ngnutmeg or ngspice waits for the job to complete, and passes output from
- the remote job to the user's standard output.
+ Ngspice waits for the job to complete, and passes output from the remote
+ job to the user's standard output.
  When the job is finished the data is loaded in as with aspice.
  If the variable 
 \family sans
@@ -100709,8 +100753,8 @@ For ngspice: read the ngspice input file
 infile
 \series default
 , containing a circuit netlist.
- Ngnutmeg and ngspice commands may be included in the file, and must be
- enclosed between the lines 
+ Ngspice control commands may be included in the file, and must be enclosed
+ between the lines 
 \family typewriter
 .control
 \family default
@@ -102504,7 +102548,7 @@ version [-s | -f | <version id>]
 \end_layout
 
 \begin_layout Standard
-Print out the version of ngnutmeg that is running, if invoked without argument
+Print out the version of ngspice that is running, if invoked without argument
  or with 
 \series bold
 -s
@@ -105161,10 +105205,10 @@ plot
 \family typewriter
 polydegree
 \family default
- is N, then nutmeg fits a degree N polynomial to every set of N points and
- draws 10 intermediate points in between each end point.
- If the points aren't monotonic, then nutmeg tries to rotate the curve and
- reduce the degree until a fit is achieved.
+ is N, then ngspice fits a degree N polynomial to every set of N points
+ and draws 10 intermediate points in between each end point.
+ If the points aren't monotonic, then ngspice tries to rotate the curve
+ and reduce the degree until a fit is achieved.
 \end_layout
 
 \begin_layout Description
@@ -105628,7 +105672,7 @@ unixcom
 rehash
 \family default
  command, below.
- This is useful for people who want to use ngnutmeg as a login shell.
+ This is useful for people who want to use ngspice as a login shell.
 \end_layout
 
 \begin_layout Description
@@ -105978,7 +106022,7 @@ Vectors
 \end_layout
 
 \begin_layout Standard
-Ngspice and ngnutmeg data is in the form of vectors: time, voltage, etc.
+Ngspice  data is in the form of vectors: time, voltage, etc.
  Each vector has a type, and vectors can be operated on and combined algebraical
 ly in ways consistent with their types.
  Vectors are normally created as a result of a transient or dc simulation.
@@ -106971,8 +107015,8 @@ reference "subsec:fft:-fast-Fourier"
 
 \end_inset
 
-), it is a good example for getting acquainted with the ngspice (or nutmeg)
- post-processor language.
+), it is a good example for getting acquainted with the ngspice control
+ (and post-processor) language.
  
 \end_layout
 
@@ -116534,7 +116578,7 @@ To produce a more traditional `Bode' gain phase plot (again with automatic
 \family typewriter
 plot
 \family default
- command and the built-in Nutmeg functions db( ) and ph( ):
+ command and the built-in ngspice functions db( ) and ph( ):
 \end_layout
 
 \begin_layout LyX-Code
@@ -120913,7 +120957,7 @@ ut and parameter-passing operations within the Model Definition File.
 \end_layout
 
 \begin_layout Description
-Nutmeg The ngspice default post-processor.
+Nutmeg The ngspice post-processor (now obsolete).
  This provides a simple stand-alone simulator interface that can be used
  with the ngspice simulator to display and plot simulator raw files.
 \end_layout
@@ -121720,7 +121764,7 @@ reference "cap:ngspice/XSPICE-Top-Level-Diagram"
 .
  The XSPICE Simulator is made up of the ngspice core, the event-driven algorithm
 , circuit description syntax parser extensions, a loading routine for code
- models, and the Nutmeg user interface.
+ models, and the ngspice control language user interface.
  The XSPICE Code Model Subsystem consists of the Code Model Generator, 5
  standard code model library sources with more than 40 code models, the
  sources for Node Type Libraries, and all the interfaces to User-Defined
@@ -121816,7 +121860,7 @@ This section provides an overview of the circuit description syntax expected
 
 \begin_layout Standard
 This section will introduce you to the creation of circuit description input
- files using the Nutmeg user interface.
+ files using the control language user interface.
  Note that this material is presented in an overview form.
  Details of circuit description syntax are given later in this chapter and
  in the previous chapters of this manual.
@@ -122888,8 +122932,8 @@ Circuit Description Syntax
 
 \begin_layout Standard
 If you need to debug a simulation, if you are planning to develop your own
- models, or if you are using the XSPICE simulator through the Nutmeg user
- interface, you will need to become familiar with the circuit description
+ models, or if you are using the XSPICE simulator through the control language
+ user interface, you will need to become familiar with the circuit description
  language.
 \end_layout
 
@@ -122927,8 +122971,8 @@ Convergence Debugging Support
 When a simulation is failing to converge, the simulator can be asked to
  return convergence diagnostic information that may be useful in identifying
  the areas of the circuit in which convergence problems are occurring.
- When running through the Nutmeg user interface, these messages are written
- directly to the terminal.
+ When running through the interactive user interface, these messages are
+ written directly to the terminal.
 \end_layout
 
 \begin_layout Subsubsection
@@ -124842,7 +124886,7 @@ name "fig:Nutmeg-Plot-of-1"
 
 \end_inset
 
-Nutmeg Plot of Filter Input and Output
+Plot of Filter Input and Output
 \end_layout
 
 \end_inset
