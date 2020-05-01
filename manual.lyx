@@ -153754,7 +153754,7 @@ name "subsec:Install-from-a"
 \end_inset
 
 Install from a tarball, e.g.
- from ngspice-31.tar.gz
+ from ngspice-32.tar.gz
 \end_layout
 
 \begin_layout Standard
@@ -153911,7 +153911,7 @@ ngspice as a shared library
 \end_layout
 
 \begin_layout Standard
-From the tarball (for example ngspice-28.tar.gz, see above), with the GNU
+From the tarball (for example ngspice-32.tar.gz, see above), with the GNU
  build process and the following options selected:
 \end_layout
 
@@ -155298,7 +155298,7 @@ C:
 Spice64d
 \family default
 , depending on 32 or 64 bit and release or debug.
- A typical installation tree (32 bit, release) is shown below.
+ A typical installation tree (64-bit, release) is shown below.
  A true Windows installer is however not yet available.
  The 'home' directory for Windows OS (
 \family sans
@@ -155421,12 +155421,14 @@ x64
 \family default
  flag.
  In addition you may select a console version without graphics interface.
- The same is available for 32 bit (flag 
+ Making ngspice with 32 bit is still possible, but is not recommended.
+ 32 bit is available with flag 
 \family sans
 Win32
 \family default
-).
- Standard for everyday use are the ReleaseOMP variants for 32 or 64 bit.
+.
+ Standard for everyday use are the ReleaseOMP variants (GUI or console)
+ for 64 bit.
 \end_layout
 
 \begin_layout Standard
@@ -156267,73 +156269,49 @@ name "subsec:How-to-make"
 
 \end_inset
 
-How to make ngspice with MINGW and MSYS 
+How to make ngspice with MINGW and MSYS2 
 \end_layout
 
 \begin_layout Standard
 Creating ngspice with MINGW is a straightforward procedure, if you have
- MSYS/MINGW installed properly.
- Unfortunately the installation is rather tedious because you will need
- several enhancements to the standard install, especially if you want to
- include XSPICE.
- Some links are given below that describe the procedures.
- The default installation location of ngspice is the Windows path 
-\family sans
-C:
+ MSYS2 and MINGW installed properly.
+ Go to 
+\begin_inset CommandInset href
+LatexCommand href
+name "https://www.msys2.org/"
+target "https://www.msys2.org/"
+literal "false"
+
+\end_inset
+
+ and install the 64-bit version of MSYS2, e.g.
+ to C:
 \backslash
-spice
-\family default
+msys64.
+ There are now several ways to move on.
+ A very nice description of the installation procedure for all the tools
+ rerquired to compile some source code is given in this 
+\begin_inset CommandInset href
+LatexCommand href
+name "link"
+target "https://github.com/orlp/dev-on-windows/wiki/Installing-GCC--&-MSYS2"
+literal "false"
+
+\end_inset
+
 .
- The install path can be altered by passing 
-\family typewriter
---prefix=NEWPATH
-\family default
- as an argument to 
-\family typewriter
-./configure
-\family default
- during the build process.
+ In addition to the compiler gcc you will need the packages libtool, autoconf,
+ automake, bison, git, and make.
 \end_layout
 
 \begin_layout Standard
-Put the install path you desire inside 
-\family typewriter
-""
-\family default
-, e.g.
- 
-\family typewriter
-"D:/NewSpice"
-\family default
-.
- Be careful to use forward slashes `
-\family typewriter
-/
-\family default
-', not backward slashes `
-\family typewriter
-
-\backslash
-
-\family default
-' (something still to be fixed).
- Then add 
-\family typewriter
---prefix="D:/NewSpice"
-\family default
- as an argument to 
-\family typewriter
-./configure
-\family default
- in the normal way.
-\end_layout
-
-\begin_layout Standard
-The procedure of compiling a distribution (for example, the most recent
+64-bit ngspice is now the standard, making 32-bit ngspice is still possible
+ if a suitable gcc is installed.
+ The procedure of compiling a distribution (for example, the most recent
  stable distribution from the ngspice website, e.g.
  
 \family sans
-ngspice-29.tar.gz
+ngspice-32.tar.gz
 \family default
 ), is as follows:
 \end_layout
@@ -156342,6 +156320,12 @@ ngspice-29.tar.gz
 
 \family typewriter
 $ cd ngspice
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ mkdir release
 \end_layout
 
 \begin_layout Standard
@@ -156391,9 +156375,6 @@ The useful options to
 
 \family typewriter
 --enable-xspice
-\family default
- (this requires FLEX and BISON available in MSYS, see below).
- 
 \end_layout
 
 \begin_layout Standard
@@ -156432,7 +156413,7 @@ If you have a processor with 4 real (or 8 logical) cores, this will speed
 \end_layout
 
 \begin_layout Standard
-A complete ngspice (release version, no debug info, optimized executable)
+A complete ngspice (release version, no debug info, 64-bit optimized executable)
  may be made available just by
 \end_layout
 
@@ -156449,50 +156430,105 @@ $ ./compile_min.sh
 \end_layout
 
 \begin_layout Standard
-If you want to compile the Git source you need additional software packages
- 
+A debug version without optimization will be available by
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./compile_min.sh d
+\end_layout
+
+\begin_layout Standard
+Options used in the script:
+\end_layout
+
+\begin_layout Standard
+
 \family sans
-autoconf
+–adms
 \family default
-\series bold
-, 
+ and 
 \family sans
-\series default
-automake
+–enable-adms
 \family default
-\series bold
-, 
-\family sans
-\series default
-libtool
-\family default
-\series bold
-,
-\series default
- available from the MSYS distribution and 
-\family sans
-git
-\family default
-\series bold
-, 
-\series default
-available for example 
+ ADMS is an experimental model compiler that translates Verilog-A compact
+ models into C code that can be compiled into ngspice.
+ This is still experimental, but working with some limitations to the models
+ (e.g.
+ no noise models).
+ If you want to use it, please refer to the 
 \begin_inset CommandInset href
 LatexCommand href
-name "here"
-target "https://git-for-windows.github.io/"
+name "ADMS section"
+target "http://ngspice.sourceforge.net/admshowto.html"
 literal "false"
 
 \end_inset
 
+ on ngspice web site .
+\end_layout
 
-\series bold
-.
+\begin_layout Standard
+CIDER, XSPICE, and OpenMP may be selected at will.
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+–disable-debug
+\family default
+ will give 
+\family sans
+O2
+\family default
+ optimization (versus 
+\family sans
+O0
+\family default
+ for debug) and removes all debugging info.
+\end_layout
+
+\begin_layout Standard
+The install script will copy all files to 
+\family sans
+C:
+\backslash
+Spice
+\family default
+ or 
+\family sans
+C:
+\backslash
+Spice64
+\family default
+, the code models for XSPICE will be stored in 
+\family sans
+C:
+\backslash
+Spice
+\backslash
+lib
+\backslash
+spice
+\family default
+ or 
+\family sans
+C:
+\backslash
+Spice64
+\backslash
+lib
+\backslash
+spice
+\family default
+ respectively.
  
 \end_layout
 
 \begin_layout Standard
-Download source from Git as described on the 
+If you don't use the tarball, you may download the ngspice source code from
+ the ngspice Git distribution as described on the 
 \begin_inset CommandInset href
 LatexCommand href
 name "sourceforge ngspice Git page"
@@ -156527,7 +156563,23 @@ You will find the sources in directory
 ngspice
 \family default
 .
- This is the procedure for compilation:
+ For compilation using 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+$ ./compile_min.sh
+\end_layout
+
+\begin_layout Standard
+you have to edit this script and uncomment the two lines enabling 
+\family typewriter
+./autogen.sh
+\family default
+.
+ If you want to compile ngspice manually, follow the procedure described
+ below:
 \end_layout
 
 \begin_layout Standard
@@ -156646,284 +156698,15 @@ literal "false"
 \end_layout
 
 \begin_layout Standard
-MINGW and MSYS can be downloaded from 
-\begin_inset CommandInset href
-LatexCommand href
-target "http://www.mingw.org/"
-literal "false"
-
-\end_inset
-
-.
- The making of the code models 
-\family sans
-*.cm
-\family default
- for XSPICE and one of the ngspice parsers require the installation of BISON
- and FLEX to MSYS.
- A typical installation was tested with: 
-\family sans
-bison-2.0-MSYS.tar.gz
-\family default
- 
-\family sans
-flex-2.5.4a-1-bin.zip
-\family default
- 
-\family sans
-libiconv-1.9.2-1-bin.zip
-\family default
- 
-\family sans
-libintl-0.14.4-bin.zip
-\end_layout
-
-\begin_layout Standard
-Bison 2.0 is now superseded by newer releases
-\begin_inset Newline newline
-\end_inset
-
-(
-\begin_inset CommandInset href
-LatexCommand href
-name "Bison 2.4"
-target "https://sourceforge.net/projects/mingw/files/MSYS/Extension/bison/"
-literal "false"
-
-\end_inset
-
-)
-\end_layout
-
-\begin_layout Standard
-The last three are from 
-\begin_inset CommandInset href
-LatexCommand href
-name "GnuWin"
-target "https://sourceforge.net/projects/gnuwin32/files/"
-literal "false"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Standard
-A more recent and well managable development environment is 
-\begin_inset CommandInset href
-LatexCommand href
-name "msys2"
-target "https://www.msys2.org/"
-literal "false"
-
-\end_inset
-
-.
- All tools required and mentioned above may be installed with the msys2
- installer 
+The script 
 \family typewriter
-pacman
-\family default
-.
- This tool chain is to be preferred if your Windows is newer than WindowsXP.
-\end_layout
-
-\begin_layout Standard
-.
-\end_layout
-
-\begin_layout Subsection
-64 Bit executables with MINGW-w64
-\end_layout
-
-\begin_layout Standard
-
-\series bold
-Procedure:
-\end_layout
-
-\begin_layout Standard
-Install MSYS or preferently the newer MSYS2, plus 
-\family sans
-bison
-\family default
-, 
-\family sans
-flex
-\family default
-, 
-\family sans
-auto tools
-\family default
-, 
-\family sans
-perl
-\family default
-, l
-\family sans
-ibiconv
-\family default
-, 
-\family sans
-libintl
-\end_layout
-
-\begin_layout Standard
-Install MINGW-w64, activate OpenMP support
-\end_layout
-
-\begin_layout Standard
-See either 
-\begin_inset CommandInset href
-LatexCommand href
-target "http://mingw-w64.org/"
-literal "false"
-
-\end_inset
-
- or 
-\begin_inset CommandInset href
-LatexCommand href
-target "http://tdm-gcc.tdragon.net/"
-literal "false"
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Standard
-(allows generating both 32 or 64 bit executables by setting flag 
-\family sans
--m32
-\family default
- or 
-\family sans
--m64
-\family default
-)
-\end_layout
-
-\begin_layout Standard
-Set path to compiler in 
-\family sans
-msys/xx/etc/fstab
-\family default
- (e.g.
- 
-\family sans
-c:/MinGW64 /mingw
-\family default
-), if not set automatically as in MSYS2.
-\end_layout
-
-\begin_layout Standard
-Start compiling with 
-\end_layout
-
-\begin_layout Standard
-
-\family sans
 ./compile_min.sh
 \family default
- or 
-\family sans
-./compile_min.sh 64
-\end_layout
-
-\begin_layout Standard
-Options used in the script:
-\end_layout
-
-\begin_layout Standard
-
-\family sans
-–adms
-\family default
- and 
-\family sans
-–enable-adms
-\family default
- ADMS is an experimental model compiler that translates Verilog-A compact
- models into C code that can be compiled into ngspice.
- This is still experimental, but working with some limitations to the models
- (e.g.
- no noise models).
- If you want to use it, please refer to the 
-\begin_inset CommandInset href
-LatexCommand href
-name "ADMS section"
-target "http://ngspice.sourceforge.net/admshowto.html"
-literal "false"
-
-\end_inset
-
- on ngspice web site .
-\end_layout
-
-\begin_layout Standard
-CIDER, XSPICE, and OpenMP may be selected at will.
-\end_layout
-
-\begin_layout Standard
-
-\family sans
-–disable-debug
-\family default
- will give 
-\family sans
-O2
-\family default
- optimization (versus 
-\family sans
-O0
-\family default
- for debug) and removes all debugging info.
-\end_layout
-
-\begin_layout Standard
-The install script will copy all files to 
-\family sans
-C:
-\backslash
-Spice
-\family default
- or 
-\family sans
-C:
-\backslash
-Spice64
-\family default
-, the code models for XSPICE will be stored in 
-\family sans
-C:
-\backslash
-Spice
-\backslash
-lib
-\backslash
-spice
-\family default
- or 
-\family sans
-C:
-\backslash
-Spice64
-\backslash
-lib
-\backslash
-spice
-\family default
- respectively.
- 
-\end_layout
-
-\begin_layout Standard
-
+ or the command 
 \family sans
 make install
 \family default
- will create a directory tree as shown below:
+ will create a directory tree with 64-bit ngspice as shown below:
 \end_layout
 
 \begin_layout Standard
@@ -156938,7 +156721,7 @@ status open
 \family typewriter
 C:
 \backslash
-Spice
+Spice64
 \backslash
  
 \end_layout
@@ -157546,12 +157329,6 @@ For compiling ngspice as a dll (shared library) use the configure option
 \family default
 \series default
  instead of 
-\family typewriter
-\series bold
---with-x
-\family default
-\series default
- or 
 \family typewriter
 \series bold
 --with-wingui
