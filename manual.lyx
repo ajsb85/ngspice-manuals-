@@ -98775,6 +98775,184 @@ Set
  The rest of the string is discarded.
 \end_layout
 
+\begin_layout Standard
+A variable may be set to a value read from a file by I/O redirection.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+set invar < infile.txt
+\end_layout
+
+\begin_layout Plain Layout
+
+echo $invar
+\end_layout
+
+\begin_layout Plain Layout
+
+echo $invar[2]
+\end_layout
+
+\begin_layout Plain Layout
+
+echo $invar[5]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+With the input text file
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+infile.txt:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* testing set input from file
+\end_layout
+
+\begin_layout Plain Layout
+
+3
+\end_layout
+
+\begin_layout Plain Layout
+
+NeXt
+\end_layout
+
+\begin_layout Plain Layout
+
+4
+\end_layout
+
+\begin_layout Plain Layout
+
+5 and 7
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+you will get the output from 
+\family typewriter
+echo
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+3 NeXt 4 
+\family default
+5 and 7
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+NeXt
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+and
+\end_layout
+
+\begin_layout Standard
+Lines starting with '*' are comment lines and will be ignored.
+ Lines with multiple tokens are stored as list vectors, lines with a single
+ token as string.
+ 
+\end_layout
+
+\begin_layout Standard
+Another option to set a variable from outside is the I/O redirection by
+ backquotes or backticks (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Using-shell-variables"
+
+\end_inset
+
+), if you run ngspice as a console application.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
@@ -108474,6 +108652,12 @@ ngspice s-param.cir
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Using-shell-variables"
+
+\end_inset
+
 Using shell variables
 \end_layout
 
