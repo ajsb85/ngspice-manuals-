@@ -26390,8 +26390,8 @@ n lines, KSPICE simulates lossy transmission lines and coupled multiconductor
  function.
  ngspice is using this approach for simulating each transmission line's
  characteristics and each multiconductor line's modal functions.
- This method of lossy transmission line simulation has shown to give a speedup
- of one to two orders of magnitude over SPICE3E.
+ This method of lossy transmission line simulation has shown to give a sigifican
+t speedup.
  Please note that the following two models will support only 
 \series bold
 transient simulation
@@ -27590,6 +27590,50 @@ Diode Model (D)
 \end_layout
 
 \begin_layout Standard
+A basic model statement using only the internal default model parameters
+ is
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Basic model statement:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.model DMOD D
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
 The dc characteristics of the diode are determined by the parameters 
 \family typewriter
 \series bold
@@ -31371,12 +31415,19 @@ Ngspice provides three BJT device models, which are selected by the
 \begin_layout Standard
 
 \family typewriter
-.model QMOD1 BJT level=2
+.model QMOD1 NPN
 \end_layout
 
 \begin_layout Standard
-This is the minimal version, further optional parameters listed in the table
- below may replace the ngspice default parameters.
+
+\family typewriter
+.model QMOD3 PNP level=2
+\end_layout
+
+\begin_layout Standard
+These are the minimal versions, using default parameters supplied by ngspice.
+ Further optional parameters listed in the table below may replace the ngspice
+ default parameters.
  The
 \family typewriter
 \series bold
@@ -37558,6 +37609,22 @@ JFET Models (NJF/PJF)
 \end_layout
 
 \begin_layout Subsection
+Basic model statement
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.model JM1 NJF level=1
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.model JMOD2 PJF level=2
+\end_layout
+
+\begin_layout Subsection
 JFET level 1 model with Parker Skellern modification
 \end_layout
 
@@ -40733,6 +40800,27 @@ Z1 7 2 3 ZM1 OFF
 
 \begin_layout Section
 MESFET Models (NMF/PMF)
+\end_layout
+
+\begin_layout Subsection
+Basic model statements
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.model ZM1 NMF level=1
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+.model MZMOD PMF level=4
+\end_layout
+
+\begin_layout Standard
+These model statements will use the default parameters ( level 1 listed
+ below).
 \end_layout
 
 \begin_layout Subsection
@@ -49812,6 +49900,11 @@ status open
 \begin_layout Plain Layout
 
 MXXXXXXX nd ng ns mname <m=val> <temp=t> <dtemp=t>
+\end_layout
+
+\begin_layout Plain Layout
+
+.model mname VDMOS <Pchan> <parameters>
 \end_layout
 
 \end_inset
