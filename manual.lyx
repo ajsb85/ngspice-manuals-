@@ -75147,14 +75147,21 @@ status open
 The inclusion of this line in an input file directs ngspice to determine
  the dc operating point of the circuit with inductors shorted and capacitors
  opened.
- 
+ Several steps are tried to get the operating point and are documented in
+ the simulation log.
+ Gmin is stepped from alrge to a small value, follwed gmindiag stepping,
+ finally source stepping is performed.
+ As soon as any step is successful, simulation commences.
+ Only when all fail, non-convergence is stated and ngspice stops.
 \end_layout
 
 \begin_layout Standard
-Note: a DC analysis is automatically performed prior to a transient analysis
- to determine the transient initial conditions, and prior to an AC small-signal,
- Noise, and Pole-Zero analysis to determine the linearized, small-signal
- models for nonlinear devices (see the 
+Note: an operating point analysis is automatically performed prior to a
+ transient analysis (if the parameter uic is not selected) to determine
+ the transient initial conditions, and prior to an AC small-signal, Noise,
+ and Pole-Zero analysis to determine the linearized, small-signal models
+ for nonlinear devices.
+ These data are not stored, except for setting the 
 \family typewriter
 KEEPOPINFO
 \family default
@@ -75165,7 +75172,8 @@ reference "subsec:DC-Solution-Options"
 
 \end_inset
 
-).
+, that prompts creating an OP plot in addition to the AC, Noise,  or PZ
+ plots.
 \end_layout
 
 \begin_layout LyX-Code
