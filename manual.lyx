@@ -110685,6 +110685,17 @@ ngspice.dll
  The function returns a '1' upon error, otherwise '0'.
 \end_layout
 
+\begin_layout Standard
+Sending 
+\family typewriter
+ngSpice_Command(NULL)
+\family default
+ will clear the internal control structures.
+ Each command sent to ngspice is stored in the control structures.
+ If you run scripts with 10.000 or more commands, sending NULL from time
+ to time will release this memory.
+\end_layout
+
 \begin_layout Subsubsection
 bool ngSpice_running (void)
 \end_layout
