@@ -16693,10 +16693,30 @@ TRAN
 \end_layout
 
 \begin_layout Standard
-
+The keyword
+\family typewriter
+\series bold
+ AC
+\family default
+\series default
+ together with its value 
 \family typewriter
 \series bold
 ACMAG
+\family default
+\series default
+ (and optional value 
+\family typewriter
+\series bold
+ACPHASE
+\family default
+\series default
+) are required when the voltage or current source is intended to become
+ the small signal source in an ac simulation.
+
+\family typewriter
+\series bold
+ ACMAG
 \family default
 \series default
  is the ac magnitude and 
@@ -16706,20 +16726,29 @@ ACPHASE
 \family default
 \series default
  is the ac phase.
- The source is set to this value in the ac analysis.
- If 
+ The voltage or current source then will become a reference for all nodes.
+ All small signal node amplitude values obtained after the simulation have
+ been divided by the reference 
 \family typewriter
 \series bold
 ACMAG
 \family default
 \series default
- is omitted following the keyword 
+.
+ A typcal 
 \family typewriter
 \series bold
-AC
+ACMAG
 \family default
 \series default
-, a value of unity is assumed.
+ value thus may be unity.
+ Any measured phase has been shifted by 
+\family typewriter
+\series bold
+ACPHASE
+\family default
+\series default
+.
  If 
 \family typewriter
 \series bold
@@ -16733,7 +16762,7 @@ ACPHASE
 AC
 \family default
 \series default
- and the ac values are omitted.
+ and the ac values are to be avoided.
  
 \end_layout
 
