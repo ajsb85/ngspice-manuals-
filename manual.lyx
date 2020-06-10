@@ -155901,6 +155901,112 @@ at the same level as the
 ngspice
 \family default
  directory.
+ The resulting source tree then is:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+
+\family typewriter
+D:
+\backslash
+MySpiceSources
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+ngspice
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+visualc
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+flex-bison
+\backslash
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+...
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+ngspice source tree under MS Windows
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -156643,7 +156749,7 @@ fftw-3.3-dll64
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-ngspice source tree under MS Windows
+ngspice source tree under MS Windows (including fftw)
 \end_layout
 
 \end_inset
