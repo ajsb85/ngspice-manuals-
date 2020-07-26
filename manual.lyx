@@ -75262,16 +75262,58 @@ status open
 \end_layout
 
 \begin_layout Standard
-The inclusion of this line in an input file directs ngspice to determine
- the dc operating point of the circuit with inductors shorted and capacitors
- opened.
- Several steps are tried to get the operating point and are documented in
- the simulation log.
- Gmin is stepped from large to a small value, follwed gmindiag stepping,
- finally source stepping is performed.
- As soon as any step is successful, simulation commences.
- Only when all fail, non-convergence is stated and ngspice stops.
+ Compute the DC operating point of the circuit with inductors shorted and
+ capacitors opened.
 \end_layout
+
+\begin_layout Standard
+A DC solution can be difficult to find for some circuits, including those
+ with floating nodes or active devices that are non-conducting.
+ After an attempt at an initial DC solution, ngspice uses the following
+ convergence aids, in order, to try to obtain a DC solution:
+\end_layout
+
+\begin_layout Enumerate
+gmin stepping (gminsteps option).
+ Inserts small conductances across active devices.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+gminsteps = 0: No gmin
+\end_layout
+
+\begin_layout Itemize
+gminsteps = 1: Step device model gmin, followed by dynamic gmin stepping
+ (default)
+\end_layout
+
+\begin_layout Itemize
+gminsteps = 2: Original SPICE 3 gmin
+\end_layout
+
+\end_deeper
+\begin_layout Enumerate
+source stepping (srcsteps option)
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+srcsteps = 0: No source stepping
+\end_layout
+
+\begin_layout Itemize
+srcsteps = 1: Gillespie source stepping (default)
+\end_layout
+
+\begin_layout Itemize
+srcsteps = 2: Original SPICE 3 source stepping
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+DC analysis is complete as soon as one successful step is found.
+\end_layout 
 
 \begin_layout Standard
 Note: an operating point analysis is automatically performed prior to a
