@@ -4275,6 +4275,11 @@ status open
 <any command> $ <any comment>
 \end_layout
 
+\begin_layout Plain Layout
+
+<any command> ; <any comment>
+\end_layout
+
 \end_inset
 
 
@@ -4297,7 +4302,7 @@ RF2=1K $ Gain should be 100
 
 \begin_layout Plain Layout
 
-C1=10p $ Check open-loop gain and phase margin
+C1=10p ; Check open-loop gain and phase margin
 \end_layout
 
 \begin_layout Plain Layout
@@ -4330,16 +4335,16 @@ $
 \end_layout
 
 \begin_layout Standard
-Please note that in 
-\family typewriter
-.control
-\family default
- sections the `
-\family typewriter
-;
-\family default
-' character means `continuation' and can be used to put more than one statement
- on a line.
+Please note that the `$' character is not a valid end-of-line commant delimiter,
+ if the PSPICE compatibility mode (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode-1"
+
+\end_inset
+
+) has been chosen.
+ Then '$' becomes an ordinary character.
 \end_layout
 
 \begin_layout Section
