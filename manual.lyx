@@ -129,7 +129,7 @@ Version 32 plus
 \end_layout
 
 \begin_layout Author
-Holger Vogt, Marcel Hendrix, Paolo Nenzi
+Holger Vogt, Marcel Hendrix, Paolo Nenzi, Dietmar Warning
 \end_layout
 
 \begin_layout Standard
@@ -99995,7 +99995,7 @@ Change the type of the named vectors to
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="11" columns="5">
+<lyxtabular version="3" rows="12" columns="5">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -100063,7 +100063,7 @@ notype
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-
 \end_layout
 
 \end_inset
@@ -100090,7 +100090,7 @@ pole
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-
 \end_layout
 
 \end_inset
@@ -100137,7 +100137,7 @@ zero
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-
 \end_layout
 
 \end_inset
@@ -100184,7 +100184,7 @@ s-param
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+-
 \end_layout
 
 \end_inset
@@ -100289,7 +100289,7 @@ Ohms
 \begin_inset Text
 
 \begin_layout Plain Layout
-onoise-spectrum
+voltage-density
 \end_layout
 
 \end_inset
@@ -100298,7 +100298,7 @@ onoise-spectrum
 \begin_inset Text
 
 \begin_layout Plain Layout
-(V or A)/
+V/
 \begin_inset Formula $\sqrt{Hz}$
 \end_inset
 
@@ -100340,7 +100340,7 @@ Ohms
 \begin_inset Text
 
 \begin_layout Plain Layout
-onoise-integrated
+current-density
 \end_layout
 
 \end_inset
@@ -100349,7 +100349,11 @@ onoise-integrated
 \begin_inset Text
 
 \begin_layout Plain Layout
-V or A
+A/
+\begin_inset Formula $\sqrt{Hz}$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -100387,7 +100391,7 @@ S
 \begin_inset Text
 
 \begin_layout Plain Layout
-inoise-spectrum
+voltage^2-density
 \end_layout
 
 \end_inset
@@ -100396,8 +100400,8 @@ inoise-spectrum
 \begin_inset Text
 
 \begin_layout Plain Layout
-(V or A)/
-\begin_inset Formula $\sqrt{Hz}$
+V/
+\begin_inset Formula $Hz$
 \end_inset
 
 
@@ -100438,7 +100442,7 @@ W
 \begin_inset Text
 
 \begin_layout Plain Layout
-inoise-integrated
+current^2-density
 \end_layout
 
 \end_inset
@@ -100447,7 +100451,11 @@ inoise-integrated
 \begin_inset Text
 
 \begin_layout Plain Layout
-V or A
+A/
+\begin_inset Formula $Hz$
+\end_inset
+
+
 \end_layout
 
 \end_inset
@@ -100481,7 +100489,7 @@ Degree
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -100490,7 +100498,7 @@ temperature
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -100499,7 +100507,7 @@ Celsius
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -100508,7 +100516,7 @@ Celsius
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -100517,11 +100525,58 @@ decibel
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 dB
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+charge
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+C
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+capacitance
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+F
 \end_layout
 
 \end_inset
