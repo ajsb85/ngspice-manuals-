@@ -31611,7 +31611,17 @@ var
 \end_layout
 
 \begin_layout Standard
-The level 1 model has among the standard temperature parameters an extension
+Parameter 
+\family typewriter
+\series bold
+nkf(nk)
+\family default
+\series default
+was introduced for more accurate high current beta rolloff modelling.
+\end_layout
+
+\begin_layout Standard
+The BJT model has among the standard temperature parameters an extension
  compatible with most foundry provided process design kits (see parameter
  table below 
 \family typewriter
@@ -31623,7 +31633,7 @@ tlev
 \end_layout
 
 \begin_layout Standard
-The level 1 and 2 models include the substrate saturation current 
+The BJT model includes the substrate saturation current 
 \family typewriter
 \series bold
 iss
@@ -31732,9 +31742,9 @@ mjs
 \end_layout
 
 \begin_layout Standard
-The level 1 and 2 model support a substrate capacitance that is connected
- to the device's base or collector, to model lateral or vertical devices
- dependent on the parameter 
+The BJT model support a substrate capacitance that is connected to the device's
+ base or collector, to model lateral or vertical devices dependent on the
+ parameter 
 \family typewriter
 \series bold
 subs
@@ -31886,8 +31896,7 @@ SUBS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Substrate connection: for vertical geometry, -1 for lateral geometry (level
- 2 only).
+Substrate connection: 1 for vertical geometry, -1 for lateral geometry.
 \end_layout
 
 \end_inset
@@ -32003,7 +32012,7 @@ ISS
 
 \begin_layout Plain Layout
 Reverse saturation current, substrate-to-collector for vertical device or
- substrate-to-base for lateral (level 2 only).
+ substrate-to-base for lateral.
 \end_layout
 
 \end_inset
@@ -32299,7 +32308,7 @@ area
 \bar no
 \noun off
 \color none
-NKF
+NKF(NK)
 \end_layout
 
 \end_inset
@@ -32335,7 +32344,7 @@ High current Beta rolloff exponent
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.58
+0.9
 \end_layout
 
 \end_inset
