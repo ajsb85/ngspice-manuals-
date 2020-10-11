@@ -86548,8 +86548,147 @@ reference "subsec:Plot:-Plot-values"
 \end_inset
 
 ), ngspice will place " around this vector name.
- The mathematical opration 'division' in the plot command will then work
+ The mathematical operation 'division' in the plot command will then work
  only if spaces are placed around the division operator /.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Compatibility-mode-1-3"
+
+\end_inset
+
+Spectre Compatibility mode
+\end_layout
+
+\begin_layout Standard
+If the variable (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) 
+\family typewriter
+ngbehavior
+\family default
+ is set to 
+\family typewriter
+spe
+\family default
+ with the command
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+set ngbehavior=spe
+\end_layout
+
+\begin_layout Standard
+is set in 
+\family typewriter
+.spiceinit
+\family default
+ Spectre compatibility mode is enabled.
+ True compatibility today is still far away.
+ The only action available for now is the use of the MOS device instance
+ parameter 
+\family typewriter
+nf
+\family default
+.
+ If 
+\family typewriter
+nf
+\family default
+ is given and larger than 1 and Spectre (or HSPICE) compatibility is enabled,
+ 
+\family typewriter
+nf
+\family default
+ is used as a divisor to the transistor width 
+\family typewriter
+W
+\family default
+ given on the instance line.
+ The resulting 
+\family typewriter
+W/nf
+\family default
+ is now used to select the suitable device model in the binning process.
+ This procedure is of interest for a multi-gate transistor, which has a
+ total width of 
+\family typewriter
+W
+\family default
+, but each finger is model according to the model given for 
+\family typewriter
+W/nf
+\family default
+.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Compatibility-mode-1-4"
+
+\end_inset
+
+HSPICE Compatibility mode
+\end_layout
+
+\begin_layout Standard
+If the variable (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) 
+\family typewriter
+ngbehavior
+\family default
+ is set to 
+\family typewriter
+hs
+\family default
+ with the command
+\end_layout
+
+\begin_layout LyX-Code
+
+\family typewriter
+set ngbehavior=hs
+\end_layout
+
+\begin_layout Standard
+is set in 
+\family typewriter
+.spiceinit
+\family default
+ HSPICE compatibility mode is enabled.
+ This mode allows to read libraries with the 
+\family typewriter
+.lib
+\family default
+ command in a recursive fashion, as is required by HSPICE compatible process
+ development kits (PDKs) In addition the 
+\family typewriter
+nf
+\family default
+ flag is enabled, as described in 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode-1-3"
+
+\end_inset
+
+ .
 \end_layout
 
 \begin_layout Section
