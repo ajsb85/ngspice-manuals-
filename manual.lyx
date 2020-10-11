@@ -58617,12 +58617,15 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter_Name:     r_on	              limit
+Parameter_Name:     r_on                  limit
 \end_layout
 
 \begin_layout LyX-Code
-Description:        "on resistance"       "set upper and lower limits to
- resistance"
+Description:        "on resistance"       "set upper and lower
+\end_layout
+
+\begin_layout LyX-Code
+                                           limits to resistance"
 \end_layout
 
 \begin_layout LyX-Code
@@ -58630,7 +58633,7 @@ Data_Type:          real                  boolean
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      1.0	               false
+Default_Value:      1.0                   false
 \end_layout
 
 \begin_layout LyX-Code
@@ -58672,7 +58675,17 @@ limit
 \family default
  to TRUE.
  Then the resulting resistance is limited to r_on or r_off if the controlling
- voltage exceeds the given boundaries.
+ voltage exceeds the given boundaries 
+\family typewriter
+cntl_on
+\family default
+ or 
+\family typewriter
+cntl_off
+\family default
+.
+ At these boundaries sharp edges in the R(control) characteristics will
+ occur which may lead to convergence problems.
  
 \end_layout
 
@@ -58700,6 +58713,237 @@ a8 3 %gd(6 7) switch3
 
 \begin_layout LyX-Code
 +                      r_on=10.0 log=TRUE limit=TRUE)
+\end_layout
+
+\begin_layout Subsection
+Alternative Analog Switch
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE: 
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:    cm_pswitch 
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:   pswitch 
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "analog switch alternative"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE: 
+\end_layout
+
+\begin_layout LyX-Code
+Port Name:          cntl_in               out 
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "input"               "resistive output" 
+\end_layout
+
+\begin_layout LyX-Code
+Direction:          in                    out 
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:       v                     gd 
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:      [v,vd,i,id]           [gd] 
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                    no 
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                     - 
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no                    no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE: 
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     cntl_off              cntl_on 
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "control `off' value" "control `on' value" 
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                  real 
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.0                   1.0 
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                     - 
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                    no 
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                     - 
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                   yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE: 
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     r_off                 log 
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "off resistance"      "log/linear switch" 
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                  boolean 
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e12                TRUE 
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                     - 
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                    no 
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                     - 
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                   yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE: 
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     r_on
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "on resistance"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout Description
+Description: The Alternative Analog Switch is a resistor that varies either
+ logarithmically or linearly between specified values of a controlling input
+ voltage or current.
+ The output resistance is limited to 
+\family typewriter
+r_on
+\family default
+ or 
+\family typewriter
+r_off
+\family default
+.
+ At the control boundaries 
+\family typewriter
+cntl_on
+\family default
+ or 
+\family typewriter
+cntl_off
+\family default
+ the R(control) characteristics is slightly rounded.
+ The characteristics is PSPICE compatibel.
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage: 
+\end_layout
+
+\begin_layout LyX-Code
+a9 13 %gd(16 17) switch4 
+\end_layout
+
+\begin_layout LyX-Code
+.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+.model switch4 pswitch(cntl_off=0.0 cntl_on=5.0 r_off=1e6 
+\end_layout
+
+\begin_layout LyX-Code
++                      r_on=10.0 log=TRUE)
 \end_layout
 
 \begin_layout Subsection
