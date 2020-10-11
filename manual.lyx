@@ -91841,6 +91841,92 @@ Number of points, uniformly distributed
 \end_layout
 
 \begin_layout Subsection
+Cutout: Cut out a section of all vectors in a tran plot
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+let cut-tstart = time1
+\end_layout
+
+\begin_layout Plain Layout
+
+let cut-tstop = time2
+\end_layout
+
+\begin_layout Plain Layout
+
+cutout
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Cut out part of each vector of the current tran plot, from times cut-tstart
+ to cut-tstop and copy these into a new tran plot.
+ A new scale vector 'time' will be generated as well.
+ Vectors that are shorter than the new scale vector will not be copied.
+ If 
+\family typewriter
+cut-start
+\family default
+ or 
+\family typewriter
+cut-stop
+\family default
+ are not given, the starting or end times of the current plot are used.
+\end_layout
+
+\begin_layout Standard
+So the simple command 
+\family typewriter
+cutout
+\family default
+ may be used to get rid of 0-length vectors in a new tran plot that may
+ occur if for example something like generating 
+\family typewriter
+m1[id]
+\family default
+ is not served in an AC simulation.
+\end_layout
+
+\begin_layout Subsection
 Dc*: Perform a DC-sweep analysis
 \end_layout
 
