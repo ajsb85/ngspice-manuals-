@@ -2163,6 +2163,61 @@ reference "sec:.INCLUDE"
 \end_layout
 
 \begin_layout Subsection
+Syntax check
+\end_layout
+
+\begin_layout Standard
+A very preliminary syntax check has been added to the input parser.
+\end_layout
+
+\begin_layout Subsubsection
+Valid utf-8 characters
+\end_layout
+
+\begin_layout Standard
+The input file will be scanned for valid utf-8 characters.
+ If non-valid characters are found, reading the input is stopped.
+\end_layout
+
+\begin_layout Subsubsection
+Special characters leading a line
+\end_layout
+
+\begin_layout Standard
+If the first character in a netlist or .control line is one of =[]?()&%$§
+\backslash
+"!:, then ngspice replaces it by '*' and issues a warning.
+ Command 
+\family typewriter
+set strict_errorhandling
+\family default
+ will force ngspice to exit.
+\end_layout
+
+\begin_layout Subsubsection
+Dot command couple completion
+\end_layout
+
+\begin_layout Standard
+Check for 
+\family typewriter
+.control ...
+ .endc
+\family default
+, 
+\family typewriter
+.subckt ...
+ .ends
+\family default
+, 
+\family typewriter
+.if ...
+ .endif
+\family default
+.
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Circuit-elements-(device"
