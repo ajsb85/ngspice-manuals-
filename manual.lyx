@@ -58617,42 +58617,47 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter_Name:     r_on 
+Parameter_Name:     r_on	              limit
 \end_layout
 
 \begin_layout LyX-Code
-Description:        "on resistance" 
+Description:        "on resistance"       "set upper and lower limits to
+ resistance"
 \end_layout
 
 \begin_layout LyX-Code
-Data_Type:          real
+Data_Type:          real                  boolean
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      1.0
+Default_Value:      1.0	               false
 \end_layout
 
 \begin_layout LyX-Code
-Limits:             - 
+Limits:             -                     -
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             no 
+Vector:             no                    no
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      - 
+Vector_Bounds:      -                     -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       yes
+Null_Allowed:       yes                   yes
 \end_layout
 
 \begin_layout Description
 Description: The Analog Switch is a resistor that varies either logarithmically
  or linearly between specified values of a controlling input voltage or
  current.
- Note that the input is not internally limited.
+ Note that the input is not internally limited when parameter 
+\family typewriter
+limit
+\family default
+ is not given.
  Therefore, if the controlling signal exceeds the specified OFF state or
  ON state value, the resistance may become excessively large or excessively
  small (in the case of logarithmic dependence), or may become negative (in
@@ -58661,6 +58666,14 @@ Description: The Analog Switch is a resistor that varies either logarithmically
  certain devices, but in most cases you are advised to add limiting of the
  controlling input if the possibility of excessive control value variation
  exists.
+ Alternatively you may set the parameter
+\family typewriter
+ limit
+\family default
+ to TRUE.
+ Then the resulting resistance is limited to r_on or r_off if the controlling
+ voltage exceeds the given boundaries.
+ 
 \end_layout
 
 \begin_layout LyX-Code
@@ -58686,7 +58699,7 @@ a8 3 %gd(6 7) switch3
 \end_layout
 
 \begin_layout LyX-Code
-+                      r_on=10.0 log=TRUE)
++                      r_on=10.0 log=TRUE limit=TRUE)
 \end_layout
 
 \begin_layout Subsection
