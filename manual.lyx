@@ -79,7 +79,7 @@ fix-cm
 \use_bibtopic true
 \use_indices false
 \paperorientation portrait
-\suppress_date true
+\suppress_date false
 \justification true
 \use_refstyle 0
 \use_minted 0
@@ -125,7 +125,7 @@ Version 33 plus
 \begin_inset Newline newline
 \end_inset
 
-(ngspice release version)
+(ngspice development version)
 \end_layout
 
 \begin_layout Author
@@ -134,10 +134,6 @@ Holger Vogt, Marcel Hendrix, Paolo Nenzi, Dietmar Warning
 \end_inset
 
 
-\begin_inset Newline newline
-\end_inset
-
-October 18th, 2020
 \end_layout
 
 \begin_layout Standard
@@ -105240,8 +105236,7 @@ status open
 
 \begin_layout Plain Layout
 
-!freq              ReS11          ImS11       ReS21    ...
- 
+!freq             ReS11         ImS11        ReS21
 \end_layout
 
 \begin_layout Plain Layout
@@ -105252,7 +105247,10 @@ status open
 \begin_layout Plain Layout
 
  5.000000e+06 -5.439573e-03 -3.397117e-02 9.867253e-01 ...
- 
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \end_inset
