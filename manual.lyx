@@ -4432,6 +4432,63 @@ reference "subsec:Compatibility-mode-1"
  Then '$' becomes an ordinary character.
 \end_layout
 
+\begin_layout Subsection
+Continuation lines
+\end_layout
+
+\begin_layout Standard
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+lstparams "basicstyle={\ttfamily}"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+<any command>
+\end_layout
+
+\begin_layout Plain Layout
+
++ <continuation of any command> ; some comment
+\end_layout
+
+\begin_layout Plain Layout
+
++ <further continuation of any command>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If input lines get overly long, they may be split into two or more lines
+ (e.g.
+ for better readability).
+ Internally they will be merged into a single line.
+ Each follow-up line starts with charachter '+ ' plus additional space.
+ Follw-up lines have to follow immediately after each other.
+ End-of-line comments will be ignored.
+ The following lines do not allow using continuation lines: 
+\family typewriter
+.title
+\family default
+, 
+\family typewriter
+.lib
+\family default
+, and 
+\family typewriter
+.include
+\family default
+.
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
