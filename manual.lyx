@@ -2117,16 +2117,41 @@ The last line must be
 \family typewriter
 .end
 \family default
-.
+, plus a newline delimiter.
  
 \end_layout
 
 \begin_layout Standard
-The order of the remaining lines is arbitrary (except, of course, that continuat
-ion lines must immediately follow the line being continued).
- This feature in the ngspice input language dates back to the punched card
- times where elements were written on separate cards (and cards frequently
- fell off).
+The order of the remaining lines is alomost arbitrary (except, of course,
+ that continuation lines must immediately follow the line being continued,
+ 
+\family typewriter
+.subckt
+\family default
+ ...
+ 
+\family typewriter
+.ends
+\family default
+, 
+\family typewriter
+.if
+\family default
+ ...
+ 
+\family typewriter
+.endif
+\family default
+, or
+\family typewriter
+ .control
+\family default
+ ...
+
+\family typewriter
+ .endc
+\family default
+ have to enclose their specific lines).
  Leading white spaces in a line are ignored, as well as empty lines.
 \end_layout
 
