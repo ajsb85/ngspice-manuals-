@@ -155324,7 +155324,9 @@ and
 \family typewriter
  
 \family default
-headers and libs.
+headers (e.g.
+ libX11-devel) and libs (e.g.
+ libX11-6).
 \end_layout
 
 \begin_layout Standard
@@ -155755,14 +155757,14 @@ name "subsec:Install-from-a"
 \end_inset
 
 Install from a tarball, e.g.
- from ngspice-32.tar.gz
+ from ngspice-33.tar.gz
 \end_layout
 
 \begin_layout Standard
-This covers installation from a tarball (for example ngspice-29.tar.gz, to
+This covers installation from a tarball (for example ngspice-33.tar.gz, to
  be found at 
 \family sans
-http://sourceforge.net/projects/ngspice/files/ng-spice-rework/29/
+http://sourceforge.net/projects/ngspice/files/ng-spice-rework/33/
 \family default
 ).
  After downloading the tar ball to a local directory unpack it using:
@@ -155771,7 +155773,7 @@ http://sourceforge.net/projects/ngspice/files/ng-spice-rework/29/
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-31.tar.gz 
+$ tar -zxvf ngspice-33.tar.gz 
 \end_layout
 
 \begin_layout Standard
@@ -155912,7 +155914,7 @@ ngspice as a shared library
 \end_layout
 
 \begin_layout Standard
-From the tarball (for example ngspice-32.tar.gz, see above), with the GNU
+From the tarball (for example ngspice-33.tar.gz, see above), with the GNU
  build process and the following options selected:
 \end_layout
 
@@ -158425,7 +158427,7 @@ literal "false"
  stable distribution from the ngspice website, e.g.
  
 \family sans
-ngspice-32.tar.gz
+ngspice-33.tar.gz
 \family default
 ), is as follows:
 \end_layout
