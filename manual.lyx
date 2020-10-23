@@ -50860,7 +50860,7 @@ VDMOS model including thermal network
 This model does not have a level parameter.
  It is invoked by the VDMOS token preceding the parameters on the .model
  line.
- P-channel or n-channel are selected by the model parameter CHAN and NANCHANG.
+ P-channel or n-channel are selected by the model parameter PCHAN and NCHAN.
  If no flag is given, n-channel is the default.
  Standard MOS instance parameters W and L are not acknowledged because they
  are no design parameters and are not provided by the device manufacturers.
@@ -54378,7 +54378,7 @@ Thermal resistance junction-case
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\nicefrac{W}{K}$
+\begin_inset Formula $\nicefrac{K}{W}$
 \end_inset
 
 
@@ -54390,7 +54390,7 @@ Thermal resistance junction-case
 \begin_inset Text
 
 \begin_layout Plain Layout
-1e-3
+1.0
 \end_layout
 
 \end_inset
@@ -54478,7 +54478,7 @@ Thermal resistance case-ambient (w/o heatsink)
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\nicefrac{W}{K}$
+\begin_inset Formula $\nicefrac{K}{W}$
 \end_inset
 
 
