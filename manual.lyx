@@ -790,6 +790,14 @@ Charles D.H.
 Antony Wilson,
 \end_layout
 
+\begin_layout Quotation
+Markus Müller,
+\end_layout
+
+\begin_layout Quotation
+Mario Krattenmacher,
+\end_layout
+
 \begin_layout Standard
 and many others...
 \end_layout
@@ -31649,6 +31657,29 @@ literal "false"
  for details)
 \end_layout
 
+\begin_layout Itemize
+level=8: HICUM/L2 model (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:HICUM-Model"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset href
+LatexCommand href
+name "the official website"
+target "https://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html"
+literal "false"
+
+\end_inset
+
+ for details)
+\end_layout
+
 \begin_layout Subsection
 Gummel-Poon Models
 \end_layout
@@ -37920,6 +37951,188 @@ Output characteristic with and w/o Quasi-Saturation
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
+name "subsec:HICUM-Model"
+
+\end_inset
+
+HICUM Model
+\end_layout
+
+\begin_layout Standard
+The physics-based HIgh-CUrrent Model (HICUM) Level2 (L2) has been a standard
+ compact model for bipolar junction transistors and heterojunction bipolar
+ transistors (HBTs) for many years.
+ The model has been shown to be applicable to many process generations of
+ SiGe HBTs and also to InP HBTs, including high-speed and high-voltage device
+ designs.
+ The implemented version in Ngspice is HICUML2/2.4.
+ 
+\end_layout
+
+\begin_layout Standard
+Note that the noise correlation network is not implemented in Ngspice.
+ More information regarding the model and its parameters can be found on
+ the 
+\begin_inset CommandInset href
+LatexCommand href
+name "website"
+target "https://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html"
+literal "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+HICUML2 captures most to all known physical effects relevant in HBTs, in
+ example:
+\end_layout
+
+\begin_layout Itemize
+substrate transistor 
+\end_layout
+
+\begin_layout Itemize
+avalanche effect
+\end_layout
+
+\begin_layout Itemize
+physics based transfer current model
+\end_layout
+
+\begin_layout Itemize
+self-heating
+\end_layout
+
+\begin_layout Itemize
+accurate modeling of the temperature dependence
+\end_layout
+
+\begin_layout Standard
+The equivalent circuit of the model is shown in fig.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:hicum"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ The model is employed in many PDKs for state-of-the-art SiGe and InP HBTs
+ and is actively beeging developed at TU Dresden.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/hicum_manual.png
+	lyxscale 50
+	display false
+	width 15cm
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+The equivalent circuit of HICUM/L2 without the self-heating, NQS and noise
+ correlation networks.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:hicum"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The HICUM model exposes the following nodes to the user:
+\end_layout
+
+\begin_layout Standard
+C(ollector) B(ase) E(mitter) S(ubstrate) T(emperature) 
+\end_layout
+
+\begin_layout Standard
+By connecting the T and S nodes of the model to other circuit elements,
+ the thermal and substrate network can be modified by the user.
+ Note that both self-heating and the avalanche effect may cause convergency
+ issues if the operating region is too extreme.
+\end_layout
+
+\begin_layout Standard
+The HICUM/L2 model can be initiated like this (similar to VBIC):
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+vc c 0 0
+\end_layout
+
+\begin_layout Plain Layout
+
+vb b 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+ve e 0 0
+\end_layout
+
+\begin_layout Plain Layout
+
+vs s 0 0
+\end_layout
+
+\begin_layout Plain Layout
+
+Q1 c b e s dt mod1 area=1
+\end_layout
+
+\begin_layout Plain Layout
+
+.model mod1 npn Level=8
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
 name "subsec:VBIC-Model"
 
 \end_inset
@@ -37940,6 +38153,10 @@ The VBIC model is an extended development of the Standard Gummel-Poon (SGP)
 
 \begin_layout Standard
 VBIC Capabilities compared to Standard Gummel-Poon Model:
+\end_layout
+
+\begin_layout Standard
+
 \end_layout
 
 \begin_layout Itemize
