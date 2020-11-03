@@ -14065,6 +14065,18 @@ Capacitors, dependent on expressions (behavioral capacitor)
 \end_layout
 
 \begin_layout Standard
+There are two forms for behavioral capacitors allowed:
+\end_layout
+
+\begin_layout Enumerate
+Capacitance formulated expressions C = 'expression'
+\end_layout
+
+\begin_layout Enumerate
+Charge formulated expressions Q = 'expression'
+\end_layout
+
+\begin_layout Standard
 \begin_inset Box Frameless
 position "t"
 hor_pos "c"
@@ -14102,6 +14114,15 @@ CXXXXXXX n+ n- C = 'expression' <tc1=value> <tc2=value>
 CXXXXXXX n+ n- 'expression' <tc1=value> <tc2=value>
 \end_layout
 
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+CXXXXXXX n+ n- Q = 'expression' <tc1=value> <tc2=value>
+\end_layout
+
 \end_inset
 
 
@@ -14119,6 +14140,11 @@ status open
 \begin_layout Plain Layout
 
 C1 cc 0 c = 'V(cc) < {Vt} ? {C1} : {Ch}' tc1=-1e-03 tc2=1.3e-05
+\end_layout
+
+\begin_layout Plain Layout
+
+C1 a b q = '1u*(4*atan(V(a,b)/4)*2+V(a,b))/3'
 \end_layout
 
 \end_inset
@@ -14228,11 +14254,6 @@ Behavioral Capacitor
 \begin_layout Plain Layout
 
 C1 cc 0 c = 'V(cc) < {Vt} ? {Cl} : {Ch}' 
-\end_layout
-
-\begin_layout Plain Layout
-
-*C1 cc 0 c ={Ch} 
 \end_layout
 
 \begin_layout Plain Layout
