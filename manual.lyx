@@ -44930,7 +44930,7 @@ Berkeley
 \begin_inset Text
 
 \begin_layout Plain Layout
-EKV
+EKV2.6
 \end_layout
 
 \end_inset
@@ -50851,23 +50851,33 @@ If no version number is given in the
 \end_layout
 
 \begin_layout Subsection
-EKV model
+EKV2.6 model
 \end_layout
 
 \begin_layout Standard
-Level 44 model (EKV) is not available in the standard distribution since
- it is not released in source form by the EKV group.
- To obtain the code please refer to the (
+Level 44 model (EKV2.6) is not available in the standard distribution since
+ it has to be compiled in by using the adms configure flag (see the 
 \begin_inset CommandInset href
 LatexCommand href
-name "EKV model home page"
-target "http://ekv.epfl.ch/"
+name "ADMS section"
+target "http://ngspice.sourceforge.net/admshowto.html"
 literal "false"
 
 \end_inset
 
-, EKV group home page).
- A verilog-A version is available contributed by Ivan Riis Nielsen 11/2006.
+ of the ngspice web site).
+ To obtain the current model code please refer to the 
+\begin_inset CommandInset href
+LatexCommand href
+name "EKV2.6 page at github"
+target "https://github.com/ekv26/model"
+literal "false"
+
+\end_inset
+
+(not yet tested if compatible to ngspice/adms).
+ ngspice currently is offering an older verilog-A version from 11/2006,
+ adapted to the ngspice/adms interface.
 \end_layout
 
 \begin_layout Subsection
