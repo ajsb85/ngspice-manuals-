@@ -50875,9 +50875,33 @@ literal "false"
 
 \end_inset
 
-(not yet tested if compatible to ngspice/adms).
- ngspice currently is offering an older verilog-A version from 11/2006,
- adapted to the ngspice/adms interface.
+ (not yet tested if compatible to ngspice/adms).
+\end_layout
+
+\begin_layout Standard
+Ngspice currently is offering an older Verilog-A version from 11/2006, contribut
+ed by Ivan Riis Nielsen.
+ The model is coded according to the EPFL Technical Report (revision II)
+ 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-25"
+literal "false"
+
+\end_inset
+
+ available at 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+http://ngspice.sourceforge.net/external-documents/models/ekv_v262.pdf
+\end_layout
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -73738,7 +73762,7 @@ Introduction
 New compact device models today are released as Verilog-A code.
  Ngspice applies ADMS to translate the va code into ngspice C syntax.
  Currently a limited number of Verilog-A models is supported: HICUM level0
- and level2 (
+ (
 \begin_inset CommandInset href
 LatexCommand href
 name "HICUM model web page"
@@ -73756,7 +73780,7 @@ literal "false"
 
 \end_inset
 
-), EKV (
+), EKV2.6 (
 \begin_inset CommandInset href
 LatexCommand href
 name "EKV model web page"
@@ -123914,6 +123938,21 @@ George M.
  Effects', IEEE TRANSACTIONS ON ELECTRON DEVICES, VOL.
  ED-32, NO.
  6, JUNE 1985
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "25"
+key "key-25"
+literal "false"
+
+\end_inset
+
+Matthias Bucher, Christophe Lallement, Christian Enz, Fabien Théodoloz,
+ François Krummenacher, `The EPFL-EKV MOSFET Model Equations for Simulation',
+ Technical Report, Revision II, July 1998, Electronics Laboratories, Swiss
+ Federal Institute of Technology (EPFL), Lausanne, Switzerland
 \end_layout
 
 \begin_layout Standard
