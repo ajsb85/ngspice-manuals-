@@ -98348,7 +98348,7 @@ plot expr1 [vs scale_expr1] [expr2 [vs scale_expr2]] ...
 
 \begin_layout Plain Layout
 
-[linplot] [combplot] [pointplot] [nointerp] [noretraceplot]
+[linplot] [combplot] [pointplot] [nointerp] [retraceplot]
 \end_layout
 
 \begin_layout Plain Layout
@@ -98570,6 +98570,29 @@ b=(2*b)/((a+1)^{2}+b^{2})
 smithgrid
 \family default
 .
+\end_layout
+
+\begin_layout Standard
+Keyword 
+\family typewriter
+retraceplot
+\family default
+ may be useful if the x-axis values are non-monotonic.
+ Whereas 
+\family typewriter
+time
+\family default
+ is always growing monotonically, during plotting 
+\family typewriter
+ynew vs xnew
+\family default
+ xnew may partially increase, then decrease again.
+ If this occurs, plotting is suppressed as per default.
+ 
+\family typewriter
+retraceplot
+\family default
+ will enable plotting all data.
 \end_layout
 
 \begin_layout Standard
