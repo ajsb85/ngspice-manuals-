@@ -17049,7 +17049,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-General form (the PHASE parameter is only possible when XSPICE is enabled):
+General form:
 \end_layout
 
 \begin_layout LyX-Code
@@ -17647,7 +17647,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-General form (the PHASE parameter is only possible when XSPICE is enabled):
+General form:
 \end_layout
 
 \begin_layout LyX-Code
@@ -18035,7 +18035,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-General Form:
+General form:
 \end_layout
 
 \begin_layout LyX-Code
@@ -18423,7 +18423,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-General Form:
+General form:
 \end_layout
 
 \begin_layout LyX-Code
@@ -18571,7 +18571,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-General Form (the PHASE parameters are only possible when XSPICE is enabled):
+General Form:
 \end_layout
 
 \begin_layout LyX-Code
@@ -18997,7 +18997,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-General Form (the PHASE parameter is only possible when XSPICE is enabled):
+General form:
 \end_layout
 
 \begin_layout LyX-Code
@@ -19391,7 +19391,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-General Form:
+General form:
 \end_layout
 
 \begin_layout LyX-Code
@@ -20009,7 +20009,7 @@ reference "subsec:Resistors,-dependent-on"
 \end_layout
 
 \begin_layout Standard
-General Form:
+General form:
 \end_layout
 
 \begin_layout LyX-Code
@@ -20469,7 +20469,7 @@ External voltage or current input
 \end_layout
 
 \begin_layout Standard
-General Form:
+General form:
 \end_layout
 
 \begin_layout LyX-Code
@@ -20530,18 +20530,17 @@ Arbitrary Phase Sources
 \end_layout
 
 \begin_layout Standard
-The XSPICE option supports arbitrary phase independent sources that output
- at TIME=0.0 a value corresponding to some specified phase shift.
+ngspice supports arbitrary phase independent sources that output at TIME=0.0
+ a value corresponding to some specified phase shift.
  Other versions of SPICE use the TD (delay time) parameter to set phase-shifted
  sources to their time-zero value until the delay time has elapsed.
- The XSPICE phase parameter is specified in degrees and is included after
+ The ngspice phase parameter is specified in degrees and is included after
  the SPICE3 parameters normally used to specify an independent source.
- Partial XSPICE deck examples of usage for pulse and sine waveforms are
- shown below:
+ Partial examples of usage for pulse and sine waveforms are shown below:
 \end_layout
 
 \begin_layout LyX-Code
-* Phase shift is specified after Berkeley defined parameters 
+* Phase shift is specified as final parameter 
 \end_layout
 
 \begin_layout LyX-Code
