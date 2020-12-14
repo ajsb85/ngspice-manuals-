@@ -31673,7 +31673,7 @@ literal "false"
 level=8: HICUM/L2 model (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:HICUM-Model"
+reference "subsec:HICUML2-Model"
 plural "false"
 caps "false"
 noprefix "false"
@@ -38225,13 +38225,61 @@ rsa 2 amb 1.3
 \end_layout
 
 \begin_layout Subsection
-\begin_inset CommandInset label
-LatexCommand label
-name "subsec:HICUM-Model"
+MEXTRAM Model
+\end_layout
+
+\begin_layout Standard
+MEXTRAM (Most EXquisite TRAnsistor Model)) is an advanced compact model
+ for bipolar transistors that contains many features that the widely-used
+ Gummel-Poon model lacks.
+ The model was initiated by Philips and later co-worked by NXP Semiconductors
+ and different Universities.
+\end_layout
+
+\begin_layout Standard
+Mextram has proven excellent for Si and SiGe processes, including analog,
+ mixed-signal, high speed RF as well as high voltage high power technologies.
+ It accounts for high injection effects with a dedicated epi-layer model,
+ self heating, avalanche, low-frequency and high frequency noises in physical
+ manners, and is formulated with minimal interactions between DC and AC
+ characteristics that simplifies parameter extraction.
+\end_layout
+
+\begin_layout Standard
+For more information see 
+\begin_inset CommandInset href
+LatexCommand href
+name "MEXTRAM"
+target "http://www.eng.auburn.edu/~niuguof/mextram/index.html"
+literal "false"
 
 \end_inset
 
-HICUM Model
+ and 
+\begin_inset CommandInset href
+LatexCommand href
+name "MEXTRAM Definition"
+target "https://www.nxp.com/wcm_documents/models/bipolar-models/mextram/mextramdefinition.pdf"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Ngspice has implemented version 504.12.1 in his experimental ADMS tree.
+ It will be activated by the BJT model parameter level=6.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:HICUML2-Model"
+
+\end_inset
+
+HICUM level 2 Model
 \end_layout
 
 \begin_layout Standard
@@ -38241,7 +38289,8 @@ The physics-based HIgh-CUrrent Model (HICUM) Level2 (L2) has been a standard
  The model has been shown to be applicable to many process generations of
  SiGe HBTs and also to InP HBTs, including high-speed and high-voltage device
  designs.
- The implemented version in Ngspice is HICUML2/2.4.
+ The implemented version in Ngspice is HICUML2/2.4 and can be activated by
+ BJT model parameter level=8.
  
 \end_layout
 
@@ -38414,6 +38463,23 @@ Self-heating is activated by model parameters FLSH, RTH and connecting T
  node of the device instance.
  FLSH = 1 will only consider main thermal contributions of IC and IB, FLSH
  = 2 include all power dissipations of the transistor.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:HICUML0-Model"
+
+\end_inset
+
+HICUM level 0 Model
+\end_layout
+
+\begin_layout Standard
+The HIgh-CUrrent Model (HICUM) Level0 (L0) is a simplified version of the
+ HICUM level 2 model.
+ Ngspice has implemented version 1.32 in his experimental ADMS tree.
+ It will be activated by the BJT model parameter level=7.
 \end_layout
 
 \begin_layout Chapter
@@ -50850,7 +50916,7 @@ If no version number is given in the
 \end_layout
 
 \begin_layout Subsection
-EKV2.6 model
+EKV2.6 Model
 \end_layout
 
 \begin_layout Standard
@@ -50901,6 +50967,64 @@ http://ngspice.sourceforge.net/external-documents/models/ekv_v262.pdf
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Subsection
+PSP Model
+\end_layout
+
+\begin_layout Standard
+The PSP model is a compact MOSFET model intended for digital, analogue and
+ RF-design, which is jointly developed by NXP Semiconductors Research (formerly
+ part of Philips) and different universities.
+\end_layout
+
+\begin_layout Standard
+PSP is a surface-potential based MOS Model, containing all relevant physical
+ effects to model present-day and upcoming deep-submicron bulk CMOS technologies
+:
+\end_layout
+
+\begin_layout Itemize
+mobility reduction
+\end_layout
+
+\begin_layout Itemize
+velocity saturation drain induced barrier lowering DIBL
+\end_layout
+
+\begin_layout Itemize
+gate current
+\end_layout
+
+\begin_layout Itemize
+lateral doping gradient effects
+\end_layout
+
+\begin_layout Itemize
+STI stress
+\end_layout
+
+\begin_layout Standard
+The source/drain junction model, c.q.
+ the JUNCAP2 model, is fully integrated in PSP.
+ The source code of PSP and the most recent version of this documentation
+ are available on the the NXP Semiconductors web site: www.nxp.com/models
+ and
+\begin_inset CommandInset href
+LatexCommand href
+name "PSP Summary"
+target "https://www.nxp.com/wcm_documents/models/mos-models/model-psp/psp102p3_summary.pdf"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Ngspice has implemented version 102.1 in his experimental ADMS tree.
+ It will be activated by the mos model parameter level=45.
 \end_layout
 
 \begin_layout Subsection
