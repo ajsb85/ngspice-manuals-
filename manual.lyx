@@ -160232,7 +160232,7 @@ Parts of chapters 12 and 25-27 are in the public domain.
 \end_layout
 
 \begin_layout Standard
-Chapter 30 is covered New BSD.
+Chapter 30 is covered by the 3-clause BSD (modified BSD).
 \end_layout
 
 \begin_layout Section
@@ -160261,20 +160261,20 @@ literal "false"
 \end_inset
 
 ).
- 
-\series bold
+\end_layout
 
-\begin_inset Newline newline
-\end_inset
+\begin_layout Standard
 
-
+\shape italic
 \emph on
 ngspice adopts this `Modified' BSD license for all of its source code except
- for tclspice and numparam that are under LGPLv2, XSPICE, which is public
- domain, and some device models that have company specific licenses (see
- file COPYING for details)
-\emph default
-.
+ for tclspice, admst, and numparam that are under LGPLv2, and XSPICE, which
+ is in the public domain.
+ Some adms device models have company specific licenses and thus are not
+ part of the standard distribution (see file COPYING for details) .
+ The ngspice licences are compliant with the DFSG (Debian Free Software
+ Guidelines).
+ 
 \end_layout
 
 \begin_layout Section
@@ -160460,7 +160460,7 @@ literal "false"
 \end_layout
 
 \begin_layout Section
-Some notes on the historical evolvement of the ngspice licenses
+On the historical evolvement of the ngspice licenses
 \end_layout
 
 \begin_layout Standard
@@ -160478,18 +160478,12 @@ literal "false"
 \end_inset
 
 ).
- 
-\series bold
-
-\begin_inset Newline newline
-\end_inset
-
-
-\series default
-\emph on
-ngspice adopts this `Modified' BSD license as well for all of its source
- code (except for tclspice and numparam that are under LGPLv2, and XSPICE,
- which is public domain (see 
+ The original Spice3f5 had been released under the 4-clause BSD (the original
+ BSD license), which has been modified by UCB towards the now commonn 3-clause
+ BSD.
+ ngspice adopts this `Modified' BSD license for all of its source code (except
+ for tclspice, admst, and numparam that are under LGPLv2, and XSPICE, which
+ is in the public domain (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:XSPICE"
@@ -160498,7 +160492,6 @@ reference "subsec:XSPICE"
 
 ))
 \series bold
-\emph default
 .
 \end_layout
 
