@@ -12749,6 +12749,23 @@ plot i(V1)
 \end_layout
 
 \begin_layout Subsection
+Resistor with nonlinear r2_cmc model
+\end_layout
+
+\begin_layout Standard
+In the adms version of ngspice, a resistor model r2_cmc is implemented.
+ This is a 2-terminal resistor model developed by the resistor subcommittee
+ of the CMC.
+ The goal was to have a standard 2-terminal resistor model with standard
+ parameter names and a standard, numerically well behaved nonlinearity model.
+\end_layout
+
+\begin_layout Standard
+For now a detailed description is available in the Verilog A source code
+ file to be found a src/spicelib/devices/adms/r2_cmc/admsva/r2_cmc.va.
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Capacitors"
@@ -51023,8 +51040,15 @@ literal "false"
 \end_layout
 
 \begin_layout Standard
-Ngspice has implemented version 102.1 in his experimental ADMS tree.
- It will be activated by the mos model parameter level=45.
+Ngspice has implemented PSP model versions 102.5 (mos model parameter 
+\family typewriter
+level=45
+\family default
+) and 103.7 (mos model parameter 
+\family typewriter
+level=69
+\family default
+) in its experimental ADMS tree.
 \end_layout
 
 \begin_layout Subsection
