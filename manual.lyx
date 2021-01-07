@@ -133,6 +133,7 @@ Holger Vogt, Marcel Hendrix, Paolo Nenzi, Dietmar Warning
 \begin_inset Newline newline
 \end_inset
 
+
 \begin_inset Newline newline
 \end_inset
 
@@ -12761,11 +12762,104 @@ In the adms version of ngspice, a resistor model r2_cmc is implemented.
  of the CMC.
  The goal was to have a standard 2-terminal resistor model with standard
  parameter names and a standard, numerically well behaved nonlinearity model.
+ It may be selected by setting 
+\family typewriter
+level=2
+\family default
+ in the .model line.
 \end_layout
 
 \begin_layout Standard
 For now a detailed description is available in the Verilog A source code
  file to be found a src/spicelib/devices/adms/r2_cmc/admsva/r2_cmc.va.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example input file for non-linear resistor with r2_cmc model
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+r2_cmc
+\end_layout
+
+\begin_layout Plain Layout
+
+v1 1 0 10
+\end_layout
+
+\begin_layout Plain Layout
+
+Rr2_cmc 1 0 rmodel w=1u l=20u isnoisy=1
+\end_layout
+
+\begin_layout Plain Layout
+
+.model rmodel r(level=2 rsh=200 xl=0.2u xw=-0.05u 
+\end_layout
+
+\begin_layout Plain Layout
+
++ p3=0.12 q3=1.6 p2=0.015 q2=3.8 tc1=1.5e-4 tc2=7e-7)
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+op
+\end_layout
+
+\begin_layout Plain Layout
+
+let res = v(1) / -v1#branch
+\end_layout
+
+\begin_layout Plain Layout
+
+print res .endc
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
