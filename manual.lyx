@@ -43267,11 +43267,32 @@ level 5
 \end_layout
 
 \begin_layout Standard
-to be written
+Heterostructure Field Effect Transistor model as described in section 4.6
+ of the book
 \end_layout
 
 \begin_layout Standard
-no documentation available
+K.
+ Lee, M.
+ Shur, T.
+ A.
+ Fjeldly and T.
+ Ytterdal, Semiconductor Device Modeling for VLSI, 1993, Prentice Hall,
+ New Jersey.
+\end_layout
+
+\begin_layout Standard
+Model parameters, equivalent circuit diagrams and device equations are also
+ described in the 
+\begin_inset CommandInset href
+LatexCommand href
+name "AIM-Spice reference manual"
+target "http://www.aimspice.com/downloads/aimspiceref.2020.100.pdf"
+literal "false"
+
+\end_inset
+
+, section Device Models A.
 \end_layout
 
 \begin_layout Subsection
@@ -43285,11 +43306,11 @@ level6
 \end_layout
 
 \begin_layout Standard
-to be written
-\end_layout
-
-\begin_layout Standard
-no documentation available
+The HFET level 2 model is a simplified version of the level 1 model.
+ The model is optimized for speed and is suitable for simulation of digital
+ circuits.
+ To increase the speed, some of the features included in the level 1 model
+ is not implemented for the level 2 model.
 \end_layout
 
 \begin_layout Chapter
