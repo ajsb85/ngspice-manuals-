@@ -24260,6 +24260,12 @@ plot i(vm) i(vm5)
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Debugging-a-behavioral"
+
+\end_inset
+
 Debugging a behavioral source
 \end_layout
 
@@ -88068,8 +88074,8 @@ reference "subsec:ngspice-mingw-or"
 \end_layout
 
 \begin_layout Standard
-Other test have been developed, there are also some benchmark circuit compilatio
-ns available.
+Other tests have been developed, there are also some benchmark circuit compilati
+ons available.
  Please have a look at our 
 \begin_inset CommandInset href
 LatexCommand href
@@ -88080,6 +88086,203 @@ literal "false"
 \end_inset
 
  web page.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Debugging-a-circuit"
+
+\end_inset
+
+Tools for debugging a circuit netlist
+\end_layout
+
+\begin_layout Standard
+This a chapter only in its initial state.
+ Not all circuits will simulate immediately and easily.
+ The netlist may contain a bug.
+ The netlist may be o.k., but then ngspice may not find an operating point.
+ If the operating point has been found, the transient simulation will just
+ yield the famous error message 'transient time step too small'.
+ Unfortumately there are many reasons for failure, on the other hand there
+ is a lot of literature available to traet non-convergence.
+\end_layout
+
+\begin_layout Standard
+So for now there will be listed here only a few 'tools' offered by ngspice
+ to aid debugging.
+\end_layout
+
+\begin_layout Subsection
+options and initial conditions
+\end_layout
+
+\begin_layout Standard
+If ngspice has trouble finding the operating point, setting some initial
+ conditions by adding 
+\family typewriter
+.nodeset
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.NODESET"
+
+\end_inset
+
+) or 
+\family typewriter
+.ic
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.IC:-Set-Initial"
+
+\end_inset
+
+) for critical nodes may help.
+ The variation of some op option parameters may help as well (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:DC-Solution-Options"
+
+\end_inset
+
+).
+ If there are nodes without dc connection to ground (e.g.
+ two capacitors in series connection), finding the operating point will
+ fail.
+ Here the option RSHUNT may be of help by adding are (typically large) resistor
+ from each node to ground.
+ Convergence may be improved by the RSERIES option that add a (typically
+ small) resistor in series to each inductor.
+\end_layout
+
+\begin_layout Standard
+Transient simulations are governed by another set of options (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Transient-Analysis-Options"
+
+\end_inset
+
+).
+ Careful variation of the parameters, as described in the literature, may
+ enable convergence in incritical situations (not guaranteed, however).
+ 
+\end_layout
+
+\begin_layout Subsection
+set debug
+\end_layout
+
+\begin_layout Standard
+If set in .spiceinit (or spice.rc), the command 
+\family typewriter
+set debug
+\family default
+ will yield an analysis of each command which is run from .spiceinit and
+ .control.
+\end_layout
+
+\begin_layout Subsection
+set ngdebug
+\end_layout
+
+\begin_layout Standard
+The command 
+\family typewriter
+set ngdebug
+\family default
+, if set in .spiceinit (spice.rc) provides some additional warning messages.
+ If ngspice has write access to the current directory, 3 or 4 files are
+ saved to that directory, showing the netlist at specific stages during
+ parsing.
+ Each file contain two parts, the netlist without comment lines, followed
+ by the same netlist including all comment lines.
+ 
+\family typewriter
+debug-out.txt
+\family default
+ is available after pre-processing the netlist.
+ 
+\family typewriter
+debug-out2.txt
+\family default
+ shows the netlist after parameter and subcircuit expansion.
+ 
+\family typewriter
+debug-out3.txt
+\family default
+ lists the final netlist.
+ debug-out-mc.txt is issued, when the netlist is reloaded after a 
+\family typewriter
+reset
+\family default
+ or 
+\family typewriter
+mc_source
+\family default
+ command.
+\end_layout
+
+\begin_layout Standard
+During a transient simulation a vector 'speedcheck' is generated in the
+ current tran plot.
+ The independent variable is the scale vector 'time', the dependent variable
+ is the wall clock time with a resolution of about 100 ms.
+ So you may monitor the simulation progress of a (lengthy) transient simulation
+ and detect critical (simulated) times where the simulation may be slowed
+ down.
+\end_layout
+
+\begin_layout Subsection
+miscellaneous
+\end_layout
+
+\begin_layout Standard
+Debugging the equations of a 
+\series bold
+B source
+\series default
+ are described in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Debugging-a-behavioral"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Compiling ngspice with the ./configure flag 
+\family typewriter
+--enable-ftedebug
+\family default
+ or (for MS Visual Studio: adding a preprocessor flag 
+\family typewriter
+FTEDEBUG
+\family default
+) will enable some additional warning messages.
+\end_layout
+
+\begin_layout Standard
+Compiling ngspice with the ./configure flag 
+\family typewriter
+--enable-stepdebug
+\family default
+ or (for MS Visual Studio: adding a preprocessor flag 
+\family typewriter
+STEPDEBUG
+\family default
+) yields a very powerful tool for analysing the steps of a transient simulation.
+ The amount of messages printed however is overwhelming and may be interpreted
+ by an insider only.
 \end_layout
 
 \begin_layout Section
@@ -107835,7 +108038,14 @@ reference "sec:Compatibility"
 \family typewriter
 ngdebug
 \family default
- enables several debugging printouts.
+ enables several debugging printouts (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Debugging-a-circuit"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Description
