@@ -90743,6 +90743,12 @@ Command Interpretation
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:On-the-console"
+
+\end_inset
+
 On the console
 \end_layout
 
@@ -90795,7 +90801,6 @@ reference "subsec:Shell:-Call-the"
 \end_inset
 
 .
- You may type multiple commands on one line, separated by semicolons.
 \end_layout
 
 \begin_layout Subsection
@@ -95724,34 +95729,20 @@ Just like plot, except that it creates a file called
 file
 \family default
  containing the plot.
- The file is a postscript image.
- As an alternative, the 
-\family typewriter
-plot
-\family default
-(5) format is available by setting the 
+ Various output formats are available, depending on the variable 
 \family typewriter
 hcopydevtype
 \family default
- variable to 
+.
+ It may be set to 
 \family typewriter
-\series bold
-plot5
+postscript
 \family default
-\series default
-, and can be printed by either the 
+ or 
 \family typewriter
-plot
+svg
 \family default
-(1) program or 
-\family typewriter
-lpr
-\family default
- with the 
-\family typewriter
--g
-\family default
- flag.
+.
  See also Chapt.
  
 \begin_inset CommandInset ref
@@ -112597,32 +112588,582 @@ name "sec:Printing-options"
 
 \end_inset
 
-Postscript printing options
+Output-to-file options
 \end_layout
 
 \begin_layout Standard
-This info is compiled from Roger L.
- Traylor's 
+ngspice offers a large variety of writing simulation results into a file.
+ This chapter will give a short summary of the available options.
+\end_layout
+
+\begin_layout Subsection
+Graphics files
+\end_layout
+
+\begin_layout Subsubsection
+SVG
+\end_layout
+
+\begin_layout Paragraph*
+How to prepare a plot
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Various SVG settings are given by setting the following two variables:
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+svg_intopts
+\family default
+ Sets the plot parameters by numbers "svgwidth", "svgheight", "svgfont-size",
+ "svgfont-width", "svguse-color", "svgstroke-width", "svggrid-width", .
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+svg_stropts
+\family default
+ Sets the plot parameters by strings "svgbackground", "svgfont-family",
+ "svgfont" .
+ Use command 
+\family typewriter
+setcs
+\family default
+ to keep upper and lower case.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Usage
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.control 
+\end_layout
+
+\begin_layout Plain Layout
+
+set svg_intopts = ( 512 384 20 0 1 2 0 )
+\end_layout
+
+\begin_layout Plain Layout
+
+setcs svg_stropts = ( blue Arial Arial )
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The following variables may override some of the above mentioned parameters
+ or provide more details.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopyfont
+\family default
+ This variable specifies the font name for hardcopy output plots.
+ The value is device dependent.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopyfontsize
+\family default
+ This is a scaling factor for the font used in hardcopy plots.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopydevtype
+\family default
+ The variable specifies the type of the printer output to use in the hardcopy
+ command.
+ It has to be set to 
+\family typewriter
+set hcopydevtype=svg
+\family default
+.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopyscale
+\family default
+ This is a scaling factor for the font used in hardcopy plots (between 0
+ and 10).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopywidth
+\family default
+ Sets width of the hardcopy plot.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopyheight
+\family default
+ Sets height of the hardcopy plot.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+colorN
+\family default
+ These variables determine the colors used during plotting.
+ Color values may be entered as RGB values from 0 to 255 (hex or decimal)
+ or stating a color name.
+ The identification number N may be an integer between 0 and 22.
+ 
+\family typewriter
+Color0
+\family default
+ is the background, 
+\family typewriter
+color1
+\family default
+ is the grid and text color, and color ids from 2 through 22 are used for
+ graphs (vectors) plotted.
+ Hex color coding is done according to 
+\family typewriter
+set colorN=rgb:r/g/b
+\family default
+, where r, g, and b may range from 00 to FF each.
+ For example green is selected by 
+\family typewriter
+set color3=rgb:00/FF/
+\family default
+00.
+ Decimal coding is available as 
+\family typewriter
+set colorN=rgbd:rd/gd/b
+\family default
+d, where rd, gd, and bd may range from 0 to 255.
+ If X11 is being run (Linux, macOS, Cygwin), the value of the color variables
+ may be any of the standard X-Server color names, which may be found in
+ file 
+\family typewriter
+/usr/lib/rgb.txt
+\family default
+.
+ ngspice GUI for Windows supports color names according to the 
 \begin_inset CommandInset href
 LatexCommand href
-name "web page"
-target "http://web.engr.oregonstate.edu/~traylor/ece391/ngspice_printing"
+name "Naming Common Colors"
+target "https://www.codeproject.com/Articles/1276/Naming-Common-Colors"
 literal "false"
 
 \end_inset
 
+ project.
+ Details are to be found in file 
+\family typewriter
+wincolor.h
+\family default
 .
- All the commands and variables you can set are described in Chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Commands"
+ An example is
+\family typewriter
+set color3=blue
+\family default
+.
+ If no color id is set, then a predefined set of colors is applied automatically.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+xbrushwidth
+\family default
+ Linewidth for graph (see 
+\family typewriter
+xgridwidth
+\family default
+ for border and grid).
+ Valid for MS Windows GUI, X11, gnuplot and Postscript.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+xgridwidth
+\family default
+ Linewidth for border and grid.
+ Valid for MS Windows GUI, X11, gnuplot and Postscript.
+\end_layout
+
+\begin_layout Paragraph
+The plot-to-file command
+\end_layout
+
+\begin_layout LyX-Code
+hardcopy file vector <vectors> <title text> <xlabel text> <ylabel text>
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Usage
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+* simulation commands here
+\end_layout
+
+\begin_layout Plain Layout
+
+set hcopydevtype = svg
+\end_layout
+
+\begin_layout Plain Layout
+
+set svg_intopts = ( 512 384 20 0 1 2 0 )
+\end_layout
+
+\begin_layout Plain Layout
+
+setcs svg_stropts = ( white Arial Arial )
+\end_layout
+
+\begin_layout Plain Layout
+
+set color1=blue
+\end_layout
+
+\begin_layout Plain Layout
+
+set color2=green
+\end_layout
+
+\begin_layout Plain Layout
+
+hardcopy plot_1.svg vss#branch title 'Plot no.
+ 4' 
+\end_layout
+
+\begin_layout Plain Layout
+
++ xlabel 'Drain voltage' ylabel 'Drain current'
+\end_layout
+
+\begin_layout Plain Layout
+
+* plot to screen commands here
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc 
+\end_layout
 
 \end_inset
 
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Paragraph*
+Plot-to-screen
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The file contents may be plotted to the screen.
+ For MS Windows you may use the Internet Explorer or EDGE, linked to the
+ .svg file extension.
+ Under Cygwin or Linux you may install the program 
+\family typewriter
+feh
+\family default
+ for plotting with the following commands:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Plot to screen commands
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* for MS Windows only
+\end_layout
+
+\begin_layout Plain Layout
+
+if $oscompiled = 1 | $oscompiled = 8
+\end_layout
+
+\begin_layout Plain Layout
+
+  shell Start plot_1.svg
+\end_layout
+
+\begin_layout Plain Layout
+
+else
+\end_layout
+
+\begin_layout Plain Layout
+
+* for CYGWIN, Linux
+\end_layout
+
+\begin_layout Plain Layout
+
+  shell feh --magick-timeout 1  plot_1.svg &
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsubsection
+PostScript
+\end_layout
+
+\begin_layout Paragraph
+How to prepare a plot
+\begin_inset Newline newline
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Variables to modify the PostScript plot are listed below.
+ Background and text colors may be set.
+ The colors of the graphs are then chosen automatically, starting with red.
+ Valid colors are 0: black 1: white 2: red 3: blue 4: orange 5: green 6:
+ pink 7: brown 8: khaki 9: plum 10: orchid 11: violet 12: maroon 13: turquoise
+ 14: sienna 15: coral 16: cyan 17: magenta 18: gray (for smith grid) 19:
+ gray (for smith grid) 20: gray (for normal grid).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopypscolor
+\family default
+ Sets the color of the hardcopy output byselecting a integer number.
+ If not set, black & white plotting is assumed with different linestyles
+ for each output vector.
+ A valid color integer value yields a colored plot background (0: black
+ 1: white, others see above).
+ and colored solid lines.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopypstxcolor
+\family default
+ This variable sets the color of the text in the Postscript hardcopy output.
+ If not set, black on white background is assumed, if the background is
+ colored or black, white text is printed.
+ 
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopyfont
+\family default
+ This variable specifies the font name for hardcopy output plots.
+ The value is device dependent.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopyfontsize
+\family default
+ This is a scaling factor for the font used in hardcopy plots.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopydevtype
+\family default
+ The variable specifies the type of the printer output to use in the hardcopy
+ command.
+ It has to be set to 
+\family typewriter
+set hcopydevtype=svg
+\family default
 .
- The corresponding input file for the examples given below is listed in
- Chapt.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopyscale
+\family default
+ This is a scaling factor for the font used in hardcopy plots (between 0
+ and 10).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopywidth
+\family default
+ Sets width of the hardcopy plot.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+hcopyheight
+\family default
+ Sets height of the hardcopy plot.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+xbrushwidth
+\family default
+ Linewidth for graph (see 
+\family typewriter
+xgridwidth
+\family default
+ for border and grid).
+ Valid for MS Windows GUI, X11, gnuplot and Postscript.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+xgridwidth
+\family default
+ Linewidth for border and grid.
+ Valid for MS Windows GUI, X11, gnuplot and Postscript.
+\end_layout
+
+\begin_layout Standard
+The corresponding input file for the examples given below is listed in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -112638,60 +113179,98 @@ reference "sec:AC-coupled-transistor"
  section to this file and run in interactive mode by
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 $ ngspice xspice_c1_print.cir
 \end_layout
 
 \begin_layout Standard
-One way is to setup your printing like this:
+One way is to setup your printing like this will yield a black&white plot:
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 .control
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 set hcopydevtype=postscript
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 op
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 run
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 plot vcc coll emit
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 hardcopy temp.ps vcc coll emit
 \end_layout
 
-\begin_layout Standard
+\begin_layout LyX-Code
 
 \family typewriter
 .endc
 \end_layout
 
 \begin_layout Standard
-Then print the postscript file temp.ps to a postscript printer.
+Then print the postscript file temp.ps to the screen.
+ This may be done by a ngspice shell command, depending on the operating
+ system:
+\end_layout
+
+\begin_layout LyX-Code
+* for MS Windows only 
+\end_layout
+
+\begin_layout LyX-Code
+if $oscompiled = 1 | $oscompiled = 8 
+\end_layout
+
+\begin_layout LyX-Code
+  shell Start /B 
+\family typewriter
+temp
+\family default
+.ps 
+\end_layout
+
+\begin_layout LyX-Code
+* for CYGWIN 
+\end_layout
+
+\begin_layout LyX-Code
+else 
+\end_layout
+
+\begin_layout LyX-Code
+  shell xterm -e gs 
+\family typewriter
+temp.
+\family default
+ps & 
+\end_layout
+
+\begin_layout LyX-Code
+end
 \end_layout
 
 \begin_layout Standard
@@ -112713,49 +113292,33 @@ set hcopydevtype=postscript
 \begin_layout LyX-Code
 
 \family typewriter
-* allow color and set background color if set to value > 0
+* allow color and set background color if set to value >= 0
 \end_layout
 
 \begin_layout LyX-Code
 
 \family typewriter
-set hcopypscolor=1
+set hcopypscolor=1 ; white
+\end_layout
+
+\begin_layout LyX-Code
+set 
+\family typewriter
+hcopypstxcolor = 3 ; blue
 \end_layout
 
 \begin_layout LyX-Code
 
 \family typewriter
-*color0 is background color
+* The colors of the graphs are set automatically.
 \end_layout
 
 \begin_layout LyX-Code
-
-\family typewriter
-*color1 is the grid and text color
+set xgridwidth=2
 \end_layout
 
 \begin_layout LyX-Code
-
-\family typewriter
-*colors 2-15 are for the vectors
-\end_layout
-
-\begin_layout LyX-Code
-
-\family typewriter
-set color0=rgb:f/f/f
-\end_layout
-
-\begin_layout LyX-Code
-
-\family typewriter
-set color1=rgb:0/0/0
-\end_layout
-
-\begin_layout LyX-Code
-
-\family typewriter
-op
+set xbrushwidth=3
 \end_layout
 
 \begin_layout LyX-Code
@@ -112813,6 +113376,81 @@ set hcopydev=kec3112-clr
 
 \family typewriter
 hardcopy out.tmp vcc coll emit
+\end_layout
+
+\begin_layout LyX-Code
+.endc
+\end_layout
+
+\begin_layout Subsubsection
+PNG
+\end_layout
+
+\begin_layout Subsubsection
+VCD
+\end_layout
+
+\begin_layout Subsection
+Tabulated files
+\end_layout
+
+\begin_layout Subsubsection
+Rawfile
+\end_layout
+
+\begin_layout Subsubsection
+Command wrdata
+\end_layout
+
+\begin_layout Subsubsection
+Command wrs2p, Touchstone File Format Version 1
+\end_layout
+
+\begin_layout Standard
+For details please see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Wrs2p:-Write-scattering"
+
+\end_inset
+
+ for the command and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Scattering-parameters"
+
+\end_inset
+
+ for generating the S-parameters.
+\end_layout
+
+\begin_layout Subsubsection
+Output redirection
+\end_layout
+
+\begin_layout Standard
+Anything that is printable to the console, may be redirected into a file.
+ See also 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:On-the-console"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+Command echo
+\end_layout
+
+\begin_layout Subsubsection
+Command print
+\end_layout
+
+\begin_layout Subsubsection
+Command eprint
 \end_layout
 
 \begin_layout Section
