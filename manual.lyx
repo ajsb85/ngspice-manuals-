@@ -112812,7 +112812,7 @@ wincolor.h
 .
  An example is
 \family typewriter
-set color3=blue
+ set color3=blue
 \family default
 .
  If no color id is set, then a predefined set of colors is applied automatically.
@@ -112898,7 +112898,7 @@ set svg_intopts = ( 512 384 20 0 1 2 0 )
 
 \begin_layout Plain Layout
 
-setcs svg_stropts = ( white Arial Arial )
+setcs svg_stropts = ( yellow Arial Arial )
 \end_layout
 
 \begin_layout Plain Layout
@@ -113230,7 +113230,7 @@ hardcopy temp.ps vcc coll emit
 \begin_layout Standard
 Then print the postscript file temp.ps to the screen.
  This may be done by a ngspice shell command, depending on the operating
- system:
+ system and the installed viewer tools (like gv or others):
 \end_layout
 
 \begin_layout LyX-Code
@@ -113258,7 +113258,7 @@ else
 \end_layout
 
 \begin_layout LyX-Code
-  shell xterm -e gs 
+  shell gv 
 \family typewriter
 temp.
 \family default
@@ -113380,6 +113380,201 @@ hardcopy out.tmp vcc coll emit
 
 \begin_layout Subsubsection
 PNG
+\end_layout
+
+\begin_layout Standard
+There is no png driver integrated into ngspice.
+ One may use the gnuplot interface to create a png file.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Usage
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+* simulation commands here
+\end_layout
+
+\begin_layout Plain Layout
+
+set gnuplot_terminal=png/quit
+\end_layout
+
+\begin_layout Plain Layout
+
+gnuplot plot_1 vss#branch vss2#branch 
+\end_layout
+
+\begin_layout Plain Layout
+
++ title 'Drain current versus drain voltage' 
+\end_layout
+
+\begin_layout Plain Layout
+
++ xlabel 'Drain voltage / V' ylabel 'Drain current / uA'
+\end_layout
+
+\begin_layout Plain Layout
+
+* plot to screen commands here
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This command sequence will generate a png file plot_1.png in the current
+ directory.
+ You will need to have gnuplot installed.
+\end_layout
+
+\begin_layout Standard
+A few remarks are due: Generally you should use a text editor for the input
+ files that allows to set the character encoding to utf-8.
+ you may give a true µA in the label text, not only the uA.
+ Otherwise a µ in the input file may lead ngspice to fail the utf-8 syntax
+ test.
+ For sake of having not enough characters per line available in the final
+ pdf manual to fitting the gnuplot command, the line continuation is used
+ in the above example with a 
+\family typewriter
++
+\family default
+ character in the first column.
+ Unfortunately this has a strange side effect in a real ngspice input file,
+ in that all letters become lower case in the continuation lines.
+ So better create a single (long) line containing the complete gnuplot command.
+\end_layout
+
+\begin_layout Standard
+Plotting the png file to the screen can be achieved from within the .control
+ section by
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Plot to screen commands
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* for MS Windows only
+\end_layout
+
+\begin_layout Plain Layout
+
+if $oscompiled = 1 | $oscompiled = 8
+\end_layout
+
+\begin_layout Plain Layout
+
+  shell Start c:
+\backslash
+"program files"
+\backslash
+irfanview
+\backslash
+i_view64.exe plot_1.png
+\end_layout
+
+\begin_layout Plain Layout
+
+else
+\end_layout
+
+\begin_layout Plain Layout
+
+* for CYGWIN, Linux
+\end_layout
+
+\begin_layout Plain Layout
+
+  shell feh --magick-timeout 1  plot_1.png &
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+You will need to install a suitable viewer program.
 \end_layout
 
 \begin_layout Subsubsection
