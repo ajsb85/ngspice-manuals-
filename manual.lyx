@@ -113601,7 +113601,8 @@ Output redirection
 \end_layout
 
 \begin_layout Standard
-Anything that is printable to the console, may be redirected into a file.
+Anything that is printable to the console by a control section command,
+ may be redirected into a file.
  See also 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -113636,7 +113637,9 @@ Gnuplot
 \end_layout
 
 \begin_layout Standard
-Install Gnuplot (on Linux available from the distribution, on Windows available
+Plotting with Gnuplot is directly available from the ngspice .control section
+ or interactive command.
+ Install Gnuplot (on Linux available from the distribution, on Windows available
  
 \begin_inset CommandInset href
 LatexCommand href
@@ -113652,7 +113655,7 @@ literal "false"
 \family sans
 <any directory>/gnuplot/bin
 \family default
- to the PATH variable, and go...
+ to the PATH variable, and off you go...
  The command to invoke Gnuplot (
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -113660,7 +113663,193 @@ reference "subsec:Gnuplot:-Graphics-output"
 
 \end_inset
 
-) is limited however to x/y plots (no polar etc.).
+) is limited to x/y plots (no polar etc.).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+gnuplot file plotargs
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+plotargs
+\family default
+ is a list of vectors to be plotted.
+ 
+\family typewriter
+file
+\family default
+ may either be 
+\family typewriter
+temp
+\family default
+ or 
+\family typewriter
+tmp
+\family default
+ or a file name (without file extension).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Plot window only:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+gnuplot temp vss#branch vss2#branch 
+\end_layout
+
+\begin_layout Plain Layout
+
++ title 'Drain current versus drain voltage' 
+\end_layout
+
+\begin_layout Plain Layout
+
++ xlabel 'Drain voltage / V' ylabel 'Drain current / uA'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+ngspice generates temporary data and command files for Gnuplot, calls Gnuplot
+ for openening the plot windows and then discards the temporary files.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Plot window plus command and data files:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+gnuplot newplot vss#branch vss2#branch 
+\end_layout
+
+\begin_layout Plain Layout
+
++ title 'Drain current versus drain voltage' 
+\end_layout
+
+\begin_layout Plain Layout
+
++ xlabel 'Drain voltage / V' ylabel 'Drain current / uA'
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Gnuplot command file newplot.plt and data file newplot.dat are generated to
+ stay in the current directory.
+ The command file may be modified to alter the plot, and then called by
+ 
+\family typewriter
+gnuplot newplot.plt
+\family default
+ to draw the modified plot.
 \end_layout
 
 \begin_layout Section
