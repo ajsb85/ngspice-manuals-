@@ -95626,38 +95626,12 @@ gnuplot
 \family sans
 file.data
 \family default
- containing the data to be plotted, and a file called either 
-\family sans
-file.eps
-\family default
- (Postscript, this is the default) or 
-\family sans
-file.png
-\family default
- (the compressed binary 
-\family typewriter
-png
-\family default
- format, when the variable 
-\family typewriter
-gnuplot_terminal
-\family default
- is set to 
-\family typewriter
-png
-\family default
-).
- It is possible to suppress the latter hardcopy file by using a file name
- that starts with '
-\family sans
-np_
-\family default
-'.
+ containing the data to be plotted.
  On Linux, 
 \family sans
 gnuplot
 \family default
- is called via 
+ may be called directly or via called via 
 \family typewriter
 xterm
 \family default
@@ -95669,7 +95643,14 @@ xterm
 gnuplot
 \family default
   installed on your system.
- 
+ Please see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Gnuplot"
+
+\end_inset
+
+ for more details.
 \end_layout
 
 \begin_layout Subsection
@@ -113741,9 +113722,38 @@ reference "chap:ngspice-as-shared"
 \end_inset
 
 ) as the simulation tool.
- Whereas this feature is not yet part of the actual KiCad release, the code
- is already available in the master branch, and also compiled as a nightly
- build for MS Windows.
+ On the ngspice web pages there is a 
+\begin_inset CommandInset href
+LatexCommand href
+name "tutorial"
+target "http://ngspice.sourceforge.net/ngspice-eeschema.html"
+literal "false"
+
+\end_inset
+
+ available which presents an introduction to using ngspice from within KiCad..
+\end_layout
+
+\begin_layout Subsection
+Xschem
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+name "Xschem"
+target "http://repo.hu/projects/xschem/"
+literal "false"
+
+\end_inset
+
+ is a schematic capture program, it allows to create a hierarchical representati
+on of circuits with a top down approach .
+ By focusing on interconnections, hierarchy and properties a complex system
+ (IC) can be described in terms of simpler building blocks.
+ A VHDL, Verilog or ngspice netlist can be generated from the drawn schematic,
+ allowing the simulation of the circuit.
+ 
 \end_layout
 
 \begin_layout Subsection
