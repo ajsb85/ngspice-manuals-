@@ -86555,6 +86555,11 @@ spinit
 \family default
  is atypical command, setting PSPICE and LTSPICE compatibility for the whole
  netlist.
+ Flag '
+\family typewriter
+a
+\family default
+' may be combined with any of the flags listed below.
  By contrast
 \end_layout
 
@@ -86996,6 +87001,28 @@ Compatibility flags
 is to be executed.
  Then all flags are reset, in addition the compatibility status output is
  suppressed.
+ Flags 
+\family typewriter
+'ps'
+\family default
+ and
+\family typewriter
+ 'hs'
+\family default
+ are mutually exclusive.
+\end_layout
+
+\begin_layout Standard
+The command 
+\family typewriter
+'unset ngbehavior'
+\family default
+ will remove the variable 
+\family typewriter
+ngbehavior
+\family default
+, thus resetting the compatibility mode to the default (no compat mode is
+ set).
 \end_layout
 
 \begin_layout Subsection
