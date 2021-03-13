@@ -113387,12 +113387,25 @@ hardcopy out.tmp vcc coll emit
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:PNG"
+
+\end_inset
+
 PNG
 \end_layout
 
 \begin_layout Standard
 There is no png driver integrated into ngspice.
- One may use the gnuplot interface to create a png file.
+ One may use the gnuplot interface (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Gnuplot"
+
+\end_inset
+
+) to create a png file.
 \end_layout
 
 \begin_layout Standard
@@ -113582,11 +113595,178 @@ end
 \end_layout
 
 \begin_layout Standard
-You will need to install a suitable viewer program.
+You will need to install a suitable viewer program (e.g.
+ irfanview or feh).
 \end_layout
 
 \begin_layout Subsubsection
 VCD
+\end_layout
+
+\begin_layout Standard
+A file addr_x.vcd may be displayd by the following .control section (gtkwave
+ has to be installed):
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Plot to screen commands
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* plotting the vcd file (e.g.
+ with GTKWave) 
+\end_layout
+
+\begin_layout Plain Layout
+
+* For Windows: returns control to ngspice
+\end_layout
+
+\begin_layout Plain Layout
+
+if $oscompiled = 1 | $oscompiled = 8
+\end_layout
+
+\begin_layout Plain Layout
+
+  shell start gtkwave adder_x.vcd --script nggtk.tcl
+\end_layout
+
+\begin_layout Plain Layout
+
+else
+\end_layout
+
+\begin_layout Plain Layout
+
+* for CYGWIN, Linux, others
+\end_layout
+
+\begin_layout Plain Layout
+
+  shell gtkwave adder_x.vcd --script nggtk.tcl &
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+with the tcl script to control gtkwave
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+nggtk.tcl
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+# tcl script for gtkwave: show vcd file data created by ngspice
+\end_layout
+
+\begin_layout Plain Layout
+
+set nfacs [ gtkwave::getNumFacs ]
+\end_layout
+
+\begin_layout Plain Layout
+
+for {set i 0} {$i < $nfacs } {incr i} {
+\end_layout
+
+\begin_layout Plain Layout
+
+    set facname [ gtkwave::getFacName $i ]
+\end_layout
+
+\begin_layout Plain Layout
+
+    set num_added [ gtkwave::addSignalsFromList $facname ]
+\end_layout
+
+\begin_layout Plain Layout
+
+}
+\end_layout
+
+\begin_layout Plain Layout
+
+gtkwave::/Edit/UnHighlight_All
+\end_layout
+
+\begin_layout Plain Layout
+
+gtkwave::/Time/Zoom/Zoom_Full
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -113881,6 +114061,41 @@ gnuplot newplot.plt
 
 \begin_layout Standard
 The following variables are aknowledged by the gnuplot command:
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+gnuplot_terminal
+\family default
+ May be one of the following:
+\family typewriter
+ png 
+\family default
+(write png file and plot to screen), 
+\family typewriter
+png/quit 
+\family default
+(write png file but no plot, see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:PNG"
+
+\end_inset
+
+)
+\family typewriter
+, eps 
+\family default
+(write PostScript file and plot to screen)
+\family typewriter
+, eps/quit 
+\family default
+(write PostScript file, but no plot)
+\family typewriter
+, xterm 
+\family default
+(open gnuplot in an xterm window).
 \end_layout
 
 \begin_layout Description
