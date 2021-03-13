@@ -113879,6 +113879,93 @@ gnuplot newplot.plt
  to draw the modified plot.
 \end_layout
 
+\begin_layout Standard
+The following variables are aknowledged by the gnuplot command:
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+xbrushwidth
+\family default
+ Linewidth for graph (see 
+\family typewriter
+xgridwidth
+\family default
+ for border and grid).
+ Valid for MS Windows GUI, X11, gnuplot and Postscript.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+xgridwidth
+\family default
+ Linewidth for border and grid.
+ Valid for MS Windows GUI, X11, gnuplot and Postscript.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+plotstyle
+\family default
+ This should be one of 
+\family typewriter
+\series bold
+linplot
+\family default
+\series default
+, 
+\family typewriter
+\series bold
+combplot
+\family default
+\series default
+, or 
+\family typewriter
+\series bold
+pointplot
+\family default
+\series default
+.
+ 
+\family typewriter
+\series bold
+linplot
+\family default
+\series default
+, the default, causes points to be plotted as parts of connected lines.
+ 
+\family typewriter
+\series bold
+combplot
+\family default
+\series default
+ causes a comb plot to be done.
+ It plots vectors by drawing a vertical line from each point to the X-axis,
+ as opposed to joining the points.
+ 
+\family typewriter
+\series bold
+pointplot
+\family default
+\series default
+ causes each point to be plotted separately.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+nolegend
+\family default
+ Don't plot the legend, when using the 
+\family typewriter
+plot
+\family default
+ command.
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
