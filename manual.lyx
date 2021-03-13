@@ -113929,6 +113929,76 @@ reference "subsec:On-the-console"
  
 \end_layout
 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example usage:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* create a new file and write to it
+\end_layout
+
+\begin_layout Plain Layout
+
+echo new file > nfile.txt
+\end_layout
+
+\begin_layout Plain Layout
+
+* append line to existing file
+\end_layout
+
+\begin_layout Plain Layout
+
+echo second line >> nfile.txt
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The following variable is recognized:
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+noclobber
+\family default
+ Don't overwrite existing files when doing IO redirection.
+\end_layout
+
 \begin_layout Subsubsection
 Command echo
 \end_layout
