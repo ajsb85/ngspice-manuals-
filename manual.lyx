@@ -114210,6 +114210,116 @@ noclobber
 Command echo
 \end_layout
 
+\begin_layout Standard
+Echos all text, variables and vectors to the screen or the redirected output
+ location (see also 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Echo:-Print-text"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example usage:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* variable
+\end_layout
+
+\begin_layout Plain Layout
+
+setcs myvar=great
+\end_layout
+
+\begin_layout Plain Layout
+
+set empty=""
+\end_layout
+
+\begin_layout Plain Layout
+
+* vector
+\end_layout
+
+\begin_layout Plain Layout
+
+let lineno=1
+\end_layout
+
+\begin_layout Plain Layout
+
+* empty line
+\end_layout
+
+\begin_layout Plain Layout
+
+echo
+\end_layout
+
+\begin_layout Plain Layout
+
+* vectors and variables may be included
+\end_layout
+
+\begin_layout Plain Layout
+
+echo This is a $myvar output with $&lineno line(s).
+\end_layout
+
+\begin_layout Plain Layout
+
+* no line feed, empty var to allow blank
+\end_layout
+
+\begin_layout Plain Layout
+
+echo -n This is still a $myvar output $empty
+\end_layout
+
+\begin_layout Plain Layout
+
+echo with $&lineno line(s).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsubsection
 Command print
 \end_layout
