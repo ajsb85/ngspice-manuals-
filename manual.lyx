@@ -109032,6 +109032,31 @@ win_console
 \begin_layout Description
 
 \family typewriter
+wr_singlescale
+\family default
+ Command 
+\family typewriter
+wrdata
+\family default
+: The scale vector will be printed only once, if all scale vectors are of
+ the same length.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+wr_vecnames
+\family default
+ Command 
+\family typewriter
+wrdata
+\family default
+: Scale and data vector names are printed on the first row.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 x11lineararcs
 \family default
  Some X11 implementations have poor arc drawing.
@@ -113885,8 +113910,184 @@ Tabulated files
 Rawfile
 \end_layout
 
+\begin_layout Standard
+This is the traditional spice-compatible output file for simulation data.
+ It will be generated during simulation if ngspice is started in batch mode
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Batch-mode"
+
+\end_inset
+
+) like
+\end_layout
+
+\begin_layout LyX-Code
+ngspice -b -r mysim.raw -o mysim.log myinput.cir
+\end_layout
+
+\begin_layout Standard
+where mysim.raw, following the -r flag, is the rawfile.
+ It may be created as well from inside a control section using the 
+\family typewriter
+write
+\family default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Write:-Write-data"
+
+\end_inset
+
+) like
+\end_layout
+
+\begin_layout LyX-Code
+write mysim.raw all
+\end_layout
+
+\begin_layout Standard
+If not all result vetcors are to be stored in the rawfile, the 
+\family typewriter
+.save
+\family default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SAVE-Lines"
+
+\end_inset
+
+) will limit the number of vectors to the ones liste after the command.
+ One also may limit their numbers if the vectors are explicitely stated
+ in the 
+\family typewriter
+write
+\family default
+ command
+\end_layout
+
+\begin_layout LyX-Code
+write mysim.raw v(node1) v2#branch
+\end_layout
+
+\begin_layout Standard
+The rawfile consists of an ascii header, followed by the data, either in
+ ascii or binary format.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+filetype
+\family default
+ This can be either 
+\family typewriter
+\series bold
+ascii
+\family default
+\series default
+ or 
+\family typewriter
+\series bold
+binary
+\family default
+\series default
+, and determines the format of the raw file (compact binary or text editor
+ readable ascii).
+ The default is 
+\family typewriter
+\series bold
+binary
+\family default
+\series default
+.
+\end_layout
+
+\begin_layout Standard
+All simulations (e.g.
+ if .tran follow .ac) will be saved consecutively.
+ If using the 
+\family typewriter
+write
+\family default
+ command, setting variable 
+\family typewriter
+appendwrite
+\family default
+ will allow storing several sim outputs in a single file.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+appendwrite
+\family default
+ Append to the file when a write command is issued, if one already exists.
+\end_layout
+
 \begin_layout Subsubsection
 Command wrdata
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+wrdata
+\family default
+ generates a file containing simulation data in a tabular fashion.
+ For details please see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Wrdata:-Write-data"
+
+\end_inset
+
+.
+ The following variables and options are aknowledged:
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+appendwrite
+\family default
+ Append to the file when a write command is issued, if one already exists.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+numdgt
+\family default
+ The number of digits to use when printing tables of data (
+\family typewriter
+print col
+\family default
+).
+ The default precision is 6 digits.
+ On the PC, approximately 16 decimal digits are available using double precision
+, so p should not be more than 16.
+ If the output number is negative, one digit less is printed to ensure constant
+ widths in tables.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+wr_singlescale
+\family default
+ The scale vector will be printed only once, if all scale vectors are of
+ the same length.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+wr_vecnames
+\family default
+ Scale and data vector names are printed on the first row.
 \end_layout
 
 \begin_layout Subsubsection
@@ -113894,7 +114095,13 @@ Command wrs2p, Touchstone File Format Version 1
 \end_layout
 
 \begin_layout Standard
-For details please see 
+
+\family typewriter
+wrs2ps
+\family default
+ allows to write a file, containing S parameter data, in the Touchstone
+ File Format Version 1.
+ For details please see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:Wrs2p:-Write-scattering"
