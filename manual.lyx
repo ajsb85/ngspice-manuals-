@@ -3967,10 +3967,604 @@ Every node must have at least two connections except for transmission line
 \end_layout
 
 \begin_layout Section
+Dot commands
+\end_layout
+
+\begin_layout Standard
+This section summarizes all dot commands available in ngspice, with links
+ to their detailed presentation, in alphabetical order.
+ Control section (or interactive) commands are listed and explained in chapter
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.AC
+\family default
+ start an ac simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.AC:-Small-Signal-AC"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.CONTROL
+\family default
+ start a .control section (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Interactive-mode-with"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.CSPARAM
+\family default
+ define parameter(s) made available in a control section (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.csparam"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.DC
+\family default
+ start a dc simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.DC:-DC-Transfer"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.DISTO
+\family default
+ start a distortion analysis simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.DISTO:-Distortion-Analysis"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.ELSE
+\family default
+ conditional branching in the netlist (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.IF-Condition-Controlled-Netlist"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.ELSEIF
+\family default
+ conditional branching in the netlist (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.IF-Condition-Controlled-Netlist"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.END
+\family default
+ end of the netlist (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.END-Line"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.ENDC
+\family default
+ end of the .control section (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Interactive-mode-with"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.ENDIF
+\family default
+ conditional branching in the netlist (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.IF-Condition-Controlled-Netlist"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.ENDS
+\family default
+ end of subcircuit definition (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.ENDS-Line"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.FOUR
+\family default
+ Fourier analysis of transient simulation output (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.FOUR:-Fourier-Analysis"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.FUNC
+\family default
+ define a function (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:func"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.GLOBAL
+\family default
+ define global nodes (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.GLOBAL"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.IC
+\family default
+ set initial conditions (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.IC:-Set-Initial"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.IF
+\family default
+ conditional branching in the netlist (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.IF-Condition-Controlled-Netlist"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.INCLUDE
+\family default
+ include part of the netlist (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.INCLUDE"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.LIB
+\family default
+ include a library (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.LIB"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.MEAS
+\family default
+ measurements during the simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.MEAS"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.MODEL
+\family default
+ list of device model parameters (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Device-Models"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.NODESET
+\family default
+ set initial conditions (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.NODESET"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.NOISE
+\family default
+ start a noise simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.NOISE:-Noise-Analysis"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.OP
+\family default
+ start an operating point simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.OP:-Operating-Point"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.OPTIONS
+\family default
+ set simulator options (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Simulator-Variables"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.PARAM
+\family default
+ define parameter(s) (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.PARAM-Parametric-netlists"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.PLOT
+\family default
+ printer plot during batch simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.PLOT-Lines"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.PRINT
+\family default
+ tabular listing during batch simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.PRINT-Lines"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.PROBE
+\family default
+ same as .SAVE: name simulation result vectors to be saved (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SAVE-Lines"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.PSS
+\family default
+ start a periodic steady state analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.PSS:-Periodic_Steady_State-Analysis"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.PZ
+\family default
+ start a pole-zero analysis simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.PZ:-Pole-Zero-Analysis"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.SAVE
+\family default
+ name simulation result vectors to be saved (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SAVE-Lines"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.SENS
+\family default
+ start a sensitivity analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SENS:-DC-or"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.SUBCKT
+\family default
+ start of subcircuit definitions (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.SUBCKT-Subcircuits"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.TEMP
+\family default
+ set the ciruit temperature (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.temp"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.TF
+\family default
+ start a transfer function analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.TF:-Transfer-Function"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.TITLE
+\family default
+ title of the netlist (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.TITLE-line"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.TRAN
+\family default
+ start a transient simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.TRAN:-Transient-Analysis"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.WIDTH
+\family default
+ width of printer plot (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.width"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Section
 Basic lines
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:.TITLE-line"
+
+\end_inset
+
 .TITLE line
 \end_layout
 
@@ -4206,6 +4800,12 @@ Test of CAM cell
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:.END-Line"
+
+\end_inset
+
 .END Line
 \end_layout
 
@@ -5034,6 +5634,12 @@ reference "cha:Model-and-Device"
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:.SUBCKT-Subcircuits"
+
+\end_inset
+
 .SUBCKT Subcircuits
 \end_layout
 
@@ -5323,6 +5929,12 @@ reference "subsec:Subcircuit-parameters"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:.ENDS-Line"
+
+\end_inset
+
 .ENDS Line
 \end_layout
 
@@ -5486,6 +6098,12 @@ reference "subsec:Subcircuit-parameters"
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:.GLOBAL"
+
+\end_inset
+
 .GLOBAL
 \end_layout
 
@@ -5804,6 +6422,12 @@ reference "sec:.INCLUDE"
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:.PARAM-Parametric-netlists"
+
+\end_inset
+
 .PARAM Parametric netlists
 \end_layout
 
@@ -8845,6 +9469,12 @@ reference "subsec:General-Options"
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:.IF-Condition-Controlled-Netlist"
+
+\end_inset
+
 .IF Condition-Controlled Netlist
 \end_layout
 
@@ -76198,6 +76828,12 @@ reference "sec:MOSFET-Characterization"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:.DISTO:-Distortion-Analysis"
+
+\end_inset
+
 .DISTO: Distortion Analysis
 \end_layout
 
@@ -77120,6 +77756,12 @@ reference "subsec:DC-Solution-Options"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:.PZ:-Pole-Zero-Analysis"
+
+\end_inset
+
 .PZ: Pole-Zero Analysis
 \end_layout
 
@@ -77304,6 +77946,12 @@ print all
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:.SENS:-DC-or"
+
+\end_inset
+
 .SENS: DC or Small-Signal AC Sensitivity Analysis
 \end_layout
 
@@ -77413,6 +78061,12 @@ The sensitivity of OUTVAR to all non-zero device parameters is calculated
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:.TF:-Transfer-Function"
+
+\end_inset
+
 .TF: Transfer Function Analysis
 \end_layout
 
