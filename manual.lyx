@@ -99878,11 +99878,13 @@ reference "subsec:Asciiplot:-Plot-values"
  after a number of lines given by height, and after a page break printing
  stops with request for answering the prompt by <return> (print next page),
  'c' (print rest) or 'q' (quit printing).
- If everything shall be printed without stopping, put the command 
+ If everything shall be printed with stopping after each page (only useful
+ in interactive mode, because need manual continuation), use the command
+ 
 \family typewriter
-set nomoremode
+set moremode
 \family default
- into
+ before printing or put it into
 \family sans
  .spiceinit
 \family default
@@ -114322,6 +114324,190 @@ echo with $&lineno line(s).
 
 \begin_layout Subsubsection
 Command print
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+print [col] [line] expr ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Prints the vector(s) described by the expression 
+\family typewriter
+expr
+\family default
+.
+ Please see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Print:-Print-values"
+
+\end_inset
+
+ for details.
+ Expression 
+\family typewriter
+expr
+\family default
+.
+ may be a list of vectors, but also a mathematical expression combining
+ vectors and constants according to 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Expressions,-Functions,-and"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+print v(1) 3*v(2)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The following variables and options are aknowledged:
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+appendwrite
+\family default
+ Append to the file when a write command is issued, if one already exists.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+moremode
+\family default
+ If 
+\family typewriter
+moremode
+\family default
+ is set, whenever a large amount of data is being printed to the screen
+ (e.g, the 
+\family typewriter
+print
+\family default
+ or 
+\family typewriter
+asciiplot
+\family default
+ commands), the output is stopped every screenful and continues when a carriage
+ return is typed.
+ If 
+\family typewriter
+moremode
+\family default
+ is unset, then data scrolls off the screen without pausing.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+noprintscale
+\family default
+ Don't print the scale in the leftmost column when a 
+\family typewriter
+print col
+\family default
+ command is given.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+numdgt
+\family default
+ The number of digits to use when printing tables of data (
+\family typewriter
+print col
+\family default
+).
+ The default precision is 6 digits.
+ On the PC, approximately 16 decimal digits are available using double precision
+, so p should not be more than 16.
+ If the output number is negative, one digit less is printed to ensure constant
+ widths in tables.
 \end_layout
 
 \begin_layout Subsubsection
