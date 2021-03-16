@@ -113458,7 +113458,7 @@ colorN
  These variables determine the colors used during plotting.
  Color values may be entered as RGB values from 0 to 255 (hex or decimal)
  or stating a color name.
- The identification number N may be an integer between 0 and 22.
+ The identification number N may be an integer between 0 and 20.
  
 \family typewriter
 Color0
@@ -113467,51 +113467,26 @@ Color0
 \family typewriter
 color1
 \family default
- is the grid and text color, and color ids from 2 through 22 are used for
+ is the grid and text color, and color ids from 2 through 20 are used for
  graphs (vectors) plotted.
- Hex color coding is done according to 
-\family typewriter
-set colorN=rgb:r/g/b
-\family default
-, where r, g, and b may range from 00 to FF each.
- For example green is selected by 
-\family typewriter
-set color3=rgb:00/FF/
-\family default
-00.
- Decimal coding is available as 
-\family typewriter
-set colorN=rgbd:rd/gd/b
-\family default
-d, where rd, gd, and bd may range from 0 to 255.
- If X11 is being run (Linux, macOS, Cygwin), the value of the color variables
- may be any of the standard X-Server color names, which may be found in
- file 
-\family typewriter
-/usr/lib/rgb.txt
-\family default
-.
- ngspice GUI for Windows supports color names according to the 
-\begin_inset CommandInset href
-LatexCommand href
-name "Naming Common Colors"
-target "https://www.codeproject.com/Articles/1276/Naming-Common-Colors"
-literal "false"
-
-\end_inset
-
- project.
- Details are to be found in file 
-\family typewriter
-wincolor.h
-\family default
-.
- An example is
+ The available color strings are (use the string inside of the hyphens):
+ "black", "white", "red", "blue", "#FFA500" (orange), "green", "#FFC0C5"
+ (pink), "#A52A2A" (brown), "#F0E68C" (khaki), "#DDA0DD" (plum), "#DA70D6"
+ (orchid), "#EE82EE" (violet), "#B03060" (maroon); "#40E0D0" (turqoise),
+ "#A0522D" (sienna), "#FF7F50" (coral), "cyan", "magenta", "#666" (gray
+ for smith grid), "#949494" (gray for smith grid), "#888" (gray for normal
+ grid).
+ Examples are
 \family typewriter
  set color3=blue
 \family default
+ or
+\family typewriter
+ set color3="#EE82EE"
+\family default
 .
- If no color id is set, then a predefined set of colors is applied automatically.
+ If no color id is set, then the above mentioned, predefined set of colors
+ is applied automatically.
 \end_layout
 
 \begin_layout Description
