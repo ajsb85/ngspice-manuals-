@@ -110105,8 +110105,14 @@ set sourcepath = ( D:/mypath/input $sourcepath )
 
 \family default
 will add another path entry in front of the already existing list of paths.
- This feature may be used to send a input path to code models which require
- file input, like 
+ This feature may be used with shared ngspice (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:ngspice-as-shared"
+
+\end_inset
+
+) to send a input path to code models which require file input, like 
 \family typewriter
 d_source
 \family default
@@ -118399,6 +118405,54 @@ ngSpice_Circ(circarray);
 \family default
  sends the array to ngspice, where circuit parsing is started immediately.
  Don't forget to free the array after sending it, to avoid a memory leak.
+\end_layout
+
+\begin_layout Standard
+For the latter two options to load a netlist, there is some caveat though.
+ When sending the netlist from caller to shared ngspice, ngspice will not
+ get any automatic notion of a potential input directory, as is possible
+ and useed with standard ngspice.
+ You will either have to set the environmental variable NGSPICE_INPUT_DIR
+ to the input file path, especially when in the netlist other 
+\family typewriter
+.include ./nextinput.inc
+\family default
+ commands with relative paths are used or you are using XSPICE code models
+ that require loading an input file.
+ Or you may set the variable 
+\family typewriter
+sourcepath
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+) in 
+\family typewriter
+.spiceinit
+\family default
+.
+ The command
+\begin_inset Newline newline
+\end_inset
+
+ 
+\family typewriter
+set sourcepath = ( D:/mypath/input $sourcepath )
+\begin_inset Newline newline
+\end_inset
+
+
+\family default
+will add 
+\family typewriter
+D:/mypath/input 
+\family default
+to the front of the path list, only this leading path entry is sent to the
+ code models.
 \end_layout
 
 \begin_layout Subsubsection
