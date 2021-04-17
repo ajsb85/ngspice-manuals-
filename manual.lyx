@@ -110092,6 +110092,27 @@ c:/spice/examples
 \family default
 .
  'Current directory' is depending on the OS.
+ The command
+\begin_inset Newline newline
+\end_inset
+
+ 
+\family typewriter
+set sourcepath = ( D:/mypath/input $sourcepath )
+\begin_inset Newline newline
+\end_inset
+
+
+\family default
+will add another path entry in front of the already existing list of paths.
+ This feature may be used to send a input path to code models which require
+ file input, like 
+\family typewriter
+d_source
+\family default
+.
+ Only the first entry in the sourcepath list is sent to the code models,
+ however.
 \end_layout
 
 \begin_layout Description
