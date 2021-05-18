@@ -21559,6 +21559,15 @@ reference "subsec:Syntax-of-expressions"
 \end_inset
 
  containing references to other parameters.
+ Instance parameters are listed in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Gxxxx:-Voltage-Controlled-Curren"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -21667,6 +21676,15 @@ value
 \family default
 \series default
  is the voltage gain.
+ Instance parameters are listed in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Exxxx:-Voltage-Controlled-Voltag"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -21784,6 +21802,15 @@ value
 m
 \family default
  is an optional multiplier to the output current.
+ Instance parameters are listed in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Fxxxx:-Current-Controlled-Curren"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -21894,6 +21921,15 @@ value
 \family default
 \series default
  is the transresistance (in ohms).
+ Instance parameters are listed in chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Hxxxx:-Current-Controlled-Voltag"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -22384,6 +22420,14 @@ V
 \series default
  is given the device is a voltage source.
  One and only one of these parameters must be given.
+ All instance parameters are listed in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Bxxx---Arbitrary"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -153985,7 +154029,13 @@ Voltage and current sources
 \end_layout
 
 \begin_layout Subsection
-ASRC - Arbitrary source
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Bxxx---Arbitrary"
+
+\end_inset
+
+Bxxxx - Arbitrary source (ASRC)
 \end_layout
 
 \begin_layout Standard
@@ -154039,7 +154089,13 @@ filename "Tables/Vsource.lyx"
 \end_layout
 
 \begin_layout Subsection
-CCCS - Current controlled current source
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Fxxxx:-Current-Controlled-Curren"
+
+\end_inset
+
+Fxxxx: Current-Controlled Current Source (CCCS)
 \end_layout
 
 \begin_layout Standard
@@ -154053,7 +154109,13 @@ filename "Tables/CCCS.lyx"
 \end_layout
 
 \begin_layout Subsection
-CCVS - Current controlled voltage source
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Hxxxx:-Current-Controlled-Voltag"
+
+\end_inset
+
+Hxxxx: Current-Controlled Voltage Source (CCVS)
 \end_layout
 
 \begin_layout Standard
@@ -154071,7 +154133,13 @@ filename "Tables/CCVS.lyx"
 \end_layout
 
 \begin_layout Subsection
-VCCS - Voltage controlled current source
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Gxxxx:-Voltage-Controlled-Curren"
+
+\end_inset
+
+Gxxxx: Voltage-Controlled Current Source (VCCS)
 \end_layout
 
 \begin_layout Standard
@@ -154085,7 +154153,13 @@ filename "Tables/VCCS.lyx"
 \end_layout
 
 \begin_layout Subsection
-VCVS - Voltage controlled voltage source
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Exxxx:-Voltage-Controlled-Voltag"
+
+\end_inset
+
+Exxxx: Voltage-Controlled Voltage Source (VCVS)
 \end_layout
 
 \begin_layout Standard
