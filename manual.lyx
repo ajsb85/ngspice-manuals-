@@ -110844,6 +110844,259 @@ x
 \end_layout
 
 \begin_layout Subsection
+Assessing vectors in subcircuits
+\end_layout
+
+\begin_layout Standard
+Node voltages and branch currents from within a subcircuit may be read with
+ a special syntax.
+ After circuit parsing, subcircuits are expanded, their names have become
+ part of each node name.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Input file example with nested subcircuits:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* test node names from subcircuits
+\end_layout
+
+\begin_layout Plain Layout
+
+Xsub1 a b sub1
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.subckt sub1 n11 n12
+\end_layout
+
+\begin_layout Plain Layout
+
+Xsub2 n11 n12 sub2
+\end_layout
+
+\begin_layout Plain Layout
+
+R11 n11 int1 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+R12 n12 int1 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.subckt sub2 n21 n22
+\end_layout
+
+\begin_layout Plain Layout
+
+R21 n21 int2 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+R22 n22 int2 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+.ends
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Subcircuit instance 
+\family typewriter
+Xsub1
+\family default
+ calls subcircuit 
+\family typewriter
+sub1
+\family default
+ which contains a subcircuit instance
+\family typewriter
+ Xsub2
+\family default
+ calling 
+\family typewriter
+sub2
+\family default
+ which contains node
+\family typewriter
+ int2
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Internal circuit resulting from subcircuit expansion:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+r.xsub1.xsub2.r21 a xsub1.xsub2.int2 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+r.xsub1.xsub2.r22 b xsub1.xsub2.int2 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+r.xsub1.r11 a xsub1.int1 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+r.xsub1.r12 b xsub1.int1 1k
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+After expansion the subcircuits have disappeared.
+ We now have extended node (aka vector) names like
+\family typewriter
+ xsub1.int1
+\family default
+ or 
+\family typewriter
+xsub1.xsub2.int2
+\family default
+.
+ The top level subcircuit call name is followed by node name, separated
+ by a dot.
+ Or the top level subcircuit call name is followed second level subciruit
+ call name, then followed by node name, each again separated by a dot.
+ You may now assess the node int2 values in a script by 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+print v(xsub1.xsub2.int2)
+\end_layout
+
+\begin_layout Standard
+Also the device instances have got their subcircuit information added to
+ their names in a similar way.
+ In addition the type identifier letter (e.g.
+ R for resistor) has been put in front.
+ So the resistor instances now are called 
+\family typewriter
+r.xsub1.r11
+\family default
+ or 
+\family typewriter
+r.xsub1.xsub2.r22
+\family default
+.
+\end_layout
+
+\begin_layout Subsection
 Commands
 \end_layout
 
