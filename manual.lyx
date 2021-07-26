@@ -60767,15 +60767,15 @@ Description:        "input"               "resistive output"
 \end_layout
 
 \begin_layout LyX-Code
-Direction:          in                    out 
+Direction:          inout                 inout
 \end_layout
 
 \begin_layout LyX-Code
-Default_Type:       v                     gd 
+Default_Type:       gd                    gd
 \end_layout
 
 \begin_layout LyX-Code
-Allowed_Types:      [v,vd,i,id]           [gd] 
+Allowed_Types:      [g,gd]                [gd]
 \end_layout
 
 \begin_layout LyX-Code
@@ -60879,41 +60879,47 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter_Name:     r_on
+Parameter_Name:     r_on                  r_cntl_in
 \end_layout
 
 \begin_layout LyX-Code
-Description:        "on resistance"
+Description:        "on resistance"       "input resistance for control
+ terminal"
 \end_layout
 
 \begin_layout LyX-Code
-Data_Type:          real
+Data_Type:          real                  real
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      1.0
+Default_Value:      1.0                   1e12
 \end_layout
 
 \begin_layout LyX-Code
-Limits:             -
+Limits:             -                     -
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             no
+Vector:             no                    no
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      -
+Vector_Bounds:      -                     -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       yes
+Null_Allowed:       yes                   yes
 \end_layout
 
 \begin_layout Description
 Description: The Alternative Analog Switch is a resistor that varies either
  logarithmically or linearly between specified values of a controlling input
  voltage or current.
+ An input resistance 
+\family typewriter
+r_cntl_in
+\family default
+ may be specified.
  The output resistance is limited to 
 \family typewriter
 r_on
@@ -60958,7 +60964,7 @@ a9 13 %gd(16 17) switch4
 \end_layout
 
 \begin_layout LyX-Code
-+                      r_on=10.0 log=TRUE)
++                      r_on=10.0 r_cntl_in=1e11 log=TRUE)
 \end_layout
 
 \begin_layout Subsection
@@ -89138,6 +89144,32 @@ ad1 a k ads1
 
 \begin_layout LyX-Code
 + Vrev=10 Revepsilon=0.2 Epsilon=0.2 Ilimit=7 Revilimit=15)
+\end_layout
+
+\begin_layout Standard
+More details:
+\end_layout
+
+\begin_layout Itemize
+In addition to resistor value tokens like 
+\family typewriter
+2.2k
+\family default
+, ngspice will also recognize 
+\family typewriter
+2k2
+\family default
+.
+ Same with capacitors, 
+\family typewriter
+4.7u
+\family default
+ or 
+\family typewriter
+4u7
+\family default
+ are equivalent.
+ 
 \end_layout
 
 \begin_layout Subsection
