@@ -76440,6 +76440,14 @@ reference "subsec:Inductors,-dependent-on"
 ), as the result may become unpredictable.
 \end_layout
 
+\begin_layout LyX-Code
+.option cshunt = 1.3e-13
+\end_layout
+
+\begin_layout Standard
+adds a capacitor from each voltage node in the circuit to ground.
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
