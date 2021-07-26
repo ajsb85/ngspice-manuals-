@@ -100825,12 +100825,16 @@ nointerp
 \family typewriter
 nogrid
 \family default
- suppresses the drawing of gridlines, and 
+ suppresses the drawing of gridlines.
+ 
 \family typewriter
-noretraceplot
+retraceplot
 \family default
- may be helpful in some cases where the plot generates an unwanted visible
- trace from one line's end point to the start point of the next line.
+ may be required if the scale vector (the x axis) has values which do not
+ grow monothonically (e.g.
+ plotting a circle or the hyseresis loop of a memristor).
+ Without this keyword retracing values (x values moving forth and back)
+ are suppressed.
 \end_layout
 
 \begin_layout Standard
