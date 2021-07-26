@@ -88985,6 +88985,10 @@ q3 1 2 3 4 bjtmod 1.45
 q2 1 2 3 4 bjtmod area=1.45
 \end_layout
 
+\begin_layout Itemize
+Check for double '{{ }}', replace the inner '{', '}' by '(', ')'
+\end_layout
+
 \begin_layout Standard
 In ps or psa mode, ngspice will treat all .lib entries like .include.
  There is no hierarchically library handling.
@@ -109737,6 +109741,15 @@ reference "subsec:Transient-noise-source"
 \end_inset
 
 ).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+nounits
+\family default
+ Plotting of the units token for the x and y axes of a graph is suppressed.
+ Units may be added manually to the y and x labels for SI conformity.
 \end_layout
 
 \begin_layout Description
