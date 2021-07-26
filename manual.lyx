@@ -88989,6 +88989,10 @@ q2 1 2 3 4 bjtmod area=1.45
 Check for double '{{ }}', replace the inner '{', '}' by '(', ')'
 \end_layout
 
+\begin_layout Itemize
+Limit for exp function (linear growth when exponent is larger than 14).
+\end_layout
+
 \begin_layout Standard
 In ps or psa mode, ngspice will treat all .lib entries like .include.
  There is no hierarchically library handling.
