@@ -117429,6 +117429,15 @@ SendData
 \series default
  is called by ngspice, among its parameters the actual pointer pvecvaluesall,
  which contains an array of pointers to pvecvalues, one for each vector.
+ Logic return values are of type 
+\family typewriter
+NG_BOOL
+\family default
+, which is typedefed to 
+\family typewriter
+int
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -117481,12 +117490,12 @@ typedef struct vecvalues {
 
 \begin_layout Plain Layout
 
-    bool is_scale;   /* if 'name' is the scale vector */
+    NG_BOOL is_scale;   /* if 'name' is the scale vector */
 \end_layout
 
 \begin_layout Plain Layout
 
-    bool is_complex; /* if the data are complex numbers */
+    NG_BOOL is_complex; /* if the data are complex numbers */
 \end_layout
 
 \begin_layout Plain Layout
@@ -118125,7 +118134,7 @@ name "subsec:typedef-int-(ControlledExit)(int"
 
 \end_inset
 
-typedef int (ControlledExit)(int, bool, bool, int, void*)
+typedef int (ControlledExit)(int, NG_BOOL, NG_BOOL, int, void*)
 \end_layout
 
 \begin_layout Description
@@ -118133,12 +118142,12 @@ int exit status
 \end_layout
 
 \begin_layout Description
-bool if true: immediate unloading dll, if false: just set flag, unload is
- done when function has returned 
+NG_BOOL if true: immediate unloading dll, if false: just set flag, unload
+ is done when function has returned 
 \end_layout
 
 \begin_layout Description
-bool if true: exit upon 'quit', if false: exit due to 
+NG_BOOL if true: exit upon 'quit', if false: exit due to 
 \family sans
 ngspice.dll
 \family default
@@ -118249,11 +118258,11 @@ name "subsec:typedef-int-(BGThreadRunning)(bo"
 
 \end_inset
 
-typedef int (BGThreadRunning)(bool, int, void*)
+typedef int (BGThreadRunning)(NG_BOOL, int, void*)
 \end_layout
 
 \begin_layout Description
-bool false if background thread is running, otherwise true 
+NG_BOOL false if background thread is running, otherwise true 
 \end_layout
 
 \begin_layout Description
@@ -119777,7 +119786,7 @@ void* pointer to user-defined data, will not be modified, but handed over
 \end_layout
 
 \begin_layout Subsubsection
-bool ngSpice_SetBkpt(double)
+NG_BOOL ngSpice_SetBkpt(double)
 \end_layout
 
 \begin_layout Standard
