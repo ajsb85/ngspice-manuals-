@@ -66846,22 +66846,6 @@ Null_Allowed:       yes
 
 \end_layout
 
-\begin_layout LyX-Code
-STATIC_VAR_TABLE:
-\end_layout
-
-\begin_layout LyX-Code
-Static_Var_Name:    locdata
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          pointer
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "table with constants" 
-\end_layout
-
 \begin_layout Standard
 This is a model for a simple diode.
  Three regions are modelled as linear I(V) curves: Reverse (breakdown) current
@@ -66937,6 +66921,278 @@ a1 a k ds1
 
 \begin_layout LyX-Code
 + Vrev=10 Revepsilon=0.2 Epsilon=0.2 Ilimit=7 Revilimit=7)
+\end_layout
+
+\begin_layout Subsection
+Analog delay
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:          in             out           cntrl
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "input"        "output"      "control"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:          in             out           in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:       v              v             v
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:      [v,vd,vnam]    [v,vd]        [v,vd,i,id]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no             no            no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -              -             -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no             no            yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     delay            buffer_size
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "time delay"     "size of delay buffer"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real             int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.0              1024
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                [1 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no               no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes              yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     has_delay_cnt
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "controlled delay"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          boolean
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      FALSE
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     delmin           delmax
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "min delay"      "max delay"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0                0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [0 -]            [0 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no               no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -                -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes              yes
+\end_layout
+
+\begin_layout Description
+\noindent
+\align left
+
+\family roman
+Description: During a transient simulation the input voltage at node 
+\family typewriter
+in
+\family roman
+ and its associated time value are stored in a ring buffer.
+
+\family default
+ 
+\family typewriter
+buffer_size
+\family roman
+ allows to set the size of the buffer, the default is 1024 time steps.
+ 
+\family default
+There are two modes to read out the buffer contents with a delay and obtain
+ the delayed values at port 
+\family typewriter
+out
+\family default
+, determined by 
+\family typewriter
+has_delay_cnt
+\family default
+.
+ If
+\family typewriter
+ has_delay_cnt
+\family default
+ is 
+\family typewriter
+TRUE
+\family default
+, then you may vary the delay time between 
+\family typewriter
+delmin
+\family default
+ and 
+\family typewriter
+delmax
+\family default
+ by a control voltage between 0 and 1 at the input terminal 
+\series bold
+cntrl
+\series default
+.
+ Parameter 
+\family typewriter
+delay
+\family default
+ is ignored.
+ If
+\family typewriter
+ has_delay_cnt
+\family default
+ has been set to 
+\family typewriter
+FALSE
+\family default
+, then the signal is delayed by the time value given by
+\family typewriter
+ delay
+\family default
+ .
+ 
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+adelay1 in out cntrl mydel1
+\end_layout
+
+\begin_layout LyX-Code
+.model mydel1 delay(delay=2m buffer_size=2048)
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+adelay2 in out cntrl mydel2
+\end_layout
+
+\begin_layout LyX-Code
+.model mydel2 delay(
+\family typewriter
+has_delay_cnt
+\family default
+=TRUE delmin=5u delmax=8u)
+\end_layout
+
+\begin_layout Standard
+Due to the fact that time steps are not constant during a transient simulation,
+ but optimized by the simulator, the delayed values are sometimes slightly
+ deviating from the original, depending on the number of steps.
+ So in a sinusoidal wave we will see a distortion < 0.3% for 1000 steps per
+ sin cycle.
+ 
 \end_layout
 
 \begin_layout LyX-Code
