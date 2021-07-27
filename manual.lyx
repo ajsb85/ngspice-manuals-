@@ -109381,6 +109381,14 @@ binary
 \family default
 \series default
 .
+ CIDER output (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:OUTPUT"
+
+\end_inset
+
+) may be binary or ascii as well.
 \end_layout
 
 \begin_layout Description
@@ -149929,6 +149937,12 @@ numd, nbjt, numos
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:OUTPUT"
+
+\end_inset
+
 OUTPUT
 \end_layout
 
@@ -150028,11 +150042,20 @@ Saved solutions can be used in conjunction with the
 options
 \series default
  card and instance lines to reuse previously calculated solutions as initial
- guesses for new solutions.For example, it is typical to initialize the device
- to a known state prior to beginning any DC transfer curve or operating
- point analysis.
+ guesses for new solutions.
+ For example, it is typical to initialize the device to a known state prior
+ to beginning any DC transfer curve or operating point analysis.
  This state is an ideal candidate to be saved for later use when it is known
  that many analyses will be performed on a particular device structure.
+\end_layout
+
+\begin_layout Standard
+Depending on the global variable
+\family typewriter
+ filetype
+\family default
+ the outputs may be stored as (compact) binary or text processor readable
+ ascii formatted data.
 \end_layout
 
 \begin_layout Subsection
