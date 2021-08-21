@@ -32780,6 +32780,12 @@ The shot and flicker noise contributions are
 \end_layout
 
 \begin_layout Subsubsection*
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Self-Heating-model"
+
+\end_inset
+
 Self Heating model
 \end_layout
 
@@ -82300,8 +82306,9 @@ By setting
 .tran
 \family default
  analysis warning messages are issued if the branch voltages of devices
- (Resistors, Capacitors, Diodes, BJTs and MOSFETs) exceed limits that are
- specified by model parameters.
+ (Resistors, Capacitors, Diodes, BJTs and MOSFETs), or the dissipated power
+ (Diodes, and BJTs), or the resulting temperature (Diodes) exceed limits
+ that are specified by model parameters.
  All these parameters are positive with default value of infinity.
 \end_layout
 
@@ -82328,6 +82335,11 @@ The output goes on default to stdout or alternatively to a file specified
 .
 \end_layout
 
+\begin_layout Standard
+To achive SOA checking, add some or all of these parameters with suitable
+ limit values to the .model line of the respective device.
+\end_layout
+
 \begin_layout Subsection
 Resistor and Capacitor SOA model parameters
 \end_layout
@@ -82350,7 +82362,7 @@ Bv_max
 \end_layout
 
 \begin_layout Subsection
-Diode SOA model parameter
+Diode SOA model parameters
 \end_layout
 
 \begin_layout Enumerate
@@ -82363,7 +82375,7 @@ Bv_max
 \length 1cm
 \end_inset
 
-if |Vj| exceeds 
+If |Vj| exceeds 
 \family typewriter
 Bv_max
 \family default
@@ -82380,11 +82392,188 @@ Fv_max
 \length 1cm
 \end_inset
 
-if |Vf| exceeds 
+If |Vf| exceeds 
 \family typewriter
 Fv_max
 \family default
 , SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Id_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Id| exceeds 
+\family typewriter
+Id_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Pd_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If Pd exceeds 
+\family typewriter
+Pd_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Te_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If Te exceeds 
+\family typewriter
+Te_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+rth0
+\family default
+:
+\begin_inset space \hspace{}
+\length 1.2cm
+\end_inset
+
+Thermal resistance between junction and ambient.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+tnom
+\family default
+:
+\begin_inset space \hspace{}
+\length 1.2cm
+\end_inset
+
+Nominal temperature where all parameters have been measured at.
+\end_layout
+
+\begin_layout Standard
+Three SOA modes are available.
+ All modes check for 
+\family typewriter
+Bv_max
+\family default
+, 
+\family typewriter
+Vf_max
+\family default
+, and 
+\family typewriter
+Id_max
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+If self-heating (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Self-Heating-model"
+
+\end_inset
+
+) is switched on, and 
+\family typewriter
+Te_max
+\family default
+, 
+\family typewriter
+tnom
+\family default
+ and 
+\family typewriter
+rth0
+\family default
+ are given, then a derating for the maximam allowed power dissipation is
+ calculated, and power and current temperature are checked against their
+ max.
+ allowed values.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $pd_{max}=pd_{maxmod}-(temp_{curr}-tnom)/rth0$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+If self-heating is switched off, and 
+\family typewriter
+rth0
+\family default
+ and 
+\family typewriter
+tnom
+\family default
+ are given, then a static max.
+ power derating is calculated, taking the device temperature (set by its
+ default value 27 °C, or the global
+\family typewriter
+ .temp
+\family default
+ value, or the device specific instance parameter
+\family typewriter
+ temp
+\family default
+) into account.
+ The reference temperature is 
+\family typewriter
+tnom
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $pd_{max}=pd_{maxmod}-(temp-tnom)/rth0$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+If 
+\family typewriter
+rth0
+\family default
+ or 
+\family typewriter
+tnom
+\family default
+ are not given, no derating is calculated, the power disspation is simply
+ checked against 
+\family typewriter
+Pd_max.
 \end_layout
 
 \begin_layout Subsection
