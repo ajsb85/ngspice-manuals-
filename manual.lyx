@@ -82306,9 +82306,9 @@ By setting
 .tran
 \family default
  analysis warning messages are issued if the branch voltages of devices
- (Resistors, Capacitors, Diodes, BJTs and MOSFETs), or the dissipated power
- (Diodes, and BJTs), or the resulting temperature (Diodes) exceed limits
- that are specified by model parameters.
+ (Resistors, Capacitors, Diodes, BJTs and MOSFETs), or the currents and
+ dissipated power (Diodes, and BJTs), or the resulting temperature (Diodes)
+ exceed limits that are specified by model parameters.
  All these parameters are positive with default value of infinity.
 \end_layout
 
@@ -82426,7 +82426,7 @@ Pd_max
 \length 1cm
 \end_inset
 
-If Pd exceeds 
+If power exceeds 
 \family typewriter
 Pd_max
 \family default
@@ -82443,7 +82443,7 @@ Te_max
 \length 1cm
 \end_inset
 
-If Te exceeds 
+If temperature exceeds 
 \family typewriter
 Te_max
 \family default
@@ -82646,6 +82646,183 @@ if |Vcs| exceeds
 Vcs_max
 \family default
 , SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Ic_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Ic| exceeds 
+\family typewriter
+Ic_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Ib_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Ib| exceeds 
+\family typewriter
+Ib_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Pow_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If power exceeds 
+\family typewriter
+Pow_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Te_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If temperature exceeds 
+\family typewriter
+Te_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+rth0
+\family default
+:
+\begin_inset space \hspace{}
+\length 1.2cm
+\end_inset
+
+Thermal resistance between junction and ambient.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+tnom
+\family default
+:
+\begin_inset space \hspace{}
+\length 1.2cm
+\end_inset
+
+Nominal temperature where all parameters have been measured at.
+\end_layout
+
+\begin_layout Standard
+Two SOA modes are available (self-heating is not yet modeled).
+ All modes check for 
+\family typewriter
+Vbe_max
+\family default
+, 
+\family typewriter
+Vbc_max
+\family default
+, 
+\family typewriter
+Vce_max
+\family default
+,
+\family typewriter
+ Ic_max
+\family default
+ and 
+\family typewriter
+Ib_max
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+If 
+\family typewriter
+rth0
+\family default
+ and 
+\family typewriter
+tnom
+\family default
+ are given, then a static max.
+ power derating is calculated, taking the device temperature (set by its
+ default value 27 °C, or the global
+\family typewriter
+ .temp
+\family default
+ value, or the device specific instance parameter
+\family typewriter
+ temp
+\family default
+) into account.
+ The reference temperature is 
+\family typewriter
+tnom
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula $pow_{max}=pow{}_{maxmod}-(temp-tnom)/rth0$
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+If 
+\family typewriter
+rth0
+\family default
+ or 
+\family typewriter
+tnom
+\family default
+ are not given, no derating is calculated, the power disspation is simply
+ checked against 
+\family typewriter
+Pd_max.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+Te_max
+\family default
+ is not (yet) used.
 \end_layout
 
 \begin_layout Subsection
