@@ -82577,7 +82577,28 @@ Pd_max.
 \end_layout
 
 \begin_layout Subsection
-BJT SOA model parameter
+BJT SOA model parameters
+\end_layout
+
+\begin_layout Standard
+Bipolar device models level 1 and 2 are supported with all the SOA parameters
+ named below.
+ VBIC (level 4) and HICUM2 (level 8) currently aknowledge the voltage parameters
+ 
+\family typewriter
+Vbe_max
+\family default
+, 
+\family typewriter
+Vbc_max
+\family default
+, 
+\family typewriter
+Vce_max
+\family default
+, and 
+\family typewriter
+Vcs_max.
 \end_layout
 
 \begin_layout Enumerate
@@ -82743,7 +82764,8 @@ Nominal temperature where all parameters have been measured at.
 \end_layout
 
 \begin_layout Standard
-Two SOA modes are available (self-heating is not yet modeled).
+Two SOA modes are available (self-heating is not yet modeled in bipolar
+ level 1 and 2).
  All modes check for 
 \family typewriter
 Vbe_max
@@ -82755,6 +82777,10 @@ Vbc_max
 , 
 \family typewriter
 Vce_max
+\family default
+, 
+\family typewriter
+Vcs_max
 \family default
 ,
 \family typewriter
@@ -82826,7 +82852,7 @@ Te_max
 \end_layout
 
 \begin_layout Subsection
-MOS SOA model parameter
+MOS SOA model parameters
 \end_layout
 
 \begin_layout Enumerate
