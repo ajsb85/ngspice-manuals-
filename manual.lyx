@@ -78721,8 +78721,12 @@ status open
 \begin_layout Standard
 A DC solution can be difficult to find for some circuits, including those
  with floating nodes or active devices that are non-conducting.
- After an attempt at an initial DC solution, ngspice uses the following
- convergence aids, in order, to try to obtain a DC solution:
+ After an attempt at an initial DC solution (may be suppressed by 
+\family typewriter
+.option noopiter
+\family default
+), ngspice uses the following convergence aids, in order, to try to obtain
+ a DC solution:
 \end_layout
 
 \begin_layout Enumerate
@@ -78736,8 +78740,7 @@ gminsteps = 0: No gmin
 \end_layout
 
 \begin_layout Itemize
-gminsteps = 1: Step device model gmin, followed by dynamic gmin stepping
- (default)
+gminsteps = 1: Two gmin stepping processes in series (default)
 \end_layout
 
 \begin_layout Itemize
@@ -78763,8 +78766,114 @@ srcsteps = 2: Original SPICE 3 source stepping
 \end_layout
 
 \end_deeper
+\begin_layout Enumerate
+transient operating point (optional)
+\end_layout
+
 \begin_layout Standard
-DC analysis is complete as soon as one successful step is found.
+DC analysis is complete as soon as one successful step is found, according
+ to some convergence criteria..
+\end_layout
+
+\begin_layout Standard
+The default behaviour during gmin stepping is the following: Switch 
+\family typewriter
+gmin
+\family default
+ to a start value (1e-3), followed by a first trial of gmin stepping, using
+ the true device gmin, then try dynamic gmin stepping with diagonal parallel
+ gmin elements.
+ If variable dyngmin is set, only dynamic gmin stepping is used.
+\end_layout
+
+\begin_layout Standard
+Source stepping sets all supply voltages and currents to zero, then ramps
+ them up dynamically to 100%.
+\end_layout
+
+\begin_layout Standard
+The transient op calculation uses a transient simulation, with parameters
+ given by the 
+\family typewriter
+optran
+\family default
+ command in .spiceinit or a .control section.
+ The results of this transient simulation then are used as the operating
+ point for staring any other simulation (tran, ac, noise, pz etc.).
+ No other data of this transient op are stored anywhere.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+optran !noopiter gminsteps srcsteps tstep tstop supramp
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+optran 0 0 0 100n 10u 0
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The example prepares for: no inital op iteration, no gmin stepping, no source
+ stepping, i.e.
+ directly move to transient op with transient step and stop times given.
+ Flag 
+\family typewriter
+supramp
+\family default
+ ins currently not used.
 \end_layout
 
 \begin_layout Standard
