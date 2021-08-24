@@ -78842,7 +78842,7 @@ optran !noopiter gminsteps srcsteps tstep tstop supramp
 \end_layout
 
 \begin_layout Plain Layout
-Example:
+Example 1:
 \end_layout
 
 \begin_layout LyX-Code
@@ -78866,7 +78866,7 @@ optran 0 0 0 100n 10u 0
 \end_layout
 
 \begin_layout Standard
-The example prepares for: no inital op iteration, no gmin stepping, no source
+Example 1 prepares for: no inital op iteration, no gmin stepping, no source
  stepping, i.e.
  directly move to transient op with transient step and stop times given.
  Flag 
@@ -78874,6 +78874,68 @@ The example prepares for: no inital op iteration, no gmin stepping, no source
 supramp
 \family default
  ins currently not used.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example 2:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+optran 1 1 1 100n 10u 0
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Example 2 shows an 
+\family typewriter
+optran
+\family default
+ command which adds the optran op calculation to the already existing op
+ evaluations.
+ This is preferable if the command is put into one of the initialization
+ files 
+\family typewriter
+.spiceinit
+\family default
+ or 
+\family typewriter
+spinit
+\family default
+.
 \end_layout
 
 \begin_layout Standard
