@@ -237,7 +237,7 @@ work in progress.
 \end_inset
 
  It may accompany a specific ngspice release, e.g.
- ngspice-24 as manual version 24.
+ ngspice-35 as manual version 35.
  If its name contains `Version xxplus', it describes the actual code status,
  found at the date of issue in the Git Source Code Management (SCM) tool.
  This manual is intended to provide a complete description of ngspice's
@@ -472,7 +472,7 @@ Kevin Aylward, Warden of the King's Ale
 \end_layout
 
 \begin_layout Section*
-Preface to the actual edition (as May 2018)
+Preface to the current edition (as of Aug 2021)
 \end_layout
 
 \begin_layout Standard
@@ -482,6 +482,16 @@ Due to the wealth of new material and options in ngspice the actual order
  The \SpecialChar LyX
  text processor has allowed adding internal cross references.
  The PDF format has become the standard format for distribution of the manual.
+ There is also a 
+\begin_inset CommandInset href
+LatexCommand href
+name "xhtml"
+target "http://ngspice.sourceforge.net/docs/ngspice-html-manual/manual.xhtml"
+literal "false"
+
+\end_inset
+
+ version available.
  Within each new ngspice distribution (starting with ngspice-21) a manual
  edition is provided reflecting the ngspice status at the time of distribution.
  At the same time, located at 
@@ -503,7 +513,7 @@ Holger Vogt
 \end_layout
 
 \begin_layout Standard
-Mülheim, 2018
+Mülheim, 2021
 \end_layout
 
 \begin_layout Chapter*
