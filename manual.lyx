@@ -108741,6 +108741,291 @@ appendwrite
 \end_layout
 
 \begin_layout Subsection
+Wrnodev: Write node voltage values to a file (.ic=xx format)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+wrnodev [file]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Writes out the values of all voltage nodes to 
+\family typewriter
+file
+\family default
+.
+ The format is 
+\family typewriter
+.ic=xx
+\family default
+.
+ Thus the file may be included into another simulation of the same circuit
+ and deliver initial conditions for all voltage nodes.
+ For example you may start a transient simulation, stop it and use the current
+ data to start an ac simulation.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+output example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* Intermediate Transient Solution
+\end_layout
+
+\begin_layout Plain Layout
+
+* Circuit: KiCad schematic
+\end_layout
+
+\begin_layout Plain Layout
+
+* Recorded at simulation time: 3.9
+\end_layout
+
+\begin_layout Plain Layout
+
+.ic v(net-_d1a1-pad2_) = -31.2016
+\end_layout
+
+\begin_layout Plain Layout
+
+.ic v(-32) = -32
+\end_layout
+
+\begin_layout Plain Layout
+
+.ic v(out) = -0.267414
+\end_layout
+
+\begin_layout Plain Layout
+
+.ic v(net-_q5-pad2_) = -26.5798
+\end_layout
+
+\begin_layout Plain Layout
+
+.ic v(q5tj) = 132.521
+\end_layout
+
+\begin_layout Plain Layout
+
+.ic v(q5tc) = 105.091
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The following control section snippet serves to save node voltage data at
+ time 3.9 s and after the end of the transient simulation.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+usage example (write data):
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+stop when time=3.9
+\end_layout
+
+\begin_layout Plain Layout
+
+tran 20u 6
+\end_layout
+
+\begin_layout Plain Layout
+
+wrnodev $inputdir/F5ic1.txt
+\end_layout
+
+\begin_layout Plain Layout
+
+resume
+\end_layout
+
+\begin_layout Plain Layout
+
+wrnodev $inputdir/F5ic2.txt
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The data may be reused by an 
+\family typewriter
+.include
+\family default
+ command: The simulation now starts with the initial condition given in
+ the file.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+usage example (read data):
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+lstparams "basicstyle={\ttfamily},showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.include F5ic1.txt
+\end_layout
+
+\begin_layout Plain Layout
+
+...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Wrs2p:-Write-scattering"
