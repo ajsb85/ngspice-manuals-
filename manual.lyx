@@ -100443,7 +100443,7 @@ status open
 
 \begin_layout Plain Layout
 
-listing [logical] [physical] [deck] [expand] [param]
+listing [logical] [physical] [deck] [expand] [runable] [param]
 \end_layout
 
 \end_inset
@@ -100480,11 +100480,102 @@ deck
 expand
 \series default
  is present, the circuit is printed with all subcircuits expanded.
+ Argument 
+\series bold
+runable
+\series default
+ will list the circuit netlist expanded, but without additional line numbers,
+ ready to be sourced again and run in ngspice.
  The option 
 \series bold
 param
 \series default
  allows printing all parameters and their actual values.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+source d:
+\backslash
+myngspice
+\backslash
+inputs
+\backslash
+decade_counter.cir
+\end_layout
+
+\begin_layout Plain Layout
+
+listing r > $inputdir/decade_counter_runable.cir
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+All options (except for 
+\series bold
+param
+\series default
+) may be invoke by just entering their first letter.
+ The example sources a ngspice netlist, the 
+\family typewriter
+listing r
+\family default
+ command will save the expanded netlist (all parameters evaluated, subcircuits
+ flattened, .control sections removed) into a file within the same directory.
+\end_layout
+
+\begin_layout Standard
+If you are using CIDER (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:CIDER-User’s-Manual"
+
+\end_inset
+
+), 
+\family typewriter
+listing r
+\family default
+ will not create a runable netlist, because internally created data lines
+ are missing.
 \end_layout
 
 \begin_layout Subsection
