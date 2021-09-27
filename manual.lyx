@@ -3880,6 +3880,28 @@ meg
 \end_inset
 
 .
+ If compatibility mode LT (
+\family default
+\series default
+\shape default
+\size default
+\emph default
+\bar default
+\strikeout default
+\uuline default
+\uwave default
+\noun default
+\color inherit
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode-1-1"
+
+\end_inset
+
+) is set, ngspice will accept the RKM notation for entering resistance or
+ capacitance values, e.g.
+ 2K7 or 100R.
 \end_layout
 
 \begin_layout Standard
@@ -90066,29 +90088,242 @@ ad1 a k ads1
 \end_layout
 
 \begin_layout Standard
-More details:
+
+\series bold
+RKM code compatibility:
 \end_layout
 
 \begin_layout Itemize
-In addition to resistor value tokens like 
-\family typewriter
-2.2k
-\family default
-, ngspice will also recognize 
-\family typewriter
-2k2
-\family default
-.
- Same with capacitors, 
-\family typewriter
-4.7u
-\family default
- or 
-\family typewriter
-4u7
-\family default
- are equivalent.
- 
+In LT compatibility mode ngspice will follow the 
+\begin_inset CommandInset href
+LatexCommand href
+name "RKM code"
+target "https://en.wikipedia.org/wiki/RKM_code"
+literal "false"
+
+\end_inset
+
+ notation.
+ In addition to the standard notation, resistor (R) and capacitor (C) values
+ may also be entered according to the following listings (the internally
+ translated value is given after the ;):
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+RKM code for resistors
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+R1 1 0 4K7   ; 4.7k
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 1 0 4R7   ; 4.7
+\end_layout
+
+\begin_layout Plain Layout
+
+R3 1 0 R47   ; 0.47
+\end_layout
+
+\begin_layout Plain Layout
+
+R4 1 0 470R  ; 470
+\end_layout
+
+\begin_layout Plain Layout
+
+R5 1 0 47K   ; 47k
+\end_layout
+
+\begin_layout Plain Layout
+
+R6 1 0 47K3  ; 47.3k
+\end_layout
+
+\begin_layout Plain Layout
+
+R7 1 0 470K  ; 470k
+\end_layout
+
+\begin_layout Plain Layout
+
+R8 1 0 4Meg7  tc1=1e-6 tc2=1e-9 dtemp=6
+\end_layout
+
+\begin_layout Plain Layout
+
+*            ; 4.7Meg  <-- Not defined in the RKM notation
+\end_layout
+
+\begin_layout Plain Layout
+
+R9 1 0 4L7   ; 4.7m
+\end_layout
+
+\begin_layout Plain Layout
+
+R10 1 0 470L ; 470m
+\end_layout
+
+\begin_layout Plain Layout
+
+R11 1 0 4M7  ; 4.7m  <-- This deviates fom the RKM notation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+RKM code for capacitors
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+C1 1 0 4p7   ; 4.7p
+\end_layout
+
+\begin_layout Plain Layout
+
+C2 1 0 4n7   ; 4.7n
+\end_layout
+
+\begin_layout Plain Layout
+
+C3 1 0 4u7   ; 4.7u
+\end_layout
+
+\begin_layout Plain Layout
+
+C4 1 0 4m7   ; 4.7m
+\end_layout
+
+\begin_layout Plain Layout
+
+C5 1 0 4F7   ; 4.7f  <-- This deviates fom the RKM notation
+\end_layout
+
+\begin_layout Plain Layout
+
+C6 1 0 47p3  ; 4.73p
+\end_layout
+
+\begin_layout Plain Layout
+
+C7 1 0 470p  ; 470p
+\end_layout
+
+\begin_layout Plain Layout
+
+C8 1 0 4u76 tc1=1e-6 tc2=1e-9 dtemp=6
+\end_layout
+
+\begin_layout Plain Layout
+
+*            ; 4.76u
+\end_layout
+
+\begin_layout Plain Layout
+
+C9 1 0 4m7   ; 4.7m
+\end_layout
+
+\begin_layout Plain Layout
+
+C10 1 0 470nF ; 470n
+\end_layout
+
+\begin_layout Plain Layout
+
+C11 1 0 47fF ; 47f  <-- This deviates fom the RKM notation
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+There are some exceptions to the RKM code notation:
+\end_layout
+
+\begin_layout Itemize
+all letters may be entered upper or lower case, and will internally be transform
+ed to lower case.
+\end_layout
+
+\begin_layout Itemize
+m, M always denote milli (1e-3).
+\end_layout
+
+\begin_layout Itemize
+f, F denote femto (1e-15), fF will be again femto
+\end_layout
+
+\begin_layout Itemize
+meg, Meg denotes mega (1e6)
 \end_layout
 
 \begin_layout Subsection
