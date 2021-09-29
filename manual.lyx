@@ -166450,6 +166450,352 @@ cross-compile-shared.sh
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Ngspice-Compilation-macOS"
+
+\end_inset
+
+Ngspice Compilation under macOS 
+\end_layout
+
+\begin_layout Standard
+Basically compiling for macOS is similar to compiling for Linux.
+ But one has to take the many special features of the Apple world into account.
+ The following is just a coarse description of a setup and compiling, tested
+ under Big Sur (macOS 11) on an Apple MacBook-Air with Intel i5 chip.
+ I reflects my (H.
+ Vogt) setup for achieving a complete compile, including all relevant ngspice
+ options.
+ This setup has grown over time.
+ Please check, and if something is missing if you do a fresh install and
+ compile, please let me know.
+\end_layout
+
+\begin_layout Subsection
+Prerequisites
+\end_layout
+
+\begin_layout Standard
+Ngspice is written in C and thus a complete C/C++ compilation environment
+ is needed.
+ Ngspice is developed with autotools, gcc, and GNU make.
+ The graphics interface is using X11.
+ Several additional libraries have to be installed.
+ As a first step install the 
+\begin_inset CommandInset href
+LatexCommand href
+name "Xquartz"
+target "https://www.xquartz.org/index.html"
+literal "false"
+
+\end_inset
+
+ system, which enables X11 support.
+ Sevral additional tools and libraries need to by downloaded and installed,
+ either from 
+\begin_inset CommandInset href
+LatexCommand href
+name "Brew"
+target "https://brew.sh/"
+literal "false"
+
+\end_inset
+
+ or 
+\begin_inset CommandInset href
+LatexCommand href
+name "MacPorts"
+target "https://www.macports.org/"
+literal "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Required tools are autoconf, automake, libtool, bison.
+ 
+\end_layout
+
+\begin_layout Standard
+Libraries are: readline, Xft2, Freetype, ncurses, fftw (optional), and several
+ X11 extensions: Xaw, Xmu, Xt, Xext, Xrender, SM, ICE.
+ 
+\end_layout
+
+\begin_layout Standard
+The standard gcc provided by 
+\begin_inset CommandInset href
+LatexCommand href
+name "Apple Xcode"
+target "https://developer.apple.com/xcode/"
+literal "false"
+
+\end_inset
+
+ (in fact a link to a clang compiler) does not (yet?) support OpenMP, so
+ you may use gcc-11 from Homebrew.
+\end_layout
+
+\begin_layout Standard
+The following table lists the libraries required by ngspice.
+ Libs located in
+\family typewriter
+ /usr/local/opt/
+\family default
+ and the compiler gcc-11 stem from Homebrewrew, the other libs are from
+ macPorts.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+List of standard ngspice dependencies (acquired with command 
+\family typewriter
+otool -L /usr/local/bin/ngspice
+\family default
+):
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+/usr/local/opt/ncurses/lib/libncursesw.6.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/usr/local/opt/gcc/lib/gcc/11/libstdc++.6.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/usr/local/opt/fftw/lib/fftw3.3.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/usr/local/opt/readline/lib/libreadline.8.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/opt/local/lib/libXaw.7.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/opt/local/lib/libXmu.6.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/opt/local/lib/libXt.6.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/opt/local/lib/libXext.6.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/opt/local/lib/libX11.6.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/opt/local/lib/libfontconfig.1.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/opt/local/lib/libXrender.1.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/opt/local/lib/libfreetype.6.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/opt/local/lib/libSM.6.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/opt/local/lib/libICE.6.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/usr/local/opt/gcc/lib/gcc/11/libgomp.1.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/usr/lib/libSystem.B.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/usr/local/lib/gcc/11/libgcc_s.1.dylib
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Compiling ngspice
+\end_layout
+
+\begin_layout Standard
+A compile script is provided, supporting gcc-11 from Homebrew, see 
+\begin_inset CommandInset href
+LatexCommand href
+name "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/compile_macos.sh"
+target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/compile_macos.sh"
+literal "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+ngspice is also available from MacPorts, Homebrew or Fink, partially as
+ source code, partially as an executable.
+ ngspice from Homebrew for example currently does not offer the graphics
+ interface to X11 (thus not needing the above mentioned Quartz installation
+ and X11 runtime libraries).
+\end_layout
+
+\begin_layout Subsection
+Compiling ngspice shared library
+\end_layout
+
+\begin_layout Standard
+The ngspice shared library does not have any command line or graphics interface,
+ thus neither needing X11 (Quartz) nor readline nor ncurses.
+ Compilation (with gcc-11) is as straightforward as running the 
+\begin_inset CommandInset href
+LatexCommand href
+name "compile script"
+target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/compile_macos_shared.sh"
+literal "false"
+
+\end_inset
+
+.
+ The list of depencencies now is shorter than before:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+List of shared ngspice dependencies (acquired with command 
+\family typewriter
+otool -L /usr/local/lib/libngspice.0.dylib
+\family default
+):
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+/usr/local/opt/gcc/lib/gcc/11/libstdc++.6.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/usr/local/opt/fftw/lib/libfftw3.3.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/usr/local/opt/gcc/lib/gcc/11/libgomp.1.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/usr/lib/libSystem.B.dylib
+\end_layout
+
+\begin_layout Plain Layout
+
+/usr/local/lib/gcc/11/libgcc_s.1.dylib
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Currently no work has been done to create a package and have the package
+ certified by Apple.
+\end_layout
+
+\begin_layout Section
 Reporting errors
 \end_layout
 
