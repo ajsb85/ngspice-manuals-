@@ -106120,6 +106120,100 @@ Note: there must be spaces around the `
 ' that divides the device list from the parameter list.
 \end_layout
 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Obtain the default model parameters (e.g.
+ for a BJT device):
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+netlist for default bipolar transistor
+\end_layout
+
+\begin_layout Plain Layout
+
+Q1 cc bb ee defbib
+\end_layout
+
+\begin_layout Plain Layout
+
+.model defbip npn
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+op
+\end_layout
+
+\begin_layout Plain Layout
+
+showmod q1
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+op
+\family default
+ is required to set the data (otherwise all reported values are 0).
+ The combination of the default parameters and the parameters given in the
+ .model line (This is what the simulator finally uses.) are obtainable by
+ 
+\family typewriter
+showmod
+\family default
+ only after a simulation command (e.g.
+ 
+\family typewriter
+op
+\family default
+).
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
