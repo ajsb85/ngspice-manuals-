@@ -78829,14 +78829,19 @@ Source stepping sets all supply voltages and currents to zero, then ramps
 \end_layout
 
 \begin_layout Standard
-The transient op calculation uses a transient simulation, with parameters
- given by the 
+The transient op calculation uses a transient simulation, with default parameter
+s set by ngspice (initial iteration, gmin and source stepping enabled, optran
+ step size 
 \family typewriter
-optran
+10n
 \family default
- command in .spiceinit or a .control section.
+, total optran time 
+\family typewriter
+10u
+\family default
+).
  The results of this transient simulation then are used as the operating
- point for staring any other simulation (tran, ac, noise, pz etc.).
+ point for starting any other simulation (tran, ac, noise, pz etc.).
  No other data of this transient op are stored anywhere.
 \end_layout
 
@@ -78903,14 +78908,28 @@ optran 0 0 0 100n 10u 0
 \end_layout
 
 \begin_layout Standard
-Example 1 prepares for: no inital op iteration, no gmin stepping, no source
- stepping, i.e.
+Example 1 changes the defaults to: no inital op iteration, no gmin stepping,
+ no source stepping, i.e.
  directly move to transient op with transient step and stop times given.
  Flag 
 \family typewriter
 supramp
 \family default
  ins currently not used.
+ The optran command may be put into one of the initialization files 
+\family typewriter
+.spiceinit
+\family default
+ or 
+\family typewriter
+spinit
+\family default
+.
+ or into the 
+\family typewriter
+.control
+\family default
+ section.
 \end_layout
 
 \begin_layout Standard
@@ -78961,18 +78980,7 @@ Example 2 shows an
 \family typewriter
 optran
 \family default
- command which adds the optran op calculation to the already existing op
- evaluations.
- This is preferable if the command is put into one of the initialization
- files 
-\family typewriter
-.spiceinit
-\family default
- or 
-\family typewriter
-spinit
-\family default
-.
+ command which restores the initial conditions.
 \end_layout
 
 \begin_layout Standard
@@ -78992,7 +79000,8 @@ reference "subsec:DC-Solution-Options"
 
 \end_inset
 
-, that prompts creating an OP plot in addition to the AC, Noise, or PZ plots.
+, that prompts creating an OP plot in addition to the TRAN, AC, Noise, or
+ PZ plots.
 \end_layout
 
 \begin_layout LyX-Code
