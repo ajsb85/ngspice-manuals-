@@ -33260,95 +33260,118 @@ The bipolar junction transistor model in ngspice is an adaptation of the
 The dc model is defined by the parameters 
 \family typewriter
 \series bold
-is
+IS
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-bf
+BF
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-nf
+NF
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-ise
+ISE
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-ikf
+IKF
 \family default
 \series default
 , and 
 \family typewriter
 \series bold
-ne,
+NE,
 \family default
 \series default
  which determine the forward current gain characteristics, 
 \family typewriter
 \series bold
-is
+IS
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-br
+BR
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-nr
+NR
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-isc
+ISC
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-ikr
+IKR
 \family default
 \series default
 , and 
 \family typewriter
 \series bold
-nc
+NC
 \family default
 \series default
 , which determine the reverse current gain characteristics, and 
 \family typewriter
 \series bold
-vaf
+VAF
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-var
+VAR
 \family default
 \series default
 , which determine the output conductance for forward and reverse regions.
 \end_layout
 
 \begin_layout Standard
+A more accurate model for transport current components is possible by specificat
+ion of model parameter 
+\family typewriter
+\series bold
+IBE
+\family default
+\series default
+ and 
+\family typewriter
+\series bold
+IBC
+\family default
+\series default
+ instead of 
+\family typewriter
+\series bold
+IS
+\family default
+\series default
+.
+\end_layout
+
+\begin_layout Standard
 Parameter 
 \family typewriter
 \series bold
-nkf(nk)
+NKF(NK)
 \family default
 \series default
 was introduced for more accurate high current beta rolloff modelling.
@@ -33360,7 +33383,7 @@ The BJT model has among the standard temperature parameters an extension
  table below 
 \family typewriter
 \series bold
-tlev
+TLEV
 \family default
 \series default
 ).
@@ -33370,106 +33393,106 @@ tlev
 The BJT model includes the substrate saturation current 
 \family typewriter
 \series bold
-iss
+ISS
 \family default
 \series default
 .
  Three ohmic resistances 
 \family typewriter
 \series bold
-rb
+RB
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-rc
+RC
 \family default
 \series default
 , and 
 \family typewriter
 \series bold
-re
+RE
 \family default
 \series default
  are included, where 
 \family typewriter
 \series bold
-rb
+RB
 \family default
 \series default
  can be high current dependent.
  Base charge storage is modeled by forward and reverse transit times, 
 \family typewriter
 \series bold
-tf
+TF
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-tr
+TR
 \family default
 \series default
 , where the forward transit time 
 \family typewriter
 \series bold
-tf
+TF
 \family default
 \series default
  can be bias dependent if desired.
  Nonlinear depletion layer capacitances are defined with 
 \family typewriter
 \series bold
-cje
+CJE
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-vje
+VJE
 \family default
 \series default
 , and 
 \family typewriter
 \series bold
-nje
+NJE
 \family default
 \series default
  for the B-E junction, 
 \family typewriter
 \series bold
-cjc
+CJC
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-vjc
+VJC
 \family default
 \series default
 , and 
 \family typewriter
 \series bold
-njc
+NJC
 \family default
 \series default
  for the B-C junction and 
 \family typewriter
 \series bold
-cjs
+CJS
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-vjs
+VJS
 \family default
 \series default
 , and 
 \family typewriter
 \series bold
-mjs
+MJS
 \family default
 \series default
  for the C-S (collector-substrate) junction.
@@ -33481,32 +33504,32 @@ The BJT model support a substrate capacitance that is connected to the device's
  parameter 
 \family typewriter
 \series bold
-subs
+SUBS
 \family default
 \series default
 .
  The temperature dependence of the saturation currents, 
 \family typewriter
 \series bold
-is
+IS
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-iss
+ISS
 \family default
 \series default
- (for the level 2 model), is determined by the energy-gap, 
+, is determined by the energy-gap, 
 \family typewriter
 \series bold
-eg
+EG
 \family default
 \series default
 , and the saturation current temperature exponent, 
 \family typewriter
 \series bold
-xti
+XTI
 \family default
 \series default
 .
@@ -33518,7 +33541,7 @@ In the new model, additional base current temperature dependence is modeled
  by the beta temperature exponent 
 \family typewriter
 \series bold
-xtb
+XTB
 \family default
 \series default
 .
@@ -33526,7 +33549,7 @@ xtb
  
 \family typewriter
 \series bold
-tnom
+TNOM
 \family default
 \series default
 , which can be specified on the 
@@ -33552,7 +33575,7 @@ Gummel-Poon BJT Parameters (incl.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="92" columns="6">
+<lyxtabular version="3" rows="94" columns="6">
 <features islongtable="true" longtabularalignment="center">
 <column alignment="center" valignment="top">
 <column alignment="left" valignment="top" width="6cm">
@@ -33630,7 +33653,7 @@ SUBS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Substrate connection: 1 for vertical geometry, -1 for lateral geometry.
+Substrate connection: 1 for vertical geometry, -1 for lateral geometry
 \end_layout
 
 \end_inset
@@ -33686,7 +33709,7 @@ IS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Transport saturation current.
+Transport saturation current
 \end_layout
 
 \end_inset
@@ -33736,6 +33759,124 @@ area
 \begin_inset Text
 
 \begin_layout Plain Layout
+IBE
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Base-Emitter saturation current
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.0e-16
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+area
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+IBC
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Base-Collector saturation current
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.0e-16
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+areab,areac
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 ISS
 \end_layout
 
@@ -33746,7 +33887,7 @@ ISS
 
 \begin_layout Plain Layout
 Reverse saturation current, substrate-to-collector for vertical device or
- substrate-to-base for lateral.
+ substrate-to-base for lateral
 \end_layout
 
 \end_inset
@@ -33861,7 +34002,7 @@ NF
 \begin_inset Text
 
 \begin_layout Plain Layout
-Forward current emission coefficient.
+Forward current emission coefficient
 \end_layout
 
 \end_inset
@@ -33917,8 +34058,7 @@ VAF (VA)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Forward Early voltage.
- 
+Forward Early voltage
 \end_layout
 
 \end_inset
@@ -33980,7 +34120,7 @@ IKF
 \begin_inset Text
 
 \begin_layout Plain Layout
-Corner for forward beta current roll-off.
+Corner for forward beta current roll-off
 \end_layout
 
 \end_inset
@@ -34167,7 +34307,7 @@ NE
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-E leakage emission coefficient.
+B-E leakage emission coefficient
 \end_layout
 
 \end_inset
@@ -34223,7 +34363,7 @@ BR
 \begin_inset Text
 
 \begin_layout Plain Layout
-Ideal maximum reverse beta.
+Ideal maximum reverse beta
 \end_layout
 
 \end_inset
@@ -34279,7 +34419,7 @@ NR
 \begin_inset Text
 
 \begin_layout Plain Layout
-Reverse current emission coefficient.
+Reverse current emission coefficient
 \end_layout
 
 \end_inset
@@ -34335,7 +34475,7 @@ VAR (VB)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Reverse Early voltage.
+Reverse Early voltage
 \end_layout
 
 \end_inset
@@ -34397,7 +34537,7 @@ IKR
 \begin_inset Text
 
 \begin_layout Plain Layout
-Corner for reverse beta high current roll-off.
+Corner for reverse beta high current roll-off
 \end_layout
 
 \end_inset
@@ -34459,8 +34599,8 @@ ISC
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-C leakage saturation current (area is `areab' for vertical devices and
- `areac' for lateral).
+B-C leakage saturation current (scale is `areab' for vertical devices and
+ `areac' for lateral)
 \end_layout
 
 \end_inset
@@ -34499,7 +34639,7 @@ B-C leakage saturation current (area is `areab' for vertical devices and
 \begin_inset Text
 
 \begin_layout Plain Layout
-area
+areab,areac
 \end_layout
 
 \end_inset
@@ -34519,7 +34659,7 @@ NC
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-C leakage emission coefficient.
+B-C leakage emission coefficient
 \end_layout
 
 \end_inset
@@ -34575,7 +34715,7 @@ RB
 \begin_inset Text
 
 \begin_layout Plain Layout
-Zero bias base resistance.
+Zero bias base resistance
 \end_layout
 
 \end_inset
@@ -34634,7 +34774,7 @@ IRB
 \begin_inset Text
 
 \begin_layout Plain Layout
-Current where base resistance falls halfway to its min value.
+Current where base resistance falls halfway to its min value
 \end_layout
 
 \end_inset
@@ -34696,7 +34836,7 @@ RBM
 \begin_inset Text
 
 \begin_layout Plain Layout
-Minimum base resistance at high currents.
+Minimum base resistance at high currents
 \end_layout
 
 \end_inset
@@ -34755,7 +34895,7 @@ RE
 \begin_inset Text
 
 \begin_layout Plain Layout
-Emitter resistance.
+Emitter resistance
 \end_layout
 
 \end_inset
@@ -34814,7 +34954,7 @@ RC
 \begin_inset Text
 
 \begin_layout Plain Layout
-Collector resistance.
+Collector resistance
 \end_layout
 
 \end_inset
@@ -34873,7 +35013,7 @@ CJE
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-E zero-bias depletion capacitance.
+B-E zero-bias depletion capacitance
 \end_layout
 
 \end_inset
@@ -34932,7 +35072,7 @@ VJE (PE)
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-E built-in potential.
+B-E built-in potential
 \end_layout
 
 \end_inset
@@ -34991,7 +35131,7 @@ MJE (ME)
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-E junction exponential factor.
+B-E junction exponential factor
 \end_layout
 
 \end_inset
@@ -35047,7 +35187,7 @@ TF
 \begin_inset Text
 
 \begin_layout Plain Layout
-Ideal forward transit time.
+Ideal forward transit time
 \end_layout
 
 \end_inset
@@ -35103,7 +35243,7 @@ XTF
 \begin_inset Text
 
 \begin_layout Plain Layout
-Coefficient for bias dependence of TF.
+Coefficient for bias dependence of TF
 \end_layout
 
 \end_inset
@@ -35159,7 +35299,7 @@ VTF
 \begin_inset Text
 
 \begin_layout Plain Layout
-Voltage describing VBC dependence of TF.
+Voltage describing VBC dependence of TF
 \end_layout
 
 \end_inset
@@ -35221,7 +35361,7 @@ ITF
 \begin_inset Text
 
 \begin_layout Plain Layout
-High-current parameter for effect on TF.
+High-current parameter for effect on TF
 \end_layout
 
 \end_inset
@@ -35284,7 +35424,7 @@ Excess phase at freq=
 \begin_inset Formula $\dfrac{1}{2\pi TF}$
 \end_inset
 
- Hz.
+ Hz
 \end_layout
 
 \end_inset
@@ -35340,8 +35480,8 @@ CJC
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-C zero-bias depletion capacitance (area is `areab' for vertical devices
- and `areac' for lateral).
+B-C zero-bias depletion capacitance (scale is `areab' for vertical devices
+ and `areac' for lateral)
 \end_layout
 
 \end_inset
@@ -35380,7 +35520,7 @@ B-C zero-bias depletion capacitance (area is `areab' for vertical devices
 \begin_inset Text
 
 \begin_layout Plain Layout
-area
+areab,areac
 \end_layout
 
 \end_inset
@@ -35400,7 +35540,7 @@ VJC (PC)
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-C built-in potential.
+B-C built-in potential
 \end_layout
 
 \end_inset
@@ -35459,7 +35599,7 @@ MJC
 \begin_inset Text
 
 \begin_layout Plain Layout
-B-C junction exponential factor.
+B-C junction exponential factor
 \end_layout
 
 \end_inset
@@ -35515,7 +35655,7 @@ XCJC
 \begin_inset Text
 
 \begin_layout Plain Layout
-Fraction of B-C depletion capacitance connected to internal base node.
+Fraction of B-C depletion capacitance connected to internal base node
 \end_layout
 
 \end_inset
@@ -35571,7 +35711,7 @@ TR
 \begin_inset Text
 
 \begin_layout Plain Layout
-Ideal reverse transit time.
+Ideal reverse transit time
 \end_layout
 
 \end_inset
@@ -35627,8 +35767,8 @@ CJS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Zero-bias collector-substrate capacitance (area is `areac' for vertical
- devices and `areab' for lateral).
+Zero-bias collector-substrate capacitance (scale is `areac' for vertical
+ devices and `areab' for lateral)
 \end_layout
 
 \end_inset
@@ -35667,7 +35807,7 @@ Zero-bias collector-substrate capacitance (area is `areac' for vertical
 \begin_inset Text
 
 \begin_layout Plain Layout
-area
+areab,areac
 \end_layout
 
 \end_inset
@@ -35687,7 +35827,7 @@ VJS (PS)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Substrate junction built-in potential.
+Substrate junction built-in potential
 \end_layout
 
 \end_inset
@@ -35746,7 +35886,7 @@ MJS (MS)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Substrate junction exponential factor.
+Substrate junction exponential factor
 \end_layout
 
 \end_inset
@@ -35802,7 +35942,7 @@ XTB
 \begin_inset Text
 
 \begin_layout Plain Layout
-Forward and reverse beta temperature exponent.
+Forward and reverse beta temperature exponent
 \end_layout
 
 \end_inset
@@ -35858,7 +35998,7 @@ EG
 \begin_inset Text
 
 \begin_layout Plain Layout
-Energy gap for temperature effect on IS.
+Energy gap for temperature effect on IS
 \end_layout
 
 \end_inset
@@ -35917,7 +36057,7 @@ XTI
 \begin_inset Text
 
 \begin_layout Plain Layout
-Temperature exponent for effect on IS.
+Temperature exponent for effect on IS
 \end_layout
 
 \end_inset
@@ -35973,7 +36113,7 @@ KF
 \begin_inset Text
 
 \begin_layout Plain Layout
-Flicker-noise coefficient.
+Flicker-noise coefficient
 \end_layout
 
 \end_inset
@@ -36029,7 +36169,7 @@ AF
 \begin_inset Text
 
 \begin_layout Plain Layout
-Flicker-noise exponent.
+Flicker-noise exponent
 \end_layout
 
 \end_inset
@@ -36085,7 +36225,7 @@ FC
 \begin_inset Text
 
 \begin_layout Plain Layout
-Coefficient for forward-bias depletion capacitance formula.
+Coefficient for forward-bias depletion capacitance formula
 \end_layout
 
 \end_inset
@@ -36141,7 +36281,7 @@ TNOM (TREF)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Parameter measurement temperature.
+Parameter measurement temperature
 \end_layout
 
 \end_inset
@@ -36313,7 +36453,7 @@ TRE1
 \begin_inset Text
 
 \begin_layout Plain Layout
-1st order temperature coefficient for RE.
+1st order temperature coefficient for RE
 \end_layout
 
 \end_inset
@@ -36372,7 +36512,7 @@ TRE2
 \begin_inset Text
 
 \begin_layout Plain Layout
-2nd order temperature coefficient for RE.
+2nd order temperature coefficient for RE
 \end_layout
 
 \end_inset
@@ -36431,7 +36571,7 @@ TRC1
 \begin_inset Text
 
 \begin_layout Plain Layout
-1st order temperature coefficient for RC .
+1st order temperature coefficient for RC
 \end_layout
 
 \end_inset
@@ -36490,7 +36630,7 @@ TRC2
 \begin_inset Text
 
 \begin_layout Plain Layout
-2nd order temperature coefficient for RC.
+2nd order temperature coefficient for RC
 \end_layout
 
 \end_inset
@@ -36549,7 +36689,7 @@ TRB1
 \begin_inset Text
 
 \begin_layout Plain Layout
-1st order temperature coefficient for RB.
+1st order temperature coefficient for RB
 \end_layout
 
 \end_inset
@@ -36608,7 +36748,7 @@ TRB2
 \begin_inset Text
 
 \begin_layout Plain Layout
-2nd order temperature coefficient for RB.
+2nd order temperature coefficient for RB
 \end_layout
 
 \end_inset
