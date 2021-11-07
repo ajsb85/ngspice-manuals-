@@ -76658,6 +76658,12 @@ reference "sec:Measuring-current-in"
 \end_inset
 
  for more details.
+ This option is available only for op, dc, and tran simulation, not for
+ ac.
+ During transient simulation the value returned may be delayed by one time
+ step.
+ For M devices, MOS level 1 is supported fully, not all nodes are reported
+ for the other MOS devices.
 \end_layout
 
 \begin_layout Subsection
