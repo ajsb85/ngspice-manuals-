@@ -118070,6 +118070,16 @@ name "sec:Gnuplot"
 Gnuplot
 \end_layout
 
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Using-Gnuplot-to"
+
+\end_inset
+
+Using Gnuplot to produce 1D graphs of (electrical) simulation results
+\end_layout
+
 \begin_layout Standard
 Plotting with Gnuplot is directly available from the ngspice .control section
  or interactive command.
@@ -118406,6 +118416,612 @@ nolegend
 plot
 \family default
  command.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Using-gnuplot-to"
+
+\end_inset
+
+Using gnuplot to produce 2D contour plots for Cider
+\end_layout
+
+\begin_layout Standard
+The gnuplot command to generate 2D x/y contour plots from Cider models is:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+gnuplot file xycontour expr
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The 
+\family typewriter
+xycontour
+\family default
+ switch is ignored if the data is not from a 2D Cider model.
+ 
+\family typewriter
+expr
+\family default
+ is a single plotarg expression which specifies the vector to be plotted.
+
+\family typewriter
+ file
+\family default
+ has the same meaning as in section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Using-Gnuplot-to"
+
+\end_inset
+
+ previously.
+ The only variable which affects the gnuplot xycontour option is 
+\family typewriter
+\series bold
+gnuplot_terminal
+\family default
+\series default
+.
+\end_layout
+
+\begin_layout Standard
+Before a plot can be created, the Cider solution file containing the data
+ you are interested in must be loaded with the LOAD (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Load:-Load-rawfile"
+
+\end_inset
+
+) command.
+ The example later in this section demonstrates the steps to be followed.
+\end_layout
+
+\begin_layout Standard
+The Cider 
+\family typewriter
+OUTPUT
+\family default
+ command (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:OUTPUT"
+
+\end_inset
+
+) explains how to get solution files for a Cider model.
+ It is important to include a 'rootfile' parameter in the 
+\family typewriter
+OUTPUT
+\family default
+ command which specifies a subdirectory to hold the solution files themselves.
+ Depending on the analysis type, solution files have a prefix OP, DC, or
+ TR.
+ There can be many of these files created, one per DC sweep value or per
+ TR time step, so it is essential the 'rootfile' subdirectory is created
+ prior to running ngspice to generate the solution files.
+ In addition, device instances D*, Q*, and M* of Cider models need to have
+ the 'SAVE' parameter set.
+\end_layout
+
+\begin_layout Standard
+The 2D Cider models are NUMD level 2 (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:NUMD"
+
+\end_inset
+
+), NBJT level 2 (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:NBJT"
+
+\end_inset
+
+), and NUMOS (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:NUMOS"
+
+\end_inset
+
+).
+ 1D Cider models are level 1 NUMD and NBJT.
+ The solution files for 1D models can be plotted as the normal curves using
+ PLOT (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Plot:-Plot-values"
+
+\end_inset
+
+) and GNUPLOT (without xycontour, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Gnuplot:-Graphics-output"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Using-Gnuplot-to"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Subsubsection
+Example of a 2D jfet
+\end_layout
+
+\begin_layout Standard
+File jfet1.cir, is run as follows from a bash console window (Linux, or MSYS2):
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+mkdir ./j1root
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+ngspice -b jfet1.cir
+\end_layout
+
+\begin_layout Standard
+Filenames will need to be modified appropriately for Windows.
+\end_layout
+
+\begin_layout Standard
+Notes relating to the jfet1.cir file:
+\end_layout
+
+\begin_layout Enumerate
+The QJ1 instance line has the 'SAVE' parameter, and the 'rootfile' subdirectory
+ is specified on the output statement.
+\end_layout
+
+\begin_layout Enumerate
+A Cider solution file is loaded after the simulation has run and before
+ the gnuplot commands:
+\family typewriter
+
+\begin_inset Newline newline
+\end_inset
+
+load ./j1root/DC.12.qj1
+\family default
+
+\begin_inset Newline newline
+\end_inset
+
+The currently active vectors are listed after the load.
+\end_layout
+
+\begin_layout Enumerate
+The sleep commands (or timeout /t on Windows) give the display time to draw
+ the contours.
+ This is only necessary when executing a batch script; for an interactive
+ session they are not required.
+\end_layout
+
+\begin_layout Enumerate
+The contours of a single vector phin are plotted by:
+\family typewriter
+
+\begin_inset Newline newline
+\end_inset
+
+gnuplot gplot1 xycontour phin
+\end_layout
+
+\begin_layout Enumerate
+The contours of the electric field magnitude are plotted by: 
+\family typewriter
+
+\begin_inset Newline newline
+\end_inset
+
+gnuplot gplot2 xycontour sqrt((ex * ex) + (ey * ey))
+\end_layout
+
+\begin_layout Enumerate
+The gnuplot_terminal variable controls the output from gnuplot:
+\begin_inset Newline newline
+\end_inset
+
+ 
+\family typewriter
+set gnuplot_terminal=png/quit 
+\end_layout
+
+\begin_layout Enumerate
+Following this, gnuplot commands will send the plot to a .png file.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+JFET example netlist jfet1.cir:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+****** jfet1.cir ******
+\end_layout
+
+\begin_layout Plain Layout
+
+*Two-dimensional Junction Field-Effect Transistor (JFET)
+\end_layout
+
+\begin_layout Plain Layout
+
+VDD 1 0  0.5V
+\end_layout
+
+\begin_layout Plain Layout
+
+VGG 2 0 -1.0v AC 1V
+\end_layout
+
+\begin_layout Plain Layout
+
+VSS 3 0  0.0V
+\end_layout
+
+\begin_layout Plain Layout
+
+QJ1 1 2 3 M_NJF AREA=1 SAVE
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL M_NJF NBJT LEVEL=2
+\end_layout
+
+\begin_layout Plain Layout
+
++ options jfet defw=10.0um
+\end_layout
+
+\begin_layout Plain Layout
+
++ output rootfile="./j1root/" psi n.conc p.conc phin phip equ.psi vac.psi
+\end_layout
+
+\begin_layout Plain Layout
+
++ x.mesh w=0.2 h.e=0.001 r=1.8
+\end_layout
+
+\begin_layout Plain Layout
+
++ x.mesh w=0.8 h.s=0.001 h.m=0.1 r=2.0
+\end_layout
+
+\begin_layout Plain Layout
+
++ x.mesh w=0.8 h.e=0.001 h.m=0.1 r=2.0
+\end_layout
+
+\begin_layout Plain Layout
+
++ x.mesh w=0.2 h.s=0.001 r=1.8
+\end_layout
+
+\begin_layout Plain Layout
+
++ y.mesh w=0.2 h.e=0.01  r=1.8
+\end_layout
+
+\begin_layout Plain Layout
+
++ y.mesh w=0.8 h.s=0.01  h.m=0.1  r=1.8
+\end_layout
+
+\begin_layout Plain Layout
+
++
+\end_layout
+
+\begin_layout Plain Layout
+
++ domain num=1 mat=1
+\end_layout
+
+\begin_layout Plain Layout
+
++ material num=1 silicon
+\end_layout
+
+\begin_layout Plain Layout
+
++
+\end_layout
+
+\begin_layout Plain Layout
+
++ elec num=1 x.l=0.0 x.h=0.0 y.l=0.0 y.h=1.0
+\end_layout
+
+\begin_layout Plain Layout
+
++ elec num=2 x.l=0.5 x.h=1.5 y.l=0.0 y.h=0.0
+\end_layout
+
+\begin_layout Plain Layout
+
++ elec num=3 x.l=2.0 x.h=2.0 y.l=0.0 y.h=1.0
+\end_layout
+
+\begin_layout Plain Layout
+
++
+\end_layout
+
+\begin_layout Plain Layout
+
++ doping unif n.type conc=3.0e15
+\end_layout
+
+\begin_layout Plain Layout
+
++ doping unif p.type conc=2.0e17 x.l=0.2 x.h=1.8 y.h=0.2
+\end_layout
+
+\begin_layout Plain Layout
+
++
+\end_layout
+
+\begin_layout Plain Layout
+
++ models bgn srh auger conctau concmob fieldmob ^aval
+\end_layout
+
+\begin_layout Plain Layout
+
+.option bypass=1 temp=27
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+dc vgg 0.0 -2.0001 -0.1
+\end_layout
+
+\begin_layout Plain Layout
+
+print i(vss)
+\end_layout
+
+\begin_layout Plain Layout
+
+load ./j1root/DC.12.qj1
+\end_layout
+
+\begin_layout Plain Layout
+
+shell 'sleep 1'
+\end_layout
+
+\begin_layout Plain Layout
+
+gnuplot gplot1 xycontour phin
+\end_layout
+
+\begin_layout Plain Layout
+
+shell 'sleep 1'
+\end_layout
+
+\begin_layout Plain Layout
+
+gnuplot gplot2 xycontour sqrt((ex * ex) + (ey * ey))
+\end_layout
+
+\begin_layout Plain Layout
+
+shell 'sleep 1'
+\end_layout
+
+\begin_layout Plain Layout
+
+set gnuplot_terminal=png/quit
+\end_layout
+
+\begin_layout Plain Layout
+
+gnuplot gplot3 xycontour phin
+\end_layout
+
+\begin_layout Plain Layout
+
+shell 'sleep 1'
+\end_layout
+
+\begin_layout Plain Layout
+
+gnuplot gplot4 xycontour sqrt((ex * ex) + (ey * ey))
+\end_layout
+
+\begin_layout Plain Layout
+
+shell 'sleep 1'
+\end_layout
+
+\begin_layout Plain Layout
+
+quit
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The two contour graphs thus simulated are shown here:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/gplot3.png
+	width 80line%
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Potential
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename Images/gplot4.png
+	width 80line%
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Electrical field
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
@@ -153321,6 +153937,12 @@ domain
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:NUMD"
+
+\end_inset
+
 NUMD
 \end_layout
 
@@ -154159,6 +154781,12 @@ Convergence problems may be experienced when simulating MOS capacitors due
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:NBJT"
+
+\end_inset
+
 NBJT
 \end_layout
 
@@ -154959,6 +155587,12 @@ MESFETs cannot be simulated properly yet because Schottky contacts have
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:NUMOS"
+
+\end_inset
+
 NUMOS
 \end_layout
 
@@ -155744,6 +156378,22 @@ SEE ALSO
 
 \begin_layout Standard
 options, output 
+\end_layout
+
+\begin_layout Section
+2D contour plots
+\end_layout
+
+\begin_layout Standard
+2D contour plots of CIDER simulation results are available via Gnuplot (see
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Using-gnuplot-to"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Section
