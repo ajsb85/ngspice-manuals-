@@ -43854,8 +43854,8 @@ literal "true"
 \begin_inset Formula 
 \begin{equation}
 I_{d}=\begin{cases}
-\frac{B(V_{gs}-V_{T})^{2}}{1+b(V_{gs}-V_{T})}\left|1-\left|1-A\frac{V_{ds}}{3}\right|^{3}\right|(1+LV_{ds}) & \mathrm{for\;}0<V_{ds}<\frac{3}{A}\\
-\frac{B(V_{gs}-V_{T})^{2}}{1+b(V_{gs}-V_{T})}(1+LV_{ds}) & \mathrm{for\;}V>\frac{3}{A}
+\frac{\beta(V_{gs}-V_{TO})^{2}}{1+B(V_{gs}-V_{TO})}\left[1-\left(1-\alpha\frac{V_{ds}}{3}\right)^{3}\right](1+\lambda V_{ds}) & \mathrm{for\;}0<V_{ds}<\frac{3}{\alpha}\\
+\frac{\beta(V_{gs}-V_{TO})^{2}}{1+B(V_{gs}-V_{TO})}(1+\lambda V_{ds}) & \mathrm{for\;}V_{ds}\geq\frac{3}{\alpha}
 \end{cases}
 \end{equation}
 
