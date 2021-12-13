@@ -84451,8 +84451,12 @@ name "subsec:.PROBE:-Name-vector(s)"
 \end_layout
 
 \begin_layout Standard
-Command .probe enables current measurement at user specified device nodes,
- as well as (differential) voltage measurements between device nodes.
+Command 
+\family typewriter
+.probe
+\family default
+ enables current measurement at user specified device nodes, as well as
+ (differential) voltage measurements between device nodes.
 \end_layout
 
 \begin_layout Subsubsection
@@ -84480,8 +84484,12 @@ Besides standard devices you may also measure currents at X instance lines
 \end_layout
 
 \begin_layout Standard
-Be careful when .probe all is given, because the many output vectors generated
- automatically may require a large amount of memory.
+Be careful when 
+\family typewriter
+.probe all
+\family default
+ is given, because the many output vectors generated automatically may require
+ a large amount of memory.
 \end_layout
 
 \begin_layout Standard
