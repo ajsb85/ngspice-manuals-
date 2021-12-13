@@ -62555,6 +62555,12 @@ a12 7 12 slope_gen
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Integrator"
+
+\end_inset
+
 Integrator
 \end_layout
 
@@ -81945,6 +81951,12 @@ returns the average value of v(1) inside the time interval between 2 ms
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Integ"
+
+\end_inset
+
 Integ
 \end_layout
 
@@ -92331,7 +92343,7 @@ The result is a vector of length number, all elements having a value 1.
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="14" columns="2">
+<lyxtabular version="3" rows="15" columns="2">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -92403,6 +92415,45 @@ tion.
 \begin_inset Text
 
 \begin_layout Plain Layout
+integ(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Integrates over the given vector (versus the real component of the scale
+ vector), using the trapeziodal method.
+ The result is another vector, showing the integral up to the current scale
+ value.
+ See also 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Integ"
+
+\end_inset
+
+ for measuring the integral sum for a section of a vector, and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Integrator"
+
+\end_inset
+
+ for integration on the fly during a transient simulation.
+ 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 deriv(vector)
 \end_layout
 
@@ -92413,8 +92464,14 @@ deriv(vector)
 
 \begin_layout Plain Layout
 Calculates the derivative of the given vector.
- This uses numeric differentiation by interpolating a polynomial and may
- not produce satisfactory results (particularly with iterated differentiation).
+ This uses numeric differentiation by interpolating a polynomial.
+ The degree of the polynomal may be set by the variable 
+\family sans
+dpolydegree
+\family default
+ (default is 2).
+ The procedure may not produce satisfactory results (particularly with iterated
+ differentiation).
  The implementation only calculates the derivative with respect to the real
  component of that vector's scale.
 \end_layout
