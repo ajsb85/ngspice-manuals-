@@ -1523,6 +1523,10 @@ Need review
 
 \end_layout
 
+\begin_layout Subsection
+Introduction
+\end_layout
+
 \begin_layout Standard
 Temperature, in ngspice, is a property associated to the entire circuit,
  rather than an analysis option.
@@ -1928,6 +1932,176 @@ where
 \end_inset
 
  are the first and second order temperature coefficients.
+\end_layout
+
+\begin_layout Subsection
+Controlling the temperature
+\end_layout
+
+\begin_layout Standard
+The default temperature is set to 27 °C.
+\end_layout
+
+\begin_layout LyX-Code
+.temp 40
+\end_layout
+
+\begin_layout Standard
+will set the overall temperature to 40 °C (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.temp"
+
+\end_inset
+
+).
+ The command
+\end_layout
+
+\begin_layout LyX-Code
+.options temp=60
+\end_layout
+
+\begin_layout Standard
+will set the overall temperature to 60 °C (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:General-Options"
+
+\end_inset
+
+).
+ Both commands are equivalent, however 
+\family typewriter
+.temp
+\family default
+ will override 
+\family typewriter
+.options temp
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+The temperature of an individual device may be determined by the instance
+ parameters 
+\family typewriter
+temp
+\family default
+ or 
+\family typewriter
+dtemp
+\family default
+.
+\end_layout
+
+\begin_layout LyX-Code
+M1 d g s b MOSN temp=35
+\end_layout
+
+\begin_layout Standard
+will set the temperature of the specific MOS device to 35 °C.
+\end_layout
+
+\begin_layout LyX-Code
+M2 d g s b MOSN dtemp=20
+\end_layout
+
+\begin_layout Standard
+will set the temperature of device 
+\family typewriter
+M2
+\family default
+ at a delta of 20° above the overall temperature.
+\end_layout
+
+\begin_layout Standard
+The temperatures thus set are static throughout the simulation.
+ It is possible, however, to sweep the temperature by a command like
+\end_layout
+
+\begin_layout LyX-Code
+.dc temp 25 49 2
+\end_layout
+
+\begin_layout Standard
+starting at 25 °C, stopping at 49 °C with a step of 2° (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.DC:-DC-Transfer"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+The current overall temperature may be assessed by the variable 
+\family typewriter
+TEMPER
+\family default
+, which can be used as part of an equation in B sources (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Special-B-Source-Variables"
+
+\end_inset
+
+) or behavioral E, G, R, L, C sources (e.g.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:E-source-(non-linear"
+
+\end_inset
+
+).
+ A typical example may look like
+\end_layout
+
+\begin_layout LyX-Code
+Bt1 1 2 V='5 + TEMPER*TEMPER'
+\end_layout
+
+\begin_layout Standard
+The nominal temperature, a reference temperature where device model parameters
+ have been measured, is called
+\family typewriter
+ tnom
+\family default
+.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+.options tnom=25
+\end_layout
+
+\begin_layout Standard
+will set the nominal temperature for all devices to 25 °C (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:General-Options"
+
+\end_inset
+
+).
+ 
+\family typewriter
+Tnom
+\family default
+ sometimes may be set as a model parameter in a 
+\family typewriter
+.model
+\family default
+ line (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Instance-and-model"
+
+\end_inset
+
+), depending on the specific class of devices and its model parameter set.
 \end_layout
 
 \begin_layout Section
@@ -11093,6 +11267,12 @@ because the former may suffer from small width (or edge) effects, whereas
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Instance-and-model"
+
+\end_inset
+
 Instance and model parameters
 \end_layout
 
