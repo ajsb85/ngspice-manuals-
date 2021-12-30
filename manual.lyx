@@ -164146,14 +164146,14 @@ name "subsec:Install-from-a"
 \end_inset
 
 Install from a tarball, e.g.
- from ngspice-33.tar.gz
+ from ngspice-36.tar.gz
 \end_layout
 
 \begin_layout Standard
-This covers installation from a tarball (for example ngspice-33.tar.gz, to
+This covers installation from a tarball (for example ngspice-36.tar.gz, to
  be found at 
 \family sans
-http://sourceforge.net/projects/ngspice/files/ng-spice-rework/33/
+http://sourceforge.net/projects/ngspice/files/ng-spice-rework/36/
 \family default
 ).
  After downloading the tar ball to a local directory unpack it using:
@@ -164162,7 +164162,7 @@ http://sourceforge.net/projects/ngspice/files/ng-spice-rework/33/
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-33.tar.gz 
+$ tar -zxvf ngspice-36.tar.gz 
 \end_layout
 
 \begin_layout Standard
@@ -164303,7 +164303,7 @@ ngspice as a shared library
 \end_layout
 
 \begin_layout Standard
-From the tarball (for example ngspice-33.tar.gz, see above), with the GNU
+From the tarball (for example ngspice-36.tar.gz, see above), with the GNU
  build process and the following options selected:
 \end_layout
 
@@ -164481,6 +164481,21 @@ The install path for the ngspice executable is determined by the
 \begin_layout Standard
 The current directory for the ngspice shared library is determined by the
  calling program.
+\end_layout
+
+\begin_layout Subsection
+Installation on Red Hat or Oracle Linux (and similar, e.g.
+ Centos)
+\end_layout
+
+\begin_layout Standard
+These OSs, widely distributed among commercial users, require some special
+ considerations.
+ There is an extra document, 
+\series bold
+NGSPICE on Red Hat Like Distributions.pdf
+\series default
+, provided by Justin Fisher, available with the ngspice distribution.
 \end_layout
 
 \begin_layout Subsection
