@@ -133,6 +133,7 @@ Holger Vogt, Marcel Hendrix, Paolo Nenzi, Dietmar Warning
 \begin_inset Newline newline
 \end_inset
 
+
 \end_layout
 
 \begin_layout Standard
@@ -110472,6 +110473,15 @@ name "sec:Control-Structures"
 Control Structures
 \end_layout
 
+\begin_layout Standard
+The following loops and examples are valid if put into a 
+\family typewriter
+.control ...
+ .endc
+\family default
+ section.
+\end_layout
+
 \begin_layout Subsection
 While - End
 \end_layout
@@ -110539,6 +110549,91 @@ While condition, an arbitrary algebraic expression, is true, execute the
  statements.
 \end_layout
 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+let loopindex = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+while loopindex < 5
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo index is $&loopindex
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loopindex = loopindex + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Comment: 
+\family typewriter
+let
+\family default
+ creates a vector.
+ Convert vector 
+\family typewriter
+loopindex
+\family default
+ to number (as required by 
+\family typewriter
+echo
+\family default
+) by 
+\family typewriter
+$&loopindex
+\family default
+.
+ The condition statement compares vectors.
+\end_layout
+
 \begin_layout Subsection
 Repeat - End
 \end_layout
@@ -110603,6 +110698,82 @@ end
 
 \begin_layout Standard
 Execute the statements number times, or forever if no argument is given.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+set loops = 7
+\end_layout
+
+\begin_layout Plain Layout
+
+repeat $loops
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo How many loops? $loops
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+Comment: 
+\family typewriter
+set
+\family default
+ creates a variable.
+
+\family typewriter
+ repeat
+\family default
+ requires a number as parameter, either a plain number or converted from
+ vector by
+\family typewriter
+ $&loopvec
+\family default
+ or converted from variable by 
+\family typewriter
+$loops
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -110675,6 +110846,69 @@ while
 , except that the condition is tested after the statements are executed.
 \end_layout
 
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+let loopindex = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+dowhile loopindex <> 5
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo index is $&loopindex
+\end_layout
+
+\begin_layout Plain Layout
+
+  let loopindex = loopindex + 1
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsection
 Foreach - End
 \end_layout
@@ -110745,7 +110979,7 @@ The statements are executed once for each of the values, each time with
 var
 \family default
 \series default
- set to the current one.
+ set to the current value.
  (
 \family typewriter
 \series bold
@@ -110759,6 +110993,92 @@ $var
 \family default
 \series default
  notation - see below).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+foreach val -40 -20 0 20 40
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo var is $val
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+echo
+\end_layout
+
+\begin_layout Plain Layout
+
+set myvariable = ( -4 -2 0 2 4 )
+\end_layout
+
+\begin_layout Plain Layout
+
+foreach var $myvariable
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo var is $var
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Comment: The values themselves may be set by a variable like
+\family typewriter
+ myvariable
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -110846,6 +111166,113 @@ If the condition is non-zero then the first set of statements are executed,
 else
 \family default
  and the second set of statements may be omitted.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+foreach val -40 -20 0 20 40
+\end_layout
+
+\begin_layout Plain Layout
+
+  if $val < 0
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo variable $val is less than 0
+\end_layout
+
+\begin_layout Plain Layout
+
+  else
+\end_layout
+
+\begin_layout Plain Layout
+
+    echo variable $val is greater than or equal to 0
+\end_layout
+
+\begin_layout Plain Layout
+
+  end
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+echo
+\end_layout
+
+\begin_layout Plain Layout
+
+let vec = 1
+\end_layout
+
+\begin_layout Plain Layout
+
+if vec = 1 ; if $&vec = 1   is possible as well
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo vec is $&vec
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Comment: The condition may be evaluated by numbers or vectors.
+ Variables have to be parsed to numbers like 
+\family typewriter
+$val
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
