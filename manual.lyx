@@ -75921,7 +75921,7 @@ eprvcd
  (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:Edisplay*-1"
+reference "subsec:Eprvcd*-1"
 
 \end_inset
 
@@ -98254,7 +98254,7 @@ reference "subsec:Running-example-C3"
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "subsec:Edisplay*-1"
+name "subsec:Eprvcd*-1"
 
 \end_inset
 
@@ -98349,6 +98349,156 @@ reference "subsec:Running-example-C3"
 
  for an example.
  
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Esave:-Save-as"
+
+\end_inset
+
+Esave: Save a set of event node outputs
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+esave all | none | node ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Save a set of event node outputs, discarding the rest (if keyword 
+\family sans
+all
+\family default
+ is not given).
+ May be used to dramatically reduce memory (RAM) requirements when only
+ a few useful nodes' events are saved.
+\end_layout
+
+\begin_layout Standard
+For backward compatibility, if there are no esave commands given, all outputs
+ are saved.
+ If you want to 
+\family typewriter
+eprint
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Eprint*:-Print-an"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) or 
+\family typewriter
+eprvcd
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Eprvcd*-1"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) a node, you have to save it explicitly, except for 
+\family sans
+all
+\family default
+ given or no save command at all.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Don't save anything:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+esave none
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Useful if you do not need to examine the event data separately from the
+ normal plot.
 \end_layout
 
 \begin_layout Subsection
