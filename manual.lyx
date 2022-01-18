@@ -77264,7 +77264,7 @@ METHOD=name sets the numerical integration method used by SPICE.
 
 \begin_layout Description
 NOOPALTER=TRUE|FALSE if set to false, alternations between analog and event
-calls to XSPICE models are enabled during initial DC operating analysis.
+ calls to XSPICE models are enabled during initial DC operating analysis.
 \end_layout
 
 \begin_layout Description
@@ -84953,9 +84953,30 @@ status open
 
 \begin_layout Plain Layout
 
-.probe vd(device:1) v(node2)
+.probe vd(device:node1:node2)
 \end_layout
 
+\begin_layout Plain Layout
+
+.probe vd(device1:node1, device2:node2)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+device, device1, and device2 are device names (first token in an instance
+ line).
+ node1, node2 are either numbers (according to the node sequence in the
+ instance line, e.g.
+ 1, 2, 3, ...), or are node names of known devices (d, g, s, b for MOS of JFET,
+ c, b, e for bipolar.
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset VSpace defskip
 \end_inset
 
 
@@ -85034,6 +85055,20 @@ status open
 \begin_layout Plain Layout
 
 .probe vd(m4:1, m5:3)
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* m4, m5 are MOS devices, so the following is equivalent:
+\end_layout
+
+\begin_layout Plain Layout
+
+.probe vd(m4:d, m5:s)
 \end_layout
 
 \end_inset
@@ -139320,7 +139355,7 @@ OUTPUT(y) resolves to the value of the scalar output `y' that was defined
  All analogue simulator ports should be set in ANALOG calls, otherwise the
  value reverts to zero.
  Setting analogue ports in an EVENT call does nothing.
-To handle the case where a new output for the
+ To handle the case where a new output for the
 \begin_inset Quotes eld
 \end_inset
 
