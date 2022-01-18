@@ -77263,8 +77263,8 @@ METHOD=name sets the numerical integration method used by SPICE.
 \end_layout
 
 \begin_layout Description
-NOOPALTER=TRUE|FALSE if set to false, alternations between analog/event
- are enabled.
+NOOPALTER=TRUE|FALSE if set to false, alternations between analog and event
+calls to XSPICE models are enabled during initial DC operating analysis.
 \end_layout
 
 \begin_layout Description
@@ -102676,6 +102676,9 @@ option
 \family default
 \series default
  command without any argument lists the current options set in the simulator.
+ It shows the current options, while new values are set to be used in the
+ next analysis run.
+ That means that changed options will not be visible immediately.
  Multiple options may be set in a single line.
 \end_layout
 
@@ -105378,6 +105381,11 @@ reference "sec:Variables"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Standard
+If a variable has the same name as a simulator option, setting it will also
+ attempt to set the option.
 \end_layout
 
 \begin_layout Standard
@@ -137321,7 +137329,7 @@ Description
 
 \begin_layout Standard
 The description string is used to describe the purpose and function of the
- code model.
+ port.
  It is introduced by the 
 \family typewriter
 Description:
@@ -137514,7 +137522,7 @@ digital
 \begin_inset Text
 
 \begin_layout Plain Layout
-in or out
+any
 \end_layout
 
 \end_inset
@@ -137775,7 +137783,7 @@ user-defined type
 \begin_inset Text
 
 \begin_layout Plain Layout
-in or out
+any
 \end_layout
 
 \end_inset
@@ -139027,6 +139035,8 @@ CALL_TYPE is a macro that returns one of two possible symbolic constants.
  it is being called by the analog simulator or the event-driven simulator.
  This will, in general, only be of value to a hybrid model such as the adc
  bridge or the dac bridge.
+ Some expected behaviours of the code model, such as setting output values,
+ depend on the CALL TYPE.
 \end_layout
 
 \begin_layout Description
@@ -139040,9 +139050,9 @@ ANALYSIS is an enumerated integer that takes values of DC, AC, or TRANSIENT.
 \end_layout
 
 \begin_layout Description
-FIRST 
+FIRST
 \series bold
-TIMEPOINT
+_TIMEPOINT
 \series default
  is an integer that takes the value 1 or 0 depending on whether this is
  the first call for this instance at the current analysis step (i.e., time-point)
@@ -139057,6 +139067,11 @@ TIME is a double representing the current analysis time in a transient analysis.
  T(1) is the last accepted time-point.
  (T(0) - T(1)) is the time-step (i.e., the delta-time value) associated with
  the current time.
+ The T(x) macro is valid only during ANALOG calls (CALL TYPE == ANALOG).
+ The difference between the TIME values in two successive calls to a code
+ model function may be zero, or even negative if the analog simulator reduces
+ the time-step while seeking convergence.
+ TIME will never be less than any current or previous valid T(1).
 \end_layout
 
 \begin_layout Description
@@ -139167,8 +139182,8 @@ name "TOTAL_LOAD(a)"
 
 \end_inset
 
-TOTAL_LOAD(a) returns a double value that represents the total capacitive
- load seen on a specified node to which a digital code model is connected.
+ returns a double value that represents the total capacitive load seen on
+ a specified node to which a digital code model is connected.
  This information may be used after the INIT pass by the code model to modify
  the delays it posts with its output states and strengths.
  Note that this macro can also be used by non-digital event-driven code
@@ -139299,14 +139314,36 @@ OUTPUT(y) resolves to the value of the scalar output `y' that was defined
  in the Interface Specification File tables.
  The type of `y' is the type given in the ifspec.ifs file.
  The same accessor macro can be used regardless of type.
- If `y' is a vector, then OUTPUT(y) would resolve to a pointer.
+ If `y' is a vector, then OUTPUT(y) would resolve to a pointer to an array.
+ Event simulator port values (digital, integer, real or user-defined) must
+ only be set in EVENT calls.
+ All analogue simulator ports should be set in ANALOG calls, otherwise the
+ value reverts to zero.
+ Setting analogue ports in an EVENT call does nothing.
+To handle the case where a new output for the
+\begin_inset Quotes eld
+\end_inset
+
+other
+\begin_inset Quotes erd
+\end_inset
+
+ simulator is produced, schedule a re-entry from that simulator using
+\family typewriter
+cm_event_queue()
+\family default
+ or
+\family typewriter
+cm_analog_set_temp_breakpoint()
+\family default
+, as appropriate.
 \end_layout
 
 \begin_layout Description
 OUTPUT_CHANGED(a) may be assigned one of two values for any particular output
- from a digital code model.
+ to an event simulator port.
  If assigned the value TRUE (the default), then an output state, strength
- and delay must be posted by the model during the call.
+ (if digital) and delay must be posted by the model during the call.
  If, on the other hand, no change has occurred during that pass, the OUTPUT_CHAN
 GED(a) value for an output can be set to FALSE.
  In this case, no state, strength or delay values need subsequently be posted
@@ -139318,7 +139355,7 @@ GED(a) value for an output can be set to FALSE.
 
 \begin_layout Description
 OUTPUT_DELAY(y) may be assigned a double value representing a delay associated
- with a particular digital or User-Defined Node output port.
+ with a particular event simulator port.
  Note that this macro must be set for each digital or User-Defined Node
  output from a model during each pass, unless the OUTPUT_CHANGED(a) macro
  is invoked (see above).
@@ -139414,6 +139451,10 @@ Partial derivatives are required by the simulator to allow it to solve the
  auto partial() code model support function instead of using this macro.
 \end_layout
 
+\begin_layout Standard
+PARTIAL(a, a) is valid for an inout port and may greatly improve convergence.
+\end_layout
+
 \begin_layout Subsubsection
 AC Gains
 \end_layout
@@ -139477,6 +139518,8 @@ STATIC_VAR(x)
 STATIC_VAR(x) resolves to an lvalue or a pointer that is assigned the value
  of some scalar code model result or state defined in the Interface Spec
  File tables, or a pointer to a value or a vector of values.
+ Unlike C language static and global variables, these values are local to
+ a specific instance of the code model.
  The type of `x' is the type given in the Interface Specification File.
  The same accessor macro can be used regardless of type since it simply
  resolves to an lvalue.
@@ -139850,7 +139893,7 @@ INPUT
 \begin_inset Text
 
 \begin_layout Plain Layout
-double or void*
+double, int or void*
 \end_layout
 
 \end_inset
@@ -139936,7 +139979,7 @@ State of a digital input: ZERO, ONE, or UNKNOWN.
 \begin_inset Text
 
 \begin_layout Plain Layout
-INPUT_STRENGHT
+INPUT_STRENGTH
 \end_layout
 
 \end_inset
@@ -140115,7 +140158,7 @@ OUTPUT
 \begin_inset Text
 
 \begin_layout Plain Layout
-double or void*
+double, int or void*
 \end_layout
 
 \end_inset
@@ -140774,6 +140817,7 @@ Current and previous analysis times (T(0) = TIME = current analysis time,
 \noun default
 \color inherit
 .
+ Valid only in analog calls.
 \end_layout
 
 \end_inset
@@ -141075,6 +141119,10 @@ Message Handling Functions:
 
 \begin_layout LyX-Code
     void cm_message_send
+\end_layout
+
+\begin_layout LyX-Code
+    int cm_message_printf
 \end_layout
 
 \begin_layout LyX-Code
@@ -141446,11 +141494,7 @@ void cm_event_alloc(tag, size)
 \end_layout
 
 \begin_layout LyX-Code
-void *cm_analog_get_ptr(tag, timepoint)
-\end_layout
-
-\begin_layout LyX-Code
- 
+void *cm_analog_get_ptr(tag, timepoint
 \end_layout
 
 \begin_layout LyX-Code
@@ -141532,11 +141576,11 @@ cm_event_alloc()
 \begin_layout Standard
 
 \family typewriter
-*cm_analog_get_ptr()
+cm_analog_get_ptr()
 \family default
  and 
 \family typewriter
-*cm_event_get_ptr()
+cm_event_get_ptr()
 \family default
  retrieve the pointer location of the rotational storage space previously
  allocated by 
@@ -141581,11 +141625,27 @@ Note that once a model is exited, storage to the current time-point state
 
 \series default
  When rotation is done, a copy of the old `timepoint = 0' storage value
- is placed in the new `timepoint = 0' storage location.
+ is placed in the new `timepoint = 1' storage location.
  Thus, if a value does not change for a particular iteration, specific writing
  to `timepoint = 0' storage is not required.
  These features allow a model coder to constantly know which piece of state
  information is being dealt with within the model function at each time-point.
+\end_layout
+
+\begin_layout Standard
+Rotation and copying for
+\family typewriter
+cm_analog_get_ptr()
+\family default
+ occurs when the circuit state converges and the simulator accepts the new
+ timepoint.
+ Rotation and copying are done for
+\family typewriter
+cm_event_get_ptr()
+\family default
+ before each EVENT call.
+ When simulation time moves backward, newer EVENT data is discarded and
+ the next copy is made from the oldest data with time-stamp less than TIME.
 \end_layout
 
 \begin_layout Subsubsection
@@ -141805,6 +141865,14 @@ char *msg; /* The message to output.
  */
 \end_layout
 
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+int cm_message_printf(char *fmt, ...);
+\end_layout
+
 \begin_layout Standard
 
 \family typewriter
@@ -141865,6 +141933,23 @@ cm_message_send()
 \series default
  sends messages to either the standard output screen or to the simulator
  interface, depending on which is in use.
+ The instance name and a new line are added to the message.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+cm_message_printf()
+\family default
+\series default
+ formats a message like
+\family typewriter
+ sprintf()
+\family default
+ and passes it to
+\family typewriter
+cm_message_send().
 \end_layout
 
 \begin_layout Subsubsection
