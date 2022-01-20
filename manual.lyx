@@ -87545,7 +87545,16 @@ spinit
  .spiceinit
 \family default
  is: current directory, HOME (Linux) and then USERPROFILE (Windows).
- USERPROFILE is typically 
+ HOME (Linux, Cygwin, macOS) may point to 
+\family sans
+/home/<User name>
+\family default
+, or
+\family sans
+ /root
+\family default
+ if you are acting as admin.
+ USERPROFILE (MS Windows) is typically 
 \family sans
 C:
 \backslash
@@ -87554,7 +87563,24 @@ Users
 <User name>
 \family default
 .
- This file will be read in and executed after 
+ To find out what directory HOME or USERPROFILE are pointing to, enter the
+ commands 
+\family typewriter
+set
+\family default
+ or 
+\family typewriter
+export
+\family default
+ into a console window and search for the token.
+\end_layout
+
+\begin_layout Standard
+
+\family sans
+.spiceinit
+\family default
+ will be read in and executed after 
 \family sans
 spinit
 \family default
@@ -87669,6 +87695,20 @@ set ngbehavior = psa
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Some editors on MS Windows refuse to save files with leading dot in their
+ names.
+ An alternative name to 
+\family sans
+.spiceinit
+\family default
+ is therefore 
+\family sans
+spice.rc
+\family default
+.
 \end_layout
 
 \begin_layout Section
