@@ -68837,8 +68837,231 @@ Vector_Bounds:         -                -
 Null_Allowed:          yes              yes
 \end_layout
 
+\begin_layout Subsection
+Controlled PWM Oscillator
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:   d_pwm
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:    cm_d_pwm
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "duty cycle controlled digital oscillator"
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:          cntl_in                 out
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "control input"         "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:          in                      out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:       v                       d
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:      [v,vd,i,id]             [d]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                      no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                       -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no                      no
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     cntl_array              dc_array    
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "control array"         "duty cycle array"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                    real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.0                     0.5                
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                       [0 1]                    
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             yes                     yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      [2 -]                   [2 -]                
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no                      no       
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     frequency               init_phase
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "oscillator frequency"  "initial phase of output"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                    real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1e6                     0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1e-6 -]                [-180.0 +360.0]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              no                      no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -                       -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                     yes 
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     rise_delay              fall_delay
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "rise delay"            "fall delay"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                    real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1e-9                    1e-9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [0 -]                   [0 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              no                      no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -                       -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                     yes 
+\end_layout
+
 \begin_layout LyX-Code
 
+\end_layout
+
+\begin_layout Description
+Description: The digital pulse-width modulated oscillator is a hybrid model
+ that accepts as control input a voltage or current.
+ This input is compared to the voltage-to-duty cycle transfer characteristic
+ specified by the 
+\family typewriter
+cntl_array/dc_array
+\family default
+ coordinate pairs, and a duty cycle is obtained that represents a linear
+ interpolation or extrapolation based on those pairs.
+ A digital duty cycle-varying signal is then produced.
+ The duty cycle is limited between 0 and 1 (excluding the limits).
+\begin_inset Newline newline
+\end_inset
+
+The digital output waveform has rise and fall delays that can be specified
+ independently.
+ In addition, the oscillator frequency and the phase of the waveform are
+ variable and user selectable.
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage: 
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+a5 cin dout pwm_osc 
+\end_layout
+
+\begin_layout LyX-Code
+.model pwm_osc d_pwm(cntl_array = [-2 -1.99 1.99 2] 
+\end_layout
+
+\begin_layout LyX-Code
++                      dc_array = [0.01 0.01 0.99 0.99] 
+\end_layout
+
+\begin_layout LyX-Code
++                      frequency = 1.2Meg init_phase = 90.0 
+\end_layout
+
+\begin_layout LyX-Code
++                      rise_delay = 10e-9 fall_delay=8e-9)
+\end_layout
+
+\begin_layout Standard
+Currently there are some limits or bugs: a duty cycle < 1% or larger than
+ 99% may generate false output (e.g.
+ a 50% duty cycle signal).
+ Sometimes spurious missing pulses occur.
+ To obtain false results by extrapolation during evaluation of the cntl_array,
+ it is recommended to force a flat output if input signals are above or
+ below the outer limits of the cntl_array data (see the example shown above).
 \end_layout
 
 \begin_layout Section
