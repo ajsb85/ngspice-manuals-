@@ -552,6 +552,10 @@ Cecil Aswell,
 \end_layout
 
 \begin_layout Quotation
+Giles Atkinson,
+\end_layout
+
+\begin_layout Quotation
 Giles C.
  Billingsley,
 \end_layout
@@ -566,6 +570,10 @@ Steven Borley,
 
 \begin_layout Quotation
 Stuart Brorson,
+\end_layout
+
+\begin_layout Quotation
+Alessio Cacciatori,
 \end_layout
 
 \begin_layout Quotation
@@ -4668,6 +4676,21 @@ reference "subsec:.SAVE-Lines"
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:.SENS:-DC-or"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+.SP
+\family default
+ S parameter analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SP-S-Parameter"
 
 \end_inset
 
@@ -17939,24 +17962,27 @@ piece-wise linear,
 \end_layout
 
 \begin_layout Itemize
-single-frequency FM
+single-frequency FM,
 \end_layout
 
 \begin_layout Itemize
-AM
+AM,
 \end_layout
 
 \begin_layout Itemize
-transient noise
+transient noise,
 \end_layout
 
 \begin_layout Itemize
-random voltages or currents
+random voltages or currents,
 \end_layout
 
 \begin_layout Itemize
-and external data (only with ngspice shared library).
- 
+external data (only with ngspice shared library),
+\end_layout
+
+\begin_layout Itemize
+and RF port
 \end_layout
 
 \begin_layout Standard
@@ -21534,6 +21560,65 @@ r2 2 0 1k
 
 \begin_layout LyX-Code
 *
+\end_layout
+
+\begin_layout Subsection
+RF Port
+\end_layout
+
+\begin_layout Standard
+A voltage source VSRC may be defined as RF Port.
+ To do so, there are at least two more parameters required.
+ The first is portnum (integer) which defines the VSRC as a RF Port.
+ Portnum of all VSRCs defined as RF ports must start from 1 and count up
+ to the number of RF ports.
+ You cannot have duplicate portnums.
+ Then you have Z0 (real) which defines the internal impedance.
+ If not provided, its default value is 50Ohm.
+ When declaring a RF ports, the VSRC now become a VSRC with Z0 Ohm in series.
+ This extra resistor affects all simulations.
+\end_layout
+
+\begin_layout Standard
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+DC 0 AC 1 portnum n1 <z0 n2> <pwr n3> <freq n4>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Examples:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+V1 in 0 dc 0 ac 1 portnum 1 z0 100 pwr 0.001 freq 2.3e9
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If portnum is not provided, the voltage source VRSC behaves as normal.
 \end_layout
 
 \begin_layout Section
@@ -79861,6 +79946,98 @@ The sensitivity of OUTVAR to all non-zero device parameters is calculated
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
+name "subsec:.SP-S-Parameter"
+
+\end_inset
+
+.SP S Parameter Analysis
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.sp dec nd fstart fstop <donoise>
+\end_layout
+
+\begin_layout Plain Layout
+
+.sp oct no fstart fstop <donoise>
+\end_layout
+
+\begin_layout Plain Layout
+
+.sp lin np fstart fstop <donoise>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.sp dec 10 1 10K
+\end_layout
+
+\begin_layout Plain Layout
+
+.sp dec 10 1K 100MEG 1
+\end_layout
+
+\begin_layout Plain Layout
+
+.sp lin 100 1 100HZ
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
 name "subsec:.TF:-Transfer-Function"
 
 \end_inset
@@ -84889,7 +85066,7 @@ Besides standard devices you may also measure currents at X instance lines
 \begin_layout Standard
 Be careful when 
 \family typewriter
-.probe all
+.probe alli
 \family default
  is given, because the many output vectors generated automatically may require
  a large amount of memory.
@@ -84925,7 +85102,7 @@ status open
 
 \begin_layout Plain Layout
 
-.probe <all>
+.probe <alli>
 \end_layout
 
 \begin_layout Plain Layout
@@ -84959,7 +85136,7 @@ status open
 
 \begin_layout Plain Layout
 
-.probe <all>
+.probe <alli>
 \end_layout
 
 \begin_layout Plain Layout
