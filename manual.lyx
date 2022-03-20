@@ -58288,6 +58288,136 @@ NGSPICE_INPUT_DIR/<path/filename>
 (where the search is relative to the current directory (OS dependent))
 \end_layout
 
+\begin_layout Subsection
+Code model location and assessment
+\end_layout
+
+\begin_layout Standard
+To make use of the XSPICE extensions, you have to compile ngspice accordingly
+ (see Chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-Installation-under"
+
+\end_inset
+
+).
+ ngspice then is prepared to load and use the code models.
+ At the same time the code models are re-made.
+ They are, however, not linked into ngspice at compile time, but reside
+ in extra shared libraries or dlls, with names 
+\family sans
+analog.cm
+\family default
+, 
+\family sans
+digital.cm
+\family default
+,
+\family sans
+ spice2poly.cm
+\family default
+, 
+\family sans
+xtradev.cm
+\family default
+, 
+\family sans
+xtraevt.cm
+\family default
+, and 
+\family sans
+table.cm
+\family default
+.
+ At run time, with XSPICE enabled, they are loaded dynamically into ngspice
+ by the command 
+\family typewriter
+codemodel
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Codemodel:-Load-an"
+
+\end_inset
+
+).
+ The sequence to load the codemodels is: Upon start-up ngspice locates,
+ reads, and executes 
+\family sans
+spinit
+\family default
+, the standard initialization file (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Standard-configuration-file"
+
+\end_inset
+
+).
+ Within 
+\family sans
+spinit
+\family default
+, you will find the commands to load the codemodels, typically with a path
+ for the code models relative to the current working directory (the location
+ of ngspice, in case of shared ngspice the location of the caller).
+\end_layout
+
+\begin_layout Standard
+If you don't want to make use of 
+\family sans
+spinit
+\family default
+, you may run a script in ngspice, before loading any circuit, which contains
+ the 
+\family typewriter
+codemodel
+\family default
+ commands.
+ When using shared ngspice, one may issue the codemodel commands directly
+ after initialization, with absolute path or path relative to the current
+ working directory.
+\end_layout
+
+\begin_layout Standard
+In a standard ngspice installation in MS Windows, the codemodels are located
+ in ../lib/ngspice, e.g.
+ in 
+\family sans
+C:
+\backslash
+Spice64
+\backslash
+lib
+\backslash
+ngspice
+\family default
+ (see also 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:make-ngspice-with-1"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+In Linux, it depends on the OS invocation.
+ In openSUSE you may find the codemodels in
+\family sans
+ /usr/local/lib64/ngspice
+\family default
+, while ngspice resides in 
+\family sans
+/usr/local/bin
+\family default
+.
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
