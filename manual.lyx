@@ -86375,7 +86375,7 @@ reference "subsec:Circuit-elements-(device"
  For M only MOSFET models MOS1 to MOS9 are included so far.
  Devices in subcircuits are supported as well.
  The advantage of the data obtained by .savecurrents is that no extra nodes
- are required, because the data are retrieved from internal nodes alraedy
+ are required, because the data are retrieved from internal nodes already
  existing.
  
 \end_layout
@@ -113435,23 +113435,6 @@ set no_auto_gnd
 \begin_layout Description
 
 \family typewriter
-nobjthack
-\family default
- BJTs can have either 3 or 4 nodes, which makes it difficult for the subcircuit
- expansion routines to decide what to rename.
- If the fourth parameter has been declared as a model name, then it is assumed
- that there are 3 nodes, otherwise it is considered a node.
- To disable this, you can set the variable 
-\family typewriter
-nobjthack
-\family default
- and force BJTs to have 4 nodes (for the purposes of subcircuit expansion,
- at least).
-\end_layout
-
-\begin_layout Description
-
-\family typewriter
 nobreak
 \family default
  Don't have 
@@ -113482,7 +113465,16 @@ asciiplot
 \family typewriter
 nobjthack
 \family default
- Assume that BJTs have 4 nodes.
+ BJTs can have either 3 or 4 nodes, which makes it difficult for the subcircuit
+ expansion routines to decide what to rename.
+ If the fourth parameter has been declared as a model name, then it is assumed
+ that there are 3 nodes, otherwise it is considered a node.
+ To disable this, you can set the variable
+\family typewriter
+nobjthack
+\family default
+ and force BJTs to have 4 nodes (for the purposes of subcircuit expansion,
+ at least).
 \end_layout
 
 \begin_layout Description
