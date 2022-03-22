@@ -117894,6 +117894,23 @@ In the plot window there is the upper left button, which activated a drop
 \end_layout
 
 \begin_layout Standard
+A left-click in the plot window will print the coordinates of that point
+ in the text window, allowing data to be captured from the plot.
+ Click, drag and release will show both start and end points, as well as
+ the slope of the line joining them.
+ Click and drag with the right button outlines a rectangle; on release a
+ new window opens with a
+\begin_inset Quotes eld
+\end_inset
+
+zoomed
+\begin_inset Quotes erd
+\end_inset
+
+ plot of that rectangular area.
+\end_layout
+
+\begin_layout Standard
 Instead of plotting with black background, you may set the background to
  any other color, preferably to `white' using the command shown below.
 \end_layout
@@ -118138,6 +118155,15 @@ reference "sec:Integration-with-CAD"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Standard
+The X11 UI has buttons to save the plot in formats suitable for printing
+ or inclusion in a web page.
+ The mouse actions in the plot window are the same as the Windows UI.
+ In addition, when the pointer is in the plot, keyboard input is inserted
+ at the pointer position so that the plot can be annotated.
+ Annotations are included in saved files.
 \end_layout
 
 \begin_layout Section
