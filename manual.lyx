@@ -139688,6 +139688,10 @@ Circuit Data:
 \end_layout
 
 \begin_layout LyX-Code
+    CALLBACK
+\end_layout
+
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -139869,6 +139873,10 @@ RAD_FREQ
 TEMPERATURE
 \end_layout
 
+\begin_layout LyX-Code
+CALLBACK
+\end_layout
+
 \begin_layout Description
 ARGS is a macro that is passed in the argument list of every code model.
  It is there to provide a way of referencing each model to all of the remaining
@@ -139930,6 +139938,25 @@ RAD_FREQ is a double representing the current analysis frequency in an AC
 
 \begin_layout Description
 TEMPERATURE is a double representing the current analysis temperature.
+\end_layout
+
+\begin_layout Description
+CALLBACK is a variable of type Mif_Callback_t, a function pointer defined
+ in the header file miftypes.h.
+ A function may be supplied by assigning to CALLBACK in the INIT call to
+ the code model.
+ That function will then be called during reset or deletion of instances
+ of the code model.
+ It is expected to release any extra resources such as dynamic memory or
+ open files that have been allocated during simulation.
+ Most code models will not need this as storage for variables allocated
+ through the library and allocations to STATIC_VAR pointers are released
+ automatically.
+ When the function is called, the first argument is ARGS and the second
+ is a reason code, currently the only value is MIF_CB_DESTROY.
+ That should be checked in case new call reasons are introduced.
+ The set of macros that can be used in the function is restricted to those
+ for ports, parameters and static variables.
 \end_layout
 
 \begin_layout Subsubsection
@@ -140179,11 +140206,11 @@ other
 
  simulator is produced, schedule a re-entry from that simulator using
 \family typewriter
-cm_event_queue()
+ cm_event_queue()
 \family default
  or
 \family typewriter
-cm_analog_set_temp_breakpoint()
+ cm_analog_set_temp_breakpoint()
 \family default
 , as appropriate.
 \end_layout
@@ -140413,7 +140440,7 @@ OUTPUT(out[PORT_SIZE(out)-1])
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="31" columns="4">
+<lyxtabular version="3" rows="32" columns="4">
 <features islongtable="true" longtabularalignment="center">
 <column alignment="left" valignment="top">
 <column alignment="left" valignment="top">
@@ -140602,6 +140629,44 @@ Mif_Private_t
 
 \begin_layout Plain Layout
 Standard argument to all code model function.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+CALLBACK
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Mif_Callback_t
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+<none>
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Pointer to callback function
 \end_layout
 
 \end_inset
