@@ -21563,6 +21563,12 @@ r2 2 0 1k
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:RF-Port"
+
+\end_inset
+
 RF Port
 \end_layout
 
@@ -21618,7 +21624,20 @@ V1 in 0 dc 0 ac 1 portnum 1 z0 100 pwr 0.001 freq 2.3e9
 \end_layout
 
 \begin_layout Standard
-If portnum is not provided, the voltage source VRSC behaves as normal.
+At least two ports are required for the S-parameter simulation with the
+ command 
+\family typewriter
+.sp
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SP-S-Parameter"
+
+\end_inset
+
+).
+ If portnum is not provided, the voltage source VRSC behaves as normal.
 \end_layout
 
 \begin_layout Section
@@ -80084,7 +80103,7 @@ name "subsec:.SP-S-Parameter"
 
 \end_inset
 
-.SP S Parameter Analysis
+.SP S-Parameter Analysis
 \end_layout
 
 \begin_layout Standard
@@ -80167,6 +80186,97 @@ status open
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+To prepare the independent voltage source VSRC please see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:RF-Port"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+SP Simulation Syntax is identical to .AC (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.AC:-Small-Signal-AC"
+
+\end_inset
+
+) except that you have one more optional parameter donoise (0|1).
+ SP does always linear S-Matrix simulation and, as outputs, it gives
+\end_layout
+
+\begin_layout Description
+S Matrix (size nport x nport where nport is the count of RF ports) which
+ is the Scattering Parameters.
+ It may be used to export Touchstone files (to be implemented yet)...
+ 
+\end_layout
+
+\begin_layout Description
+Y Matrix (size nport x nport where nport is the count of RF ports) which
+ is the Admittance Matrix 
+\end_layout
+
+\begin_layout Description
+Z Matrix (size nport x nport where nport is the count of RF ports) which
+ is the Impedance Matrix
+\end_layout
+
+\begin_layout Standard
+All S|Y|Z output are S_i_j where i and j are integer identifiers of the
+ ports.
+ They refer to the 
+\family sans
+portnum
+\family default
+ identifier of corresponding RF port of the VSRC (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:RF-Port"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+If donoise = 0 SP simulation ends here.
+\end_layout
+
+\begin_layout Standard
+If donoise = 1, SP simulation performs also SP Noise.
+ In this case: you have one more output which is the Noise Current Correlation
+ Matrix: Cy_i_j Cy_i_j = <in(i), in*(j)=""> which is the correlation between
+ equivalent input noise current at port i and equivalent input noise current
+ at port j.
+ * stands for conjugate</in(i),>
+\end_layout
+
+\begin_layout Standard
+When donoise = 1 and you have a two port networks, 4 more outputs are provided:
+ 
+\end_layout
+
+\begin_layout Description
+Rn which is the input noise resistance (unnormalized) 
+\end_layout
+
+\begin_layout Description
+NF (dB): noise figure of the 2-ports network 
+\end_layout
+
+\begin_layout Description
+NFmin (dB): minimum noise figure 
+\end_layout
+
+\begin_layout Description
+SOpt: optimum input reflection coefficient for noise
 \end_layout
 
 \begin_layout Subsection
@@ -108493,6 +108603,118 @@ reference "sec:Variables"
 source infile
 \family default
 .
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Spec:-Create-a-1"
+
+\end_inset
+
+Sp: S-Parameter Analysis
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+sp dec nd fstart fstop <donoise>
+\end_layout
+
+\begin_layout Plain Layout
+
+sp oct no fstart fstop <donoise>
+\end_layout
+
+\begin_layout Plain Layout
+
+sp lin np fstart fstop <donoise>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+sp dec 10 1 10K
+\end_layout
+
+\begin_layout Plain Layout
+
+sp dec 10 1K 100MEG 1
+\end_layout
+
+\begin_layout Plain Layout
+
+sp lin 100 1 100HZ
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+For details please see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SP-S-Parameter"
+
+\end_inset
+
+.
+ the ports required are available as an option to the independent voltage
+ source VSRC (see
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:RF-Port"
+
+\end_inset
+
+ ).
 \end_layout
 
 \begin_layout Subsection
