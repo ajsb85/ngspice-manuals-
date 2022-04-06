@@ -85313,7 +85313,7 @@ Be careful when
 .probe alli
 \family default
  is given, because the many output vectors generated automatically may require
- a large amount of memory.
+ a large amount of memory to store all the current measurement vectors.
 \end_layout
 
 \begin_layout Standard
@@ -85336,7 +85336,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-General form for current measurements:
+General form for current measurements on all devices:
 \end_layout
 
 \begin_layout LyX-Code
@@ -85346,13 +85346,42 @@ status open
 
 \begin_layout Plain Layout
 
-.probe <alli>
+.probe alli
 \end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+General form for current measurements on a 2-terminal device:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
 
 \begin_layout Plain Layout
 
 .probe I(device)
 \end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+General form for current measurements on a multi-terminal device (one command
+ per terminal):
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
 
 \begin_layout Plain Layout
 
