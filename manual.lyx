@@ -80264,7 +80264,7 @@ When donoise = 1 and you have a two port networks, 4 more outputs are provided:
 \end_layout
 
 \begin_layout Description
-Rn which is the input noise resistance (unnormalized) 
+Rn input noise resistance (unnormalized) 
 \end_layout
 
 \begin_layout Description
@@ -166450,6 +166450,24 @@ yes
 \series default
  Switch off UNICODE support, use extended ASCII with Western character support
  instead.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--disable-sp
+\family default
+\series default
+ Switch off RF support: no integrated S-parameter simulation, no RF noise
+ simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SP-S-Parameter"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsubsection
