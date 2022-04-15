@@ -102414,7 +102414,7 @@ status open
 
 \begin_layout Plain Layout
 
-listing [logical] [physical] [deck] [expand] [runable] [param]
+listing [logical] [physical] [deck] [expand] [runnable] [param]
 \end_layout
 
 \end_inset
@@ -102453,7 +102453,7 @@ expand
  is present, the circuit is printed with all subcircuits expanded.
  Argument 
 \series bold
-runable
+runnable
 \series default
  will list the circuit netlist expanded, but without additional line numbers,
  ready to be sourced again and run in ngspice.
@@ -102506,7 +102506,7 @@ decade_counter.cir
 
 \begin_layout Plain Layout
 
-listing r > $inputdir/decade_counter_runable.cir
+listing r > $inputdir/decade_counter_runnable.cir
 \end_layout
 
 \end_inset
@@ -102545,8 +102545,8 @@ reference "cha:CIDER-User’s-Manual"
 \family typewriter
 listing r
 \family default
- will not create a runable netlist, because internally created data lines
- are missing.
+ will not create a runnable netlist, because some data lines which have
+ been created internally are missing.
 \end_layout
 
 \begin_layout Subsection
