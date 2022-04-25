@@ -85271,7 +85271,8 @@ name "subsec:.PROBE:-Name-vector(s)"
 
 \end_inset
 
-.PROBE: Save device node currents or differential voltages
+.PROBE: Save device node currents, device power dissipation, or differential
+ voltages between arbitrary nodes
 \end_layout
 
 \begin_layout Standard
@@ -85284,14 +85285,29 @@ Command
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Current-measurement"
+
+\end_inset
+
 Current measurement
 \end_layout
 
 \begin_layout Standard
 Current measurement at a device node is achieved by automatically placing
- a Zero volt voltage source between device node and the net attached to
- that node.
- The resilting output vectots are using the 
+ a Zero volt voltage source (VSRC, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Independent-Sources-for"
+
+\end_inset
+
+) between the selected (or all) device node and the net attached to that
+ node.
+ The positive pole of the VSRC is pointing out towards the net, the negative
+ pole towards the device.
+ The resulting output vectors are using the 
 \family sans
 xx#branch
 \family default
@@ -85355,7 +85371,7 @@ status open
 \end_layout
 
 \begin_layout Plain Layout
-General form for current measurements on a 2-terminal device:
+General form for current measurements on a 2- and multi-terminal device:
 \end_layout
 
 \begin_layout LyX-Code
@@ -85424,6 +85440,20 @@ status open
 \begin_layout Plain Layout
 
 .probe I(R1)
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* measure current at all nodes of a subcircuit invocation
+\end_layout
+
+\begin_layout Plain Layout
+
+.probe I(XU1)
 \end_layout
 
 \begin_layout Plain Layout
@@ -85506,52 +85536,52 @@ time                : time, real, 14579 long [default scale]
 
 \begin_layout Plain Layout
 
-u1:cont#branch      : current, real, 14579 long
+xu1:cont#branch      : current, real, 14579 long
 \end_layout
 
 \begin_layout Plain Layout
 
-u1:disc#branch      : current, real, 14579 long
+xu1:disc#branch      : current, real, 14579 long
 \end_layout
 
 \begin_layout Plain Layout
 
-u1:gnd#branch       : current, real, 14579 long
+xu1:gnd#branch       : current, real, 14579 long
 \end_layout
 
 \begin_layout Plain Layout
 
-u1:out#branch       : current, real, 14579 long
+xu1:out#branch       : current, real, 14579 long
 \end_layout
 
 \begin_layout Plain Layout
 
-u1:reset#branch     : current, real, 14579 long
+xu1:reset#branch     : current, real, 14579 long
 \end_layout
 
 \begin_layout Plain Layout
 
-u1:thres#branch     : current, real, 14579 long
+xu1:thres#branch     : current, real, 14579 long
 \end_layout
 
 \begin_layout Plain Layout
 
-u1:trig#branch      : current, real, 14579 long
+xu1:trig#branch      : current, real, 14579 long
 \end_layout
 
 \begin_layout Plain Layout
 
-u1:vcc#branch       : current, real, 14579 long
+xu1:vcc#branch       : current, real, 14579 long
 \end_layout
 
 \begin_layout Plain Layout
 
-u2:1#branch         : current, real, 14579 long
+xu2:1#branch         : current, real, 14579 long
 \end_layout
 
 \begin_layout Plain Layout
 
-u2:19#branch        : current, real, 14579 long
+xu2:19#branch        : current, real, 14579 long
 \end_layout
 
 \begin_layout Plain Layout
@@ -85574,8 +85604,11 @@ Compared to the approach using command
 \family typewriter
 .options savecurrents
 \family default
- the resulting vectors are available for every simulation type including
- AC simulation.
+ the resulting vectors from a
+\family typewriter
+ .probe
+\family default
+ command are available for every simulation type including AC simulation.
  A slight disadvantage may be that new nodes are added to the instance matrix,
  increasing simulation time (typically a little bit only).
 \end_layout
@@ -85793,6 +85826,164 @@ vd_m3:d_m5:s
 
 \end_layout
 
+\begin_layout Subsubsection
+Measurement of power dissipation in a device
+\end_layout
+
+\begin_layout Standard
+A power consumption measurement of a device with n nodes consists of two
+ steps: all n device node currents 
+\family typewriter
+i1, i2, ...
+ , in
+\family default
+ are measured (see
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Current-measurement"
+
+\end_inset
+
+).
+ Then all node voltages 
+\family typewriter
+v1 ...
+ vn
+\family default
+ are measured.
+ A common virtual star point 
+\family typewriter
+vref
+\family default
+ is calculated as the mean of all 
+\family typewriter
+n
+\family default
+ node voltages.
+ Power is the sum of the products of each node current times its node voltage
+ minus 
+\family typewriter
+vref
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+P = i1*(v1-vref) + i2*(v2-vref) +...+ in*(vn-vref)
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General form for power measurements:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.probe p(device)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* power dissipation of a subcircuit device
+\end_layout
+
+\begin_layout Plain Layout
+
+.probe p(XU1)
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+* power dissipation in a MOS transistor
+\end_layout
+
+\begin_layout Plain Layout
+
+.probe p(MQ1)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Resulting output vectors:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+xu1:power
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+mq1:power
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Standard
 All new items are added to the list of vectors named by 
 \family typewriter
@@ -85806,6 +85997,11 @@ reference "subsec:.SAVE-Lines"
 \end_inset
 
 ).
+ If .save is not given, only the newly generated 
+\family typewriter
+.PROBE
+\family default
+ vectors are saved.
 \end_layout
 
 \begin_layout Subsection
