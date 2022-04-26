@@ -7102,10 +7102,7 @@ status open
 <value>
 \family default
 \series default
- parts are supposed to be default values of the parameters.
- However, in the current version of ngspice, they are not used and each
- invocation of the subcircuit must supply the _exact_ number of actual parameter
-s.
+ parts are default values of the parameters.
 \end_layout
 
 \begin_layout Standard
@@ -7162,7 +7159,7 @@ status open
 
 \begin_layout Plain Layout
 
-X1 input output myfilter rval=1k cval=1n
+X1 input output myfilter rval=1k
 \end_layout
 
 \end_inset
@@ -7172,10 +7169,6 @@ X1 input output myfilter rval=1k cval=1n
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
 
 \end_layout
 
@@ -7214,18 +7207,6 @@ node node ...
 \family default
 \series default
  .
- The sequence of 
-\family typewriter
-\series bold
-<value>
-\family default
-\series default
- items on the 
-\family typewriter
-X
-\family default
- line must exactly match the number and the order of formal parameters of
- the subcircuit.
 \end_layout
 
 \begin_layout Standard
@@ -144742,7 +144723,7 @@ reference "cap:User-Defined-Node-Macros"
  lists are defined in the 
 \begin_inset CommandInset href
 LatexCommand href
-name "Interface Diesign Document for the XSPICE Simulator"
+name "Interface Design Document for the XSPICE Simulator"
 target "https://web.archive.org/web/20161030172156/http://users.ece.gatech.edu/~mrichard/Xspice/"
 literal "false"
 
