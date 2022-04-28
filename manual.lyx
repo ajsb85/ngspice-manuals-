@@ -117060,11 +117060,58 @@ Intro
 \end_layout
 
 \begin_layout Standard
+ngspice supports calculating, 
+\family typewriter
+printing
+\family default
+ and 
+\family typewriter
+plotting
+\family default
+ of the scattering parameters in two fashions.
+ 
+\end_layout
+
+\begin_layout Standard
+Intrinsic commands (
+\family typewriter
+.sp
+\family default
+, see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SP-S-Parameter"
+
+\end_inset
+
+ and 
+\family typewriter
+sp
+\family default
+, see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Spec:-Create-a-1"
+
+\end_inset
+
+) will generate S-parameters versus frequency from any suitable multi-port
+ circuit at varying frequencies.
+ Besides the s matrix (with S_1_1, S_2_1, S_1_2, and S_2_2 for a two-port
+ circuit), the Y and T matrix vector values are calculated and saved as
+ well.
+\end_layout
+
+\begin_layout Standard
 A command line script, available from the ngspice distribution at 
 \family sans
 examples/control_structs/s-param.cir
 \family default
-, together with the command 
+, creates S-parameters S11, S21, S12, and S22 of any two port circuit.
+\end_layout
+
+\begin_layout Standard
+The printed output using 
 \family typewriter
 wrs2p
 \family default
@@ -117076,20 +117123,7 @@ reference "subsec:Wrs2p:-Write-scattering"
 
 \end_inset
 
-) allows calculating, 
-\family typewriter
-printing
-\family default
- and 
-\family typewriter
-plotting
-\family default
- of the scattering parameters S11, S21, S12, and S22 of any two port circuit
- at varying frequencies.
-\end_layout
-
-\begin_layout Standard
-The printed output using wrs2p is a 
+) is a 
 \series bold
 Touchstone® version 1
 \series default
@@ -117488,7 +117522,37 @@ reference "eq:-1"
 \end_layout
 
 \begin_layout Subsection
-Usage
+Usage of .sp and sp
+\end_layout
+
+\begin_layout Standard
+Please have a look at the intrinsic commands (
+\family typewriter
+.sp
+\family default
+, see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SP-S-Parameter"
+
+\end_inset
+
+ and 
+\family typewriter
+sp
+\family default
+, see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Spec:-Create-a-1"
+
+\end_inset
+
+) for generating S-parameters versus frequency.
+\end_layout
+
+\begin_layout Subsection
+Usage of the script
 \end_layout
 
 \begin_layout Standard
