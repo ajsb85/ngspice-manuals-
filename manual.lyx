@@ -98524,7 +98524,7 @@ status open
 
 \begin_layout Plain Layout
 
-devhelp [[-csv] device_name [parameter]]
+devhelp [[-csv]|[-flags]|[-type] device_name [parameter]]
 \end_layout
 
 \end_inset
@@ -98610,6 +98610,22 @@ The
  option prints the fields separated by a comma, for direct import into a
  spreadsheet.
  This option is used to generate the simulator documentation.
+ 
+\end_layout
+
+\begin_layout Standard
+The 
+\family typewriter
+-flags
+\family default
+ option prints some internal information on parameters, as defined for example
+ by macro IOPU in bjt.c.
+ The 
+\family typewriter
+-type
+\family default
+ option prints some internal information on parameters, as defined for example
+ by macro IF_REAL in bjt.c.
 \end_layout
 
 \begin_layout Standard
