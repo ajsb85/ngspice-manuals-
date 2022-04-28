@@ -113475,6 +113475,19 @@ printf(3s)
 \begin_layout Description
 
 \family typewriter
+measoutfile
+\family default
+ Add command 
+\family typewriter
+set measoutfile=<path/filename>
+\family default
+ to .spiceinit or to a .control section in the netlist to save .measure results
+ from batch mode in a file.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 modelcard
 \family default
  The name of the model card (normally 
