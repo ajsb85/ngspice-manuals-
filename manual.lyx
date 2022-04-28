@@ -103868,6 +103868,11 @@ plot expr1 [vs scale_expr1] [expr2 [vs scale_expr2]] ...
 [samep] [linear] [kicad] [plainplot] [digitop]
 \end_layout
 
+\begin_layout Plain Layout
+
+[all] [allv] [alli] [ally] [alle]
+\end_layout
+
 \end_inset
 
 
@@ -104213,8 +104218,32 @@ plainplot
 \family typewriter
 digitop
 \family default
- will assemble all event nodes into a single graph, arranged on top of each
- other.
+ will assemble all digital (event) nodes into a single graph, arranged on
+ top of each other.
+\end_layout
+
+\begin_layout Standard
+Plot all analog nodes 
+\family typewriter
+[all]
+\family default
+, all voltage nodes only 
+\family typewriter
+[allv]
+\family default
+, all current nodes, 
+\family typewriter
+[alli]
+\family default
+, all nodes except for the scale
+\family typewriter
+ [ally]
+\family default
+, all event nodes 
+\family typewriter
+[alle]
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
