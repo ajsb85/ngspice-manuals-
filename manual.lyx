@@ -103865,7 +103865,7 @@ plot expr1 [vs scale_expr1] [expr2 [vs scale_expr2]] ...
 
 \begin_layout Plain Layout
 
-[samep] [linear] [kicad] [plainplot]
+[samep] [linear] [kicad] [plainplot] [digitop]
 \end_layout
 
 \end_inset
@@ -104206,6 +104206,15 @@ plainplot
 plainplot
 \family default
 .
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+digitop
+\family default
+ will assemble all event nodes into a single graph, arranged on top of each
+ other.
 \end_layout
 
 \begin_layout Subsection
