@@ -108010,6 +108010,24 @@ devices
 \end_layout
 
 \begin_layout Standard
+Because the output format is tabular, long strings, including device names,
+ may be truncated.
+ The command 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family typewriter
+set altshow
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ selects an alternative output format without truncations.
+\end_layout
+
+\begin_layout Standard
 If no parameters are specified, the values for a standard set of parameters
  are listed.
  If the list of parameters contains a `
@@ -113059,6 +113077,22 @@ The following list is in alphabetical order.
 set
 \family default
  command are
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+altshow
+\family default
+ When set, an alternate, non-tabular output format is used by the 
+\family typewriter
+show
+\family default
+ and 
+\family typewriter
+showmod
+\family default
+ commands.
 \end_layout
 
 \begin_layout Description
