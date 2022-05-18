@@ -5304,7 +5304,7 @@ If input lines get overly long, they may be split into two or more lines
  (e.g.
  for better readability).
  Internally they will be merged into a single line.
- Each follow-up line starts with charachter '+ ' plus additional space.
+ Each follow-up line starts with character '+' plus additional space.
  Follw-up lines have to follow immediately after each other.
  End-of-line comments will be ignored.
  The following lines do not allow using continuation lines: 
@@ -9949,11 +9949,11 @@ Nesting of
 \family typewriter
 .elseif
 \family default
- are allowed per block, of course only one 
+ (but of course only one 
 \family typewriter
-.else
+.else)
 \family default
- (please see example
+are allowed per block (please see example
 \family sans
  ngspice/tests/regression/misc/if-elseif.cir
 \family default
@@ -27335,7 +27335,7 @@ Propagation Constant
 \begin_inset Text
 
 \begin_layout Plain Layout
-2.0
+1.5
 \end_layout
 
 \end_inset
@@ -40431,7 +40431,7 @@ HICUM level 0 Model
 \begin_layout Standard
 The HIgh-CUrrent Model (HICUM) Level0 (L0) is a simplified version of the
  HICUM level 2 model.
- Ngspice has implemented version 1.32 in his experimental ADMS tree.
+ Ngspice has implemented version 1.32 in its experimental ADMS tree.
  It will be activated by the BJT model parameter level=7.
 \end_layout
 
@@ -86580,9 +86580,12 @@ reference "subsec:Circuit-elements-(device"
 ).
  For M only MOSFET models MOS1 to MOS9 are included so far.
  Devices in subcircuits are supported as well.
- The advantage of the data obtained by .savecurrents is that no extra nodes
- are required, because the data are retrieved from internal nodes already
- existing.
+ The advantage of the data obtained by 
+\family typewriter
+.options savecurrents
+\family default
+ is that no extra nodes are required, because the data are retrieved from
+ internal nodes already existing.
  
 \end_layout
 
@@ -86602,7 +86605,6 @@ Be careful when choosing this option in larger circuits, because 1 to 4
 \begin_layout Standard
 Also note that the data thus retrieved may be delayed by on time step after
  transient simulation.
- 
 \end_layout
 
 \begin_layout Chapter
@@ -98524,7 +98526,7 @@ status open
 
 \begin_layout Plain Layout
 
-devhelp [[-csv | -flags | -type] device_name [parameter]]
+devhelp [-csv] [-type] [-flags] [device_name [parameter]]
 \end_layout
 
 \end_inset
@@ -98605,10 +98607,35 @@ read/write
 \begin_layout Standard
 The 
 \family typewriter
+-type
+\family default
+ option prints the type of each parameter, for example 
+\family typewriter
+real
+\family default
+, 
+\family typewriter
+integer
+\family default
+, 
+\family typewriter
+string
+\family default
+.
+ Values ending with 
+\family typewriter
+vec
+\family default
+ indicate vectors.
+\end_layout
+
+\begin_layout Standard
+The 
+\family typewriter
 -csv
 \family default
- option prints the fields separated by a comma, for direct import into a
- spreadsheet.
+ option prints the fields, separated by a commas, for direct import into
+ a spreadsheet.
  This option is used to generate the simulator documentation.
  
 \end_layout
@@ -98618,15 +98645,64 @@ The
 \family typewriter
 -flags
 \family default
- option prints some internal information on parameters, as defined for example
- by macro IOPU in bjt.c.
- The 
-\family typewriter
--type
-\family default
- option prints some internal information on parameters, as defined for example
- by macro IF_REAL in bjt.c.
+ option prints the internal Spice flags for each parameter.
+ A specific string is appended to the result for each flag:
 \end_layout
+
+\begin_layout Description
+X the parameter is not used in sensitivity analysis.
+\end_layout
+
+\begin_layout Description
+Q the parameter must be non-zero for sensitivity analysis of the subsequent
+ parameter.
+\end_layout
+
+\begin_layout Description
+Z the previous parameter must be non-zero for sensitivity analysis.
+\end_layout
+
+\begin_layout Description
+QO Like Q, but or-ed with the previous Q value.
+\end_layout
+
+\begin_layout Description
+A the parameter is significant for time-varying (non-DC) analyses.
+\end_layout
+
+\begin_layout Description
+P the parameter is a principal of the device.
+ Used for naming output variables in sensitivity.
+\end_layout
+
+\begin_layout Description
+AA the parameter is significant for AC analyses only.
+\end_layout
+
+\begin_layout Description
+N the parameter is significant for noise analyses only.
+\end_layout
+
+\begin_layout Description
+U the parameter is not shown in the default 
+\family typewriter
+show
+\family default
+ command output.
+\end_layout
+
+\begin_layout Description
+R redundant parameter name (e.g.
+
+\family typewriter
+vto
+\family default
+ vs.
+\family typewriter
+vt0
+\family default
+).
+ \end_layout
 
 \begin_layout Standard
 \begin_inset Box Frameless
@@ -98669,6 +98745,11 @@ devhelp resistor
 \begin_layout Plain Layout
 
 devhelp capacitor ic
+\end_layout
+
+\begin_layout Plain Layout
+
+devhelp -flags -type bjt
 \end_layout
 
 \end_inset
@@ -108127,7 +108208,7 @@ netlist for default bipolar transistor
 
 \begin_layout Plain Layout
 
-Q1 cc bb ee defbib
+Q1 cc bb ee defbip
 \end_layout
 
 \begin_layout Plain Layout
@@ -123737,7 +123818,7 @@ The following commands are used to start the simulator in its own thread,
  tasks in the main thread, e.g.
  watching its own event loop.
  Of course you have to take care that the caller will not exit before ngspice
- is finished, otherwise you immediately will loose all data.
+ is finished, otherwise you immediately will lose all data.
  After having halted the simulator by suspending the background thread,
  you may assess data, change ngspice parameters, or read output data using
  the caller's main thread, before you resume simulation using a background
