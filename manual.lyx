@@ -77355,6 +77355,38 @@ reference "sec:Measuring-current-in"
  step.
  For M devices, MOS level 1 is supported fully, not all nodes are reported
  for the other MOS devices.
+ As the option is installed upfront, before the simulation, it has no clue
+ about the devices used in the circuit.
+ It simply does do a best guess.
+ This may lead to empty vectors of zero length after the simulation, impeding
+ commands like 
+\family typewriter
+wrdata
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Wrdata:-Write-data"
+
+\end_inset
+
+).
+ Running command
+\family typewriter
+ remzerovec
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Remzerovec:-Remove-zero"
+
+\end_inset
+
+) before 
+\family typewriter
+wrdata
+\family default
+ will remove all these zero length vectors.
 \end_layout
 
 \begin_layout Subsection
@@ -105112,6 +105144,12 @@ reference "subsec:Source:-Read-a"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Remzerovec:-Remove-zero"
+
+\end_inset
+
 Remzerovec: Remove zero length vectors
 \end_layout
 
