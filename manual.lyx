@@ -15611,7 +15611,7 @@ The inductor model contains physical and geometrical information that may
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="9" columns="5">
+<lyxtabular version="3" rows="10" columns="5">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -15739,6 +15739,56 @@ cross section
 
 \begin_layout Plain Layout
 \begin_inset Formula $m^{2}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1e-6
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+DIA
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+coil diameter
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $m$
 \end_inset
 
 
@@ -16035,10 +16085,7 @@ relative magnetic permeability
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\nicefrac{H}{m}$
-\end_inset
-
-
+-
 \end_layout
 
 \end_inset
@@ -16047,7 +16094,7 @@ relative magnetic permeability
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0
+1.0
 \end_layout
 
 \end_inset
@@ -16070,7 +16117,7 @@ relative magnetic permeability
 \end_layout
 
 \begin_layout Standard
-The inductor has an inductance computed as:
+The inductor's inductance is computed as follows:
 \end_layout
 
 \begin_layout Standard
@@ -16122,7 +16169,8 @@ value
 IND
 \family default
 \series default
- are specified, then geometrical and physical parameters are take into account.
+ are specified, then geometrical and physical parameters are taken into
+ account.
  In the following formulas 
 \end_layout
 
@@ -16151,14 +16199,14 @@ LENGTH
 \begin_inset Formula 
 \begin{equation}
 \begin{cases}
-L_{nom}=\frac{{{\mathrm{MU}}\:\mu_{0}\:{\mathrm{NT}}^{2}\:{\mathrm{CSECT}}}}{{\mathrm{LENGTH}}} & \mathrm{if\:}{\mathrm{MU}\mathrm{\:is\:specified,}}\\
-L_{nom}=\frac{{\mu_{0}\:{\mathrm{NT}}^{2}\:{\mathrm{CSECT}}}}{{\mathrm{LENGTH}}} & \mathrm{otherwise.}
+L_{nom}=\frac{{{\mathrm{MU}}\:\mu_{0}\:{\mathrm{NT}}^{2}\:\pi\:{\mathrm{DIA}}^{2}}}{4\:{\mathrm{LENGTH}}} & \mathrm{if\:}{\mathrm{DIA}\mathrm{\:is\:specified,}}\\
+L_{nom}=\frac{{{\mathrm{MU}}\:\mu_{0}\:{\mathrm{NT}}^{2}\:{\mathrm{CSECT}}}}{{\mathrm{LENGTH}}} & \mathrm{otherwise.}
 \end{cases}
 \end{equation}
 
 \end_inset
 
-
+ 
 \end_layout
 
 \begin_layout Standard
@@ -16167,6 +16215,31 @@ with
 \end_inset
 
 .
+ 
+\family typewriter
+DIA
+\family default
+ takes preference over 
+\family typewriter
+CSECT
+\family default
+.
+ 
+\begin_inset Formula $kl$
+\end_inset
+
+ is the geometry correction factor according to Lundin (see 
+\begin_inset CommandInset href
+LatexCommand href
+name "D. W. Knight"
+target "https://g3ynh.info/zdocs/magnetics/Solenoids.pdf"
+literal "false"
+
+\end_inset
+
+, pp.
+ 35-36), which is important when inductor length and diameter have the same
+ order of magnitude.
  After the nominal inductance is calculated, it is adjusted for temperature
  by the formula
 \end_layout
