@@ -15430,6 +15430,16 @@ value
 \family default
 \series default
  is the inductance in Henry.
+ The initial condition (a curremt through L) becomes effective when the
+ 
+\family typewriter
+uic
+\family default
+ parameter is set on the 
+\family typewriter
+.tran
+\family default
+ line.
  Inductance can be specified in the instance line as in the examples above
  or in a 
 \family typewriter
@@ -16838,7 +16848,7 @@ a1 1 0 cap
 \end_layout
 
 \begin_layout LyX-Code
-.model cap capacitor (c=1000uf ic=1) 
+.model cap capacitoric (c=1000uf ic=1) 
 \end_layout
 
 \begin_layout LyX-Code
@@ -16854,7 +16864,7 @@ a2 2 0 ind
 \end_layout
 
 \begin_layout LyX-Code
-.model ind inductor (l=1H ic=1) 
+.model ind inductoric (l=1H ic=1) 
 \end_layout
 
 \begin_layout LyX-Code
