@@ -118645,6 +118645,11 @@ reference "subsec:Plot:-Plot-values"
 \end_inset
 
 ) command will not work and leads to an error message.
+ In the MS Windows release of ngspice its binary is distributed as 
+\family typewriter
+ngspice_con.exe
+\family default
+.
 \end_layout
 
 \begin_layout Standard
@@ -118656,7 +118661,7 @@ Only on the ngspice console binary in MS Windows input/output redirection
 \begin_layout Standard
 
 \family typewriter
-$ ngspice < input.
+$ ngspice_con < input.
 \end_layout
 
 \begin_layout Standard
