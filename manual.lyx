@@ -140768,7 +140768,7 @@ OUTPUT(y) resolves to the value of the scalar output `y' that was defined
  in the Interface Specification File tables.
  The type of `y' is the type given in the ifspec.ifs file.
  The same accessor macro can be used regardless of type.
- If `y' is a vector, then OUTPUT(y) would resolve to a pointer to an array.
+ If `y' is a vector, then OUTPUT(y) resolves to a pointer to an array.
  Event simulator port values (digital, integer, real or user-defined) must
  only be set in EVENT calls.
  All analogue simulator ports should be set in ANALOG calls, otherwise the
@@ -140782,7 +140782,7 @@ other
 \begin_inset Quotes erd
 \end_inset
 
- simulator is produced, schedule a re-entry from that simulator using
+ simulator is produced, schedule a re-entry to that simulator using
 \family typewriter
  cm_event_queue()
 \family default
@@ -140790,7 +140790,7 @@ other
 \family typewriter
  cm_analog_set_temp_breakpoint()
 \family default
-, as appropriate.
+, as appropriate, passing TIME as the argument.
 \end_layout
 
 \begin_layout Description
@@ -140798,10 +140798,9 @@ OUTPUT_CHANGED(a) may be assigned one of two values for any particular output
  to an event simulator port.
  If assigned the value TRUE (the default), then an output state, strength
  (if digital) and delay must be posted by the model during the call.
- If, on the other hand, no change has occurred during that pass, the OUTPUT_CHAN
-GED(a) value for an output can be set to FALSE.
- In this case, no state, strength or delay values need subsequently be posted
- by the model.
+ If, on the other hand, no change has occurred during that pass,
+ the OUTPUT_CHANGED(a) value for an output can be set to FALSE.
+ In this case, no state, strength or delay values need be posted by the model.
  Remember that this macro applies to a single output port.
  If a model has multiple outputs that have not changed, OUTPUT_CHANGED(a)
  must be set to FALSE for each of them.
@@ -140812,8 +140811,8 @@ OUTPUT_DELAY(y) may be assigned a double value representing a delay associated
  with a particular event simulator port.
  Note that this macro must be set for each digital or User-Defined Node
  output from a model during each pass, unless the OUTPUT_CHANGED(a) macro
- is invoked (see above).
- Note also that a non-zero value must be assigned to OUTPUT_DELAY().
+ is set to FALSE.
+ Note also that a positive value must be assigned to OUTPUT_DELAY().
  Assigning a value of zero (or a negative value) will cause an error.
 \end_layout
 
