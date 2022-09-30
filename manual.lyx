@@ -113199,6 +113199,16 @@ set
 \begin_layout Description
 
 \family typewriter
+addcontrol
+\family default
+ Set by ngspice if run with the -a command line parameter.
+ When set, additional lines are added to netlists to ensure that a simulation
+ is run.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 altshow
 \family default
  When set, an alternate, non-tabular output format is used by the 
@@ -113246,6 +113256,15 @@ batchmode
  May be used in input files to suppress plotting if ngspice runs in batch
  mode.
  
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+brief
+\family default
+ Suppresses automatic display of the processed netlist.
+ It is set by default.
 \end_layout
 
 \begin_layout Description
@@ -140798,9 +140817,10 @@ OUTPUT_CHANGED(a) may be assigned one of two values for any particular output
  to an event simulator port.
  If assigned the value TRUE (the default), then an output state, strength
  (if digital) and delay must be posted by the model during the call.
- If, on the other hand, no change has occurred during that pass,
- the OUTPUT_CHANGED(a) value for an output can be set to FALSE.
- In this case, no state, strength or delay values need be posted by the model.
+ If, on the other hand, no change has occurred during that pass, the OUTPUT_CHAN
+GED(a) value for an output can be set to FALSE.
+ In this case, no state, strength or delay values need be posted by the
+ model.
  Remember that this macro applies to a single output port.
  If a model has multiple outputs that have not changed, OUTPUT_CHANGED(a)
  must be set to FALSE for each of them.
