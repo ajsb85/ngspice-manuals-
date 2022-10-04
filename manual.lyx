@@ -53032,7 +53032,7 @@ PSP Model
 \end_layout
 
 \begin_layout Standard
-The PSP model is a compact MOSFET model intended for digital, analogue and
+The PSP model is a compact MOSFET model intended for digital, analog and
  RF-design, which is jointly developed by NXP Semiconductors Research (formerly
  part of Philips) and different universities.
 \end_layout
@@ -68118,7 +68118,7 @@ Description: The
 \family typewriter
 dac_bridge
 \family default
- is the first of two node bridge devices designed to allow for the ready
+ is the first of three node bridge devices designed to allow for the ready
  transfer of digital information to analog values and back again.
  The second device is the 
 \family typewriter
@@ -68436,7 +68436,7 @@ Description: The
 \family typewriter
 adc_bridge
 \family default
- is one of two node bridge devices designed to allow for the ready transfer
+ is one of three node bridge devices designed to allow for the ready transfer
  of analog information to digital values and back again.
  The second device is the 
 \family typewriter
@@ -68487,6 +68487,795 @@ abridge2 [1] [8] adc_buff
 
 \begin_layout LyX-Code
 .model adc_buff adc_bridge(in_low = 0.3 in_high = 3.5)
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Bidirectional-Analog/Digital-Node-Bridge"
+
+\end_inset
+
+Bidirectional Analog/Digital Node Bridge
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:       cm_bidi_bridge
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:      bidi_bridge
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "bidirectional digital/analog node bridge"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:           a                  d
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "analog"          "digital in/out"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:           inout              inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:        g                  d
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:       [g, gd]            [d]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              yes                yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       [1 -]              [1 -]
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:        no                 no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* The direction of the bridge ports may be controlled by digital inputs.
+\end_layout
+
+\begin_layout LyX-Code
+ * with LOW selecting DAC behavior and HIGH selecting ADC.
+\end_layout
+
+\begin_layout LyX-Code
+ * If null, or the value is UNKNOWN the bridge will be truly bi-directional.
+\end_layout
+
+\begin_layout LyX-Code
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:           dir
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "direction"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:           in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:        d
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:       [d]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:        yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Alternatively, this parameter sets direction: 0-2 for DAC, ADC, ignore.
+\end_layout
+
+\begin_layout LyX-Code
+ * Values 0/1 override the direction port.
+\end_layout
+
+\begin_layout LyX-Code
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     direction           input_load
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "force direction"   "capacitive input load (F)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          int                 real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      2                   1.0e-12
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [0 2]               -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                  no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                   -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                 yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Digital 0utput strength is 0 (strong, default) or 1 (resistive).
+\end_layout
+
+\begin_layout LyX-Code
+ * Smooth controls use of smoothing functions, default is 0 (no smoothing).
+\end_layout
+
+\begin_layout LyX-Code
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     strength            smooth
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "output strength"   "smoothing level"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          int                 int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0                   0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [0 2]               [0 2]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                  no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                   -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                 yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Analog thresholds, in_low may be greater than in-high, enabling hysteresis.
+\end_layout
+
+\begin_layout LyX-Code
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     in_low
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "maximum 0-valued analog input"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.1
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     in_high
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "minimum 1-valued analog input"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Analog maximum and minimum output voltages.
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     out_low
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "minimum analog output voltage for 'ZERO' digital input"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     out_high
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "maximum analog output voltage for 'ONE' digital input"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      3.3
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Analog maximum current.
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     drive_low                   drive_high
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "max current to ground"     "max current from supply"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                        real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.02                        0.02
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                           -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                          no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                           -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                         yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Strong analog output cuts off smoothly at the voltage limits.
+\end_layout
+
+\begin_layout LyX-Code
+ * Let vth = out_high - r_sth * drive_high.
+\end_layout
+
+\begin_layout LyX-Code
+ * Then for input voltage v, with drive_high > v > vth,
+\end_layout
+
+\begin_layout LyX-Code
+ * the maximum output current is (drive_high - v) / r_sth
+\end_layout
+
+\begin_layout LyX-Code
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     r_stl                       r_sth
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "low taper resistance"      "high taper resistance"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                        real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      20                          20
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1e-6 -]                    [1e-6 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                          no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                           -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                         yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Resistive analog drive.
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     r_low                       r_high
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "drive resistor to ground" "drive resistor to out_high"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                        real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      10000                       10000
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1e-6 -]                    [1e-6 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                          no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                           -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                         yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Analog rise and fall times.
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     t_rise                      t_fall
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "rise time 0 -> 1"          "fall time 1 -> 0"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                        real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-9                      1.0e-9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1e-12 -]                   [1e-12 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                          no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                           -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                         yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Digital rise and fall delays.
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     rise_delay                  fall_delay
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "rise delay 0 -> 1"         "fall delay 1 -> 0"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                        real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-9                      1.0e-9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1e-12 -]                   [1e-12 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                          no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                           -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                         yes
+\end_layout
+
+\begin_layout Description
+Description: The 
+\family typewriter
+bidi_bridge
+\family default
+ is the third and most complex of three analog/digital node bridges.
+ It is capable of effectively simultaneous output to both analog and digital
+ ports, depending on the state of the other side.
+ That requires the use of an analog transconductance port, which may cause
+ convergence problems when there is high impedance on a connected analog
+ node.
+ Non-zero values for the
+\family typewriter
+ smooth
+\family default
+ parameter may be helpful if such problems occur.
+ For digital nodes that are always strongly driven but also have digital
+ inputs, the simpler
+\family typewriter
+ dac_bridge
+\family default
+ may be preferred.
+ Otherwise, 
+\family typewriter
+bidi_bridge
+\family default
+ has some additional features that may make it preferable to the other bridges.
+ The analog output characteristics change with the digital drive strength,
+ with strong output behaving similarly to a very crude model of a CMOS output
+ driver.
+ The low input threshold may be higher than the high threshold, producing
+ Schmitt Trigger behavior.
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage: 
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+abridge2 [1 2 3] [8 9 10] null bidi_buff 
+\end_layout
+
+\begin_layout LyX-Code
+.model bidi_buff bidi_bridge(in_low = 2 in_high = 1.5)
 \end_layout
 
 \begin_layout Subsection
@@ -76551,6 +77340,221 @@ literal "false"
 
  and apply a python script provided by Sdaau to translate the VCD data to
  d_source or filesource input.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Automatic insertion of bridging devices"
+
+\end_inset
+
+Automatic insertion of bridging devices
+\end_layout
+
+\begin_layout Standard
+Within ngspice, event nodes such as digital are quite different objects
+ to analog nodes, but in real circuits analog and digital devices may interconne
+ct.
+ Ngspice requires bridging devices to interconnect its analog and digital
+ domains.
+\end_layout
+
+\begin_layout Standard
+Bridges are inserted automatically whenever an analog and a digital node
+ have the same name, so they are not required to be included in the netlist.
+ To examine the inserted bridging devices, use the command 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family typewriter
+listing e
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+.
+ The extra devices appear at the end of the netlist.
+ Automatic bridging may be disabled by setting the interpreter variable
+\family typewriter
+ auto_bridge
+\family default
+ to zero.
+\end_layout
+
+\begin_layout Standard
+The code models used for analog/digital bridges are described in section
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:XSPICE-Hybrid-Models"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ The default models are:
+\end_layout
+
+\begin_layout LyX-Code
+* Model for bridging digital node with inputs only.
+\end_layout
+
+\begin_layout LyX-Code
+.model auto_adc adc_bridge(in_low = 1.65 in_high = 1.65)
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+* Model for bridging digital node with outputs only.
+\end_layout
+
+\begin_layout LyX-Code
+.model auto_dac dac_bridge(out_low = 0 out_high = 3.3)
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+* Model for bridging digital node with either an inout connection or
+\end_layout
+
+\begin_layout LyX-Code
+* both inputs and outputs.
+\end_layout
+
+\begin_layout LyX-Code
+.model auto_bidi bidi_bridge(out_high=3.3 in_low=1.65 in_high=1.65)
+\end_layout
+
+\begin_layout Standard
+A 3.3 volt supply has been assumed.
+ That may be overriden by setting a parameter,
+\family typewriter
+ vcc
+\family default
+, to the supply voltage.
+ When bridges are inserted in a subcircuit the local value of the parameter
+ is used, so subcircuits may have differing supply voltages.
+ An alternative name for the parameter may be set as the value of the interprete
+r variable
+\family typewriter
+ auto_bridge_parm_d.
+\end_layout
+
+\begin_layout Standard
+If the defaults are unsatisfactory, they may be overridden by setting interprete
+r variables:
+\end_layout
+
+\begin_layout LyX-Code
+* Override the default DAC bridge for TTL levels
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+.control
+\end_layout
+
+\begin_layout LyX-Code
+pre_set auto_bridge_d_out =
+\end_layout
+
+\begin_layout LyX-Code
++ ( ".model auto_dac dac_bridge(out_low = 0.4 out_high = 3.6)"
+\end_layout
+
+\begin_layout LyX-Code
++   "auto_bridge%d [ %s ] [ %s ] auto_dac" )
+\end_layout
+
+\begin_layout LyX-Code
+.endc
+\end_layout
+
+\begin_layout Standard
+The variable name is formed from a fixed part (auto_bridge_), the type of
+ the event node (d is the internal name for "digital") and the bridging
+ direction (in, out or inout).
+ The first string is the model definition and the second is expanded into
+ an instance of the bridging device.
+ Note that the
+\family typewriter
+ pre_set
+\family default
+ command is used so that the variable is set before the circuit is parsed.
+\end_layout
+
+\begin_layout Standard
+Bridges may be defined by subcircuits as well as single devices:
+\end_layout
+
+\begin_layout LyX-Code
+pre_set auto_bridge_d_out = ( ".include test_sub.subcir"
+\end_layout
+
+\begin_layout LyX-Code
++                             "xauto_buf%d %s %s auto_buf vcc=%g"
+\end_layout
+
+\begin_layout LyX-Code
++                             1 )
+\end_layout
+
+\begin_layout Standard
+Here the constant "1" is required to specify that a separate instance of
+ the subcircuit is needed for each bridged node.
+\end_layout
+
+\begin_layout Standard
+The included file might be:
+\end_layout
+
+\begin_layout LyX-Code
+* DAC with internal resistance.
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+.subckt auto_buf dig ana vcc=5
+\end_layout
+
+\begin_layout LyX-Code
+.model auto_dac dac_bridge(out_low = 0 out_high = {vcc})
+\end_layout
+
+\begin_layout LyX-Code
+auto_dac [ dig ] [ internal ] auto_dac
+\end_layout
+
+\begin_layout LyX-Code
+rint internal ana 100
+\end_layout
+
+\begin_layout LyX-Code
+.ends
+\end_layout
+
+\begin_layout Standard
+More details of controls on automatic bridging can found as a comment in
+ the source file src/xspice/evt/evtcheck.c.
+ Some examples of automatic bridging with various control options are included
+ in the source directory examples/digital/auto_bridge.
 \end_layout
 
 \begin_layout Chapter
@@ -113250,6 +114254,34 @@ brief
 \begin_layout Description
 
 \family typewriter
+auto_bridge
+\family default
+ When set to zero, automatic insertion of bridging devices is disabled.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+auto_bridge_xxxx
+\family default
+ Variables of this general format are used to control insertion of automatic
+ bridging devices.
+ See section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Automatic insertion of bridging devices"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 batchmode
 \family default
  Set by ngspice if run with the -b command line parameter.
@@ -140790,9 +141822,9 @@ OUTPUT(y) resolves to the value of the scalar output `y' that was defined
  If `y' is a vector, then OUTPUT(y) resolves to a pointer to an array.
  Event simulator port values (digital, integer, real or user-defined) must
  only be set in EVENT calls.
- All analogue simulator ports should be set in ANALOG calls, otherwise the
+ All analog simulator ports should be set in ANALOG calls, otherwise the
  value reverts to zero.
- Setting analogue ports in an EVENT call does nothing.
+ Setting analog ports in an EVENT call does nothing.
  To handle the case where a new output for the
 \begin_inset Quotes eld
 \end_inset
@@ -142685,6 +143717,14 @@ Special Purpose Functions:
 \end_layout
 
 \begin_layout LyX-Code
+    const char *cm_get_node_name
+\end_layout
+
+\begin_layout LyX-Code
+    bool cm_probe_node
+\end_layout
+
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -143460,7 +144500,7 @@ cm_message_printf()
 \family default
  and passes it to
 \family typewriter
-cm_message_send().
+ cm_message_send().
 \end_layout
 
 \begin_layout Subsubsection
@@ -143673,7 +144713,7 @@ double cm_netlist_get_c()
 \end_layout
 
 \begin_layout LyX-Code
- 
+
 \end_layout
 
 \begin_layout LyX-Code
@@ -143700,11 +144740,39 @@ CKTcircuit *cm_get_circuit()
 
 \end_layout
 
+\begin_layout LyX-Code
+const char *cm_get_node_name(const char *port_name, unsigned int index)
+\end_layout
+
+\begin_layout LyX-Code
+bool cm_probe_node(conn_index, port_index, value)
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+unsigned int  conn_index;  /* Connection index */
+\end_layout
+
+\begin_layout LyX-Code
+unsigned int  port_index;  /* Port index within connection */
+\end_layout
+
+\begin_layout LyX-Code
+void         *value;       /* Pointer to event value, input and return */
+\end_layout
+
+\end_deeper
+\begin_layout LyX-Code
+
+\end_layout
+
 \begin_layout Standard
 
 \family typewriter
+\series bold
 cm_climit_fcn()
 \family default
+\series default
  is a very specific function that mimics the behavior of the climit code
  model (see the Predefined Models section).
  In brief, the 
@@ -143821,6 +144889,35 @@ cktdefs.h
  on the SPICE circuit.
  Then, modifying the maximum step size on the fly may help to improve the
  simulation results.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+cm_get_node_name() 
+\family default
+\series default
+returns the name of the node attached to a port.
+ The second argument is the index for vector ports.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+cm_probe_node() 
+\family default
+\series default
+performs a speculative resolution of a node attached to a port.
+ Given a port and an event value, it returns what the value on the attached
+ node would be, if the port was attempting to output the original value.
+ It is used by the 
+\family typewriter
+bidi_bridge
+\family default
+ to discover how the node is being driven by the other attached digital
+ ports.
 \end_layout
 
 \begin_layout Subsubsection
