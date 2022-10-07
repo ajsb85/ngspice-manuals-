@@ -87597,7 +87597,7 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-Current measurement with series voltage source
+Current measurement by reading internal current data
 \end_layout
 
 \begin_layout LyX-Code
@@ -87697,7 +87697,8 @@ reference "subsec:Circuit-elements-(device"
 \end_inset
 
 ).
- For M only MOSFET models MOS1 to MOS9 are included so far.
+ For MOSFETdevices only a subset of MOS1 to MOS9 current parameters are
+ included.
  Devices in subcircuits are supported as well.
  The advantage of the data obtained by 
 \family typewriter
@@ -87724,6 +87725,69 @@ Be careful when choosing this option in larger circuits, because 1 to 4
 \begin_layout Standard
 Also note that the data thus retrieved may be delayed by on time step after
  transient simulation.
+\end_layout
+
+\begin_layout Standard
+For MOS1, BSIM3 and BSIM4 three special options are available, listing all
+ currents as described in chapters 31.6.1, 31.6.8 and 31.6.9 of the ngspice manual:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Current measurement for MOS transistors with BSIM3 or BSIM4 models:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+*measure all currents of MOS1, BSIM3 and BSIM4 transistors
+\end_layout
+
+\begin_layout Plain Layout
+
+.options savecurrents_mos1
+\end_layout
+
+\begin_layout Plain Layout
+
+.options savecurrents_bsim3
+\end_layout
+
+\begin_layout Plain Layout
+
+.options savecurrents_bsim4
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Chapter
