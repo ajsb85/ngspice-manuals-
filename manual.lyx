@@ -114780,6 +114780,27 @@ is set, numparam error handling may be done manually with user input from
 \begin_layout Description
 
 \family typewriter
+keep#branch 
+\family default
+If
+\family typewriter
+ keep#branch 
+\family default
+is set, the rawfile output for branch currents is 
+\family typewriter
+1 v1#branch current
+\family default
+ for example, not 
+\family typewriter
+1 i(v1) current
+\family default
+.
+ This retains compatibility with software like ICCAP.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 lprplot5
 \family default
  This is a 
