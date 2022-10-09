@@ -119595,7 +119595,7 @@ MS Windows GUI
 The output window displays messages issued by ngspice.
  You may scroll the window to get more of the text.
  The input box (white box) may be activated by a mouse click to accept any
- of the valid ngspice commends.
+ of the valid ngspice commands.
  The lower left output bar displays the actual input file.
  ngspice progress during setup and simulation is shown in the progress window
  (
@@ -119603,7 +119603,20 @@ The output window displays messages issued by ngspice.
 --ready--
 \family default
 ).
- The Quit button allows interruption of ngspice.
+ The Stop button will interrupt the current simulation.
+ Data may be analysed, simulation resumed by the command
+\family sans
+ resume
+\family default
+.
+ However, if ngspice is running in a flow or loop from within a .control
+ section, this flow or loop stays interrupted, only the current simulation
+ job will be finished by
+\family sans
+ resume
+\family default
+.
+ The Quit button allows exiting ngspice.
  If ngspice is actively simulating, due to using only a single thread, this
  interrupt has to wait until the window is accessible from within ngspice,
  e.g.
