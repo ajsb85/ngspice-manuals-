@@ -89579,7 +89579,9 @@ spinit
 \family sans
  .spiceinit
 \family default
- is: current directory, HOME (Linux) and then USERPROFILE (Windows).
+ is: user provided directory (in env.
+ variable SPICE_USERINIT_DIR), current directory, HOME (Linux) and then
+ USERPROFILE (Windows).
  HOME (Linux, Cygwin, macOS) may point to 
 \family sans
 /home/<User name>
@@ -89998,6 +90000,21 @@ If defined, using a valid directory name, will add the given directory to
 *.lib
 \family default
 ).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+SPICE_USERINIT_DIR
+\family default
+ default: undefined 
+\begin_inset Newline newline
+\end_inset
+
+If defined, using a valid directory name, this is the first place to search
+ for the user-defined initialization file .spiceinit (or spice.rc).
+ The search sequence then following is: current directory, HOME directory,
+ USERPROFILE directory
 \end_layout
 
 \begin_layout Subsection
