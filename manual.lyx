@@ -60381,7 +60381,7 @@ fraction
 \family default
 =FALSE and 
 \family typewriter
-input
+input_domain
 \family default
 =0.10, then the simulator will begin smoothing the transfer function at 0.10
  volts (or amperes) below each 
@@ -60461,17 +60461,11 @@ a7 2 4 xfer_cntl1
 \end_layout
 
 \begin_layout LyX-Code
-.
- 
+
 \end_layout
 
 \begin_layout LyX-Code
-.
- 
-\end_layout
-
-\begin_layout LyX-Code
-.model xfer_cntl1 pwl(x_array=[-2.0 -1.0 2.0 4.0 5.0] 
+.model xfer_cntl1 pwlts(x_array=[-2.0 -1.0 2.0 4.0 5.0] 
 \end_layout
 
 \begin_layout LyX-Code
@@ -60480,6 +60474,492 @@ a7 2 4 xfer_cntl1
 
 \begin_layout LyX-Code
 +                     input_domain=0.05 fraction=TRUE)
+\end_layout
+
+\begin_layout Subsection
+PWL Time Controlled Source with optional edge smoothing
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:    cm_pwlts
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:   pwlts
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "piecwise linear controlled source, time input"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:          out
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:          out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:       v
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:      [v,vd,i,id]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     x_array                     y_array
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "x-element array"           "y-element array"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                        real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      -                           -
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -                           -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             yes                         yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      [2 -]                       [2 -]
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no                          no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     input_domain            fraction
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "input sm.
+ domain"      "smoothing %/abs switch"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                    boolean
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0.01                    TRUE
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1e-12 0.5]	         -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                      no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                       -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                     yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     limit
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "const or linearily extrapolated output"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          boolean
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      FALSE
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+STATIC_VAR_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Static_Var_Name:    last_x_value
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          pointer
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              no
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "iteration holding variable for limiting"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+STATIC_VAR_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Static_Var_Name:    x                       y
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          pointer                 pointer
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "time array"   "y-coefficient array"
+\end_layout
+
+\begin_layout Description
+Description: The Piece-Wise Linear Time Controlled Source is a time input,
+ single output function.
+ The output follows an time/output relationship specified by you via the
+ 
+\family typewriter
+x_array
+\family default
+ and 
+\family typewriter
+y_array
+\family default
+ coordinates.
+ This is detailed below.
+\begin_inset Newline newline
+\end_inset
+
+The 
+\family typewriter
+x_array
+\family default
+ and 
+\family typewriter
+y_array
+\family default
+ values represent vectors of coordinate points on the x and y axes, respectively.
+ The 
+\family typewriter
+x_array
+\family default
+ values are progressively increasing positive input coordinate points (minimum
+ is 0), and the associated 
+\family typewriter
+y_array
+\family default
+ values represent the outputs at those points.
+ There may be as few as two (
+\family typewriter
+x_array
+\family default
+[n], 
+\family typewriter
+y_array
+\family default
+[n]) pairs specified, or as many as memory and simulation speed allow.
+ This permits you to very finely approximate a non-linear time dependent
+ waveform by capturing multiple input-output coordinate points.
+\begin_inset Newline newline
+\end_inset
+
+Two aspects of the PWLTS Controlled Source warrant special attention.
+ These are the handling of endpoints and the smoothing of the described
+ transfer function near coordinate points.
+\begin_inset Newline newline
+\end_inset
+
+In order to fully specify outputs for values of 
+\family typewriter
+in
+\family default
+ outside of the bounds of the PWLTS function (i.e., less than 
+\family typewriter
+x_array
+\family default
+[0] (with 
+\family typewriter
+x_array
+\family default
+[0] >= 0 always) or greater than 
+\family typewriter
+x_array
+\family default
+[n], where n is the largest user-specified coordinate index), the PWLTS
+ Time Controlled Source model extends the slope found between the lowest
+ two coordinate pairs and the highest two coordinate pairs.
+ This has the effect of making the transfer function completely linear for
+ times less than 
+\family typewriter
+x_array
+\family default
+[0] and times greater than 
+\family typewriter
+x_array
+\family default
+[n].
+ It also has the potentially subtle effect of unrealistically causing an
+ output to reach a very large or small value for large input times.
+\begin_inset Newline newline
+\end_inset
+
+In order to diminish the potential for non-convergence of simulations when
+ using the PWL block, a form of smoothing around the 
+\family typewriter
+x_array
+\family default
+, 
+\family typewriter
+y_array
+\family default
+ coordinate points is necessary.
+ This is due to the iterative nature of the simulator and its reliance on
+ smooth first derivatives of transfer functions in order to arrive at a
+ matrix solution.
+ Consequently, the 
+\family typewriter
+input_domain
+\family default
+ and 
+\family typewriter
+fraction
+\family default
+ parameters are included to allow you some control over the amount and nature
+ of the smoothing performed.
+\begin_inset Newline newline
+\end_inset
+
+
+\family typewriter
+Fraction
+\family default
+ is a switch that is either TRUE or FALSE.
+ When TRUE (the default setting), the simulator assumes that the specified
+ input domain value is to be interpreted as a fractional figure.
+ Otherwise, it is interpreted as an absolute value.
+ Thus, if 
+\family typewriter
+fraction
+\family default
+=TRUE and 
+\family typewriter
+input_domain=
+\family default
+0.10, the simulator assumes that the smoothing radius about each coordinate
+ point is to be set equal to 10% of the length of either the 
+\family typewriter
+x_array
+\family default
+ segment above each coordinate point, or the 
+\family typewriter
+x_array
+\family default
+ segment below each coordinate point.
+ The specific segment length chosen will be the smallest of these two for
+ each coordinate point.
+\begin_inset Newline newline
+\end_inset
+
+On the other hand, if 
+\family typewriter
+fraction
+\family default
+=FALSE and 
+\family typewriter
+input_domain
+\family default
+=0.10, then the simulator will begin smoothing the transfer function at 0.10
+ seconds below each 
+\family typewriter
+x_array
+\family default
+ coordinate and will continue the smoothing process for another 0.10 seconds
+ above each 
+\family typewriter
+x_array
+\family default
+ coordinate point.
+ Since the overlap of smoothing domains is not allowed, checking is done
+ by the model to ensure that the specified input domain value is not excessive.
+\begin_inset Newline newline
+\end_inset
+
+One subtle consequence of the use of the 
+\family typewriter
+fraction
+\family default
+=TRUE feature of the PWL Time Controlled Source is that, in certain cases,
+ you may inadvertently create extreme smoothing of functions by choosing
+ inappropriate coordinate value points.
+ This can be demonstrated by considering a function described by three coordinat
+e pairs, such as (0,-1), (2,1), and (3,1).
+ In this case, with a 10% 
+\family typewriter
+input_domain
+\family default
+ value specified (
+\family typewriter
+fraction
+\family default
+=TRUE, 
+\family typewriter
+input_domain
+\family default
+=0.10), you would expect to see rounding occur between time=1.9 and time=2.1,
+ and nowhere else.
+ On the other hand, if you were to specify the same function using the coordinat
+e pairs (0,-100), (101,1) and (301,1), you would find that rounding occurs
+ between time=81 and time=121.
+ Clearly in the latter case the smoothing might cause an excessive divergence
+ from the intended linearity above and below time=101.
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage: 
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+a8 out pwl_cntl1 
+\end_layout
+
+\begin_layout LyX-Code
+ 
+\end_layout
+
+\begin_layout LyX-Code
+.model pwl_cntl1 pwlts(x_array=[0 1m 1.1m 2m 2.1m] 
+\end_layout
+
+\begin_layout LyX-Code
++                     y_array=[-0.2 -0.2 0.6 0.6 0.35] 
+\end_layout
+
+\begin_layout LyX-Code
++                     input_domain=0.2 fraction=TRUE
+\end_layout
+
+\begin_layout LyX-Code
++                     limit=TRUE)
 \end_layout
 
 \begin_layout Subsection
