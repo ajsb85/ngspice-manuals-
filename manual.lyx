@@ -1126,76 +1126,109 @@ Ngspice digital simulation is actually implemented as a special case of
 \end_layout
 
 \begin_layout Subsection
-Mixed-Level Simulation
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Mixed-Level-Simulation-(Electron"
+
+\end_inset
+
+Mixed-Level Simulation (Electronic and TCAD)
 \end_layout
 
 \begin_layout Standard
-Ngspice can simulate numerical device models for diodes and transistors
- in two different ways, either through the integrated DSIM simulator or
- interfacing to GSS TCAD system.
- DSIM is an internal C-based device simulator that is part of the CIDER
- simulator, the mixed-level simulator based on SPICE3f5.
- CIDER within ngspice provides circuit analyses, compact models for semiconducto
-r devices, and one- or two-dimensional numerical device models.
+Ngspice implements mixed-level simulation through the merging of its code
+ with CIDER (details see Chapt.
  
-\end_layout
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:CIDER-User’s-Manual"
 
-\begin_layout Subsubsection
-CIDER (DSIM)
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
-CIDER integrates the DSIM simulator with Spice3.
- It provides accurate, one- and two-dimensional numerical device models
+CIDER is a mixed-level circuit and device simulator that provides a direct
+ link between technology parameters and circuit performance.
+ A mixed-level circuit and device simulator can provide greater simulation
+ accuracy than a stand-alone circuit or device simulator by numerically
+ modeling the critical devices in a circuit.
+ Compact models can be used for noncritical devices.
+\end_layout
+
+\begin_layout Standard
+CIDER couples ngspice to a internal C-based device simulator, thus providing
+ circuit analyses, compact models for semiconductor devices, and an interactive
+ user interface.
+ CIDER provides accurate, one- and two-dimensional numerical device models
  based on the solution of Poisson's equation, and the electron and hole
  current-continuity equations.
- DSIM incorporates many of the same basic physical models found in the Stanford
- two-dimensional device simulator PISCES.
+ CIDER incorporates many of the same basic physical models found in the
+ the Stanford two-dimensional device simulator PISCES [PINT85].
  Input to CIDER consists of a SPICE-like description of the circuit and
  its compact models, and PISCES-like descriptions of the structures of numerical
 ly modeled devices.
  As a result, CIDER should seem familiar to designers already accustomed
  to these two tools.
- The CIDER input format has great flexibility and allows access to physical
- model parameters.
+\end_layout
+
+\begin_layout Standard
+The CIDER input format has great flexibility and allows increased access
+ to physical model parameters.
  New physical models have been added to allow simulation of state-of-the-art
  devices.
- These include transverse field mobility degradation important in scaled-down
- MOSFETs and a polysilicon model for poly-emitter bipolar transistors.
- Temperature dependence has been included over the range from -50C to 150C.
+ These include transverse field mobility degradation [GATE90] that is important
+ in scaled-down MOSFETs and a polysilicon model for poly-emitter bipolar
+ transistors.
+ Temperature dependence has been included for most physical models over
+ the range from -50°C to 150°C.
  The numerical models can be used to simulate all the basic types of semiconduct
 or devices: resistors, MOS capacitors, diodes, BJTs, JFETs and MOSFETs.
  BJTs and JFETs can be modeled with or without a substrate contact.
  Support has been added for the management of device internal states.
- 
-\end_layout
-
-\begin_layout Subsubsection
-GSS TCAD
-\end_layout
-
-\begin_layout Standard
-GSS is a TCAD software that enables two-dimensional numerical simulation
- of semiconductor device with well-known drift-diffusion and hydrodynamic
- method.
- GSS has Basic DDM (drift-diffusion method) solver, Lattice Temperature
- Corrected DDM solver, EBM (energy balance method) solver and Quantum corrected
- DDM solver based on density-gradient theory.
- The GSS program is directed via input statements by a user specified disk
- file.
- Supports triangle mesh generation and adaptive mesh refinement.
- Employs PMI (physical model interface) to support various materials, including
- compound semiconductor materials such as SiGe and AlGaAs.
- Supports DC sweep, transient and AC sweep calculations.
- The device can be stimulated by voltage or current source(s).
- 
+ Post-processing of device states can be performed using the control language
+ user interface of ngspice.
+ Previously computed states can be loaded into the program to provide accurate
+ initial guesses for subsequent analyses.
 \end_layout
 
 \begin_layout Standard
-GSS is no longer updated, but is still available as open source as a limited
- edition of the commercial GENIUS TCAD tool.
- This interface has not been tested with actual ngspice versions and may
- need some maintenance efforts.
+Details of the basic semiconductor equations and the physical models used
+ by CIDER are not provided in this manual.
+ Unfortunately, no other single source exists that describes all of the
+ relevant background material.
+ Comprehensive reviews of device simulation can be found in [PINT90] and
+ the book [SELB84].
+ CODECS (predecessor to CIDER) and its inversion-layer mobility model are
+ described in [MAYA88] and [LGATE90], respectively.
+ PISCES and its models are described in [PINT85].
+ Temperature dependencies for the PISCES models used by CIDER are available
+ in [SOLL90].
+\end_layout
+
+\begin_layout Standard
+For Linux users the cooperation of the TCAD software GSS with ngspice might
+ be of interest, see 
+\begin_inset CommandInset href
+LatexCommand href
+target "https://ngspice.sourceforge.io/gss.html"
+literal "false"
+
+\end_inset
+
+.
+ This project is no longer maintained however, but has moved into the Genius
+ simulator, still available as open source 
+\begin_inset CommandInset href
+LatexCommand href
+name "cogenda genius"
+target "http://www.cogenda.com/article/download"
+literal "false"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Section
@@ -2552,7 +2585,7 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Tabular
-<lyxtabular version="3" rows="27" columns="3">
+<lyxtabular version="3" rows="28" columns="3">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="middle">
 <column alignment="center" valignment="middle">
@@ -3147,7 +3180,7 @@ Numerical device for GSS
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:GSS,-Genius"
+reference "chap:Digital-Device-Models"
 
 \end_inset
 
@@ -3393,6 +3426,41 @@ Uniformly distributed RC line
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "sec:Uniform-Distributed-RC"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+U
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Basic digital building blocks using XSPIXE
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Digital-Device-Models"
 
 \end_inset
 
@@ -78279,136 +78347,258 @@ Compiling ngspice with ADMS with MS Visual Studio is not supported.
 \end_layout
 
 \begin_layout Chapter
-Mixed-Level Simulation (ngspice with TCAD)
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Digital-Device-Models"
+
+\end_inset
+
+Digital Device Models
 \end_layout
 
 \begin_layout Section
-Cider
+U devices (digital building blocks)
 \end_layout
 
 \begin_layout Standard
-Ngspice implements mixed-level simulation through the merging of its code
- with CIDER (details see Chapt.
- 
+If PS compatibility mode is set, ngspice supports .subckt statements which
+ contain entirely U* instances of digital gates, flip-flops and latches
+ (see chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:CIDER-User’s-Manual"
+reference "subsec:List-of-devices"
+
+\end_inset
+
+ for the list), timing and io models.
+ Typical rise/fall delays are estimated from the timing models.
+ The io models are ignored.
+ Other U* instances (such as LOGICEXP, PINDLY, and CONSTRAINT) in a .subckt
+ are not supported, and the .subckt will not be converted to XSPICE digital
+ primitives.
+ 
+\end_layout
+
+\begin_layout Standard
+These U devices are not meant to immediately describe digital circuits like
+ the 74xx or 40xx series.
+ However they are used in subcircuits to generate models for such circuits
+ (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Support-for-standard"
 
 \end_inset
 
 ).
 \end_layout
 
-\begin_layout Standard
-CIDER is a mixed-level circuit and device simulator that provides a direct
- link between technology parameters and circuit performance.
- A mixed-level circuit and device simulator can provide greater simulation
- accuracy than a stand-alone circuit or device simulator by numerically
- modeling the critical devices in a circuit.
- Compact models can be used for noncritical devices.
+\begin_layout Subsection
+General format
 \end_layout
 
-\begin_layout Standard
-CIDER couples the latest version of SPICE3 (version 3F.2) [JOHN92] to a internal
- C-based device simulator, DSIM.
- SPICE3 provides circuit analyses, compact models for semiconductor devices,
- and an interactive user interface.
- DSIM provides accurate, one- and two-dimensional numerical device models
- based on the solution of Poisson's equation, and the electron and hole
- current-continuity equations.
- DSIM incorporates many of the same basic physical models found in the the
- Stanford two-dimensional device simulator PISCES [PINT85].
- Input to CIDER consists of a SPICE-like description of the circuit and
- its compact models, and PISCES-like descriptions of the structures of numerical
-ly modeled devices.
- As a result, CIDER should seem familiar to designers already accustomed
- to these two tools.
- For example, SPICE3F.2 input files should run without modification, producing
- identical results.
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:List-of-devices"
+
+\end_inset
+
+List of devices available in ngspice
 \end_layout
 
-\begin_layout Standard
-CIDER is based on the mixed-level circuit and device simulator CODECS [MAYA88]
- and is a replacement for this program.
- The basic algorithms of the two programs are the same.
- Some of the differences between CIDER and CODECS are described below.
- The CIDER input format has greater flexibility and allows increased access
- to physical model parameters.
- New physical models have been added to allow simulation of state-of-the-art
- devices.
- These include transverse field mobility degradation [GATE90] that is important
- in scaled-down MOSFETs and a polysilicon model for poly-emitter bipolar
- transistors.
- Temperature dependence has been included for most physical models over
- the range from -50°C to 150°C.
- The numerical models can be used to simulate all the basic types of semiconduct
-or devices: resistors, MOS capacitors, diodes, BJTs, JFETs and MOSFETs.
- BJTs and JFETs can be modeled with or without a substrate contact.
- Support has been added for the management of device internal states.
- Post-processing of device states can be performed using the control language
- user interface of ngspice (formerly called NUTMEG in SPICE3).
- Previously computed states can be loaded into the program to provide accurate
- initial guesses for subsequent analyses.
- Finally, numerous small bugs have been discovered and fixed, and the program
- has been ported to a wider variety of computing platforms.
+\begin_layout LyX-Code
+Standard gates:
 \end_layout
 
-\begin_layout Standard
-Berkeley tradition calls for the naming of new versions of programs by affixing
- a (number, letter, number) triplet to the end of the program name.
- Under this scheme, CIDER should instead be named CODECS2A.l.
- However, tradition has been broken in this case because major incompatibilities
- exist between the two programs and because it was observed that the acronym
- CODECS is already used in the analog design community to refer to coder-decoder
- circuits.
+\begin_layout LyX-Code
+BUF        buffer
 \end_layout
 
-\begin_layout Standard
-Details of the basic semiconductor equations and the physical models used
- by CIDER are not provided in this manual.
- Unfortunately, no other single source exists that describes all of the
- relevant background material.
- Comprehensive reviews of device simulation can be found in [PINT90] and
- the book [SELB84].
- CODECS and its inversion-layer mobility model are described in [MAYA88]
- and LGATE90], respectively.
- PISCES and its models are described in [PINT85].
- Temperature dependencies for the PISCES models used by CIDER are available
- in [SOLL90].
+\begin_layout LyX-Code
+INV        inverter
+\end_layout
+
+\begin_layout LyX-Code
+AND        AND gate
+\end_layout
+
+\begin_layout LyX-Code
+NAND       NAND gate
+\end_layout
+
+\begin_layout LyX-Code
+OR         OR gate
+\end_layout
+
+\begin_layout LyX-Code
+NOR        NOR gate
+\end_layout
+
+\begin_layout LyX-Code
+XOR        exclusive OR gate
+\end_layout
+
+\begin_layout LyX-Code
+NXOR       exclusive NOR gate
+\end_layout
+
+\begin_layout LyX-Code
+BUFA       buffer array
+\end_layout
+
+\begin_layout LyX-Code
+INVA       inverter array
+\end_layout
+
+\begin_layout LyX-Code
+ANDA       AND gate array
+\end_layout
+
+\begin_layout LyX-Code
+NANDA      NAND gate array
+\end_layout
+
+\begin_layout LyX-Code
+ORA        OR gate array
+\end_layout
+
+\begin_layout LyX-Code
+NORA       NOR gate array
+\end_layout
+
+\begin_layout LyX-Code
+XORA       exclusive OR gate array
+\end_layout
+
+\begin_layout LyX-Code
+NXORA      exclusive NOR gate array
+\end_layout
+
+\begin_layout LyX-Code
+AO         AND-OR compound gate
+\end_layout
+
+\begin_layout LyX-Code
+OA         OR-AND compound gate
+\end_layout
+
+\begin_layout LyX-Code
+AOI        AND-NOR compound gate
+\end_layout
+
+\begin_layout LyX-Code
+OAI        OR-NAND compound gate
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Tristate gates:
+\end_layout
+
+\begin_layout LyX-Code
+BUF3       buffer
+\end_layout
+
+\begin_layout LyX-Code
+INV3       inverter
+\end_layout
+
+\begin_layout LyX-Code
+AND3       AND gate
+\end_layout
+
+\begin_layout LyX-Code
+NAND3      NAND gate
+\end_layout
+
+\begin_layout LyX-Code
+OR3        OR gate
+\end_layout
+
+\begin_layout LyX-Code
+NOR3       NOR gate
+\end_layout
+
+\begin_layout LyX-Code
+XOR3       exclusive OR gate
+\end_layout
+
+\begin_layout LyX-Code
+NXOR3      exclusive NOR gate
+\end_layout
+
+\begin_layout LyX-Code
+BUF3A      buffer array
+\end_layout
+
+\begin_layout LyX-Code
+INV3A      inverter array
+\end_layout
+
+\begin_layout LyX-Code
+AND3A      AND gate array
+\end_layout
+
+\begin_layout LyX-Code
+NAND3A     NAND gate array
+\end_layout
+
+\begin_layout LyX-Code
+OR3A       OR gate array
+\end_layout
+
+\begin_layout LyX-Code
+NOR3A      NOR gate array
+\end_layout
+
+\begin_layout LyX-Code
+XOR3A      exclusive OR gate array
+\end_layout
+
+\begin_layout LyX-Code
+NXOR3A     exclusive NOR gate array
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Flip-flops and latches:
+\end_layout
+
+\begin_layout LyX-Code
+DFF        D-type flip-flop, positive-edge triggered
+\end_layout
+
+\begin_layout LyX-Code
+JKFF       J-K flip-flop, negative-edge triggered
+\end_layout
+
+\begin_layout LyX-Code
+DLTCH      D-type latch
+\end_layout
+
+\begin_layout LyX-Code
+SRFF       S-R flip-flop
+\end_layout
+
+\begin_layout LyX-Code
+
 \end_layout
 
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
-name "sec:GSS,-Genius"
+name "sec:Support-for-standard"
 
 \end_inset
 
-GSS, Genius
-\end_layout
-
-\begin_layout Standard
-For Linux users the cooperation of the TCAD software GSS with ngspice might
- be of interest, see 
-\begin_inset CommandInset href
-LatexCommand href
-target "http://ngspice.sourceforge.net/gss.html"
-literal "false"
-
-\end_inset
-
-.
- This project is no longer maintained however, but has moved into the Genius
- simulator, still available as open source 
-\begin_inset CommandInset href
-LatexCommand href
-name "cogenda genius"
-target "http://www.cogenda.com/article/download"
-literal "false"
-
-\end_inset
-
-.
+Support for standard digital devices
 \end_layout
 
 \begin_layout Chapter
