@@ -68137,6 +68137,26 @@ Analog delay
 \end_layout
 
 \begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:    cm_delay
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:   delay
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "analog delay line"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
 PORT_TABLE:
 \end_layout
 
@@ -68402,6 +68422,330 @@ Due to the fact that time steps are not constant during a transient simulation,
  So in a sinusoidal wave we will see a distortion < 0.3% for 1000 steps per
  sin cycle.
  
+\end_layout
+
+\begin_layout Subsection
+Potentiometer
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:  potentiometer
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:   cm_potentiometer
+\end_layout
+
+\begin_layout LyX-Code
+Description:       "potentiometer"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:         r0                   wiper             
+\end_layout
+
+\begin_layout LyX-Code
+Description:       "pot connection 0"   "wiper contact"    
+\end_layout
+
+\begin_layout LyX-Code
+Direction:         inout                inout              
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:      g                    g
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:     [g]                  [g]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:            no                   no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:     -                    -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:      no                   no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:         r1
+\end_layout
+
+\begin_layout LyX-Code
+Description:       "pot connection 1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:         inout  
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:      g
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:     [g]  
+\end_layout
+
+\begin_layout LyX-Code
+Vector:            no  
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:     -  
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:      no  
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:    position
+\end_layout
+
+\begin_layout LyX-Code
+Description:       "position of wiper connection (0.0 to 1.0)"  
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:         real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:     0.5
+\end_layout
+
+\begin_layout LyX-Code
+Limits:            [0.0 1.0]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:            no  
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:     -  
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:      yes  
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:    log                    r	
+\end_layout
+
+\begin_layout LyX-Code
+Description:       "log-linear switch"    "total resistance"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:         boolean                real 
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:     FALSE                  1.0e5	 
+\end_layout
+
+\begin_layout LyX-Code
+Limits:            -                      - 
+\end_layout
+
+\begin_layout LyX-Code
+Vector:            no                     no 
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:     -                      - 
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:      yes                    yes 
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:    log_multiplier	
+\end_layout
+
+\begin_layout LyX-Code
+Description:       "multiplier constant for log resistance"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:         real 
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:     1.0 
+\end_layout
+
+\begin_layout LyX-Code
+Limits:            - 
+\end_layout
+
+\begin_layout LyX-Code
+Vector:            no      
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:     -       
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:      yes     
+\end_layout
+
+\begin_layout Description
+\noindent
+\align left
+Description: A resistance potentiometer with three connections: 
+\family typewriter
+r0
+\family default
+, 
+\family typewriter
+wiper
+\family default
+ , and 
+\family typewriter
+r1
+\family default
+.
+ Parameter
+\family typewriter
+ position
+\family default
+ determines the lower and upper portions of the resistance.
+ 
+\shape italic
+Rlower
+\shape default
+ is located between 
+\family typewriter
+r0
+\family default
+ and 
+\family typewriter
+wiper
+\family default
+, 
+\shape italic
+Rupper
+\shape default
+ between 
+\family typewriter
+wiper
+\family default
+ and
+\family typewriter
+ r1
+\family default
+.
+ If 
+\family typewriter
+log
+\family default
+ is set to FALSE, 
+\begin_inset Formula $Rlower=position*r$
+\end_inset
+
+.
+ If log is set to TRUE, then 
+\begin_inset Formula $Rlower=r*10^{-position*log\_multiplier}$
+\end_inset
+
+.
+ For 
+\shape italic
+Rupper
+\shape default
+ we always have 
+\begin_inset Formula $Rupper=r-Rlower$
+\end_inset
+
+.
+ 
+\begin_inset Formula $position<=0$
+\end_inset
+
+ is resolved to 
+\begin_inset Formula $position=1e-9$
+\end_inset
+
+, 
+\begin_inset Formula $position>=1$
+\end_inset
+
+ is resolved to 
+\begin_inset Formula $position=0.999999999$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout LyX-Code
+Example SPICE Usage:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Apot r0 w r1 potmod
+\end_layout
+
+\begin_layout LyX-Code
+.model potmod potentiometer(position=0.45 r=1k log=FALSE log_multiplier=1)
 \end_layout
 
 \begin_layout LyX-Code
