@@ -28914,7 +28914,7 @@ DBRIDGE 2 10 DIODE1
 
 \begin_layout Plain Layout
 
-DCLMP 3 7 DMOD AREA=3.0 IC=0.2
+DCLMP aa cc DMOD AREA=3.0 IC=0.2
 \end_layout
 
 \end_inset
@@ -28944,7 +28944,7 @@ n+
 n-
 \family default
 \series default
- are the positive and negative nodes, respectively.
+ are the positive (anode) and negative (cathode) nodes, respectively.
  
 \family typewriter
 \series bold
@@ -32558,7 +32558,7 @@ status open
 
 \begin_layout Plain Layout
 
-.model DMOD D (bv=50 is=1e-13 n=1.05)
+.model DIODE1 D (bv=50 is=1e-13 n=1.05)
 \end_layout
 
 \end_inset
