@@ -3433,7 +3433,7 @@ reference "sec:Uniform-Distributed-RC"
 
 \end_inset
 
-
+*
 \end_layout
 
 \end_inset
@@ -3453,7 +3453,7 @@ U
 \begin_inset Text
 
 \begin_layout Plain Layout
-Basic digital building blocks using XSPIXE
+Basic digital building blocks using XSPICE
 \end_layout
 
 \end_inset
@@ -3468,7 +3468,7 @@ reference "chap:Digital-Device-Models"
 
 \end_inset
 
-
+*
 \end_layout
 
 \end_inset
@@ -3677,6 +3677,17 @@ ngspice element types
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+*) For a disambiguation see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:URC-transmission-line"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -78705,7 +78716,7 @@ Digital Device Models
 \end_layout
 
 \begin_layout Section
-U devices (digital building blocks)
+U devices (basic digital building blocks)
 \end_layout
 
 \begin_layout Standard
@@ -78722,8 +78733,8 @@ reference "subsec:List-of-devices"
  Typical rise/fall delays are estimated from the timing models.
  The io models are ignored.
  Other U* instances (such as LOGICEXP, PINDLY, and CONSTRAINT) in a .subckt
- are not supported, and the .subckt will not be converted to XSPICE digital
- primitives.
+ are not (yet) supported, and such .subckt will not be converted to XSPICE
+ digital primitives.
  
 \end_layout
 
@@ -78739,10 +78750,128 @@ reference "sec:Support-for-standard"
 \end_inset
 
 ).
+ Their syntax is mostly compatible to the Micro-Cap and PSPICE simulators.
 \end_layout
 
 \begin_layout Subsection
 General format
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+U<name> <basic type> [(<parameter value>*)]
+\end_layout
+
+\begin_layout Plain Layout
+
++<digital power node> <digital ground node> <node>*
+\end_layout
+
+\begin_layout Plain Layout
+
++<timing model name> <I/O model name>
+\end_layout
+
+\begin_layout Plain Layout
+
++[MNTYMXDLY=<delay select value>]
+\end_layout
+
+\begin_layout Plain Layout
+
++[IO_LEVEL=<interface subcircuit select value>]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Example:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+U2 AND(2) $G_DPWR $G_DGND  4 5 6
+\end_layout
+
+\begin_layout Plain Layout
+
++ M2 IOM2 IO_LEVEL=0 MNTYMXDLY=2
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL M2 UGATE ()
+\end_layout
+
+\begin_layout Plain Layout
+
+.MODEL IOM2 UIO (INLD=0 OUTLD=0 DRVH=50 DRVL=50 ATOD1="ATOD1" 
+\end_layout
+
+\begin_layout Plain Layout
+
++ DTOA1="DTOD1" ATOD2="ATOD2" DTOA2="DTOD2" ATOD3="ATOD3" DTOA3="DTOD3"
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
++ ATOD4="ATOD4" DTOA4="DTOD4" TSWLH1=0 TSWLH2=0 TSWLH3=0 TSWLH4=0 
+\end_layout
+
+\begin_layout Plain Layout
+
++ TSWHL1=0 TSWHL2=0 TSWHL3=0 TSWHL4=0 DIGPOWER="DIGPOWER")
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -78752,7 +78881,7 @@ name "subsec:List-of-devices"
 
 \end_inset
 
-List of devices available in ngspice
+List of devices available in ngspice (basic types)
 \end_layout
 
 \begin_layout LyX-Code
@@ -78935,6 +79064,56 @@ DLTCH      D-type latch
 SRFF       S-R flip-flop
 \end_layout
 
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:URC-transmission-line"
+
+\end_inset
+
+URC transmission line versus U devices
+\end_layout
+
+\begin_layout Standard
+For the first time ngspice may have a naming conflict, in that the reference
+ designator U is used for two different devices, the Uniformly distributet
+ RC line and the U devices, our digital basic types or primitives.
+\end_layout
+
+\begin_layout Labeling
+\labelwidthstring 00.00.0000
+
+\series bold
+U-devices
+\series default
+ require the compatibility mode flag (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode"
+
+\end_inset
+
+) set to 
+\family typewriter
+PS
+\family default
+.
+ In addition U devices are recognized only when they occur inside of a subcircui
+t.
+ Finally the basic type (second token in the U instance line) has to fit
+ to the list of basic types given in the table above.
+\end_layout
+
+\begin_layout Labeling
+\labelwidthstring 00.00.0000
+
+\series bold
+URC
+\series default
+ in any other case ngspice will assume an URC (uniformly distributed) transmissi
+on line.
+\end_layout
+
 \begin_layout LyX-Code
 
 \end_layout
@@ -78947,6 +79126,215 @@ name "sec:Support-for-standard"
 \end_inset
 
 Support for standard digital devices
+\end_layout
+
+\begin_layout Standard
+The digital primitives (U devices) are the basic building blocks of the
+ models for digital ICs used in ngspice.
+ An example of a simple subcircuit model for a And Gate is listed below:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example: 74LV08A Quad 2-Input And Gate
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* ------------------------- 74LV08A ------
+\end_layout
+
+\begin_layout Plain Layout
+
+*  Quad 2-Input And Gate
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+*  TI PDF File
+\end_layout
+
+\begin_layout Plain Layout
+
+*  bss    2/21/03
+\end_layout
+
+\begin_layout Plain Layout
+
+*
+\end_layout
+
+\begin_layout Plain Layout
+
+.SUBCKT 74LV08A  1A 1B 1Y
+\end_layout
+
+\begin_layout Plain Layout
+
++     optional: DPWR_3V=$G_DPWR_3V DGND_3V=$G_DGND_3V
+\end_layout
+
+\begin_layout Plain Layout
+
++     params: MNTYMXDLY=0 IO_LEVEL=0
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+U1 and(2) DPWR_3V DGND_3V
+\end_layout
+
+\begin_layout Plain Layout
+
++     1A 1B 1Y
+\end_layout
+
+\begin_layout Plain Layout
+
++     DLY_LV08 IO_LV-A MNTYMXDLY={MNTYMXDLY} IO_LEVEL={IO_LEVEL}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.model DLY_LV08 ugate
+\end_layout
+
+\begin_layout Plain Layout
+
++ (tplhTY=7.5ns tplhMX=12.3ns tphlTY=7.5ns tphlMX=12.3ns)
+\end_layout
+
+\begin_layout Plain Layout
+
+ 
+\end_layout
+
+\begin_layout Plain Layout
+
+.ENDS  74LV08A
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The circuit example 
+\family typewriter
+ex4.cir
+\family default
+ in 
+\family typewriter
+ngspice
+\backslash
+examples
+\backslash
+p-to-n-examples
+\family default
+ (or link 
+\begin_inset CommandInset href
+LatexCommand href
+name "examples for PSPICE to ngspice compatibility"
+target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/examples/p-to-n-examples/"
+literal "false"
+
+\end_inset
+
+), together with the stimulus file
+\family typewriter
+ ex4.stim
+\family default
+ presents a fully digital, event based full-adder simulation with 74xx series
+ ICs.
+ The internal plotting capability of ngspice is used.
+ 
+\family typewriter
+ex5.cir
+\family default
+ with the stimulus file
+\family typewriter
+ ex5.stim
+\family default
+ demonstrates the conversion of a dff.
+ 
+\family typewriter
+ex283.cir
+\family default
+ is a 74283 4-bit full adder, with stimulus and involving 
+\begin_inset CommandInset href
+LatexCommand href
+name "GTKWave"
+target "https://gtkwave.sourceforge.net/"
+literal "false"
+
+\end_inset
+
+ for plotting.
+\end_layout
+
+\begin_layout Standard
+A set of such models for the 74xx dvices currently supported by ngspice
+ is available from the 
+\begin_inset CommandInset href
+LatexCommand href
+name "ngspice models"
+target "https://ngspice.sourceforge.io/modelparams.html"
+literal "false"
+
+\end_inset
+
+ as 
+\begin_inset CommandInset href
+LatexCommand href
+name "74xx-models.7z"
+target "https://ngspice.sourceforge.io/model-parameters/74xx-models.7z"
+literal "false"
+
+\end_inset
+
+, derived from the Micro-Cap library.
 \end_layout
 
 \begin_layout Chapter
