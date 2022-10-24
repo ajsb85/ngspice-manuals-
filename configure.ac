@@ -13,7 +13,7 @@
 # To regenerate the configure script call
 #    autoreconf  -vi
 
-AC_INIT(ngspice-doc,37,[http://ngspice.sourceforge.net/bugrep.html])
+AC_INIT(ngspice-doc,38,[http://ngspice.sourceforge.net/bugrep.html])
 AC_PREREQ(2.61)
 
 AC_CONFIG_AUX_DIR(config)
