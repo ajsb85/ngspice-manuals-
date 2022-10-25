@@ -94962,21 +94962,15 @@ $ make check
 from within your compilation and development shell.
  A sequence of simulations is thus started, its outputs compared to given
  output files by comparisons string by string.
- This feature is momentarily used only to check for the BSIM3 model (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "subsec:BSIM3-model"
-
-\end_inset
-
-) and the XSPICE extension (
+ This feature is momentarily used to check for some basic procedures and
+ the XSPICE extension (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cha:Behavioral-Modeling"
 
 \end_inset
 
-).
+) as a regression test.
  Several other input files located in directory 
 \family sans
 ngspice/tests
@@ -94985,7 +94979,14 @@ ngspice/tests
 \end_layout
 
 \begin_layout Standard
-Today's very complex device models (BSIM4 (see 
+Today's very complex device models (BSIM3 (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:BSIM3-model"
+
+\end_inset
+
+), BSIM4 (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:BSIM4-model"
@@ -95008,8 +95009,8 @@ reference "subsec:HiSIM-models-of"
  A major advantage is the scalability of the diff comparisons, which check
  for equality within a given tolerance.
  A set of Perl modules cares for input, output and comparisons of the models.
- Currently BSIM3, BSIM4, BSIMSOI4, HiSIM, and HiSIM_HV models implement
- the new test.
+ Currently BSIM3, BSIM4, BSIMSOI4, HICUM2, HiSIM, and HiSIM_HV models implement
+ the QA test.
  You may invoke it by running the command given above or by
 \end_layout
 
@@ -95041,6 +95042,25 @@ reference "subsec:ngspice-mingw-or"
 \end_inset
 
 ) to run the CMC tests, and you have to have Perl installed!
+\end_layout
+
+\begin_layout Standard
+As these tests may consume a considerable amount of CPU time, there is a
+ configure option 
+\family typewriter
+\series bold
+--enable-shortcheck
+\family default
+\series default
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Options-Specific-to"
+
+\end_inset
+
+ available, providing a strongly reduced runtime, because besides some regressio
+n tests only BSIM3 and BSM4 devices are checked.
 \end_layout
 
 \begin_layout Standard
@@ -169654,6 +169674,17 @@ reference "subsec:.SP-S-Parameter"
 \end_inset
 
 ).
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-shortcheck
+\family default
+\series default
+ Enables a 'make check' with strongly reduced runtime.
+ Besides some regression tests only BSIM3 and BSM4 devices are checked.
 \end_layout
 
 \begin_layout Subsubsection
