@@ -125514,6 +125514,12 @@ me) as parameter and returns a pointer to a vector_info struct.
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:int-ngSpice_Circ(char**)"
+
+\end_inset
+
 int ngSpice_Circ(char**)
 \end_layout
 
@@ -125606,6 +125612,39 @@ reference "sec:ngspice-parallel"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Subsubsection
+char *ngCM_Input_Path(char*)
+\end_layout
+
+\begin_layout Standard
+Some XSPICE code models are supposed to read their input data (e.g.
+ digital stimulus data) from a file, like the Digital Source (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Digital-Source"
+
+\end_inset
+
+).
+ There is a certain search sequence for the location of this input file,
+ e.g.
+ the current directory or the directory of the previous input (e.g.
+ the netlist).
+ However, when the netlist is entered into shared ngspice via the function
+ int ngSpice_Circ(char**) (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:int-ngSpice_Circ(char**)"
+
+\end_inset
+
+), there will be no information available about a previous input directory.
+ Therefore ngCM_Input_Path allows to send such directory information to
+ the XSPICE code models.
+ Its return string is the newly set directory path, if sent with argument
+ NULL, it will return the currently available search path.
 \end_layout
 
 \begin_layout Subsubsection
