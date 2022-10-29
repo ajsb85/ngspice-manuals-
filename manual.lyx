@@ -117145,25 +117145,30 @@ d to in the ngspice source).
 
  
 \family typewriter
-set sourcepath = ( e:/ D:/ .
- c:/spice/examples )
+setcs sourcepath = ( e:/ D:/ .
+ c:/Spice/Examples )
 \begin_inset Newline newline
 \end_inset
 
 
 \family default
  will overwrite the default.
+
+\family typewriter
+ setcs
+\family default
+ is used to keep upper case letters.
  The search sequence now is: current directory, 
 \family sans
 e:/
 \family default
 , 
 \family sans
-d:/
+D:/
 \family default
 , current directory (again due to .), 
 \family sans
-c:/spice/examples
+c:/Spice/Examples
 \family default
 .
  'Current directory' is depending on the OS.
@@ -117173,7 +117178,7 @@ c:/spice/examples
 
  
 \family typewriter
-set sourcepath = ( D:/mypath/input $sourcepath )
+setcs sourcepath = ( D:/mypath/input $sourcepath )
 \begin_inset Newline newline
 \end_inset
 
