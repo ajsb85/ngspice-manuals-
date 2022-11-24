@@ -133,6 +133,7 @@ Holger Vogt, Giles Atkinson, Paolo Nenzi, Dietmar Warning
 \begin_inset Newline newline
 \end_inset
 
+
 \end_layout
 
 \begin_layout Standard
@@ -18183,7 +18184,7 @@ status open
 
 \begin_layout Plain Layout
 
-PULSE(V1 V2 TD TR TF PW PER PHASE)
+PULSE(V1 V2 TD TR TF PW PER NPULSES)
 \end_layout
 
 \end_inset
@@ -18202,7 +18203,7 @@ status open
 
 \begin_layout Plain Layout
 
-VIN 3 0 PULSE(-1 1 2NS 2NS 2NS 50NS 100NS)
+VIN 3 0 PULSE(-1 1 2NS 2NS 2NS 50NS 100NS 5)
 \end_layout
 
 \end_inset
@@ -18546,7 +18547,7 @@ sec
 \begin_inset Text
 
 \begin_layout Plain Layout
-PHASE
+NP
 \end_layout
 
 \end_inset
@@ -18555,7 +18556,7 @@ PHASE
 \begin_inset Text
 
 \begin_layout Plain Layout
-Phase
+Number of Pulses *)
 \end_layout
 
 \end_inset
@@ -18564,7 +18565,7 @@ Phase
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0
+unlimited
 \end_layout
 
 \end_inset
@@ -18573,7 +18574,7 @@ Phase
 \begin_inset Text
 
 \begin_layout Plain Layout
-degrees
+-
 \end_layout
 
 \end_inset
@@ -18587,7 +18588,8 @@ degrees
 \end_layout
 
 \begin_layout Standard
-A single pulse, without phase offset, is described by the following table:
+A single pulse, without repetition count or phase offset, is described by
+ the following table:
 \end_layout
 
 \begin_layout Standard
@@ -18745,6 +18747,28 @@ V1
 
 \begin_layout Standard
 Intermediate points are determined by linear interpolation.
+\end_layout
+
+\begin_layout Standard
+*) If compatibility mode (see
+\family sans
+ 
+\family default
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode"
+
+\end_inset
+
+)
+\family sans
+ set ngbehavior=xs
+\family default
+ is set in .spiceinit, the 8th parameter is the phase of the pulse signal
+ (in degrees), which results in forward running (pos.
+ value) or a delay (neg.
+ value) of the pulse sequence.
 \end_layout
 
 \begin_layout Subsection
