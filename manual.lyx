@@ -85284,6 +85284,12 @@ returns the area under v(2) inside the time interval between 2 ms and 3
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:param"
+
+\end_inset
+
 param
 \end_layout
 
@@ -85432,6 +85438,12 @@ The expression may not contain vectors like v(10), e.g.
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:par('expression'-)"
+
+\end_inset
+
 par(
 \series medium
 \shape italic
@@ -85574,6 +85586,52 @@ Note that a B-source, and therefore the
 par('...')
 \family default
  feature, operates on values of type complex in AC analysis mode.
+\end_layout
+
+\begin_layout Standard
+Both 
+\family typewriter
+param
+\family default
+ and 
+\family typewriter
+par
+\family default
+ are not available for the
+\family typewriter
+ meas
+\family default
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Meas*:-Mesurements-on"
+
+\end_inset
+
+) inside of a .control section, where
+\family typewriter
+ meas
+\family default
+ with 
+\family typewriter
+par
+\family default
+ or 
+\family typewriter
+param
+\family default
+ may be replaced by 
+\family typewriter
+let
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Let:-Assign-a"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -105675,7 +105733,25 @@ par(
  (
 \begin_inset CommandInset ref
 LatexCommand ref
+reference "subsec:par('expression'-)"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
 reference "subsec:par('expression'):-Algebraic-expressions"
+
+\end_inset
+
+) and 
+\family typewriter
+param
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:param"
 
 \end_inset
 
@@ -105689,7 +105765,14 @@ reference "subsec:par('expression'):-Algebraic-expressions"
 \series bold
 let
 \series default
- command instead, giving 
+ command (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Let:-Assign-a"
+
+\end_inset
+
+) instead, giving 
 \family typewriter
 let vec_new = 
 \family default
