@@ -3690,6 +3690,10 @@ reference "subsec:URC-transmission-line"
 Some naming conventions
 \end_layout
 
+\begin_layout Subsubsection
+Lines
+\end_layout
+
 \begin_layout Standard
 Fields on a line are separated by one or more blanks, a comma, an equal
  (
@@ -3705,7 +3709,15 @@ Fields on a line are separated by one or more blanks, a comma, an equal
  with column 2.
  A name field must begin with a letter (A through Z) and cannot contain
  any delimiters.
- A number field may be an integer field (12, -44), a floating point field
+ 
+\end_layout
+
+\begin_layout Subsubsection
+Numbers
+\end_layout
+
+\begin_layout Standard
+A number field may be an integer field (12, -44), a floating point field
  (3.14159), either an integer or floating point number followed by an integer
  exponent (1e-14, 2.65e3), or either an integer or a floating point number
  followed by one of the following scale factors:
@@ -4103,6 +4115,10 @@ Ngspice scale factors
 
 \end_layout
 
+\begin_layout Subsubsection
+Letters following a number
+\end_layout
+
 \begin_layout Standard
 Letters immediately following a number that are not scale factors are ignored,
  and letters immediately following a scale factor are ignored.
@@ -4169,9 +4185,13 @@ reference "subsec:Compatibility-mode-1-1"
  2K7 or 100R.
 \end_layout
 
+\begin_layout Subsubsection
+Node names
+\end_layout
+
 \begin_layout Standard
-Nodes names may be arbitrary character strings and are case insensitive,
- if ngspice is used in batch mode (
+Node names may be arbitrary character strings (exceptions see below) and
+ are case insensitive, if ngspice is used in batch mode (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:Batch-mode"
@@ -4199,7 +4219,18 @@ reference "subsec:Interactive-mode-with"
 not
 \series default
  starting with a number.
- The ground node must be named `
+ The following characters = % ( ) , [ ] < > ~ are not allowed in a node
+ name, especially when XSPICE code models are used (they have their special
+ meanings then).
+ 
+\end_layout
+
+\begin_layout Subsubsection
+Ground node
+\end_layout
+
+\begin_layout Standard
+The ground node must be named `
 \family typewriter
 \series medium
 0
@@ -4240,6 +4271,10 @@ Each circuit has to have a ground node (gnd or 0)!
 \family default
  are distinct nodes in ngspice but not in SPICE2.
  
+\end_layout
+
+\begin_layout Subsubsection
+Topological constraints
 \end_layout
 
 \begin_layout Standard
