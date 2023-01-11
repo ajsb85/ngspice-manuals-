@@ -78532,7 +78532,7 @@ More details of controls on automatic bridging can found as a comment in
 \end_layout
 
 \begin_layout Chapter
-Verilog A Device models
+Verilog-A Compact Device Models
 \end_layout
 
 \begin_layout Section
@@ -78540,7 +78540,8 @@ Introduction
 \end_layout
 
 \begin_layout Standard
-New compact device models today are released as Verilog-A code.
+New compact device models today are released as Verilog-A code, a analog
+ subset of Verilog-AMS.
  Well-known examples are BSIMBULK, BSIMCMG, PSP, HiSIM or HICUM.
  The 
 \begin_inset CommandInset href
@@ -78575,6 +78576,8 @@ literal "false"
 
  compiler, which translates Verilog-A device models into dynamically loadable
  libraries.
+ User-defined Verilog-A models may be compiled and loaded into ngspice as
+ well.
  Currently Linux and MS Windows are supported, OSDI/OpenVAF for macOS is
  not yet available.
  We are thankful to 
@@ -78590,20 +78593,107 @@ literal "false"
 \end_layout
 
 \begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:OSDI/OpenVAF"
+
+\end_inset
+
 OSDI/OpenVAF
 \end_layout
 
 \begin_layout Standard
 OSDI is a simulator independent interface for device models.
- OpenVAF compiles Verilog-A files to shared libraries that conform to OSDI.
+ ngspice-39 contains an integrated adapter to serve this interface and communica
+te with the compiled shared library device models.
+ The shared library models are linked into ngspice dynamically at runtime
+ with the pre_odsi (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Pre_ODSI:-load-a"
+
+\end_inset
+
+) .control language command.
+\end_layout
+
+\begin_layout Standard
+OpenVAF compiles Verilog-A compact device model files into shared libraries
+ that conform to the OSDI interface.
+ The model descriptions have to comply with the standard 
+\begin_inset CommandInset href
+LatexCommand href
+name "Verilog-AMS LRM 2.x"
+target "https://www.accellera.org/images/downloads/standards/v-ams/VAMS-LRM-2-4.pdf"
+literal "false"
+
+\end_inset
+
+.
+ Other restrictions may apply.
+ For example as of ngspice-39, the small signal noise simulation (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.NOISE:-Noise-Analysis"
+
+\end_inset
+
+) is not yet supported.
+ Please consult the 
+\begin_inset CommandInset href
+LatexCommand href
+name "OpenVAF web pages"
+target "https://openvaf.semimod.de/"
+literal "false"
+
+\end_inset
+
+ for further information.
 \end_layout
 
 \begin_layout Section
 How to create and apply OpenVAF models
 \end_layout
 
+\begin_layout Subsection
+Preparing for simulation
+\end_layout
+
+\begin_layout Standard
+Download OpenVAF
+\end_layout
+
+\begin_layout Standard
+Download or prepare Verilog-A compact device models
+\end_layout
+
+\begin_layout Standard
+Compile the models
+\end_layout
+
+\begin_layout Standard
+Place the models into t.b.d.
+ or to any other directory
+\end_layout
+
+\begin_layout Standard
+Prepare the device model parameters
+\end_layout
+
+\begin_layout Standard
+Prepare the ngspice netlist, place the pre_osdi command
+\end_layout
+
+\begin_layout Standard
+Run the simulation
+\end_layout
+
+\begin_layout Subsection
+OSDI/OpenVAF examples distributed with ngspice
+\end_layout
+
 \begin_layout Section
-ADMS
+ADMS (deprecated)
 \end_layout
 
 \begin_layout Subsection
@@ -78651,6 +78741,8 @@ literal "false"
 \end_inset
 
 ).
+ Unfortunately the compiled models are not bug-free and should not be used
+ in any productive environment.
  ADMS for ngspice is deprecated and will be removed in a coming release.
 \end_layout
 
@@ -107383,6 +107475,73 @@ reference "subsec:Source:-Read-a"
 \end_inset
 
 ) .
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Pre_ODSI:-load-a"
+
+\end_inset
+
+Pre_ODSI: load a *.osdi compact device model shared library
+\end_layout
+
+\begin_layout Standard
+Compact device models, written in Verilog-A HDL and compiled with OpenVAF
+ (see
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:OSDI/OpenVAF"
+
+\end_inset
+
+) are loaded dynamically at runtime.
+ Several models may be loaded for a single simulation run.
+ Please add these commands at the beginning of the .control section.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+pre_osdi osdi_libs/bsimbulk107.osdi osdi_libs/psp103.osdi
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
