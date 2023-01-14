@@ -78947,20 +78947,21 @@ U devices (basic digital building blocks)
 
 \begin_layout Standard
 If PS compatibility mode is set, ngspice supports .subckt statements which
- contain entirely U* instances of digital gates, flip-flops and latches
- (see chapter 
+ contain entirely U* instances of digital gates, flip-flops, latches, LOGICEXP
+ and PINDLY behavioral primitives (see chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:List-of-devices"
 
 \end_inset
 
- for the list), timing and io models.
- Typical rise/fall delays are estimated from the timing models.
- The io models are ignored.
- Other U* instances (such as LOGICEXP, PINDLY, and CONSTRAINT) in a .subckt
- are not (yet) supported, and such .subckt will not be converted to XSPICE
- digital primitives.
+ for the list), and timing models.
+ Typical rise/fall delays are estimated from the timing models and PINDLY
+ statements.
+ CONSTRAINT primitives and io models are ignored.
+ Other U* instances (such as DLYLINE, RAM, ROM, STIM and PLAs) in a .subckt
+ are not supported, and such .subckt will not be converted to XSPICE digital
+ primitives.
  
 \end_layout
 
@@ -79071,18 +79072,22 @@ U2 AND(2) $G_DPWR $G_DGND  4 5 6
 
 \begin_layout Plain Layout
 
-.MODEL IOM2 UIO (INLD=0 OUTLD=0 DRVH=50 DRVL=50 ATOD1="ATOD1" 
+.MODEL IOM2 UIO (INLD=0 OUTLD=0 DRVH=50 DRVL=50 
 \end_layout
 
 \begin_layout Plain Layout
 
-+ DTOA1="DTOD1" ATOD2="ATOD2" DTOA2="DTOD2" ATOD3="ATOD3" DTOA3="DTOD3"
- 
++ ATOD1="ATOD1" DTOA1="DTOD1" ATOD2="ATOD2" DTOA2="DTOD2" 
 \end_layout
 
 \begin_layout Plain Layout
 
-+ ATOD4="ATOD4" DTOA4="DTOD4" TSWLH1=0 TSWLH2=0 TSWLH3=0 TSWLH4=0 
++ ATOD3="ATOD3" DTOA3="DTOD3" ATOD4="ATOD4" DTOA4="DTOD4"
+\end_layout
+
+\begin_layout Plain Layout
+
++ TSWLH1=0 TSWLH2=0 TSWLH3=0 TSWLH4=0 
 \end_layout
 
 \begin_layout Plain Layout
@@ -79288,6 +79293,26 @@ DLTCH      D-type latch
 
 \begin_layout LyX-Code
 SRFF       S-R flip-flop
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Behavioral primitives:
+\end_layout
+
+\begin_layout LyX-Code
+LOGICEXP   Combinational logic expressions
+\end_layout
+
+\begin_layout LyX-Code
+PINDLY     Output buffers and tristate buffers with estimated delays
+\end_layout
+
+\begin_layout LyX-Code
+
 \end_layout
 
 \begin_layout Subsection
@@ -79497,13 +79522,15 @@ ngspice
 \backslash
 examples
 \backslash
-p-to-n-examples
+digital
+\backslash
+digital_devices
 \family default
  (or link 
 \begin_inset CommandInset href
 LatexCommand href
 name "examples for PSPICE to ngspice compatibility"
-target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/examples/p-to-n-examples/"
+target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/examples/digital/digital_devices"
 literal "false"
 
 \end_inset
@@ -79538,6 +79565,8 @@ literal "false"
 \end_inset
 
  for plotting.
+ Also, there are several new examples illustrating LOGICEXP and PINDLY.
+ 
 \end_layout
 
 \begin_layout Standard
