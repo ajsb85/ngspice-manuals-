@@ -79517,19 +79517,9 @@ The circuit example
 ex4.cir
 \family default
  in 
-\family typewriter
-ngspice
-\backslash
-examples
-\backslash
-digital
-\backslash
-digital_devices
-\family default
- (or link 
 \begin_inset CommandInset href
 LatexCommand href
-name "examples for PSPICE to ngspice compatibility"
+name "ngspice\\examples\\digital\\digital_devices"
 target "https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/examples/digital/digital_devices"
 literal "false"
 
@@ -79550,7 +79540,7 @@ ex5.cir
 \family typewriter
  ex5.stim
 \family default
- demonstrates the conversion of a dff.
+ demonstrates the conversion of a D-Type Flip-Flop.
  
 \family typewriter
 ex283.cir
@@ -79570,7 +79560,7 @@ literal "false"
 \end_layout
 
 \begin_layout Standard
-A set of such models for the 74xx dvices currently supported by ngspice
+A set of such models for the 74xx devices currently supported by ngspice
  is available from the 
 \begin_inset CommandInset href
 LatexCommand href
