@@ -98609,7 +98609,7 @@ plot real(v(2)) $ same as plot v(2)
 
 \begin_layout Plain Layout
 
-plot phase(v(2))  $ phase in rad
+plot phase(v(2)) $ phase in rad
 \end_layout
 
 \begin_layout Plain Layout
@@ -98619,7 +98619,17 @@ plot cph(v(2))  $ phase in rad, continuous beyond pi
 
 \begin_layout Plain Layout
 
-plot 180/PI*phase(v(2)) $ phase in deg
+plot 180/PI*phase(v(2)) $ phase in degrees
+\end_layout
+
+\begin_layout Plain Layout
+
+set units = degrees
+\end_layout
+
+\begin_layout Plain Layout
+
+plot phase(v(2)) $ phase in degrees
 \end_layout
 
 \begin_layout Plain Layout
