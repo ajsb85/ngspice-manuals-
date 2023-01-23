@@ -78451,14 +78451,99 @@ Preparing for simulation
 \end_layout
 
 \begin_layout Standard
-Download OpenVAF
+Using Verilog-A models for simulation in ngspice consists of three steps.
+ compile the VA-model with OpenVAF, prepare a suitable model parameter set,
+ load the compiled model into ngspice ...
+ and start the simulation.
+\end_layout
+
+\begin_layout Subsubsection
+Obtaining OpenVAF
 \end_layout
 
 \begin_layout Standard
-Download or prepare Verilog-A compact device models
+OpenVAF may be downloaded for MS Windows or Linux as a single executable
+ from 
+\begin_inset CommandInset href
+LatexCommand href
+name "https://openvaf.semimod.de/download/"
+target "https://openvaf.semimod.de/download/"
+literal "false"
+
+\end_inset
+
+, and copied into a user defined directory.
+\end_layout
+
+\begin_layout Subsubsection
+Verilog-A compact models
 \end_layout
 
 \begin_layout Standard
+Verilog-A compact device models are available from the 
+\begin_inset CommandInset href
+LatexCommand href
+name "si2 CMC standard compact model page"
+target "https://si2.org/standard-models/"
+literal "false"
+
+\end_inset
+
+ or directly from device modelling web sites, e.g.
+ 
+\begin_inset CommandInset href
+LatexCommand href
+name "BSIM from UC Berkeley"
+target "https://bsim.berkeley.edu/models/"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "HiSIM from Hiroshima University"
+target "https://www.hisim.hiroshima-u.ac.jp/index.php?id=87"
+literal "false"
+
+\end_inset
+
+, 
+\begin_inset CommandInset href
+LatexCommand href
+name "PSP from CEA-Leti"
+target "https://www.cea.fr/cea-tech/leti/pspsupport/Pages/Welcome.aspx"
+literal "false"
+
+\end_inset
+
+, or 
+\begin_inset CommandInset href
+LatexCommand href
+name "HICUM from TU Dresden"
+target "https://www.iee.et.tu-dresden.de/iee/eb/hic_new/hic_intro.html"
+literal "false"
+
+\end_inset
+
+.
+ Others are available.
+ User provided or defined models may be compiled as well.
+ All models have to comply to the 
+\begin_inset CommandInset href
+LatexCommand href
+name " LRM 2.x standard"
+target "https://www.accellera.org/images/downloads/standards/v-ams/VAMS-LRM-2-4.pdf"
+literal "false"
+
+\end_inset
+
+ of Verilog-A.
+ Not all publicly availables models do comply (e.g.
+ PSP102, EKV2.6).
+\end_layout
+
+\begin_layout Subsubsection
 Compile the models
 \end_layout
 
@@ -78467,12 +78552,185 @@ Place the models into t.b.d.
  or to any other directory
 \end_layout
 
-\begin_layout Standard
-Prepare the device model parameters
+\begin_layout Subsubsection
+Prepare the model parameters
 \end_layout
 
 \begin_layout Standard
-Prepare the ngspice netlist, place the pre_osdi command
+According to chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Device-Models"
+
+\end_inset
+
+ the model parameter set for each device model is organized in a 
+\family typewriter
+.model
+\family default
+ line.
+ This is valid for OSDI models as well.
+ However here the model type takes the role to distinguish models from each
+ other, not the
+\family typewriter
+ level
+\family default
+ or 
+\family typewriter
+version
+\family default
+ parameters found in the intrinsic models.
+ A
+\family typewriter
+ TYPE
+\family default
+ parameter determines, if NMOS (
+\family typewriter
+TYPE=1
+\family default
+) or PMOS (
+\family typewriter
+TYPE=-1
+\family default
+), NPN (
+\family typewriter
+TYPE=1
+\family default
+) or PNP (
+\family typewriter
+TYPE=-1
+\family default
+) are selected.
+ 
+\end_layout
+
+\begin_layout Standard
+Consider as an example the bsimbulk model.
+ The 
+\family typewriter
+modeltype
+\family default
+ is set by the 
+\end_layout
+
+\begin_layout LyX-Code
+module bsimbulk(d, g, s, b, t); 
+\end_layout
+
+\begin_layout Standard
+line of the BSIMBULK.va Verilog-A model file.
+ So one has to search for the module name in the *.va file to obtain the
+\family typewriter
+ modeltype
+\family default
+ for the .model line and the number of nodes (and their meanings) for the
+ instance (or device) line while creating the netlist (see next chapter
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Prepare-the-ngspice"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.model mname modeltype(pname1=pval1 pname2=pval2 ...
+ )
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.model BSIMBULK_osdi_N bsimbulk TYPE=1 GEOMOD=0 RGEOMOD=0 ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+So to prepare the .model line, select an appropriate model parameter set,
+ comment out the
+\family typewriter
+ version
+\family default
+ and
+\family typewriter
+ level
+\family default
+ parameters, add the 
+\family typewriter
+type
+\family default
+ parameter, and change the 
+\family typewriter
+modeltype
+\family default
+ to the Verilog-A module name.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Prepare-the-ngspice"
+
+\end_inset
+
+Prepare the ngspice netlist
+\end_layout
+
+\begin_layout Standard
+, place the pre_osdi command
 \end_layout
 
 \begin_layout Standard
