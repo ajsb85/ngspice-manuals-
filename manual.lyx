@@ -29230,6 +29230,18 @@ wp
  If both are given, element parameters have priority.
 \end_layout
 
+\begin_layout Standard
+With the (new in ngspice-39) OpenVAF/OSDI approach (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Verilog-A-Compact-Device"
+
+\end_inset
+
+), all modern diode models, written in Verilog-A, become available, like
+ JUNCAP etc..
+\end_layout
+
 \begin_layout Section
 Diode Model (D)
 \end_layout
@@ -33736,6 +33748,18 @@ literal "false"
 \end_inset
 
  for details)
+\end_layout
+
+\begin_layout Standard
+With the (new in ngspice-39) OpenVAF/OSDI approach (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Verilog-A-Compact-Device"
+
+\end_inset
+
+), all modern bipolar models, written in Verilog-A, become available, like
+ VBIC, Mextram and HICUM.
 \end_layout
 
 \begin_layout Subsection
@@ -47026,7 +47050,7 @@ BSIM4v6
 \begin_inset Text
 
 \begin_layout Plain Layout
-4.6.5
+4.6.2
 \end_layout
 
 \end_inset
@@ -47156,7 +47180,7 @@ BSIM4
 \begin_inset Text
 
 \begin_layout Plain Layout
-4.8.1
+4.8.2
 \end_layout
 
 \end_inset
@@ -47248,7 +47272,7 @@ EPFL
 \begin_inset Text
 
 \begin_layout Plain Layout
-adms configured
+adms configured, deprecated
 \end_layout
 
 \end_inset
@@ -47313,7 +47337,7 @@ Gildenblatt
 \begin_inset Text
 
 \begin_layout Plain Layout
-adms configured
+adms configured, deprecated
 \end_layout
 
 \end_inset
@@ -47737,6 +47761,18 @@ MOSFET model summary
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+With the (new in ngspice-39) OpenVAF/OSDI approach (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Verilog-A-Compact-Device"
+
+\end_inset
+
+), all modern MOS models, written in Verilog-A, become available, like BSIMBULK,
+ BSIM-CMG and -IMG, PSP, HiSim etc..
 \end_layout
 
 \begin_layout Subsection
@@ -52237,7 +52273,8 @@ literal "false"
 \end_layout
 
 \begin_layout Standard
-The following table summarizes the story of this model:
+The following table summarizes the story of this model and their available
+ ngspice versions:
 \end_layout
 
 \begin_layout Standard
@@ -52458,7 +52495,7 @@ Parallel processing with OpenMP is available for this model.
 \end_layout
 
 \begin_layout Standard
-BSIM3v2 and 3v3 models has proved for accurate use in 0.18 
+BSIM3v2 and 3v3 models have been proven for accurate use in 0.18 
 \begin_inset Formula $\mu m$
 \end_inset
 
@@ -52511,6 +52548,34 @@ If no version number is given in the
 \end_layout
 
 \begin_layout Standard
+A basic model card using only the intrinsic default parameters may look
+ like
+\end_layout
+
+\begin_layout LyX-Code
+.model n1 nmos level=49 version=3.3.0
+\end_layout
+
+\begin_layout LyX-Code
+.model p1 pmos level=49 version=3.3.0
+\end_layout
+
+\begin_layout Standard
+Unfortunately, due to historical reasons, these purely intrinsic parameters
+ do not describe realistic devices.
+ A better minimum model configuration, roughly describing 0.35µm transistors,
+ is
+\end_layout
+
+\begin_layout LyX-Code
+.model n1 nmos level=49 version=3.3.0 tox=10n nch=1e17 nsub=5e16
+\end_layout
+
+\begin_layout LyX-Code
+.model p1 pmos level=49 version=3.3.0 tox=10n nch=1e17 nsub=5e16
+\end_layout
+
+\begin_layout Standard
 BSIM3v3.2.4 supports the extra model parameter 
 \family typewriter
 lmlt
@@ -52519,8 +52584,8 @@ lmlt
 \end_layout
 
 \begin_layout Standard
-The older models will not be supported, they are made available for reference
- only.
+The older BSIM3 models will not be supported, they are made available for
+ reference only.
 \end_layout
 
 \begin_layout Subsection
@@ -52552,12 +52617,13 @@ literal "false"
 \end_inset
 
 ).
- BSIM4 has a long revision history, which is summarized below.
+ BSIM4 has a long revision history.
+ The models offered by ngspice are summarized below.
 \end_layout
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="13" columns="4">
+<lyxtabular version="3" rows="5" columns="4">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -52614,234 +52680,6 @@ Version flag
 \begin_inset Text
 
 \begin_layout Plain Layout
-BSIM4.0.0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-03/24/2000
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-BSIM4.1.0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-10/11/2000
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-BSIM4.2.0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-04/06/2001
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-BSIM4.2.1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-10/05/2001
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-*
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-4.2.1
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-BSIM4.3.0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-05/09/2003
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-*
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-4.3.0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-BSIM4.4.0
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-03/04/2004
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-*
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-4.4.0
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
 BSIM4.5.0
 \end_layout
 
@@ -52860,7 +52698,7 @@ BSIM4.5.0
 \begin_inset Text
 
 \begin_layout Plain Layout
-* **
+**
 \end_layout
 
 \end_inset
@@ -52880,7 +52718,7 @@ BSIM4.5.0
 \begin_inset Text
 
 \begin_layout Plain Layout
-BSIM4.6.0
+BSIM4.6.2
 \end_layout
 
 \end_inset
@@ -52889,7 +52727,7 @@ BSIM4.6.0
 \begin_inset Text
 
 \begin_layout Plain Layout
-12/13/2006
+31/07/2008
 \end_layout
 
 \end_inset
@@ -52898,7 +52736,7 @@ BSIM4.6.0
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+**
 \end_layout
 
 \end_inset
@@ -52907,83 +52745,7 @@ BSIM4.6.0
 \begin_inset Text
 
 \begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-...
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-BSIM4.6.5
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-09/09/2009
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-* **
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-4.6.5
+4.6.2
 \end_layout
 
 \end_inset
@@ -53012,7 +52774,7 @@ BSIM4.7.0
 \begin_inset Text
 
 \begin_layout Plain Layout
-* **
+**
 \end_layout
 
 \end_inset
@@ -53032,7 +52794,7 @@ BSIM4.7.0
 \begin_inset Text
 
 \begin_layout Plain Layout
-BSIM4.8.1
+BSIM4.8.2
 \end_layout
 
 \end_inset
@@ -53041,7 +52803,7 @@ BSIM4.8.1
 \begin_inset Text
 
 \begin_layout Plain Layout
-15/02/2017
+10/01/2020
 \end_layout
 
 \end_inset
@@ -53050,7 +52812,7 @@ BSIM4.8.1
 \begin_inset Text
 
 \begin_layout Plain Layout
-* **
+**
 \end_layout
 
 \end_inset
@@ -53073,15 +52835,6 @@ BSIM4.8.1
 \end_layout
 
 \begin_layout Standard
-*) supported in ngspice, using e.g.
- the 
-\family typewriter
-version=<version flag>
-\family default
- flag in the parameter file.
-\end_layout
-
-\begin_layout Standard
 **) Parallel processing using OpenMP support is available for this model.
 \end_layout
 
@@ -53100,7 +52853,7 @@ literal "false"
 \end_layout
 
 \begin_layout Standard
-We recommend that you use only the most recent BSIM4 model (version 4.8.1),
+We recommend that you use only the most recent BSIM4 model (version 4.8.2),
  because it contains corrections to all known bugs.
  To achieve that, change the version parameter in your modelcard files to
 \end_layout
@@ -53108,9 +52861,7 @@ We recommend that you use only the most recent BSIM4 model (version 4.8.1),
 \begin_layout Standard
 
 \family typewriter
-VERSION = 4.8
-\family default
-.
+VERSION = 4.8.2
 \end_layout
 
 \begin_layout Standard
@@ -53121,6 +52872,19 @@ If no version number is given in the
  card, this (newest) version is selected as the default.
  The older models will typically not be supported, they are made available
  for reference only.
+\end_layout
+
+\begin_layout Standard
+The basic model card, using only the intrinsic default parameters, already
+ delivers reasonable device characteristics.
+\end_layout
+
+\begin_layout LyX-Code
+.model n1 nmos level=54 version=4.8.2
+\end_layout
+
+\begin_layout LyX-Code
+.model p1 pmos level=54 version=4.8.2
 \end_layout
 
 \begin_layout Subsection
@@ -53184,7 +52948,7 @@ PSP Model
 \begin_layout Standard
 The PSP model is a compact MOSFET model intended for digital, analog and
  RF-design, which is jointly developed by NXP Semiconductors Research (formerly
- part of Philips) and different universities.
+ part of Philips), different universities and CEA-Leti.
 \end_layout
 
 \begin_layout Standard
@@ -53217,12 +52981,20 @@ STI stress
 The source/drain junction model, c.q.
  the JUNCAP2 model, is fully integrated in PSP.
  The source code of PSP and the most recent version of this documentation
- are available on the the NXP Semiconductors web site: www.nxp.com/models
- and
+ are available on the the 
+\begin_inset CommandInset href
+LatexCommand href
+name "CEA-Leti web site"
+target "https://www.cea.fr/cea-tech/leti/pspsupport/CurrentRelease"
+literal "false"
+
+\end_inset
+
+, see also the 
 \begin_inset CommandInset href
 LatexCommand href
 name "PSP Summary"
-target "https://www.nxp.com/wcm_documents/models/mos-models/model-psp/psp102p3_summary.pdf"
+target "https://www.cea.fr/cea-tech/leti/pspsupport/Documents/psp103p8_summary.pdf"
 literal "false"
 
 \end_inset
@@ -53231,7 +53003,20 @@ literal "false"
 \end_layout
 
 \begin_layout Standard
-Ngspice has implemented PSP model versions 102.5 (mos model parameter 
+With the (new in ngspice-39) OpenVAF/OSDI approach (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Verilog-A-Compact-Device"
+
+\end_inset
+
+), all modern published PSP models, written in Verilog-A, become available,
+ up to PSP103.8.
+\end_layout
+
+\begin_layout Standard
+The previously implemented PSP model versions 102.5 (mos model parameter
+ 
 \family typewriter
 level=45
 \family default
@@ -53239,7 +53024,7 @@ level=45
 \family typewriter
 level=69
 \family default
-) in its experimental ADMS tree.
+) in the experimental ADMS tree are deprecated.
 \end_layout
 
 \begin_layout Subsection
@@ -78532,6 +78317,12 @@ More details of controls on automatic bridging can found as a comment in
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Verilog-A-Compact-Device"
+
+\end_inset
+
 Verilog-A Compact Device Models
 \end_layout
 
