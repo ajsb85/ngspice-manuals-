@@ -78459,9 +78459,10 @@ Preparing for simulation
 \end_layout
 
 \begin_layout Standard
-Using Verilog-A models for simulation in ngspice consists of three steps.
- compile the VA-model with OpenVAF, prepare a suitable model parameter set,
- load the compiled model into ngspice ...
+Using Verilog-A models for simulation in ngspice consists of five steps:
+ Obtain or compile ngspice with OSDI interface, compile the VA-model with
+ OpenVAF, prepare a suitable model parameter set, load the compiled model
+ into ngspice ...
  and start the simulation.
 \end_layout
 
@@ -78552,6 +78553,23 @@ literal "false"
 \end_layout
 
 \begin_layout Subsubsection
+Prepare ngspice
+\end_layout
+
+\begin_layout Standard
+Compile ngspice with the configure flag 
+\family typewriter
+–enable-osdi
+\family default
+ to add the OSDI interface to ngspice.
+ The Windows version
+\family typewriter
+ ngspice.exe
+\family default
+ from the distribution already contains this interface.
+\end_layout
+
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Compile-the-models"
@@ -78621,8 +78639,88 @@ libs/ngspice
 \family typewriter
 openvaf --help 
 \family default
-yields more options.
- Automated procedures will be made available in the future.
+yields more options of the compiler.
+\end_layout
+
+\begin_layout Standard
+To simplify making suitable *.osdi models for the example netlists provided
+ in ngspice/examples/osdi, the appropriate Verilog-A models and short scripts
+ (for Linux and Windows) are available for download as
+\begin_inset CommandInset href
+LatexCommand href
+name "VAforOSDI.7z"
+target "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/39/VAforOSDI.7z"
+literal "false"
+
+\end_inset
+
+ from our release directory.
+ The following steps are required to compile the shared library models:
+\end_layout
+
+\begin_layout Itemize
+Expand VAforOSDI.7z into a directory of your choice.
+\end_layout
+
+\begin_layout Itemize
+Download 
+\begin_inset CommandInset href
+LatexCommand href
+name "OpenVAF"
+target "https://openvaf.semimod.de/download/"
+literal "false"
+
+\end_inset
+
+ (Linux or Windows) from and place the executable here in this directory.
+\end_layout
+
+\begin_layout Itemize
+Run the script 
+\family typewriter
+openvaf-compile-va.bat
+\family default
+ for MS Windows or 
+\family typewriter
+openvaf-compile-va.sh
+\family default
+ for Linux
+\end_layout
+
+\begin_layout Itemize
+Copy the 
+\family typewriter
+*.osdi
+\family default
+ files from directory 
+\family typewriter
+osdilibs
+\family default
+ to the place where then code models (
+\family typewriter
+*.cm
+\family default
+) are located, typically in 
+\family typewriter
+lib/ngspice
+\family default
+ or similar.
+\end_layout
+
+\begin_layout Itemize
+Edit file '
+\family typewriter
+spinit
+\family default
+', typically found in
+\family typewriter
+ share/ngspice/scripts
+\family default
+: Comment out the line '
+\family typewriter
+unset osdi_enabled
+\family default
+'
 \end_layout
 
 \begin_layout Subsubsection
@@ -78810,8 +78908,8 @@ bsimbulk.osdi
 \family default
 , has to be loaded into ngspice.
  This may occur automatically during start-up of ngspice, if the installation
- has been prepared accordingly (models in lib/ngspice, osdi commands added
- to spinit).
+ has been prepared accordingly (compiled *.osdi models in lib/ngspice, osdi
+ commands added to spinit).
  
 \end_layout
 
