@@ -33085,7 +33085,7 @@ The depletion capacitance is more complex to model, since the function used
 \begin{eqnarray}
 C_{depl_{bw}} & = & \begin{cases}
 CJ_{eff}(1-\frac{V_{D}}{{\mathrm{VJ}}})^{-{\mathrm{MJ}}}, & \mathrm{if}\;V_{D}<{\mathrm{F}C}\cdot{\mathrm{V}J}\\
-CJ_{eff}\frac{1-{\mathrm{FC}}(1+{\mathrm{MJ}}I)+{\mathrm{MJ}}\frac{V_{D}}{{\mathrm{VJ}}}}{(1-{\mathrm{FC}})^{(1+{\mathrm{MJ}})}}, & \textrm{otherwise}.
+CJ_{eff}\frac{1-{\mathrm{FC}}(1+{\mathrm{MJ}})+{\mathrm{MJ}}\frac{V_{D}}{{\mathrm{VJ}}}}{(1-{\mathrm{FC}})^{(1+{\mathrm{MJ}})}}, & \textrm{otherwise}.
 \end{cases}
 \end{eqnarray}
 
