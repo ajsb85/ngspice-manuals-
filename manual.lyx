@@ -116945,6 +116945,30 @@ edit
 \begin_layout Description
 
 \family typewriter
+enable_noisy_r
+\family default
+ A user definable variable (for .spiceinit) to enable noise calculation for
+ all behavioral resistors.
+ May locally be switched off by instance parameter 
+\family typewriter
+noisy=0
+\family default
+.
+ If 
+\family typewriter
+enable_noisy_r
+\family default
+ is not set, noise simulation may locally be enabled by instance parameter
+ 
+\family typewriter
+noisy=1
+\family default
+.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 filetype
 \family default
  This can be either 
