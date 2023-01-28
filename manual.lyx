@@ -78625,11 +78625,12 @@ reference "subsec:Prepare-the-ngspice"
 \end_inset
 
 ) may be prepended by an absolute or relative path to that directory.
- For a permanent location 
+ For a permanent location a bulk model install to 
 \family typewriter
 libs/ngspice
 \family default
- is recommended (where you also find the XSPICE code model libs 
+ is recommended (to the folder where you also find the XSPICE code model
+ libs 
 \family typewriter
 *.cm
 \family default
@@ -78910,8 +78911,8 @@ bsimbulk.osdi
 \family default
 , has to be loaded into ngspice.
  This may occur automatically during start-up of ngspice, if the installation
- has been prepared accordingly (compiled *.osdi models in lib/ngspice, osdi
- commands added to spinit).
+ has been prepared according to the bulk model install (compiled *.osdi models
+ in lib/ngspice, osdi commands added to spinit).
  
 \end_layout
 
@@ -79055,6 +79056,81 @@ The simulation may be run as usual.
 
 \begin_layout Subsection
 OSDI/OpenVAF examples distributed with ngspice
+\end_layout
+
+\begin_layout Standard
+Several example input netlists are available in folder 
+\family typewriter
+ngspice/examples/osdi
+\family default
+.
+ All (except for 
+\family typewriter
+bsimbulk-local
+\family default
+) make use of the 
+\family typewriter
+*.osdi
+\family default
+ installation as a bulk model install in a folder pointed to by 
+\family typewriter
+spinit
+\family default
+.
+ 
+\family typewriter
+bsimbulk-local
+\family default
+ however requires a local copy of 
+\family typewriter
+bsimbulk.osdi
+\family default
+ into folder 
+\family typewriter
+bsimbulk-local/osdi_libs
+\family default
+.
+\end_layout
+
+\begin_layout Standard
+Example folders 
+\family typewriter
+bsimbulk
+\family default
+, 
+\family typewriter
+bsimbulk-local
+\family default
+, 
+\family typewriter
+bsimcmg
+\family default
+, 
+\family typewriter
+mixed-models
+\family default
+, and 
+\family typewriter
+psp103
+\family default
+ contain MOS devices with their dc characteristics, CMOS inverters, CMOS
+ ring oscillators, or even the 7552_ann benchmark CMOS circuit with 15.000
+ transistors and may more passives.
+ 
+\family typewriter
+Hicuml0
+\family default
+, or 
+\family typewriter
+mextram
+\family default
+ contain bipolar devices with output characteristics, Gummel-plot and some
+ circuits.
+ 
+\family typewriter
+r2_cmc
+\family default
+ is a special resistor model.
 \end_layout
 
 \begin_layout Section
