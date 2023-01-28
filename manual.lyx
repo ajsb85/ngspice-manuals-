@@ -133,6 +133,7 @@ Holger Vogt, Giles Atkinson, Paolo Nenzi, Dietmar Warning
 \begin_inset Newline newline
 \end_inset
 
+
 \begin_inset Newline newline
 \end_inset
 
@@ -8433,6 +8434,67 @@ ternary operator
 </cell>
 </row>
 </lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The evaluation of the power functions ** or ^ depends on the compatibility
+ mode (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode"
+
+\end_inset
+
+) chosen.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Power function source code implementation:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+compatmode hs: x>0 pow(x, y); x<0 pow(x, round(y)); X=0 0
+\end_layout
+
+\begin_layout Plain Layout
+
+compatmode lt: x>0 pow(x, y); x<0 pow(x, y) if y is close to integer; else
+ 0
+\end_layout
+
+\end_inset
+
+
+\end_layout
 
 \end_inset
 
