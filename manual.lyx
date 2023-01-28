@@ -78472,7 +78472,7 @@ Obtaining OpenVAF
 
 \begin_layout Standard
 OpenVAF may be downloaded for MS Windows or Linux as a single executable
- from 
+ each from 
 \begin_inset CommandInset href
 LatexCommand href
 name "https://openvaf.semimod.de/download/"
@@ -78482,6 +78482,8 @@ literal "false"
 \end_inset
 
 , and copied into a user defined directory.
+ Compiling OpenVAF yourself is possible, however is not recommended due
+ to its complicated procedure.
 \end_layout
 
 \begin_layout Subsubsection
@@ -78547,7 +78549,7 @@ literal "false"
 
 \end_inset
 
- of Verilog-A.
+ of Verilog-AMS.
  Not all publicly availables models do comply (e.g.
  PSP102, EKV2.6).
 \end_layout
@@ -78562,7 +78564,7 @@ Compile ngspice with the configure flag
 –enable-osdi
 \family default
  to add the OSDI interface to ngspice.
- The Windows version
+ The MSVC Windows version
 \family typewriter
  ngspice.exe
 \family default
@@ -78645,7 +78647,7 @@ yields more options of the compiler.
 \begin_layout Standard
 To simplify making suitable *.osdi models for the example netlists provided
  in ngspice/examples/osdi, the appropriate Verilog-A models and short scripts
- (for Linux and Windows) are available for download as
+ (for Linux and Windows) are available for download as 
 \begin_inset CommandInset href
 LatexCommand href
 name "VAforOSDI.7z"
@@ -78914,8 +78916,8 @@ bsimbulk.osdi
 \end_layout
 
 \begin_layout Standard
-Local usage of a *.osdi located a deliberate directory is possible from within
- a .control section (
+Local usage of a *.osdi which are residing in an arbitrary directory is possible
+ from within a .control section (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:Interactive-mode-with"
@@ -78927,7 +78929,8 @@ reference "subsec:Interactive-mode-with"
 pre_osdi
 \family default
  command.
- A relative path (as in the example below) or an absolute path may be chosen.
+ A relative path (as in the example below) or an absolute path to that directory
+ may be chosen.
 \end_layout
 
 \begin_layout LyX-Code
@@ -79063,7 +79066,7 @@ Introduction
 \end_layout
 
 \begin_layout Standard
-Previously ngspice has applied ADMS to translate the va code into ngspice
+Previously ngspice has applied ADMS to translate the VA code into ngspice
  C syntax.
  Currently a limited number of Verilog-A models is supported: HICUM level0
  (
