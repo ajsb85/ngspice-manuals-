@@ -117745,6 +117745,21 @@ oscompiled
 \begin_layout Description
 
 \family typewriter
+osdi_enabled
+\family default
+ is set by ngspice upon start-up when the OSDI interface (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:OSDI/OpenVAF"
+
+\end_inset
+
+) is compiled in.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 plainlet
 \family default
  Command 
@@ -118532,6 +118547,22 @@ literal "false"
 
  font family is very well suited, covering Western and Asian fonts.
  Also valid for gnuplot and Postscript.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+xspice_enabled 
+\family default
+is set by ngspice upon start-up, when the XSPICE option (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "par:XSPICE-Software-User's"
+
+\end_inset
+
+) for using code models is compiled in.
+ 
 \end_layout
 
 \begin_layout Description
