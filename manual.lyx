@@ -78620,6 +78620,23 @@ literal "false"
  PSP102, EKV2.6).
 \end_layout
 
+\begin_layout Standard
+There is a github repository 
+\begin_inset CommandInset href
+LatexCommand href
+name "VA-Models"
+target "https://github.com/dwarning/VA-Models"
+literal "false"
+
+\end_inset
+
+ with most of the public available Verilog-A compact models.
+ The models are checked against the LRM 2.4.0 and prepared for ngspice simulation.
+ A script for generation of the osdi files is provided and each model has
+ more or less simple ngspice netlist files to show main capabilities.
+ So this web site should be a good starting point for beginners.
+\end_layout
+
 \begin_layout Subsubsection
 Prepare ngspice
 \end_layout
