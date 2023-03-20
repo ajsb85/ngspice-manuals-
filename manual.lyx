@@ -146307,6 +146307,14 @@ Special Purpose Functions:
 \end_layout
 
 \begin_layout LyX-Code
+    bool cm_schedule_output
+\end_layout
+
+\begin_layout LyX-Code
+    bool cm_getvar
+\end_layout
+
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -147348,6 +147356,52 @@ void         *value;       /* Pointer to event value, input and return */
 
 \end_layout
 
+\begin_layout LyX-Code
+bool cm_schedule_output(unsigned int conn_index, unsigned int port_index,
+ double delay, void *vp)
+\end_layout
+
+\begin_layout LyX-Code
+    unsigned int  conn_index;  /* Connection index */
+\end_layout
+
+\begin_layout LyX-Code
+    unsigned int  port_index;  /* Port index within connection */
+\end_layout
+
+\begin_layout LyX-Code
+    double        delay;       /* Delay time, similar to OUTPUT_DELAY */
+\end_layout
+
+\begin_layout LyX-Code
+    void         *vp;          /* Pointer to the event value, like OUTPUT
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+bool cm_getvar(char *name, enum cp_types type, void *retval, size_t rsize)
+\end_layout
+
+\begin_layout LyX-Code
+    char          *name;       /* Variable name */
+\end_layout
+
+\begin_layout LyX-Code
+    enum cp_types  type;       /* Type of data requested */
+\end_layout
+
+\begin_layout LyX-Code
+    void          *retval;     /* Buffer for data returned */
+\end_layout
+
+\begin_layout LyX-Code
+    size_t         rsize;      /* Buffer size */
+\end_layout
+
 \begin_layout Standard
 
 \family typewriter
@@ -147465,7 +147519,7 @@ cktdefs.h
 .
  To build complex custom-built XSPICE-models, access to such parameters
  (e.g.
- maximum step size) may be needed to get reasonable results of a simulation.
+ maximum step size) may be needed to get reasonable results from a simulation.
  This may be necessary when SPICE interacts with an external sensor-simulator
  and the results of that external simulator do not have a direct impact
  on the SPICE circuit.
@@ -147500,6 +147554,33 @@ bidi_bridge
 \family default
  to discover how the node is being driven by the other attached digital
  ports.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+cm_schedule_output() 
+\family default
+\series default
+queues an output event for a port, with the same effect as assigning to
+ the OUTPUT_DELAY and OUPUT macros, but without returning from the code
+ model function.
+ It allows more than one event to be queued to a port in a single call.
+ To prevent one event overriding another on the same port they should be
+ queued with increasing delays.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+cm_getvar() 
+\family default
+\series default
+obtains the value of a command interpreter variable.
+ It has the same interface as the internal function cp_getvar() as defined
+ in the header file src/include/ngspice/cpextern.h.
 \end_layout
 
 \begin_layout Subsubsection
