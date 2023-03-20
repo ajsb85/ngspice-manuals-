@@ -143337,6 +143337,8 @@ cfunc.mod
  In order to allow for maximum flexibility, passing of input, output, and
  simulator-specific information is handled through accessor macros, which
  are described below.
+ These are not ordinary C preprocesor macros; they are expanded by a dedicated
+ program that checks them against the interface specification file.
  In addition, certain predefined library functions (e.g.
  smoothing interpolators, complex arithmetic routines) are included in the
  simulator in order to ease the burden of the code model programmer.
@@ -144038,6 +144040,28 @@ Static Variable:
 \end_layout
 
 \begin_layout Subsubsection
+Macro arguments for vector ports and parameters
+\end_layout
+
+\begin_layout Standard
+When a port or parameter has been defined as a vector in the interface specifica
+tion, some macros require an argument that includes the vector index, as
+ in OUTPUT(y[i]), while others accept only the simple port or parameter
+ name.
+ The first kind are identified as 
+\begin_inset Quotes eld
+\end_inset
+
+indexed
+\begin_inset Quotes erd
+\end_inset
+
+ in the descriptions below.
+ The index may be any C expression that specifies a valid index for the
+ vector.
+\end_layout
+
+\begin_layout Subsubsection
 Circuit Data
 \end_layout
 
@@ -144122,8 +144146,8 @@ _TIMEPOINT
 
 \begin_layout Description
 TIME is a double representing the current analysis time in a transient analysis.
- T(n) is a double vector giving the analysis time for a specified time-point
- in a transient analysis, where n takes the value 0 or 1.
+ T(n) is a double vector giving the analysis time for a specific analog
+ time-point in a transient analysis, where n takes the value 0 or 1.
  T(0) is equal to TIME.
  T(1) is the last accepted time-point.
  (T(0) - T(1)) is the time-step (i.e., the delta-time value) associated with
@@ -144154,10 +144178,9 @@ CALLBACK is a variable of type Mif_Callback_t, a function pointer defined
  It is expected to release any extra resources such as dynamic memory or
  open files that have been allocated during simulation.
  Most code models will not need this as storage for variables allocated
- through the library and allocations to STATIC_VAR pointers are released
- automatically.
+ through the library are released automatically.
  When the function is called, the first argument is ARGS and the second
- is a reason code, currently the only value is MIF_CB_DESTROY.
+ is a reason code: currently the only value is MIF_CB_DESTROY.
  That should be checked in case new call reasons are introduced.
  The set of macros that can be used in the function is restricted to those
  for ports, parameters and static variables.
@@ -144180,20 +144203,15 @@ PARAM_NULL(gain)
 \end_layout
 
 \begin_layout Description
-PARAM(gain) resolves to the value of the scalar (i.e., non-vector) parameter
- `gain' that was defined in the Interface Specification File tables.
- The type of `gain' is the type given in the ifspec.ifs file.
- The same accessor macro can be used regardless of type.
+PARAM(gain) (indexed) resolves to the value of the scalar (i.e., non-vector)
+ parameter `gain' that was defined in the Interface Specification File tables.
+ The macro evaluation has the type given in the ifspec.ifs file and can be
+ used regardless of type.
  If `gain' is a string, then 
 \family typewriter
 PARAM(gain)
 \family default
- would resolve to a pointer.
- 
-\family typewriter
-PARAM(gain[n])
-\family default
- resolves to the value of the nth element of a vector parameter `gain'.
+ resolves to a read-only character pointer.
 \end_layout
 
 \begin_layout Description
@@ -144234,7 +144252,7 @@ TOTAL_LOAD(a)
 
 \begin_layout Description
 PORT_SIZE(a) resolves to an integer (int) representing the size of the `a'
- port (which was dynamically determined when the SPICE deck was read).
+ vector port (which was dynamically determined when the SPICE deck was read).
  
 \family typewriter
 PORT_SIZE
@@ -144249,21 +144267,16 @@ PORT_NULL(a) resolves to an integer (int) with value 0 or 1 depending on
 \end_layout
 
 \begin_layout Description
-LOAD(a) is used in a digital model to post a capacitive load value to a
- particular input or output port during the INIT pass of the simulator.
+LOAD(a) (indexed) is used in a digital model to post a capacitive load value
+ to a particular input or output port during the INIT pass of the simulator.
  All values posted for a particular event-driven node using the LOAD() macro
  are summed, producing a total load value.
 \end_layout
 
 \begin_layout Description
-\begin_inset CommandInset label
-LatexCommand label
-name "TOTAL_LOAD(a)"
-
-\end_inset
-
- returns a double value that represents the total capacitive load seen on
- a specified node to which a digital code model is connected.
+TOTAL_LOAD(a) (indexed) returns a double value that represents the total
+ capacitive load seen on a specified node to which a digital code model
+ is connected.
  This information may be used after the INIT pass by the code model to modify
  the delays it posts with its output states and strengths.
  Note that this macro can also be used by non-digital event-driven code
@@ -144286,34 +144299,19 @@ INPUT_STATE(a)
 INPUT_STRENGTH(a)
 \end_layout
 
+\begin_layout Standard
+The input data macros are all indexed.
+\end_layout
+
 \begin_layout Description
 INPUT(a) resolves to the value of the scalar input 
 \family typewriter
 a
 \family default
- that was defined in the Interface Specification File tables (
-\family typewriter
-a
-\family default
- can be either a scalar port or a port value from a vector; in the latter
- case, the notation used would be 
-\family typewriter
-a[i],
-\family default
- where 
-\family typewriter
-i
-\family default
- is the index value for the port).
- The type of 
-\family typewriter
-a
-\family default
- is the type given in the 
-\family sans
-ifspec.ifs
-\family default
- file.
+ that was defined in the Interface Specification File tables.
+ The macro evaluates to a real (double) value for analog ports and a pointer
+ to the internal representation for event ports (digital, integer, real
+ or user-defined).
  The same accessor macro can be used regardless of type.
 \end_layout
 
@@ -144389,14 +144387,18 @@ OUTPUT_STATE(a)
 OUTPUT_STRENGTH(a)
 \end_layout
 
+\begin_layout Standard
+The output data macros are all indexed.
+\end_layout
+
 \begin_layout Description
 OUTPUT(y) resolves to the value of the scalar output `y' that was defined
  in the Interface Specification File tables.
- The type of `y' is the type given in the ifspec.ifs file.
+ The macro evaluates to a real l-value (it can be assigned to) for analog
+ ports and a pointer to the internal representation (dereference before
+ assigning a value) for event ports (digital, integer, real or user-defined).
  The same accessor macro can be used regardless of type.
- If `y' is a vector, then OUTPUT(y) resolves to a pointer to an array.
- Event simulator port values (digital, integer, real or user-defined) must
- only be set in EVENT calls.
+ Event simulator port values must only be set in EVENT calls.
  All analog simulator ports should be set in ANALOG calls, otherwise the
  value reverts to zero.
  Setting analog ports in an EVENT call does nothing.
@@ -144447,6 +144449,8 @@ OUTPUT_DELAY(y) may be assigned a double value representing a delay associated
 OUTPUT_STATE(a) may be assigned a state value for a digital output node.
  Valid values are ZERO, ONE, and UNKNOWN.
  This is the normal way of posting an output state from a digital code model.
+ This is a convenient alternative to constructing a full digital value (state
+ and strength) and assigning to *OUTPUT(a).
 \end_layout
 
 \begin_layout Description
@@ -144512,8 +144516,8 @@ PARTIAL(y[n],a[m])
 \end_layout
 
 \begin_layout Description
-PARTIAL(y,a) resolves to the value of the partial derivative of scalar output
- `y' with respect to scalar input `a'.
+PARTIAL(y,a) (indexed) resolves to the value of the partial derivative of
+ scalar output `y' with respect to scalar input `a'.
  The type is always double since partial derivatives are only defined for
  nodes with real valued quantities (i.e., analog nodes).
 \end_layout
@@ -144527,12 +144531,13 @@ The remaining uses of PARTIAL are shown for the cases in which either the
 Partial derivatives are required by the simulator to allow it to solve the
  non-linear equations that describe circuit behavior for analog nodes.
  Since coding of partial derivatives can become difficult and error-prone
- for complex analog models, you may wish to consider using the cm analog
- auto partial() code model support function instead of using this macro.
+ for complex analog models, you may wish to consider using the cm_analog_auto_pa
+rtial() code model support function instead of using this macro.
 \end_layout
 
 \begin_layout Standard
-PARTIAL(a, a) is valid for an inout port and may greatly improve convergence.
+PARTIAL(a, a) is valid for an inout port and its use may greatly improve
+ convergence.
 \end_layout
 
 \begin_layout Subsubsection
@@ -144556,8 +144561,8 @@ AC_GAIN(y[n],a[m])
 \end_layout
 
 \begin_layout Description
-AC_GAIN(y,a) resolves to the value of the AC analysis gain of scalar output
- `y' from scalar input `a'.
+AC_GAIN(y,a) (indexed) resolves to the value of the AC analysis gain of
+ scalar output `y' from scalar input `a'.
  The type is always a structure (
 \family typewriter
 Complex_t
@@ -144570,15 +144575,15 @@ typedef struct Complex_s {
 \end_layout
 
 \begin_layout LyX-Code
-double real; /* The real part of the complex number */ 
+    double real; /* The real part of the complex number */ 
 \end_layout
 
 \begin_layout LyX-Code
-double imag; /* The imaginary part of the complex number */ 
+    double imag; /* The imaginary part of the complex number */ 
 \end_layout
 
 \begin_layout LyX-Code
-}Complex_t;
+} Complex_t;
 \end_layout
 
 \begin_layout Standard
@@ -144595,17 +144600,19 @@ STATIC_VAR(x)
 \end_layout
 
 \begin_layout Description
-STATIC_VAR(x) resolves to an lvalue or a pointer that is assigned the value
- of some scalar code model result or state defined in the Interface Spec
- File tables, or a pointer to a value or a vector of values.
+STATIC_VAR(x) resolves to an lvalue for a scalar or pointer as defined in
+ the Interface Specification File.
  Unlike C language static and global variables, these values are local to
  a specific instance of the code model.
- The type of `x' is the type given in the Interface Specification File.
+ The type of `x' is that given in the Interface Specification File.
  The same accessor macro can be used regardless of type since it simply
  resolves to an lvalue.
- If `x' is a vector, then STATIC_VAR(x) would resolve to a pointer.
- In this case, the code model is responsible for allocating storage for
- the vector and assigning the pointer to the allocated storage to STATIC_VAR(x).
+ To store a C structure or vector, the declared type should be 'pointer'
+ and the code model is responsible for allocating storage and assigning
+ the pointer to the allocated storage to STATIC_VAR(x).
+ That is usually done in the INIT call.
+ The code model is also responsible for freeing the storage, in a function
+ that is declared by the CALLBACK macro.
 \end_layout
 
 \begin_layout Subsubsection
