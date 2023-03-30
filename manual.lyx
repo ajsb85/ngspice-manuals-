@@ -71314,7 +71314,7 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter_Name:     inertial_delay		  family
+Parameter_Name:     inertial_delay          family
 \end_layout
 
 \begin_layout LyX-Code
@@ -71322,27 +71322,27 @@ Description:        "swallow short pulses"  "Logic family for bridging"
 \end_layout
 
 \begin_layout LyX-Code
-Data_Type:          boolean  	   		string
+Data_Type:          boolean                 string
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      false			       -
+Default_Value:      false                   -
 \end_layout
 
 \begin_layout LyX-Code
-Limits:             -				       -
+Limits:             -                       -
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             no				      no
+Vector:             no                      no
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      -				       -
+Vector_Bounds:      -                       -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       yes				     yes
+Null_Allowed:       yes                     yes
 \end_layout
 
 \begin_layout Subsection
@@ -71405,99 +71405,14 @@ Vector_Bounds:      -                       -
 Null_Allowed:       no                      no
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                    real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                  1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                      no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                       - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                     yes
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input load value (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes
+\begin_layout Standard
+Common parameters: inertial_delay, family, rise_delay, fall_delay, input_load.
 \end_layout
 
 \begin_layout Description
 Description: The buffer is a single-input, single-output digital buffer
  that produces as output a time-delayed copy of its input.
- The delays associated with an output rise and those associated with an
- output fall may be different.
- The model also posts an input load value (in farads) based on the parameter
- input load.
- The output of this model does 
-\emph on
-not
-\emph default
-, however, respond to the total loading it sees on its output; it will always
- drive the output strongly with the specified delays.
+ 
 \end_layout
 
 \begin_layout LyX-Code
@@ -71585,94 +71500,16 @@ Null_Allowed:       no                      no
 \end_layout
 
 \begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                    real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                  1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                      no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                       - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                     yes
-\end_layout
-
-\begin_layout LyX-Code
 
 \end_layout
 
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input load value (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes
+\begin_layout Standard
+Common parameters: inertial_delay, family, rise_delay, fall_delay, input_load.
 \end_layout
 
 \begin_layout Description
 Description: The inverter is a single-input, single-output digital inverter
  that produces as output an inverted, time-delayed copy of its input.
- The delays associated with an output rise and those associated with an
- output fall may be specified independently.
- The model also posts an input load value (in farads) based on the parameter
- input load.
- The output of this model does 
-\emph on
-not
-\emph default
-, however, respond to the total loading it sees on its output; it will always
- drive the output strongly with the specified delays.
 \end_layout
 
 \begin_layout LyX-Code
@@ -71755,84 +71592,8 @@ Vector_Bounds:      [2 -]                   -
 Null_Allowed:       no                      no
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                    real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                  1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                      no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                       - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                     yes
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input load value (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes
+\begin_layout Standard
+Common parameters: inertial_delay, family, rise_delay, fall_delay, input_load.
 \end_layout
 
 \begin_layout Description
@@ -71864,16 +71625,6 @@ and
 0
 \family default
 '; if neither of these conditions holds, the output will be unknown.
- The delays associated with an output rise and those associated with an
- output fall may be specified independently.
- The model also posts an input load value (in farads) based on the parameter
- input load.
- The output of this model does 
-\emph on
-not
-\emph default
-, however, respond to the total loading it sees on its output; it will always
- drive the output strongly with the specified delays.
 \end_layout
 
 \begin_layout LyX-Code
@@ -71956,84 +71707,8 @@ Vector_Bounds:      [2 -]                   -
 Null_Allowed:       no                      no
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                    real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                  1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                      no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                       - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                     yes
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input load value (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes
+\begin_layout Standard
+Common parameters: inertial_delay, family, rise_delay, fall_delay, input_load.
 \end_layout
 
 \begin_layout Description
@@ -72071,16 +71746,7 @@ nand
 \family default
 \series default
 '; if neither of these conditions holds, the output will be unknown.
- The delays associated with an output rise and those associated with an
- output fall may be specified independently.
- The model also posts an input load value (in farads) based on the parameter
- input load.
- The output of this model does 
-\emph on
-not
-\emph default
-, however, respond to the total loading it sees on its output; it will always
- drive the output strongly with the specified delays.
+ 
 \end_layout
 
 \begin_layout LyX-Code
@@ -72163,84 +71829,8 @@ Vector_Bounds:      [2 -]                   -
 Null_Allowed:       no                      no
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                    real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                  1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                      no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                       - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                     yes
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input load value (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes
+\begin_layout Standard
+Common parameters: inertial_delay, family, rise_delay, fall_delay, input_load.
 \end_layout
 
 \begin_layout Description
@@ -72278,16 +71868,6 @@ or
 \family default
 \series default
 '; if neither of these two conditions holds, the output is unknown.
- The delays associated with an output rise and those associated with an
- output fall may be specified independently.
- The model also posts an input load value (in farads) based on the parameter
- input load.
- The output of this model does 
-\emph on
-not
-\emph default
-, however, respond to the total loading it sees on its output; it will always
- drive the output strongly with the specified delays.
 \end_layout
 
 \begin_layout LyX-Code
@@ -72370,84 +71950,8 @@ Vector_Bounds:      [2 -]                   -
 Null_Allowed:       no                      no
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                    real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                  1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                      no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                       - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                     yes
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input load value (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes
+\begin_layout Standard
+Common parameters: inertial_delay, family, rise_delay, fall_delay, input_load.
 \end_layout
 
 \begin_layout Description
@@ -72485,16 +71989,6 @@ nor
 \family default
 \series default
 '; if neither of these two conditions holds, the output is unknown.
- The delays associated with an output rise and those associated with an
- output fall may be specified independently.
- The model also posts an input load value (in farads) based on the parameter
- input load.
- The output of this model does 
-\emph on
-not
-\emph default
-, however, respond to the total loading it sees on its output; it will always
- drive the output strongly with the specified delays.
 \end_layout
 
 \begin_layout LyX-Code
@@ -72577,84 +72071,8 @@ Vector_Bounds:      [2 -]                   -
 Null_Allowed:       no                      no
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                    real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                  1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                      no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                       - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                     yes
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input load value (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes
+\begin_layout Standard
+Common parameters: inertial_delay, family, rise_delay, fall_delay, input_load.
 \end_layout
 
 \begin_layout Description
@@ -72681,17 +72099,6 @@ xor
 ' values.
  The delays associated with an output rise and those associated with an
  output fall may be specified independently.
-\begin_inset Newline newline
-\end_inset
-
-The model also posts an input load value (in farads) based on the parameter
- input load.
- The output of this model does 
-\emph on
-not
-\emph default
-, however, respond to the total loading it sees on its output; it will always
- drive the output strongly with the specified delays.
  Note also that to maintain the technology-independence of the model, any
  UNKNOWN input, or any floating input causes the output to also go UNKNOWN.
 \end_layout
@@ -72776,84 +72183,8 @@ Vector_Bounds:      [2 -]                   -
 Null_Allowed:       no                      no
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                    real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                  1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                      no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                       - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                     yes
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input load value (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes
+\begin_layout Standard
+Common parameters: inertial_delay, family, rise_delay, fall_delay, input_load.
 \end_layout
 
 \begin_layout Description
@@ -72891,16 +72222,6 @@ xnor
 \family default
 \series default
 ' values occurs on its inputs.
- The delays associated with an output rise and those associated with an
- output fall may be specified independently.
- The model also posts an input load value (in farads) based on the parameter
- input load.
- The output of this model does 
-\emph on
-not
-\emph default
-, however, respond to the total loading it sees on its output; it will always
- drive the output strongly with the specified delays.
  Note also that to maintain the technology-independence of the model, any
  UNKNOWN input, or any floating input causes the output to also go UNKNOWN.
 \end_layout
@@ -73034,46 +72355,6 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input load value (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
 Parameter_Name:     enable_load 
 \end_layout
 
@@ -73105,6 +72386,10 @@ Vector_Bounds:      -
 Null_Allowed:       yes
 \end_layout
 
+\begin_layout Standard
+Common parameters: inertial_delay, family, input_load.
+\end_layout
+
 \begin_layout Description
 Description: The digital tristate is a simple tristate gate that can be
  configured to allow for open-collector behavior, as well as standard tristate
@@ -73119,12 +72404,6 @@ Description: The digital tristate is a simple tristate gate that can be
  if needed.
  The model posts input and enable load values (in farads) based on the parameter
 s input load and enable.
- The output of this model does 
-\emph on
-not
-\emph default
-, however, respond to the total loading it sees on its output; it will always
- drive the output with the specified delay.
  Note also that to maintain the technology-independence of the model, any
  UNKNOWN input, or any floating input causes the output to also go UNKNOWN.
  Likewise, any UNKNOWN input on the enable line causes the output to go
@@ -73721,44 +73000,8 @@ Vector.Bounds:     -                       -
 Null_Allowed:      yes                     yes
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:    rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:       "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:         real                    real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:     1.0e-9                  1.0e-9
-\end_layout
-
-\begin_layout LyX-Code
-Limits:            [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:            no                      no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:     -                       - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:      yes                     yes
+\begin_layout Standard
+Common parameters: rise_delay, fall_delay.
 \end_layout
 
 \begin_layout Description
@@ -74143,44 +73386,8 @@ Vector_Bounds:      -                      -
 Null_Allowed:       yes                    yes
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay             fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"           "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                   real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                 1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]            [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                     no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                    yes
+\begin_layout Standard
+Common parameters: rise_delay, fall_delay.
 \end_layout
 
 \begin_layout Description
@@ -74525,44 +73732,8 @@ Vector_Bounds:      -                       -
 Null_Allowed:       yes                     yes
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                    real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                  1.0e-9
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                      no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                       - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                     yes
+\begin_layout Standard
+Common parameters: rise_delay, fall_delay.
 \end_layout
 
 \begin_layout Description
@@ -74947,44 +74118,8 @@ Vector_Bounds:      -                      -
 Null_Allowed:       yes                    yes
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay             fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"           "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                   real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                 1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]            [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                     no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                    yes
+\begin_layout Standard
+Common parameters: rise_delay, fall_delay.
 \end_layout
 
 \begin_layout Description
@@ -75396,44 +74531,8 @@ Vector_Bounds:      -                      -
 Null_Allowed:       yes                    yes
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay             fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"           "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                   real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                 1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]            [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                     no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                    yes
+\begin_layout Standard
+Common parameters: rise_delay, fall_delay.
 \end_layout
 
 \begin_layout Description
@@ -75867,44 +74966,8 @@ Vector_Bounds:      -                      -
 Null_Allowed:       yes                    yes
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay             fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"           "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                   real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9                 1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]            [1.0e-12 -]
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no                     no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                      -  
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                    yes
+\begin_layout Standard
+Common parameters: rise_delay, fall_delay.
 \end_layout
 
 \begin_layout Description
@@ -76207,46 +75270,6 @@ PARAMETER_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input loading capacitance (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE:    
-\end_layout
-
-\begin_layout LyX-Code
 Parameter_Name:     clk_load 
 \end_layout
 
@@ -76316,6 +75339,10 @@ Vector_Bounds:      -
 
 \begin_layout LyX-Code
 Null_Allowed:       yes
+\end_layout
+
+\begin_layout Standard
+Common parameters: input_load.
 \end_layout
 
 \begin_layout Description
@@ -76726,42 +75753,6 @@ Null_Allowed:      yes
 \end_layout
 
 \begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:    rise_delay              fall_delay 
-\end_layout
-
-\begin_layout LyX-Code
-Description:       "rise delay"            "fall delay" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:         real                    real
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:     1.0e-9                  1.0e-9 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:            [1.0e-12 -]             [1.0e-12 -] 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:            yes                     yes 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:     in                      in 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:      yes                     yes
-\end_layout
-
-\begin_layout LyX-Code
 
 \end_layout
 
@@ -76801,12 +75792,15 @@ Vector_Bounds:     -
 Null_Allowed:      yes
 \end_layout
 
+\begin_layout Standard
+Common parameters: rise_delay, fall_delay.
+\end_layout
+
 \begin_layout Description
 Description: The digital frequency divider is a programmable step-down divider
  that accepts an arbitrary divisor (div_factor), a duty-cycle term (high_cycles)
 , and an initial count value (i_count).
  The generated output is synchronized to the rising edges of the input signal.
- Rise delay and fall delay on the outputs may also be specified independently.
 \end_layout
 
 \begin_layout LyX-Code
@@ -77393,44 +76387,8 @@ Vector_Bounds:      -
 Null_Allowed:       no
 \end_layout
 
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE: 
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     input_load 
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "input loading capacitance (F)" 
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real 
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-12 
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             - 
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             no 
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      - 
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       no
+\begin_layout Standard
+Common parameters: input_load.
 \end_layout
 
 \begin_layout Description
@@ -77632,7 +76590,7 @@ PORT_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
-Port_Name:        in out
+Port_Name:        in            out
 \end_layout
 
 \begin_layout LyX-Code
@@ -77665,82 +76623,6 @@ Null_Allowed:     no            no
 
 \begin_layout LyX-Code
 
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE:
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:   rise_delay    fall_delay
-\end_layout
-
-\begin_layout LyX-Code
-Description:      "rise delay"  "fall delay"
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:        real          real
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:    1.0e-9        1.0e-9
-\end_layout
-
-\begin_layout LyX-Code
-Limits:           [1.0e-12 -]   [1.0e-12 -]
-\end_layout
-
-\begin_layout LyX-Code
-Vector:           no            no
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:    -             -
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:     yes           yes
-\end_layout
-
-\begin_layout LyX-Code
-
-\end_layout
-
-\begin_layout LyX-Code
-PARAMETER_TABLE:
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:  input_load
-\end_layout
-
-\begin_layout LyX-Code
-Description:     "input load value (F)"
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:       real
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:   1.0e-12
-\end_layout
-
-\begin_layout LyX-Code
-Limits:          -
-\end_layout
-
-\begin_layout LyX-Code
-Vector:          no
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:   -
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:    yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -77781,6 +76663,10 @@ Vector_Bounds:   -
 
 \begin_layout LyX-Code
 Null_Allowed:    no
+\end_layout
+
+\begin_layout Standard
+Common parameters: rise_delay, fall_delay, input_load.
 \end_layout
 
 \begin_layout Description
@@ -77829,17 +76715,7 @@ table_values
 table_values
 \family default
  string of "0010".
- The delays associated with an output rise and those associated with an
- output fall may be specified independently.
- The model also posts an input load value (in farads) based on the parameter
  
-\family typewriter
-input_load
-\family default
-.
- The output of this model does not respond to the total loading it sees
- on the output; it will always drive the output strongly with the specified
- delays.
 \end_layout
 
 \begin_layout LyX-Code
@@ -77937,42 +76813,6 @@ Null_Allowed:        no                 no
 \end_layout
 
 \begin_layout LyX-Code
-PARAMETER_TABLE:
-\end_layout
-
-\begin_layout LyX-Code
-Parameter_Name:     rise_delay          fall_delay
-\end_layout
-
-\begin_layout LyX-Code
-Description:        "rise delay"        "fall delay"
-\end_layout
-
-\begin_layout LyX-Code
-Data_Type:          real                real
-\end_layout
-
-\begin_layout LyX-Code
-Default_Value:      1.0e-9              1.0e-9
-\end_layout
-
-\begin_layout LyX-Code
-Limits:             [1.0e-12 -]         [1.0e-12 -]
-\end_layout
-
-\begin_layout LyX-Code
-Vector:             yes                 yes
-\end_layout
-
-\begin_layout LyX-Code
-Vector_Bounds:      -                   -
-\end_layout
-
-\begin_layout LyX-Code
-Null_Allowed:       yes                 yes
-\end_layout
-
-\begin_layout LyX-Code
 
 \end_layout
 
@@ -78050,6 +76890,10 @@ Vector_Bounds:      -
 
 \begin_layout LyX-Code
 Null_Allowed:       no
+\end_layout
+
+\begin_layout Standard
+Common parameters: rise_delay, fall_delay.
 \end_layout
 
 \begin_layout Description
