@@ -70987,8 +70987,8 @@ Digital Models
 
 \begin_layout Standard
 The following digital models are supplied with XSPICE.
- The descriptions included below consist of an example model Interface Specifica
-tion File and a description of the model's operation.
+ The descriptions included below consist of a (sometimes abbreviated) model
+ Interface Specification File and a description of the model's operation.
  This is followed by an example of a simulator-deck placement of the model,
  including the 
 \family typewriter
@@ -71032,7 +71032,7 @@ Digital models typically have defined their rise and fall delays for their
 ent delay, but is currently not used in any code model (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "TOTAL_LOAD(a)"
+reference "TOTAL_LOAD"
 
 \end_inset
 
@@ -71065,6 +71065,284 @@ reference "sec:XSPICE-Hybrid-Models"
 
 ) provide an interface between the digital event driven world and the analog
  world of ngspice to enable true mixed mode simulation.
+\end_layout
+
+\begin_layout Standard
+There are some common parameters that are used by many of the digital models.
+ To avoid repetition they are omitted from the individual Interface Description
+ Files listed here and their availabilty is noted at the end of the file
+ for each model.
+  The common parameters are:
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+\begin_inset CommandInset label
+LatexCommand label
+name "inertial_delay"
+
+\end_inset
+
+inertial_delay
+\family default
+ When this boolean parameter is set, output pulses that are shorter than
+ the current delay time for the port are suppressed, and the output remains
+ unchanged until the next state transition that completes its delay period.
+ The default value is "false", giving transport delay behavior: all changes
+ reach the output.
+  An interpreter variable,
+\family typewriter
+ digital_delay_type
+\family default
+, can be used to override the default.
+  A value of 1 changes the default to "true"; 2 forces all relevant XSPICE
+ elements to use transport delay; 3 forces inertial delay.
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+This parameter is used by PSpice-compatible U-devices (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Digital-Device-Models"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ In ngspice-40 these XSPICE digital devices:
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+ d_and, d_buffer, d_inverter, d_nand, d_nor, d_or, d_tristate, d_xnor, d_xor
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+have the inertial_delay parameter.
+ When the circuits in the examples/digital/digital_devices directory are
+ run, subcircuits with PSpice U* device instances are translated to XSPICE
+ primitives.
+ Also, .model statements are generated containing inertial_delay=true.
+ This causes the circuits to run with inertial delays (suppress glitches)
+ rather than transport delays (propagate glitches).
+ Most digital simulators model gates using inertial delays.
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+If you run the examples in ngspice-39 and ngspice-40 then compare waveforms
+ produced by circuits behav-tristate-pulse.cir and behav-283.cir, you will
+ see how glitches are suppressed by the inertial delay mechanism.
+ To obtain transport delay behavior with ngspice-40, add the following line:
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+set digital_delay_type=2
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+to the .spiceinit file in that directory.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+family
+\family default
+ This is a string-valued parameter that has no effect on the model itself,
+ but labels the ports of instances of the model to guide the automatic bridging
+ mechanism.
+ See 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Automatic insertion of bridging devices"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+rise_delay
+\family default
+ The delay time between a change in a model's internal state, as driven
+ by its inputs, and a change in output to digital one.
+ This is used when there is only one output, or they all have the same delays.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+fall_delay
+\family default
+ Like rise_delay, but for transitions to zero.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+input_load
+\family default
+ The capacitance of one or all digital inputs, in Farads.
+  Code models may use the TOTAL_LOAD macro to find the capacitative load
+ on their outputs.
+ However, the outputs of models listed here do 
+\emph on
+not
+\emph default
+ respond to their loading.
+ These models always drive outputs strongly with the specified delays.
+\end_layout
+
+\begin_layout Standard
+These common parameters appear in individual Interface Specification Files
+ in these forms:
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE: 
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     rise_delay              fall_delay 
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "rise delay"            "fall delay" 
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real                    real 
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-9                  1.0e-9 
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1.0e-12 -]             [1.0e-12 -] 
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                      no 
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                       - 
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                     yes
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE: 
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     input_load 
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "input load value (F)" 
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real 
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-12 
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             - 
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no 
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      - 
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     inertial_delay		  family
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "swallow short pulses"  "Logic family for bridging"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          boolean  	   		string
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      false			       -
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -				       -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no				      no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -				       -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes				     yes
 \end_layout
 
 \begin_layout Subsection
@@ -78228,7 +78506,7 @@ noprefix "false"
 .model auto_adc adc_bridge(in_low = 1.65 in_high = 1.65)
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Standard
 
 \end_layout
 
@@ -78240,7 +78518,7 @@ noprefix "false"
 .model auto_dac dac_bridge(out_low = 0 out_high = 3.3)
 \end_layout
 
-\begin_layout LyX-Code
+\begin_layout Standard
 
 \end_layout
 
@@ -78368,6 +78646,59 @@ rint internal ana 100
 
 \begin_layout LyX-Code
 .ends
+\end_layout
+
+\begin_layout Standard
+An additional method for controlling automatic bridging is to set the parameter
+ 
+\emph on
+family
+\emph default
+ on individual XSPICE devices or on subcircuits.
+ When the parameter is found a specific interpreter variable is used to
+ control bridges attached to the device, or as the default within the subcircuit.
+ In this example all output bridges connected to or inside the subcircuit
+ are specified.
+\end_layout
+
+\begin_layout LyX-Code
+Xmpx_gate [in0 in1 in2 in3] [sel1 sel0] out multiplexor
+\end_layout
+
+\begin_layout LyX-Code
++ family=
+\begin_inset Quotes erd
+\end_inset
+
+lsttl
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\begin_layout LyX-Code
+.control
+\end_layout
+
+\begin_layout LyX-Code
+pre_set auto_bridge_lsttl_d_out =
+\end_layout
+
+\begin_layout LyX-Code
++ ( ".model auto_dac dac_bridge(out_low = 0.2 out_high = 3.6)"
+\end_layout
+
+\begin_layout LyX-Code
++   "auto_bridge%d [ %s ] [ %s ] auto_dac" )
+\end_layout
+
+\begin_layout LyX-Code
+.endc
 \end_layout
 
 \begin_layout Standard
@@ -116698,7 +117029,17 @@ brief
 \family typewriter
 auto_bridge
 \family default
- When set to zero, automatic insertion of bridging devices is disabled.
+ When set to zero, automatic insertion of bridging devices (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Automatic insertion of bridging devices"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) is disabled.
 \end_layout
 
 \begin_layout Description
@@ -116943,6 +117284,24 @@ diff_vntol
 diff
 \series default
  command (default is 1e-6).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+digital_delay_type
+\family default
+ Controls the behaviour of XSPICE digital elements that support the 
+\begin_inset CommandInset ref
+LatexCommand nameref
+reference "inertial_delay"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ parameter.
 \end_layout
 
 \begin_layout Description
@@ -144274,6 +144633,12 @@ LOAD(a) (indexed) is used in a digital model to post a capacitive load value
 \end_layout
 
 \begin_layout Description
+\begin_inset CommandInset label
+LatexCommand label
+name "TOTAL_LOAD"
+
+\end_inset
+
 TOTAL_LOAD(a) (indexed) returns a double value that represents the total
  capacitive load seen on a specified node to which a digital code model
  is connected.
