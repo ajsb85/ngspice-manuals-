@@ -86039,6 +86039,18 @@ By setting
  dissipated power (Diodes, and BJTs), or the resulting temperature (Diodes)
  exceed limits that are specified by model parameters.
  All these parameters are positive with default value of infinity.
+ For the bipolar VBIC model (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:VBIC-(levels-4"
+
+\end_inset
+
+) 
+\family typewriter
+.option warn=2
+\family default
+ will add additional operating point info
 \end_layout
 
 \begin_layout Standard
@@ -86309,25 +86321,14 @@ Pd_max.
 BJT SOA model parameters
 \end_layout
 
+\begin_layout Subsubsection
+Gummel-Poon (levels 1 and 2)
+\end_layout
+
 \begin_layout Standard
 Bipolar device models level 1 and 2 are supported with all the SOA parameters
  named below.
- VBIC (level 4) and HICUM2 (level 8) currently aknowledge the voltage parameters
  
-\family typewriter
-Vbe_max
-\family default
-, 
-\family typewriter
-Vbc_max
-\family default
-, 
-\family typewriter
-Vce_max
-\family default
-, and 
-\family typewriter
-Vcs_max.
 \end_layout
 
 \begin_layout Enumerate
@@ -86578,6 +86579,378 @@ Pd_max.
 Te_max
 \family default
  is not (yet) used.
+\end_layout
+
+\begin_layout Subsubsection
+HICUM (level 8)
+\end_layout
+
+\begin_layout Standard
+HICUM2 currently aknowledges the following voltage parameters:
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Vbe_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Vbe| exceeds 
+\family typewriter
+Vbe_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Vbc_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Vbc| exceeds 
+\family typewriter
+Vbc_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Vce_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Vce| exceeds 
+\family typewriter
+Vce_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Vcs_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Vcs| exceeds 
+\family typewriter
+Vcs_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:VBIC-(levels-4"
+
+\end_inset
+
+VBIC (levels 4 and 9)
+\end_layout
+
+\begin_layout Standard
+VBIC aknowledges the following parameters:
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Vbe_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Vbe| exceeds 
+\family typewriter
+Vbe_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Vbc_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Vbc| exceeds 
+\family typewriter
+Vbc_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Vce_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Vce| exceeds 
+\family typewriter
+Vce_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+Vcs_max
+\family default
+:
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+If |Vcs| exceeds 
+\family typewriter
+Vcs_max
+\family default
+, SOA warning is issued.
+\end_layout
+
+\begin_layout Standard
+As an alternative to the above listed parameters 
+\family typewriter
+bvbe
+\family default
+, 
+\family typewriter
+bvbc
+\family default
+, 
+\family typewriter
+bvce
+\family default
+, and 
+\family typewriter
+bvsub
+\family default
+ may be used.
+\end_layout
+
+\begin_layout Standard
+If 
+\family typewriter
+.option warn=2
+\family default
+ is set, the following parameters (defaults are set to 0.2 V) may be used
+ to determine the current operation point of the device.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+vbefwd
+\family default
+
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+B-E forward voltage.
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+vbcfwd
+\family default
+
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+ B-C forward voltage.
+\end_layout
+
+\begin_layout Standard
+The following criteria are used:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="2">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+op
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+conditions
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+off
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+Vbe <= vbefwd
+\family default
+ and
+\family typewriter
+ Vbc <= vbcfwd
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+saturation
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+Vbe > vbefwd
+\family default
+ and 
+\family typewriter
+Vbc > vbcfwd
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+forward
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+Vbe > vbefwd
+\family default
+ and 
+\family typewriter
+Vbc <= vbcfwd
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+reverse
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+Vbe <= vbefwd
+\family default
+ and 
+\family typewriter
+Vbc > vbcfwd
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Substrate leakage due to forward conduction of the collector-substrate diode
+ may be detected using:
+\end_layout
+
+\begin_layout Enumerate
+
+\family typewriter
+vsubfwd
+\family default
+
+\begin_inset space \hspace{}
+\length 1cm
+\end_inset
+
+Substrate junction forward voltage.
 \end_layout
 
 \begin_layout Subsection
