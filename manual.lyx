@@ -40335,10 +40335,28 @@ This model has implemented a simple 1-pole thermal network to cover self-heating
  Because the resistor plays the role of the thermal resistance from junction
  to case the arising voltage at node dt is equivalent the BJT junctions
  temperature.
- The model realisizes that this temperature rise follows in deviations for
- internal resistors, currents and capacitors calculations according the
- temperature update equations.
- This process is included into the ngspice iteration schema for all analysis.
+ The model realisizes that this temperature rise leads to deviations for
+ internal resistors, currents and capacitors values, calculated by temperature
+ update equations.
+ This process is included into the ngspice iteration schema for all analyses
+ and is controlled by the model parameter 
+\family typewriter
+selft
+\family default
+ (
+\family typewriter
+selft=0
+\family default
+: self heating calculation is off (default value), 
+\family typewriter
+selft=1
+\family default
+: self-heating is on).
+ In addition the model parameter 
+\family typewriter
+rth
+\family default
+ has to be given.
 \end_layout
 
 \begin_layout Standard
@@ -40450,7 +40468,7 @@ Q1 c b e s dt mod1 area=1
 
 \begin_layout Plain Layout
 
-.model mod1 npn Level=4
+.model mod1 npn Level=4 selft=1 rth=100
 \end_layout
 
 \end_inset
@@ -40467,8 +40485,8 @@ Q1 c b e s dt mod1 area=1
 Of course it is possible to connect an more accurate thermal network to
  the node dt.
  The following example is showing a simplified thermal network covering
- the thermal resistances and capacitors of junction-case and case-ambient
- transitions including a heat-sink.
+ the thermal resistances and capacitances of junction-case and case-ambient
+ transitions induced by a heat-sink.
 \end_layout
 
 \begin_layout LyX-Code
@@ -40479,6 +40497,11 @@ status open
 \begin_layout Plain Layout
 
 Q1 c b e s dt mod2
+\end_layout
+
+\begin_layout Plain Layout
+
+.model mod2 npn Level=9 selft=1 rth=20
 \end_layout
 
 \begin_layout Plain Layout
