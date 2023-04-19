@@ -133,6 +133,7 @@ Holger Vogt, Giles Atkinson, Paolo Nenzi, Dietmar Warning
 \begin_inset Newline newline
 \end_inset
 
+
 \end_layout
 
 \begin_layout Standard
@@ -89926,7 +89927,7 @@ Options are shown below.
 \begin_layout Standard
 \noindent
 \begin_inset Tabular
-<lyxtabular version="3" rows="14" columns="3">
+<lyxtabular version="3" rows="15" columns="3">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -90420,7 +90421,7 @@ had been added to the input file.
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -90429,7 +90430,7 @@ had been added to the input file.
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -90440,11 +90441,67 @@ had been added to the input file.
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
 output from Safe Operating Area (SOA) check 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+-D
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family typewriter
+--define
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Set a variable (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Variables"
+
+\end_inset
+
+), to be used in a .control section.
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+-D var1
+\family default
+ will set a boolean variable named var1, 
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+-D var2=7
+\family default
+ will set a variable with its value.
 \end_layout
 
 \end_inset
