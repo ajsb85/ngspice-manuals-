@@ -24207,10 +24207,19 @@ Blimit b 0 V = pwl(v(1), -4,0, -2,2, 2,4, 4,5, 6,5)
 \begin_layout Standard
 Monotony of the independent variable in the pwl definition is checked -
  non-monotonic x entries will stop the program execution.
- v(1) may be replaced by a controlling current source.
+ 
+\family typewriter
+v(1)
+\family default
+ may be replaced by a controlling current source, or it may be replaced
+ by 
+\family typewriter
+time
+\family default
+ (for transient simulations).
  v(1) may also be replaced by an expression, e.g.
  
-\begin_inset Formula $-2\;i(V_{in})$
+\begin_inset Formula $-2*i(V_{in})$
 \end_inset
 
 .
@@ -24221,6 +24230,39 @@ Monotony of the independent variable in the pwl definition is checked -
 \family default
  statement.
  An example for the pwl function using all of these options is shown below.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\noindent
+\align center
+\begin_inset Graphics
+	filename Images/Btest-pwl.png
+	width 70line%
+
+\end_inset
+
+
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+pwl (piece-wise linear) B source 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -24301,12 +24343,12 @@ Demonstrates usage of the pwl function in an B source (ASRC)
 
 \begin_layout Plain Layout
 
-Vin   1 0   DC=0V
+Vin ctrl 0   DC=0V
 \end_layout
 
 \begin_layout Plain Layout
 
-R 1 0 2
+R1 ctrl 0 2
 \end_layout
 
 \begin_layout Plain Layout
@@ -24325,7 +24367,12 @@ R 1 0 2
 
 \begin_layout Plain Layout
 
-Btest2 2 0  I = pwl(v(1),'x0','y0','x1','y1','x2','y2','x3','y3')
+Btest2 2 0 I = pwl(v(ctrl),'x0','y0','x1','y1','x2','y2',
+\end_layout
+
+\begin_layout Plain Layout
+
++ 'x3','y3')
 \end_layout
 
 \begin_layout Plain Layout
@@ -24339,12 +24386,12 @@ Btest2 2 0  I = pwl(v(1),'x0','y0','x1','y1','x2','y2','x3','y3')
 
 \begin_layout Plain Layout
 
-Btest3 3 0   I = (v(1) < 'x0') ? 'y0' :  (v(1) < 'x3') ? 
+Btest3 3 0 I = (v(ctrl) < 'x0') ? 'y0' : (v(ctrl) < 'x3') 
 \end_layout
 
 \begin_layout Plain Layout
 
-+ pwl(v(1),'x0','y0','x1','y1','x2','y2','x3','y3') : 'y3'
++ ? pwl(v(1),'x0','y0','x1','y1','x2','y2','x3','y3') : 'y3'
 \end_layout
 
 \begin_layout Plain Layout
@@ -24363,7 +24410,7 @@ Btest3 3 0   I = (v(1) < 'x0') ? 'y0' :  (v(1) < 'x3') ?
 
 \begin_layout Plain Layout
 
-Btest4 4 0   I = pwl(v(1), 
+Btest4 4 0 I = pwl(v(ctrl), 
 \end_layout
 
 \begin_layout Plain Layout
@@ -24403,7 +24450,7 @@ Btest4 4 0   I = pwl(v(1),
 
 \begin_layout Plain Layout
 
-Btest5 5 0   I = pwl(-2*i(Vin), 
+Btest5 5 0 I = pwl(-2*i(Vin), 
 \end_layout
 
 \begin_layout Plain Layout
@@ -24463,6 +24510,176 @@ dc  Vin  -6 6  0.2
 \begin_layout Plain Layout
 
 plot v(2) v(3) v(4)-0.5 v(5)+0.5
+\end_layout
+
+\begin_layout Plain Layout
+
+.endc
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.end
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+One characteristic to note: What happens when the controlling input (
+\family typewriter
+V(1)
+\family default
+ or 
+\begin_inset Formula $-2*i(V_{in})$
+\end_inset
+
+) is outside of the given limits, e.g.
+ smaller than x0 or larger than x3 in the example given above? New y values
+ outside of the given range will be determined by adding x,y pairs calculated
+ by extending the slope of the output curve, e.g.
+ with 
+\begin_inset Formula $(y3-y2)/(x3-x2)$
+\end_inset
+
+, as seen with 
+\family typewriter
+v(2)
+\family default
+ from example 
+\family typewriter
+Btest2
+\family default
+.
+ If you want to limit the function, keeping the last y value, e.g.
+ y3, you have to add another point (x,y pair) with slightly extended x and
+ y kept constant, e.g.
+ 
+\begin_inset Formula $x3+1$
+\end_inset
+
+,y3.
+\end_layout
+
+\begin_layout Standard
+This gets important when we are for example using a behavioral resistor
+ with pwl.
+ In the example below, RR1 quickly moves towards (and beyond) 0, which is
+ unphysical and leads the transient simulation to fail, because the current
+ through RR1 is unbounded.
+ RR2 with its limit given by the 15.1ms,1 couple avoids such malfunctioning.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example: pwl function in behavioral resistor
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* pwl for behavioral R, transient sim
+\end_layout
+
+\begin_layout Plain Layout
+
+VU1 3 0 DC 9
+\end_layout
+
+\begin_layout Plain Layout
+
+RR1 3 0 R = pwl(time, 0,1, 7m,1, 8m,1.19, 14m,1.19, 15m,1)
+\end_layout
+
+\begin_layout Plain Layout
+
+RR2 3 0 R = pwl(time, 0,1, 7m,1, 8m,1.19, 14m,1.19, 15m,1,
+\end_layout
+
+\begin_layout Plain Layout
+
++ 15.1m,1)
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.tran 100u 20m 0
+\end_layout
+
+\begin_layout Plain Layout
+
+.probe alli
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+
+.control
+\end_layout
+
+\begin_layout Plain Layout
+
+option noinit
+\end_layout
+
+\begin_layout Plain Layout
+
+run
+\end_layout
+
+\begin_layout Plain Layout
+
+display
+\end_layout
+
+\begin_layout Plain Layout
+
+set xbrushwidth=2
+\end_layout
+
+\begin_layout Plain Layout
+
+plot rr1#branch rr2#branch ylimit 7 17
 \end_layout
 
 \begin_layout Plain Layout
@@ -121875,7 +122092,7 @@ plot vss#branch
 placement H
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \begin_inset Graphics
