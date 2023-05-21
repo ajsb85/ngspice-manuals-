@@ -118503,6 +118503,15 @@ literal "false"
 \begin_layout Description
 
 \family typewriter
+xfont_size
+\family default
+ The size of the X11 font.
+ The default depends on system settings.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 xspice_enabled 
 \family default
 is set by ngspice upon start-up, when the XSPICE option (
@@ -121781,12 +121790,7 @@ status open
 
 \begin_layout Plain Layout
 
-***** Single NMOS Transistor For BSIM3V3.1
-\end_layout
-
-\begin_layout Plain Layout
-
-***** general purpose check (Id-Vd) ***
+***** Single NMOS Transistor (Id-Vd), BSIM3V3
 \end_layout
 
 \begin_layout Plain Layout
@@ -121826,22 +121830,12 @@ vss 3 0 0
 
 \begin_layout Plain Layout
 
-.dc vds 0 3.5 0.05 vgs 0 3.5 0.5  
-\end_layout
-
-\begin_layout Plain Layout
-
-* 
-\end_layout
-
-\begin_layout Plain Layout
-
 .control 
 \end_layout
 
 \begin_layout Plain Layout
 
-run 
+dc vds 0 3.5 0.05 vgs 0 3.5 0.5
 \end_layout
 
 \begin_layout Plain Layout
@@ -121911,6 +121905,8 @@ sideways false
 status open
 
 \begin_layout Plain Layout
+\noindent
+\align center
 \begin_inset Graphics
 	filename Images/ng-win-out.png
 	width 70line%
@@ -121973,12 +121969,11 @@ The output window displays messages issued by ngspice.
 \end_layout
 
 \begin_layout Standard
-In the plot window there is the upper left button, which activated a drop
+In the plot window there is the upper left button, which activates a drop
  down menu.
- You may select to print the plot window shown (a very simple printer interface,
- to be improved), set up any of the printers available on your computer,
- or issue a postscript file of the actual plot window, either black&white
- or colored.
+ You may select to print the plot window shown (a simple printer interface),
+ set up any of the printers available on your computer, or issue a postscript
+ file or a SVG file of the active plot window.
 \end_layout
 
 \begin_layout Standard
@@ -122063,7 +122058,7 @@ set color1=black
 
 \begin_layout Plain Layout
 
-* wider grid and plot lines
+* wider plot lines
 \end_layout
 
 \begin_layout Plain Layout
@@ -122096,9 +122091,11 @@ plot vss#branch
 placement H
 wide false
 sideways false
-status collapsed
+status open
 
 \begin_layout Plain Layout
+\noindent
+\align center
 \begin_inset Graphics
 	filename Images/ng-win-out-white.png
 	width 70line%
@@ -122120,6 +122117,50 @@ Plotting with white background
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Many more 
+\family typewriter
+set
+\family default
+ command options are available to customize the plot window.
+ To name a few (please see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Variables"
+
+\end_inset
+
+ for details): colorN, gridsize, gridstyle, plotstyle, pointchars, ticchar,
+ ticmarks, ticlist, wfont
+\begin_inset Foot
+status collapsed
+
+\begin_layout Plain Layout
+Win GUI only
+\end_layout
+
+\end_inset
+
+, wfont_size, xbrushwidth, xgridwidth, xfont
+\begin_inset Foot
+status open
+
+\begin_layout Plain Layout
+X11 only
+\end_layout
+
+\end_inset
+
+, xfont_size.
+\end_layout
+
+\begin_layout Standard
+As ngspice supports UNICODE text, fonts supporting other letterings than
+ plain English may be selected, e.g.
+ Korean, Japanese, Chinese, Cyrillic, Arabic etc..
+ 
 \end_layout
 
 \begin_layout Section
