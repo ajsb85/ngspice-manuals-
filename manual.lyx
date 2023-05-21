@@ -89747,7 +89747,7 @@ reference "subsec:Circuit-elements-(device"
 
 ).
  For MOSFETdevices only a subset of MOS1 to MOS9 current parameters are
- included.
+ included per default (but see options below).
  Devices in subcircuits are supported as well.
  The advantage of the data obtained by 
 \family typewriter
@@ -89762,18 +89762,22 @@ reference "subsec:Circuit-elements-(device"
 This option however cannot be used in AC simulations, because complex data
  are not supported.
  Vectors thus created will be empty after an AC simulation.
- So for AC you might use one of the two options previously described.
+ So for AC you might use one of the two methods (.probe or series voltage
+ source) as previously described.
 \end_layout
 
 \begin_layout Standard
-Be careful when choosing this option in larger circuits, because 1 to 4
- additional output vectors are created per device and this may consume lots
- of memory.
+Be careful when choosing 
+\family typewriter
+savecurrents
+\family default
+ in larger circuits, because 1 to 4 additional output vectors are created
+ per device and this may consume lots of memory.
 \end_layout
 
 \begin_layout Standard
 Also note that the data thus retrieved may be delayed by on time step after
- transient simulation.
+ a transient simulation.
 \end_layout
 
 \begin_layout Standard
