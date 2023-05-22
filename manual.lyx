@@ -101628,6 +101628,28 @@ define limit(nom, avar) (nom + ((sgauss(0) >= 0) ? avar : -avar))
 
 \end_layout
 
+\begin_layout Standard
+When defining the function, the tokens used (here 
+\family typewriter
+x
+\family default
+, 
+\family typewriter
+y
+\family default
+, 
+\family typewriter
+nom
+\family default
+, or 
+\family typewriter
+avar
+\family default
+) should not have been defined elsewhere, e.g.
+ as vectors.
+ Otherwise strange errors may result.
+\end_layout
+
 \begin_layout Subsection
 Deftype: Define a new type for a vector or plot
 \end_layout
@@ -116702,14 +116724,14 @@ literal "false"
 \end_inset
 
  project.
- Details are to be found in file 
+ Details with more than 140 color names are to be found in file 
 \family typewriter
-wincolor.h
+wincolornames.h
 \family default
 .
  An example is
 \family typewriter
-set color3=blue
+ set color3=blue
 \family default
 .
  If no color id is set, then a predefined set of colors is applied automatically.
