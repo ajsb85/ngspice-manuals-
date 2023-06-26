@@ -101064,6 +101064,25 @@ compose name unif=val start=val stop=val
 
 \end_layout
 
+\begin_layout Plain Layout
+General form 6 - XSPICE node history:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+compose name xspice event-node
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \end_inset
 
 
@@ -101082,8 +101101,7 @@ values
 \end_layout
 
 \begin_layout Standard
-The other forms 2 - 5 create a new vector according the following possible
- parameters:
+The forms 2 - 5 create a new vector according the following possible parameters:
 \end_layout
 
 \begin_layout Standard
@@ -101505,6 +101523,11 @@ Number of points, uniformly distributed
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Form 6 creates a vector fron the saved history of an XSPICE event node with
+ similar results to plotting or printing an event node.
 \end_layout
 
 \begin_layout Subsection
@@ -103964,6 +103987,12 @@ literal "false"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:History:-Review-previous-commands"
+
+\end_inset
+
 History: Review previous commands
 \end_layout
 
@@ -104011,7 +104040,7 @@ history [-r] [number]
 \end_layout
 
 \begin_layout Standard
-Print out the history, or the last (first if 
+Print out the history of the last (first if 
 \series bold
 -r
 \series default
@@ -104026,6 +104055,13 @@ number
 A history substitution enables you to reuse a portion of a previous command
  as you type the current command.
  History substitutions save typing.
+ This feature is disabled by default, as it may interfere with use of '!'
+ in expressions.
+ To enable, set variable 
+\family typewriter
+histsubst.
+
+\family default
  A history substitution normally starts with a 
 \family typewriter
 '!'
@@ -105551,7 +105587,7 @@ status open
 
 \begin_layout Plain Layout
 
-iplot [ node ...]
+iplot [-d delay] [-w width][ node ...]
 \end_layout
 
 \end_inset
@@ -105575,6 +105611,29 @@ iplot
 where
 \family default
  command to find trouble spots in a transient simulation.
+ The 
+\begin_inset Quotes eld
+\end_inset
+
+-d
+\begin_inset Quotes erd
+\end_inset
+
+ options sets the delay (in simulation steps) between the start of the simulatio
+n and the appearance of the window.
+ It can be used to suppress flicker when new values cause rapid resizing
+ at the start of the simulation.
+ The 
+\begin_inset Quotes eld
+\end_inset
+
+-w
+\begin_inset Quotes erd
+\end_inset
+
+ option sets a fixed width for the window in simulation units (time, frequency
+ etc).
+ When the output does not fit, only the latest output values are shown.
 \end_layout
 
 \begin_layout Standard
@@ -105589,7 +105648,7 @@ reference "sec:Accessing-internal-device"
 
 \end_inset
 
-) might not work yet.
+) and XSPICE event nodes do not work yet.
 \end_layout
 
 \begin_layout Subsection
@@ -110678,7 +110737,7 @@ status open
 
 \begin_layout Plain Layout
 
-setscale [vector]
+setscale [vector1] [vector2]
 \end_layout
 
 \end_inset
@@ -110692,9 +110751,19 @@ setscale [vector]
 \end_layout
 
 \begin_layout Standard
-Defines the scale vector for the current plot.
+The scale vector provides the values for the x-axis in a 2D plot.
  If no argument is given, the current scale vector is printed.
- The scale vector provides the values for the x-axis in a 2D plot.
+ With one argument, defines the default scale vector for the current plot.
+ With two arguments, sets the specific scale vector of vector1 to be vector2.
+ If vector2 is 
+\begin_inset Quotes eld
+\end_inset
+
+none
+\begin_inset Quotes erd
+\end_inset
+
+ the scale vector for vector1 reverts to the plot's default.
 \end_layout
 
 \begin_layout Subsection
@@ -111494,6 +111563,9 @@ shell [ command ]
 \begin_layout Standard
 Call the operating system's command interpreter; execute the specified command
  or call for interactive use.
+ The status returned by the command is stored in variable
+\family typewriter
+ shellstatus.
 \end_layout
 
 \begin_layout Subsection
@@ -117324,6 +117396,24 @@ history
 \begin_layout Description
 
 \family typewriter
+histsubst
+\family default
+ Set to enable history substitution in the command interpreter (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:History:-Review-previous-commands"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 inputdir
 \family default
  The directory path of the last input file.
@@ -118186,6 +118276,22 @@ ngspice_xx.so
  May be used in universal input files to suppress plotting because a graphics
  interface is lacking.
  
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+shellstatus
+\family default
+ Contains the status returned by the last 
+\begin_inset Quotes eld
+\end_inset
+
+shell
+\begin_inset Quotes erd
+\end_inset
+
+ command.
 \end_layout
 
 \begin_layout Description
