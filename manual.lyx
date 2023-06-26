@@ -3707,8 +3707,10 @@ Fields on a line are separated by one or more blanks, a comma, an equal
 \family default
 ' (plus) in column 1 of the following line; ngspice continues reading beginning
  with column 2.
- A name field must begin with a letter (A through Z) and cannot contain
- any delimiters.
+ Lines may also be continued in Unix shell style, when the final two characters
+ are backslashes.
+  A device name field must begin with a letter (A through Z) and cannot
+ contain any delimiters.
  
 \end_layout
 
@@ -5451,8 +5453,10 @@ If input lines get overly long, they may be split into two or more lines
  for better readability).
  Internally they will be merged into a single line.
  Each follow-up line starts with character '+' plus additional space.
- Follw-up lines have to follow immediately after each other.
+ Follow-up lines have to follow immediately after each other.
  End-of-line comments will be ignored.
+ Lines may also be continued by ending the line with two backslashes, as
+ used in Unix shells.
  The following lines do not allow using continuation lines: 
 \family typewriter
 .title
@@ -96817,7 +96821,7 @@ ph(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Phase of vector.
+Phase of complex vector, in radians.
 \end_layout
 
 \end_inset
@@ -96837,7 +96841,7 @@ cph(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Phase of vector.
+Phase of complex vector, in radians.
  Continuous values, no discontinuity at ±
 \begin_inset Formula $\pi$
 \end_inset
@@ -96862,13 +96866,9 @@ unwrap(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-Phase of vector.
- Continuous values, no discontinuity at ±
-\begin_inset Formula $\pi$
-\end_inset
-
-.
- Real phase vector in degrees as input.
+Phase of vector with real phase vector in degrees as input and output.
+ Continuous values, no discontinuity at ±180.
+ 
 \end_layout
 
 \end_inset
@@ -102072,6 +102072,7 @@ destroy [plotnames | all]
 \begin_layout Standard
 Release the memory holding the output data (the given plot or all plots)
  for the specified runs.
+ The initial plot, "const", can not be destroyed.
 \end_layout
 
 \begin_layout Subsection
@@ -146974,13 +146975,13 @@ Note that once a model is exited, storage to the current time-point state
 \begin_layout Standard
 Rotation and copying for
 \family typewriter
-cm_analog_get_ptr()
+ cm_analog_get_ptr()
 \family default
  occurs when the circuit state converges and the simulator accepts the new
  timepoint.
  Rotation and copying are done for
 \family typewriter
-cm_event_get_ptr()
+ cm_event_get_ptr()
 \family default
  before each EVENT call.
  When simulation time moves backward, newer EVENT data is discarded and
@@ -147385,6 +147386,14 @@ cm_analog_set_temp_bkpt()
 \end_layout
 
 \begin_layout Standard
+It is not certain that a future call will be made with TIME exactly equal
+ to the function argument, but there will be a close match.
+ Arithmetic rounding may occur and the simulator may make only one call
+ when requests are very closely spaced.
+ The closeness depends on the minimum timestep of the simulation.
+\end_layout
+
+\begin_layout Standard
 
 \family typewriter
 \series bold
@@ -147398,7 +147407,8 @@ cm_analog_set_perm_bkpt()
 \family default
 , but functions with event-driven models.
  When invoked, this function causes the model to be queued for calling at
- the specified time.
+ the specified time, with CALL_TYPE == EVENT.
+ There is no combining of closly-spaced events.
  All other details applicable to 
 \family typewriter
 cm_analog_set_perm_bkpt()
