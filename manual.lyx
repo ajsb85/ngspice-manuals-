@@ -984,7 +984,7 @@ There are three models for bipolar junction transistors, all based on the
  integral-charge model of Gummel and Poon; however, if the Gummel-Poon parameter
 s are not specified, the basic model (BJT) reduces to the simpler Ebers-Moll
  model.
- In either case and in either models, charge storage effects, ohmic resistances,
+ In either case and in either model, charge storage effects, ohmic resistances,
  and a current-dependent output conductance may be included.
  The second bipolar model BJT2 adds dc current computation in the substrate
  diode.
@@ -1072,7 +1072,7 @@ Mixed-Signal Simulation
 
 \begin_layout Standard
 Modern circuits often contain a mix of analog and digital circuits.
- To simulate such circuits efficiently and accurately a mix of analog and
+ To simulate such circuits efficiently and accurately, a mix of analog and
  digital simulation techniques is required.
  When analog simulation algorithms are combined with digital simulation
  algorithms, the result is termed `mixed-mode simulation'.
@@ -6027,11 +6027,13 @@ name "sec:.SUBCKT-Subcircuits"
 \end_layout
 
 \begin_layout Standard
-A subcircuit that consists of ngspice elements can be defined and referenced
- in a fashion similar to device models.
- Subcircuits are the way ngspice implements hierarchical modeling, but this
- is not entirely true because each subcircuit instance is flattened during
- parsing, and thus ngspice is not a hierarchical simulator.
+Subcircuits consisting of ngspice elements can be defined and used similarly
+ to device models.
+ Subcircuits are the way ngspice implements hierarchical modeling and make
+ circuits with repeated sections easier to represent.
+ During parsing of a SPICE deck, each subcircuit instance is replaced by
+ its definition using text expansion and the hierarchy is not present after
+ input processing.
 \end_layout
 
 \begin_layout Standard
@@ -6520,7 +6522,7 @@ status open
 
 \begin_layout Plain Layout
 
-.GLOBAL nodename
+.GLOBAL nodename1 [ nodename2 ... ]
 \end_layout
 
 \end_inset
@@ -73969,7 +73971,7 @@ Null_Allowed:       yes                    yes
 \end_layout
 
 \begin_layout LyX-Code
-PORT.TABLE: 
+PORT_TABLE:
 \end_layout
 
 \begin_layout LyX-Code
@@ -96843,7 +96845,7 @@ j(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-i(sqrt(-1)) times vector.
+i (sqrt(-1)) times vector.
 \end_layout
 
 \end_inset
@@ -96854,7 +96856,7 @@ i(sqrt(-1)) times vector.
 \begin_inset Text
 
 \begin_layout Plain Layout
-real(vector
+real(vector)
 \end_layout
 
 \end_inset
@@ -143965,7 +143967,7 @@ void code.model(ARGS) /* private structure accessed by
 
 \begin_layout Plain Layout
 
-      for(i = 0; i < PORT.SIZE(a); i++)
+      for(i = 0; i < PORT_SIZE(a); i++)
 \end_layout
 
 \begin_layout Plain Layout
@@ -174729,7 +174731,7 @@ literal "false"
 
 \end_inset
 
-.
+
 \end_layout
 
 \begin_layout Standard
