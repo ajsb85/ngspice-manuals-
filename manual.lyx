@@ -25324,6 +25324,238 @@ ELOPASS 4 0 int_4 0 1
 
 \end_layout
 
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:FREQ"
+
+\end_inset
+
+FREQ
+\end_layout
+
+\begin_layout Standard
+Currently ngspice does not offer a direct E-Source element with the FREQ
+ option but it is implemented by a XSPICE code model equivalent called 
+\series bold
+xfer
+\series default
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:PWL-Transfer-Function"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) that is automatically invoked by rewriting the netlist.
+ The XSPICE option has to be enabled (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-Installation-under"
+
+\end_inset
+
+) and only AC (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.AC:-Small-Signal-AC"
+
+\end_inset
+
+) analysis is supported.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+This E-Source:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+EXFER 1 0 FREQ {V(20,21)}= DB
+\end_layout
+
+\begin_layout Plain Layout
+
++(1.000000e+07Hz,  1.633257e-07, -1.859873e+01)
+\end_layout
+
+\begin_layout Plain Layout
+
++(1.025641e+08Hz, -4.165672e+00, -4.076855e+02)
+\end_layout
+
+\begin_layout Plain Layout
+
++(2.000000e+08Hz, -2.798303e-05, -7.519027e+02)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+produces a complex voltage determined by multiplying an input differential
+ voltage (v(20, 21)) by a complex-valued PWL function of the simulation
+ frequency (transfer function).
+ The DB keyword indicates that the second column is gain in db and the third
+ is phase in degrees.
+ Alternative keywords are MAG (linear gain), RAD (phase in radians), DEG
+ (phase in degrees, already the default) or R_I (real and imaginary parts).
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:AND/OR/NAND/NOR"
+
+\end_inset
+
+AND/OR/NAND/NOR
+\end_layout
+
+\begin_layout Standard
+This form of E-source provides simple behavioural implementations of basic
+ logic gates with analog inputs and output.
+ It is implemented by a XSPICE code model called 
+\series bold
+multi_input_pwl
+\series default
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:multi_input_pwl_block"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) that is automatically invoked by rewriting the netlist.
+ The XSPICE option has to be enabled (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-Installation-under"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+This E-Source:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+EAND out1 out0 and(2) in1 0 in2 0 (0.5, 0) (2.8, 3.3)
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+produces a differential output voltage determined by selecting the smallest
+ of any number of differential input voltages, and applying a PWL output
+ function.
+ Here 
+\begin_inset Quotes eld
+\end_inset
+
+and(2)
+\begin_inset Quotes erd
+\end_inset
+
+ determines the logic function and number of PWL points: output is zero
+ for minimum input voltage less than 0.5 and 3.3 for inputs greater than 2.8,
+ with a linear ramp between.
+ The other three functions are similar: 
+\begin_inset Quotes eld
+\end_inset
+
+or
+\begin_inset Quotes erd
+\end_inset
+
+ selects the maximum input and 
+\begin_inset Quotes eld
+\end_inset
+
+nand/nor
+\begin_inset Quotes erd
+\end_inset
+
+ reverse the order of PWL points.
+ Only two points are supported.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+An example circuit can be found at examples/digital/compare/adder_esource.cir.
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -61832,7 +62064,13 @@ Example input file:
 \end_layout
 
 \begin_layout Subsection
-multi_input_pwl block
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:multi_input_pwl_block"
+
+\end_inset
+
+Multi_input_PWL_block
 \end_layout
 
 \begin_layout LyX-Code
@@ -64702,6 +64940,510 @@ a14 9 22 cheby_LP_3kHz
 
 \begin_layout LyX-Code
 +                           den_coeff=[1.0 1.42562 1.51620])
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:PWL-Transfer-Function"
+
+\end_inset
+
+PWL Transfer Function
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:    xfer
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:     cm_xfer
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "AC transfer function block"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:           in                out
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "input"           "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:           in                out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:        v                 v
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:       [v,vd,i,id]       [v,vd,i,id]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              no                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -                 -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:        no                no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     table
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "PWL table: frequency/magnitude/phase"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      [3 -]
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     file
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "File in Touchstone format"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          string
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      -
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     r_i
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "table is in real/imaginary format"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          boolean
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      false
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     db
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "table is in magnitude(dB)/phase format"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          boolean
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      true
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     rad
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "phase in radians, not degrees"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          boolean
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      false
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     span                     offset
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "Length of table rows"   "Offset within row"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          int                      int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      3                        1
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [ 3 - ]                  [ 1 - ]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no                       no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -                        -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes                      yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* This is used internally to store the table in compact complex form.
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+STATIC_VAR_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Static_Var_Name:    table
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "Internal copy of data"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          pointer
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Only warn once about use in transient analysis.
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+STATIC_VAR_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Static_Var_Name:    warned
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "Warning indicator"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          int
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout Standard
+This code model is useful only in AC analysis, where it applies a complex
+ transfer function to its input.
+ The current circuit frequncy is input to a PWL function defined by a table
+ and the output is produced by multiplying the input by the resulting complex
+ number.
+ The parameters supply the PWL table and determine its format.
+ The 
+\begin_inset Quotes eld
+\end_inset
+
+table
+\begin_inset Quotes erd
+\end_inset
+
+ parameter supplies the data directly, while 
+\begin_inset Quotes eld
+\end_inset
+
+file
+\begin_inset Quotes erd
+\end_inset
+
+ defines a path (which must be all lower-case) to a file in Touchstone format
+ containing the data.
+ Exactly one of those parameters must be specified.
+\end_layout
+
+\begin_layout Standard
+The data is treated as consisting of rows, each of 
+\begin_inset Quotes eld
+\end_inset
+
+span
+\begin_inset Quotes erd
+\end_inset
+
+ real numbers.
+ The first number is the frequency of a PWL corner and a pair of numbers
+ at the 
+\begin_inset Quotes eld
+\end_inset
+
+offset
+\begin_inset Quotes erd
+\end_inset
+
+ position in the row supply the data.
+ That allows a single Touchstone file to be shared by several instances
+ of this code model, as such files for an n-port device will contain logical
+ rows of 2*n^2+1 numbers: one frequency value and the components of an NxN
+ complex matrix.
+ The format of the data pairs is determined by the 
+\begin_inset Quotes eld
+\end_inset
+
+db
+\begin_inset Quotes erd
+\end_inset
+
+, 
+\begin_inset Quotes eld
+\end_inset
+
+rad
+\begin_inset Quotes erd
+\end_inset
+
+ and 
+\begin_inset Quotes eld
+\end_inset
+
+r_i
+\begin_inset Quotes erd
+\end_inset
+
+ parameters.
+ If any of these are set, they override the internal indicators in a Touchstone
+ file which themselves override the parameter defaults.
+\end_layout
+
+\begin_layout Standard
+Examples of using this model are in the examples/sp directory: netlist file.sp
+ shows direct use, while filter.sp uses the E-source wrapper (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:FREQ"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
