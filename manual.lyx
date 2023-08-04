@@ -6522,7 +6522,8 @@ status open
 
 \begin_layout Plain Layout
 
-.GLOBAL nodename1 [ nodename2 ... ]
+.GLOBAL nodename1 [ nodename2 ...
+ ]
 \end_layout
 
 \end_inset
@@ -96361,6 +96362,12 @@ en vogue
  Berkeley Spice incorporated a modified csh source code that, instead of
  invoking the unix `exec' system call, executed internal SPICE C subroutines.
  Apart from bug fixes, this is still how ngspice works.
+\end_layout
+
+\begin_layout Standard
+One important difference from C-shell is that ngspice does not support multiple
+ commands on one line, separated by ';'.
+ In ngspice, semi-colons introduce a comment.
 \end_layout
 
 \begin_layout Standard
