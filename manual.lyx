@@ -88569,6 +88569,51 @@ reference "subsec:par('expression'):-Algebraic-expressions"
  lines.
 \end_layout
 
+\begin_layout Standard
+As 
+\family typewriter
+.four
+\family default
+ is available only when ngspice is executed in batch mode (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Batch-mode"
+
+\end_inset
+
+), and no rawfile selected, you may consider the 
+\family typewriter
+spec
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Spec:-Create-a-1"
+
+\end_inset
+
+) or 
+\family typewriter
+fft
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:fft:-fast-Fourier"
+
+\end_inset
+
+) commands, when using ngspice in .control mode (with a .control section,
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Interactive-mode-with"
+
+\end_inset
+
+).
+\end_layout
+
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
