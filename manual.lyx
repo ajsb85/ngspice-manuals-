@@ -97529,7 +97529,7 @@ The following functions are available:
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="32" columns="2">
+<lyxtabular version="3" rows="33" columns="2">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -98174,6 +98174,28 @@ The result is a vector of length number, with elements 0, 1, ...
  number - 1.
  If number is a vector then just the first element is taken, and if it isn't
  an integer then the floor of the magnitude is used.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+cvector(number)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Return a vector of length number, containing complex elements, with the
+ real part values increasing from 0 to number-1, the imaginary values are
+ set to 0.
 \end_layout
 
 \end_inset
