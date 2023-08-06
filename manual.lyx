@@ -97191,7 +97191,7 @@ set
 \family typewriter
 let
 \family default
- operates only on numeric data.
+ operates only on numeric data contained in vectors.
  Convert from numeric to string with 
 \family typewriter
 $&
@@ -117856,6 +117856,25 @@ set controlswait
 cpdebug
 \family default
  Print control debugging information.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+csnumprec
+\family default
+ Allows setting the precision of values derived from vectors and variables
+ (by $var, $&vec) as arguments to functions listet in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Commands"
+
+\end_inset
+
+.
+ Default is 6, as has been standard up to now.
+ If functions are using directly a vector as input (without the tranfer
+ to number by $&), full double precision is used.
 \end_layout
 
 \begin_layout Description
