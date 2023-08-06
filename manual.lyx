@@ -124614,7 +124614,7 @@ status open
 
 \begin_layout Plain Layout
 
-eprvcd node1 node2 ..
+eprvcd [-t unit][-a] node1 node2 ..
  noden [ > filename ]
 \end_layout
 
@@ -124669,6 +124669,35 @@ eprvcd 1 2 3 4 5 6 7 8 s0 s1 s2 s3 c3 > adder_x.vcd
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+Values for analog nodes and expressions (as for
+\family typewriter
+ plot
+\family default
+ ) may be included, but expressions may not contain spaces.
+ Option 
+\begin_inset Quotes eld
+\end_inset
+
+-t
+\begin_inset Quotes erd
+\end_inset
+
+ sets the VCD file's time unit; values are rounded to a negative power of
+ 10.
+ If not used the unit is chosen to fit the simulation's maximum timestep.
+ Analog values are examined only when an XSPICE event values changes unless
+ option 
+\begin_inset Quotes eld
+\end_inset
+
+-a
+\begin_inset Quotes erd
+\end_inset
+
+ is used to dump them at each timestep.
 \end_layout
 
 \begin_layout Standard
