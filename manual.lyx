@@ -133,6 +133,7 @@ Holger Vogt, Giles Atkinson, Paolo Nenzi, Dietmar Warning
 \begin_inset Newline newline
 \end_inset
 
+
 \begin_inset Newline newline
 \end_inset
 
@@ -79849,9 +79850,8 @@ reference "subsec:List-of-devices"
  Typical rise/fall delays are estimated from the timing models and PINDLY
  statements.
  CONSTRAINT primitives and io models are ignored.
- Other U* instances (such as DLYLINE, RAM, ROM, STIM and PLAs) in a .subckt
- are not supported, and such .subckt will not be converted to XSPICE digital
- primitives.
+ Other U* instances (such as RAM, ROM, STIM and PLAs) in a .subckt are not
+ supported, and such .subckt will not be converted to XSPICE digital primitives.
  
 \end_layout
 
@@ -80183,6 +80183,18 @@ DLTCH      D-type latch
 
 \begin_layout LyX-Code
 SRFF       S-R flip-flop
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Delay lines:
+\end_layout
+
+\begin_layout LyX-Code
+DLYLINE    Delay line
 \end_layout
 
 \begin_layout LyX-Code
