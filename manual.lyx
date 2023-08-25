@@ -133,6 +133,7 @@ Holger Vogt, Giles Atkinson, Paolo Nenzi, Dietmar Warning
 \begin_inset Newline newline
 \end_inset
 
+
 \end_layout
 
 \begin_layout Standard
@@ -8521,8 +8522,12 @@ compatmode hs: x>0 pow(x, y); x<0 pow(x, round(y)); X=0 0
 
 \begin_layout Plain Layout
 
-compatmode lt: x>0 pow(x, y); x<0 pow(x, y) if y is close to integer; else
- 0
+compatmode lt: x>0 pow(x, y); x<0 pow(x, y) 
+\end_layout
+
+\begin_layout Plain Layout
+
+    if y is close to integer; else 0
 \end_layout
 
 \end_inset
