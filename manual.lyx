@@ -62861,8 +62861,10 @@ cntl_on
 \family typewriter
 cntl_off
 \family default
- the R(control) characteristics is slightly rounded.
- The characteristics is PSPICE compatibel.
+ the R(control) characteristics are slightly rounded.
+ This behaviour is PSPICE-compatible and
+ instances of this device are generated when parsing PSPICE netlists in
+ compatability mode.
 \end_layout
 
 \begin_layout LyX-Code
@@ -62870,7 +62872,7 @@ Example SPICE Usage:
 \end_layout
 
 \begin_layout LyX-Code
-a9 13 %gd(16 17) switch4 
+a9 %g 13 %gd(16 17) switch4 
 \end_layout
 
 \begin_layout LyX-Code
