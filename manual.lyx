@@ -100091,7 +100091,24 @@ reference "subsec:.PRINT-Lines"
 vdb(2)
 \family default
 .
- An option to suppress OP analysis before AC may be set for linear circuits
+ If you apply this notion to another plot 
+\family typewriter
+ac3
+\family default
+, the term 
+\family typewriter
+vdb(ac3.2)
+\family default
+ is o.k., however 
+\family typewriter
+ac3.vdb(2)
+\family default
+ is not.
+ 
+\end_layout
+
+\begin_layout Standard
+An option to suppress OP analysis before AC may be set for linear circuits
  (
 \begin_inset CommandInset ref
 LatexCommand ref
