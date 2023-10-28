@@ -78219,6 +78219,402 @@ a8 [1 2] [3 4] lut_halfadd_1
 + rise_delay [ 1.5e-9 1.0e-9 ] fall_delay [ 1.5e-9 1.0e-9 ])
 \end_layout
 
+\begin_layout Subsection
+D_process
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:       cm_d_process
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:      d_process
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "digital process"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:           in             clk
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "input"        "clock"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:           in             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:        d              d
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:       [d]            [d]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              yes            no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -              -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:        yes            no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:           reset          out
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "reset"        "output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:           in             out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:        d              d
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:       [d]            [d]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              no             yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       -              [1 -]
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:        yes            no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     clk_delay
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "delay from CLK"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     process_file
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "file name of the executable process"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          string
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      "process"
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     process_params
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "parameters to be passed to an executable process"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          string
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      -
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     input_load
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "input loading capacitance (F)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-12
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     clk_load
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "clock loading capacitance (F)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-12
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     reset_load
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "reset loading capacitance (F)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-12
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no
+\end_layout
+
+\begin_layout Description
+Description: The digital d_process model runs an external program, specified
+ by the process_file parameter, to read the input signals when the clock
+ changes to ONE and then produces the output signals after the clk_delay.
+ There can be zero (null) or more inputs, and one or more outputs.
+ The maximum number of inputs or outputs is 255 bits wide.
+ If a reset signal is specified and has the value ONE when the clock changes
+ to ONE, the external program is notified of the reset by sending it a negative
+ time value.
+ The output signals are initialized to Uz.
+ The strength (s, r, z, u) of an input signal is ignored.
+ After time 0.0 initialization, outputs are driven with STRONG (s) strength.
+ The input and output states are binary ONE or ZERO.
+ If an input value is UNKNOWN (U) then a ONE or ZERO is chosen at random.
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+The external program is started by fork/exec or spawn, and connections are
+ established using pipes.
+ The external program is written in C, and first of all, in main() the argc,
+ argv parameters can be read.
+ These command line parameters are those specified in the process_params
+ field of the d_process .model statement.
+ A header is sent from ngspice to the external program which acknowledges
+ that the number of inputs and outputs match.
+ Thereafter, the external program executes a loop: while (read data from
+ the input pipe and if it is OK) { compute output data for that input write
+ the output data to the output pipe } In the meantime the cm_d_process code
+ in ngspice is writing data to its output pipe at each clock change to ONE,
+ then reading on its input pipe the response from the external program.
+\begin_inset Newline newline
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+Please see examples/xspice/d_process for a simple example and study the
+ source code in the .c files.
+ The d_process model was developed by Uros Platise and he has provided a
+ non-trivial example and detailed descriptions at: 
+\begin_inset CommandInset href
+LatexCommand href
+name "https://www.isotel.eu/mixedsim/embedded/motorforce/index.html"
+target "https://www.isotel.eu/mixedsim/embedded/motorforce/index.html"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Section
 Predefined Node Types for event driven simulation
 \end_layout
