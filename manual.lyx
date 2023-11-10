@@ -78603,7 +78603,11 @@ The external program is started by fork/exec or spawn, and connections are
 Please see examples/xspice/d_process for a simple example and study the
  source code in the .c files.
  The d_process model was developed by Uros Platise and he has provided a
- non-trivial example and detailed descriptions at: 
+ non-trivial example and detailed descriptions at:
+\begin_inset Newline newline
+\end_inset
+
+
 \begin_inset CommandInset href
 LatexCommand href
 name "https://www.isotel.eu/mixedsim/embedded/motorforce/index.html"
@@ -78613,6 +78617,22 @@ literal "false"
 \end_inset
 
 .
+\end_layout
+
+\begin_layout LyX-Code
+    Example SPICE Usage:
+\end_layout
+
+\begin_layout LyX-Code
+    a1 [d1] clk1 reset1 [o1 o2 o3 o4] proc1
+\end_layout
+
+\begin_layout LyX-Code
+    .model proc1 d_process (process_file="prog1in4out"
+\end_layout
+
+\begin_layout LyX-Code
+    + clk_delay = 2.5e-9)
 \end_layout
 
 \begin_layout Section
