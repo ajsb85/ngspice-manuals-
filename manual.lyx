@@ -302,7 +302,7 @@ literal "false"
 \end_layout
 
 \begin_layout Standard
-Part of chapters 12 and 25-27 are in the public domain.
+Part of chapters 12 and 25-29 are in the public domain.
 \end_layout
 
 \begin_layout Standard
@@ -472,7 +472,7 @@ Kevin Aylward, Warden of the King's Ale
 \end_layout
 
 \begin_layout Section*
-Preface to the current edition (as of Aug 2021)
+Preface to the current edition (as of Nov 2023)
 \end_layout
 
 \begin_layout Standard
@@ -492,8 +492,8 @@ literal "false"
 \end_inset
 
  version available.
- Within each new ngspice distribution (starting with ngspice-21) a manual
- edition is provided reflecting the ngspice status at the time of distribution.
+ Within each new ngspice distribution a manual edition is provided reflecting
+ the ngspice status at the time of distribution.
  At the same time, located at 
 \begin_inset CommandInset href
 LatexCommand href
@@ -513,7 +513,7 @@ Holger Vogt
 \end_layout
 
 \begin_layout Standard
-Mülheim, 2021
+Mülheim, 2023
 \end_layout
 
 \begin_layout Chapter*
@@ -976,6 +976,42 @@ The response of a circuit is a function of the applied sources.
 \end_layout
 
 \begin_layout Subsection
+Matrix solvers
+\end_layout
+
+\begin_layout Standard
+Since version 42 ngspice offers two matrix solvers.
+ Already spice3f5 offerd the solver Sparse 1.3, which has proven to be robust
+ for all simulation tasks 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-26"
+literal "false"
+
+\end_inset
+
+.
+ It is especially suited for simulating behavioral models.
+ Optionally, to speed up the simulation of large circuits with thousands
+ of transistors, the KLU matrix solver 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-27"
+literal "false"
+
+\end_inset
+
+ may be selected (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:General-Options"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Subsection
 Device Models for Analog Simulation
 \end_layout
 
@@ -999,11 +1035,49 @@ The semiconductor diode model can be used for either junction diodes or
  Shichman and Hodges, the second (JFET2) is based on the Parker-Skellern
  model.
  All the original six MOSFET models are implemented: MOS1 is described by
- a square-law I-V characteristic, MOS2 [1] is an analytical model, while
- MOS3 [1] is a semi-empirical model; MOS6 [2] is a simple analytic model
- accurate in the short channel region; MOS9, is a slightly modified Level
- 3 MOSFET model - not to confuse with Philips level 9; BSIM 1 [3, 4]; BSIM2
- [5] are the old BSIM (Berkeley Short-channel IGFET Model) models.
+ a square-law I-V characteristic, MOS2 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-1"
+literal "false"
+
+\end_inset
+
+ is an analytical model, while MOS3 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-1"
+literal "false"
+
+\end_inset
+
+ is a semi-empirical model; MOS6 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-2"
+literal "false"
+
+\end_inset
+
+ is a simple analytic model accurate in the short channel region; MOS9,
+ is a slightly modified Level 3 MOSFET model - not to confuse with Philips
+ level 9; BSIM 1 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-3,key-4"
+literal "false"
+
+\end_inset
+
+; BSIM2 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-5"
+literal "false"
+
+\end_inset
+
+ are the old BSIM (Berkeley Short-channel IGFET Model) models.
  MOS2, MOS3, and BSIM include second-order effects such as channel-length
  modulation, subthreshold conduction, scattering-limited velocity saturation,
  small-size effects, and charge controlled capacitances.
@@ -1011,7 +1085,7 @@ The semiconductor diode model can be used for either junction diodes or
 \begin_inset CommandInset href
 LatexCommand href
 name "Berkeley BSIM3 web page"
-target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM3"
+target "http://bsim.berkeley.edu/models/bsim3/"
 literal "false"
 
 \end_inset
@@ -1020,7 +1094,7 @@ literal "false"
 \begin_inset CommandInset href
 LatexCommand href
 name "Berkeley BSIM4 web page"
-target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIM4"
+target "http://bsim.berkeley.edu/models/bsim4/"
 literal "false"
 
 \end_inset
@@ -1031,14 +1105,31 @@ literal "false"
 \begin_inset CommandInset href
 LatexCommand href
 name "Berkeley BSIMSOI web page"
-target "http://www-device.eecs.berkeley.edu/bsim/?page=BSIMSOI"
+target "http://bsim.berkeley.edu/models/bsimsoi/"
 literal "false"
 
 \end_inset
 
-) and the STAG [18] one.
- There is partial support for a couple of HFET models and one model for
- MESA devices.
+) and the STAG 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-18"
+literal "false"
+
+\end_inset
+
+ model.
+ There is some support for a couple of HFET models and one model for MESA
+ devices.
+ Verilog-A models are made available via the OpenVAF/OSDI interface (see
+ chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Verilog-A-Compact-Device"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -48600,7 +48691,7 @@ MOS Level 6
 This model is described in 
 \begin_inset CommandInset citation
 LatexCommand cite
-key "key-2"
+key "key-26"
 literal "true"
 
 \end_inset
@@ -53635,146 +53726,6 @@ The basic model card, using only the intrinsic default parameters, already
 \end_layout
 
 \begin_layout Subsection
-EKV2.6 Model
-\end_layout
-
-\begin_layout Standard
-Level 44 model (EKV2.6) is not available in the standard distribution since
- it has to be compiled in by using the adms configure flag (see the 
-\begin_inset CommandInset href
-LatexCommand href
-name "ADMS section"
-target "http://ngspice.sourceforge.net/admshowto.html"
-literal "false"
-
-\end_inset
-
- of the ngspice web site).
- To obtain the current model code please refer to the 
-\begin_inset CommandInset href
-LatexCommand href
-name "EKV2.6 page at github"
-target "https://github.com/ekv26/model"
-literal "false"
-
-\end_inset
-
- (not yet tested if compatible to ngspice/adms).
-\end_layout
-
-\begin_layout Standard
-Ngspice currently is offering an older Verilog-A version from 11/2006, contribut
-ed by Ivan Riis Nielsen.
- The model is coded according to the EPFL Technical Report (revision II)
- 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "key-25"
-literal "false"
-
-\end_inset
-
- available at 
-\begin_inset Flex URL
-status open
-
-\begin_layout Plain Layout
-
-https://ngspice.sourceforge.io/external-documents/models/ekv_v262.pdf
-\end_layout
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Subsection
-PSP Model
-\end_layout
-
-\begin_layout Standard
-The PSP model is a compact MOSFET model intended for digital, analog and
- RF-design, which is jointly developed by NXP Semiconductors Research (formerly
- part of Philips), different universities and CEA-Leti.
-\end_layout
-
-\begin_layout Standard
-PSP is a surface-potential based MOS Model, containing all relevant physical
- effects to model present-day and upcoming deep-submicron bulk CMOS technologies
-:
-\end_layout
-
-\begin_layout Itemize
-mobility reduction
-\end_layout
-
-\begin_layout Itemize
-velocity saturation drain induced barrier lowering DIBL
-\end_layout
-
-\begin_layout Itemize
-gate current
-\end_layout
-
-\begin_layout Itemize
-lateral doping gradient effects
-\end_layout
-
-\begin_layout Itemize
-STI stress
-\end_layout
-
-\begin_layout Standard
-The source/drain junction model, c.q.
- the JUNCAP2 model, is fully integrated in PSP.
- The source code of PSP and the most recent version of this documentation
- are available on the the 
-\begin_inset CommandInset href
-LatexCommand href
-name "CEA-Leti web site"
-target "https://www.cea.fr/cea-tech/leti/pspsupport/CurrentRelease"
-literal "false"
-
-\end_inset
-
-, see also the 
-\begin_inset CommandInset href
-LatexCommand href
-name "PSP Summary"
-target "https://www.cea.fr/cea-tech/leti/pspsupport/Documents/psp103p8_summary.pdf"
-literal "false"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Standard
-With the (new in ngspice-39) OpenVAF/OSDI approach (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "chap:Verilog-A-Compact-Device"
-
-\end_inset
-
-), all modern published PSP models, written in Verilog-A, become available,
- up to PSP103.8.
-\end_layout
-
-\begin_layout Standard
-The previously implemented PSP model versions 102.5 (mos model parameter
- 
-\family typewriter
-level=45
-\family default
-) and 103.7 (mos model parameter 
-\family typewriter
-level=69
-\family default
-) in the experimental ADMS tree are deprecated.
-\end_layout
-
-\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:BSIMSOI-models"
@@ -53875,6 +53826,146 @@ literal "false"
 \end_inset
 
  for source code and manual).
+\end_layout
+
+\begin_layout Subsection
+MOS models available via OpenVAF/OSDI
+\end_layout
+
+\begin_layout Standard
+With its integrated 
+\begin_inset CommandInset href
+LatexCommand href
+name "OSDI interface"
+target "https://semimod.de/projects/"
+literal "false"
+
+\end_inset
+
+ and the 
+\begin_inset CommandInset href
+LatexCommand href
+name "OpenVAF"
+target "https://openvaf.semimod.de/"
+literal "false"
+
+\end_inset
+
+ compiler (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Verilog-A-Compact-Device"
+
+\end_inset
+
+ for details), ngspice makes available several Verilog-A compact MOS models.
+ To obtain the sources you may visit the github repository 
+\begin_inset CommandInset href
+LatexCommand href
+name "VA-Models"
+target "https://github.com/dwarning/VA-Models"
+literal "false"
+
+\end_inset
+
+ which assembles most of the publicly available Verilog-A compact models.
+ To just name a few models:
+\end_layout
+
+\begin_layout Subsubsection
+PSP model
+\end_layout
+
+\begin_layout Standard
+The PSP model is a compact MOSFET model intended for digital, analog and
+ RF-design, which is jointly developed by NXP Semiconductors Research (formerly
+ part of Philips), different universities and CEA-Leti.
+\end_layout
+
+\begin_layout Standard
+PSP is a surface-potential based MOS Model, containing all relevant physical
+ effects to model present-day and upcoming deep-submicron bulk CMOS technologies
+:
+\end_layout
+
+\begin_layout Itemize
+mobility reduction
+\end_layout
+
+\begin_layout Itemize
+velocity saturation drain induced barrier lowering DIBL
+\end_layout
+
+\begin_layout Itemize
+gate current
+\end_layout
+
+\begin_layout Itemize
+lateral doping gradient effects
+\end_layout
+
+\begin_layout Itemize
+STI stress
+\end_layout
+
+\begin_layout Standard
+The source/drain junction model, c.q.
+ the JUNCAP2 model, is fully integrated in PSP.
+ Detailes information and the most recent version of the model documentation
+ are available on the the 
+\begin_inset CommandInset href
+LatexCommand href
+name "CEA-Leti web site"
+target "https://www.cea.fr/cea-tech/leti/pspsupport/CurrentRelease"
+literal "false"
+
+\end_inset
+
+, see also the 
+\begin_inset CommandInset href
+LatexCommand href
+name "PSP Summary"
+target "https://www.cea.fr/cea-tech/leti/pspsupport/Documents/psp103p8_summary.pdf"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsubsection
+BSIM-BULK model
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+name "BSIM-BULK"
+target "http://bsim.berkeley.edu/models/bsimbulk/"
+literal "false"
+
+\end_inset
+
+ is the successor to BSIM4, with high accuracy compared to measured data
+ in all regions of operation.
+ It features model symmetry valued for analog and RF applications.
+\end_layout
+
+\begin_layout Subsubsection
+BSIM-CMG model
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+name "BSIM-CMG"
+target "http://bsim.berkeley.edu/models/bsimcmg/"
+literal "false"
+
+\end_inset
+
+ (Common Multi-Gate) is a compact model for the class of common multi-gate
+ FETs, namely FinFETs, Nanowire and Gate-All-Around transistors.
 \end_layout
 
 \begin_layout Section
@@ -79243,8 +79334,8 @@ OSDI/OpenVAF
 
 \begin_layout Standard
 OSDI is a simulator independent interface for device models.
- ngspice-39 contains an integrated adapter to serve this interface and communica
-te with the compiled shared library device models.
+ Since release 39 ngspice contains an integrated adapter to serve this interface
+ and communicate with the compiled shared library device models.
  The shared library models are linked into ngspice dynamically at runtime
  with the 
 \family typewriter
@@ -81178,7 +81269,7 @@ status open
 \begin_layout Standard
 The options line allows the user to reset program control and user options
  for specific simulation purposes.
- Options specified to Ngspice via the 
+ Options specified to ngspice via the 
 \family typewriter
 \series bold
 option
@@ -81208,6 +81299,17 @@ name "subsec:General-Options"
 \end_inset
 
 General Options
+\end_layout
+
+\begin_layout Description
+SPARSE selects the Sparse 1.3 matrix solver, which is also the standard when
+ no option is given.
+ It is prefgerable for simulating behavioural device models.
+\end_layout
+
+\begin_layout Description
+KLU selects the KLU matrix solver, which is preferable (yielding faster
+ simulation) when (large) circuits containing MOS devices are to be simulated.
 \end_layout
 
 \begin_layout Description
@@ -139153,6 +139255,49 @@ Matthias Bucher, Christophe Lallement, Christian Enz, Fabien Théodoloz,
  François Krummenacher, `The EPFL-EKV MOSFET Model Equations for Simulation',
  Technical Report, Revision II, July 1998, Electronics Laboratories, Swiss
  Federal Institute of Technology (EPFL), Lausanne, Switzerland
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "26"
+key "key-26"
+literal "false"
+
+\end_inset
+
+ Kenneth Kundert, Sparse Matrix Techniques, in Circuit Analysis, Simulation
+ and Design, Albert Ruehli (Ed.), North-Holland, 1986
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+label "27"
+key "key-27"
+literal "false"
+
+\end_inset
+
+ T.
+ A.
+ Davis and Ekanathan Palamadai Natarajan.
+ 2010.
+ Algorithm 907: KLU, A Direct Sparse Solver for Circuit Simulation Problems.
+ ACM Trans.
+ Math.
+ Softw.
+ 37, 3, Article 36 (September 2010), 17 pages.
+ 
+\begin_inset CommandInset href
+LatexCommand href
+name "https://dl.acm.org/doi/abs/10.1145/1824801.1824814"
+target "https://dl.acm.org/doi/abs/10.1145/1824801.1824814"
+literal "false"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
