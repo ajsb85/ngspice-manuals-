@@ -148268,6 +148268,10 @@ Special Purpose Functions:
 \end_layout
 
 \begin_layout LyX-Code
+    void cm_cexit
+\end_layout
+
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -149364,6 +149368,18 @@ bool cm_getvar(char *name, enum cp_types type, void *retval, size_t rsize)
     size_t         rsize;      /* Buffer size */
 \end_layout
 
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+void cm_cexit(int exitcode)
+\end_layout
+
+\begin_layout LyX-Code
+    in            exitcode;    /* Number returned upon exiting */
+\end_layout
+
 \begin_layout Standard
 
 \family typewriter
@@ -149543,6 +149559,16 @@ cm_getvar()
 obtains the value of a command interpreter variable.
  It has the same interface as the internal function cp_getvar() as defined
  in the header file src/include/ngspice/cpextern.h.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+cm_cexit() 
+\family default
+\series default
+calls function controlled_exit(), which exits the simuzlator gracefully.
 \end_layout
 
 \begin_layout Subsubsection
