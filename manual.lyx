@@ -79368,15 +79368,24 @@ literal "false"
 \end_inset
 
 .
- Other restrictions may apply.
- For example as of ngspice-39, the small signal noise simulation (
+ Since ngspice-42, the small signal noise simulation (
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:.NOISE:-Noise-Analysis"
 
 \end_inset
 
-) is not yet implemented.
+) is implemented.
+ Noise simulation , however, is only available with the Sparse 1.3 matrix
+ solver, not with KLU (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:General-Options"
+
+\end_inset
+
+).
+ Other restrictions may apply.
  Please consult the 
 \begin_inset CommandInset href
 LatexCommand href
@@ -80208,8 +80217,7 @@ literal "false"
 .
  After downloading, you may expand the zipped files into your ngspice top
  level folder.
- The models enable dc, ac, and tran simulations.
- Noise simulation is not supported.
+ The models enable dc, ac, noise, and tran simulations.
 \end_layout
 
 \begin_layout Standard
@@ -81305,11 +81313,41 @@ General Options
 SPARSE selects the Sparse 1.3 matrix solver, which is also the standard when
  no option is given.
  It is prefgerable for simulating behavioural device models.
+ This option is required with noise (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.NOISE:-Noise-Analysis"
+
+\end_inset
+
+) or CIDER (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:CIDER-User’s-Manual"
+
+\end_inset
+
+) simulation.
 \end_layout
 
 \begin_layout Description
 KLU selects the KLU matrix solver, which is preferable (yielding faster
  simulation) when (large) circuits containing MOS devices are to be simulated.
+ Small signal noise (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.NOISE:-Noise-Analysis"
+
+\end_inset
+
+) or CIDER (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:CIDER-User’s-Manual"
+
+\end_inset
+
+) simulations are not (yet) supported.
 \end_layout
 
 \begin_layout Description
@@ -83649,6 +83687,17 @@ unset sqrnoise,
 \series default
  which delivers Voltage or Current Noise Spectral Density.
  This is more practical from designers point of view.
+\end_layout
+
+\begin_layout Standard
+The KLU matrix solver (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:General-Options"
+
+\end_inset
+
+) is not compatible with noise simulation.
 \end_layout
 
 \begin_layout Subsection
@@ -153199,7 +153248,14 @@ The input to CIDER consists of a SPICE-like description of a circuit, its
  numerically analyzed device models.
  For a description of the SPICE input format, consult the SPICE3 Users Manual
  [JOHN92].
- 
+ The KLU matrix solver (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:General-Options"
+
+\end_inset
+
+) is not supported.
 \end_layout
 
 \begin_layout Standard
