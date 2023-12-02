@@ -62862,9 +62862,8 @@ cntl_on
 cntl_off
 \family default
  the R(control) characteristics are slightly rounded.
- This behaviour is PSPICE-compatible and
- instances of this device are generated when parsing PSPICE netlists in
- compatability mode.
+ This behaviour is PSPICE-compatible and instances of this device are generated
+ when parsing PSPICE netlists in compatability mode.
 \end_layout
 
 \begin_layout LyX-Code
@@ -104460,6 +104459,59 @@ Useful if you do not need to examine the event data separately from the
 \end_layout
 
 \begin_layout Subsection
+Fclose: close an open file handle
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+fclose handle
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This command closes an open file identified by the integer 'handle'.
+ It ignores values less than 3 and any file that was not opened by fopen
+ or read by fread.
+\end_layout
+
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:fft:-fast-Fourier"
@@ -104851,6 +104903,64 @@ fft
 \end_layout
 
 \begin_layout Subsection
+Fopen: open a text file
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+fopen handle file_name [mode]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The named file is opened and a numeric handle is returned in variable 'handle',
+ or -1 on error.
+ This is a simple wrapper around the standard C-library function with the
+ same name, so the meaning of string 'mode' is as defined by your OS documentati
+on.
+ By default the file is opened for reading only.
+ If interpreter variable "silent_fileio" is set, no message is printed on
+ error.
+\end_layout
+
+\begin_layout Subsection
 Fourier: Perform a Fourier transform
 \end_layout
 
@@ -105103,6 +105213,68 @@ plot
  by the first call to fourier and evaluating the first expression in this
  call, against the vector of the frequency values.
  
+\end_layout
+
+\begin_layout Subsection
+Fread: read into a variable from a text file
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+fread result handle [length]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This command sets the string variable 'result' by reading one line from
+ the open file specified by the integer 'handle'.
+ Terminating characters are stripped and the length returned in variable
+ 'length', if given.
+ The handle will usually have been set by the fopen command, but any valid
+ file descriptor may be used.
+\end_layout
+
+\begin_layout Standard
+The length will be -1 if attempting to read at end-of-file or -2 on error.
+ If interpreter variable "silent_fileio" is set, no message is printed on
+ error.
 \end_layout
 
 \begin_layout Subsection
@@ -114903,7 +115075,123 @@ The command compares two strings, either given by a variable (string1) or
  A value greater than zero indicates that the first character that does
  not match has a greater value in str1 than in str2; and a value less than
  zero indicates the opposite (like the C strcmp function).
- 
+\end_layout
+
+\begin_layout Subsection
+Strslice: Extract a substring
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+strslice result input offset length
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+This command sets variable 'result' to be a portion of string 'input' starting
+ at the given offset and with the requested length.
+ Offset and length should be integers.
+ If offset is negative, it is counted from the end of the input string.
+\end_layout
+
+\begin_layout Subsection
+Strstr: Find a substring
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+strstr result 
+\begin_inset Quotes eld
+\end_inset
+
+$haystack
+\begin_inset Quotes erd
+\end_inset
+
+ needle
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The command searches string variable 'haystack' for a copy of string 'needle'.
+ If successful, variable 'result' is set to the offset of the first match.
+ Otherwise, the result is -1.
+ As a special case, if 'needle' is the empty string, the result is the length
+ of $haystack.
 \end_layout
 
 \begin_layout Subsection
@@ -119695,6 +119983,15 @@ shell
 \end_inset
 
  command.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+silent_fileio
+\family default
+ If set, the fopen and fread commands do not print error messages.
+ Errors are still reported by setting a variable.
 \end_layout
 
 \begin_layout Description
