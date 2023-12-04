@@ -72553,10 +72553,6 @@ Vector_Bounds:      -                       -
 Null_Allowed:       yes                     yes
 \end_layout
 
-\begin_layout Standard
-
-\end_layout
-
 \begin_layout LyX-Code
 PARAMETER_TABLE: 
 \end_layout
@@ -78727,6 +78723,460 @@ literal "false"
     + clk_delay = 2.5e-9)
 \end_layout
 
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:d_cosim"
+
+\end_inset
+
+d_cosim
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:      d_cosim
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:       ucm_d_cosim
+\end_layout
+
+\begin_layout LyX-Code
+Description:           "Bridge to an irreversible digital model"
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:           d_in
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "digital input"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:           in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:        d
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:       [d]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       [0 -]
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:        yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:           d_out
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "digital output"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:           out
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:        d
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:       [d]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       [0 -]
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:        yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:           d_inout
+\end_layout
+
+\begin_layout LyX-Code
+Description:         "digital bidirectional port"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:           inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:        d
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:       [d]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:              yes
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:       [0 -]
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:        yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     delay
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "output delay time"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1.0e-9
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1e-12 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     simulation
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "A shared library containing a digital model"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          string
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      -
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+/* Instances maintain an internal input event queue that should be at least
+\end_layout
+
+\begin_layout LyX-Code
+ * as large as the number of inputs.
+  Performance with clocked logic may
+\end_layout
+
+\begin_layout LyX-Code
+ * be improved by making it larger than (2 * F) / MTS, where F is
+\end_layout
+
+\begin_layout LyX-Code
+ * the clock frequency and MTS is the maximum timestep for .tran.
+\end_layout
+
+\begin_layout LyX-Code
+ */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     queue_size
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "input queue size"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      128
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             [1 -]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:     irreversible
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "Parameter passed to library function cm_irreversible()"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:          int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:      1
+\end_layout
+
+\begin_layout LyX-Code
+Limits:             -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:             no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:      -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:       yes
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+STATIC_VAR_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+Static_Var_Name:    cosim_instance
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:	      pointer
+\end_layout
+
+\begin_layout LyX-Code
+Description:        "Per-instance structure"
+\end_layout
+
+\begin_layout Standard
+The d_cosim code model is similar to d_process, as it also requires external
+ software to define the behaviour of a code model instance.
+ An important difference is that with d_cosim such software runs inside
+ the ngspice process.
+ This code model is intended as a container for other types of digital simulatio
+n and to provide a simplified programming interface for devices whose behaviour
+ is defined purely by conventional software.
+ In particular, it is intended to act as a container for sub-simulations
+ that can not discard any time steps that fail in the main simulator; that
+ is, they are irreversible.
+ 
+\end_layout
+
+\begin_layout Standard
+The actual behaviour of any d_cosim instance is defined by a shared library
+ or Windows DLL that is set by the 'simulation' parameter and dynamically
+ loaded.
+ Input changes are relayed to a function in this library and any outputs
+ reported by the library are relayed to the simulated circuit.
+ The interface between this code model and the library that it hosts is
+ defined in C-language header file cosim.h, included in the Ngspice source
+ code and in directory share/ngspice/scripts/src/ngspice in a binary package.
+ This interface is simpler than the XSPICE programming interface, but that
+ has a cost: without special care only one d_cosim instance should exist
+ in a circuit.
+ For more information, see the description of cm_irreversible() in section
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cm_irreversible"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Example SPICE usage:
+\end_layout
+
+\begin_layout LyX-Code
+    adut [ Clk Comp Start] [Sample Valid ~d5 ~d4 ~d3 ~d2 ~d1 ~d0] null dut
+\end_layout
+
+\begin_layout LyX-Code
+    .model dut d_cosim simulation="./adc.so"
+\end_layout
+
+\begin_layout Standard
+A method for creating a suitable library from HDL code is described in section
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:digital-devices-HDL"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Section
 Predefined Node Types for event driven simulation
 \end_layout
@@ -80760,6 +81210,192 @@ literal "false"
 \end_inset
 
 , derived from the Micro-Cap library.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:digital-devices-HDL"
+
+\end_inset
+
+Digital devices defined with a Hardware Description Language
+\end_layout
+
+\begin_layout Standard
+Ngspice can make a digital device from its description in a Hardware Description
+ Language, such as Verilog or VHDL.
+ There are several ways that can be done, but the current Ngspice source
+ code and binary packages have direct support for only one method: HDL files
+ may be compiled by 
+\begin_inset CommandInset href
+LatexCommand href
+name "Verilator"
+target "https://www.veripool.org/verilator/"
+literal "false"
+
+\end_inset
+
+ into a shared library or Windows DLL that can be loaded into an instance
+ of the d_cosim XSPICE code model (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:d_cosim"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ (Warning: using multiple d_cosim instances in a circuit requires careful
+ planning.)
+\end_layout
+
+\begin_layout Standard
+The steps for using such a digital device are these: write HDL code whose
+ top-level module defines the device behaviour; the HDL file is compiled
+ into a shared library/DLL acceptable by d_cosim; and the netlist contains
+ device and model lines to include the new device in a circuit.
+ Example netlist and Verilog code can be found at examples/xspice/verilator.
+\end_layout
+
+\begin_layout Standard
+The compilation step is not straightforward, as 
+\begin_inset Quotes eld
+\end_inset
+
+glue code
+\begin_inset Quotes erd
+\end_inset
+
+ must be added to the C++ software created by Verilator so that it can be
+ attached to a d_cosim instance.
+ A script is provided to make this step easier:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngspice vlnggen source.v
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Ngspice is used to run the script, vlnggen, passing the Verilog source file,
+ source.v, as input.
+ The output will be a shared library/DLL called source.so/source.DLL that
+ may be used in the netlist as:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ahdldevice [ inputs ...
+ ] [ outputs ...
+ ] null dmod
+\end_layout
+
+\begin_layout Plain Layout
+
+.model dmod d_cosim simulation=
+\begin_inset Quotes erd
+\end_inset
+
+some/path/source.so
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+(Here 
+\begin_inset Quotes eld
+\end_inset
+
+null
+\begin_inset Quotes erd
+\end_inset
+
+ represents possible 
+\begin_inset Quotes eld
+\end_inset
+
+inout
+\begin_inset Quotes erd
+\end_inset
+
+ ports that Verilator does not fully support.)
+\end_layout
+
+\begin_layout Standard
+Additional arguments to vlnggen may be other HDL source files or any Verilator
+ options: everything is passed to Verilator.
+ The output file is named from the first Verilog source file (*.v) that is
+ listed, or is 
+\begin_inset Quotes eld
+\end_inset
+
+verilated.so
+\begin_inset Quotes erd
+\end_inset
+
+/
+\begin_inset Quotes erd
+\end_inset
+
+verilated.DLL
+\begin_inset Quotes erd
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Another approach
+\end_layout
+
+\begin_layout Standard
+A different method to bring HDL code into a netlist is to use 
+\begin_inset CommandInset href
+LatexCommand href
+name "Yosys"
+target "https://yosyshq.net/yosys/"
+literal "false"
+
+\end_inset
+
+ to compile HDL directly to a sub-circuit definition using XSPICE elements.
+ It is used 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "https://www.isotel.eu/mixedsim/embedded/motorforce/index.html"
+literal "false"
+
+\end_inset
+
+.
+ The d_process code model is now included in ngspice, with example netlists
+ at examples/xspice/d_process.
 \end_layout
 
 \begin_layout Chapter
@@ -146179,6 +146815,18 @@ CALL_TYPE is a macro that returns one of two possible symbolic constants.
  bridge or the dac bridge.
  Some expected behaviours of the code model, such as setting output values,
  depend on the CALL TYPE.
+ For code models that request it (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cm_irreversible"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) a third value, STEP_PENDING, is used when the call indicates that the
+ simulator is about to complete an analog time step.
 \end_layout
 
 \begin_layout Description
@@ -148382,6 +149030,10 @@ Special Purpose Functions:
 \end_layout
 
 \begin_layout LyX-Code
+    void cm_irreversible
+\end_layout
+
+\begin_layout LyX-Code
 
 \end_layout
 
@@ -149487,7 +150139,20 @@ void cm_cexit(int exitcode)
 \end_layout
 
 \begin_layout LyX-Code
-    in            exitcode;    /* Number returned upon exiting */
+    int           exitcode;    /* Number returned upon exiting */
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+void cm_irreversible(unsigned int priority)
+\end_layout
+
+\begin_layout LyX-Code
+    unsigned int  priority;    /* Relative priority of code model instance
+ */
 \end_layout
 
 \begin_layout Standard
@@ -149678,7 +150343,63 @@ obtains the value of a command interpreter variable.
 cm_cexit() 
 \family default
 \series default
-calls function controlled_exit(), which exits the simuzlator gracefully.
+calls function controlled_exit(), which exits the simulator gracefully.
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset label
+LatexCommand label
+name "cm_irreversible"
+
+\end_inset
+
+A call to 
+\family typewriter
+\series bold
+cm_irreversible()
+\family default
+\series default
+has several effects that work together to support code models that contain
+ a sub-simulation.
+ Such a sub-simulation will usually be irreversible: in transient analysis
+ it will not store enough data to allow a completed time step to be abandoned.
+ However, analog simulation in Ngspice frequently abandons time steps so
+ that they can be retried with a shorter period to achieve convergence.
+ If the inputs to the sub-simulation are different in the final analog solution
+ and the original attempt, the sub-simulation may be permanently left in
+ an incorrect state.
+\end_layout
+
+\begin_layout Standard
+A solution to this problem is to delay advancing time in the sub-simulation
+ until Ngspice is committed to the current timestep.
+ This can work fully only for a single instance, but under some conditions
+ it may be possible to support several irreversible sub-simulations in one
+ circuit.
+\end_layout
+
+\begin_layout Standard
+The effects of a call are: the code model instance is added to the hybrids
+ list if it is not already a member; its position in the list is adjusted
+ using the passed priority; and just before a time step is accepted a special
+ call is made to the code model.
+ The hybrids list initially contains all code model instances that have
+ both analog and event ports.
+ Code models instances on the list receive an event call just before a time
+ step is accepted.
+ Setting priority to 1 ensures that an instance will be called last, an
+ instance with priority 2 will be called just before that, and so on.
+ Each instance must use a separate priority value, but the values used need
+ not be consecutive.
+ The final effect of cm_irreversible() is that when the call is made, CALL_TYPE
+ will have the special value STEP_PENDING, not the usual value, EVENT.
+\end_layout
+
+\begin_layout Standard
+A code model using cm_irreversible() may schedule an analog breakpoint in
+ such calls, so that the current time step does not proceed, although it
+ was acceptable to the simulator core.
+ In that case no futher STEP_PENDING calls are made for the step.
 \end_layout
 
 \begin_layout Subsubsection
