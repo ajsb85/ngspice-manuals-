@@ -846,7 +846,48 @@ Ngspice is a general-purpose circuit simulation program for nonlinear and
 \end_layout
 
 \begin_layout Standard
-Some introductory remarks on how to use ngspice may be found in Chapt.
+The most common way to use Ngspice is to start it from the OS command prompt,
+ passing the name of a netlist file: one containing the definition of a
+ circuit.
+ The largest part of this manual is the description of such files.
+ For a full description of starting options see Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Starting-ngspice"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ Input files may also contain scripts written in Ngspice's command language
+ 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "chap:Interactive-Interpreter"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ Interactive user interfaces are described in Chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Ngspice-User-Interfaces"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Some introductory remarks on how to use ngspice may be found in Chapter
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91790,6 +91831,12 @@ status open
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Starting-ngspice"
+
+\end_inset
+
 Starting ngspice
 \end_layout
 
@@ -124409,6 +124456,12 @@ define check(v(1)) cos(tran1.v(1))
 \end_layout
 
 \begin_layout Chapter
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Ngspice-User-Interfaces"
+
+\end_inset
+
 Ngspice User Interfaces
 \end_layout
 
