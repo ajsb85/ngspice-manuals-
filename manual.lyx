@@ -91808,8 +91808,25 @@ Ngspice consists of the simulator and a front-end for data analysis and
 \end_layout
 
 \begin_layout Standard
-Ngspice on Linux (and OSs like Cygwin, BCD, Solaris ...) uses the X Window
- System for plotting (see Chapt.
+The usual way to run ngspice is by a console command, passing options and
+ at least one netlist file as a parameter.
+ Multiple netlists are concatenated and treated as one, except when the
+ first file is a pure script with parameters 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "sec:SCRIPTS"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Ngspice on Linux (and OSs like MacOS, Cygwin, BSD, Solaris ...) uses the X
+ Window System for plotting (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -91822,7 +91839,8 @@ reference "sec:LINUX"
 DISPLAY
 \family default
  is available.
- Otherwise, a console mode (non-graphical) interface is used.
+ (An X11 server must first be installed on MacOS.) Otherwise, a console mode
+ (non-graphical) interface is used.
  If you are using X on a workstation, the 
 \family typewriter
 DISPLAY
@@ -91838,6 +91856,7 @@ machine:0.0
 \family default
 .
  See the appropriate documentation on the X Window System for more details.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -100706,58 +100725,20 @@ If a word is typed as a command, and there is no built-in command with that
 sourcepath
 \family default
  list are searched in order for a file with the name given by the word.
- If it is found, it is read in as a command file (as if it were sourced).
- Before it is read, however, the variables 
-\family typewriter
-\series bold
-argc
-\family default
-\series default
- and 
-\family typewriter
-\series bold
-argv
-\family default
-\series default
- are set to the number of words following the file-name on the command line,
- and a list of those words respectively.
- After the file is finished, these variables are unset.
- Note that if a command file calls another, it must save its 
-\family typewriter
-\series bold
-argv
-\family default
-\series default
- and 
-\family typewriter
-\series bold
-argc
-\family default
-\series default
- since they are altered.
- Also, command files may not be re-entrant since there are no local variables.
- Of course, the procedures may explicitly manipulate a stack....
- This way one can write scripts analogous to shell scripts for ngspice.
-\end_layout
+ If it is found, it is read in as a input file (as if it were sourced).
+ Such a file will often be a pure script containing only interpreter commands.
+ Such files can be written to externd the command set.
+ Full details of scripting are in 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "sec:SCRIPTS"
+plural "false"
+caps "false"
+noprefix "false"
 
-\begin_layout Standard
-Note that for the script to work with ngspice, it must begin with a blank
- line (or whatever else, since it is thrown away) and then a line with 
-\family typewriter
-.control
-\family default
- on it.
- This is an unfortunate result of the source command being used for both
- circuit input and command file execution.
- Note also that this allows the user to merely type the name of a circuit
- file as a command and it is automatically run.
- The commands are executed immediately, without running any analyses that
- may be specified in the circuit (to execute the analyses before the script
- executes, include a 
-\family sans
-run
-\family default
- command in the script).
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -112225,6 +112206,16 @@ i(vtest)
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Set:-Set-the"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Set:-Set-the"
@@ -112272,6 +112263,11 @@ set [word]
 set [word = value] ...
 \end_layout
 
+\begin_layout Plain Layout
+
+set [word = ( list of values )] ...
+\end_layout
+
 \end_inset
 
 
@@ -112288,26 +112284,34 @@ Set the value of word to
 value
 \family default
 , if it is present.
- You can set any word to be any value, numeric or string.
+ You can set any word to be any value: numeric, string or list.
  If no value is given then the value is the Boolean `true'.
  If you enter a string, you have to enclose it in double quotes.
  Set saves the lower case version of a 
 \family typewriter
 word
 \family default
- string.
+ string but the setcs variant of the command preserves case.
+ If a variable is set to a list of values that are enclosed in parentheses
+ (which must be separated from their values by white space), the value of
+ the variable is the list.
 \end_layout
 
 \begin_layout Standard
 The value of word may be inserted into a command by writing 
 \family typewriter
-$word
+$word,
+\family default
+or 
+\family typewriter
+$word[index]
+\family default
+for an individual list element.
+ The index may itself be a substitution: 
+\family typewriter
+$word[$index]
 \family default
 .
- If a variable is set to a list of values that are enclosed in parentheses
- (which must be separated from their values by white space), the value of
- the variable is the list.
- 
 \end_layout
 
 \begin_layout Standard
@@ -121193,27 +121197,17 @@ Scripts
 \end_layout
 
 \begin_layout Standard
-Expressions, functions, constants, commands, variables, vectors, and control
- structures may be assembled into scripts within a 
+Ngspice is started in batch or interactive mode with an input file on the
+ command line.
+ Input files may also be sourced later with the 
 \family typewriter
-.control
+\series bold
+source
 \family default
- ...
- 
-\family typewriter
-.endc
-\family default
- section of the input file.
- The script allows automation of any ngspice task: simulations to perform,
- output data to analyze, repeat simulations with modified parameters, assemble
- output plot vectors.
- The ngspice scripting language is not very powerful, but well integrated
- into the simulation flow.
-\end_layout
-
-\begin_layout Standard
-The ngspice script input file contains the usual circuit netlist, modelcards,
- and the actual script, enclosed in a 
+\series default
+ command or by using the script name as a command.
+ The ngspice input file contains the usual circuit netlist, model cards,
+ and may also contain a command script, enclosed in a 
 \family typewriter
 .control
 \family default
@@ -121223,15 +121217,18 @@ The ngspice script input file contains the usual circuit netlist, modelcards,
  .endc
 \family default
  section.
- Ngspice is started in interactive mode with the input file on the command
- line (or sourced later with the 
-\family typewriter
-\series bold
-source
-\family default
-\series default
- command).
- After reading the input file, the command sequence is immediately processed.
+ Expressions, functions, constants, commands, variables, vectors, and control
+ structures may be assembled into such scripts.
+ 
+\end_layout
+
+\begin_layout Standard
+Scripting allows automation of any ngspice task: simulations to perform,
+ output data to analyze, repeat simulations with modified parameters, assemble
+ output plot vectors.
+ The ngspice scripting language is not very powerful, but well integrated
+ into the simulation flow.
+ After reading the input file, any command sequences are immediately processed.
  Variables or vectors set by previous commands may be referenced by the
  commands following them.
  Data can be stored, plotted or grouped into new vectors for either plotting
@@ -121239,7 +121236,7 @@ source
 \end_layout
 
 \begin_layout Standard
-The input file may contain only the 
+An input file may contain only a title and the 
 \family typewriter
 .control
 \family default
@@ -121248,13 +121245,69 @@ The input file may contain only the
 \family typewriter
  .endc
 \family default
- section.
- To notify ngspice about this (not mandatory), the script may start with
- 
+ section: it is a pure script.
+ The need for a title (that may be blank) is an unfortunate result of the
+ source command being used for both circuit input and command file execution.
+ Note that this does allow the user to merely type the name of a circuit
+ file as a command and it is automatically run.
+ The commands are executed immediately, without running any analyses that
+ may be specified in the circuit (to execute the analyses before the script
+ executes, include a 
+\family sans
+run
+\family default
+ command in the script).
+\end_layout
+
+\begin_layout Standard
+An alternative way to indicate a pure script is to put 
 \family typewriter
 *ng_script
 \family default
- in the first line.
+ in the first line, the rest of the file is then treated as if it were inside
+ a control section.
+ As a special case, if a script file begins with 
+\family typewriter
+*ng_script_with_params 
+\family default
+and it was the first non-option argument on the ngspice command line, then
+ remaining command arguments are treated as script arguments, not additional
+ netlists.
+\end_layout
+
+\begin_layout Standard
+Before a script is read, the variables 
+\family typewriter
+\series bold
+argc
+\family default
+\series default
+ and 
+\family typewriter
+\series bold
+argv
+\family default
+\series default
+ are set to the number of words following the file-name on the command line,
+ and a list of those words respectively.
+ Individual script arguments may be accessed as $1, $2 etc.
+ After the file is finished, these variables are unset.
+ Note that if a command file calls another, it must save its 
+\family typewriter
+\series bold
+argv
+\family default
+\series default
+ and 
+\family typewriter
+\series bold
+argc
+\family default
+\series default
+ since they are altered.
+ Also, command files may not be re-entrant since there are no local variables.
+ Of course, the procedures may explicitly manipulate a stack ...; that way
+ one can write scripts analogous to shell scripts for ngspice.
 \end_layout
 
 \begin_layout Subsection
@@ -121275,7 +121328,10 @@ set
  command (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:Commands"
+reference "subsec:Set:-Set-the"
+plural "false"
+caps "false"
+noprefix "false"
 
 \end_inset
 
@@ -121310,6 +121366,8 @@ $varname
 $output
 \family default
 .
+ If a variable is substituted that is not defined internally, but is defined
+ in the program environment, then the external value is used.
  The special variable 
 \family typewriter
 $$
@@ -121320,7 +121378,11 @@ $$
 $<
 \family default
  a line of input is read from the terminal.
- If a variable is assigned with
+ 
+\end_layout
+
+\begin_layout Standard
+If a variable is assigned with
 \family typewriter
  $&word
 \family default
@@ -121333,6 +121395,10 @@ word
 word
 \family default
 's numeric value is taken to be the new value of the variable.
+\end_layout
+
+\begin_layout Standard
+Variables may have a value that is a list of values.
  If 
 \family typewriter
 foo
@@ -121352,7 +121418,10 @@ $foo[len-0]
 len
 \family default
  is the length of the list, the first valid index is always 1).
- Furthermore, the notation 
+\end_layout
+
+\begin_layout Standard
+Furthermore, the notation 
 \family typewriter
 $?foo
 \family default
