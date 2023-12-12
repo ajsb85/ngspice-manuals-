@@ -79,7 +79,7 @@ fix-cm
 \use_bibtopic true
 \use_indices false
 \paperorientation portrait
-\suppress_date false
+\suppress_date true
 \justification true
 \use_refstyle 0
 \use_minted 0
@@ -121,19 +121,23 @@ Ngspice User's Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 41 plus
+Version 42
 \begin_inset Newline newline
 \end_inset
 
-(ngspice development version)
+(ngspice release version)
 \end_layout
 
 \begin_layout Author
-Holger Vogt, Giles Atkinson, Paolo Nenzi, Dietmar Warning
+Holger Vogt, Giles Atkinson, Paolo Nenzi
 \begin_inset Newline newline
 \end_inset
 
+ 
+\begin_inset Newline newline
+\end_inset
 
+ December 24th, 2023
 \end_layout
 
 \begin_layout Standard
@@ -129389,6 +129393,20 @@ reference "subsec:int-ngSpice_Circ(char**)"
  the XSPICE code models.
  Its return string is the newly set directory path, if sent with argument
  NULL, it will return the currently available search path.
+\end_layout
+
+\begin_layout Subsubsection
+int ngSpice_LockRealloc(void) 
+\end_layout
+
+\begin_layout Subsubsection
+int ngSpice_UnlockRealloc(void) 
+\end_layout
+
+\begin_layout Standard
+Locking and unlocking the realloc of output vectors during simulation.
+ May be set before and unset after reading output vectors in the primary
+ thread, while the simulation in the background thread is moving on.
 \end_layout
 
 \begin_layout Subsubsection
