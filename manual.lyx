@@ -81264,7 +81264,7 @@ name "sec:digital-devices-HDL"
 
 \end_inset
 
-Digital devices defined with a Hardware Description Language
+Digital devices defined by a Hardware Description Language
 \end_layout
 
 \begin_layout Standard
@@ -81412,6 +81412,15 @@ verilated.DLL
 \end_inset
 
 .
+\end_layout
+
+\begin_layout Standard
+For each port type the connected event nodes are assigned to bits of the
+ Verilog ports from left to right, treating ports with multiple bits as
+ big-endian: more significant bits are matched first.
+ If the number of bits of each port type do not match, a warning is issued
+ and extra input or output bits will be matched with any excess inout bits,
+ in either direction.
 \end_layout
 
 \begin_layout Subsection
