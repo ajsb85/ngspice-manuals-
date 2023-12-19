@@ -6785,7 +6785,19 @@ Frequently, portions of circuit descriptions will be reused in several input
 \end_layout
 
 \begin_layout Standard
-There is no restriction on the file name imposed by ngspice beyond those
+If the filename is a relative path and the file is not found, it is searched
+ for in the locations given by variable sourcepath 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "sourcepath"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ There is no restriction on the file name imposed by ngspice beyond those
  imposed by the local operating system.
 \end_layout
 
@@ -6877,6 +6889,7 @@ libname
 .LIB libname <...> .ENDL
 \family default
  statements.
+ The file is searched for in the same way as for .include.
 \end_layout
 
 \begin_layout Standard
@@ -120714,9 +120727,16 @@ sim_status
 \begin_layout Description
 
 \family typewriter
+\begin_inset CommandInset label
+LatexCommand label
+name "sourcepath"
+
+\end_inset
+
 sourcepath
 \family default
- A list of the directories to search when a source command is given.
+ A list of the directories to search when a source command is given, or
+ .include or .lib is processed.
  The default is the current directory and the standard ngspice library (
 \family typewriter
 /usr/local/lib/ngspice
