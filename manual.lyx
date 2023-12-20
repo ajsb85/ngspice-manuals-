@@ -120727,6 +120727,19 @@ sim_status
 \begin_layout Description
 
 \family typewriter
+skywaterpdk
+\family default
+ will speed up the loading of large PDKs (tested with Skywater 130) by avoiding
+ some checks during library loading.
+ When set, ngspice assumes that all MOS devices have exactly 4 terminals.
+ It does not look for unquoted parameters, so assumes that all parameters
+ are quoted correctly by { } or ' '.
+ 
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 \begin_inset CommandInset label
 LatexCommand label
 name "sourcepath"
