@@ -128110,7 +128110,7 @@ In this chapter you will find some links and comments on GUIs for ngspice
 \begin_inset CommandInset href
 LatexCommand href
 name "ngspice web pages"
-target "http://ngspice.sourceforge.net/resources.html"
+target "https://ngspice.sourceforge.io/resources.html"
 literal "false"
 
 \end_inset
@@ -128121,7 +128121,8 @@ literal "false"
  need to perform your simulation.
  XCircuit and the GEDA tools gschem and gnetlist offer integrating schematic
  capture and simulation.
- KiCAD offers a complete design environment for electronic circuits.
+ KiCad offers a complete design environment for electronic circuits.
+ Xschem focusses on IC design, supporting all the open source PDKs.
 \end_layout
 
 \begin_layout Subsection
@@ -128132,7 +128133,7 @@ KiCad
 \begin_inset CommandInset href
 LatexCommand href
 name "KiCad"
-target "http://kicad-pcb.org/"
+target "https://www.kicad.org/"
 literal "false"
 
 \end_inset
@@ -128147,16 +128148,37 @@ reference "chap:ngspice-as-shared"
 \end_inset
 
 ) as the simulation tool.
+ The target audience is PCB circuit designers, using discrete devices, ICs
+ and passives.
  On the ngspice web pages there is a 
 \begin_inset CommandInset href
 LatexCommand href
 name "tutorial"
-target "http://ngspice.sourceforge.net/ngspice-eeschema.html"
+target "https://ngspice.sourceforge.io/ngspice-eeschema.html"
 literal "false"
 
 \end_inset
 
- available which presents an introduction to using ngspice from within KiCad..
+ available which presents an introduction to using ngspice from within KiCad.
+ Simulation examples are presented at 
+\begin_inset CommandInset href
+LatexCommand href
+name "KiCad/ngspice simulation examples 1"
+target "https://forum.kicad.info/t/simulation-examples-for-kicad-eeschema-ngspice/34443"
+literal "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset href
+LatexCommand href
+name "KiCad/ngspice simulation examples 2"
+target "https://forum.kicad.info/t/more-simulation-examples-for-kicad-eeschema-ngspice/45546"
+literal "false"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -128167,7 +128189,7 @@ Xschem
 \begin_inset CommandInset href
 LatexCommand href
 name "Xschem"
-target "http://repo.hu/projects/xschem/"
+target "https://xschem.sourceforge.io/stefan/index.html"
 literal "false"
 
 \end_inset
@@ -128178,7 +128200,42 @@ on of circuits with a top down approach .
  (IC) can be described in terms of simpler building blocks.
  A VHDL, Verilog or ngspice netlist can be generated from the drawn schematic,
  allowing the simulation of the circuit.
- 
+ The target audience is IC designers, especially the open source PDKs from
+ Skywater, Google and IHP are supported.
+ An excellent 
+\begin_inset CommandInset href
+LatexCommand href
+name "video"
+target "https://www.youtube.com/watch?v=bYbkz8FXnsQ"
+literal "false"
+
+\end_inset
+
+ introduces the design and simulation of a CMOS comparator.
+\end_layout
+
+\begin_layout Subsection
+Qucs-S
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+name "Qucs-S"
+target "https://ra3xdh.github.io/"
+literal "false"
+
+\end_inset
+
+ is a circuit simulation program based on the Qucs circuit simulator.
+ The "S" letter indicates SPICE.
+ The purpose of the Qucs-S project is to use free SPICE circuit simulation
+ kernels with the GUI based on Qt toolkit.
+ It merges the power of SPICE and the simplicity of the Qucs GUI.
+ Qucs-S is not a simulator by itself, but it requires to use an external
+ simulation backend, e.g.
+ ngspice, with it.
+ Quc-S is strong when simulating RF devices and circuits.
 \end_layout
 
 \begin_layout Subsection
@@ -128189,7 +128246,7 @@ GNU Spice GUI
 A GUI, to be found at 
 \begin_inset CommandInset href
 LatexCommand href
-target "http://sourceforge.net/projects/gspiceui/"
+target "https://sourceforge.net/projects/gspiceui/"
 literal "false"
 
 \end_inset
@@ -128233,7 +128290,7 @@ The
 \begin_inset CommandInset href
 LatexCommand href
 name "gEDA project"
-target "http://www.gpleda.org/"
+target "http://www.geda-project.org/"
 literal "false"
 
 \end_inset
@@ -128275,7 +128332,7 @@ A
 \begin_inset CommandInset href
 LatexCommand href
 name "graphical front end"
-target "http://sourceforge.net/projects/mseuniverse/"
+target "https://sourceforge.net/projects/mseuniverse/"
 literal "false"
 
 \end_inset
@@ -128284,7 +128341,7 @@ literal "false"
 \begin_inset CommandInset href
 LatexCommand href
 name "MSEide+MSEgui"
-target "http://mseide-msegui.sourceforge.net/"
+target "https://mseide-msegui.sourceforge.io/"
 literal "false"
 
 \end_inset
@@ -128300,7 +128357,7 @@ GNU Octave
 \begin_inset CommandInset href
 LatexCommand href
 name "GNU Octave"
-target "http://www.gnu.org/software/octave"
+target "https://octave.org/"
 literal "false"
 
 \end_inset
