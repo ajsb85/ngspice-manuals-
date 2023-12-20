@@ -93879,7 +93879,22 @@ status open
 
 \begin_layout Plain Layout
 
-set ngbehavior=hsa     ; set compatibility for reading PDK libs
+set ngbehavior=hsa     ; set compatibility for reading
+\end_layout
+
+\begin_layout Plain Layout
+
+                       ; PDK libs
+\end_layout
+
+\begin_layout Plain Layout
+
+set skywaterpdk        ; omit some time consuming checks
+\end_layout
+
+\begin_layout Plain Layout
+
+                       ; during lib loading
 \end_layout
 
 \begin_layout Plain Layout
@@ -93918,6 +93933,10 @@ optran 0 0 0 100p 2n 0 ; don't use dc operating point,
 
 \end_inset
 
+
+\end_layout
+
+\begin_layout Standard
 set 
 \family typewriter
 num_threads=8
@@ -93928,7 +93947,13 @@ num_threads=8
 set ngbehavior=hsa
 \family default
  will ensure HSPICE compatibility with some important and essential tweaks
- for the PDK,
+ for the PDK, 
+\family typewriter
+set skywaterpdk
+\family default
+ suppresses time consuming checks during lib loading, assuming 4 nodes for
+ a MOS device and adequately labled parameters.
+
 \family typewriter
  set ng_nomodcheck
 \family default
@@ -93948,7 +93973,8 @@ optran ...
 
 \family default
  will skip usual operating point iterations, which for very large circuits
- consume much time, and replace it by time integrated operating point estimation.
+ consume much time, and replace them by a time integrated operating point
+ estimation.
 \end_layout
 
 \begin_layout Standard
@@ -94042,7 +94068,8 @@ set ngbehavior = ltpsa
 \family typewriter
 option sparse
 \family default
- sometimes is much faster than klu.
+ (maybe omitted) selects the venerable Sparse 1.3 matrix solver, which sometimes
+ is much faster than klu.
 \end_layout
 
 \begin_layout Standard
