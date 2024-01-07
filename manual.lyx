@@ -20110,7 +20110,7 @@ status open
 
 \begin_layout Plain Layout
 
-SFFM(VO VA FC MDI FS PHASEC PHASES)
+SFFM(VO VA FM MDI FC TD PHASEM PHASEC)
 \end_layout
 
 \end_inset
@@ -20144,7 +20144,7 @@ V1 12 0 SFFM(0 1M 20K 5 1K)
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="8" columns="4">
+<lyxtabular version="3" rows="9" columns="4">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -20283,7 +20283,7 @@ Amplitude
 \begin_inset Text
 
 \begin_layout Plain Layout
-FC
+FM
 \end_layout
 
 \end_inset
@@ -20292,7 +20292,7 @@ FC
 \begin_inset Text
 
 \begin_layout Plain Layout
-Carrier frequency
+Modulating frequency
 \end_layout
 
 \end_inset
@@ -20301,7 +20301,7 @@ Carrier frequency
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\nicefrac{1}{TSTOP}$
+\begin_inset Formula $\nicefrac{5}{TSTOP}$
 \end_inset
 
 
@@ -20345,7 +20345,7 @@ Modulation index
 \begin_inset Text
 
 \begin_layout Plain Layout
--
+90
 \end_layout
 
 \end_inset
@@ -20365,7 +20365,7 @@ Modulation index
 \begin_inset Text
 
 \begin_layout Plain Layout
-FS
+FC
 \end_layout
 
 \end_inset
@@ -20374,7 +20374,7 @@ FS
 \begin_inset Text
 
 \begin_layout Plain Layout
-Signal frequency
+Carrier frequency
 \end_layout
 
 \end_inset
@@ -20383,7 +20383,7 @@ Signal frequency
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\nicefrac{1}{TSTOP}$
+\begin_inset Formula $\nicefrac{500}{TSTOP}$
 \end_inset
 
 
@@ -20409,7 +20409,7 @@ Signal frequency
 \begin_inset Text
 
 \begin_layout Plain Layout
-PHASEC
+TD
 \end_layout
 
 \end_inset
@@ -20418,7 +20418,48 @@ PHASEC
 \begin_inset Text
 
 \begin_layout Plain Layout
-carrier phase
+Signal delay
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $s$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PHASEM
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Modulation signal phase
 \end_layout
 
 \end_inset
@@ -20447,7 +20488,7 @@ degrees
 \begin_inset Text
 
 \begin_layout Plain Layout
-PHASES
+PHASEC
 \end_layout
 
 \end_inset
@@ -20456,7 +20497,7 @@ PHASES
 \begin_inset Text
 
 \begin_layout Plain Layout
-signal phase
+Carrier signal phase
 \end_layout
 
 \end_inset
@@ -20493,13 +20534,34 @@ The shape of the waveform is described by the following equation:
 
 \begin_layout Standard
 \begin_inset Formula 
-\begin{equation}
-V(t)=V_{O}+V_{A}\sin\left(2\pi\cdot FC\cdot t+MDI\:\sin\left(2\pi\cdot FS\cdot t+PHASES\right)+PHASEC\right)
-\end{equation}
+\begin{multline}
+V(t)=V_{O}+V_{A}\cdot\\
+\sin\left(2\pi\cdot FC\cdot(t-TD)+MDI\:\sin\left(2\pi\cdot FS\cdot(t-TD)+PHASEM\right)+PHASEC\right)
+\end{multline}
 
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+with 
+\begin_inset Formula $t>TD$
+\end_inset
+
+, else 
+\begin_inset Formula $V(t)=0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+MDI is limited to 
+\begin_inset Formula $0<=MDI<=FC/FM$
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
@@ -20536,7 +20598,7 @@ status open
 
 \begin_layout Plain Layout
 
-AM(VA VO MF FC TD PHASES)
+AM(VO VA FM MD FC TD PHASEM PHASEC)
 \end_layout
 
 \end_inset
@@ -20555,7 +20617,7 @@ status open
 
 \begin_layout Plain Layout
 
-V1 12 0 AM(0.5 1 20K 5MEG 1m)
+V1 12 0 AM(0.5 1 20K 0.6 5MEG 1m)
 \end_layout
 
 \end_inset
@@ -20570,7 +20632,7 @@ V1 12 0 AM(0.5 1 20K 5MEG 1m)
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="7" columns="4">
+<lyxtabular version="3" rows="9" columns="4">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top">
@@ -20609,51 +20671,6 @@ Default value
 
 \begin_layout Plain Layout
 Units
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-VA
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Amplitude
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
--
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-\begin_inset Formula $V$
-\end_inset
-
-, 
-\begin_inset Formula $A$
-\end_inset
-
-
 \end_layout
 
 \end_inset
@@ -20709,7 +20726,7 @@ Offset
 \begin_inset Text
 
 \begin_layout Plain Layout
-MF
+VA
 \end_layout
 
 \end_inset
@@ -20718,7 +20735,7 @@ MF
 \begin_inset Text
 
 \begin_layout Plain Layout
-Modulating frequency
+Amplitude
 \end_layout
 
 \end_inset
@@ -20736,9 +20753,95 @@ Modulating frequency
 \begin_inset Text
 
 \begin_layout Plain Layout
+\begin_inset Formula $V$
+\end_inset
+
+, 
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+FM
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Modulating frequency
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\nicefrac{5}{TSTOP}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 \begin_inset Formula $Hz$
 \end_inset
 
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+MD
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Modulation depth
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
 
 \end_layout
 
@@ -20768,7 +20871,7 @@ Carrier frequency
 \begin_inset Text
 
 \begin_layout Plain Layout
-\begin_inset Formula $\nicefrac{1}{TSTOP}$
+\begin_inset Formula $\nicefrac{500}{TSTOP}$
 \end_inset
 
 
@@ -20812,7 +20915,7 @@ Signal delay
 \begin_inset Text
 
 \begin_layout Plain Layout
--
+0.0
 \end_layout
 
 \end_inset
@@ -20831,11 +20934,49 @@ Signal delay
 </cell>
 </row>
 <row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+PHASEM
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Modulation signal phase
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+degrees
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
 <cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
-PHASES
+PHASEC
 \end_layout
 
 \end_inset
@@ -20844,7 +20985,7 @@ PHASES
 \begin_inset Text
 
 \begin_layout Plain Layout
-Phase
+Carrier signal phase
 \end_layout
 
 \end_inset
@@ -20881,13 +21022,34 @@ The shape of the waveform is described by the following equation:
 
 \begin_layout Standard
 \begin_inset Formula 
-\begin{equation}
-V(t)=V_{A}\left(VO+\sin\left(2\pi\cdot MF\cdot t\right)+PHASES\right)\sin\left(2\pi\cdot FC\cdot t+PHASES\right)
-\end{equation}
+\begin{multline}
+V(t)=VO+VA\cdot\left(1+MD\cdot\sin\left(2\pi\cdot FM\cdot(t-TD)+PHASEM\right)\right)\cdot\\
+\sin\left(2\pi\cdot FC\cdot(t-TD)+PHASEC\right)
+\end{multline}
 
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+with 
+\begin_inset Formula $t>TD$
+\end_inset
+
+, else 
+\begin_inset Formula $V(t)=0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+MD is limited to 
+\begin_inset Formula $0<=MD<=1$
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Subsection
