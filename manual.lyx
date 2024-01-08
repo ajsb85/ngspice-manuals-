@@ -20129,7 +20129,7 @@ status open
 
 \begin_layout Plain Layout
 
-V1 12 0 SFFM(0 1M 20K 5 1K)
+V1 12 0 SFFM(0 2 20 45 1k 1m 0 0)
 \end_layout
 
 \end_inset
@@ -20468,7 +20468,7 @@ Modulation signal phase
 \begin_inset Text
 
 \begin_layout Plain Layout
-0
+0.0
 \end_layout
 
 \end_inset
@@ -20506,7 +20506,7 @@ Carrier signal phase
 \begin_inset Text
 
 \begin_layout Plain Layout
-0
+0.0
 \end_layout
 
 \end_inset
@@ -20562,6 +20562,7 @@ MDI is limited to
 \end_inset
 
 .
+ VO and VA have to be given always.
 \end_layout
 
 \begin_layout Subsection
@@ -20598,7 +20599,7 @@ status open
 
 \begin_layout Plain Layout
 
-AM(VO VA FM MD FC TD PHASEM PHASEC)
+AM(VO VMO VMA FM FC TD PHASEM PHASEC)
 \end_layout
 
 \end_inset
@@ -20617,7 +20618,7 @@ status open
 
 \begin_layout Plain Layout
 
-V1 12 0 AM(0.5 1 20K 0.6 5MEG 1m)
+V1 12 0 AM(0.5 2 1.8 20K 5MEG 1m)
 \end_layout
 
 \end_inset
@@ -20690,7 +20691,7 @@ VO
 \begin_inset Text
 
 \begin_layout Plain Layout
-Offset
+Overall offset
 \end_layout
 
 \end_inset
@@ -20726,7 +20727,7 @@ Offset
 \begin_inset Text
 
 \begin_layout Plain Layout
-VA
+VMO
 \end_layout
 
 \end_inset
@@ -20735,7 +20736,7 @@ VA
 \begin_inset Text
 
 \begin_layout Plain Layout
-Amplitude
+Modulation signal offset
 \end_layout
 
 \end_inset
@@ -20745,6 +20746,51 @@ Amplitude
 
 \begin_layout Plain Layout
 -
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $V$
+\end_inset
+
+, 
+\begin_inset Formula $A$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+VMA
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Modulation signal amplitude
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
 \end_layout
 
 \end_inset
@@ -20780,7 +20826,7 @@ FM
 \begin_inset Text
 
 \begin_layout Plain Layout
-Modulating frequency
+Modulation signal frequency
 \end_layout
 
 \end_inset
@@ -20815,44 +20861,6 @@ Modulating frequency
 \begin_inset Text
 
 \begin_layout Plain Layout
-MD
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Modulation depth
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-0.5
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
 FC
 \end_layout
 
@@ -20862,7 +20870,7 @@ FC
 \begin_inset Text
 
 \begin_layout Plain Layout
-Carrier frequency
+Carrier signal frequency
 \end_layout
 
 \end_inset
@@ -20906,7 +20914,7 @@ TD
 \begin_inset Text
 
 \begin_layout Plain Layout
-Signal delay
+Overall delay
 \end_layout
 
 \end_inset
@@ -21023,7 +21031,7 @@ The shape of the waveform is described by the following equation:
 \begin_layout Standard
 \begin_inset Formula 
 \begin{multline}
-V(t)=VO+VA\cdot\left(1+MD\cdot\sin\left(2\pi\cdot FM\cdot(t-TD)+PHASEM\right)\right)\cdot\\
+V(t)=VO+\left(VMO+VMA\cdot\sin\left(2\pi\cdot FM\cdot(t-TD)+PHASEM\right)\right)\cdot\\
 \sin\left(2\pi\cdot FC\cdot(t-TD)+PHASEC\right)
 \end{multline}
 
@@ -21045,11 +21053,18 @@ with
 \end_layout
 
 \begin_layout Standard
-MD is limited to 
-\begin_inset Formula $0<=MD<=1$
+VO and VMO have to be given always.
+\end_layout
+
+\begin_layout Standard
+With the modulation depth, given by 
+\begin_inset Formula $VMA/VMO$
 \end_inset
 
-.
+, varied between 0 and 1, a standard amplitude modulated signal is provided.
+ VMO then also acts as overall multiplier to the signal.
+ On the other hand one may set VMO to 0, then obtaining a signal with double
+ side band and suppressed carrier.
 \end_layout
 
 \begin_layout Subsection
