@@ -101176,7 +101176,9 @@ Commands
 \end_layout
 
 \begin_layout Standard
-Commands marked with a * are only available in ngspice, not in ngnutmeg.
+Commands marked with a * are only available in standard ngspice, not in
+ shared ngspice.
+ Those marked with ** are available in shared ngspice only.
 \end_layout
 
 \begin_layout Subsection
@@ -101186,7 +101188,7 @@ name "subsec:Ac*:-Perform-an"
 
 \end_inset
 
-Ac*: Perform an AC, small-signal frequency response analysis
+Ac: Perform an AC, small-signal frequency response analysis
 \end_layout
 
 \begin_layout Standard
@@ -101566,7 +101568,7 @@ name "subsec:Alter*:-Change-a"
 
 \end_inset
 
-Alter*: Change a device or model parameter
+Alter: Change a device or model parameter
 \end_layout
 
 \begin_layout Standard
@@ -101931,7 +101933,7 @@ name "subsec:Altermod*:-Change-a"
 
 \end_inset
 
-Altermod*: Change model parameter(s) 
+Altermod: Change model parameter(s) 
 \end_layout
 
 \begin_layout Standard
@@ -102278,7 +102280,7 @@ name "subsec:Alterparam*:-Change-value"
 
 \end_inset
 
-Alterparam*: Change value of a global parameter 
+Alterparam: Change value of a global parameter 
 \end_layout
 
 \begin_layout Standard
@@ -102601,6 +102603,205 @@ Start an ngspice run, and when it is finished load the resulting data.
  The raw data is kept in a temporary file.
  If output-file is specified then the diagnostic output is directed into
  that file, otherwise it is thrown away.
+\end_layout
+
+\begin_layout Subsection
+Bg_ctrl**: suspend running controls until bg_run has finished
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+bg_ctrl
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Create a suspended thread to start any control commands only when 
+\family typewriter
+bg_run
+\family default
+ has finished.
+ This may be achieved also by issuing
+\family typewriter
+ set controlswait
+\family default
+ in the beginning of a .control section.
+\end_layout
+
+\begin_layout Subsection
+Bg_halt**: halt a run
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+bg_halt
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Halt a run which has been started by 
+\family typewriter
+bg_run
+\family default
+.
+ There may be conditions where this command cannot be executed immediately.
+\end_layout
+
+\begin_layout Subsection
+Bg_run**: Run analysis from the input file in the background thread
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General Form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+bg_run
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Run the simulation as specified in the input file in the second (background)
+ thread of shared ngspice.
+ If there were any of the control lines 
+\family typewriter
+.ac
+\family default
+, 
+\family typewriter
+.op
+\family default
+, 
+\family typewriter
+.tran
+\family default
+, or 
+\family typewriter
+.dc
+\family default
+, they are executed.
+ The output is available in plots and their vectors, and/or in the API via
+ callback function 
+\series bold
+SendData
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:typedef-int-(SendData)(pvecvalue"
+
+\end_inset
+
+).
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -102933,7 +103134,7 @@ name "subsec:Circbyline*:-Enter-a"
 
 \end_inset
 
-Circbyline*: Enter a circuit line by line
+Circbyline: Enter a circuit line by line
 \end_layout
 
 \begin_layout Standard
@@ -103079,7 +103280,7 @@ name "subsec:Codemodel:-Load-an"
 
 \end_inset
 
-Codemodel*: Load an XSPICE code model library
+Codemodel: Load an XSPICE code model library
 \end_layout
 
 \begin_layout Standard
@@ -103866,7 +104067,7 @@ m1[id]
 \end_layout
 
 \begin_layout Subsection
-Dc*: Perform a DC-sweep analysis
+Dc: Perform a DC-sweep analysis
 \end_layout
 
 \begin_layout Standard
@@ -104193,7 +104394,7 @@ name "subsec:Delete*:-Remove-a"
 
 \end_inset
 
-Delete*: Remove a trace or breakpoint
+Delete: Remove a trace or breakpoint
 \end_layout
 
 \begin_layout Standard
@@ -108349,7 +108550,7 @@ name "subsec:Linearize*:-Interpolate-to"
 
 \end_inset
 
-Linearize*: Interpolate to a linear scale
+Linearize: Interpolate to a linear scale
 \end_layout
 
 \begin_layout Standard
@@ -108689,7 +108890,7 @@ name "subsec:Listing*:-Print-a"
 
 \end_inset
 
-Listing*: Print a listing of the current circuit
+Listing: Print a listing of the current circuit
 \end_layout
 
 \begin_layout Standard
@@ -108923,7 +109124,7 @@ name "subsec:Mc_source*:-Reload-the"
 
 \end_inset
 
-Mc_source*: Reload the circuit netlist from an internal storage
+Mc_source: Reload the circuit netlist from an internal storage
 \end_layout
 
 \begin_layout Standard
@@ -108983,7 +109184,7 @@ name "subsec:Meas*:-Mesurements-on"
 
 \end_inset
 
-Meas*: Measurements on simulation data
+Meas: Measurements on simulation data
 \end_layout
 
 \begin_layout Standard
@@ -109268,7 +109469,7 @@ meas tran vtest find vdiff at=0.04e-3
 \end_layout
 
 \begin_layout Subsection
-Mdump*: Dump the matrix values to a file (or to console)
+Mdump: Dump the matrix values to a file (or to console)
 \end_layout
 
 \begin_layout Standard
@@ -109328,7 +109529,7 @@ If
 \end_layout
 
 \begin_layout Subsection
-Mrdump*: Dump the matrix right hand side values to a file (or to console)
+Mrdump: Dump the matrix right hand side values to a file (or to console)
 \end_layout
 
 \begin_layout Standard
@@ -109492,7 +109693,7 @@ reference "sec:Control-Structures"
 \end_layout
 
 \begin_layout Subsection
-Noise*: Noise analysis
+Noise: Noise analysis
 \end_layout
 
 \begin_layout Standard
@@ -109627,7 +109828,7 @@ write testall.raw noise1.all noise2.all
 \end_layout
 
 \begin_layout Subsection
-Op*: Perform an operating point analysis
+Op: Perform an operating point analysis
 \end_layout
 
 \begin_layout Standard
@@ -109693,7 +109894,7 @@ name "subsec:Option*:"
 
 \end_inset
 
-Option*: Set a ngspice option
+Option: Set a ngspice option
 \end_layout
 
 \begin_layout Standard
@@ -109953,7 +110154,7 @@ name "subsec:Plot:-Plot-values"
 
 \end_inset
 
-Plot: Plot vectors on the display
+Plot*: Plot vectors on the display
 \end_layout
 
 \begin_layout Standard
@@ -111087,7 +111288,7 @@ Recalculate the internal hash tables used when looking up UNIX commands,
 \end_layout
 
 \begin_layout Subsection
-Remcirc*: Remove the current circuit
+Remcirc: Remove the current circuit
 \end_layout
 
 \begin_layout Standard
@@ -111228,7 +111429,7 @@ name "subsec:Reset*:-Reset-an"
 
 \end_inset
 
-Reset*: Reset an analysis
+Reset: Reset an analysis
 \end_layout
 
 \begin_layout Standard
@@ -111493,7 +111694,7 @@ name "subsec:Resume*:-Continue-a"
 
 \end_inset
 
-Resume*: Continue a simulation after a stop
+Resume: Continue a simulation after a stop
 \end_layout
 
 \begin_layout Standard
@@ -111656,7 +111857,7 @@ altermod
 \end_layout
 
 \begin_layout Subsection
-Run*: Run analysis from the input file
+Run: Run analysis from the input file
 \end_layout
 
 \begin_layout Standard
@@ -111903,7 +112104,7 @@ name "subsec:Save*:-Save-a"
 
 \end_inset
 
-Save*: Save a set of outputs
+Save: Save a set of outputs
 \end_layout
 
 \begin_layout Standard
@@ -112400,7 +112601,7 @@ Useful if shared ngspice library is used and data are immediately transferred
 \end_layout
 
 \begin_layout Subsection
-Sens*: Run a sensitivity analysis
+Sens: Run a sensitivity analysis
 \end_layout
 
 \begin_layout Standard
@@ -112950,7 +113151,7 @@ name "subsec:Setcirc*:-Change-the"
 
 \end_inset
 
-Setcirc*: Change the current circuit
+Setcirc: Change the current circuit
 \end_layout
 
 \begin_layout Standard
@@ -114103,7 +114304,7 @@ name "subsec:Show*:-List-device"
 
 \end_inset
 
-Show*: List device state
+Show: List device state
 \end_layout
 
 \begin_layout Standard
@@ -114220,7 +114421,7 @@ Note: there must be spaces around the `
 \end_layout
 
 \begin_layout Subsection
-Showmod*: List model parameter values
+Showmod: List model parameter values
 \end_layout
 
 \begin_layout Standard
@@ -114459,7 +114660,7 @@ name "subsec:Snload*:-List-model"
 
 \end_inset
 
-Snload*: Load the snapshot file
+Snload: Load the snapshot file
 \end_layout
 
 \begin_layout Standard
@@ -114678,7 +114879,7 @@ name "subsec:Snsave*:-List-model"
 
 \end_inset
 
-Snsave*: Save a snapshot file
+Snsave: Save a snapshot file
 \end_layout
 
 \begin_layout Standard
@@ -115435,7 +115636,7 @@ name "subsec:Status*:-Display-breakpoint"
 
 \end_inset
 
-Status*: Display breakpoint information
+Status: Display breakpoint information
 \end_layout
 
 \begin_layout Standard
@@ -115487,7 +115688,7 @@ Display all of the saved nodes and parameters, traces and breakpoints currently
 \end_layout
 
 \begin_layout Subsection
-Step*: Run a fixed number of time-points
+Step: Run a fixed number of time-points
 \end_layout
 
 \begin_layout Standard
@@ -115544,7 +115745,7 @@ name "subsec:Stop*:-Set-a"
 
 \end_inset
 
-Stop*: Set a breakpoint
+Stop: Set a breakpoint
 \end_layout
 
 \begin_layout Standard
@@ -116108,7 +116309,7 @@ The command searches string variable 'haystack' for a copy of string 'needle'.
 \end_layout
 
 \begin_layout Subsection
-Sysinfo*: Print system information
+Sysinfo: Print system information
 \end_layout
 
 \begin_layout Standard
@@ -116264,7 +116465,7 @@ This command has been tested under Windows OS and Linux.
 \end_layout
 
 \begin_layout Subsection
-Tf*: Run a Transfer Function analysis
+Tf: Run a Transfer Function analysis
 \end_layout
 
 \begin_layout Standard
@@ -116466,7 +116667,7 @@ name "subsec:Trace*:-Trace-nodes"
 
 \end_inset
 
-Trace*: Trace nodes
+Trace: Trace nodes
 \end_layout
 
 \begin_layout Standard
@@ -116537,7 +116738,7 @@ name "subsec:Tran*:-Perform-a"
 
 \end_inset
 
-Tran*: Perform a transient analysis
+Tran: Perform a transient analysis
 \end_layout
 
 \begin_layout Standard
@@ -117257,7 +117458,7 @@ misccoms.c
 \end_layout
 
 \begin_layout Subsection
-Where*: Identify troublesome node or device
+Where: Identify troublesome node or device
 \end_layout
 
 \begin_layout Standard
@@ -173103,9 +173304,28 @@ $ ./compile_linux.sh
 \end_layout
 
 \begin_layout Standard
-This script will run autogen.sh, create a release directory, run ./configure,
- clean, make and make install, all with suitable parameters to compile a
- 64 bit version of ngspice, including the XSPICE code models.
+This script will run 
+\family typewriter
+autogen.sh
+\family default
+, create a release directory, run 
+\family typewriter
+../configure
+\family default
+, 
+\family typewriter
+clean
+\family default
+, 
+\family typewriter
+make
+\family default
+ and 
+\family typewriter
+make install
+\family default
+, all with suitable parameters to compile a 64 bit version of ngspice, including
+ the XSPICE code models.
  
 \end_layout
 
@@ -173123,7 +173343,7 @@ $ ./autogen.sh
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --enable-xspice --enable-cider 
+$ ./configure --enable-xspice --enable-klu
 \begin_inset Newline newline
 \end_inset
 
@@ -173162,7 +173382,21 @@ reference "subsec:Advanced-Install"
 \family default
  to customize the build and installation.
  The following arguments are already used here and may be called sort of
- `standard':
+ `standard', and they are used by 
+\family typewriter
+./compile_linux.sh
+\family default
+:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-x
+\family default
+\series default
+ Include the X11 graphics interface.
 \end_layout
 
 \begin_layout Standard
@@ -173187,27 +173421,17 @@ reference "cha:Code-Models-and"
 
 \end_inset
 
-)
-\family typewriter
- 
+).
 \end_layout
 
 \begin_layout Standard
 
 \family typewriter
 \series bold
---enable-cider
+--enable-klu
 \family default
 \series default
- Include CIDER numerical device simulator (see Chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cha:CIDER-User’s-Manual"
-
-\end_inset
-
-)
+ Include the new KLU matrix solver in addition to Sparse 1.3.
 \end_layout
 
 \begin_layout Standard
@@ -173217,7 +173441,7 @@ reference "cha:CIDER-User’s-Manual"
 --disable-debug
 \family default
 \series default
- No debugging information included (optimized and compact code)
+ No debugging information included (optimized and compact code).
 \end_layout
 
 \begin_layout Standard
@@ -173255,7 +173479,7 @@ reference "sec:Ngspice-on-multi-core"
 
 \family typewriter
 \series bold
-–enable-osdi
+-–enable-osdi
 \family default
 \series default
  Enable the OSDI interface for loading Verilog-A compact device models compiled
@@ -173266,7 +173490,25 @@ reference "sec:OSDI/OpenVAF"
 
 \end_inset
 
-)
+).
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--enable-cider
+\family default
+\series default
+ Include CIDER numerical device simulator (see Chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:CIDER-User’s-Manual"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
@@ -173391,7 +173633,7 @@ name "subsec:Install-from-a"
 \end_inset
 
 Install from a tarball, e.g.
- from ngspice-39.tar.gz
+ from ngspice-42.tar.gz
 \end_layout
 
 \begin_layout Standard
@@ -173407,7 +173649,7 @@ http://sourceforge.net/projects/ngspice/files/ng-spice-rework/39/
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-39.tar.gz 
+$ tar -zxvf ngspice-42.tar.gz 
 \end_layout
 
 \begin_layout Standard
@@ -173549,7 +173791,7 @@ ngspice as a shared library
 \end_layout
 
 \begin_layout Standard
-From the tarball (for example ngspice-36.tar.gz, see above), with the GNU
+From the tarball (for example ngspice-42.tar.gz, see above), with the GNU
  build process and the following options selected:
 \end_layout
 
@@ -173560,7 +173802,7 @@ $ ./configure --with-ngshared --enable-xspice --enable-cider
 \begin_inset Newline newline
 \end_inset
 
- --enable-openmp --disable-debug
+ --enable-openmp --disable-debug --enable-osdi --enable-klu
 \end_layout
 
 \begin_layout Standard
@@ -173618,11 +173860,11 @@ $ ./autogen.sh
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --with-ngshared --enable-xspice --enable-cider
+$ ./configure --with-ngshared --enable-xspice --enable-klu
 \begin_inset Newline newline
 \end_inset
 
- --enable-openmp --enable-osdi --disable-debug
+ --enable-openmp --enable-osdi --disable-debug --enable-cider
 \end_layout
 
 \begin_layout Standard
@@ -173841,7 +174083,7 @@ reference "par:XSPICE-Software-User's"
 
 \family typewriter
 \series bold
-–enable-osdi
+-–enable-osdi
 \family default
 \series default
  Enable the OSDI interface for loading Verilog-A compact device models compiled
@@ -173853,6 +174095,16 @@ reference "sec:OSDI/OpenVAF"
 \end_inset
 
 )
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+-–enable-klu
+\family default
+\series default
+ Enable the KLU matrix solver
 \end_layout
 
 \begin_layout Standard
@@ -174110,30 +174362,6 @@ Options for experimental usage only
 \begin_layout Standard
 The following options are seldom used today, not tested, some may even no
  longer be implemented (correctly) and lead to errors.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-adms
-\family default
-\series default
- ADMS is a deprecated model compiler that translates Verilog-A compact models
- into C code that can be compiled into ngspice.
- This is no longer supported, and only working with some limitations to
- the models (e.g.
- no noise models, bugs).
- If you want to use it, please refer to the 
-\begin_inset CommandInset href
-LatexCommand href
-name "ADMS section"
-target "http://ngspice.sourceforge.net/admshowto.html"
-literal "false"
-
-\end_inset
-
- on ngspice web site .
 \end_layout
 
 \begin_layout Standard
@@ -174945,12 +175173,12 @@ visualc/XSPICE
 \end_layout
 
 \begin_layout Standard
-CIDER and XSPICE are included, as well as the code models for XSPICE (
+KLU, CIDER, OpenMP and XSPICE are included, as well as the code models for
+ XSPICE (
 \family typewriter
 *.cm
 \family default
 ).
- Verilog-A models compiled with ADMS however are not available.
 \end_layout
 
 \begin_layout Standard
@@ -174986,6 +175214,8 @@ C:
 Spice64d
 \family default
 , depending on 32 or 64 bit and release or debug.
+ However, 32-bit is no longer supported, compilation may fail in future
+ releases.
  A typical installation tree (64-bit, release) is shown below.
  A true Windows installer is however not yet available.
  The project's 'home' directory for Windows OS (
@@ -175019,18 +175249,6 @@ Open and run Visual Studio as admin.
 
 \begin_layout Itemize
 Create the directories 
-\family sans
-C:
-\backslash
-Spice
-\family default
-, 
-\family sans
-C:
-\backslash
-Spiced
-\family default
-, 
 \family sans
 C:
 \backslash
@@ -175312,7 +175530,7 @@ Start MS Visual Studio as admin if you need to create
 \family sans
 C:
 \backslash
-Spice
+Spice64
 \family default
  etc and open the input file 
 \family sans
@@ -175400,7 +175618,7 @@ status open
 \family typewriter
 C:
 \backslash
-Spice
+Spice64
 \backslash
  
 \end_layout
@@ -175669,7 +175887,57 @@ scripts
 \length 5mm
 \end_inset
 
-spinit 
+spinit
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+MSVC.CMD
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+vlnggen
 \end_layout
 
 \begin_layout Plain Layout
@@ -176180,6 +176448,12 @@ The useful options to
 \begin_layout Standard
 
 \family typewriter
+--enable-klu
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
 --enable-openmp
 \end_layout
 
@@ -176250,7 +176524,7 @@ Options used in the script:
 \end_layout
 
 \begin_layout Standard
-CIDER, XSPICE, and OpenMP may be selected at will.
+CIDER, XSPICE, KLU, and OpenMP may be selected at will.
 \end_layout
 
 \begin_layout Standard
@@ -176270,27 +176544,7 @@ O0
 \end_layout
 
 \begin_layout Standard
-
-\family sans
-–adms
-\family default
- and 
-\family sans
-–enable-adms
-\family default
- ADMS is a deprecated model compiler that translates Verilog-A compact models
- into C code that can be compiled into ngspice.
- This is replaced by OSDI/OpenVAF (see chapter .
-\end_layout
-
-\begin_layout Standard
 The install script will copy all files to 
-\family sans
-C:
-\backslash
-Spice
-\family default
- or 
 \family sans
 C:
 \backslash
@@ -176300,23 +176554,13 @@ Spice64
 \family sans
 C:
 \backslash
-Spice
-\backslash
-lib
-\backslash
-spice
-\family default
- or 
-\family sans
-C:
-\backslash
 Spice64
 \backslash
 lib
 \backslash
 spice
 \family default
- respectively.
+.
  
 \end_layout
 
@@ -177071,7 +177315,57 @@ spectrum
 \length 5mm
 \end_inset
 
-spinit 
+spinit
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+MSVC.CMD
+\end_layout
+
+\begin_layout Plain Layout
+
+\family typewriter
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+
+\begin_inset space \hspace{}
+\length 5mm
+\end_inset
+
+vlnggen
 \end_layout
 
 \begin_layout Plain Layout
@@ -177184,7 +177478,7 @@ $ cd release-cyg
 
 \family typewriter
 $ ../configure --with-x --disable-debug --with-readline=yes --enable-xspice
- --enable-osdi --enable-pss --enable-cider --enable-openmp
+ --enable-klu --enable-osdi --enable-pss --enable-cider --enable-openmp
 \end_layout
 
 \begin_layout Standard
