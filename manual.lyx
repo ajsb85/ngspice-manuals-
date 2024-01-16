@@ -81453,9 +81453,13 @@ name "sec:digital-devices-HDL"
 Digital devices defined by a Hardware Description Language
 \end_layout
 
+\begin_layout Subsection
+Using Verilator, Verilog, and code model d_cosim
+\end_layout
+
 \begin_layout Standard
 Ngspice can make a digital device from its description in a Hardware Description
- Language, such as Verilog or VHDL.
+ Language, such as Verilog (not yet VHDL).
  There are several ways that can be done, but the current Ngspice source
  code and binary packages have direct support for only one method: HDL files
  may be compiled by 
@@ -81610,11 +81614,38 @@ For each port type the connected event nodes are assigned to bits of the
 \end_layout
 
 \begin_layout Subsection
-Another approach
+Using independent processes (e.g.
+ C coded), pipes, and code model d_process
 \end_layout
 
 \begin_layout Standard
-A different method to bring HDL code into a netlist is to use 
+Independend processes, e.g.
+ made of C-coded executables, may be integrated into ngspice by using the
+ code model d_process.
+ A template for using this interface, with C-coded executables and ngspice
+ netlists, is available at examples/xspice/d_process.
+ The README will give you a detailed description of the procedure.
+ A relatively complex example, a 
+\begin_inset CommandInset href
+LatexCommand href
+name "motor control"
+target "https://www.isotel.eu/mixedsim/embedded/motorforce/index.html"
+literal "false"
+
+\end_inset
+
+, has been provided by Uros Platise at Isotel.
+ His d_process code model has been enhanced to serve also MS Windows and
+ is included in ngspice since version 42.
+\end_layout
+
+\begin_layout Subsection
+Using Yosys to map digital Verilog onto basic code model gates
+\end_layout
+
+\begin_layout Standard
+Another method to bring HDL code into a ngspice netlists for mixed-signal
+ simulation is to use 
 \begin_inset CommandInset href
 LatexCommand href
 name "Yosys"
@@ -81623,19 +81654,28 @@ literal "false"
 
 \end_inset
 
- to compile HDL directly to a sub-circuit definition using XSPICE elements.
- It is used 
+ to compile HDL and map the generated synthesizable cells directly to a
+ ngspice sub-circuit definition using basic XSPICE elements (BUF, NOT, NAND,
+ NOR, DLATCH, DFF).
+ A demonstrator has been developed by Uros Platise at Isotel (see 
 \begin_inset CommandInset href
 LatexCommand href
-name "here"
-target "https://www.isotel.eu/mixedsim/embedded/motorforce/index.html"
+name "description"
+target "https://www.isotel.eu/mixedsim/intro/prssine.html"
 literal "false"
 
 \end_inset
 
-.
- The d_process code model is now included in ngspice, with example netlists
- at examples/xspice/d_process.
+ and 
+\begin_inset CommandInset href
+LatexCommand href
+name "code"
+target "https://github.com/Isotel/mixedsim/tree/master/examples/prssine"
+literal "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Chapter
