@@ -92498,8 +92498,15 @@ Don't try to source the file
 .spiceinit
 \family default
  upon start-up.
- Normally ngspice and ngnutmeg try to find the file in the current directory,
- and if it is not found then in the user's home directory (obsolete).
+ Normally ngspice seeks to find it according to the search folder sequence
+ described in 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:User-defined-configuration"
+
+\end_inset
+
+.
 \end_layout
 
 \end_inset
