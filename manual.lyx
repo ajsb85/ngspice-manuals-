@@ -105771,11 +105771,11 @@ fft
 linearize
 \family default
  command).
- The Fast Fourier Transform will be computed using a window function as
- given with the specwindow variable.
+ The Fast Fourier Transform will be computed using a optional window function
+ as given with the specwindow variable.
  A new plot named 
 \family sans
-specx
+specN
 \family default
  will be generated with a new vector (having the same name as the input
  vector, see command above) containing the transformed data.
@@ -105937,10 +105937,10 @@ fft
 \end_layout
 
 \begin_layout Subparagraph
-
+specwindow
 \family typewriter
 \series medium
-specwindow:
+:
 \end_layout
 
 \begin_layout Standard
@@ -105961,6 +105961,12 @@ hanning
 .
 \end_layout
 
+\begin_layout Standard
+All window functions have a rms value of 1.
+ That means: No amplitude correction for the result is needed after applying
+ the functions to the time domain input signal.
+\end_layout
+
 \begin_layout Description
 none No windowing 
 \end_layout
@@ -105974,11 +105980,15 @@ bartlet Bartlett (also triangle) window
 \end_layout
 
 \begin_layout Description
+hanning Hanning (also hann or cosine) window 
+\end_layout
+
+\begin_layout Description
 blackman Blackman window 
 \end_layout
 
 \begin_layout Description
-hanning Hanning (also hann or cosine) window 
+blackmanharris Blackman-Harris window 
 \end_layout
 
 \begin_layout Description
@@ -115655,13 +115665,9 @@ none
 \family typewriter
  blackman
 \family default
-,
+ and
 \family typewriter
  gaussian
-\family default
- and 
-\family typewriter
-flattop
 \family default
 .
  In the case of a Gaussian window 
