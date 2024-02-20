@@ -27101,8 +27101,18 @@ nl
 \family default
 \series default
 , the normalized electrical length of the transmission line with respect
- to the wavelength in the line at the frequency `f'.
- If a frequency is specified but 
+ to the wavelength in the line at the frequency 
+\family typewriter
+\series bold
+f
+\family default
+\series default
+.
+ The transmission delay then is calculated as 
+\begin_inset Formula $t_{d}=nl/f.$
+\end_inset
+
+If a frequency is specified but 
 \family typewriter
 \series bold
 nl
@@ -27112,6 +27122,14 @@ nl
  quarter-wave frequency).
  Note that although both forms for expressing the line length are indicated
  as optional, one of the two must be specified.
+\end_layout
+
+\begin_layout Standard
+No 
+\family typewriter
+.model
+\family default
+ line is required for this element.
 \end_layout
 
 \begin_layout Standard
@@ -27212,6 +27230,20 @@ status open
 \begin_layout Plain Layout
 
 O23 1 0 2 0 LOSSYMOD
+\end_layout
+
+\begin_layout Plain Layout
+
+.model LOSSYMOD ltra rel=1 r=12.45 g=0 l=8.972e-9 c=0.468e-12
+\end_layout
+
+\begin_layout Plain Layout
+
++len=16 steplimit compactrel=1.0e-3 compactabs=1.0e-14
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -28331,6 +28363,15 @@ status open
 \begin_layout Plain Layout
 
 U1 1 2 0 URCMOD L=50U
+\end_layout
+
+\begin_layout Plain Layout
+
+.model URCMOD URC CPERL=100p RPERL=100k FMAX=10G
+\end_layout
+
+\begin_layout Plain Layout
+
 \end_layout
 
 \begin_layout Plain Layout
