@@ -138012,11 +138012,11 @@ So within a single simulation run you will obtain 100 different frequency
 \end_layout
 
 \begin_layout Section
-ngspice scripting language
+ngspice control language
 \end_layout
 
 \begin_layout Standard
-The ngspice scripting language is described in detail in Chapt.
+The ngspice control language is described in detail in Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -138025,6 +138025,7 @@ reference "sec:SCRIPTS"
 \end_inset
 
 .
+ Simple or complex scripts may be generated.
  All commands listed in Chapt.
  
 \begin_inset CommandInset ref
@@ -138289,8 +138290,37 @@ Monte-Carlo Simulation
 \end_layout
 
 \begin_layout Standard
-The ngspice scripting language may be used to run Monte-Carlo simulations
- with statistically varying device or model parameters.
+Statistically varying device or model parameters are the basis for Monte-Carlo
+ simulation.
+ The statistical functions described in chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Using-random-param(eters)"
+
+\end_inset
+
+ may be used on the device instance line or in a device model (see chapter
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Varying-model-or"
+
+\end_inset
+
+).
+ 
+\end_layout
+
+\begin_layout Standard
+An alternative is using the ngspice control language to run Monte-Carlo
+ simulations (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Using-the-ngspice"
+
+\end_inset
+
+).
  Calls to the functions sgauss(0) or sunif(0) (see 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -138339,6 +138369,196 @@ reference "subsec:Altermod*:-Change-a"
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Varying-model-or"
+
+\end_inset
+
+Varying model or instance parameters
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Monte-Carlo example, instance and model
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* monte carlo
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 1 0 1
+\end_layout
+
+\begin_layout Plain Layout
+
+R1 1 0 rmod
+\end_layout
+
+\begin_layout Plain Layout
+
+.model rmod res (r={gauss(2, 0.03, 1)} TC1=3.3e-3)
+\end_layout
+
+\begin_layout Plain Layout
+
+R2 1 0 rmod
+\end_layout
+
+\begin_layout Plain Layout
+
+R3 1 0 R = {gauss(2, 0.03, 1)}
+\end_layout
+
+\begin_layout Plain Layout
+
+R4 1 0 R = {gauss(2, 0.03, 1)}
+\end_layout
+
+\begin_layout Plain Layout
+
+.save @R1[i] @R2[i] @R3[i] @R4[i]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In the example shown above all resistance values (nominally 2 Ohms) will
+ be determined during parsing the netlist.
+ R1 and R2 will always get the same resistance, as they both are using the
+ same model 
+\family typewriter
+rmod
+\family default
+.
+ R3 and R4 are set individually according to the 
+\family typewriter
+gauss
+\family default
+ function (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Using-random-param(eters)"
+
+\end_inset
+
+).
+ Thus a typical result of an operating point simulation may look like:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Operating point result of the example given above
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+* monte carlo result (current through R)
+\end_layout
+
+\begin_layout Plain Layout
+
+@r1[i] = 5.044575e-01
+\end_layout
+
+\begin_layout Plain Layout
+
+@r2[i] = 5.044575e-01
+\end_layout
+
+\begin_layout Plain Layout
+
+@r3[i] = 5.418674e-01
+\end_layout
+
+\begin_layout Plain Layout
+
+@r4[i] = 4.942051e-01
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Several ngspice runs are required to obtain a statistical distribution of
+ the circuit performance.
+\end_layout
+
+\begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Using-the-ngspice"
+
+\end_inset
+
+Using the ngspice control language
+\end_layout
+
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Example-1-1"
@@ -138660,7 +138880,7 @@ R2 0 OUT 141
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Example 2
 \end_layout
 
@@ -138800,7 +139020,7 @@ MC_ring.sp
 .
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Example 3
 \end_layout
 
