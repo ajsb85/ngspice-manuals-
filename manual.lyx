@@ -118781,13 +118781,43 @@ backgroundcolor "none"
 status open
 
 \begin_layout Plain Layout
-Example:
+Examples:
 \end_layout
 
 \begin_layout LyX-Code
 \begin_inset listings
 inline false
 status open
+
+\begin_layout Plain Layout
+
+* plain number
+\end_layout
+
+\begin_layout Plain Layout
+
+repeat 3
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo How many loops? Count yourself!
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+echo
+\end_layout
+
+\begin_layout Plain Layout
+
+* variable
+\end_layout
 
 \begin_layout Plain Layout
 
@@ -118802,6 +118832,36 @@ repeat $loops
 \begin_layout Plain Layout
 
   echo How many loops? $loops
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
+\begin_layout Plain Layout
+
+echo
+\end_layout
+
+\begin_layout Plain Layout
+
+* vector
+\end_layout
+
+\begin_layout Plain Layout
+
+let loopvec = 4
+\end_layout
+
+\begin_layout Plain Layout
+
+repeat $&loopvec
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo How many loops? $&loopvec
 \end_layout
 
 \begin_layout Plain Layout
