@@ -119124,6 +119124,31 @@ foreach var $myvariable
 end
 \end_layout
 
+\begin_layout Plain Layout
+
+echo
+\end_layout
+
+\begin_layout Plain Layout
+
+let myvec = vector(5)
+\end_layout
+
+\begin_layout Plain Layout
+
+foreach var $&myvec
+\end_layout
+
+\begin_layout Plain Layout
+
+  echo var is $var
+\end_layout
+
+\begin_layout Plain Layout
+
+end
+\end_layout
+
 \end_inset
 
 
@@ -119135,9 +119160,13 @@ end
 \end_layout
 
 \begin_layout Standard
-Comment: The values themselves may be set by a variable like
+The values themselves may be set by a variable like
 \family typewriter
  myvariable
+\family default
+ or a vector like
+\family typewriter
+ myvec
 \family default
 .
 \end_layout
