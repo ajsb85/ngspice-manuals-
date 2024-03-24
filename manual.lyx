@@ -81528,7 +81528,7 @@ noprefix "false"
 
 ).
  (Warning: using multiple d_cosim instances in a circuit requires careful
- planning.)
+ planning.) Verilog version 4.210 or later is required.
 \end_layout
 
 \begin_layout Standard
@@ -81626,8 +81626,26 @@ inout
 \end_layout
 
 \begin_layout Standard
-Additional arguments to vlnggen may be other HDL source files or any Verilator
- options: everything is passed to Verilator.
+Additional arguments to vlnggen may be other HDL source files or options:
+ everything is passed to Verilator.
+ To pass options to Verilator, insert 
+\begin_inset Quotes eld
+\end_inset
+
+--
+\begin_inset Quotes erd
+\end_inset
+
+ before them to mark the end of ngspice options.
+ (At present, Verilator's 
+\begin_inset Quotes eld
+\end_inset
+
+--timing
+\begin_inset Quotes erd
+\end_inset
+
+ option is not supported).
  The output file is named from the first Verilog source file (*.v) that is
  listed, or is 
 \begin_inset Quotes eld
@@ -81663,7 +81681,7 @@ Using independent processes (e.g.
 \end_layout
 
 \begin_layout Standard
-Independend processes, e.g.
+Independent processes, e.g.
  made of C-coded executables, may be integrated into ngspice by using the
  code model d_process.
  A template for using this interface, with C-coded executables and ngspice
@@ -103656,7 +103674,7 @@ status open
 
 \begin_layout Plain Layout
 
-compose name xspice event-node
+compose event-node-name xspice
 \end_layout
 
 \end_inset
@@ -104107,7 +104125,7 @@ Number of points, uniformly distributed
 \end_layout
 
 \begin_layout Standard
-Form 6 creates a vector fron the saved history of an XSPICE event node with
+Form 6 creates a vector from the saved history of an XSPICE event node with
  similar results to plotting or printing an event node.
 \end_layout
 
@@ -131075,7 +131093,7 @@ ngSpice_Circ(circarray);
 For the latter two options to load a netlist, there is some caveat though.
  When sending the netlist from caller to shared ngspice, ngspice will not
  get any automatic notion of a potential input directory, as is possible
- and useed with standard ngspice.
+ and used with standard ngspice.
  You will either have to set the environmental variable NGSPICE_INPUT_DIR
  to the input file path, especially when in the netlist other 
 \family typewriter
