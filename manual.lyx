@@ -62539,7 +62539,7 @@ Data_Type:          real                 real
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      0.0                  0.0
+Default_Value:      -                    -
 \end_layout
 
 \begin_layout LyX-Code
@@ -66970,7 +66970,7 @@ Data_Type:          real                    real
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      0.0                     1.0e3 
+Default_Value:      [0.0 1.0]               [1.0e3 2.0e3]
 \end_layout
 
 \begin_layout LyX-Code
@@ -66982,11 +66982,11 @@ Vector:             yes                     yes
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      [2 -]                   cntl_array 
+Vector_Bounds:      [2 -]                   [2 -]
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no                      no
+Null_Allowed:       yes                     yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -67156,7 +67156,7 @@ Data_Type:          real                    real
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      0.0                     1.0e3 
+Default_Value:      [0.0 1.0]               [1.0e3 2.0e3]
 \end_layout
 
 \begin_layout LyX-Code
@@ -67172,7 +67172,7 @@ Vector_Bounds:      [2 -]                   cntl_array
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no                      no
+Null_Allowed:       yes                     yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -67383,7 +67383,7 @@ Data_Type:          real                    real
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      0.0                     1.0e3 
+Default_Value:      [0.0 1.0]               [1.0e3 2.0e3]
 \end_layout
 
 \begin_layout LyX-Code
@@ -67395,11 +67395,11 @@ Vector:             yes                     yes
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:      [2 -]                   cntl_array 
+Vector_Bounds:      [2 -]                   [2 -]
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no                      no
+Null_Allowed:       yes                     yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -67471,7 +67471,7 @@ Limits:             [1e-6 0.999999]         -
 \end_layout
 
 \begin_layout LyX-Code
-Vector: no 
+Vector:             no                      no 
 \end_layout
 
 \begin_layout LyX-Code
@@ -67741,7 +67741,7 @@ Limits:             -
 \end_layout
 
 \begin_layout LyX-Code
-Vector:             no 
+Vector:             no q
 \end_layout
 
 \begin_layout LyX-Code
@@ -67773,7 +67773,7 @@ Data_Type:          real                    real
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      0.0                     1.0e-6 
+Default_Value:      [0.0 1.0]               [1.0e-6 0.9999999]
 \end_layout
 
 \begin_layout LyX-Code
@@ -68355,7 +68355,7 @@ Vector_Bounds:         -                         -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:          no                        no
+Null_Allowed:          yes                       yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -68395,7 +68395,7 @@ Vector_Bounds:         -                         -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:          no                        no
+Null_Allowed:          yes                       yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -68435,7 +68435,7 @@ Vector_Bounds:         -                         -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:          no                        no
+Null_Allowed:          yes                       yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -69371,7 +69371,7 @@ Vector_Bounds:       -                        -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no                       no
+Null_Allowed:       yes                      yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -69516,6 +69516,10 @@ Parameter_Name:     rrev
 
 \begin_layout LyX-Code
 Description:        "resistance in breakdown"
+\end_layout
+
+\begin_layout LyX-Code
++
 \end_layout
 
 \begin_layout LyX-Code
@@ -71748,7 +71752,7 @@ Data_Type:          real                    real
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      0.0                     1.0e6 
+Default_Value:      [0.0 1.0]               [1.0e6 2.0e6]
 \end_layout
 
 \begin_layout LyX-Code
@@ -71764,7 +71768,7 @@ Vector_Bounds:      [2 -]                   cntl_array
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no                      no
+Null_Allowed:       yes                     yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -72384,7 +72388,7 @@ Data_Type:          real                    real
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      0.0                     0.5                
+Default_Value:      [-1 1]                  [0 1]              
 \end_layout
 
 \begin_layout LyX-Code
@@ -72400,7 +72404,7 @@ Vector_Bounds:      [2 -]                   [2 -]
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no                      no       
+Null_Allowed:       yes                     yes       
 \end_layout
 
 \begin_layout LyX-Code
@@ -72428,11 +72432,11 @@ Limits:             [1e-6 -]                [-180.0 +360.0]
 \end_layout
 
 \begin_layout LyX-Code
-Vector:              no                      no
+Vector:             no                      no
 \end_layout
 
 \begin_layout LyX-Code
-Vector_Bounds:       -                       -
+Vector_Bounds:      -                       -
 \end_layout
 
 \begin_layout LyX-Code
@@ -72862,10 +72866,6 @@ Vector_Bounds:      -
 
 \begin_layout LyX-Code
 Null_Allowed:       yes
-\end_layout
-
-\begin_layout Standard
-
 \end_layout
 
 \begin_layout LyX-Code
@@ -76777,7 +76777,7 @@ Vector_Bounds:      -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no
+Null_Allowed:       yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -76817,7 +76817,7 @@ Vector_Bounds:      -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no
+Null_Allowed:       yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -77943,7 +77943,7 @@ Vector_Bounds:      -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no
+Null_Allowed:       yes
 \end_layout
 
 \begin_layout Standard
@@ -78205,7 +78205,7 @@ Data_Type:       string
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:   "0"
+Default_Value:   -
 \end_layout
 
 \begin_layout LyX-Code
@@ -78432,7 +78432,7 @@ Data_Type:          string
 \end_layout
 
 \begin_layout LyX-Code
-Default_Value:      "0"
+Default_Value:      -
 \end_layout
 
 \begin_layout LyX-Code
@@ -78759,7 +78759,7 @@ Vector_Bounds:      -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no
+Null_Allowed:       yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -78839,7 +78839,7 @@ Vector_Bounds:      -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no
+Null_Allowed:       yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -78879,7 +78879,7 @@ Vector_Bounds:      -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no
+Null_Allowed:       yes
 \end_layout
 
 \begin_layout LyX-Code
@@ -78919,7 +78919,7 @@ Vector_Bounds:      -
 \end_layout
 
 \begin_layout LyX-Code
-Null_Allowed:       no
+Null_Allowed:       yes
 \end_layout
 
 \begin_layout Description
@@ -121025,7 +121025,7 @@ reference "subsec:Transient-noise-source"
 
 \end_inset
 
-).
+).bg
 \end_layout
 
 \begin_layout Description
