@@ -61349,7 +61349,7 @@ Example SPICE Usage:
 \end_layout
 
 \begin_layout LyX-Code
-a7 2 4 xfer_cntl1 
+a7 in out xfer_cntl1
 \end_layout
 
 \begin_layout LyX-Code
@@ -61357,11 +61357,11 @@ a7 2 4 xfer_cntl1
 \end_layout
 
 \begin_layout LyX-Code
-.model xfer_cntl1 pwlts(x_array=[-2.0 -1.0 2.0 4.0 5.0] 
+.model xfer_cntl1 pwl(x_array=[-2.0 -1.0 2.0 4.0 5.0]
 \end_layout
 
 \begin_layout LyX-Code
-+                     y_array=[-0.2 -0.2 0.1 2.0 10.0] 
++                     y_array=[-0.2 -0.2 0.1 2.0 10.0]
 \end_layout
 
 \begin_layout LyX-Code
