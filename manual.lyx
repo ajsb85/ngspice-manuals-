@@ -21677,9 +21677,13 @@ TS
 \family typewriter
 TD
 \family default
- is a time delay with 0 V output before the random voltage values start
- up.
+ is a time delay with the output staying at the Offset or Mean value, before
+ the random voltage values start up.
  
+\end_layout
+
+\begin_layout Standard
+
 \family typewriter
 PARAM1
 \family default
@@ -21688,6 +21692,26 @@ PARAM1
 PARAM2
 \family default
  depend on the type selected.
+ The uniform distribution issues values in the range of ±
+\family typewriter
+PARAM1
+\family default
+ around the offset 
+\family typewriter
+PARAM2
+\family default
+.
+ The Gaussian distribution issues values with the standard deviation of
+ 
+\family typewriter
+PARAM1
+\family default
+ around the mean 
+\family typewriter
+PARAM2
+\family default
+.
+ 
 \end_layout
 
 \begin_layout Standard
