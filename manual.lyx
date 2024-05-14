@@ -10,7 +10,9 @@
 %  for proper underlining
 \PassOptionsToPackage{normalem}{ulem}
 \usepackage{ulem}
+% \usepackage{tocbibind}
 \let\cite@rig\cite
+\let\myIndex\theindex\renewcommand{\theindex}{\cleardoublepage\myIndex\phantomsection\addcontentsline{toc}{chapter}{\indexname}}
 \newcommand{\b@xcite}[2][\%]{\def\def@pt{\%}\def\pas@pt{#1}
   \mbox{\ifx\def@pt\pas@pt\cite@rig{#2}\else\cite@rig[#1]{#2}\fi}}
 \renewcommand{\underbar}[1]{{\let\cite\b@xcite\uline{#1}}}
@@ -317,15 +319,11 @@ reference "subsec:`Modified'-BSD-license"
 ).
 \end_layout
 
-\begin_layout Subsection*
+\begin_layout Standard
 \begin_inset Newpage newpage
 \end_inset
 
 
-\end_layout
-
-\begin_layout Part
-Ngspice User's Manual
 \end_layout
 
 \begin_layout Standard
@@ -335,6 +333,17 @@ LatexCommand tableofcontents
 \end_inset
 
 
+\end_layout
+
+\begin_layout Subsection*
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Part
+Ngspice User's Manual
 \end_layout
 
 \begin_layout Chapter*
@@ -4465,7 +4474,17 @@ Every node must have at least two connections except for transmission line
 \end_layout
 
 \begin_layout Section
+Dot
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
 Dot commands
+\end_layout
+
+\end_inset
+
+ commands
 \end_layout
 
 \begin_layout Standard
@@ -6953,6 +6972,16 @@ reference "sec:.INCLUDE"
 \end_layout
 
 \begin_layout Section
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Parsers for expressions ! parametric netlists
+\end_layout
+
+\end_inset
+
+ 
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:.PARAM-Parametric-netlists"
@@ -9637,6 +9666,15 @@ hertz
 \end_layout
 
 \begin_layout Subsection
+\begin_inset Index idx
+status collapsed
+
+\begin_layout Plain Layout
+Parsers for expressions
+\end_layout
+
+\end_inset
+
 A word of caution on the three ngspice expression parsers
 \end_layout
 
@@ -23244,6 +23282,16 @@ reference "sec:G-source-(non-linear"
 \end_layout
 
 \begin_layout Section
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Parsers for expressions ! B source parser
+\end_layout
+
+\end_inset
+
+ 
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:B-source-(ASRC)"
@@ -58193,6 +58241,16 @@ name "cha:Behavioral-Modeling"
 \end_inset
 
 Mixed-Mode and Behavioral Modeling with XSPICE
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+XSPICE, see Code models
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -58213,7 +58271,17 @@ Ngspice implements XSPICE extensions for behavioral and mixed-mode (analog
 \end_layout
 
 \begin_layout Standard
-This chapter describes the predefined models available in ngspice, stemming
+This
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Code models
+\end_layout
+
+\end_inset
+
+ chapter describes the predefined models available in ngspice, stemming
  from the original XSPICE simulator or being added to enhance the usability.
  The instructions for writing new code models are given in Chapt.
  
@@ -58255,6 +58323,16 @@ Code Model Element & .MODEL Cards
 
 \begin_layout Subsection
 Syntax
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Code models ! netlist syntax
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -59579,6 +59657,16 @@ name "sec:XSPICE-Analog-Models"
 \end_inset
 
 Analog Models 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Code models ! analog models
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -70276,7 +70364,17 @@ Hybrid Models
 \end_layout
 
 \begin_layout Standard
-The following hybrid models are supplied with XSPICE.
+The following hybrid
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Code models ! hybrid models
+\end_layout
+
+\end_inset
+
+ models are supplied with XSPICE.
  The descriptions included below consist of the model Interface Specification
  File and a description of the model's operation.
  This is followed by an example of a simulator-deck placement of the model,
@@ -72571,7 +72669,17 @@ Digital Models
 \end_layout
 
 \begin_layout Standard
-The following digital models are supplied with XSPICE.
+The
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Code models ! digital models
+\end_layout
+
+\end_inset
+
+ following digital models are supplied with XSPICE.
  The descriptions included below consist of a (sometimes abbreviated) model
  Interface Specification File and a description of the model's operation.
  This is followed by an example of a simulator-deck placement of the model,
@@ -80006,7 +80114,17 @@ name "chap:Verilog-A-Compact-Device"
 
 \end_inset
 
-Verilog-A Compact Device Models
+Verilog-A
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Verilog-A device models
+\end_layout
+
+\end_inset
+
+ Compact Device Models
 \end_layout
 
 \begin_layout Section
@@ -81516,7 +81634,17 @@ Digital devices defined by a Hardware Description Language
 \end_layout
 
 \begin_layout Subsection
-Using Verilator, Verilog, and code model d_cosim
+Using
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Verilog digital modules 
+\end_layout
+
+\end_inset
+
+ Verilator, Verilog, and code model d_cosim
 \end_layout
 
 \begin_layout Standard
@@ -98788,6 +98916,16 @@ $
 \end_layout
 
 \begin_layout Section
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Parsers for expressions ! control language parser
+\end_layout
+
+\end_inset
+
+
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Expressions,-Functions,-and"
@@ -143540,6 +143678,16 @@ ngspice/release/src/xspice/icm
 
 \begin_layout Chapter
 Example circuits
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Code models ! example circuits
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -145353,8 +145501,18 @@ Creating Code Models
 \end_layout
 
 \begin_layout Standard
-The following description deals with extending one of the five existing
- code model libraries.
+The
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Code models ! creating code models
+\end_layout
+
+\end_inset
+
+ following description deals with extending one of the five existing code
+ model libraries.
  Adding a new library is described in Chapt.
  
 \begin_inset CommandInset ref
@@ -167111,7 +167269,7 @@ keyword
 ce of a capacitor) obviously do not need the keyword specified.
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Accessing-internal-device"
@@ -167385,11 +167543,11 @@ Please note that the parameter tables presented below do not provide the
  on each device and model, but are provided as a quick reference guide.
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Elementary Devices
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Resistor
 \end_layout
 
@@ -167407,7 +167565,7 @@ filename "Tables/Resistor.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Capacitor - Fixed capacitor
 \end_layout
 
@@ -167425,7 +167583,7 @@ filename "Tables/Capacitor.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Inductor - Fixed inductor
 \end_layout
 
@@ -167443,7 +167601,7 @@ filename "Tables/Inductor.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Mutual - Mutual Inductor
 \end_layout
 
@@ -167461,11 +167619,11 @@ filename "Tables/Mutual.lyx"
 
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Voltage and current sources
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Bxxx---Arbitrary"
@@ -167489,7 +167647,7 @@ filename "Tables/ASRC.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Isource - Independent current source
 \end_layout
 
@@ -167507,7 +167665,7 @@ filename "Tables/Isource.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Vsource - Independent voltage source
 \end_layout
 
@@ -167525,7 +167683,7 @@ filename "Tables/Vsource.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Fxxxx:-Current-Controlled-Curren"
@@ -167545,7 +167703,7 @@ filename "Tables/CCCS.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Hxxxx:-Current-Controlled-Voltag"
@@ -167569,7 +167727,7 @@ filename "Tables/CCVS.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Gxxxx:-Voltage-Controlled-Curren"
@@ -167589,7 +167747,7 @@ filename "Tables/VCCS.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Exxxx:-Voltage-Controlled-Voltag"
@@ -167613,11 +167771,11 @@ filename "Tables/VCVS.lyx"
 
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Transmission Lines
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 CplLines - Simple Coupled Multiconductor Lines
 \end_layout
 
@@ -167635,7 +167793,7 @@ filename "Tables/CplLines.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 LTRA - Lossy transmission line
 \end_layout
 
@@ -167653,7 +167811,7 @@ filename "Tables/LTRA.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Tranline - Lossless transmission line
 \end_layout
 
@@ -167671,7 +167829,7 @@ filename "Tables/Tranline.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 TransLine - Simple Lossy Transmission Line
 \end_layout
 
@@ -167689,7 +167847,7 @@ filename "Tables/TransLine.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 URC - Uniform R.
  C.
  line
@@ -167709,11 +167867,11 @@ filename "Tables/URC.lyx"
 
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 BJTs
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 BJT - Bipolar Junction Transistor
 \end_layout
 
@@ -167731,7 +167889,7 @@ filename "Tables/BJT.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 VBIC - Vertical Bipolar Inter-Company Model
 \end_layout
 
@@ -167749,11 +167907,11 @@ filename "Tables/VBIC.lyx"
 
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 MOSFETs
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 MOS1 - Level 1 MOSFET model with Meyer capacitance model
 \end_layout
 
@@ -167771,7 +167929,7 @@ filename "Tables/MOS1.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 MOS2 - Level 2 MOSFET model with Meyer capacitance model
 \end_layout
 
@@ -167789,7 +167947,7 @@ filename "Tables/MOS2.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 MOS3 - Level 3 MOSFET model with Meyer capacitance model
 \end_layout
 
@@ -167807,7 +167965,7 @@ filename "Tables/MOS3.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 MOS6 - Level 6 MOSFET model with Meyer capacitance model
 \end_layout
 
@@ -167825,7 +167983,7 @@ filename "Tables/MOS6.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 MOS9 - Modified Level 3 MOSFET model
 \end_layout
 
@@ -167843,7 +168001,7 @@ filename "Tables/MOS9.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 BSIM1 - Berkeley Short Channel IGFET Model
 \end_layout
 
@@ -167861,7 +168019,7 @@ filename "Tables/BSIM1.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 BSIM2 - Berkeley Short Channel IGFET Model
 \end_layout
 
@@ -167879,7 +168037,7 @@ filename "Tables/BSIM2.lyx"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 BSIM3
 \end_layout
 
@@ -167895,7 +168053,7 @@ reference "sec:Accessing-internal-device"
  for the syntax) are listed here.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Paragraph
 BSIM3 accessible instance parameters
 \end_layout
 
@@ -170395,7 +170553,7 @@ reference "subsec:BSIM4-accessible-instance"
 .
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Paragraph
 BSIM3 manual
 \end_layout
 
@@ -170414,7 +170572,7 @@ literal "false"
  issued by University of California at Berkeley.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 BSIM4
 \end_layout
 
@@ -170430,7 +170588,7 @@ reference "sec:Accessing-internal-device"
  for the syntax) are listed here.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Paragraph
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:BSIM4-accessible-instance"
@@ -173598,7 +173756,7 @@ literal "false"
  5.2.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Paragraph
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:BSIM4-manual"
@@ -173649,7 +173807,7 @@ reference "sec:OSDI/OpenVAF"
 ).
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Ngspice-Installation-under"
@@ -173659,7 +173817,7 @@ name "sec:Ngspice-Installation-under"
 Ngspice Installation under Linux (and other 'UNIXes')
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Prerequisites
 \end_layout
 
@@ -173765,7 +173923,7 @@ fftw-3
  build process to link against it.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Install-from-Git"
@@ -174178,7 +174336,7 @@ literal "false"
 , which has links to documentation and tutorials.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Install-from-a"
@@ -174260,7 +174418,7 @@ reference "subsec:Advanced-Install"
  to customize the build and installation.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Compilation-using-an"
@@ -174339,7 +174497,7 @@ This will create an object file directory tree, similar to the source file
  is made according to the procedure described above.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 ngspice as a shared library
 \end_layout
 
@@ -174438,7 +174596,7 @@ $ make
 $ sudo make install
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Relative paths for spinit and code models
 \end_layout
 
@@ -174524,7 +174682,7 @@ The current directory for the ngspice shared library is determined by the
  calling program.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Installation on Red Hat or Oracle Linux (and similar, e.g.
  Centos)
 \end_layout
@@ -174539,7 +174697,7 @@ NGSPICE on Red Hat Like Distributions.pdf
 , provided by Justin Fisher, available with the ngspice distribution.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Advanced-Install"
@@ -174574,7 +174732,7 @@ The following sections provide some guidance and descriptions for many,
  but not all, of these options.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Paragraph
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Options-Specific-to"
@@ -174908,7 +175066,7 @@ reference "subsec:.SP-S-Parameter"
  Besides some regression tests only BSIM3 and BSM4 devices are checked.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Paragraph
 Options for experimental usage only
 \end_layout
 
@@ -175057,7 +175215,7 @@ Enable the NEWPRED symbol in the code.
  Use spice2 sensitivity analysis
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Paragraph
 Options useful only for debugging specific issues in ngspice
 \end_layout
 
@@ -175192,7 +175350,7 @@ The following options are seldom used today, not tested, some may even no
  Turns on debugging of convergence steps in transient analysis
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Compilers and Options
 \end_layout
 
@@ -175262,7 +175420,7 @@ LDFLAGS=-s
 ./configure
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Compiling For Multiple Architectures
 \end_layout
 
@@ -175325,7 +175483,7 @@ VPATH
  before reconfiguring for another architecture.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Installation Names
 \end_layout
 
@@ -175421,7 +175579,7 @@ reference "subsec:How-to-make"
 ) for details.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Optional Features
 \end_layout
 
@@ -175484,7 +175642,7 @@ configure
  to specify their locations.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Specifying the System Type
 \end_layout
 
@@ -175539,7 +175697,7 @@ If you are building compiler tools for cross-compiling, you can also use
  option to select the type of system on which you are compiling the package.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Sharing Defaults
 \end_layout
 
@@ -175590,7 +175748,7 @@ configure
  scripts look for a site script.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Operation Controls
 \end_layout
 
@@ -175691,7 +175849,7 @@ configure
  also accepts some other, not widely useful, options.
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Ngspice-Compilation-under"
@@ -175701,7 +175859,7 @@ name "sec:Ngspice-Compilation-under"
 Ngspice Compilation under Windows OS 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:make-ngspice-with-1"
@@ -176877,7 +177035,7 @@ sharedspice.vcxproj
 .
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:How-to-make"
@@ -177991,7 +178149,7 @@ compile_min.sh
  
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 make ngspice with pure CYGWIN
 \end_layout
 
@@ -178105,7 +178263,7 @@ libdl.a
 $ cd /lib $ ln -s libcygwin.a libdl.a.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:ngspice-mingw-or"
@@ -178149,7 +178307,7 @@ reference "subsec:Gnuplot:-Graphics-output"
 ).
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 ngspice for MS Windows, cross compiled from Linux
 \end_layout
 
@@ -178167,7 +178325,7 @@ cross-compile-shared.sh
 .
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Ngspice-Compilation-macOS"
@@ -178190,7 +178348,7 @@ Basically compiling for macOS is similar to compiling for Linux.
  compile, please let me know.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Prerequisites
 \end_layout
 
@@ -178395,7 +178553,7 @@ status open
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Compiling ngspice
 \end_layout
 
@@ -178425,7 +178583,7 @@ ngspice is also available from MacPorts, Homebrew or Fink, partially as
  and X11 runtime libraries).
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Compiling ngspice shared library
 \end_layout
 
@@ -178517,7 +178675,7 @@ Currently no work has been done to create a package and have the package
  certified by Apple.
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Reporting errors
 \end_layout
 
@@ -178558,7 +178716,7 @@ literal "false"
 Copyrights and licenses
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Documentation license
 \end_layout
 
@@ -178596,7 +178754,7 @@ Parts of chapters 12 and 25-27 are in the public domain.
 Chapter 30 is covered by the 3-clause BSD (modified BSD).
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 ngspice license
 \end_layout
 
@@ -178636,11 +178794,11 @@ ngspice adopts this `Modified' BSD license for all of its source code except
  
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Some license details
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 CC-BY-SA
 \end_layout
 
@@ -178750,7 +178908,7 @@ literal "false"
  before using the licensed material.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 
 \series bold
 \begin_inset CommandInset label
@@ -178818,7 +178976,7 @@ literal "false"
 )
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 On the historical evolvement of the ngspice licenses
 \end_layout
 
@@ -178854,7 +179012,7 @@ reference "subsec:XSPICE"
 .
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 XSPICE SOFTWARE (documentation) copyright
 \end_layout
 
@@ -178893,7 +179051,7 @@ reference "subsec:XSPICE"
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 CIDER RESEARCH SOFTWARE AGREEMENT (superseded by 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -178981,7 +179139,7 @@ reference "subsec:New,-modified-BSD"
 ).
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:New,-modified-BSD"
@@ -179054,7 +179212,7 @@ Director, Office of Technology Licensing
 University of California, Berkeley
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:XSPICE"
@@ -179078,7 +179236,7 @@ literal "false"
  domain by the Georgia Institute of Technology.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 OSDI 
 \end_layout
 
@@ -179097,7 +179255,7 @@ literal "false"
 ).
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 tclspice, numparam
 \end_layout
 
@@ -179117,7 +179275,7 @@ literal "false"
 ).
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Linking to GPLd libraries (e.g.
  readline, fftw, table.cm):
 \end_layout
@@ -179160,6 +179318,17 @@ GPL-Compatible Free Software Licenses
  Therefore the linking restrictions to readline, which have existed with
  the old BSD license, are no longer in effect.
  
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset index_print
+LatexCommand printindex
+type "idx"
+name "Index"
+
+\end_inset
+
+
 \end_layout
 
 \end_body
