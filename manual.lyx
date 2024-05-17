@@ -41461,7 +41461,17 @@ name "subsec:VBIC-Model"
 
 \end_inset
 
-VBIC Model
+VBIC
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Device models ! VBIC
+\end_layout
+
+\end_inset
+
+ Model
 \end_layout
 
 \begin_layout Standard
@@ -41758,7 +41768,17 @@ name "subsec:HICUML2-Model"
 
 \end_inset
 
-HICUM level 2 Model
+HICUM
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Device models ! HICUM
+\end_layout
+
+\end_inset
+
+ level 2 Model
 \end_layout
 
 \begin_layout Standard
@@ -42151,16 +42171,44 @@ JFET level 1 model with Parker Skellern modification
 \end_layout
 
 \begin_layout Standard
-The 
+The JFET 
 \series bold
 level 1
 \series default
- JFET model is derived from the FET model of Shichman and Hodges.
- The dc characteristics are defined by the parameters VTO and BETA, which
- determine the variation of drain current with gate voltage, LAMBDA, which
- determines the output conductance, and IS, the saturation current of the
- two gate junctions.
- Two ohmic resistances, RD and RS, are included.
+ model is derived from the FET model of Shichman and Hodges.
+ The dc characteristics are defined by the parameters 
+\family typewriter
+\series bold
+VTO
+\family default
+\series default
+ and 
+\family typewriter
+\series bold
+BETA
+\family default
+\series default
+, which determine the variation of drain current with gate voltage, 
+\family typewriter
+\series bold
+LAMBDA
+\family default
+\series default
+, which determines the output conductance, and IS, the saturation current
+ of the two gate junctions.
+ Two ohmic resistances, 
+\family typewriter
+\series bold
+RD
+\family default
+\series default
+ and 
+\family typewriter
+\series bold
+RS
+\family default
+\series default
+, are included.
  
 \end_layout
 
@@ -42213,8 +42261,13 @@ vds\cdot GMIN, & \mathrm{if}\;vgst\leq0\\
 \end_layout
 
 \begin_layout Standard
-Note that in Spice3f and later, the fitting parameter B has been added by
- Parker and Skellern.
+Note that in Spice3f and later, the fitting parameter 
+\family typewriter
+\series bold
+B
+\family default
+\series default
+ has been added by Parker and Skellern.
  For details, see 
 \begin_inset CommandInset citation
 LatexCommand cite
@@ -42224,7 +42277,13 @@ literal "true"
 \end_inset
 
 .
- If parameter B is set to 1 equation above simplifies to
+ If parameter 
+\family typewriter
+\series bold
+B
+\family default
+\series default
+ is set to 1 equation above simplifies to
 \end_layout
 
 \begin_layout Standard
@@ -42248,8 +42307,25 @@ Charge storage is modeled by nonlinear depletion layer capacitances for
 \begin_inset Formula $-\nicefrac{1}{2}$
 \end_inset
 
- power of junction voltage and are defined by the parameters CGS, CGD, and
- PB.
+ power of junction voltage and are defined by the parameters 
+\family typewriter
+\series bold
+CGS
+\family default
+\series default
+, 
+\family typewriter
+\series bold
+CGD
+\family default
+\series default
+, and 
+\family typewriter
+\series bold
+PB
+\family default
+\series default
+.
 \end_layout
 
 \begin_layout Standard
@@ -43623,7 +43699,13 @@ Bandgap voltage
 \begin_layout Standard
 Additional to the standard thermal and flicker noise model an alternative
  thermal channel noise model is implemented and is selectable by setting
- NLEV parameter to 3.
+ 
+\family typewriter
+\series bold
+NLEV
+\family default
+\series default
+ parameter to 3.
  This leads to a correct channel thermal noise description in the linear
  region.
 \end_layout
@@ -43659,11 +43741,29 @@ with
 
 \begin_layout Standard
 JFET level 1 model has an alternative temperature model for main parameter
- VTO and BETA:
+ 
+\family typewriter
+\series bold
+VTO
+\family default
+\series default
+ and 
+\family typewriter
+\series bold
+BETA
+\family default
+\series default
+:
 \end_layout
 
 \begin_layout Itemize
-VTOTC is given: 
+
+\family typewriter
+\series bold
+VTOTC
+\family default
+\series default
+ is given: 
 \begin_inset Formula 
 \begin{equation}
 VTO(Temp)=VTO+VTOTC*(Temp-TNOM)
@@ -43675,7 +43775,13 @@ VTO(Temp)=VTO+VTOTC*(Temp-TNOM)
 \end_layout
 
 \begin_layout Itemize
-VTOTC not given:
+
+\family typewriter
+\series bold
+VTOTC
+\family default
+\series default
+ not given:
 \begin_inset Formula 
 \begin{equation}
 VTO(Temp)=VTO-TCV*(Temp-TNOM)
@@ -43687,7 +43793,13 @@ VTO(Temp)=VTO-TCV*(Temp-TNOM)
 \end_layout
 
 \begin_layout Itemize
-BETATCE is given:
+
+\family typewriter
+\series bold
+BETATCE
+\family default
+\series default
+ is given:
 \begin_inset Formula 
 \begin{equation}
 BETA(Temp)=BETA*1.01^{BETATCE*(Temp-TNOM)}
@@ -43699,7 +43811,13 @@ BETA(Temp)=BETA*1.01^{BETATCE*(Temp-TNOM)}
 \end_layout
 
 \begin_layout Itemize
-BETATCE not given:
+
+\family typewriter
+\series bold
+BETATCE
+\family default
+\series default
+ not given:
 \begin_inset Formula 
 \begin{equation}
 BETA(Temp)=BETA*\left(\frac{Temp}{TNOM}\right)^{BEX}
@@ -45634,8 +45752,7 @@ Basic model statements
 \end_layout
 
 \begin_layout Standard
-These model statements will use the default parameters ( level 1 listed
- below).
+These model statements will use the default parameters (level 1 listed below).
 \end_layout
 
 \begin_layout Subsection
@@ -45657,10 +45774,37 @@ literal "true"
 \end_inset
 
 .
- The dc characteristics are defined by the parameters VTO, B, and BETA,
- which determine the variation of drain current with gate voltage, ALPHA,
- which determines saturation voltage, and LAMBDA, which determines the output
- conductance.
+ The dc characteristics are defined by the parameters 
+\family typewriter
+\series bold
+VTO
+\family default
+\series default
+, 
+\family typewriter
+\series bold
+B
+\family default
+\series default
+, and 
+\family typewriter
+\series bold
+BETA
+\family default
+\series default
+, which determine the variation of drain current with gate voltage, 
+\family typewriter
+\series bold
+ALPHA
+\family default
+\series default
+, which determines saturation voltage, and 
+\family typewriter
+\series bold
+LAMBDA
+\family default
+\series default
+, which determines the output conductance.
  The formula are given by:
 \end_layout
 
@@ -45682,13 +45826,13 @@ I_{d}=\begin{cases}
 Two ohmic resistances, 
 \family typewriter
 \series bold
-rd
+RD
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-rs
+RS
 \family default
 \series default
 , are included.
@@ -45696,19 +45840,19 @@ rs
  and gate-source voltages and is defined by the parameters 
 \family typewriter
 \series bold
-cgs
+CGS
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-cgd
+CGD
 \family default
 \series default
 , and 
 \family typewriter
 \series bold
-pb
+PB
 \family default
 \series default
 .
