@@ -80930,6 +80930,13 @@ libs/ngspice
 *.cm
 \family default
 ).
+ An easy way that ngspice can find the compiled and linked shared library
+ files (
+\family typewriter
+*.osdi
+\family default
+) is to use the environment variable NGSPICE_OSDI_DIR, e.g.
+ in Linux export NGSPICE_OSDI_DIR="$HOME/Verilog-A/VA-Models/osdilibs".
 \end_layout
 
 \begin_layout Standard
@@ -95253,6 +95260,23 @@ If defined, using a valid directory name, will add the given directory to
 *.lib
 \family default
 ).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+NGSPICE_OSDI_DIR
+\family default
+ default: undefined 
+\begin_inset Newline newline
+\end_inset
+
+If defined, using a valid directory name, will add the given directory to
+ the search path when looking for VA-Models shared library files (
+\family sans
+*.
+\family default
+osdi).
 \end_layout
 
 \begin_layout Description
