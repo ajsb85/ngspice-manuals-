@@ -2953,7 +2953,7 @@ Diode
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:DIODEs"
+reference "cha:Device Models"
 
 \end_inset
 
@@ -3189,7 +3189,7 @@ Junction field effect transistor (JFET)
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:JFETs"
+reference "sec:JFETs"
 
 \end_inset
 
@@ -3294,7 +3294,7 @@ Metal oxide field effect transistor (MOSFET)
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:MOSFETs"
+reference "sec:MOSFETs"
 
 \end_inset
 
@@ -3305,7 +3305,7 @@ reference "cha:MOSFETs"
 BSIM3 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM3-model"
+reference "subsubsec:BSIM3-model"
 
 \end_inset
 
@@ -3316,7 +3316,7 @@ reference "subsec:BSIM3-model"
 BSIM4 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM4-model"
+reference "subsubsec:BSIM4-model"
 
 \end_inset
 
@@ -3806,7 +3806,7 @@ Metal semiconductor field effect transistor (MESFET)
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:MESFETs"
+reference "sec:MESFETs"
 
 \end_inset
 
@@ -5797,14 +5797,14 @@ reference "cha:BJTs"
  to 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:MOSFETs"
+reference "sec:MOSFETs"
 
 \end_inset
 
 ) and Diodes (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:DIODEs"
+reference "cha:Device Models"
 
 \end_inset
 
@@ -12002,14 +12002,14 @@ Binning is a kind of range partitioning for geometry dependent models like
 This is implemented for BSIM3 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM3-model"
+reference "subsubsec:BSIM3-model"
 
 \end_inset
 
 ) and BSIM4 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM4-model"
+reference "subsubsec:BSIM4-model"
 
 \end_inset
 
@@ -30051,11 +30051,11 @@ All RLGC parameters are given in Maxwell matrix form.
 \begin_layout Chapter
 \begin_inset CommandInset label
 LatexCommand label
-name "cha:DIODEs"
+name "cha:Device Models"
 
 \end_inset
 
-Diodes
+Device Models
 \begin_inset Index idx
 status open
 
@@ -30314,7 +30314,7 @@ reference "chap:Verilog-A-Compact-Device"
  JUNCAP etc..
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Diode Model (D)
 \end_layout
 
@@ -33887,7 +33887,7 @@ Flicker noise exponent
 
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 Diode Equations
 \end_layout
 
@@ -34670,7 +34670,7 @@ status open
 
 \end_layout
 
-\begin_layout Chapter
+\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
 name "cha:BJTs"
@@ -34680,7 +34680,7 @@ name "cha:BJTs"
 BJT
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 \begin_inset Index idx
 status open
 
@@ -34894,7 +34894,7 @@ dtemp
  temperature.
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 BJT Models (NPN/PNP)
 \end_layout
 
@@ -41986,17 +41986,17 @@ FLSH
  = 2 include all power dissipations of the transistor.
 \end_layout
 
-\begin_layout Chapter
+\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
-name "cha:JFETs"
+name "sec:JFETs"
 
 \end_inset
 
 JFETs
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 \begin_inset Index idx
 status open
 
@@ -42146,7 +42146,7 @@ temp
  control line.
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 JFET Models (NJF/PJF)
 \end_layout
 
@@ -45646,17 +45646,17 @@ Temperature
 
 \end_layout
 
-\begin_layout Chapter
+\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
-name "cha:MESFETs"
+name "sec:MESFETs"
 
 \end_inset
 
 MESFETs
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 \begin_inset Index idx
 status open
 
@@ -45666,7 +45666,7 @@ Device models ! MESFET
 
 \end_inset
 
-MESFETs
+MESFET devices
 \end_layout
 
 \begin_layout Standard
@@ -45731,12 +45731,8 @@ Z1 7 2 3 ZM1 OFF
 
 \end_layout
 
-\begin_layout Section
-MESFET Models (NMF/PMF)
-\end_layout
-
 \begin_layout Subsection
-Basic model statements
+MESFET Models (NMF/PMF)
 \end_layout
 
 \begin_layout Standard
@@ -46790,13 +46786,13 @@ M.
 \end_layout
 
 \begin_layout Subsection
-hfet1
+hfet1 and hfet2
 \end_layout
 
 \begin_layout Standard
 
 \series bold
-level 5
+hfet1 level 5
 \end_layout
 
 \begin_layout Standard
@@ -46828,14 +46824,10 @@ literal "false"
 , section Device Models A.
 \end_layout
 
-\begin_layout Subsection
-hfet2
-\end_layout
-
 \begin_layout Standard
 
 \series bold
-level6
+hfet2 level6
 \end_layout
 
 \begin_layout Standard
@@ -46846,10 +46838,10 @@ The HFET level 2 model is a simplified version of the level 1 model.
  is not implemented for the level 2 model.
 \end_layout
 
-\begin_layout Chapter
+\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
-name "cha:MOSFETs"
+name "sec:MOSFETs"
 
 \end_inset
 
@@ -46866,10 +46858,10 @@ Ngspice supports all the original MOSFET models present in SPICE3f5 and
  
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "sec:MOSFET-devices"
+name "subsec:MOSFET-devices"
 
 \end_inset
 
@@ -47381,7 +47373,7 @@ Low-field mobility multiplier (U0)
 
 \end_layout
 
-\begin_layout Section
+\begin_layout Subsection
 MOSFET models (NMOS/PMOS)
 \end_layout
 
@@ -47422,7 +47414,7 @@ The model name MOSN corresponds to the model name in the instance card (see
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:MOSFET-devices"
+reference "subsec:MOSFET-devices"
 
 \end_inset
 
@@ -47483,14 +47475,14 @@ reference "tab:MOSFET-model-summary"
  Current models for IC design are BSIM3 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM3-model"
+reference "subsubsec:BSIM3-model"
 
 \end_inset
 
 , down to channel length of 0.25 µm), BSIM4 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM4-model"
+reference "subsubsec:BSIM4-model"
 
 \end_inset
 
@@ -49377,7 +49369,7 @@ reference "chap:Verilog-A-Compact-Device"
  BSIM-CMG and BSIM-IMG, PSP, HiSim etc..
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 MOS Level 1
 \end_layout
 
@@ -49389,7 +49381,7 @@ This model is also known as the `Shichman-Hodges' model.
  The use of Meyer's model for the C-V part makes it non charge conserving.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 MOS Level 2
 \end_layout
 
@@ -49402,7 +49394,7 @@ This model tries to overcome the limitations of the Level 1 model addressing
  conserving).
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 MOS Level 3
 \end_layout
 
@@ -49447,7 +49439,7 @@ WD
 ).
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 MOS Level 6
 \end_layout
 
@@ -49474,7 +49466,7 @@ literal "true"
  characteristics and circuit behaviors in the deep submicron region.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 Notes on Level 1-6 models
 \end_layout
 
@@ -51908,7 +51900,7 @@ Parameter measurement temperature
 
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 MOS Level 9
 \end_layout
 
@@ -51936,14 +51928,14 @@ literal "false"
  BSIM3 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM3-model"
+reference "subsubsec:BSIM3-model"
 
 \end_inset
 
 ) and BSIM4 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM4-model"
+reference "subsubsec:BSIM4-model"
 
 \end_inset
 
@@ -52055,21 +52047,21 @@ Note that unlike the other models in ngspice, the BSIM models are designed
  BSIM3 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM3-model"
+reference "subsubsec:BSIM3-model"
 
 \end_inset
 
 ) and BSIM4 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM4-model"
+reference "subsubsec:BSIM4-model"
 
 \end_inset
 
 ) represent state of the art for submicron and deep submicron IC design.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 BSIM1 model (level 4)
 \end_layout
 
@@ -53829,7 +53821,7 @@ uic
  control line for a better way to set initial conditions.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 BSIM2 model (level 5)
 \end_layout
 
@@ -53842,10 +53834,10 @@ This model contains many improvements over BSIM1 and is suitable for analog
  
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "subsec:BSIM3-model"
+name "subsubsec:BSIM3-model"
 
 \end_inset
 
@@ -54192,10 +54184,10 @@ The older BSIM3 models will not be supported, they are made available for
  reference only.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "subsec:BSIM4-model"
+name "subsubsec:BSIM4-model"
 
 \end_inset
 
@@ -96099,7 +96091,7 @@ If you simulate a circuit, please keep in mind to select BSIM3 (levels 8,
  49) version 3.2.4 or 3.3.0 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM3-model"
+reference "subsubsec:BSIM3-model"
 
 \end_inset
 
@@ -96107,7 +96099,7 @@ reference "subsec:BSIM3-model"
  14, 54) version 4.5, 4.6.5, 4.7 or 4.8 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM4-model"
+reference "subsubsec:BSIM4-model"
 
 \end_inset
 
@@ -98827,14 +98819,14 @@ ngspice/tests
 Today's very complex device models (BSIM3 (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM3-model"
+reference "subsubsec:BSIM3-model"
 
 \end_inset
 
 ), BSIM4 (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:BSIM4-model"
+reference "subsubsec:BSIM4-model"
 
 \end_inset
 
