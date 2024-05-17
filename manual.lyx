@@ -2466,7 +2466,17 @@ General Structure and Conventions
 \end_layout
 
 \begin_layout Subsection
-Input file structure
+Input file structure 
+\begin_inset Index idx
+status collapsed
+
+\begin_layout Plain Layout
+Netlists
+\end_layout
+
+\end_inset
+
+ 
 \end_layout
 
 \begin_layout Standard
@@ -2480,6 +2490,16 @@ The circuit to be analyzed is described to ngspice by a set of element instance
 \begin_layout Itemize
 The first line in the input file must be the title, which is the only comment
  line that does not need any special character in the first place.
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Netlists ! title line
+\end_layout
+
+\end_inset
+
+ 
 \end_layout
 
 \begin_layout Itemize
@@ -2624,7 +2644,17 @@ name "subsec:Circuit-elements-(device"
 
 \end_inset
 
-Circuit elements (device instances)
+Circuit elements 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Netlists ! devices instances
+\end_layout
+
+\end_inset
+
+ (device instances)
 \end_layout
 
 \begin_layout Standard
@@ -3828,7 +3858,17 @@ reference "subsec:URC-transmission-line"
 \end_layout
 
 \begin_layout Subsection
-Some naming conventions
+Some naming conventions 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Netlists ! syntax conventions
+\end_layout
+
+\end_inset
+
+ 
 \end_layout
 
 \begin_layout Subsubsection
@@ -4480,6 +4520,16 @@ status open
 
 \begin_layout Plain Layout
 Dot commands
+\end_layout
+
+\end_inset
+
+ 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Netlists ! dot commands
 \end_layout
 
 \end_inset
@@ -5396,6 +5446,16 @@ The
 
 \begin_layout Subsection
 Comments
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Netlists ! comments
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -5631,6 +5691,16 @@ name "sec:Device-Models"
 \end_inset
 
 .MODEL Device Models
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Parameters ! model parameters
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -6973,10 +7043,20 @@ reference "sec:.INCLUDE"
 
 \begin_layout Section
 \begin_inset Index idx
+status collapsed
+
+\begin_layout Plain Layout
+Parameters ! numparam parameters
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
 status open
 
 \begin_layout Plain Layout
-Parsers for expressions ! parametric netlists
+Parsers for expressions ! parametric netlists, numparam parser
 \end_layout
 
 \end_inset
@@ -10496,6 +10576,16 @@ name "subsec:Parameters"
 \end_inset
 
 Parameters
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Parameters ! numparam parameters
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -10592,6 +10682,16 @@ reference "subsec:.param-line"
 
 \begin_layout Subsection
 Control commands, Command scripts
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Netlists ! .control sections
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -10769,6 +10869,26 @@ Data fields that are enclosed in less-than and greater-than signs (`
 
 \begin_layout Section
 About netlists, device instances, models and model parameters
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Parameters ! model parameters
+\end_layout
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Netlists
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -11767,6 +11887,16 @@ name "subsec:Instance-and-model"
 \end_inset
 
 Instance and model parameters
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Parameters ! instance parameters
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -26932,6 +27062,16 @@ reference "subsec:E-voltage-source"
 
 \begin_layout Chapter
 Transmission Lines
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Device models ! transmission lines
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -34533,7 +34673,7 @@ BJT
 status open
 
 \begin_layout Plain Layout
-Device models ! bipolar
+Device models ! BJT
 \end_layout
 
 \end_inset
@@ -47149,7 +47289,7 @@ reference "subsec:HiSIM-models-of"
 status open
 
 \begin_layout Plain Layout
-Device models ! MOS
+Device models ! MOSFET
 \end_layout
 
 \end_inset
@@ -98840,7 +98980,16 @@ reference "sec:SCRIPTS"
 \end_layout
 
 \begin_layout Standard
-Finally, and most useful, is to add a script to the input file, in addition
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Netlists ! .control sections
+\end_layout
+
+\end_inset
+
+ Finally, and most useful, is to add a script to the input file, in addition
  the the netlist and dot commands.
  This is achieved by enclosing the script into 
 \family typewriter
@@ -125462,6 +125611,16 @@ name "sec:MS-Windows"
 \end_inset
 
 MS Windows Graphical User Interface
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output: graphical ! plotting internally
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -126168,6 +126327,16 @@ Graphics files
 
 \begin_layout Subsubsection
 SVG
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output to file ! SVG
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Paragraph*
@@ -126581,6 +126750,16 @@ end
 
 \begin_layout Subsubsection
 PostScript
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output to file ! postscript
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Paragraph
@@ -126930,7 +127109,17 @@ name "subsec:PNG"
 
 \end_inset
 
-PNG
+PNG 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output to file ! PNG
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -127144,6 +127333,16 @@ name "subsec:VCD"
 \end_inset
 
 VCD
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output to file ! VCD
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -127442,6 +127641,16 @@ Tabulated files
 
 \begin_layout Subsubsection
 Rawfile
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output to file ! spice rawfile
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -127562,7 +127771,17 @@ appendwrite
 \end_layout
 
 \begin_layout Subsubsection
-Command wrdata
+Command wrdata 
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output to file ! tabulated
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -127626,6 +127845,16 @@ wr_vecnames
 
 \begin_layout Subsubsection
 Command wrs2p, Touchstone File Format Version 1
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output to file ! touchstone
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -127654,6 +127883,16 @@ reference "sec:Scattering-parameters"
 
 \begin_layout Subsubsection
 Output redirection
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output to file ! redirection of command output
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -127856,6 +128095,16 @@ echo with $&lineno line(s).
 
 \begin_layout Subsubsection
 Command print
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output to file ! print
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -128074,6 +128323,16 @@ name "sec:Gnuplot"
 \end_inset
 
 Gnuplot
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Output: graphical ! gnuplot
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
