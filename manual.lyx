@@ -47432,13 +47432,13 @@ reference "sec:MOSFET-devices"
  The 
 \family typewriter
 \series bold
-level
+LEVEL
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-version
+VERSION
 \family default
 \series default
  parameters select the specific model.
@@ -49429,19 +49429,19 @@ badmos3
  adjustments (
 \family typewriter
 \series bold
-xl
+XL
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-xw
+XW
 \family default
 \series default
 ) and device width narrowing due to diffusion (
 \family typewriter
 \series bold
-wd
+WD
 \family default
 \series default
 ).
@@ -49480,54 +49480,54 @@ Notes on Level 1-6 models
 
 \begin_layout Standard
 The dc characteristics of the level 1 through level 3 MOSFETs are defined
- by the device parameters 
+ by the model parameters 
 \family typewriter
 \series bold
-vto
+VTO
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-kp
+KP
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-lambda
+LAMBDA
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-phi
+PHI
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-gamma
+GAMMA
 \family default
 \series default
 .
  These parameters are computed by ngspice if process parameters (
 \family typewriter
 \series bold
-nsub
+NSUB
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-tox
+TOX
 \family default
 \series default
 , ...) are given, but users specified values always override.
  
 \family typewriter
 \series bold
-vto
+VTO
 \family default
 \series default
  is positive (negative) for enhancement mode and negative (positive) for
@@ -49539,19 +49539,19 @@ vto
 Charge storage is modeled by three constant capacitors, 
 \family typewriter
 \series bold
-cgso
+CGSO
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-cgdo
+CGDO
 \family default
 \series default
-, and 
+ and 
 \family typewriter
 \series bold
-cgbo
+CGBO
 \family default
 \series default
 , which represent overlap capacitances, by the nonlinear thin-oxide capacitance
@@ -49560,56 +49560,56 @@ cgbo
  divided into bottom and periphery, which vary as the 
 \family typewriter
 \series bold
-mj
+MJ
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-mjsw
+MJSW
 \family default
 \series default
  power of junction voltage respectively, and are determined by the parameters
  
 \family typewriter
 \series bold
-cbd
+CBD
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-cbs
+CBS
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-cj
+CJ
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-cjsw
+CJSW
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-mj
+MJ
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-mjsw
+MJSW
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-pb
+PB
 \family default
 \series default
 .
@@ -49624,7 +49624,7 @@ Charge storage effects are modeled by the piecewise linear voltages-dependent
  These voltage-dependent capacitances are included only if 
 \family typewriter
 \series bold
-tox
+TOX
 \family default
 \series default
  is specified in the input description and they are represented using Meyer's
@@ -49636,13 +49636,13 @@ There is some overlap among the parameters describing the junctions, e.g.
  the reverse current can be input either as 
 \family typewriter
 \series bold
-is
+IS
 \family default
 \series default
  (in A) or as 
 \family typewriter
 \series bold
-js
+JS
 \family default
 \series default
  (in 
@@ -49684,19 +49684,19 @@ as
  The same idea applies also to the zero-bias junction capacitances 
 \family typewriter
 \series bold
-cbd
+CBD
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-cbs
+CBS
 \family default
 \series default
  (in F) on one hand, and 
 \family typewriter
 \series bold
-cj
+CJ
 \family default
 \series default
  (in 
@@ -49712,19 +49712,19 @@ The parasitic drain and source series resistance can be expressed as either
  
 \family typewriter
 \series bold
-rd
+RD
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-rs
+RS
 \family default
 \series default
  (in ohms) or 
 \family typewriter
 \series bold
-rsh
+RSH
 \family default
 \series default
  (in ohms/sq.), the latter being multiplied by the number of squares 
@@ -51984,19 +51984,19 @@ l/w
  For example, 
 \family typewriter
 \series bold
-vfb
+VFB
 \family default
 \series default
  is the basic parameter with units of Volts, and 
 \family typewriter
 \series bold
-lvfb
+LVFB
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-wvfb
+WVFB
 \family default
 \series default
  also exist and have units of Volt-meter.
@@ -53754,14 +53754,14 @@ Source drain junction length reduction
 
 \family typewriter
 \series bold
-xpart
+XPART
 \family default
 \series default
  = 0 selects a 40/60 drain/source charge partition in saturation, while
  
 \family typewriter
 \series bold
-xpart
+XPART
 \family default
 \series default
 =1 selects a 0/100 drain/source charge partition.
@@ -54180,8 +54180,10 @@ Unfortunately, due to historical reasons, these purely intrinsic parameters
 \begin_layout Standard
 BSIM3v3.2.4 supports the extra model parameter 
 \family typewriter
-lmlt
+\series bold
+LMLT
 \family default
+\series default
  on channel length scaling and is still used by many foundries today.
 \end_layout
 
@@ -54740,37 +54742,52 @@ Power MOSFET model (VDMOS)
 The VDMOS model is a relativly simple power MOS model with 3 terminals drain,
  gate and source.
  Its current equations are partly based on a modified MOS1 model.
- The gate-source capacitance is set to a constant value by parameter 
+ The gate-source capacitance is set to a constant value by model parameter
+ 
 \family typewriter
-Cgs
+\series bold
+CGS
 \family default
+\series default
 .
  The drain-source capacitance is evaluated from parameters 
 \family typewriter
-Cgdmax
+\series bold
+CGDMAX
 \family default
+\series default
 , 
 \family typewriter
-Cgdmin
+\series bold
+CGDMIN
 \family default
+\series default
 , and 
 \family typewriter
+\series bold
 A
 \family default
+\series default
 .
  The drain-source capacitance is that of a parallel pn diode and calculated
  by 
 \family typewriter
-Cjo
+\series bold
+CJO
 \family default
+\series default
 , 
 \family typewriter
-fc
+\series bold
+FC
 \family default
+\series default
 , and 
 \family typewriter
-m
+\series bold
+M
 \family default
+\series default
 .
  Leakage and breakdown are modeled by the parallel pn diodes as well, using
  
@@ -54780,22 +54797,30 @@ is
  and other parameters.
  A subthreshold current model is available, using a single parameter 
 \family typewriter
-ksubthres
+\series bold
+KSUBTHRES
 \family default
+\series default
 .
  Quasi-saturation is modelled with parameters 
 \family typewriter
-rq
+\series bold
+RQ
 \family default
+\series default
  and 
 \family typewriter
-vq
+\series bold
+VQ
 \family default
+\series default
 .
  
 \family typewriter
-Mtriode
+\series bold
+MTRIODE
 \family default
+\series default
  may be used here as well.
 \end_layout
 
@@ -54855,7 +54880,15 @@ VDMOS model including thermal network
 This model does not have a level parameter.
  It is invoked by the VDMOS token preceding the parameters on the .model
  line.
- P-channel or n-channel are selected by the model parameter PCHAN and NCHAN.
+ P-channel or n-channel are selected by the model parameter 
+\series bold
+PCHAN
+\series default
+ and 
+\series bold
+NCHAN
+\series default
+.
  If no flag is given, n-channel is the default.
  Standard MOS instance parameters W and L are not acknowledged because they
  are no design parameters and are not provided by the device manufacturers.
@@ -58540,11 +58573,17 @@ The transistor now has 5 nodes.
  metal surface of the case, at node TCASE.
  Here you may connect a heat sink, to offer a flow path for the heat away
  from the device.
- The internal heat resistance is RTHJC (junction to case), a typical data
- sheet value.
- The model also includes the heat capacitance CTHJ of the semiconductor
- die and package (typically not available in the data sheet, so to be estimated
- only).
+ The internal heat resistance is 
+\series bold
+RTHJC
+\series default
+ (junction to case), a typical data sheet value.
+ The model also includes the heat capacitance 
+\series bold
+CTHJ
+\series default
+ of the semiconductor die and package (typically not available in the data
+ sheet, so to be estimated only).
 \end_layout
 
 \begin_layout Standard
