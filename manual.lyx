@@ -30131,7 +30131,7 @@ To fulfill requirements of modern process design kits (PDK) the basic spice3
  Latter effect can be activated by 
 \family typewriter
 \series bold
-level=3
+LEVEL=3
 \family default
 \series default
  model parameter or by setting element parameters 
@@ -30310,46 +30310,46 @@ status open
 The dc characteristics of the diode are determined by the parameters 
 \family typewriter
 \series bold
-is
+IS
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-n
+N
 \family default
 \series default
 .
  An ohmic resistance, 
 \family typewriter
 \series bold
-rs
+RS
 \family default
 \series default
 , is included.
  Charge storage effects are modeled by a transit time, 
 \family typewriter
 \series bold
-tt
+TT
 \family default
 \series default
 , and a nonlinear depletion layer capacitance that is determined by the
  parameters 
 \family typewriter
 \series bold
-cjo
+CJO
 \family default
 \series default
 , 
 \family typewriter
 \series bold
-vj
+VJ
 \family default
 \series default
 , and 
 \family typewriter
 \series bold
-m
+M
 \family default
 \series default
 .
@@ -30357,20 +30357,20 @@ m
  parameters 
 \family typewriter
 \series bold
-eg
+EG
 \family default
 \series default
 , the energy, and 
 \family typewriter
 \series bold
-xti
+XTI
 \family default
 \series default
 , the saturation current temperature exponent.
  The nominal temperature where these parameters were measured is 
 \family typewriter
 \series bold
-tnom
+TNOM
 \family default
 \series default
 , which defaults to the circuit-wide value specified on the 
@@ -30382,13 +30382,13 @@ tnom
  diode current and is determined by the parameters 
 \family typewriter
 \series bold
-bv
+BV
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-ibv
+IBV
 \family default
 \series default
  (both of which are positive numbers).
@@ -33769,7 +33769,7 @@ Forward bias
  to specify a series resistance to limit current with the 
 \family typewriter
 \series bold
-rs
+RS
 \family default
 \series default
  model parameter.
@@ -33792,7 +33792,7 @@ Breakdown
 : the breakdown region is modeled only if the 
 \family typewriter
 \series bold
-bv
+BV
 \family default
 \series default
  model parameter is given.
@@ -33800,7 +33800,7 @@ bv
  to limit it); 
 \family typewriter
 \series bold
-bv
+BV
 \family default
 \series default
  is a positive value.
@@ -33926,13 +33926,13 @@ The breakdown region must be described with more depth since the breakdown
  the `nominal breakdown voltage' 
 \family typewriter
 \series bold
-bv
+BV
 \family default
 \series default
  and the current at the onset of breakdown 
 \family typewriter
 \series bold
-ibv
+IBV
 \family default
 \series default
 .
@@ -34059,13 +34059,13 @@ Most real diodes shows a current increase that, at high current levels,
  High injection effects (as they are called) are modeled with 
 \family typewriter
 \series bold
-ik
+IK
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-ikr
+IKR
 \family default
 \series default
 .
@@ -34136,7 +34136,7 @@ The diffusion capacitance, due to the injected minority carriers, is modeled
  with the transit time
 \family typewriter
 \series bold
- tt
+ TT
 \family default
 \series default
 :
@@ -34371,7 +34371,7 @@ The diode has three noise contribution, one due to the presence of the parasitic
  resistance 
 \family typewriter
 \series bold
-rs
+RS
 \family default
 \series default
  and the other two (shot and flicker) due to the pn junction.
@@ -34393,7 +34393,19 @@ The thermal noise due to the parasitic resistance is:
 \end_layout
 
 \begin_layout Standard
-The shot and flicker noise contributions are
+The shot and flicker noise contributions with model parameters 
+\family typewriter
+\series bold
+KF
+\family default
+\series default
+ and 
+\family typewriter
+\series bold
+AF
+\family default
+\series default
+ are
 \end_layout
 
 \begin_layout Standard
@@ -34444,13 +34456,13 @@ thermal
  In the model description we have to set 
 \family typewriter
 \series bold
-rthh0
+RTH0
 \family default
 \series default
  and 
 \family typewriter
 \series bold
-cth0
+CTH0
 \family default
 \series default
  model parameter.
@@ -34533,7 +34545,7 @@ BJT
 status open
 
 \begin_layout Plain Layout
-Device models ! bipolar
+Device models ! BJT
 \end_layout
 
 \end_inset
@@ -34774,18 +34786,24 @@ These are the minimal versions, using default parameters supplied by ngspice.
  The
 \family typewriter
 \series bold
- level
+ LEVEL
 \family default
 \series default
  keyword specifies the model to be used:
 \end_layout
 
 \begin_layout Itemize
-level=1: This is the original SPICE BJT model, and it is the default model
- if the 
+
 \family typewriter
 \series bold
-level
+LEVEL
+\family default
+\series default
+=1: This is the original SPICE BJT model, and it is the default model if
+ the 
+\family typewriter
+\series bold
+LEVEL
 \family default
 \series default
  keyword is not specified on the
@@ -34800,7 +34818,13 @@ level
 \end_layout
 
 \begin_layout Itemize
-level=4: Advanced VBIC model (see 
+
+\family typewriter
+\series bold
+LEVEL
+\family default
+\series default
+=4: Advanced VBIC model (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:VBIC-Model"
@@ -34819,7 +34843,13 @@ literal "false"
 \end_layout
 
 \begin_layout Itemize
-level=8: HICUM/L2 model (see 
+
+\family typewriter
+\series bold
+LEVEL
+\family default
+\series default
+=8: HICUM/L2 model (see 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:HICUML2-Model"
@@ -40719,9 +40749,32 @@ Quasi-Saturation Model extension
 \end_layout
 
 \begin_layout Standard
-By defining parameter RCO, VO, GAMMA and QCO an extension of the Gummel-Poon
- model will be switched on to model bipolar junction transistors that exhibit
- quasi-saturation effects.
+By defining parameter 
+\family typewriter
+\series bold
+RCO
+\family default
+\series default
+, 
+\family typewriter
+\series bold
+VO
+\family default
+\series default
+, 
+\family typewriter
+\series bold
+GAMMA
+\family default
+\series default
+ and 
+\family typewriter
+\series bold
+QCO
+\family default
+\series default
+ an extension of the Gummel-Poon model will be switched on to model bipolar
+ junction transistors that exhibit quasi-saturation effects.
  A description can be found in 
 \begin_inset CommandInset citation
 LatexCommand cite
@@ -41335,21 +41388,31 @@ This model has implemented a simple 1-pole thermal network to cover self-heating
  This process is included into the ngspice iteration schema for all analyses
  and is controlled by the model parameter 
 \family typewriter
-selft
+\series bold
+SELFT
 \family default
+\series default
  (
 \family typewriter
-selft=0
+\series bold
+SELFT
+\series default
+=0
 \family default
 : self heating calculation is off (default value), 
 \family typewriter
-selft=1
+\series bold
+SELFT
+\series default
+=1
 \family default
 : self-heating is on).
  In addition the model parameter 
 \family typewriter
-rth
+\series bold
+RTH
 \family default
+\series default
  has to be given.
 \end_layout
 
@@ -41735,9 +41798,31 @@ Q1 c b e s dt mod1 area=1
 \end_layout
 
 \begin_layout Standard
-Self-heating is activated by model parameters FLSH, RTH and connecting T
- node of the device instance.
- FLSH = 1 will only consider main thermal contributions of IC and IB, FLSH
+Self-heating is activated by model parameters 
+\family typewriter
+\series bold
+FLSH
+\family default
+\series default
+, 
+\family typewriter
+\series bold
+RTH
+\family default
+\series default
+ and connecting T node of the device instance.
+ 
+\family typewriter
+\series bold
+FLSH
+\family default
+\series default
+ = 1 will only consider main thermal contributions of IC and IB, 
+\family typewriter
+\series bold
+FLSH
+\family default
+\series default
  = 2 include all power dissipations of the transistor.
 \end_layout
 
