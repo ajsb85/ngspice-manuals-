@@ -47419,8 +47419,19 @@ reference "subsec:MOSFET-devices"
 \end_inset
 
 ).
- Parameter NMOS selects an n-channel device, PMOS would point to a p-channel
- transistor.
+ Parameter 
+\family typewriter
+\series bold
+NMOS
+\family default
+\series default
+ selects an n-channel device, 
+\family typewriter
+\series bold
+PMOS
+\family default
+\series default
+ would point to a p-channel transistor.
  The 
 \family typewriter
 \series bold
@@ -49402,8 +49413,13 @@ MOS Level 3
 This is a semi-empirical model derived from the Level 2 model.
  In the 80s this model has often been used for digital design and, over
  the years, has proved to be robust.
- A discontinuity in the model with respect to the KAPPA parameter has been
- detected (see [10]).
+ A discontinuity in the model with respect to the 
+\family typewriter
+\series bold
+KAPPA
+\family default
+\series default
+ parameter has been detected (see [10]).
  The supplied fix has been implemented in Spice3f2 and later.
  Since this fix may affect parameter fitting, the option 
 \family typewriter
@@ -49749,7 +49765,7 @@ MOS level 1, 2, 3 and 6 parameters
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="43" columns="5">
+<lyxtabular version="3" rows="45" columns="5">
 <features islongtable="true" longtabularalignment="center">
 <column alignment="center" valignment="top">
 <column alignment="center" valignment="top" width="30text%">
@@ -51600,6 +51616,100 @@ Flicker noise exponent
 
 \begin_layout Plain Layout
 1.2
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+NLEV
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Noise equation selector
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+-
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+GDSNOI
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Channel noise coefficient for nlev=3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1.0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2.0
 \end_layout
 
 \end_inset
@@ -53749,8 +53859,7 @@ Source drain junction length reduction
 XPART
 \family default
 \series default
- = 0 selects a 40/60 drain/source charge partition in saturation, while
- 
+=0 selects a 40/60 drain/source charge partition in saturation, while 
 \family typewriter
 \series bold
 XPART
