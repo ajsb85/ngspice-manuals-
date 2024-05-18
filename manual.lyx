@@ -3456,7 +3456,7 @@ Bipolar junction transistor (BJT)
 \begin_layout Plain Layout
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:BJTs"
+reference "sec:BJTs"
 
 \end_inset
 
@@ -5790,7 +5790,7 @@ For these more complex device types, each device element line contains the
  Transistors (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "cha:BJTs"
+reference "sec:BJTs"
 
 \end_inset
 
@@ -34670,10 +34670,82 @@ status open
 
 \end_layout
 
+\begin_layout Subsection
+Diode models available via OpenVAF/OSDI
+\end_layout
+
+\begin_layout Standard
+With its integrated 
+\begin_inset CommandInset href
+LatexCommand href
+name "OSDI interface"
+target "https://semimod.de/projects/"
+literal "false"
+
+\end_inset
+
+ and the 
+\begin_inset CommandInset href
+LatexCommand href
+name "OpenVAF"
+target "https://openvaf.semimod.de/"
+literal "false"
+
+\end_inset
+
+ compiler (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Verilog-A-Compact-Device"
+
+\end_inset
+
+ for details), ngspice makes available more Verilog-A compact diode models:
+\end_layout
+
+\begin_layout Subsubsection
+JUNCAP2 
+\end_layout
+
+\begin_layout Standard
+Initially developed by Philips research.
+ A widely used diode model in integrated circuit design.
+ Works together with MOS models like PSP and as an alternative diode model
+ for source/drain junctions of BSIM4 models.
+\end_layout
+
+\begin_layout Subsubsection
+DIODE_CMC 
+\end_layout
+
+\begin_layout Standard
+The DIODE_CMC model includes following enhancement beyond JUNCAP2: 
+\end_layout
+
+\begin_layout Enumerate
+Series resistor 
+\end_layout
+
+\begin_layout Enumerate
+Diffusion cap with soft recovery 
+\end_layout
+
+\begin_layout Enumerate
+Breakdown voltage temperature coefficient 
+\end_layout
+
+\begin_layout Enumerate
+Noise 
+\end_layout
+
+\begin_layout Enumerate
+Min-max parameters for warning purposes 
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
-name "cha:BJTs"
+name "sec:BJTs"
 
 \end_inset
 
@@ -41984,6 +42056,77 @@ FLSH
 \family default
 \series default
  = 2 include all power dissipations of the transistor.
+\end_layout
+
+\begin_layout Subsection
+BJT models available via OpenVAF/OSDI
+\end_layout
+
+\begin_layout Standard
+With its integrated 
+\begin_inset CommandInset href
+LatexCommand href
+name "OSDI interface"
+target "https://semimod.de/projects/"
+literal "false"
+
+\end_inset
+
+ and the 
+\begin_inset CommandInset href
+LatexCommand href
+name "OpenVAF"
+target "https://openvaf.semimod.de/"
+literal "false"
+
+\end_inset
+
+ compiler (see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:Verilog-A-Compact-Device"
+
+\end_inset
+
+ for details), ngspice makes available more Verilog-A compact BJT models:
+\end_layout
+
+\begin_layout Subsubsection
+HICUM level 0
+\end_layout
+
+\begin_layout Standard
+HICUM/L0 is being developed to reduce the simulation and design time especially
+ for larger circuits.
+ It addresses, compared to the SPICE Gummel-Poon model, modern BJT and HBT
+ technologies by including more accurate formulations for important physical
+ effects such as forward transit time, base-collector punch-through and
+ collector impact ionization.
+\end_layout
+
+\begin_layout Subsubsection
+HICUM level 2
+\end_layout
+
+\begin_layout Standard
+HICUM/L2 stands for HIgh CUrrent Model and targets the design of bipolar
+ transistor circuits at high-frequencies and high-current densities using
+ a wide range of Si, SiGe or III-V based process technologies.
+ The compact model that contains accurate formulations of all known physical
+ effects, enables geometry scaling and statistical modeling, and covers
+ a wide temperature, operating and frequency range.
+\end_layout
+
+\begin_layout Subsubsection
+MEXTRAM 504 and 505
+\end_layout
+
+\begin_layout Standard
+MEXTRAM is an advanced compact model for the description of bipolar transistors.
+ It contains many features that the widely-used Gummel-Poon model lacks.
+ Mextram can be used for advanced processes like double-poly or even SiGe
+ transistors and for high-voltage power devices.
+ 
 \end_layout
 
 \begin_layout Section
@@ -54640,7 +54783,15 @@ SOI3 model (level 60)
 \end_layout
 
 \begin_layout Standard
-see literature citation [18] for a description.
+see literature citation 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "key-18"
+literal "false"
+
+\end_inset
+
+ for a description.
  
 \end_layout
 
@@ -54833,6 +54984,27 @@ literal "false"
 
  (Common Multi-Gate) is a compact model for the class of common multi-gate
  FETs, namely FinFETs, Nanowire and Gate-All-Around transistors.
+\end_layout
+
+\begin_layout Subsubsection
+EKV3
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset href
+LatexCommand href
+name "EKV3"
+target "https://github.com/MatBucher/ekv3model"
+literal "false"
+
+\end_inset
+
+ Due to CMOS scaling, ICs operate more and more in moderate and weak inversion.
+ Evolution of CMOS device performance – from planar bulk to double-gate
+ and FinFET.
+ The model is a charge-based compact model – close to physics and design.
+ Modularity allows high-frequency application with special attention to
+ analog/RF IC design requirements.
 \end_layout
 
 \begin_layout Section
