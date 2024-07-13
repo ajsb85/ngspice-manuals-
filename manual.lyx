@@ -175192,11 +175192,7 @@ $ ./autogen.sh
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --enable-xspice --enable-klu
-\begin_inset Newline newline
-\end_inset
-
- --disable-debug --with-readline=yes CFLAGS="-m64 -O2" LDFLAGS="-m64 -s"
+$ ./configure --with-x CFLAGS="-m64 -O2" LDFLAGS="-m64 -s"
 \end_layout
 
 \begin_layout Standard
@@ -175230,116 +175226,12 @@ reference "subsec:Advanced-Install"
 ./configure
 \family default
  to customize the build and installation.
- The following arguments are already used here and may be called sort of
- `standard', and they are used by 
+ CIDER is optional, as well as the X11 plot interface.
+ Both are included and used in 
 \family typewriter
 ./compile_linux.sh
 \family default
 :
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---with-x
-\family default
-\series default
- Include the X11 graphics interface.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-xspice
-\family default
-\series default
- Include the XSPICE extensions (see Chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cha:Behavioral-Modeling"
-
-\end_inset
-
- and 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cha:Code-Models-and"
-
-\end_inset
-
-).
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-klu
-\family default
-\series default
- Include the new KLU matrix solver in addition to Sparse 1.3.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---disable-debug
-\family default
-\series default
- No debugging information included (optimized and compact code).
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---with-readline=yes
-\family default
-\series default
- Include an editor for the input command line (command history, backspace,
- insert etc.).
- If readline is not available, editline may be used.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
---enable-openmp
-\family default
-\series default
- Compile ngspice for multi-core processors.
- Paralleling is done by OpenMP (see Chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Ngspice-on-multi-core"
-
-\end_inset
-
-), and is enabled for certain MOS models.
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-\series bold
--–enable-osdi
-\family default
-\series default
- Enable the OSDI interface for loading Verilog-A compact device models compiled
- by OpenVAF (see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:OSDI/OpenVAF"
-
-\end_inset
-
-).
 \end_layout
 
 \begin_layout Standard
@@ -175358,6 +175250,99 @@ reference "cha:CIDER-User’s-Manual"
 \end_inset
 
 ).
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-x
+\family default
+\series default
+ Include the X11 graphics interface.
+\end_layout
+
+\begin_layout Standard
+Starting with ngspice-43, the following options are included automatically:
+ XSPICE (for XSPICE extensions, see chapters 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Behavioral-Modeling"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Code-Models-and"
+
+\end_inset
+
+), KLU (KLU matrix solver in addition to Sparse 1.3), readline, OpenMP (parallel
+ model evaluation for selected device models), FFTW3 (use the fftw3 fast
+ Fourier library) and OSDI (interface for loading Verilog-A compact device
+ models compiled by OpenVAF (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:OSDI/OpenVAF"
+
+\end_inset
+
+)).
+ These options may be de-selected, if not required:
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--disable-xspice
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--disable-klu
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--with-readline=no
+\family default
+\series default
+ If readline is not available, editline may be used.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+--disable-openmp
+\family default
+\series default
+ 
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+-–disable-osdi
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
+-–with-fftw3=no
+\end_layout
+
+\begin_layout Standard
+It is however recommended to keep the options, as they enhance ngspice capabilit
+ies significantly.
 \end_layout
 
 \begin_layout Standard
@@ -175394,6 +175379,7 @@ CFLAGS="-m64 -O2" LDFLAGS="-m64 -s"
 -m64
 \family default
 .
+ This is however not tested anymore, as 64 bit system prevail.
 \end_layout
 
 \begin_layout Standard
@@ -175406,13 +175392,16 @@ $make clean
 \end_layout
 
 \begin_layout Standard
-For your convenience a shell script compile_linux.sh is available in ngspice
- directory.
+For your convenience a shell script 
+\family typewriter
+compile_linux.sh
+\family default
+ is available in ngspice directory.
  to be started with 
 \family typewriter
-./compile_linux.sh 64
+./compile_linux.sh <d>
 \family default
- for a 64 bit build.
+ (d is optional for the debug build).
 \end_layout
 
 \begin_layout Standard
@@ -175429,7 +175418,8 @@ If a problem is found with the build process, please submit a report to
 \end_layout
 
 \begin_layout Standard
-If you need updating your local source code tree from Git, just enter 
+If you need updating your local source code tree from Git, just enter the
+ 
 \family typewriter
 ngspice
 \family default
@@ -175482,14 +175472,14 @@ name "subsec:Install-from-a"
 \end_inset
 
 Install from a tarball, e.g.
- from ngspice-42.tar.gz
+ from ngspice-43.tar.gz
 \end_layout
 
 \begin_layout Standard
 This covers installation from a tarball (for example ngspice-39.tar.gz, to
  be found at 
 \family sans
-http://sourceforge.net/projects/ngspice/files/ng-spice-rework/39/
+http://sourceforge.net/projects/ngspice/files/ng-spice-rework/43/
 \family default
 ).
  After downloading the tar ball to a local directory unpack it using:
@@ -175498,7 +175488,7 @@ http://sourceforge.net/projects/ngspice/files/ng-spice-rework/39/
 \begin_layout Standard
 
 \family typewriter
-$ tar -zxvf ngspice-42.tar.gz 
+$ tar -zxvf ngspice-43.tar.gz 
 \end_layout
 
 \begin_layout Standard
@@ -175513,8 +175503,7 @@ You should be able to do:
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --enable-xspice --enable-osdi --disable-debug --with-readline=yes
- 
+$ ./configure --with-x11 
 \end_layout
 
 \begin_layout Standard
@@ -175606,8 +175595,7 @@ cd release
 \begin_layout Standard
 
 \family typewriter
-../configure --enable-xspice --disable-debug --with-readline=yes <more options>
- 
+../configure --with-x11 <more options> 
 \end_layout
 
 \begin_layout Standard
@@ -175640,18 +175628,14 @@ ngspice as a shared library
 \end_layout
 
 \begin_layout Standard
-From the tarball (for example ngspice-42.tar.gz, see above), with the GNU
+From the tarball (for example ngspice-43.tar.gz, see above), with the GNU
  build process and the following options selected:
 \end_layout
 
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --with-ngshared --enable-xspice --enable-cider
-\begin_inset Newline newline
-\end_inset
-
- --enable-openmp --disable-debug --enable-osdi --enable-klu
+$ ./configure --with-ngshared --enable-cider
 \end_layout
 
 \begin_layout Standard
@@ -175709,11 +175693,7 @@ $ ./autogen.sh
 \begin_layout Standard
 
 \family typewriter
-$ ./configure --with-ngshared --enable-xspice --enable-klu
-\begin_inset Newline newline
-\end_inset
-
- --enable-openmp --enable-osdi --disable-debug --enable-cider
+$ ./configure --with-ngshared --enable-cider
 \end_layout
 
 \begin_layout Standard
@@ -175881,6 +175861,10 @@ Options Specific to Using Ngspice
 \end_layout
 
 \begin_layout Standard
+Already included options:
+\end_layout
+
+\begin_layout Standard
 
 \family typewriter
 \series bold
@@ -175977,6 +175961,10 @@ literal "false"
 \end_layout
 
 \begin_layout Standard
+User-selectable options:
+\end_layout
+
+\begin_layout Standard
 
 \family typewriter
 \series bold
@@ -175985,7 +175973,7 @@ literal "false"
 \series default
  Cider is a mixed-level simulator that couples Spice3 and DSIM to simulate
  devices from their technological parameters.
- This part of the simulator is not compiled by default.
+ This part of the simulator is not compiled in by default.
 \end_layout
 
 \begin_layout Standard
@@ -176008,10 +175996,10 @@ literal "false"
 \end_inset
 
 .
- To be used instead of 
+ To be used in addition with switching off readline by 
 \family typewriter
 \series bold
---with-readline=yes.
+--with-readline=no.
 \end_layout
 
 \begin_layout Standard
@@ -177022,8 +177010,8 @@ visualc/XSPICE
 \end_layout
 
 \begin_layout Standard
-KLU, CIDER, OpenMP and XSPICE are included, as well as the code models for
- XSPICE (
+OSDI, KLU, CIDER, OpenMP and XSPICE are included, as well as the code models
+ for XSPICE (
 \family typewriter
 *.cm
 \family default
@@ -177394,7 +177382,7 @@ vngspice.sln
 \family sans
 C:
 \backslash
-Spice
+Spice64
 \family default
  etc.
  already exist or your have selected any other accessible stroage location
@@ -177448,7 +177436,12 @@ visualc/vngspice/<configuration.platform
 /obj
 \family default
 .
- 
+ The debug version of the executable (and code models) are made available
+ in 
+\family sans
+C:
+\backslash
+Spice64d.
 \end_layout
 
 \begin_layout Standard
@@ -178222,7 +178215,7 @@ literal "false"
  stable distribution from the ngspice website, e.g.
  
 \family sans
-ngspice-39.tar.gz
+ngspice-43.tar.gz
 \family default
 ), is as follows:
 \end_layout
@@ -178285,30 +178278,6 @@ The useful options to
 \begin_layout Standard
 
 \family typewriter
---enable-xspice
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
---enable-osdi
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
---enable-klu
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
---enable-openmp
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
 --enable-cider
 \series bold
  
@@ -178319,7 +178288,8 @@ The useful options to
 \family typewriter
 --disable-debug
 \family default
- (-O2 optimization, no debug information)
+ (-O2 optimization, no debug information), as XSPICE, OSDI, KLU, OpenMP
+ are already included.
 \end_layout
 
 \begin_layout Standard
@@ -178373,7 +178343,8 @@ Options used in the script:
 \end_layout
 
 \begin_layout Standard
-CIDER, XSPICE, KLU, and OpenMP may be selected at will.
+CIDER may be selected, XSPICE, KLU, and OpenMP deselected (only if really
+ necessary).
 \end_layout
 
 \begin_layout Standard
@@ -179326,8 +179297,7 @@ $ cd release-cyg
 \begin_layout Standard
 
 \family typewriter
-$ ../configure --with-x --disable-debug --with-readline=yes --enable-xspice
- --enable-klu --enable-osdi --enable-pss --enable-cider --enable-openmp
+$ ../configure --with-x --enable-pss --enable-cider
 \end_layout
 
 \begin_layout Standard
@@ -179811,6 +179781,77 @@ status open
 \begin_layout Standard
 Currently no work has been done to create a package and have the package
  certified by Apple.
+\end_layout
+
+\begin_layout Subsubsection
+Compiling with Apple M2
+\end_layout
+
+\begin_layout Standard
+Compiling on a MAC mini with Apple M2 chip and Sonoma 13.2.1 has been tested:
+ 
+\end_layout
+
+\begin_layout Standard
+Install
+\end_layout
+
+\begin_layout Itemize
+xcode command line tools, 
+\end_layout
+
+\begin_layout Standard
+Install from Homebrew:
+\end_layout
+
+\begin_layout Itemize
+libtool.
+ autoconf, automake readline
+\end_layout
+
+\begin_layout Itemize
+ngspice (this provides a lot of dependencies, so helps with the overall
+ install)
+\end_layout
+
+\begin_layout Itemize
+gnuplot
+\end_layout
+
+\begin_layout Itemize
+bison 3.8.2
+\end_layout
+
+\begin_layout Itemize
+m4
+\end_layout
+
+\begin_layout Itemize
+XQuartz
+\end_layout
+
+\begin_layout Itemize
+ncurses
+\end_layout
+
+\begin_layout Standard
+Install from mac.r-project.org
+\end_layout
+
+\begin_layout Itemize
+openMP
+\end_layout
+
+\begin_layout Standard
+Setting some paths in front of the path variable may be required (e.g.
+ for bison, m4 ...).
+ Two new compile scripts are provied with ngspice: 
+\family typewriter
+compile_macos_clang_M2.sh
+\family default
+ and 
+\family typewriter
+compile_macos_clang_M2_shared.sh.
 \end_layout
 
 \begin_layout Subsection
