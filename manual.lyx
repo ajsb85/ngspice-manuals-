@@ -135,11 +135,11 @@ Holger Vogt, Giles Atkinson, Paolo Nenzi
 \begin_inset Newline newline
 \end_inset
 
+
 \begin_inset Newline newline
 \end_inset
 
-July 14th, 2024
- 
+July 14th, 2024 
 \end_layout
 
 \begin_layout Standard
@@ -6206,6 +6206,12 @@ Power MOS model
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Ngspice-model-types"
+
+\end_inset
+
 Ngspice model types
 \end_layout
 
@@ -30073,6 +30079,196 @@ Device models
 \end_layout
 
 \begin_layout Section
+General remarks
+\end_layout
+
+\begin_layout Standard
+Adding a device to the ngspice netlist as described in this chapter will
+ require two lines: the instance line and a .model line.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Instance line:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+QXXXXXXX node1 node2 node3 modelname <instpar1=val> <instpar2=val> <off>
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+.model line:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.model modelname modeltype mpar1=val mpar2=val ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The first letter of the instance line (e.g.
+ Q for bipolar) will select the device (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:ngspice-element-types"
+
+\end_inset
+
+), 
+\family typewriter
+QXXXXXXX
+\family default
+ denotes a unique name.
+ Next there are the device nodes.
+
+\family typewriter
+ modelname
+\family default
+ is a user-given reference to a specific 
+\family typewriter
+.model
+\family default
+ line.
+ Instance parameters (specific to the device, often optional) may follow.
+\end_layout
+
+\begin_layout Standard
+The 
+\family typewriter
+.model
+\family default
+ line adds a set of model parameters.
+ After the 
+\family typewriter
+.model
+\family default
+ token the 
+\family typewriter
+modelname
+\family default
+ sets the link to the devices calling this model parameter set.
+
+\family typewriter
+ modeltype
+\family default
+ links the parameter set to a specific model type, e.g.
+ NPN or PNP for bipolar transistors (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Ngspice-model-types"
+
+\end_inset
+
+ for model types available in ngspice).
+ Model parameters may follow.Their number may differ.
+ If no parameters is given, default parameters hardcoded into ngspice are
+ selected.
+ Complex device models may require several hundred parameters.
+ 
+\family typewriter
+level
+\family default
+ and 
+\family typewriter
+version
+\family default
+ parameters allow to access sub-categories of a specific device model.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Example (integrated NMOS transistor, BSIM3):
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+M1 dnode1 gnode1 snode1 bnode1 mosnb3 L=0.35u W=2u
+\end_layout
+
+\begin_layout Plain Layout
+
+.model mosnb3 NMOS level=8 version=3.3.0 tox=6.5n nch=2.4e17 nsub=5e16 vth0=0.3
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Junction-Diodes"
@@ -34708,7 +34904,7 @@ reference "chap:Verilog-A-Compact-Device"
 \end_layout
 
 \begin_layout Subsubsection
-JUNCAP2 
+JUNCAP2 m
 \end_layout
 
 \begin_layout Standard
