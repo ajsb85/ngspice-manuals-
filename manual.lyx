@@ -131481,6 +131481,16 @@ Locking and unlocking the realloc of output vectors during simulation.
 \end_layout
 
 \begin_layout Subsubsection
+int ngSpice_nospinit(void)
+\end_layout
+
+\begin_layout Standard
+Set variable no_spinit: do not search for or read initialization file
+\family typewriter
+ spinit
+\end_layout
+
+\begin_layout Subsubsection
 int ngSpice_Init_Evt(SendEvtData*, SendInitEvtData*, void*)
 \end_layout
 
