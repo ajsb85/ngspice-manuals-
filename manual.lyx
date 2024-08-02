@@ -81,7 +81,7 @@ fix-cm
 \use_bibtopic true
 \use_indices false
 \paperorientation portrait
-\suppress_date true
+\suppress_date false
 \justification true
 \use_refstyle 0
 \use_minted 0
@@ -123,11 +123,11 @@ Ngspice User's Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 43
+Version 43plus
 \begin_inset Newline newline
 \end_inset
 
-(ngspice release version)
+(ngspice development version)
 \end_layout
 
 \begin_layout Author
@@ -135,11 +135,6 @@ Holger Vogt, Giles Atkinson, Paolo Nenzi
 \begin_inset Newline newline
 \end_inset
 
-
-\begin_inset Newline newline
-\end_inset
-
-July 14th, 2024 
 \end_layout
 
 \begin_layout Standard
@@ -63407,7 +63402,7 @@ file=
 \family typewriter
 filename
 \family default
-" is sought after according to a search list described in
+" is sought after according to a search list described in 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:Search-path-for"
@@ -81092,7 +81087,7 @@ literal "false"
 
 \end_inset
 
- list more than 20 device models which are publicly available.
+ lists more than 20 device models which are publicly available.
  The models cover state-of-the-art MOS devices like SOI, FinFet, multi-gate
  and high voltage transistors, high speed SiGe bipolar transistors, HEMTs
  as well as complex diodes and resistors.
@@ -174945,7 +174940,7 @@ reference "sec:OSDI/OpenVAF"
 ).
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Ngspice-Installation-under"
@@ -174955,7 +174950,7 @@ name "sec:Ngspice-Installation-under"
 Ngspice Installation under Linux (and other 'UNIXes')
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Prerequisites
 \end_layout
 
@@ -175061,7 +175056,7 @@ fftw-3
  build process to link against it.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Install-from-Git"
@@ -175464,7 +175459,7 @@ literal "false"
 , which has links to documentation and tutorials.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Install-from-a"
@@ -175545,7 +175540,7 @@ reference "subsec:Advanced-Install"
  to customize the build and installation.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Compilation-using-an"
@@ -175623,7 +175618,7 @@ This will create an object file directory tree, similar to the source file
  is made according to the procedure described above.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 ngspice as a shared library
 \end_layout
 
@@ -175714,7 +175709,7 @@ $ make
 $ sudo make install
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Relative paths for spinit and code models
 \end_layout
 
@@ -175800,7 +175795,7 @@ The current directory for the ngspice shared library is determined by the
  calling program.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Installation on Red Hat or Oracle Linux (and similar, e.g.
  Centos)
 \end_layout
@@ -175815,7 +175810,7 @@ NGSPICE on Red Hat Like Distributions.pdf
 , provided by Justin Fisher, available with the ngspice distribution.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Advanced-Install"
@@ -175850,7 +175845,7 @@ The following sections provide some guidance and descriptions for many,
  but not all, of these options.
 \end_layout
 
-\begin_layout Paragraph
+\begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:Options-Specific-to"
@@ -176192,7 +176187,7 @@ reference "subsec:.SP-S-Parameter"
  Besides some regression tests only BSIM3 and BSM4 devices are checked.
 \end_layout
 
-\begin_layout Paragraph
+\begin_layout Subsubsection
 Options for experimental usage only
 \end_layout
 
@@ -176341,7 +176336,7 @@ Enable the NEWPRED symbol in the code.
  Use spice2 sensitivity analysis
 \end_layout
 
-\begin_layout Paragraph
+\begin_layout Subsubsection
 Options useful only for debugging specific issues in ngspice
 \end_layout
 
@@ -176975,7 +176970,7 @@ configure
  also accepts some other, not widely useful, options.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Ngspice-Compilation-under"
@@ -176985,7 +176980,7 @@ name "sec:Ngspice-Compilation-under"
 Ngspice Compilation under Windows OS 
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:make-ngspice-with-1"
@@ -178166,7 +178161,7 @@ sharedspice.vcxproj
 .
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:How-to-make"
@@ -179258,7 +179253,7 @@ compile_min.sh
  
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 make ngspice with pure CYGWIN
 \end_layout
 
@@ -179371,7 +179366,7 @@ libdl.a
 $ cd /lib $ ln -s libcygwin.a libdl.a.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:ngspice-mingw-or"
@@ -179415,7 +179410,7 @@ reference "subsec:Gnuplot:-Graphics-output"
 ).
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 ngspice for MS Windows, cross compiled from Linux
 \end_layout
 
@@ -179433,7 +179428,7 @@ cross-compile-shared.sh
 .
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Ngspice-Compilation-macOS"
@@ -179456,7 +179451,7 @@ Basically compiling for macOS is similar to compiling for Linux.
  compile, please let me know.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Prerequisites
 \end_layout
 
@@ -179661,7 +179656,7 @@ status open
 
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Compiling ngspice
 \end_layout
 
@@ -179691,7 +179686,7 @@ ngspice is also available from MacPorts, Homebrew or Fink, partially as
  and X11 runtime libraries).
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Compiling ngspice shared library
 \end_layout
 
@@ -179783,7 +179778,7 @@ Currently no work has been done to create a package and have the package
  certified by Apple.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Compiling with Apple M2
 \end_layout
 
@@ -179854,7 +179849,7 @@ compile_macos_clang_M2.sh
 compile_macos_clang_M2_shared.sh.
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Section
 Reporting errors
 \end_layout
 
@@ -179895,7 +179890,7 @@ literal "false"
 Copyrights and licenses
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Section
 Documentation license
 \end_layout
 
@@ -179933,7 +179928,7 @@ Parts of chapters 12 and 25-27 are in the public domain.
 Chapter 30 is covered by the 3-clause BSD (modified BSD).
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Section
 ngspice license
 \end_layout
 
@@ -179973,11 +179968,11 @@ ngspice adopts this `Modified' BSD license for all of its source code except
  
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Section
 Some license details
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 CC-BY-SA
 \end_layout
 
@@ -180087,7 +180082,7 @@ literal "false"
  before using the licensed material.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 
 \series bold
 \begin_inset CommandInset label
@@ -180155,7 +180150,7 @@ literal "false"
 )
 \end_layout
 
-\begin_layout Subsection
+\begin_layout Section
 On the historical evolvement of the ngspice licenses
 \end_layout
 
@@ -180191,7 +180186,7 @@ reference "subsec:XSPICE"
 .
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 XSPICE SOFTWARE (documentation) copyright
 \end_layout
 
@@ -180230,7 +180225,7 @@ reference "subsec:XSPICE"
 
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 CIDER RESEARCH SOFTWARE AGREEMENT (superseded by 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -180318,7 +180313,7 @@ reference "subsec:New,-modified-BSD"
 ).
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:New,-modified-BSD"
@@ -180391,7 +180386,7 @@ Director, Office of Technology Licensing
 University of California, Berkeley
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
 name "subsec:XSPICE"
@@ -180415,7 +180410,7 @@ literal "false"
  domain by the Georgia Institute of Technology.
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 OSDI 
 \end_layout
 
@@ -180434,7 +180429,7 @@ literal "false"
 ).
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 tclspice, numparam
 \end_layout
 
@@ -180454,7 +180449,7 @@ literal "false"
 ).
 \end_layout
 
-\begin_layout Subsubsection
+\begin_layout Subsection
 Linking to GPLd libraries (e.g.
  readline, fftw, table.cm):
 \end_layout
