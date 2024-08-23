@@ -171735,7 +171735,7 @@ BSIM4 accessible instance parameters
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="47" columns="5">
+<lyxtabular version="3" rows="55" columns="5">
 <features islongtable="true" longtabularalignment="center">
 <column alignment="right" valignment="top">
 <column alignment="left" valignment="top">
@@ -172292,7 +172292,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-Diode current
+Bulk-Drain junction current
 \end_layout
 
 \end_inset
@@ -172357,7 +172357,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-Diode current
+Bulk-Source junction current
 \end_layout
 
 \end_inset
@@ -172422,7 +172422,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-Diode conductance
+Bulk-Drain junction conductance
 \end_layout
 
 \end_inset
@@ -172487,7 +172487,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-Diode conductance
+Bulk-Source junction conductance
 \end_layout
 
 \end_inset
@@ -172747,7 +172747,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-Gate-Source current
+Gate-Source tunneling current
 \end_layout
 
 \end_inset
@@ -172812,7 +172812,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-Gate-drain current
+Gate-Drain tunneling current
 \end_layout
 
 \end_inset
@@ -172877,7 +172877,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-Gate-Bulk current
+Gate-Bulk tunneling current
 \end_layout
 
 \end_inset
@@ -172942,7 +172942,72 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
+Gate-Channel-Source tunneling current
+\end_layout
 
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+igcd
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+Out
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Gate-Channel-Drain tunneling current
 \end_layout
 
 \end_inset
@@ -173229,7 +173294,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Gate capacitance
 \end_layout
 
 \end_inset
@@ -173294,7 +173359,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Gate-Source transcapacitance
 \end_layout
 
 \end_inset
@@ -173359,7 +173424,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Gate-Drain transcapacitance
 \end_layout
 
 \end_inset
@@ -173424,7 +173489,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Bulk-Gate transcapacitance
 \end_layout
 
 \end_inset
@@ -173489,7 +173554,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Bulk-Drain transcapacitance
 \end_layout
 
 \end_inset
@@ -173554,7 +173619,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Bulk-Source transcapacitance
 \end_layout
 
 \end_inset
@@ -173619,7 +173684,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Drain-Gate transcapacitance
 \end_layout
 
 \end_inset
@@ -173684,7 +173749,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Drain capacitance
 \end_layout
 
 \end_inset
@@ -173749,7 +173814,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Drain-Source transcapacitance
 \end_layout
 
 \end_inset
@@ -173814,7 +173879,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Source-Gate transcapacitance
 \end_layout
 
 \end_inset
@@ -173879,7 +173944,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Source-Drain transcapacitance
 \end_layout
 
 \end_inset
@@ -173944,7 +174009,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Source capacitance
 \end_layout
 
 \end_inset
@@ -174009,7 +174074,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Gate-Bulk transcapacitance
 \end_layout
 
 \end_inset
@@ -174074,7 +174139,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Drain-Bulk transcapacitance
 \end_layout
 
 \end_inset
@@ -174139,7 +174204,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Source-Bulk transcapacitance
 \end_layout
 
 \end_inset
@@ -174204,7 +174269,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Intrinsic Bulk capacitance
 \end_layout
 
 \end_inset
@@ -174269,7 +174334,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-Diode capacitance
+Drain-Bulk junction capacitance
 \end_layout
 
 \end_inset
@@ -174334,7 +174399,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-Diode capacitance
+Drain-Source junction capacitance
 \end_layout
 
 \end_inset
@@ -174594,7 +174659,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Source charge
 \end_layout
 
 \end_inset
@@ -174659,7 +174724,7 @@ real
 \begin_inset Text
 
 \begin_layout Plain Layout
-
+Channel charge
 \end_layout
 
 \end_inset
@@ -174855,6 +174920,461 @@ real
 
 \begin_layout Plain Layout
 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+vgsteff
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+Out
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Effective Gate-Source voltage
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+vdseff
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+Out
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Effective Drain-Source voltage
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+cgso
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+Out
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Gate-Source overlap and fringing capacitance
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+cgdo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+Out
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Gate-Drain overlap and fringing capacitance
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+cgbo
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+Out
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Gate-Bulk overlap and fringing capacitance
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+weff
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+Out
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Effective width
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+leff
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+Out
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\bar no
+\noun off
+\color none
+real
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Effective length
 \end_layout
 
 \end_inset
