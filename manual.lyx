@@ -21828,7 +21828,12 @@ status open
 
 \begin_layout Plain Layout
 
-VR1 r1  0 dc 0 trrandom (2 10m 0 1) $ Gaussian
+VR1 r1 0 dc 0 trrandom (2 10m 0 1) ; Gaussian with mean 0
+\end_layout
+
+\begin_layout Plain Layout
+
+V1 1 0 dc 0 trrandom (1 1u 0.5u 0.5 0.5) ; Uniform between 0 and 1
 \end_layout
 
 \end_inset
@@ -174926,7 +174931,7 @@ real
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -174935,7 +174940,7 @@ real
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -174944,7 +174949,7 @@ vgsteff
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -174962,7 +174967,7 @@ Out
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -174980,7 +174985,7 @@ real
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -174991,7 +174996,7 @@ Effective Gate-Source voltage
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175000,7 +175005,7 @@ Effective Gate-Source voltage
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175009,7 +175014,7 @@ vdseff
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175027,7 +175032,7 @@ Out
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175045,7 +175050,7 @@ real
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175056,7 +175061,7 @@ Effective Drain-Source voltage
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175065,7 +175070,7 @@ Effective Drain-Source voltage
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175074,7 +175079,7 @@ cgso
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175092,7 +175097,7 @@ Out
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175110,7 +175115,7 @@ real
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175121,7 +175126,7 @@ Gate-Source overlap and fringing capacitance
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175130,7 +175135,7 @@ Gate-Source overlap and fringing capacitance
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175139,7 +175144,7 @@ cgdo
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175157,7 +175162,7 @@ Out
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175175,7 +175180,7 @@ real
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175186,7 +175191,7 @@ Gate-Drain overlap and fringing capacitance
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175195,7 +175200,7 @@ Gate-Drain overlap and fringing capacitance
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175204,7 +175209,7 @@ cgbo
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175222,7 +175227,7 @@ Out
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175240,7 +175245,7 @@ real
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175251,7 +175256,7 @@ Gate-Bulk overlap and fringing capacitance
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175260,7 +175265,7 @@ Gate-Bulk overlap and fringing capacitance
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175269,7 +175274,7 @@ weff
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175287,7 +175292,7 @@ Out
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175305,7 +175310,7 @@ real
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175316,7 +175321,7 @@ Effective width
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175325,7 +175330,7 @@ Effective width
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175334,7 +175339,7 @@ leff
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175352,7 +175357,7 @@ Out
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -175370,7 +175375,7 @@ real
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="false" bottomline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
