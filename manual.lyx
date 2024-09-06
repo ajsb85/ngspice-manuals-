@@ -82590,6 +82590,54 @@ name "sec:digital-devices-HDL"
 Digital devices defined by a Hardware Description Language
 \end_layout
 
+\begin_layout Standard
+Ngspice can make a digital device from a description in a Hardware Description
+ Language, such as Verilog (not yet VHDL).
+ There are several ways that can be done, including running the HDL code
+ in a separate process, or compiling directly to a partial netlist.
+ The current Ngspice source code and binary packages also have support for
+ two more direct methods: HDL files may be compiled by either 
+\begin_inset CommandInset href
+LatexCommand href
+name "Verilator"
+target "https://www.veripool.org/verilator/"
+literal "false"
+
+\end_inset
+
+ or 
+\begin_inset CommandInset href
+LatexCommand href
+name "Icarus Verilog"
+target "https://steveicarus.github.io/iverilog/"
+literal "false"
+
+\end_inset
+
+ and the output file may be loaded into an instance of the d_cosim XSPICE
+ code model (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:d_cosim"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ (Warning: using multiple d_cosim instances in a circuit requires careful
+ planning.) 
+\end_layout
+
+\begin_layout Standard
+The steps for using such a digital device are these: write HDL code whose
+ top-level module defines the device behaviour; the HDL file is compiled
+ into a form acceptable by d_cosim; and the netlist contains device and
+ model lines to include the new device in a circuit.
+ 
+\end_layout
+
 \begin_layout Subsection
 Using
 \begin_inset Index idx
@@ -82605,45 +82653,8 @@ Verilog digital modules
 \end_layout
 
 \begin_layout Standard
-Ngspice can make a digital device from its description in a Hardware Description
- Language, such as Verilog (not yet VHDL).
- There are several ways that can be done, but the current Ngspice source
- code and binary packages have direct support for only one method: HDL files
- may be compiled by 
-\begin_inset CommandInset href
-LatexCommand href
-name "Verilator"
-target "https://www.veripool.org/verilator/"
-literal "false"
-
-\end_inset
-
- into a shared library or Windows DLL that can be loaded into an instance
- of the d_cosim XSPICE code model (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "subsec:d_cosim"
-plural "false"
-caps "false"
-noprefix "false"
-
-\end_inset
-
-).
- (Warning: using multiple d_cosim instances in a circuit requires careful
- planning.) Verilog version 4.210 or later is required.
-\end_layout
-
-\begin_layout Standard
-The steps for using such a digital device are these: write HDL code whose
- top-level module defines the device behaviour; the HDL file is compiled
- into a shared library/DLL acceptable by d_cosim; and the netlist contains
- device and model lines to include the new device in a circuit.
- Example netlist and Verilog code can be found at examples/xspice/verilator.
-\end_layout
-
-\begin_layout Standard
-The compilation step is not straightforward, as 
+When using Verilator, version 4.210 or later is required.
+ The compilation step is not straightforward, as 
 \begin_inset Quotes eld
 \end_inset
 
@@ -82651,8 +82662,8 @@ glue code
 \begin_inset Quotes erd
 \end_inset
 
- must be added to the C++ software created by Verilator so that it can be
- attached to a d_cosim instance.
+ must be added to the C++ software created by Verilator's compiler so that
+ it can be attached to a d_cosim instance.
  A script is provided to make this step easier:
 \end_layout
 
@@ -82672,8 +82683,11 @@ ngspice vlnggen source.v
 \end_layout
 
 \begin_layout Standard
-Ngspice is used to run the script, vlnggen, passing the Verilog source file,
+Ngspice is used to run the script vlnggen, passing the Verilog source file,
  source.v, as input.
+ The script analyses C++ code output from Verilator and creates additional
+ code to describe the ports of the top-level module.
+ Then all the generated code is compiled.
  The output will be a shared library/DLL called source.so/source.DLL that
  may be used in the netlist as:
 \end_layout
@@ -82687,7 +82701,7 @@ status open
 
 ahdldevice [ inputs ...
  ] [ outputs ...
- ] null dmod
+ ]dmod
 \end_layout
 
 \begin_layout Plain Layout
@@ -82696,7 +82710,7 @@ ahdldevice [ inputs ...
 \begin_inset Quotes erd
 \end_inset
 
-some/path/source.so
+some/path/source
 \begin_inset Quotes erd
 \end_inset
 
@@ -82709,23 +82723,10 @@ some/path/source.so
 \end_layout
 
 \begin_layout Standard
-(Here 
-\begin_inset Quotes eld
-\end_inset
-
-null
-\begin_inset Quotes erd
-\end_inset
-
- represents possible 
-\begin_inset Quotes eld
-\end_inset
-
-inout
-\begin_inset Quotes erd
-\end_inset
-
- ports that Verilator does not fully support.)
+Formally, a third list of nodes may be included in the device instance line.
+ If present, they are matched against inout ports of the top-level Verilog
+ module.
+ But Verilator does not fully support inout ports.
 \end_layout
 
 \begin_layout Standard
@@ -82740,7 +82741,7 @@ Additional arguments to vlnggen may be other HDL source files or options:
 \end_inset
 
  before them to mark the end of ngspice options.
- (At present, Verilator's 
+ Verilator's 
 \begin_inset Quotes eld
 \end_inset
 
@@ -82748,8 +82749,27 @@ Additional arguments to vlnggen may be other HDL source files or options:
 \begin_inset Quotes erd
 \end_inset
 
- option is not supported).
- The output file is named from the first Verilog source file (*.v) that is
+ option must be passed this way if delays are used in the Verilog source,
+ so to use time delays in the Verilog source the command may be:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngspice vlnggen -- --timing pwm.v
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The output file is named from the first Verilog source file (*.v) that is
  listed, or is 
 \begin_inset Quotes eld
 \end_inset
@@ -82778,6 +82798,166 @@ For each port type the connected event nodes are assigned to bits of the
  in either direction.
 \end_layout
 
+\begin_layout Standard
+Example netlist and Verilog code can be found at examples/xspice/verilator,
+ with instructions in README.txt.
+\end_layout
+
+\begin_layout Subsection
+Using Icarus Verilog, and code model d_cosim
+\end_layout
+
+\begin_layout Standard
+Icarus Verilog handles a larger subset of the full SystemVerilog specification
+ than Verilator and compiles primarily into interpereted code.
+ Ngspice includes components to run the interpreter, VVP, inside an instance
+ of the d_cosim code model.
+ To use this feature, Verilog code is compiled as usual for Icarus Verilog:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+iverilog -o adc adc.v
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The output file is in a form that can be executed directly on Unix-like
+ systems or by VVP.EXE on Windows.
+ It may also be included in a co-simulation with Ngspice by including netlist
+ lines like:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+aivldevice [ inputs ...
+ ] [ outputs ...
+ ][ inouts ...
+ ]dmod
+\end_layout
+
+\begin_layout Plain Layout
+
+.model dmod d_cosim simulation=
+\begin_inset Quotes erd
+\end_inset
+
+ivlng
+\begin_inset Quotes erd
+\end_inset
+
+ sim_args=[
+\begin_inset Quotes eld
+\end_inset
+
+adc
+\begin_inset Quotes erd
+\end_inset
+
+]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Here, ports of the top-level Verilog module are matched to ngspice nodes
+ as for Verilator.
+ Additional string values for the sim_args parameter will be passed to the
+ Verilog simulation as though included in a command line.
+\end_layout
+
+\begin_layout Standard
+The timescale should always be set in Verilog source, even if no delays
+ are used.
+ The reason is that even without delays, VVP seems to schedule output to
+ the next internal clock tick, and SPICE and Verilog times are bound as
+ tight as possible.
+ The precision should be small compared to the expected transient simulation
+ step.
+\end_layout
+
+\begin_layout Standard
+While the user's setup for co-simulation with Icarus Verilog should be simple,
+ the underlying mechanism is somewhat elaborate.
+ In addition to the d_cosim code model that is included in ngspice's digital.cm
+ dynamic library, three more dynamic libraries are loaded: ivlng.so/.DLL is
+ specified by d_cosim's 
+\begin_inset Quotes eld
+\end_inset
+
+simulation
+\begin_inset Quotes erd
+\end_inset
+
+ parameter; it loads libvvp.so/.DLL, the dynamic library version of Icarus
+ Verilog's simulation engine; and that in turn loads ivlng.vpi, a Verilog
+ VPI module.
+ Additionally, libvvp loads the compiled Verilog code, here the file 
+\begin_inset Quotes eld
+\end_inset
+
+adc
+\begin_inset Quotes erd
+\end_inset
+
+.
+ The files for ivlng.so/.DLL and ivlng.vpi are built and installed with ngspice.
+ For libvvp to be available, Icarus Verilog must be configured with 
+\begin_inset Quotes eld
+\end_inset
+
+–enable-libvvp
+\begin_inset Quotes erd
+\end_inset
+
+ before building.
+\end_layout
+
+\begin_layout Standard
+NOTE: At the time of writing, libvvp is not a released feature, and Icarus
+ Verilog must be built from current development source.
+\end_layout
+
+\begin_layout Standard
+In case of problems, relative or absolute paths to all components can be
+ set as parameters.
+ The lib_args parameter of d_cosim can be used to set: path to libvvp.so/.DLL;
+ path to ivlng.vpi; and the path to a VVP log file.
+ Note that null strings are ignored, so if libvvp is on the standard dynamic
+ library search path (as it should be), it may be specified as 
+\begin_inset Quotes eld
+\end_inset
+
+libvvp
+\begin_inset Quotes erd
+\end_inset
+
+, but must be set.
+\end_layout
+
+\begin_layout Standard
+Example netlists can be found at examples/xspice/icarus_verilog, with instructio
+ns in README.txt.
+ The Verilog code is shared with the Verilator examples.
+\end_layout
+
 \begin_layout Subsection
 Using independent processes (e.g.
  C coded), pipes, and code model d_process
@@ -82800,8 +82980,10 @@ literal "false"
 \end_inset
 
 , has been provided by Uros Platise at Isotel.
- His d_process code model has been enhanced to serve also MS Windows and
- is included in ngspice since version 42.
+ His d_process code model has been enhanced to serve also MS Windows anUsing
+ independent processes (e.g.
+ C coded), pipes, and code model d_processd is included in ngspice since
+ version 42.
 \end_layout
 
 \begin_layout Subsection
