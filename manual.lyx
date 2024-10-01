@@ -22284,6 +22284,12 @@ Offset
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:External-voltage-or"
+
+\end_inset
+
 External voltage or current input
 \end_layout
 
@@ -22333,11 +22339,23 @@ Iex i1 i2 dc 0 external <m = xx>
 \begin_layout Standard
 Voltages or currents may be set from the calling process, if ngspice is
  compiled as a shared library and loaded by the process.
- See Chapt.
- 
+ See Chapter 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:Callback-functions-1"
+reference "chap:ngspice-as-shared"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "GetVSRCData"
+plural "false"
+caps "false"
+noprefix "false"
 
 \end_inset
 
@@ -130628,6 +130646,30 @@ So you may send an input `file' with a netlist to ngspice, start the simulation
  in a separate thread, read back simulation data at each time point, stop
  the simulator depending on some condition, alter device or model parameters
  and then resume the simulation.
+ Specific node values may be controlled during simulation by EXTERNAL voltage
+ or current sources (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:External-voltage-or"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+ The simulator calls back to the user program at each simulation step to
+ request new values (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "GetVSRCData"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Standard
@@ -132235,6 +132277,109 @@ Upon initialization, called once per event node to build up a dictionary
  of nodes.
 \end_layout
 
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "GetVSRCData"
+
+\end_inset
+
+typedef int (GetVSRCData)(double*, double, char*, int, void*)
+\end_layout
+
+\begin_layout Description
+double* return voltage value
+\end_layout
+
+\begin_layout Description
+double actual time
+\end_layout
+
+\begin_layout Description
+char* node name
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+Ask for a VSRC EXTERNAL voltage value.
+ The independent voltage source (see Chapt.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Independent-Sources-for"
+
+\end_inset
+
+) with EXTERNAL option (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:External-voltage-or"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) sets a voltage value to the node defined in the netlist and named here
+ at the time returned by the simulator.
+ 
+\end_layout
+
+\begin_layout Subsubsection
+typedef int (GetISRCData)(double*, double, char*, int, void*)
+\end_layout
+
+\begin_layout Description
+double* return current value
+\end_layout
+
+\begin_layout Description
+double actual time
+\end_layout
+
+\begin_layout Description
+char* node name
+\end_layout
+
+\begin_layout Description
+int identification number of calling ngspice shared lib
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Standard
+Ask for ISRC EXTERNAL value.
+ The independent current source (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Independent-Sources-for"
+
+\end_inset
+
+) with EXTERNAL option (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:External-voltage-or"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+) allows setting a current value to the node defined by the netlist and
+ named here at the time returned by the simulator.
+ 
+\end_layout
+
 \begin_layout Section
 General remarks on using the API
 \end_layout
@@ -133686,84 +133831,6 @@ name "subsec:Callback-functions-1"
 \end_inset
 
 Additional callback functions
-\end_layout
-
-\begin_layout Subsubsection
-typedef int (GetVSRCData)(double*, double, char*, int, void*)
-\end_layout
-
-\begin_layout Description
-double* return voltage value
-\end_layout
-
-\begin_layout Description
-double actual time
-\end_layout
-
-\begin_layout Description
-char* node name
-\end_layout
-
-\begin_layout Description
-int identification number of calling ngspice shared lib
-\end_layout
-
-\begin_layout Description
-void* return pointer received from caller
-\end_layout
-
-\begin_layout Standard
-Ask for a VSRC EXTERNAL voltage value.
- The independent voltage source (see Chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Independent-Sources-for"
-
-\end_inset
-
-) with EXTERNAL option sets a voltage value to the node defined in the netlist
- and named here at the time returned by the simulator.
- 
-\end_layout
-
-\begin_layout Subsubsection
-typedef int (GetISRCData)(double*, double, char*, int, void*)
-\end_layout
-
-\begin_layout Description
-double* return current value
-\end_layout
-
-\begin_layout Description
-double actual time
-\end_layout
-
-\begin_layout Description
-char* node name
-\end_layout
-
-\begin_layout Description
-int identification number of calling ngspice shared lib
-\end_layout
-
-\begin_layout Description
-void* return pointer received from caller
-\end_layout
-
-\begin_layout Standard
-Ask for ISRC EXTERNAL value.
- The independent current source (see Chapt.
- 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Independent-Sources-for"
-
-\end_inset
-
-) with EXTERNAL option allows setting a current value to the node defined
- by the netlist and named here at the time returned by the simulator.
- 
 \end_layout
 
 \begin_layout Subsubsection
