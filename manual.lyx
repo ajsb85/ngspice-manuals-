@@ -84451,6 +84451,32 @@ uic
  dc solution.
 \end_layout
 
+\begin_layout Standard
+The 
+\family typewriter
+wrnodev
+\family default
+ command 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Wrnodev:-Write-node"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ saves node voltages in 
+\family typewriter
+.ic
+\family default
+ format so that they may re-input by 
+\family typewriter
+.include
+\family default
+.
+\end_layout
+
 \begin_layout Section
 \begin_inset CommandInset label
 LatexCommand label
@@ -119409,7 +119435,14 @@ appendwrite
 \end_layout
 
 \begin_layout Subsection
-Wrnodev: Write node voltage values to a file (.ic=xx format)
+Wrn
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Wrnodev:-Write-node"
+
+\end_inset
+
+odev: Write node voltage values to a file (.ic=xx format)
 \end_layout
 
 \begin_layout Standard
