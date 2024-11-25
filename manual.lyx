@@ -1381,37 +1381,119 @@ The ngspice simulator supports the following different types of analysis:
 \end_layout
 
 \begin_layout Enumerate
-DC Analysis (Operating Point and DC Sweep)
+DC Analysis (Operating Point and DC Sweep) (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.DC:-DC-Transfer"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.OP:-Operating-Point"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Enumerate
-AC Small-Signal Analysis
+AC Small-Signal Analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.AC:-Small-Signal-AC"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Enumerate
-Transient Analysis
+Transient Analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.TRAN:-Transient-Analysis"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Enumerate
-Pole-Zero Analysis
+Pole-Zero Analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.PZ:-Pole-Zero-Analysis"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Enumerate
-Small-Signal Distortion Analysis
+Small-Signal Distortion Analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.DISTO:-Distortion-Analysis"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Enumerate
-Sensitivity Analysis
+Sensitivity Analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SENS"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Enumerate
-Noise Analysis
+Noise Analysis (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.NOISE:-Noise-Analysis"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+)
 \end_layout
 
 \begin_layout Standard
-Applications that are exclusively analog can make use of all analysis modes
- with the exception of Code Model subsystem that do not implements Pole-Zero,
- Distortion, Sensitivity and Noise analyses.
+The different types of analysis are described below, the cross-references
+ above are to the netlist directives used to request them.
+ Applications that are exclusively analog can make use of all analysis modes
+ with the exception of the Code Model subsystem that does not implement
+ Pole-Zero, Distortion, Sensitivity and Noise analyses.
  Event-driven applications that include digital and User-Defined Node types
  may make use of DC (operating point and DC sweep) and Transient only.
  
@@ -7087,7 +7169,7 @@ ity to the circuit description language.
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "subsec:.param-line"
+name "subsec:.param"
 
 \end_inset
 
@@ -7394,6 +7476,12 @@ str2
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Brace-expressions"
+
+\end_inset
+
 Brace expressions in circuit elements:
 \end_layout
 
@@ -9785,11 +9873,23 @@ Confusion may arise in ngspice because of its multiple numerical expression
 \family typewriter
 .param
 \family default
- lines and the brace expressions (see Chapt.
- 
+ lines and the brace expressions (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:func"
+reference "subsec:.param"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Brace-expressions"
+plural "false"
+caps "false"
+noprefix "false"
 
 \end_inset
 
@@ -10600,7 +10700,7 @@ Parameters (Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -10680,7 +10780,7 @@ reference "sec:B-source-(ASRC)"
  listed in 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -10735,7 +10835,7 @@ after
  Parameters from 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -10767,7 +10867,7 @@ reference "sec:Expressions,-Functions,-and"
 ) will deviate from the one for parameters or B sources listed in 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -10786,7 +10886,7 @@ reference "sec:B-source-(ASRC)"
 If you want to use parameters from 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -14084,7 +14184,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -15671,7 +15771,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -17160,7 +17260,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -25343,7 +25443,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -25487,7 +25587,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -26186,7 +26286,7 @@ reference "sec:B-source-(ASRC)"
  It may contain parameters (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
@@ -139165,7 +139265,7 @@ The ngspice frontend (with its 'numparam' parser) contains the
  
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.param-line"
+reference "subsec:.param"
 
 \end_inset
 
