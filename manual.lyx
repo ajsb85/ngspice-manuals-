@@ -3804,7 +3804,7 @@ reference "subsec:.SAVE-Lines"
  start a sensitivity analysis (
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:.SENS:-DC-or"
+reference "subsec:.SENS"
 
 \end_inset
 
@@ -86358,7 +86358,7 @@ print all
 \begin_layout Subsection
 \begin_inset CommandInset label
 LatexCommand label
-name "subsec:.SENS:-DC-or"
+name "subsec:.SENS"
 
 \end_inset
 
@@ -86395,22 +86395,22 @@ status open
 
 \begin_layout Plain Layout
 
-.SENS OUTVAR
+.SENS OUTVAR [< filter ...>] [DC]
 \end_layout
 
 \begin_layout Plain Layout
 
-.SENS OUTVAR AC DEC ND FSTART FSTOP
+.SENS OUTVAR [< filter ...>] AC DEC ND FSTART FSTOP
 \end_layout
 
 \begin_layout Plain Layout
 
-.SENS OUTVAR AC OCT NO FSTART FSTOP
+.SENS OUTVAR [< filter ...>] AC OCT NO FSTART FSTOP
 \end_layout
 
 \begin_layout Plain Layout
 
-.SENS OUTVAR AC LIN NP FSTART FSTOP
+.SENS OUTVAR [< filter ...>] AC LIN NP FSTART FSTOP
 \end_layout
 
 \end_inset
@@ -86439,7 +86439,7 @@ status open
 
 \begin_layout Plain Layout
 
-.SENS I(VTEST)
+.SENS I(VTEST) rbias m*_* q*:*
 \end_layout
 
 \end_inset
@@ -86453,14 +86453,14 @@ status open
 \end_layout
 
 \begin_layout Standard
-The sensitivity of OUTVAR to all non-zero device parameters is calculated
- when the SENS analysis is specified.
+The sensitivity of OUTVAR to device and model parameters is calculated when
+ the SENS analysis is specified.
  OUTVAR is a circuit variable (node voltage or voltage-source branch current).
  The first form calculates sensitivity of the DC operating-point value of
  OUTVAR.
  The second form calculates sensitivity of the AC values of OUTVAR.
- The parameters listed for AC sensitivity are the same as in an AC analysis
- (see 
+ The sweep parameters listed for AC sensitivity are the same as in an AC
+ analysis (see 
 \family typewriter
 .AC
 \family default
@@ -86468,6 +86468,32 @@ The sensitivity of OUTVAR to all non-zero device parameters is calculated
  The output values are in dimensions of change in output per unit change
  of input (as opposed to percent change in output or per percent change
  of input).
+\end_layout
+
+\begin_layout Standard
+By default, all modifiable, real-valued parameters are varied and an output
+ vector is created for each.
+ For primary device parameters, that may be written directly after the node
+ list, the vector name is the device name.
+ (Examples are resistance and inductance.) Otherwise vector names have the
+ form 
+\shape italic
+device_parameter
+\shape default
+ for device parameters, and 
+\shape italic
+model:parameter
+\shape default
+ for model parameters.
+\end_layout
+
+\begin_layout Standard
+Optional filter strings allow selection of the parameters to be varied and
+ recorded by matching potential vector names.
+ The filter strings may include '*' to match any substring or '?' that will
+ match any single character (a byte, not a complete multibyte character).
+ So, in the example above, a specific resistor, all device parameters for
+ MOSFETS and all model parameters for BJTs are selected.
 \end_layout
 
 \begin_layout Subsection
@@ -114322,12 +114348,12 @@ status open
 
 \begin_layout Plain Layout
 
-sens output_variable
+sens output_variable [filter ...]
 \end_layout
 
 \begin_layout Plain Layout
 
-sens output_variable ac ( DEC | OCT | LIN ) N Fstart Fstop
+sens out_var [filter ...] ac (DEC|OCT|LIN) N Fstart Fstop
 \end_layout
 
 \end_inset
@@ -114341,10 +114367,9 @@ sens output_variable ac ( DEC | OCT | LIN ) N Fstart Fstop
 \end_layout
 
 \begin_layout Standard
-Perform a Sensitivity analysis.
-
+Perform a Sensitivity analysis
 \family typewriter
- output_variable
+: output_variable
 \family default
  is either a node voltage (ex.
  
@@ -114365,6 +114390,17 @@ i(vtest)
  The output values are in dimensions of change in output per unit change
  of input (as opposed to percent change in output or per percent change
  of input).
+ See 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.SENS"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+ for further details.
 \end_layout
 
 \begin_layout Subsection
