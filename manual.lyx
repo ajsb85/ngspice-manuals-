@@ -149826,11 +149826,11 @@ _TIMEPOINT
 TIME is a double representing the current analysis time in a transient analysis.
  T(n) is a double vector giving the analysis time for a specific analog
  time-point in a transient analysis, where n takes the value 0 or 1.
- T(0) is equal to TIME.
+ T(0) is equal to TIME in ANALOG calls, but in EVENT calls TIME lies between
+ T(1) and T(0).
  T(1) is the last accepted time-point.
  (T(0) - T(1)) is the time-step (i.e., the delta-time value) associated with
  the current time.
- The T(x) macro is valid only during ANALOG calls (CALL TYPE == ANALOG).
  The difference between the TIME values in two successive calls to a code
  model function may be zero, or even negative if the analog simulator reduces
  the time-step while seeking convergence.
@@ -151615,8 +151615,8 @@ index
 \bar no
 \noun off
 \color none
-Current and previous analysis times (T(0) = TIME = current analysis time,
- T(1) = previous analysis time)
+Current and previous analysis times (T(0) = current analysis time, T(1)
+ = previous analysis time)
 \family default
 \series default
 \shape default
@@ -151626,7 +151626,7 @@ Current and previous analysis times (T(0) = TIME = current analysis time,
 \noun default
 \color inherit
 .
- Valid only in analog calls.
+ 
 \end_layout
 
 \end_inset
@@ -151729,7 +151729,7 @@ double
 \bar no
 \noun off
 \color none
-Current analysis time (same as T(0))
+Current analysis time (same as T(0) for ANALOG calls)
 \family default
 \series default
 \shape default
@@ -151739,6 +151739,7 @@ Current analysis time (same as T(0))
 \noun default
 \color inherit
 .
+ In EVENT calls it is the event time and may lie between T(1) and T(0).
 \end_layout
 
 \end_inset
@@ -151810,10 +151811,6 @@ Accessor macros
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Plain Layout
 
 \end_layout
 
@@ -152907,6 +152904,17 @@ cm_analog_set_perm_bkpt()
 cm_analog_set_perm_bkpt()
 \family default
  apply to this function as well.
+\end_layout
+
+\begin_layout Standard
+All three functions return 0 when a breakpoint or queued event has been
+ created.
+ Otherwise the return value is non-zero and an error message has been set
+ for 
+\family typewriter
+cm_message_get_errmsg()
+\family default
+.
 \end_layout
 
 \begin_layout Subsubsection
