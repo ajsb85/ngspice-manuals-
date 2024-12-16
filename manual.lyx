@@ -119650,6 +119650,47 @@ If variable
 appendwrite
 \series default
  is set, the data may be added to an existing file.
+ If variable 
+\series bold
+nopadding 
+\series default
+is set, fewer output values are written in each group as shorter vectors
+ are exhausted.
+ Otherwise dummy zero values are inserted.
+ The 
+\begin_inset Quotes eld
+\end_inset
+
+
+\series bold
+dims=
+\series default
+
+\begin_inset Quotes erd
+\end_inset
+
+ flag in the header identifies vectors with non-default length or dimensions.
+ If variable 
+\series bold
+keep#branch 
+\series default
+is set, vector names with 
+\begin_inset Quotes eld
+\end_inset
+
+name#branch
+\begin_inset Quotes erd
+\end_inset
+
+ syntax are not converted to 
+\begin_inset Quotes eld
+\end_inset
+
+i(name)
+\begin_inset Quotes erd
+\end_inset
+
+ in the raw file header.
 \end_layout
 
 \begin_layout Subsection
@@ -122488,6 +122529,14 @@ noglob
 \family default
  is unset and a global expression cannot be matched, use the global characters
  literally instead of complaining.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+nopadding
+\family default
+ Don't insert padding values in raw files.
 \end_layout
 
 \begin_layout Description
