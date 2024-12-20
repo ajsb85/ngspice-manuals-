@@ -96255,34 +96255,56 @@ Simulation time
 Simulating large circuits may take an considerable amount of CPU time.
  If this is of importance, you should compile ngspice with the flags for
  optimum speed, set during configuring ngspice compilation.
- Under Linux, MINGW, and CYGWIN you should select the following option to
- disable the debug mode, which slows down ngspice:
-\end_layout
+ Under Linux, MINGW, CYGWIN, and macOS there are bash scripts for compiling
+ in the main directory of the ngspice distribution, see chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "cha:Compilation-notes"
 
-\begin_layout Standard
+\end_inset
 
-\family typewriter
-./configure --disable-debug
-\end_layout
-
-\begin_layout Standard
-Adding 
-\family typewriter
---disable-debug
-\family default
- will set the -O2 optimization flag for compiling and linking.
+.
+ The -O2 optimization flag for compiling and linking is used.
 \end_layout
 
 \begin_layout Standard
 Under MS Visual Studio, you will have to select the 
 \series bold
-release
+releaseOMP
 \series default
- version, which includes optimization for speed.
+ or release versions, which includes optimization for speed.
 \end_layout
 
 \begin_layout Standard
-If you have selected XSPICE (see Chapt.
+Several simulation periods contribute to CPU time usage.
+ There is the setup period, especially time consuming when externally contribute
+d PDKs have to be resolved, or large circuits are loaded.
+ Due to its data structure the KLU matrix solver (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:General-Options"
+
+\end_inset
+
+) may be advantageous here.
+ A lengthy (transient) simulation comprises of two activities: solving the
+ matrix and solving the non-linear device equations.
+ Again, KLU is often faster than Sparse while solving the matrix.
+ Device evaluation, especially for MOS transistors, is sped up by parallel
+ processing with OpenMP (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Ngspice-on-multi-core"
+
+\end_inset
+
+).
+ Finally data evaluation may take some additional time.
+ 
+\end_layout
+
+\begin_layout Standard
+XSPICE (see Chapt.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -96297,15 +96319,8 @@ reference "par:XSPICE-Software-User's"
 
 \end_inset
 
-) as part of your compilation configuration (by adding the option 
-\family typewriter
---enable-xspice
-\family default
- to your 
-\family typewriter
-./configure
-\family default
- command), the value of 
+) is enabled as part of your compilation configuration.
+ Then the value of 
 \series bold
 trtol
 \series default
@@ -96321,9 +96336,6 @@ reference "des:TRTOL"
  This may double or even triple the CPU time needed for any transient simulation
 , because the amount of time steps and thus iteration steps is more than
  doubled.
- For MS Visual Studio compilation there is currently no simple way to exclude
- XSPICE during compilation.
- 
 \end_layout
 
 \begin_layout Standard
@@ -96350,20 +96362,6 @@ reference "subsec:Set:-Set-the"
 ) and override the above trtol reduction.
  Beware however of precision or convergence issues if you use XSPICE 'A'
  devices, especially if xtrtol is set to values larger than 2.
-\end_layout
-
-\begin_layout Standard
-If your circuit is composed mostly of MOS transistors, and you have a multi-core
- processor at hand, you may benefit from OpenMP parallel processing, as
- described next (
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "sec:Ngspice-on-multi-core"
-
-\end_inset
-
-).
- 
 \end_layout
 
 \begin_layout Section
@@ -96395,13 +96393,13 @@ Using circuits containing mostly transistors and e.g.
  Thus, such functions should be parallelized, if possible.
  Solving the matrix takes about 10% to 50% of the CPU time, so parallel
  processing in the matrix solver is sometimes of secondary interest only!
- Further, such paralellization is difficult to achieve with our Sparse Matrix
- and KLU solvers.
+ Furthermore, such paralellization is difficult to achieve with our Sparse
+ and KLU matrix solvers.
 \end_layout
 
 \begin_layout Standard
-Another alternative is using CUSPICE, that is ngspice (current version 27)
- designed for running massively parallel on NVIDIA GPUs.
+Another alternative is using CUSPICE, that is ngspice (developpment based
+ on ngspice-27) designed for running massively parallel on NVIDIA GPUs.
  
 \begin_inset CommandInset href
 LatexCommand href
@@ -96926,48 +96924,15 @@ BSIM4 versions 4.5, 4.6.5, 4.7
 \series bold
 B4SOI, version 4.4
 \series default
-, not in any other SOI model.
+, not in any other SOI model and in models added by the OSDI interface.
  Older parameter files of version 4.6.x (x any number up to 5) are accepted,
  you have to check for compatibility.
 \end_layout
 
 \begin_layout Standard
-Under 
-\series bold
-Linux
-\series default
- you may run
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-./autogen.sh
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-./configure ...
- --enable-openmp
-\end_layout
-
-\begin_layout Standard
-
-\family typewriter
-make install
-\end_layout
-
-\begin_layout Standard
-The same has been tested under MS Windows with 
-\series bold
-CYGWIN
-\series default
- and 
-\series bold
-MINGW
-\series default
- as well and delivers similar results.
+OpenMP is enabled as a default during ngspice compilation with gcc on all
+ operating systems.
+ 
 \end_layout
 
 \begin_layout Standard
@@ -96977,7 +96942,7 @@ MS Windows
 \series default
  with 
 \series bold
-Visual Studio Professional
+Visual Studio
 \series default
  the preprocessor flag 
 \family typewriter
@@ -96987,9 +96952,7 @@ USE_OMP
 \family sans
 /openmp
 \family default
- flag in Visual Studio are enabled by default.
- Visual Studio 2015 and later offer OpenMP support inherently.
- 
+ flag in Visual Studio are enabled when selecting the ReleaseOMP configuration.
 \end_layout
 
 \begin_layout Standard
@@ -97052,9 +97015,9 @@ If you run
 \family sans
 ./configure
 \family default
- without 
+ with 
 \family typewriter
---enable-openmp
+--disable-openmp
 \family default
  (or without 
 \family typewriter
