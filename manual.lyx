@@ -3671,6 +3671,32 @@ reference "sec:.INCLUDE"
 \begin_layout Description
 
 \family typewriter
+.INCPSLT
+\family default
+ include part of the netlist with compatibility mode 
+\family typewriter
+'pslt'
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:.INCPSLT-1"
+
+\end_inset
+
+, 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.incpslt"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
 .LIB
 \family default
  include a library (
@@ -6956,6 +6982,112 @@ Frequently, portions of circuit descriptions will be reused in several input
  .INCLUDE
 \family default
  line in the original file.
+\end_layout
+
+\begin_layout Standard
+If the filename is a relative path and the file is not found, it is searched
+ for in the locations given by variable sourcepath 
+\begin_inset CommandInset ref
+LatexCommand eqref
+reference "sourcepath"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+.
+ There is no restriction on the file name imposed by ngspice beyond those
+ imposed by the local operating system.
+\end_layout
+
+\begin_layout Section
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:.INCPSLT-1"
+
+\end_inset
+
+.INCPSLT
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+General form:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.INCPSLT filename
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+Examples:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+.INCPSLT /users/spice/models/OPA1641.lib
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A special form of including a portion of a netlist: The included part is
+ treated as if its compatibility mode had been set to 
+\family typewriter
+'pslt'
+\family default
+, even if the main netlist has a different compatibility mode.
+ See also chapter 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:.incpslt"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Standard
@@ -98583,6 +98715,69 @@ reference "subsec:Compatibility-mode"
 'ps'
 \family default
 .
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:.incpslt"
+
+\end_inset
+
+.incpslt
+\end_layout
+
+\begin_layout Standard
+A special command to include model files is needed if the compatibility
+ mode is set to 
+\family typewriter
+'hs'
+\family default
+, for reading data from a PDK (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode-1-4"
+
+\end_inset
+
+), but you want to co-simulate this (integrated) circuit together with for
+ example a power device which has a model that requires the compatibility
+ mode 
+\family typewriter
+'pslt'
+\family default
+.
+ The command
+\end_layout
+
+\begin_layout LyX-Code
+.incpslt filename
+\end_layout
+
+\begin_layout Standard
+treats the included netlist from file 
+\family typewriter
+filename
+\family default
+, e.g.
+ a subcircuit device model, as if its compatibility mode had been set to
+ 
+\family typewriter
+'pslt'
+\family default
+ (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Compatibility-mode-1-1-1"
+
+\end_inset
+
+), but otherwise the netlist (including library handling) is treated according
+ to compatibility mode given at top level, typically 
+\family typewriter
+'hs'
+\family default
+ or none.
 \end_layout
 
 \begin_layout Subsubsection
