@@ -131972,6 +131972,24 @@ reference "sec:ngspice-parallel"
 \end_layout
 
 \begin_layout Subsubsection
+int ngSpice_Reset(void)
+\end_layout
+
+\begin_layout Standard
+Reset the complete shared library: remove all data like using the 'quit'
+ command, then also undo all initializations.
+ Any allocated memory is freed.
+ To restart ngspice, a new initialization (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+) is required.
+\end_layout
+
+\begin_layout Subsubsection
 int ngSpice_Command(char*)
 \end_layout
 
