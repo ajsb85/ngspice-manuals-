@@ -100154,6 +100154,22 @@ During a transient simulation a vector 'speedcheck' is generated in the
  down.
 \end_layout
 
+\begin_layout Standard
+When ngspice is used as a shared library (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "chap:ngspice-as-shared"
+
+\end_inset
+
+), the complete netlist sent to ngspice by the calling process is returned
+ to the caller by the callback function 
+\family typewriter
+printfcn
+\family default
+.
+\end_layout
+
 \begin_layout Subsection
 miscellaneous
 \end_layout
