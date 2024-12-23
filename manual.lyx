@@ -100168,6 +100168,7 @@ reference "chap:ngspice-as-shared"
 printfcn
 \family default
 .
+ Also return each command received by the caller.
 \end_layout
 
 \begin_layout Subsection
@@ -132214,6 +132215,17 @@ int ngSpice_nospinit(void)
 Set variable no_spinit: do not search for or read initialization file
 \family typewriter
  spinit
+\end_layout
+
+\begin_layout Subsubsection
+int ngSpice_nospiceinit(void)
+\end_layout
+
+\begin_layout Standard
+Set variable no_spiceinit: do not search for or read user initialization
+ file
+\family typewriter
+ .spiceinit
 \end_layout
 
 \begin_layout Subsubsection
