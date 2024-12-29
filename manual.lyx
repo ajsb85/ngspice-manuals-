@@ -140,7 +140,6 @@ Holger Vogt, Giles Atkinson, Paolo Nenzi
 \end_inset
 
 December 29th, 2024 
-
 \end_layout
 
 \begin_layout Standard
@@ -486,7 +485,7 @@ Kevin Aylward, Warden of the King's Ale
 \end_layout
 
 \begin_layout Section*
-Preface to the current edition (as of Nov 2023)
+Preface to the current edition (as of Dec 2024)
 \end_layout
 
 \begin_layout Standard
@@ -527,7 +526,7 @@ Holger Vogt
 \end_layout
 
 \begin_layout Standard
-Mülheim, 2023
+Mülheim, 2024
 \end_layout
 
 \begin_layout Chapter*
@@ -945,6 +944,9 @@ Ngspice supports mixed-signal simulation through the integration of XSPICE
  XSPICE software, developed as an extension to Spice3C1 by GeorgiaTech,
  has been enhanced and ported to ngspice to provide `board' level and mixed-sign
 al simulation.
+ Digital Verilog modules, compiled with Verilator or Icarus Verilog, can
+ be attached.
+ Communication with (C coded) processes via pipes may be established.
 \end_layout
 
 \begin_layout Standard
