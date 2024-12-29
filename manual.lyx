@@ -65652,16 +65652,40 @@ Null_Allowed:       yes
 \begin_layout Description
 Description: The Hysteresis block is a simple buffer stage that provides
  hysteresis of the output with respect to the input.
- The in low and in high parameter values specify the center voltage or current
- inputs about which the hysteresis effect operates.
- The output values are limited to out lower limit and out upper limit.
+ The 
+\family typewriter
+in_low
+\family default
+ and 
+\family typewriter
+in_high
+\family default
+ parameter values specify the center voltage or current inputs about which
+ the hysteresis effect operates.
+ The output values are limited to 
+\family typewriter
+out_lower_limit
+\family default
+ and 
+\family typewriter
+out_upper_limit
+\family default
+.
  The value of 
 \family typewriter
 hyst
 \family default
- is added to the in low and in high points in order to specify the points
- at which the slope of the hysteresis function would normally change abruptly
- as the input transitions from a low to a high value.
+ is added to the 
+\family typewriter
+in_low
+\family default
+ and
+\family typewriter
+ in_high
+\family default
+ points in order to specify the points at which the slope of the hysteresis
+ function would normally change abruptly as the input transitions from a
+ low to a high value.
  Likewise, the value of 
 \family typewriter
 hyst
