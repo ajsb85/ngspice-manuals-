@@ -84353,6 +84353,26 @@ ELEMENT Specific options
 \end_layout
 
 \begin_layout Description
+diode_cj0=x Add optional diode junction capacitance, if none is defined
+ in the .model statement.
+ Example call: 
+\family typewriter
+.options diode_cj0=20p
+\family default
+.
+\end_layout
+
+\begin_layout Description
+diode_rser=x Add optional diode series resistance, if none is defined in
+ the .model statement.
+ Example call: 
+\family typewriter
+.options diode_rser=20m
+\family default
+.
+\end_layout
+
+\begin_layout Description
 BADMOS3 Use the older version of the MOS3 model with the `kappa' discontinuity.
 \end_layout
 
