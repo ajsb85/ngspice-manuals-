@@ -131582,7 +131582,7 @@ typedef struct vecinfo
 
 \begin_layout Plain Layout
 
-   int number;       /* number of vector, as position in the
+   int number;       /* number of the vector, its position in the
 \end_layout
 
 \begin_layout Plain Layout
@@ -131592,22 +131592,22 @@ typedef struct vecinfo
 
 \begin_layout Plain Layout
 
-   char *vecname;    /* name of the actual vector */
+   char *vecname;    /* name of the vector */
 \end_layout
 
 \begin_layout Plain Layout
 
-   bool is_real;     /* TRUE if the actual vector has real data */
+   bool is_real;     /* TRUE if the vector has real data */
 \end_layout
 
 \begin_layout Plain Layout
 
-   void *pdvec;      /* a void pointer to struct dvec *d, the
+   void *pdvec;      /* a void pointer to struct dvec *d,
 \end_layout
 
 \begin_layout Plain Layout
 
-                        actual vector */
+                        containing the data array of the vector */
 \end_layout
 
 \begin_layout Plain Layout
@@ -131814,17 +131814,17 @@ typedef struct vecvalues {
 
 \begin_layout Plain Layout
 
-    char* name;      /* name of a specific vector */
+    char* name;      /* name of the vector */
 \end_layout
 
 \begin_layout Plain Layout
 
-    double creal;    /* actual data value */
+    double creal;    /* data value added to the vector */
 \end_layout
 
 \begin_layout Plain Layout
 
-    double cimag;    /* actual data value */
+    double cimag;    /* data value added to the vector */
 \end_layout
 
 \begin_layout Plain Layout
@@ -131898,18 +131898,22 @@ typedef struct vecvaluesall {
 
 \begin_layout Plain Layout
 
-    int vecindex;      /* index of actual set of vectors, i.e.
- 
+    int vecindex;      /* current index for all vectors in
 \end_layout
 
 \begin_layout Plain Layout
 
-                          the number of accepted data points */
+                          the plot, being equal to the 
 \end_layout
 
 \begin_layout Plain Layout
 
-    pvecvalues *vecsa; /* values of actual set of vectors, 
+                          number of accepted data points */
+\end_layout
+
+\begin_layout Plain Layout
+
+    pvecvalues *vecsa; /* access to each vector in the plot, 
 \end_layout
 
 \begin_layout Plain Layout
@@ -131930,6 +131934,23 @@ typedef struct vecvaluesall {
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+When a new simulation (op, dc, ac, tran etc.) is started, a new 'plot' structure
+ (see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Plots"
+
+\end_inset
+
+) with its vectors is set up.
+ Several data structures, as described above, are set up as well, belonging
+ to this 'plot': pvecinfo with vecinfo for each vector, vecinfoall, vecvaluesall
+, pvecvalues, and vecvalues for each vector.
+ Their pointers are kept constant during the current simulation, they are
+ created anew when another simulation is executed.
 \end_layout
 
 \begin_layout Subsection
