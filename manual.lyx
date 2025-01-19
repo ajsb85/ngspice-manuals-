@@ -120273,10 +120273,22 @@ file
 \begin_layout Standard
 In the active plot the following is required: vectors 
 \series bold
-frequency, S11 S12 S21 S22
+frequency, S_1_1
 \series default
-, all having the same length and complex values (as a result of an ac analysis),
- and vector 
+,
+\series bold
+ S_1_2
+\series default
+,
+\series bold
+ S_2_1
+\series default
+, and
+\series bold
+ S_2_2
+\series default
+, all having the same length and having complex values (as a result of an
+ ac analysis), and vector 
 \series bold
 Rbase
 \series default
@@ -120296,7 +120308,7 @@ reference "sec:Scattering-parameters"
 The file format is Touchstone® Version 1, ASCII, frequency in Hz, real and
  imaginary parts of 
 \series bold
-Snn
+S_n_n
 \series default
  versus frequency.
 \end_layout
