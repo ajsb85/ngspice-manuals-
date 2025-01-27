@@ -18377,7 +18377,7 @@ v1 1 0 DC 0.0 PWL(0 0 2e-3 2 4e-3 0)
 
 \begin_layout Plain Layout
 
-*switch control voltage starting inside hysteresis window 
+*switch control voltage starting inside hysteresis window
 \end_layout
 
 \begin_layout Plain Layout
@@ -18422,7 +18422,7 @@ r3 3 33 10k
 
 \begin_layout Plain Layout
 
-vm3 33 0 dc 0 $ <--- measure the current
+vm3 0 33 dc 0 $ <--- measure the current
 \end_layout
 
 \begin_layout Plain Layout
@@ -18487,7 +18487,7 @@ w1 40 0 vm3 wswitch1 off
 
 \begin_layout Plain Layout
 
-.model wswitch1 csw  it=1m ih=0.2m ron=1 roff=10k
+.model wswitch1 csw it=1m ih=0.2m ron=1 roff=10k
 \end_layout
 
 \begin_layout Plain Layout
@@ -18507,12 +18507,17 @@ run
 
 \begin_layout Plain Layout
 
+set xbrushwidth=3
+\end_layout
+
+\begin_layout Plain Layout
+
 plot v(1) v(10)
 \end_layout
 
 \begin_layout Plain Layout
 
-plot v(10) vs v(1) $ <-- get hysteresis loop
+plot v(10) vs v(1) retraceplot $ <-- get hysteresis loop
 \end_layout
 
 \begin_layout Plain Layout
@@ -18522,7 +18527,7 @@ plot v(2) v(20) $ <--- different initial values
 
 \begin_layout Plain Layout
 
-plot v(20) vs v(2) $ <-- get hysteresis loop
+plot v(20) vs v(2) retraceplot $ <-- get hysteresis loop
 \end_layout
 
 \begin_layout Plain Layout
@@ -18532,12 +18537,12 @@ plot v(2) v(30) $ <--- different initial values
 
 \begin_layout Plain Layout
 
-plot v(30) vs v(2) $ <-- get hysteresis loop
+plot v(30) vs v(2) retraceplot $ <-- get hysteresis loop
 \end_layout
 
 \begin_layout Plain Layout
 
-plot v(40) vs vm3#branch $ <--- current controlled switch hysteresis
+plot v(40) vs vm3#branch retraceplot $ <--- current controlled switch hysteresis
 \end_layout
 
 \begin_layout Plain Layout
@@ -18548,10 +18553,6 @@ plot v(40) vs vm3#branch $ <--- current controlled switch hysteresis
 \begin_layout Plain Layout
 
 .end
-\end_layout
-
-\begin_layout Plain Layout
-
 \end_layout
 
 \end_inset
