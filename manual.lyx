@@ -81,7 +81,7 @@ fix-cm
 \use_bibtopic true
 \use_indices false
 \paperorientation portrait
-\suppress_date true
+\suppress_date false
 \justification true
 \use_refstyle 0
 \use_minted 0
@@ -123,11 +123,11 @@ Ngspice User's Manual
 \begin_inset Newline newline
 \end_inset
 
-Version 44
+Version 44plus
 \begin_inset Newline newline
 \end_inset
 
-(ngspice release version)
+(ngspice development version)
 \end_layout
 
 \begin_layout Author
@@ -136,10 +136,6 @@ Holger Vogt, Giles Atkinson, Paolo Nenzi
 \end_inset
 
 
-\begin_inset Newline newline
-\end_inset
-
-December 29th, 2024 
 \end_layout
 
 \begin_layout Standard
@@ -82948,11 +82944,11 @@ Digital devices defined by a Hardware Description Language
 
 \begin_layout Standard
 Ngspice can make a digital device from a description in a Hardware Description
- Language, such as Verilog (not yet VHDL).
+ Language, such as Verilog or VHDL.
  There are several ways that can be done, including running the HDL code
  in a separate process, or compiling directly to a partial netlist.
  The current Ngspice source code and binary packages also have support for
- two more direct methods: HDL files may be compiled by either 
+ three more direct methods: HDL files may be compiled by either 
 \begin_inset CommandInset href
 LatexCommand href
 name "Verilator"
@@ -82961,11 +82957,20 @@ literal "false"
 
 \end_inset
 
- or 
+, 
 \begin_inset CommandInset href
 LatexCommand href
 name "Icarus Verilog"
 target "https://steveicarus.github.io/iverilog/"
+literal "false"
+
+\end_inset
+
+ or 
+\begin_inset CommandInset href
+LatexCommand href
+name "GHDL"
+target "http://ghdl.free.fr/"
 literal "false"
 
 \end_inset
@@ -82991,7 +82996,13 @@ The steps for using such a digital device are these: write HDL code whose
  top-level module defines the device behaviour; the HDL file is compiled
  into a form acceptable by d_cosim; and the netlist contains device and
  model lines to include the new device in a circuit.
- 
+ A circuit of this type can only be used for a single simulation before
+ process exit, as previous HDL simulation state may not be cleared, even
+ by 
+\family typewriter
+remcirc
+\family default
+.
 \end_layout
 
 \begin_layout Subsection
@@ -83312,6 +83323,220 @@ libvvp
 Example netlists can be found at examples/xspice/icarus_verilog, with instructio
 ns in README.txt.
  The Verilog code is shared with the Verilator examples.
+\end_layout
+
+\begin_layout Subsection
+Using GHDL and code model d_cosim.
+\end_layout
+
+\begin_layout Standard
+The open source compiler GHDL translates VHDL source into binary programs
+ or shared libraries.
+ For use with d_cosim a shared library is generated, using the LLVM back
+ end.
+ (Other GHDL back-ends may work, but have not been tested).
+ To use this method, both an LLVM-based build of GHDL development code and
+ the C compiler, Clang, should be installed.
+ Suitable GHDL binaries can be found 
+\begin_inset CommandInset href
+LatexCommand href
+name "here"
+target "https://github.com/ghdl/ghdl/actions"
+literal "false"
+
+\end_inset
+
+.
+ (Look for completed jobs with label 
+\begin_inset Quotes eld
+\end_inset
+
+Build, Package and Test GHDL
+\begin_inset Quotes eld
+\end_inset
+
+.
+ A Github login is required for downloading.)
+\end_layout
+
+\begin_layout Standard
+To prepare VHDL source for co-simulation, it must be processed by 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family typewriter
+ghdl -a
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ (analysis) and combined with compiled source from ghdl_shim.c, a file included
+ with ngspice.
+ Then the code must be 
+\begin_inset Quotes eld
+\end_inset
+
+elaborated
+\begin_inset Quotes erd
+\end_inset
+
+ by 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family typewriter
+ghdl -e
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ to produce a module that d_cosim can load.
+ In addition, an auxiliary module must be built from included source, using
+ 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family typewriter
+ghdl --vpi-compile
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+ and 
+\begin_inset Quotes eld
+\end_inset
+
+
+\family typewriter
+ghdl --vpi-link
+\family default
+
+\begin_inset Quotes erd
+\end_inset
+
+.
+ A script is privided to simplify these steps.
+ If the top-level VHDL entity has the same name as the first source file:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngspice ghnggen name.vhd ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+When entity and file names differ:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+ngspice -- ghnggen -top top_entity_name file_name.vhd ...
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The result will be a dynamic library (.so, .DLL or .dylib) named after the
+ top-level.
+ Apart from 
+\begin_inset Quotes eld
+\end_inset
+
+-top
+\begin_inset Quotes erd
+\end_inset
+
+, anything else in the command will be passed to ghdl.
+ In the netlist the VHDL code is accessed as an A-device, with ports mapped
+ as for Verilog:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+adut [ inputs ...
+ ] [ outputs ...
+ ][ inouts ...
+ ]ghdl_mod
+\end_layout
+
+\begin_layout Plain Layout
+
+.model ghdl_mod d_cosim 
+\end_layout
+
+\begin_layout Plain Layout
+
++simulation=
+\begin_inset Quotes erd
+\end_inset
+
+./entity
+\begin_inset Quotes erd
+\end_inset
+
+ sim_args=[
+\begin_inset Quotes eld
+\end_inset
+
+./entity
+\begin_inset Quotes erd
+\end_inset
+
+]
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The sim_args values are passed to the simulation and may include 
+\begin_inset Quotes eld
+\end_inset
+
+-gVariable=value
+\begin_inset Quotes erd
+\end_inset
+
+ options to override top-level Generic parameters.
+ A lib_args parameter may be used to set the explicit path to the auxiliary
+ VP module, ghdlng.vpi.
+ Otherwise it is expected to have been generated in the current directory.
+\end_layout
+
+\begin_layout Standard
+Example netlists can be found at examples/xspice/ghdl, with instructions
+ in README.txt.
 \end_layout
 
 \begin_layout Subsection
