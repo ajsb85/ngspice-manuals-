@@ -178576,8 +178576,9 @@ visualc/XSPICE
 \family default
  and are automatically invoked if you start the build procedure.
  The projects are in the format for Visual Studio 2022, but any later version
- of Visual Studio can upgrade the projects to its version.
- 
+ of Visual Studio can upgrade the projects to its newer version.
+ In addition you will need to install FLEX and BISON (see below).
+ Using FFTW-3 is optional and requires a special VS project file (see below).
 \end_layout
 
 \begin_layout Standard
@@ -178747,7 +178748,15 @@ Win32
 
 \begin_layout Standard
 Compilation of the ngspice and XSPICE codes requires the installation of
- FLEX and BISON.
+ 
+\series bold
+FLEX
+\series default
+ and
+\series bold
+ BISON
+\series default
+.
  They may be downloaded as Windows executables from 
 \begin_inset CommandInset href
 LatexCommand href
@@ -179466,8 +179475,11 @@ MySpice64
 \end_layout
 
 \begin_layout Standard
-To use the FFTW-3 library for a 'calibrated' fast Fourier analysis with
- the 
+To use the 
+\series bold
+FFTW-3
+\series default
+ library for a 'calibrated' fast Fourier analysis with the 
 \family typewriter
 fft
 \family default
