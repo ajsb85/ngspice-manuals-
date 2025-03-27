@@ -107560,8 +107560,8 @@ literal "false"
  sets the VCD file's time unit; values are rounded to a negative power of
  10.
  If not used the unit is chosen to fit the simulation's maximum timestep.
- Analog values are examined only when an XSPICE event values changes unless
- option 
+ Analog values are examined only when a recorded XSPICE event value changes,
+ unless option 
 \begin_inset Quotes eld
 \end_inset
 
@@ -132290,20 +132290,84 @@ reference "subsec:Callback-functions"
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:ngSpice_Init_Sync"
+
+\end_inset
+
 int ngSpice_Init_Sync(GetVSRCData* , GetISRCData* , GetSyncData* , int*,
  void*)
 \end_layout
 
 \begin_layout Standard
-see Chapt.
- 
+Request additional callbacks to obtain values for externally controlled
+ sources and for specialized synchronisation and control of the transient
+ analysis time-stepping loop.
+\end_layout
+
+\begin_layout Paragraph
+Pointers to callback functions:
+\end_layout
+
+\begin_layout Description
+GetVSRCData* callback function for retrieving a voltage source value from
+ caller (details at 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "sec:ngspice-parallel"
+reference "GetVSRCData"
+plural "false"
+caps "false"
+noprefix "false"
 
 \end_inset
 
-.
+, NULL allowed)
+\end_layout
+
+\begin_layout Description
+GetISRCData* callback function for retrieving a current source value from
+ caller (details at 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:GetISRCData"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, NULL allowed)
+\end_layout
+
+\begin_layout Description
+GetSyncData* callback function for synchronization (details at
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:typedef-int-(GetSyncData)(double"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+, NULL allowed)
+\end_layout
+
+\begin_layout Paragraph
+More pointers
+\end_layout
+
+\begin_layout Description
+int* pointer to integer unique to this shared library (defaults to 0)
+\end_layout
+
+\begin_layout Description
+void* pointer to user-defined data, will not be modified, but handed over
+ back to caller during Callback, e.g.
+ address of calling object.
+ If NULL is sent here, userdata info from ngSpice_Init() will be kept, otherwise
+ userdata will be overridden by new value from here.
 \end_layout
 
 \begin_layout Subsubsection
@@ -133104,6 +133168,12 @@ noprefix "false"
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:GetISRCData"
+
+\end_inset
+
 typedef int (GetISRCData)(double*, double, char*, int, void*)
 \end_layout
 
@@ -134324,7 +134394,7 @@ reference "subsec:int-ngSpice_Init(SendChar*,-Send"
 ), then continue initialization by calling ngSpice_init_Sync() (see 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:int-ngSpice_Init_Sync(GetVSRCDat"
+reference "subsec:Request SyncCB"
 
 \end_inset
 
@@ -134509,61 +134579,35 @@ Additional exported functions
 The following functions (exported or callback) are designed to support the
  parallel action of several ngspice invocations.
  They may be useful, however, also when only a single library is loaded
- into a caller, if you want to use external voltage or current sources or
- 'play' with advancing simulation time.
+ into a caller, if you want to 'play' with advancing simulation time.
  
 \end_layout
 
 \begin_layout Subsubsection
 \begin_inset CommandInset label
 LatexCommand label
-name "subsec:int-ngSpice_Init_Sync(GetVSRCDat"
+name "subsec:Request SyncCB"
 
 \end_inset
 
-int ngSpice_Init_Sync(GetVSRCData* , GetISRCData* , GetSyncData* , int*,
- void*)
+Requesting the synchronisation callback
 \end_layout
 
-\begin_layout Paragraph
-Pointers to callback functions (details see 
+\begin_layout Standard
+A callback that allows the control program to take control of the transient
+ simulation loop may be requested by setting the GetSyncData argument of
+ ngSpice_Init_Sync().
+ See 
 \begin_inset CommandInset ref
 LatexCommand ref
-reference "subsec:Callback-functions"
+reference "subsec:ngSpice_Init_Sync"
+plural "false"
+caps "false"
+noprefix "false"
 
 \end_inset
 
-):
-\end_layout
 
-\begin_layout Description
-GetVSRCData* callback function for retrieving a voltage source value from
- caller (NULL allowed)
-\end_layout
-
-\begin_layout Description
-GetISRCData* callback function for retrieving a current source value from
- caller (NULL allowed)
-\end_layout
-
-\begin_layout Description
-GetSyncData* callback function for synchronization (NULL allowed)
-\end_layout
-
-\begin_layout Paragraph
-More pointers
-\end_layout
-
-\begin_layout Description
-int* pointer to integer unique to this shared library (defaults to 0)
-\end_layout
-
-\begin_layout Description
-void* pointer to user-defined data, will not be modified, but handed over
- back to caller during Callback, e.g.
- address of calling object.
- If NULL is sent here, userdata info from ngSpice_Init() will be kept, otherwise
- userdata will be overridden by new value from here.
 \end_layout
 
 \begin_layout Subsubsection
@@ -134611,7 +134655,7 @@ name "subsec:typedef-int-(GetSyncData)(double"
 
 \end_inset
 
-typedef int (GetSyncData)(double, double*, double, int, void*)
+typedef int (GetSyncData)(double, double*, double, int, int, int void*)
 \end_layout
 
 \begin_layout Description
@@ -134624,6 +134668,10 @@ double* delta time (ckt->CKTdelta)
 
 \begin_layout Description
 double old delta time (olddelta)
+\end_layout
+
+\begin_layout Description
+int redostep flag, non zero if the previous time step failed
 \end_layout
 
 \begin_layout Description
