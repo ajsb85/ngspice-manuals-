@@ -20453,7 +20453,8 @@ r = 10ns
 \emph on
 r
 \emph default
- value has to be one of the time points T1 to Tn of the PWL sequence.
+ value has to be one of the time points T1 to T(n-1) of the PWL sequence,
+ not the last point Tn.
  If 
 \emph on
 td
