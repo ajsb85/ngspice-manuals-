@@ -110419,7 +110419,7 @@ status open
 
 \begin_layout Plain Layout
 
-iplot [-d delay] [-w width][ node ...]
+iplot [-d delay] [-w width] [-o] [ node ...]
 \end_layout
 
 \end_inset
@@ -110435,7 +110435,7 @@ iplot [-d delay] [-w width][ node ...]
 \begin_layout Standard
 Incrementally plot the values of the nodes while ngspice runs.
  The 
-\family sans
+\family typewriter
 iplot
 \family default
  command can be used with the 
@@ -110469,6 +110469,55 @@ n and the appearance of the window.
 \end_layout
 
 \begin_layout Standard
+Node expressions are not supported, except that a fixed offset may be applied
+ to event nodes (usually digital) to separate traces vertically.
+\end_layout
+
+\begin_layout Standard
+The 
+\begin_inset Quotes eld
+\end_inset
+
+-o
+\begin_inset Quotes erd
+\end_inset
+
+ option gives automatic separation, similar to the 
+\begin_inset Quotes eld
+\end_inset
+
+digitop
+\begin_inset Quotes erd
+\end_inset
+
+ keyword for 
+\begin_inset Quotes eld
+\end_inset
+
+plot
+\begin_inset Quotes erd
+\end_inset
+
+.
+ Explicit and automatic offsets may be combined:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+iplot -o controlx4 d_d+4.5 d_u
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 The 
 \family typewriter
 @name[param]
@@ -110480,7 +110529,7 @@ reference "sec:Accessing-internal-device"
 
 \end_inset
 
-) and XSPICE event nodes do not work yet.
+) does not work yet.
 \end_layout
 
 \begin_layout Subsection
