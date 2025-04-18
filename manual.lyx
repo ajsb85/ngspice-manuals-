@@ -132391,7 +132391,7 @@ noprefix "false"
 \end_layout
 
 \begin_layout Description
-GetSyncData* callback function for synchronization (details at
+GetSyncData* callback function for synchronization (details at 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:typedef-int-(GetSyncData)(double"
@@ -132418,6 +132418,89 @@ void* pointer to user-defined data, will not be modified, but handed over
  address of calling object.
  If NULL is sent here, userdata info from ngSpice_Init() will be kept, otherwise
  userdata will be overridden by new value from here.
+\end_layout
+
+\begin_layout Subsubsection
+int ngSpice_Init_Evt(SendEvtData*, SendInitEvtData*, void*)
+\end_layout
+
+\begin_layout Standard
+Request callbacks that report on event nodes.
+\end_layout
+
+\begin_layout Paragraph
+Pointers to callback functions (details see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:SendEvtData"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+):
+\end_layout
+
+\begin_layout Description
+SendEvtData* callback function to receive a report of the data for a specific
+ event node at each time 'step' 
+\end_layout
+
+\begin_layout Description
+SendInitEvtData* callback function to receive entries from the event node
+ list during initialisation
+\end_layout
+
+\begin_layout Description
+void* pointer to user-defined data, will not be modified, but handed over
+ back to caller during Callback, e.g.
+ address of calling object.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:int-ngSpice_Raw_Evt"
+
+\end_inset
+
+int ngSpice_Raw_Evt(const char* , SendRawEvtData* , void* )
+\end_layout
+
+\begin_layout Standard
+Request callbacks that report all events for a specific event node.
+ The callback function may be called multiple times at each timestep, making
+ the full event history available for specific nodes.
+\end_layout
+
+\begin_layout Paragraph
+Pointers to callback functions and other arguments (details see 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:SendRawEvtData"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+):
+\end_layout
+
+\begin_layout Description
+Node name of an event node
+\end_layout
+
+\begin_layout Description
+SendRawEvtData* callback funtion to receive a report of a single event on
+ a specific event node at each time 'step' 
+\end_layout
+
+\begin_layout Description
+void* pointer to user-defined data, will not be modified, but handed over
+ back to caller during Callback, e.g.
+ address of calling object.
 \end_layout
 
 \begin_layout Subsubsection
@@ -132660,39 +132743,6 @@ Set variable no_spiceinit: do not search for or read user initialization
  file
 \family typewriter
  .spiceinit
-\end_layout
-
-\begin_layout Subsubsection
-int ngSpice_Init_Evt(SendEvtData*, SendInitEvtData*, void*)
-\end_layout
-
-\begin_layout Standard
-return callback initialization addresses to caller
-\end_layout
-
-\begin_layout Paragraph
-Pointers to callback functions (details see 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "subsec:Callback-functions"
-
-\end_inset
-
-):
-\end_layout
-
-\begin_layout Description
-SendEvtData* data for a specific event node at time 'step' 
-\end_layout
-
-\begin_layout Description
-SendInitEvtData* single line entry of event node dictionary (list) 
-\end_layout
-
-\begin_layout Description
-void* pointer to user-defined data, will not be modified, but handed over
- back to caller during Callback, e.g.
- address of calling object
 \end_layout
 
 \begin_layout Subsubsection
@@ -133078,12 +133128,68 @@ void* return pointer received from caller
 indicate if background thread is running
 \end_layout
 
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:ngSpice_Decode_Evt"
+
+\end_inset
+
+typedef int ngSpice_Decode_Evt)(void*, int, double *, const **)
+\end_layout
+
+\begin_layout Description
+void* pointer to event data, typically received from an event callback (see
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:SendRawEvtData"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+)
+\end_layout
+
+\begin_layout Description
+int identifies data type, 0 for digital node values
+\end_layout
+
+\begin_layout Description
+double* pointer to receive the 
+\begin_inset Quotes eld
+\end_inset
+
+plot value
+\begin_inset Quotes erd
+\end_inset
+
+ for the data, usually zero or one for a digital node
+\end_layout
+
+\begin_layout Description
+char** pointer to a char* variable the will receive a pointer to a read-only
+ string description of the input value
+\end_layout
+
+\begin_layout Standard
+Decodes an event value for display.
+\end_layout
+
 \begin_layout Paragraph
 Callback functions addresses received from caller with ngSpice_Init_Evt()
  function:
 \end_layout
 
 \begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:SendEvtData"
+
+\end_inset
+
 typedef int (SendEvtData)(int, double, double, char *, void *, int, int,
  int, void*)
 \end_layout
@@ -133160,6 +133266,59 @@ void* return pointer received from caller
 \begin_layout Standard
 Upon initialization, called once per event node to build up a dictionary
  of nodes.
+\end_layout
+
+\begin_layout Subsubsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:SendRawEvtData"
+
+\end_inset
+
+typedef int (SendRawEvtData)(double, void*, void*, int)
+\end_layout
+
+\begin_layout Description
+double event time 
+\end_layout
+
+\begin_layout Description
+void* pointer to the new node value, usually a struct Digital_t.
+ See ngSpice_Decode_Evt() (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:ngSpice_Decode_Evt"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
+\end_layout
+
+\begin_layout Description
+void* return pointer received from caller
+\end_layout
+
+\begin_layout Description
+int zero if another call for the same node will follow, 1 on the final call
+ for this node and timestep
+\end_layout
+
+\begin_layout Standard
+Called for each event at each time step as requested by ngSpice_Raw_Evt()
+ (
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "subsec:int-ngSpice_Raw_Evt"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsubsection
@@ -134064,6 +134223,22 @@ reference "sec:ngspice-parallel"
  The final *void just returns the pointer received from caller.
  e.g.
  to identify the calling object.
+ To receive all event data for a node, rather than the final value at the
+ end of a time step, use 
+\series bold
+ngSpice_Raw_Evt()
+\series default
+ (
+\begin_inset CommandInset ref
+LatexCommand formatted
+reference "subsec:int-ngSpice_Raw_Evt"
+plural "false"
+caps "false"
+noprefix "false"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsection
@@ -134305,7 +134480,7 @@ Example applications
 \end_layout
 
 \begin_layout Standard
-Three executables (coming with source code) serve as examples for controlling
+Four executables (coming with source code) serve as examples for controlling
  ngspice.
  These are not meant to be `production' programs, but just give some commented
  example usages of the interface.
@@ -134358,6 +134533,30 @@ literal "false"
 ly at runtime.
  A simple feedback loop is shown in tests 3 and 4, where a device parameter
  is changed upon having an output vector value crossing a limit.
+\end_layout
+
+\begin_layout Standard
+A fourth program is included with the Ngspice source code at examples/shared.
+ The
+\begin_inset Quotes erd
+\end_inset
+
+xsh
+\begin_inset Quotes erd
+\end_inset
+
+ program provides a command-line interface to an instance of the shared
+ library.
+ Interactive interpreter commands can be given to load and simulate a circuit.
+ Local commands, starting with 
+\begin_inset Quotes eld
+\end_inset
+
+/
+\begin_inset Quotes erd
+\end_inset
+
+, exercise most of the API functions and the contents of callbacks are displayed.
 \end_layout
 
 \begin_layout Standard
