@@ -101102,7 +101102,7 @@ The following functions are available:
 
 \begin_layout Standard
 \begin_inset Tabular
-<lyxtabular version="3" rows="33" columns="2">
+<lyxtabular version="3" rows="32" columns="2">
 <features tabularvalignment="middle">
 <column alignment="center" valignment="top" width="4cm">
 <column alignment="left" valignment="top" width="10cm">
@@ -101328,6 +101328,26 @@ log10(vector)
 
 \begin_layout Plain Layout
 The logarithm (base 10) of vector.
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+log(vector)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+The natural logarithm (base e) of vector.
 \end_layout
 
 \end_inset
@@ -101730,7 +101750,7 @@ Calculates the group delay
 </cell>
 </row>
 <row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -101739,7 +101759,7 @@ vector(number)
 
 \end_inset
 </cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
 \begin_inset Text
 
 \begin_layout Plain Layout
@@ -101747,48 +101767,6 @@ The result is a vector of length number, with elements 0, 1, ...
  number - 1.
  If number is a vector then just the first element is taken, and if it isn't
  an integer then the floor of the magnitude is used.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-cvector(number)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Return a vector of length number, containing complex elements, with the
- real part values increasing from 0 to number-1, the imaginary values are
- set to 0.
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-unitvec(number)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-The result is a vector of length number, all elements having a value 1.
 \end_layout
 
 \end_inset
@@ -101832,7 +101810,7 @@ Function
 \begin_inset Text
 
 \begin_layout Plain Layout
-length(vector)
+cvector(number)
 \end_layout
 
 \end_inset
@@ -101841,7 +101819,9 @@ length(vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-The length of vector.
+Return a vector of length number, containing complex elements, with the
+ real part values increasing from 0 to number-1, the imaginary values are
+ set to 0.
 \end_layout
 
 \end_inset
@@ -101852,7 +101832,7 @@ The length of vector.
 \begin_inset Text
 
 \begin_layout Plain Layout
-interpolate(plot.vector)
+unitvec(number)
 \end_layout
 
 \end_inset
@@ -101861,10 +101841,7 @@ interpolate(plot.vector)
 \begin_inset Text
 
 \begin_layout Plain Layout
-The result of interpolating the named vector onto the scale of the current
- plot.
- This function uses the variable polydegree to determine the degree of interpola
-tion.
+The result is a vector of length number, all elements having a value 1.
 \end_layout
 
 \end_inset
