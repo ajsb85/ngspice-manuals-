@@ -150364,7 +150364,7 @@ Circuit Data:
 \end_layout
 
 \begin_layout LyX-Code
-    FIRST_TIMEPOINT
+    NEW_TIMEPOINT
 \end_layout
 
 \begin_layout LyX-Code
@@ -150572,7 +150572,7 @@ ANALYSIS
 \end_layout
 
 \begin_layout LyX-Code
-FIRST_TIMEPOINT 
+NEW_TIMEPOINT 
 \end_layout
 
 \begin_layout LyX-Code
@@ -150637,9 +150637,7 @@ ANALYSIS is an enumerated integer that takes values of DC, AC, or TRANSIENT.
 \end_layout
 
 \begin_layout Description
-FIRST
-\series bold
-_TIMEPOINT
+NEW_TIMEPOINT
 \series default
  is an integer that takes the value 1 or 0 depending on whether this is
  the first call for this instance at the current analysis step (i.e., time-point)
