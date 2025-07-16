@@ -85153,6 +85153,3750 @@ nolink "false"
 \end_layout
 
 \begin_layout Section
+Transmission lines models
+\end_layout
+
+\begin_layout Standard
+A set of XSPICE transmission lines models was added since the version 45.
+ These models include microstrip lines and allow to simulate RF circuits with Ngspice.
+ Here is an overview of this model group.
+ All devices mentioned described in this section are available from Qucs-S schematic capture GUI.
+ 
+\end_layout
+
+\begin_layout Subsection
+Generic transmission line
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:
+      tline
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:
+       cm_tline
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Generic transmission line"
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Terminals"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             out
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Terminals"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             V1sens
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             V2sens
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        l
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "length"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        z
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "characteristic impedance"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         50.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        a
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "attenuation per length (dB)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+STATIC_VAR_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Static_Var_Name:
+    sim_points_data
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+        "local static data"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+          pointer
+\end_layout
+
+\begin_layout Verbatim
+
+\end_layout
+
+\begin_layout Standard
+This model represents a generic transmission line described by characteristic impedance,
+ length,
+ and attenuation per length.
+ The device contains models for both the frequency and time domains.
+ The XSPICE device has four ports.
+ The V1sens and V2sens terminals are the voltage sensing terminals.
+ They should be connected in parallels to the line terminals.
+ These terminals serve for the transient model.
+ An example of netlist entry for this device is given below:
+\end_layout
+
+\begin_layout LyX-Code
+A1 %hd(in 0) %hd(out 0) %vd(in 0) %vd(out 0) TLIN1
+\end_layout
+
+\begin_layout LyX-Code
+.MODEL TLIN1 TLINE(l=100e-3 z=50.0 a=0.0)
+\end_layout
+
+\begin_layout Standard
+This device represents a lossless transmission line with 50Ohm characteristic impedance and 100mm length.
+ The sensing terminals are connected in parallel to the input and output terminals (nodes in and out).
+\end_layout
+
+\begin_layout Subsection
+Generic coupled lines
+\end_layout
+
+\begin_layout Verbatim
+
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:
+      cpline
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:
+       cm_cpline
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Generic transmission line"
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p1
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Terminals Line1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p2
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Terminals Line1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p3
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Terminals Line2"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p4
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Terminals Line2"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p1s
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals line 1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p2s
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals line 1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p3s
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals line 1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p4s
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals line 1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        l
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "length"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        ze
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "characteristic impedance of even mode"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         50.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        zo
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "characteristic impedance of odd mode"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         50.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        ae
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "attenuation per length (dB) even mode"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        ao
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "attenuation per length (dB) odd mode"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        ere
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "dielectric constant even mode"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        ero
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "dielectric constant odd mode"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+STATIC_VAR_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Static_Var_Name:
+    sim_points_data
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+        "local static data"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+          pointer
+\end_layout
+
+\begin_layout Verbatim
+
+\end_layout
+
+\begin_layout Standard
+The device represents two generic coupled lines.
+ It is described by characteristic impedance for even and odd propagation modes,
+ line length,
+ and attenuation.
+ The device also provides both frequency and time domain models.
+ The voltage sensing ports should be connected in parallel to the line terminals.
+ For example p1s in parallel to p1.
+ An example of SPICE entry for the coupled lines is shown below:
+\end_layout
+
+\begin_layout LyX-Code
+A1 %hd(p1 0) %hd(p2 0) %hd(p3 0) %hd(p4 0) 
+\end_layout
+
+\begin_layout LyX-Code
++ %vd(p1 0) %vd(p2 0) %vd(p3 0) %vd(p4 0) CPLINE1
+\end_layout
+
+\begin_layout LyX-Code
+.MODEL CPLINE1 CPLINE(ze=100 zo=50 l=100e-3 ere=1 
+\end_layout
+
+\begin_layout LyX-Code
++ ero=1 ao=0 ae=0)
+\end_layout
+
+\begin_layout Verbatim
+
+\end_layout
+
+\begin_layout Subsection
+Microstip line
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:
+      mlin
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:
+       cm_mlin
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Microstrip line"
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             port1
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Microstrip terminals"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             port2
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Microstrip terminals"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             V1sens
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             V2sens
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensisng terminals"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        l
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "length (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1e-2
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        w
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "width (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1e-3
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        model
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Model type"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        disp
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Dispersion type"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        er
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Substrate dielectric permittivity"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         9.8
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        h
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Substrate thickness (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1e-3
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        t
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Metal strip thickness (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         35e-6
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        tand
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Substrate dielectric loss"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         2e-4
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        rho
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Metal resistance (Ohm*m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0.022e-6
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        d
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "RMS Substrate roughness"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0.15e-6
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        tranmodel
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "TRAN model DC/FULL"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+STATIC_VAR_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Static_Var_Name:
+    sim_points_data
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+        "local static data"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+          pointer
+\end_layout
+
+\begin_layout Verbatim
+
+\end_layout
+
+\begin_layout Standard
+This device represents the simple microstrip line.
+ The connection scheme is the same as for generic transmission line.
+ The er,
+ h,
+ t,
+ tand,
+ d,
+ and rho parameters represent the substrate properties.
+ This device includes both AC and transient model.
+ The transient model is disabled by default and could be enabled by setting the tranmodel=1 property.
+ Microstrip line allows to represent frequency dependency model and different dispersion model.
+ It could be controlled by setting model and disp properties according the tables below.
+ Set the appropriate code in the disp and model parameters.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Microstrip model setting
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:msline_model"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="2">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Model property value
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Microstrip model
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0 (default)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Hammerstad
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Kirschning
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Wheeler
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Scheider
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement document
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Dispersion models
+\end_layout
+
+\end_inset
+
+
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:dispersion"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="8" columns="2">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top">
+<column alignment="center" valignment="top">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Disp property value
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Dispersion model
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0 (default)
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Kirschning
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Kobayashi
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Yamashita
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+3
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Hammerstad
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+getsinger
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+5
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Scheider
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+6
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Pramanick
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+An example of the microstrip device SPICE entry is shown below.
+ The voltage sensing ports are connected in parallel to device ports (nodes in and out).
+\end_layout
+
+\begin_layout LyX-Code
+A1 %hd(in 0) %hd(out 0) %vd(in 0) %vd(out 0) MLIN1
+\end_layout
+
+\begin_layout LyX-Code
+.MODEL MLIN1 MLIN(w=1e-3 l=50e-3 er=9.8 h=1e-3 t=35e-6 tand=1e-3
+\end_layout
+
+\begin_layout LyX-Code
++ rho=0.022e-6 d=0.15e-6 model=0 disp=0 tranmodel=0)
+\end_layout
+
+\begin_layout Subsection
+Coupled microstrip
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:
+      cpmlin
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:
+       cm_cpmline
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Generic transmission line"
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p1
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Terminals Line1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p2
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Terminals Line1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p3
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Terminals Line2"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p4
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Terminals Line2"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          hd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [hd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p1s
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals line 1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p2s
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals line 1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p3s
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals line 1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p4s
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Sensing terminals line 1"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             in
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          vd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [vd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        l
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "length (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1.0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        w
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "width (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1e-3
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        s
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "gap (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1e-3
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        model
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Model type"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        disp
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Dispersion type"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        er
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Substrate dielectric permittivity"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         9.8
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        h
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Substrate thickness (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1e-3
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        t
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Metal strip thickness (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         35e-6
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        tand
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Substrate dielectric loss"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         2e-4
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        rho
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Metal resistance (Ohm*m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0.022e-6
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        d
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "RMS Substrate roughness"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0.15e-6
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        tranmodel
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "TRAN model DC/FULL"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+STATIC_VAR_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Static_Var_Name:
+    sim_points_data
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+        "local static data"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+          pointer
+\end_layout
+
+\begin_layout Verbatim
+
+\end_layout
+
+\begin_layout Standard
+This device provides a model for two coupled microstrip lines.
+ The connection circuit is the same as for the generic coupled lines.
+ The substrate parameters are defined in a similar way as for microstrip line.
+ This device provide the models for both frequency and time domain.
+ The time-domain model is disabled by default and may be enabled by setting tranmodel=1 parameter.
+ The line model and dispersion model codes are the same as for microstrip line (see the tables 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:msline_model"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:dispersion"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+).
+ Here is an example of SPICE entry for coupled microstrips:
+\end_layout
+
+\begin_layout LyX-Code
+A1 %hd(p1 0) %hd(p2 0) %hd(p3 0) %hd(p4 0)
+\end_layout
+
+\begin_layout LyX-Code
++ %vd(p1 0) %vd(p2 0) %vd(p3 0) %vd(p4 0) CPMLIN1
+\end_layout
+
+\begin_layout LyX-Code
+.MODEL CPMLIN1 CPMLIN(w=1e-3 l=20e-3 s=0.3e-3 er=9.8 h=1e-3
+\end_layout
+
+\begin_layout LyX-Code
++ t=35e-6 tand=1e-3 rho=0.022e-6 d=0.15e-6 model=0 disp=0)
+\end_layout
+
+\begin_layout Verbatim
+
+\end_layout
+
+\begin_layout Subsection
+Microstrip open end
+\end_layout
+
+\begin_layout Verbatim
+
+\end_layout
+
+\begin_layout LyX-Code
+NAME_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Spice_Model_Name:
+      msopen
+\end_layout
+
+\begin_layout LyX-Code
+C_Function_Name:
+       cm_msopen
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Microstrip open end"
+\end_layout
+
+\begin_layout LyX-Code
+PORT_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Port_Name:
+             p1
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "terminals"
+\end_layout
+
+\begin_layout LyX-Code
+Direction:
+             inout
+\end_layout
+
+\begin_layout LyX-Code
+Default_Type:
+          gd
+\end_layout
+
+\begin_layout LyX-Code
+Allowed_Types:
+         [gd]
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          no
+\end_layout
+
+\begin_layout LyX-Code
+
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        w
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "width (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1e-3
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        model
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Model type"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        disp
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Dispersion type"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        msopen_model
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "MSOpen model"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             int
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        er
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Substrate dielectric permittivity"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         9.8
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        h
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Substrate thickness (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         1e-3
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        t
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Metal strip thickness (m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         35e-6
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        tand
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Substrate dielectric loss"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         2e-4
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        rho
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "Metal resistance (Ohm*m)"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0.022e-6
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout LyX-Code
+PARAMETER_TABLE:
+\end_layout
+
+\begin_layout LyX-Code
+Parameter_Name:
+        d
+\end_layout
+
+\begin_layout LyX-Code
+Description:
+           "RMS Substrate roughness"
+\end_layout
+
+\begin_layout LyX-Code
+Data_Type:
+             real
+\end_layout
+
+\begin_layout LyX-Code
+Default_Value:
+         0.15e-6
+\end_layout
+
+\begin_layout LyX-Code
+Limits:
+                -
+\end_layout
+
+\begin_layout LyX-Code
+Vector:
+                no
+\end_layout
+
+\begin_layout LyX-Code
+Vector_Bounds:
+         -
+\end_layout
+
+\begin_layout LyX-Code
+Null_Allowed:
+          yes
+\end_layout
+
+\begin_layout Verbatim
+
+\end_layout
+
+\begin_layout Standard
+This device represents microstrip open end.
+ It provides only an AC domain model.
+ It acts as an open circuit for DC and transient.
+ The substrate parameters,
+ model,
+ and dispersion are defined in a same way as for microstrip device.
+ Here is an example of the SPICE netlist entry for this device.
+ 
+\end_layout
+
+\begin_layout LyX-Code
+A1 %gd(1 0) MODEL_MS
+\end_layout
+
+\begin_layout LyX-Code
+.MODEL MODEL_MS MSOPEN(w=117.6u model=0 disp=0 msopen_model=0  
+\end_layout
+
+\begin_layout LyX-Code
++ er=9.8 h=1m t=12.5u tand=0 rho=1E-10 d=0)
+\end_layout
+
+\begin_layout Section
 Predefined Node Types for event driven simulation
 \end_layout
 
