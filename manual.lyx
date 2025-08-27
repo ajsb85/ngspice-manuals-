@@ -104677,6 +104677,15 @@ export
 \end_layout
 
 \begin_layout Standard
+In case of ngspice as a shared library item 1.
+ of the list above may read
+\end_layout
+
+\begin_layout Enumerate
+in the directory Infile_Path received from the caller (to be sent before initialization)
+\end_layout
+
+\begin_layout Standard
 
 \family sans
 .spiceinit
@@ -142854,6 +142863,16 @@ Set variable no_spinit:
  do not search for or read initialization file
 \family typewriter
  spinit
+\family default
+.
+ The function has to called before calling ngSpice_Init() (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsubsection
@@ -142865,6 +142884,16 @@ Set variable no_spiceinit:
  do not search for or read user initialization file
 \family typewriter
  .spiceinit
+\family default
+.
+ The function has to called before calling ngSpice_Init() (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:int-ngSpice_Init(SendChar*,-Send"
+
+\end_inset
+
+).
 \end_layout
 
 \begin_layout Subsubsection
