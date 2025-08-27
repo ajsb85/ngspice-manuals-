@@ -103095,11 +103095,7 @@ Don't try to load the default data file ("rawspice.raw") if no other files are g
 \begin_inset Text
 
 \begin_layout Plain Layout
-Don't try to source the file 
-\family sans
-.spiceinit
-\family default
- upon start-up.
+Don't try to source the file  upon start-up.
  Normally ngspice seeks to find it according to the search folder sequence described in 
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -104612,21 +104608,42 @@ In addition to
 \family sans
 spinit
 \family default
- you may define a (personal) file 
+ you may define a (personal) configuration file 
 \family sans
 .spiceinit
 \family default
- and put it into the current directory or in your home directory.
+ and put it into any of the following locations.
  The typical search sequence for
 \family sans
  .spiceinit
 \family default
  is:
- user provided directory (in env.
- variable SPICE_USERINIT_DIR),
- current directory,
- HOME (Linux) and then USERPROFILE (Windows).
- HOME (Linux,
+ 
+\end_layout
+
+\begin_layout Enumerate
+directory from where the netlist will be loaded
+\end_layout
+
+\begin_layout Enumerate
+user provided directory (in env.
+ variable SPICE_USERINIT_DIR)
+\end_layout
+
+\begin_layout Enumerate
+current directory
+\end_layout
+
+\begin_layout Enumerate
+HOME (Linux) 
+\end_layout
+
+\begin_layout Enumerate
+USERPROFILE (Windows).
+\end_layout
+
+\begin_layout Standard
+HOME (Linux,
  Cygwin,
  macOS) may point to 
 \family sans
@@ -104801,7 +104818,7 @@ optran 0 0 0 100p 2n 0 ;
 \begin_layout Plain Layout
 
                        ;
- but transient op
+ but only transient op
 \end_layout
 
 \begin_layout Plain Layout
@@ -117303,6 +117320,12 @@ The named file is opened and a numeric handle is returned in variable 'handle',
 \end_layout
 
 \begin_layout Subsection
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Fourier:-Perform-a"
+
+\end_inset
+
 Fourier:
  Perform a Fourier transform
 \end_layout
@@ -117440,6 +117463,7 @@ fourier
  fouriermn[0] is the vector of the 10 (nfreqs) frequency values,
  fouriermn[1] contains the 10 (nfreqs) magnitude values,
  fouriermn[2] the 10 (nfreqs) phase values of the result.
+ Vector generation may be suppressed by setting the 'fournosave' variable.
 \end_layout
 
 \begin_layout Standard
@@ -124186,6 +124210,103 @@ save none
 
 \begin_layout Standard
 Useful if shared ngspice library is used and data are immediately transferred to the caller via the shared ngspice interface.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Don't save subcircuit internal nodes:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+save nosub
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Don't save node vectors that are defined inside of a subcircuit.
+ This may for example save a lot of memory if you are not interested in the internals of a subcircuit device model.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Box Frameless
+position "t"
+hor_pos "c"
+has_inner_box 1
+inner_pos "t"
+use_parbox 0
+use_makebox 0
+width "100col%"
+special "none"
+height "1in"
+height_special "totalheight"
+thickness "0.4pt"
+separation "3pt"
+shadowsize "4pt"
+framecolor "black"
+backgroundcolor "none"
+status open
+
+\begin_layout Plain Layout
+Don't save internal device nodes:
+\end_layout
+
+\begin_layout LyX-Code
+\begin_inset listings
+inline false
+status open
+
+\begin_layout Plain Layout
+
+save nointernals
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Don't save internal device nodes issued by OpenVAF/OSDI Verilog-A models like PSP..
+ 
 \end_layout
 
 \begin_layout Subsection
@@ -131961,6 +132082,21 @@ nolink "false"
 fourgridsize
 \family default
  How many points to use for interpolating into when doing Fourier analysis.
+\end_layout
+
+\begin_layout Description
+
+\family typewriter
+fournosave
+\family default
+ suppresses vector generation from THD calculation with 'four' (
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Fourier:-Perform-a"
+
+\end_inset
+
+) command.
 \end_layout
 
 \begin_layout Description
@@ -163586,6 +163722,10 @@ Special Purpose Functions:
 \end_layout
 
 \begin_layout LyX-Code
+    const char *cm_get_neg_node_name
+\end_layout
+
+\begin_layout LyX-Code
     bool cm_probe_node
 \end_layout
 
@@ -164972,6 +165112,24 @@ returns the name of the node attached to a port.
 
 \family typewriter
 \series bold
+cm_get_neg_node_name() 
+\family default
+\series default
+returns the name of the 'negative' node of a differential node pair attached to a port.
+ The second argument is the index for vector ports.
+
+\family typewriter
+\series bold
+ cm_get_node_name
+\family default
+\series default
+() will then get the 'positive' node's name.
+\end_layout
+
+\begin_layout Standard
+
+\family typewriter
+\series bold
 cm_probe_node() 
 \family default
 \series default
@@ -165072,7 +165230,7 @@ The effects of a call are:
 A code model using cm_irreversible() may schedule an analog breakpoint in such calls,
  so that the current time step does not proceed,
  although it was acceptable to the simulator core.
- In that case no futher STEP_PENDING calls are made for the step.
+ In that case no further STEP_PENDING calls are made for the step.
 \end_layout
 
 \begin_layout Subsubsection
